@@ -1,0 +1,1946 @@
+[
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/auth/login",
+    "fullPath": "/api/admin/auth/login",
+    "handlerLine": 21,
+    "snippet": "router.post(\"/auth/login\", authLimiter, adminLogin);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/auth/me",
+    "fullPath": "/api/admin/auth/me",
+    "handlerLine": 31,
+    "snippet": "router.get(\"/auth/me\", adminGetMe);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/auth/logout",
+    "fullPath": "/api/admin/auth/logout",
+    "handlerLine": 32,
+    "snippet": "router.post(\"/auth/logout\", adminLogout);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PUT",
+    "subpath": "/auth/change-password",
+    "fullPath": "/api/admin/auth/change-password",
+    "handlerLine": 33,
+    "snippet": "router.put(\"/auth/change-password\", authLimiter, adminChangePassword);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/vehicle-documents/:vehicleId",
+    "fullPath": "/api/admin/vehicle-documents/:vehicleId",
+    "handlerLine": 36,
+    "snippet": "router.get('/vehicle-documents/:vehicleId', require('../controllers/healthController').adminVehicleDocuments);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/vehicle-documents/:vehicleId/:recordId/file",
+    "fullPath": "/api/admin/vehicle-documents/:vehicleId/:recordId/file",
+    "handlerLine": 37,
+    "snippet": "router.get('/vehicle-documents/:vehicleId/:recordId/file', require('../controllers/healthController').adminVehicleFile);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/account-inventory",
+    "fullPath": "/api/admin/account-inventory",
+    "handlerLine": 42,
+    "snippet": "router.get('/account-inventory', accountInventoryController.getInventory);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/account-inventory/export",
+    "fullPath": "/api/admin/account-inventory/export",
+    "handlerLine": 43,
+    "snippet": "router.get('/account-inventory/export', accountInventoryController.exportInventory);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/account-inventory/sync",
+    "fullPath": "/api/admin/account-inventory/sync",
+    "handlerLine": 44,
+    "snippet": "router.post('/account-inventory/sync', authorize('super_admin'), accountInventoryController.syncInventory);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/overview",
+    "fullPath": "/api/admin/overview",
+    "handlerLine": 46,
+    "snippet": "router.get('/overview', consoleController.overview);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/fee-policies",
+    "fullPath": "/api/admin/fee-policies",
+    "handlerLine": 47,
+    "snippet": "router.get('/fee-policies', consoleController.policies);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/fee-policies/preview",
+    "fullPath": "/api/admin/fee-policies/preview",
+    "handlerLine": 48,
+    "snippet": "router.post('/fee-policies/preview', authorize('super_admin'), consoleController.preview);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/fee-policies",
+    "fullPath": "/api/admin/fee-policies",
+    "handlerLine": 49,
+    "snippet": "router.post('/fee-policies', authorize('super_admin'), authLimiter, reauthenticate, consoleController.createPolicy);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/platform-account",
+    "fullPath": "/api/admin/platform-account",
+    "handlerLine": 50,
+    "snippet": "router.get('/platform-account', consoleController.account);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/exports/:collection",
+    "fullPath": "/api/admin/exports/:collection",
+    "handlerLine": 51,
+    "snippet": "router.get('/exports/:collection', consoleController.export);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/records/:collection",
+    "fullPath": "/api/admin/records/:collection",
+    "handlerLine": 52,
+    "snippet": "router.get('/records/:collection', consoleController.list);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/records/:collection/:id",
+    "fullPath": "/api/admin/records/:collection/:id",
+    "handlerLine": 53,
+    "snippet": "router.get('/records/:collection/:id', consoleController.detail);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PATCH",
+    "subpath": "/records/:collection/:id/status",
+    "fullPath": "/api/admin/records/:collection/:id/status",
+    "handlerLine": 54,
+    "snippet": "router.patch('/records/:collection/:id/status', authorize('super_admin'), authLimiter, reauthenticate, consoleController.setStatus);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PATCH",
+    "subpath": "/records/:collection/:id/verification",
+    "fullPath": "/api/admin/records/:collection/:id/verification",
+    "handlerLine": 55,
+    "snippet": "router.patch('/records/:collection/:id/verification', authorize('super_admin'), authLimiter, reauthenticate, consoleController.verifyListing);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/dashboard/stats",
+    "fullPath": "/api/admin/dashboard/stats",
+    "handlerLine": 64,
+    "snippet": "router.get(\"/dashboard/stats\", admin.getDashboardStats);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/users",
+    "fullPath": "/api/admin/users",
+    "handlerLine": 67,
+    "snippet": "router.get(\"/users\", admin.getUsers);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/users/:id",
+    "fullPath": "/api/admin/users/:id",
+    "handlerLine": 68,
+    "snippet": "router.get(\"/users/:id\", admin.getUserById);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PUT",
+    "subpath": "/users/:id",
+    "fullPath": "/api/admin/users/:id",
+    "handlerLine": 69,
+    "snippet": "router.put(\"/users/:id\", authorize(\"super_admin\"), admin.updateUser);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PATCH",
+    "subpath": "/users/:id/toggle-status",
+    "fullPath": "/api/admin/users/:id/toggle-status",
+    "handlerLine": 70,
+    "snippet": "router.patch(\"/users/:id/toggle-status\", authorize(\"super_admin\"), admin.toggleUserStatus);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/doctors",
+    "fullPath": "/api/admin/doctors",
+    "handlerLine": 73,
+    "snippet": "router.get(\"/doctors\", admin.getDoctors);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/doctors/:id",
+    "fullPath": "/api/admin/doctors/:id",
+    "handlerLine": 74,
+    "snippet": "router.get(\"/doctors/:id\", admin.getDoctorById);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/doctors",
+    "fullPath": "/api/admin/doctors",
+    "handlerLine": 75,
+    "snippet": "router.post(\"/doctors\", authorize(\"super_admin\"), admin.createDoctor);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PUT",
+    "subpath": "/doctors/:id",
+    "fullPath": "/api/admin/doctors/:id",
+    "handlerLine": 76,
+    "snippet": "router.put(\"/doctors/:id\", authorize(\"super_admin\"), admin.updateDoctor);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PATCH",
+    "subpath": "/doctors/:id/toggle-status",
+    "fullPath": "/api/admin/doctors/:id/toggle-status",
+    "handlerLine": 77,
+    "snippet": "router.patch(\"/doctors/:id/toggle-status\", authorize(\"super_admin\"), admin.toggleDoctorStatus);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/hospitals",
+    "fullPath": "/api/admin/hospitals",
+    "handlerLine": 80,
+    "snippet": "router.get(\"/hospitals\", admin.getHospitals);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/hospitals/:id",
+    "fullPath": "/api/admin/hospitals/:id",
+    "handlerLine": 81,
+    "snippet": "router.get(\"/hospitals/:id\", admin.getHospitalById);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/hospitals",
+    "fullPath": "/api/admin/hospitals",
+    "handlerLine": 82,
+    "snippet": "router.post(\"/hospitals\", authorize(\"super_admin\"), admin.createHospital);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PUT",
+    "subpath": "/hospitals/:id",
+    "fullPath": "/api/admin/hospitals/:id",
+    "handlerLine": 83,
+    "snippet": "router.put(\"/hospitals/:id\", authorize(\"super_admin\"), admin.updateHospital);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/pharmacies",
+    "fullPath": "/api/admin/pharmacies",
+    "handlerLine": 86,
+    "snippet": "router.get(\"/pharmacies\", admin.getPharmacies);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/pharmacies/:id",
+    "fullPath": "/api/admin/pharmacies/:id",
+    "handlerLine": 87,
+    "snippet": "router.get(\"/pharmacies/:id\", admin.getPharmacyById);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/pharmacies",
+    "fullPath": "/api/admin/pharmacies",
+    "handlerLine": 88,
+    "snippet": "router.post(\"/pharmacies\", authorize(\"super_admin\"), admin.createPharmacy);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PUT",
+    "subpath": "/pharmacies/:id",
+    "fullPath": "/api/admin/pharmacies/:id",
+    "handlerLine": 89,
+    "snippet": "router.put(\"/pharmacies/:id\", authorize(\"super_admin\"), admin.updatePharmacy);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/medicines",
+    "fullPath": "/api/admin/medicines",
+    "handlerLine": 92,
+    "snippet": "router.get(\"/medicines\", admin.getMedicines);"
+  },
+  {
+    "file": "admin.js",
+    "method": "POST",
+    "subpath": "/medicines",
+    "fullPath": "/api/admin/medicines",
+    "handlerLine": 93,
+    "snippet": "router.post(\"/medicines\", authorize(\"super_admin\"), admin.createMedicine);"
+  },
+  {
+    "file": "admin.js",
+    "method": "PUT",
+    "subpath": "/medicines/:id",
+    "fullPath": "/api/admin/medicines/:id",
+    "handlerLine": 94,
+    "snippet": "router.put(\"/medicines/:id\", authorize(\"super_admin\"), admin.updateMedicine);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/appointments",
+    "fullPath": "/api/admin/appointments",
+    "handlerLine": 97,
+    "snippet": "router.get(\"/appointments\", admin.getAppointments);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/appointments/:id",
+    "fullPath": "/api/admin/appointments/:id",
+    "handlerLine": 98,
+    "snippet": "router.get(\"/appointments/:id\", admin.getAppointmentById);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/payments",
+    "fullPath": "/api/admin/payments",
+    "handlerLine": 101,
+    "snippet": "router.get(\"/payments\", admin.getPayments);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/payments/stats",
+    "fullPath": "/api/admin/payments/stats",
+    "handlerLine": 102,
+    "snippet": "router.get(\"/payments/stats\", admin.getPaymentStats);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/payments/:id",
+    "fullPath": "/api/admin/payments/:id",
+    "handlerLine": 103,
+    "snippet": "router.get(\"/payments/:id\", admin.getPaymentById);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/audit-logs",
+    "fullPath": "/api/admin/audit-logs",
+    "handlerLine": 106,
+    "snippet": "router.get(\"/audit-logs\", admin.getAuditLogs);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/notifications",
+    "fullPath": "/api/admin/notifications",
+    "handlerLine": 109,
+    "snippet": "router.get(\"/notifications\", admin.getNotifications);"
+  },
+  {
+    "file": "admin.js",
+    "method": "GET",
+    "subpath": "/otp-logs",
+    "fullPath": "/api/admin/otp-logs",
+    "handlerLine": 110,
+    "snippet": "router.get(\"/otp-logs\", admin.getOtpLogs);"
+  },
+  {
+    "file": "ai.js",
+    "method": "GET",
+    "subpath": "/health",
+    "fullPath": "/api/ai/health",
+    "handlerLine": 30,
+    "snippet": "router.get(\"/health\", (req, res) => {"
+  },
+  {
+    "file": "ai.js",
+    "method": "GET",
+    "subpath": "/n8n/status",
+    "fullPath": "/api/ai/n8n/status",
+    "handlerLine": 45,
+    "snippet": "router.get(\"/n8n/status\", async (req, res) => {"
+  },
+  {
+    "file": "ai.js",
+    "method": "POST",
+    "subpath": "/chat",
+    "fullPath": "/api/ai/chat",
+    "handlerLine": 84,
+    "snippet": "router.post(\"/chat\", optionalAuth, async (req, res, next) => {"
+  },
+  {
+    "file": "ai.js",
+    "method": "POST",
+    "subpath": "/analyze-medicine-image",
+    "fullPath": "/api/ai/analyze-medicine-image",
+    "handlerLine": 130,
+    "snippet": "router.post(\"/analyze-medicine-image\", upload.single(\"image\"), async (req, res, next) => {"
+  },
+  {
+    "file": "ai.js",
+    "method": "GET",
+    "subpath": "/clinical-summary/:appointmentId",
+    "fullPath": "/api/ai/clinical-summary/:appointmentId",
+    "handlerLine": 166,
+    "snippet": "router.get(\"/clinical-summary/:appointmentId\", protect, authorize(\"doctor\", \"specialist_doctor\", \"super_admin\"), async (req, res, next) => {"
+  },
+  {
+    "file": "ai.js",
+    "method": "POST",
+    "subpath": "/suggest-prescription",
+    "fullPath": "/api/ai/suggest-prescription",
+    "handlerLine": 180,
+    "snippet": "router.post(\"/suggest-prescription\", protect, authorize(\"doctor\", \"specialist_doctor\", \"super_admin\"), async (req, res, next) => {"
+  },
+  {
+    "file": "aiAgent.js",
+    "method": "POST",
+    "subpath": "/chat/stream",
+    "fullPath": "/api/aiAgent/chat/stream",
+    "handlerLine": 16,
+    "snippet": "router.post('/chat/stream', async (req, res, next) => {"
+  },
+  {
+    "file": "aiAgent.js",
+    "method": "POST",
+    "subpath": "/tools",
+    "fullPath": "/api/aiAgent/tools",
+    "handlerLine": 33,
+    "snippet": "router.post('/tools', async (req, res, next) => {"
+  },
+  {
+    "file": "aiAgent.js",
+    "method": "POST",
+    "subpath": "/voice/transcribe",
+    "fullPath": "/api/aiAgent/voice/transcribe",
+    "handlerLine": 48,
+    "snippet": "router.post('/voice/transcribe', rateLimit({ ...rateOptions, max: 6 }), voiceUpload.single('audio'), async (req, res, next) => {"
+  },
+  {
+    "file": "aiAgent.js",
+    "method": "PUT",
+    "subpath": "/diagnostic-catalog/:hospitalId",
+    "fullPath": "/api/aiAgent/diagnostic-catalog/:hospitalId",
+    "handlerLine": 61,
+    "snippet": "router.put('/diagnostic-catalog/:hospitalId', protect, authorize('super_admin', 'hospital_admin', 'hospital_management'), async (req, res, next) => {"
+  },
+  {
+    "file": "aiAgent.js",
+    "method": "POST",
+    "subpath": "/prescriptions/upload",
+    "fullPath": "/api/aiAgent/prescriptions/upload",
+    "handlerLine": 70,
+    "snippet": "router.post('/prescriptions/upload', protect, multipart.single('file'), (req, res, next) => { try { res.json(upload(req.file, req.user)); } catch (err) { next(err); } });"
+  },
+  {
+    "file": "ambulance.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/ambulance",
+    "handlerLine": 36,
+    "snippet": "router.get(\"/\", async (req, res) => {"
+  },
+  {
+    "file": "ambulance.js",
+    "method": "GET",
+    "subpath": "/live",
+    "fullPath": "/api/ambulance/live",
+    "handlerLine": 45,
+    "snippet": "router.get(\"/live\", optionalAuth, getLiveAmbulances);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "POST",
+    "subpath": "/request-email-otp",
+    "fullPath": "/api/appointments/request-email-otp",
+    "handlerLine": 17,
+    "snippet": "router.post(\"/request-email-otp\", requestBookingEmailOtp);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "POST",
+    "subpath": "/confirm-with-email-otp",
+    "fullPath": "/api/appointments/confirm-with-email-otp",
+    "handlerLine": 18,
+    "snippet": "router.post(\"/confirm-with-email-otp\", optionalAuth, confirmBookingWithEmailOtp);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "GET",
+    "subpath": "/:id/pdf",
+    "fullPath": "/api/appointments/:id/pdf",
+    "handlerLine": 19,
+    "snippet": "router.get(\"/:id/pdf\", optionalAuth, getAppointmentPdf);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/appointments",
+    "handlerLine": 24,
+    "snippet": "router.get(\"/\",                     getMyAppointments);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "GET",
+    "subpath": "/my",
+    "fullPath": "/api/appointments/my",
+    "handlerLine": 25,
+    "snippet": "router.get(\"/my\",                   getMyAppointments);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "POST",
+    "subpath": "/",
+    "fullPath": "/api/appointments",
+    "handlerLine": 26,
+    "snippet": "router.post(\"/\",                    createAppointment);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/appointments/:id",
+    "handlerLine": 27,
+    "snippet": "router.get(\"/:id\",                  getAppointment);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "PATCH",
+    "subpath": "/:id/status",
+    "fullPath": "/api/appointments/:id/status",
+    "handlerLine": 28,
+    "snippet": "router.patch(\"/:id/status\",         updateAppointmentStatus);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "POST",
+    "subpath": "/:id/resend-email",
+    "fullPath": "/api/appointments/:id/resend-email",
+    "handlerLine": 29,
+    "snippet": "router.post(\"/:id/resend-email\",    resendConfirmationEmail);"
+  },
+  {
+    "file": "appointments.js",
+    "method": "POST",
+    "subpath": "/:id/cancel",
+    "fullPath": "/api/appointments/:id/cancel",
+    "handlerLine": 30,
+    "snippet": "router.post(\"/:id/cancel\",          cancelAppointment);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/send-otp",
+    "fullPath": "/api/auth/send-otp",
+    "handlerLine": 25,
+    "snippet": "router.post(\"/send-otp\",   authLimiter, sendOtp);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/verify-otp",
+    "fullPath": "/api/auth/verify-otp",
+    "handlerLine": 26,
+    "snippet": "router.post(\"/verify-otp\", authLimiter, verifyOtp);"
+  },
+  {
+    "file": "auth.js",
+    "method": "GET",
+    "subpath": "/profile",
+    "fullPath": "/api/auth/profile",
+    "handlerLine": 29,
+    "snippet": "router.get(\"/profile\",  protect, getProfile);"
+  },
+  {
+    "file": "auth.js",
+    "method": "PUT",
+    "subpath": "/profile",
+    "fullPath": "/api/auth/profile",
+    "handlerLine": 30,
+    "snippet": "router.put(\"/profile\",  protect, updateProfile);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/patient/request-otp",
+    "fullPath": "/api/auth/patient/request-otp",
+    "handlerLine": 33,
+    "snippet": "router.post(\"/patient/request-otp\", authLimiter, requestPatientOtp);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/patient/verify-otp",
+    "fullPath": "/api/auth/patient/verify-otp",
+    "handlerLine": 34,
+    "snippet": "router.post(\"/patient/verify-otp\",  authLimiter, verifyPatientOtp);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/patient/resend-otp",
+    "fullPath": "/api/auth/patient/resend-otp",
+    "handlerLine": 35,
+    "snippet": "router.post(\"/patient/resend-otp\",  authLimiter, resendPatientOtp);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/verify-patient-checkout",
+    "fullPath": "/api/auth/verify-patient-checkout",
+    "handlerLine": 36,
+    "snippet": "router.post(\"/verify-patient-checkout\", authLimiter, verifyPatientCheckout);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/register",
+    "fullPath": "/api/auth/register",
+    "handlerLine": 39,
+    "snippet": "router.post(\"/register\", authLimiter, register);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/login",
+    "fullPath": "/api/auth/login",
+    "handlerLine": 40,
+    "snippet": "router.post(\"/login\",    authLimiter, login);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/logout",
+    "fullPath": "/api/auth/logout",
+    "handlerLine": 41,
+    "snippet": "router.post(\"/logout\",   protect, logout);"
+  },
+  {
+    "file": "auth.js",
+    "method": "GET",
+    "subpath": "/me",
+    "fullPath": "/api/auth/me",
+    "handlerLine": 42,
+    "snippet": "router.get(\"/me\",        protect, getMe);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/forgot-password",
+    "fullPath": "/api/auth/forgot-password",
+    "handlerLine": 45,
+    "snippet": "router.post(\"/forgot-password\",    authLimiter, forgotPassword);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/verify-forgot-otp",
+    "fullPath": "/api/auth/verify-forgot-otp",
+    "handlerLine": 46,
+    "snippet": "router.post(\"/verify-forgot-otp\",  authLimiter, verifyForgotOtp);"
+  },
+  {
+    "file": "auth.js",
+    "method": "POST",
+    "subpath": "/reset-password",
+    "fullPath": "/api/auth/reset-password",
+    "handlerLine": 47,
+    "snippet": "router.post(\"/reset-password\",     authLimiter, resetPassword);"
+  },
+  {
+    "file": "auth.js",
+    "method": "PUT",
+    "subpath": "/change-password",
+    "fullPath": "/api/auth/change-password",
+    "handlerLine": 50,
+    "snippet": "router.put(\"/change-password\", protect, changePassword);"
+  },
+  {
+    "file": "auth.js",
+    "method": "GET",
+    "subpath": "/seed-demo-users",
+    "fullPath": "/api/auth/seed-demo-users",
+    "handlerLine": 53,
+    "snippet": "router.get(\"/seed-demo-users\", async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "GET",
+    "subpath": "/organizations",
+    "fullPath": "/api/bloodBank/organizations",
+    "handlerLine": 344,
+    "snippet": "router.get('/organizations', async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "GET",
+    "subpath": "/organizations/:id",
+    "fullPath": "/api/bloodBank/organizations/:id",
+    "handlerLine": 435,
+    "snippet": "router.get('/organizations/:id', async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "GET",
+    "subpath": "/inventory/search",
+    "fullPath": "/api/bloodBank/inventory/search",
+    "handlerLine": 470,
+    "snippet": "router.get('/inventory/search', async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "GET",
+    "subpath": "/inventory/stats",
+    "fullPath": "/api/bloodBank/inventory/stats",
+    "handlerLine": 602,
+    "snippet": "router.get('/inventory/stats', async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "POST",
+    "subpath": "/requests",
+    "fullPath": "/api/bloodBank/requests",
+    "handlerLine": 729,
+    "snippet": "router.post('/requests', optionalAuth, async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "GET",
+    "subpath": "/requests/track/:trackingCode",
+    "fullPath": "/api/bloodBank/requests/track/:trackingCode",
+    "handlerLine": 830,
+    "snippet": "router.get('/requests/track/:trackingCode', async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "POST",
+    "subpath": "/donors/register",
+    "fullPath": "/api/bloodBank/donors/register",
+    "handlerLine": 892,
+    "snippet": "router.post('/donors/register', optionalAuth, async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "GET",
+    "subpath": "/donors/search",
+    "fullPath": "/api/bloodBank/donors/search",
+    "handlerLine": 989,
+    "snippet": "router.get('/donors/search', async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "POST",
+    "subpath": "/volunteers/register",
+    "fullPath": "/api/bloodBank/volunteers/register",
+    "handlerLine": 1028,
+    "snippet": "router.post('/volunteers/register', optionalAuth, async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "POST",
+    "subpath": "/home-collection",
+    "fullPath": "/api/bloodBank/home-collection",
+    "handlerLine": 1084,
+    "snippet": "router.post('/home-collection', optionalAuth, async (req, res) => {"
+  },
+  {
+    "file": "bloodBank.js",
+    "method": "PATCH",
+    "subpath": "/inventory/update",
+    "fullPath": "/api/bloodBank/inventory/update",
+    "handlerLine": 1165,
+    "snippet": "router.patch('/inventory/update', async (req, res) => {"
+  },
+  {
+    "file": "catalogAdmin.js",
+    "method": "GET",
+    "subpath": "/sources",
+    "fullPath": "/api/catalogAdmin/sources",
+    "handlerLine": 11,
+    "snippet": "router.get(\"/sources\", c.sources);"
+  },
+  {
+    "file": "catalogAdmin.js",
+    "method": "GET",
+    "subpath": "/jobs",
+    "fullPath": "/api/catalogAdmin/jobs",
+    "handlerLine": 12,
+    "snippet": "router.get(\"/jobs\", c.jobs);"
+  },
+  {
+    "file": "catalogAdmin.js",
+    "method": "GET",
+    "subpath": "/ingestion/jobs",
+    "fullPath": "/api/catalogAdmin/ingestion/jobs",
+    "handlerLine": 13,
+    "snippet": "router.get(\"/ingestion/jobs\", authorize(\"super_admin\"), c.ingestionJobs);"
+  },
+  {
+    "file": "catalogAdmin.js",
+    "method": "GET",
+    "subpath": "/ingestion/report",
+    "fullPath": "/api/catalogAdmin/ingestion/report",
+    "handlerLine": 14,
+    "snippet": "router.get(\"/ingestion/report\", authorize(\"super_admin\"), c.ingestionReport);"
+  },
+  {
+    "file": "catalogAdmin.js",
+    "method": "POST",
+    "subpath": "/jobs/:jobId/run",
+    "fullPath": "/api/catalogAdmin/jobs/:jobId/run",
+    "handlerLine": 42,
+    "snippet": "router.post(\"/jobs/:jobId/run\", authorize(\"super_admin\"), c.run);"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/normalize-symptoms",
+    "fullPath": "/api/clinical/normalize-symptoms",
+    "handlerLine": 18,
+    "snippet": "router.post(\"/normalize-symptoms\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/analyze-symptoms",
+    "fullPath": "/api/clinical/analyze-symptoms",
+    "handlerLine": 31,
+    "snippet": "router.post(\"/analyze-symptoms\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "GET",
+    "subpath": "/guidelines/:conditionName",
+    "fullPath": "/api/clinical/guidelines/:conditionName",
+    "handlerLine": 47,
+    "snippet": "router.get(\"/guidelines/:conditionName\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "GET",
+    "subpath": "/generics/:genericName/brands",
+    "fullPath": "/api/clinical/generics/:genericName/brands",
+    "handlerLine": 60,
+    "snippet": "router.get(\"/generics/:genericName/brands\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/safety-check",
+    "fullPath": "/api/clinical/safety-check",
+    "handlerLine": 78,
+    "snippet": "router.post(\"/safety-check\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/ckd-screening",
+    "fullPath": "/api/clinical/ckd-screening",
+    "handlerLine": 100,
+    "snippet": "router.post(\"/ckd-screening\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/deterioration-risk",
+    "fullPath": "/api/clinical/deterioration-risk",
+    "handlerLine": 124,
+    "snippet": "router.post(\"/deterioration-risk\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/ecg-analysis",
+    "fullPath": "/api/clinical/ecg-analysis",
+    "handlerLine": 136,
+    "snippet": "router.post(\"/ecg-analysis\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/hospital-forecast",
+    "fullPath": "/api/clinical/hospital-forecast",
+    "handlerLine": 148,
+    "snippet": "router.post(\"/hospital-forecast\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/pharmacy-demand-forecast",
+    "fullPath": "/api/clinical/pharmacy-demand-forecast",
+    "handlerLine": 160,
+    "snippet": "router.post(\"/pharmacy-demand-forecast\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "GET",
+    "subpath": "/patient-context/:appointmentId",
+    "fullPath": "/api/clinical/patient-context/:appointmentId",
+    "handlerLine": 175,
+    "snippet": "router.get(\"/patient-context/:appointmentId\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "GET",
+    "subpath": "/draft/:appointmentId",
+    "fullPath": "/api/clinical/draft/:appointmentId",
+    "handlerLine": 246,
+    "snippet": "router.get(\"/draft/:appointmentId\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/draft",
+    "fullPath": "/api/clinical/draft",
+    "handlerLine": 263,
+    "snippet": "router.post(\"/draft\", async (req, res, next) => {"
+  },
+  {
+    "file": "clinical.js",
+    "method": "POST",
+    "subpath": "/sign-prescription",
+    "fullPath": "/api/clinical/sign-prescription",
+    "handlerLine": 341,
+    "snippet": "router.post(\"/sign-prescription\", async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/meta/stats",
+    "fullPath": "/api/doctors/meta/stats",
+    "handlerLine": 21,
+    "snippet": "router.get(\"/meta/stats\", async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/meta/workplaces",
+    "fullPath": "/api/doctors/meta/workplaces",
+    "handlerLine": 137,
+    "snippet": "router.get(\"/meta/workplaces\", async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/meta/chambers",
+    "fullPath": "/api/doctors/meta/chambers",
+    "handlerLine": 159,
+    "snippet": "router.get(\"/meta/chambers\", async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/meta",
+    "fullPath": "/api/doctors/meta",
+    "handlerLine": 183,
+    "snippet": "router.get(\"/meta\", async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/me",
+    "fullPath": "/api/doctors/me",
+    "handlerLine": 340,
+    "snippet": "router.get(\"/me\", protect, async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "PUT",
+    "subpath": "/me",
+    "fullPath": "/api/doctors/me",
+    "handlerLine": 354,
+    "snippet": "router.put(\"/me\", protect, async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/me/patients",
+    "fullPath": "/api/doctors/me/patients",
+    "handlerLine": 405,
+    "snippet": "router.get(\"/me/patients\", protect, async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/me/schedule",
+    "fullPath": "/api/doctors/me/schedule",
+    "handlerLine": 460,
+    "snippet": "router.get(\"/me/schedule\", protect, async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "POST",
+    "subpath": "/me/schedule/slot-toggle",
+    "fullPath": "/api/doctors/me/schedule/slot-toggle",
+    "handlerLine": 501,
+    "snippet": "router.post(\"/me/schedule/slot-toggle\", protect, async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/me/stats",
+    "fullPath": "/api/doctors/me/stats",
+    "handlerLine": 556,
+    "snippet": "router.get(\"/me/stats\", protect, async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/doctors",
+    "handlerLine": 611,
+    "snippet": "router.get(\"/\", async (req, res, next) => {"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/:id/branches",
+    "fullPath": "/api/doctors/:id/branches",
+    "handlerLine": 749,
+    "snippet": "router.get(\"/:id/branches\", getDoctorBranches);"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/:id/branches/:branchId/schedules",
+    "fullPath": "/api/doctors/:id/branches/:branchId/schedules",
+    "handlerLine": 750,
+    "snippet": "router.get(\"/:id/branches/:branchId/schedules\", getBranchSchedules);"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/:id/branches/:branchId/slots",
+    "fullPath": "/api/doctors/:id/branches/:branchId/slots",
+    "handlerLine": 751,
+    "snippet": "router.get(\"/:id/branches/:branchId/slots\", getAvailableSlots);"
+  },
+  {
+    "file": "doctors.js",
+    "method": "GET",
+    "subpath": "/:slug",
+    "fullPath": "/api/doctors/:slug",
+    "handlerLine": 759,
+    "snippet": "router.get(\"/:slug\", async (req, res, next) => {"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/pass/landing",
+    "fullPath": "/api/health/pass/landing",
+    "handlerLine": 26,
+    "snippet": "router.post(\"/pass/landing\", publicLimit, optionalAuth, c.landing);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/pass/emergency",
+    "fullPath": "/api/health/pass/emergency",
+    "handlerLine": 27,
+    "snippet": "router.post(\"/pass/emergency\", publicLimit, c.emergencyView);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/pass/read",
+    "fullPath": "/api/health/pass/read",
+    "handlerLine": 35,
+    "snippet": "router.post(\"/pass/read\", publicLimit, protect, c.readShare);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/pass/files/:recordId",
+    "fullPath": "/api/health/pass/files/:recordId",
+    "handlerLine": 36,
+    "snippet": "router.post(\"/pass/files/:recordId\", publicLimit, protect, c.sharedDownload);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/vehicle-documents",
+    "fullPath": "/api/health/vehicle-documents",
+    "handlerLine": 49,
+    "snippet": "router.get(\"/vehicle-documents\", protect, authorize(\"ambulance_op\"), c.records);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/passport",
+    "fullPath": "/api/health/passport",
+    "handlerLine": 71,
+    "snippet": "router.get(\"/passport\", c.passport);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/passport/regenerate-qr",
+    "fullPath": "/api/health/passport/regenerate-qr",
+    "handlerLine": 72,
+    "snippet": "router.post(\"/passport/regenerate-qr\", c.regenerateQR);"
+  },
+  {
+    "file": "health.js",
+    "method": "PATCH",
+    "subpath": "/passport/emergency-toggle",
+    "fullPath": "/api/health/passport/emergency-toggle",
+    "handlerLine": 73,
+    "snippet": "router.patch(\"/passport/emergency-toggle\", c.toggleEmergency);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/timeline",
+    "fullPath": "/api/health/timeline",
+    "handlerLine": 74,
+    "snippet": "router.get(\"/timeline\", c.timeline);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/records/:recordId/ocr",
+    "fullPath": "/api/health/records/:recordId/ocr",
+    "handlerLine": 75,
+    "snippet": "router.post(\"/records/:recordId/ocr\", c.ocrExtract);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/profile",
+    "fullPath": "/api/health/profile",
+    "handlerLine": 76,
+    "snippet": "router.get(\"/profile\", c.profile);"
+  },
+  {
+    "file": "health.js",
+    "method": "PATCH",
+    "subpath": "/profile",
+    "fullPath": "/api/health/profile",
+    "handlerLine": 77,
+    "snippet": "router.patch(\"/profile\", c.updateProfile);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/records",
+    "fullPath": "/api/health/records",
+    "handlerLine": 78,
+    "snippet": "router.get(\"/records\", c.records);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/records",
+    "fullPath": "/api/health/records",
+    "handlerLine": 79,
+    "snippet": "router.post(\"/records\", uploadLimit, upload.single(\"file\"), c.createRecord);"
+  },
+  {
+    "file": "health.js",
+    "method": "DELETE",
+    "subpath": "/records/:recordId",
+    "fullPath": "/api/health/records/:recordId",
+    "handlerLine": 80,
+    "snippet": "router.delete(\"/records/:recordId\", c.deleteRecord);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/records/:recordId/file",
+    "fullPath": "/api/health/records/:recordId/file",
+    "handlerLine": 81,
+    "snippet": "router.get(\"/records/:recordId/file\", c.download);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/measurements",
+    "fullPath": "/api/health/measurements",
+    "handlerLine": 82,
+    "snippet": "router.get(\"/measurements\", c.measurements);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/measurements",
+    "fullPath": "/api/health/measurements",
+    "handlerLine": 83,
+    "snippet": "router.post(\"/measurements\", uploadLimit, c.addMeasurement);"
+  },
+  {
+    "file": "health.js",
+    "method": "DELETE",
+    "subpath": "/measurements/:id",
+    "fullPath": "/api/health/measurements/:id",
+    "handlerLine": 84,
+    "snippet": "router.delete(\"/measurements/:id\", c.deleteMeasurement);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/shares",
+    "fullPath": "/api/health/shares",
+    "handlerLine": 85,
+    "snippet": "router.get(\"/shares\", c.shares);"
+  },
+  {
+    "file": "health.js",
+    "method": "POST",
+    "subpath": "/shares",
+    "fullPath": "/api/health/shares",
+    "handlerLine": 86,
+    "snippet": "router.post(\"/shares\", uploadLimit, c.createShare);"
+  },
+  {
+    "file": "health.js",
+    "method": "DELETE",
+    "subpath": "/shares/:shareId",
+    "fullPath": "/api/health/shares/:shareId",
+    "handlerLine": 87,
+    "snippet": "router.delete(\"/shares/:shareId\", c.revoke);"
+  },
+  {
+    "file": "health.js",
+    "method": "GET",
+    "subpath": "/access-logs",
+    "fullPath": "/api/health/access-logs",
+    "handlerLine": 88,
+    "snippet": "router.get(\"/access-logs\", c.accessLogs);"
+  },
+  {
+    "file": "health.js",
+    "method": "PATCH",
+    "subpath": "/requests/:requestId",
+    "fullPath": "/api/health/requests/:requestId",
+    "handlerLine": 89,
+    "snippet": "router.patch(\"/requests/:requestId\", c.resolveRequest);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/tests/catalog",
+    "fullPath": "/api/hospitals/tests/catalog",
+    "handlerLine": 16,
+    "snippet": "router.get(\"/tests/catalog\", getDiagnosticTestCatalog);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/categories",
+    "fullPath": "/api/hospitals/categories",
+    "handlerLine": 17,
+    "snippet": "router.get(\"/categories\",    getDiagnosticCategories);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/hospitals",
+    "handlerLine": 18,
+    "snippet": "router.get(\"/\",              getHospitals);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/departments",
+    "fullPath": "/api/hospitals/departments",
+    "handlerLine": 19,
+    "snippet": "router.get(\"/departments\",   getDepartments);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/hospitals/:id",
+    "handlerLine": 20,
+    "snippet": "router.get(\"/:id\",           getHospitalById);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/:hospitalId/resources",
+    "fullPath": "/api/hospitals/:hospitalId/resources",
+    "handlerLine": 21,
+    "snippet": "router.get(\"/:hospitalId/resources\", getHospitalResources);"
+  },
+  {
+    "file": "hospitals.js",
+    "method": "GET",
+    "subpath": "/:hospitalId/resources/availability",
+    "fullPath": "/api/hospitals/:hospitalId/resources/availability",
+    "handlerLine": 22,
+    "snippet": "router.get(\"/:hospitalId/resources/availability\", getHospitalResources);"
+  },
+  {
+    "file": "medicineReminders.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/medicineReminders",
+    "handlerLine": 14,
+    "snippet": "router.get('/', async (req, res, next) => {"
+  },
+  {
+    "file": "medicineReminders.js",
+    "method": "POST",
+    "subpath": "/",
+    "fullPath": "/api/medicineReminders",
+    "handlerLine": 49,
+    "snippet": "router.post('/', async (req, res, next) => {"
+  },
+  {
+    "file": "medicineReminders.js",
+    "method": "PATCH",
+    "subpath": "/:id",
+    "fullPath": "/api/medicineReminders/:id",
+    "handlerLine": 110,
+    "snippet": "router.patch('/:id', async (req, res, next) => {"
+  },
+  {
+    "file": "medicineReminders.js",
+    "method": "DELETE",
+    "subpath": "/:id",
+    "fullPath": "/api/medicineReminders/:id",
+    "handlerLine": 156,
+    "snippet": "router.delete('/:id', async (req, res, next) => {"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/storage/*",
+    "fullPath": "/api/medicines/storage/*",
+    "handlerLine": 21,
+    "snippet": "router.get(\"/storage/*\", serveMedicineImage);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/images/:categorySlug/:medicineSlug/:filename",
+    "fullPath": "/api/medicines/images/:categorySlug/:medicineSlug/:filename",
+    "handlerLine": 22,
+    "snippet": "router.get(\"/images/:categorySlug/:medicineSlug/:filename\", serveMedicineImage);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "POST",
+    "subpath": "/prescription/upload-scan",
+    "fullPath": "/api/medicines/prescription/upload-scan",
+    "handlerLine": 25,
+    "snippet": "router.post(\"/prescription/upload-scan\", optionalAuth, upload.single(\"prescription\"), uploadAndAnalyzePrescription);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "POST",
+    "subpath": "/prescription/rematch",
+    "fullPath": "/api/medicines/prescription/rematch",
+    "handlerLine": 26,
+    "snippet": "router.post(\"/prescription/rematch\", optionalAuth, rematchMedicines);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "POST",
+    "subpath": "/safety-check",
+    "fullPath": "/api/medicines/safety-check",
+    "handlerLine": 29,
+    "snippet": "router.post(\"/safety-check\", checkMedicineSafety);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/medicines",
+    "handlerLine": 30,
+    "snippet": "router.get(\"/\", getMedicines);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/search",
+    "fullPath": "/api/medicines/search",
+    "handlerLine": 31,
+    "snippet": "router.get('/search', getMedicines);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/medicines/:id",
+    "handlerLine": 33,
+    "snippet": "router.get(\"/:id\", getMedicineById);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/:id/alternatives",
+    "fullPath": "/api/medicines/:id/alternatives",
+    "handlerLine": 34,
+    "snippet": "router.get('/:id/alternatives', getAlternatives);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "GET",
+    "subpath": "/:id/clinical-alternatives",
+    "fullPath": "/api/medicines/:id/clinical-alternatives",
+    "handlerLine": 35,
+    "snippet": "router.get('/:id/clinical-alternatives', getClinicalAlternatives);"
+  },
+  {
+    "file": "medicines.js",
+    "method": "POST",
+    "subpath": "/",
+    "fullPath": "/api/medicines",
+    "handlerLine": 38,
+    "snippet": "router.post(\"/\", protect, authorize(\"super_admin\"), createMedicine);"
+  },
+  {
+    "file": "notifications.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/notifications",
+    "handlerLine": 12,
+    "snippet": "router.get(\"/\",            getMyNotifications);"
+  },
+  {
+    "file": "notifications.js",
+    "method": "PATCH",
+    "subpath": "/read-all",
+    "fullPath": "/api/notifications/read-all",
+    "handlerLine": 13,
+    "snippet": "router.patch(\"/read-all\",  markAllAsRead);"
+  },
+  {
+    "file": "notifications.js",
+    "method": "PATCH",
+    "subpath": "/:id/read",
+    "fullPath": "/api/notifications/:id/read",
+    "handlerLine": 14,
+    "snippet": "router.patch(\"/:id/read\",  markAsRead);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/sslcommerz/ipn",
+    "fullPath": "/api/payments/sslcommerz/ipn",
+    "handlerLine": 21,
+    "snippet": "router.post(\"/sslcommerz/ipn\",     handleSslCommerzIpn);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/sslcommerz/success",
+    "fullPath": "/api/payments/sslcommerz/success",
+    "handlerLine": 22,
+    "snippet": "router.post(\"/sslcommerz/success\", handleSslCommerzSuccess);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/sslcommerz/fail",
+    "fullPath": "/api/payments/sslcommerz/fail",
+    "handlerLine": 23,
+    "snippet": "router.post(\"/sslcommerz/fail\",    handleSslCommerzFail);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/sslcommerz/cancel",
+    "fullPath": "/api/payments/sslcommerz/cancel",
+    "handlerLine": 24,
+    "snippet": "router.post(\"/sslcommerz/cancel\",  handleSslCommerzCancel);"
+  },
+  {
+    "file": "payments.js",
+    "method": "GET",
+    "subpath": "/sslcommerz/sandbox-checkout",
+    "fullPath": "/api/payments/sslcommerz/sandbox-checkout",
+    "handlerLine": 25,
+    "snippet": "router.get(\"/sslcommerz/sandbox-checkout\", renderSandboxCheckout);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/webhook",
+    "fullPath": "/api/payments/webhook",
+    "handlerLine": 28,
+    "snippet": "router.post(\"/webhook\", handleWebhook);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/sslcommerz/initiate",
+    "fullPath": "/api/payments/sslcommerz/initiate",
+    "handlerLine": 34,
+    "snippet": "router.post(\"/sslcommerz/initiate\", paymentLimiter, initiateSslCommerzPayment);"
+  },
+  {
+    "file": "payments.js",
+    "method": "POST",
+    "subpath": "/create",
+    "fullPath": "/api/payments/create",
+    "handlerLine": 37,
+    "snippet": "router.post(\"/create\", paymentLimiter, createPayment);"
+  },
+  {
+    "file": "payments.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/payments/:id",
+    "handlerLine": 38,
+    "snippet": "router.get(\"/:id\", getPayment);"
+  },
+  {
+    "file": "payments.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/payments",
+    "handlerLine": 41,
+    "snippet": "router.get(\"/\", authorize(\"super_admin\", \"compliance_auditor\"), getAllTransactions);"
+  },
+  {
+    "file": "payments.js",
+    "method": "PATCH",
+    "subpath": "/:id/transition",
+    "fullPath": "/api/payments/:id/transition",
+    "handlerLine": 42,
+    "snippet": "router.patch(\"/:id/transition\", authorize(\"super_admin\"), adminSession, passwordChanged, paymentLimiter, reauthenticate, transitionPaymentStatus);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/pharmacies",
+    "handlerLine": 32,
+    "snippet": "router.get(\"/\", getPharmacies);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/areas",
+    "fullPath": "/api/pharmacies/areas",
+    "handlerLine": 33,
+    "snippet": "router.get(\"/areas\", getPharmacyAreas);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/availability/by-prescription/:id",
+    "fullPath": "/api/pharmacies/availability/by-prescription/:id",
+    "handlerLine": 34,
+    "snippet": "router.get(\"/availability/by-prescription/:id\", protect, checkPrescriptionAvailability);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/admin/directory-report",
+    "fullPath": "/api/pharmacies/admin/directory-report",
+    "handlerLine": 37,
+    "snippet": "router.get(\"/admin/directory-report\", protect, authorize(\"super_admin\"), getDirectoryReport);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/my-pharmacy",
+    "fullPath": "/api/pharmacies/my-pharmacy",
+    "handlerLine": 38,
+    "snippet": "router.get(\"/my-pharmacy\",  protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), getMyPharmacy);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/analytics",
+    "fullPath": "/api/pharmacies/analytics",
+    "handlerLine": 39,
+    "snippet": "router.get(\"/analytics\",    protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), getPharmacyAnalytics);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/export",
+    "fullPath": "/api/pharmacies/export",
+    "handlerLine": 40,
+    "snippet": "router.get(\"/export\",       protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), exportExcel);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/import/preview",
+    "fullPath": "/api/pharmacies/import/preview",
+    "handlerLine": 43,
+    "snippet": "router.post(\"/import/preview\", protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), upload.single(\"file\"), importExcelPreview);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/import/confirm",
+    "fullPath": "/api/pharmacies/import/confirm",
+    "handlerLine": 44,
+    "snippet": "router.post(\"/import/confirm\", protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), confirmExcelImport);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/import",
+    "fullPath": "/api/pharmacies/import",
+    "handlerLine": 45,
+    "snippet": "router.post(\"/import\",         protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), upload.single(\"file\"), importExcelPreview);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/inventory/bulk-update",
+    "fullPath": "/api/pharmacies/inventory/bulk-update",
+    "handlerLine": 48,
+    "snippet": "router.post(\"/inventory/bulk-update\", protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), bulkUpdateStock);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/pharmacies/:id",
+    "handlerLine": 51,
+    "snippet": "router.get(\"/:id\", getPharmacyById);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/:id/inventory",
+    "fullPath": "/api/pharmacies/:id/inventory",
+    "handlerLine": 52,
+    "snippet": "router.get(\"/:id/inventory\", getPharmacyInventory);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "GET",
+    "subpath": "/:id/reviews",
+    "fullPath": "/api/pharmacies/:id/reviews",
+    "handlerLine": 53,
+    "snippet": "router.get(\"/:id/reviews\", getPharmacyReviews);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/:id/reviews",
+    "fullPath": "/api/pharmacies/:id/reviews",
+    "handlerLine": 54,
+    "snippet": "router.post(\"/:id/reviews\", protect, createPharmacyReview);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/",
+    "fullPath": "/api/pharmacies",
+    "handlerLine": 56,
+    "snippet": "router.post(\"/\",            protect, authorize(\"pharmacy_owner\", \"super_admin\"), createPharmacy);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "PATCH",
+    "subpath": "/:id",
+    "fullPath": "/api/pharmacies/:id",
+    "handlerLine": 57,
+    "snippet": "router.patch(\"/:id\",        protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), ownPharmacyOnly, updatePharmacy);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "PUT",
+    "subpath": "/:id",
+    "fullPath": "/api/pharmacies/:id",
+    "handlerLine": 58,
+    "snippet": "router.put(\"/:id\",          protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), ownPharmacyOnly, updatePharmacy);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "POST",
+    "subpath": "/:id/inventory",
+    "fullPath": "/api/pharmacies/:id/inventory",
+    "handlerLine": 59,
+    "snippet": "router.post(\"/:id/inventory\", protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), ownPharmacyOnly, addInventoryItem);"
+  },
+  {
+    "file": "pharmacies.js",
+    "method": "DELETE",
+    "subpath": "/:id/inventory/:itemId",
+    "fullPath": "/api/pharmacies/:id/inventory/:itemId",
+    "handlerLine": 60,
+    "snippet": "router.delete(\"/:id/inventory/:itemId\", protect, authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), ownPharmacyOnly, deleteInventoryItem);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "POST",
+    "subpath": "/",
+    "fullPath": "/api/pharmacyOrders",
+    "handlerLine": 17,
+    "snippet": "router.post(\"/\", createOrder);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "GET",
+    "subpath": "/my-orders",
+    "fullPath": "/api/pharmacyOrders/my-orders",
+    "handlerLine": 18,
+    "snippet": "router.get(\"/my-orders\", getMyOrders);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "GET",
+    "subpath": "/pharmacy/:pharmacyId",
+    "fullPath": "/api/pharmacyOrders/pharmacy/:pharmacyId",
+    "handlerLine": 21,
+    "snippet": "router.get(\"/pharmacy/:pharmacyId\", authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), getPharmacyOrders);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "PATCH",
+    "subpath": "/:id/status",
+    "fullPath": "/api/pharmacyOrders/:id/status",
+    "handlerLine": 22,
+    "snippet": "router.patch(\"/:id/status\", authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), updateOrderStatus);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "PATCH",
+    "subpath": "/:id/verify-prescription",
+    "fullPath": "/api/pharmacyOrders/:id/verify-prescription",
+    "handlerLine": 23,
+    "snippet": "router.patch(\"/:id/verify-prescription\", authorize(\"pharmacy_owner\", \"pharmacist\", \"super_admin\"), verifyPrescription);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/pharmacyOrders/:id",
+    "handlerLine": 26,
+    "snippet": "router.get(\"/:id\", getOrderById);"
+  },
+  {
+    "file": "pharmacyOrders.js",
+    "method": "PATCH",
+    "subpath": "/:id/cancel",
+    "fullPath": "/api/pharmacyOrders/:id/cancel",
+    "handlerLine": 27,
+    "snippet": "router.patch(\"/:id/cancel\", cancelOrder);"
+  },
+  {
+    "file": "portal.js",
+    "method": "GET",
+    "subpath": "/account",
+    "fullPath": "/api/portal/account",
+    "handlerLine": 13,
+    "snippet": "router.get(\"/account\", c.account);"
+  },
+  {
+    "file": "portal.js",
+    "method": "PATCH",
+    "subpath": "/account",
+    "fullPath": "/api/portal/account",
+    "handlerLine": 14,
+    "snippet": "router.patch(\"/account\", c.updateAccount);"
+  },
+  {
+    "file": "portal.js",
+    "method": "GET",
+    "subpath": "/patient/summary",
+    "fullPath": "/api/portal/patient/summary",
+    "handlerLine": 15,
+    "snippet": "router.get(\"/patient/summary\", authorize(\"patient\"), c.patientSummary);"
+  },
+  {
+    "file": "portal.js",
+    "method": "GET",
+    "subpath": "/patient/timeline",
+    "fullPath": "/api/portal/patient/timeline",
+    "handlerLine": 16,
+    "snippet": "router.get(\"/patient/timeline\", authorize(\"patient\"), c.timeline);"
+  },
+  {
+    "file": "portal.js",
+    "method": "GET",
+    "subpath": "/patient/:collection",
+    "fullPath": "/api/portal/patient/:collection",
+    "handlerLine": 17,
+    "snippet": "router.get(\"/patient/:collection\", authorize(\"patient\"), c.patientList);"
+  },
+  {
+    "file": "portal.js",
+    "method": "POST",
+    "subpath": "/patient/trips",
+    "fullPath": "/api/portal/patient/trips",
+    "handlerLine": 18,
+    "snippet": "router.post(\"/patient/trips\", authorize(\"patient\"), c.requestTrip);"
+  },
+  {
+    "file": "portal.js",
+    "method": "PATCH",
+    "subpath": "/trips/:id",
+    "fullPath": "/api/portal/trips/:id",
+    "handlerLine": 19,
+    "snippet": "router.patch(\"/trips/:id\", authorize(\"patient\", \"ambulance_op\"), c.updateTrip);"
+  },
+  {
+    "file": "portal.js",
+    "method": "GET",
+    "subpath": "/ambulance/summary",
+    "fullPath": "/api/portal/ambulance/summary",
+    "handlerLine": 91,
+    "snippet": "router.get(\"/ambulance/summary\", authorize(\"ambulance_op\"), c.ambulanceSummary);"
+  },
+  {
+    "file": "portal.js",
+    "method": "GET",
+    "subpath": "/ambulance/trips",
+    "fullPath": "/api/portal/ambulance/trips",
+    "handlerLine": 92,
+    "snippet": "router.get(\"/ambulance/trips\", authorize(\"ambulance_op\"), c.ambulanceTrips);"
+  },
+  {
+    "file": "portal.js",
+    "method": "PUT",
+    "subpath": "/ambulance/vehicle",
+    "fullPath": "/api/portal/ambulance/vehicle",
+    "handlerLine": 93,
+    "snippet": "router.put(\"/ambulance/vehicle\", authorize(\"ambulance_op\"), c.vehicle);"
+  },
+  {
+    "file": "prescriptions.js",
+    "method": "POST",
+    "subpath": "/",
+    "fullPath": "/api/prescriptions",
+    "handlerLine": 13,
+    "snippet": "router.post(\"/\", createPrescription);"
+  },
+  {
+    "file": "prescriptions.js",
+    "method": "GET",
+    "subpath": "/my-prescriptions",
+    "fullPath": "/api/prescriptions/my-prescriptions",
+    "handlerLine": 14,
+    "snippet": "router.get(\"/my-prescriptions\", getMyPrescriptions);"
+  },
+  {
+    "file": "prescriptions.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/prescriptions/:id",
+    "handlerLine": 15,
+    "snippet": "router.get(\"/:id\", getPrescriptionById);"
+  },
+  {
+    "file": "prescriptions.js",
+    "method": "GET",
+    "subpath": "/:id/pdf",
+    "fullPath": "/api/prescriptions/:id/pdf",
+    "handlerLine": 16,
+    "snippet": "router.get(\"/:id/pdf\", downloadPrescriptionPdf);"
+  },
+  {
+    "file": "public.js",
+    "method": "GET",
+    "subpath": "/homepage",
+    "fullPath": "/api/public/homepage",
+    "handlerLine": 19,
+    "snippet": "router.get(\"/homepage\", async (req, res, next) => {"
+  },
+  {
+    "file": "public.js",
+    "method": "GET",
+    "subpath": "/map-locations",
+    "fullPath": "/api/public/map-locations",
+    "handlerLine": 113,
+    "snippet": "router.get(\"/map-locations\", async (req, res, next) => {"
+  },
+  {
+    "file": "rag.js",
+    "method": "GET",
+    "subpath": "/stats",
+    "fullPath": "/api/rag/stats",
+    "handlerLine": 27,
+    "snippet": "router.get('/stats', async (req, res) => {"
+  },
+  {
+    "file": "rag.js",
+    "method": "POST",
+    "subpath": "/query",
+    "fullPath": "/api/rag/query",
+    "handlerLine": 41,
+    "snippet": "router.post('/query', async (req, res) => {"
+  },
+  {
+    "file": "rag.js",
+    "method": "POST",
+    "subpath": "/sync",
+    "fullPath": "/api/rag/sync",
+    "handlerLine": 70,
+    "snippet": "router.post('/sync', verifyN8nOrAdmin, async (req, res) => {"
+  },
+  {
+    "file": "rag.js",
+    "method": "POST",
+    "subpath": "/tools/execute",
+    "fullPath": "/api/rag/tools/execute",
+    "handlerLine": 95,
+    "snippet": "router.post('/tools/execute', verifyN8nOrAdmin, async (req, res) => {"
+  },
+  {
+    "file": "tests.js",
+    "method": "GET",
+    "subpath": "/",
+    "fullPath": "/api/tests",
+    "handlerLine": 9,
+    "snippet": "router.get(\"/\", async (req, res) => {"
+  },
+  {
+    "file": "tests.js",
+    "method": "GET",
+    "subpath": "/categories",
+    "fullPath": "/api/tests/categories",
+    "handlerLine": 57,
+    "snippet": "router.get(\"/categories\", async (req, res) => {"
+  },
+  {
+    "file": "tests.js",
+    "method": "GET",
+    "subpath": "/:id",
+    "fullPath": "/api/tests/:id",
+    "handlerLine": 69,
+    "snippet": "router.get(\"/:id\", async (req, res) => {"
+  }
+]

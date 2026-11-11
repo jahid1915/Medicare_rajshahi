@@ -114,6 +114,21 @@ npm run dev:frontend
 | **Model Cards** | [`docs/ai/MODEL_CARDS.md`](docs/ai/MODEL_CARDS.md) | Transparency cards for CKD, ECG, and Capacity models |
 | **Dataset Register** | [`docs/ai/DATASET_REGISTER.md`](docs/ai/DATASET_REGISTER.md) | Benchmark dataset provenance & patient-level split manifests |
 | **Research Roadmap** | [`docs/ai/RESEARCH_ROADMAP.md`](docs/ai/RESEARCH_ROADMAP.md) | Active research tracks, hypotheses & publication targets |
+| **Database Audit Report** | [`docs/database_audit/DATABASE_AUDIT_REPORT.md`](docs/database_audit/DATABASE_AUDIT_REPORT.md) | Executive summary of 57 Atlas collections & 9,700 live documents |
+| **Complete Data Source Matrix** | [`docs/database_audit/COMPLETE_DATA_SOURCE_MATRIX.md`](docs/database_audit/COMPLETE_DATA_SOURCE_MATRIX.md) | Component-to-collection trace for every visible screen |
+| **Frontend-to-Database Trace** | [`docs/database_audit/FRONTEND_TO_DATABASE_TRACE.md`](docs/database_audit/FRONTEND_TO_DATABASE_TRACE.md) | End-to-end full stack execution traces per module |
+| **Collection Catalog** | [`docs/database_audit/MONGODB_COLLECTION_CATALOG.md`](docs/database_audit/MONGODB_COLLECTION_CATALOG.md) | In-depth field and index schema inventory |
+| **Entity Relationship Diagrams**| [`docs/database_audit/DATABASE_RELATIONSHIP_DIAGRAM.md`](docs/database_audit/DATABASE_RELATIONSHIP_DIAGRAM.md) | Visual Mermaid domain diagrams & foreign reference audit |
+| **API-to-Database Mapping** | [`docs/database_audit/API_DATABASE_MAPPING.md`](docs/database_audit/API_DATABASE_MAPPING.md) | Complete mapping of 243 routes to controllers & collections |
+| **External API Inventory** | [`docs/database_audit/EXTERNAL_API_INVENTORY.md`](docs/database_audit/EXTERNAL_API_INVENTORY.md) | Audit of SSLCOMMERZ, Google Maps, SMTP, and optional LLMs |
+| **Static & JSON Inventory** | [`docs/database_audit/STATIC_AND_JSON_DATA_INVENTORY.md`](docs/database_audit/STATIC_AND_JSON_DATA_INVENTORY.md) | Proof of 0 runtime JSON DBs + analysis of static files |
+| **Data Duplication Report** | [`docs/database_audit/DATA_DUPLICATION_REPORT.md`](docs/database_audit/DATA_DUPLICATION_REPORT.md) | Duplication analysis across doctors, medicines, and hospitals |
+| **Performance & Query Audit** | [`docs/database_audit/DATABASE_PERFORMANCE_AUDIT.md`](docs/database_audit/DATABASE_PERFORMANCE_AUDIT.md) | Index coverage, query latency & aggregation evaluation |
+| **Data Freshness Report** | [`docs/database_audit/DATA_FRESHNESS_REPORT.md`](docs/database_audit/DATA_FRESHNESS_REPORT.md) | Timestamps, cache policies, and data freshness metrics |
+| **Completeness Matrix** | [`docs/database_audit/DATABASE_COMPLETENESS_MATRIX.md`](docs/database_audit/DATABASE_COMPLETENESS_MATRIX.md) | Completeness assessment of every platform feature |
+| **Target Architecture** | [`docs/database_audit/TARGET_DATABASE_ARCHITECTURE.md`](docs/database_audit/TARGET_DATABASE_ARCHITECTURE.md) | Blueprint for authoritative MongoDB persistent architecture |
+| **Data Migration Plan** | [`docs/database_audit/DATA_MIGRATION_PLAN.md`](docs/database_audit/DATA_MIGRATION_PLAN.md) | Non-destructive reconciliation proposal |
+| **Audit Limitations** | [`docs/database_audit/AUDIT_LIMITATIONS.md`](docs/database_audit/AUDIT_LIMITATIONS.md) | Audit methodology, privacy protections, and guarantees |
 
 ---
 
@@ -138,3 +153,4 @@ npm run build:frontend
 ## 6. CLINICAL SAFETY & GOVERNANCE DISCLAIMER
 
 > ⚠️ **IMPORTANT CLINICAL NOTICE:** Niramoy's AI Clinical Decision Support System (CDSS) and pre-diagnostic risk screening models are designed strictly to assist licensed medical practitioners and facilitate patient care navigation. AI tools **never** autonomously diagnose medical conditions, replace clinician oversight, modify treatments, or auto-sign prescriptions. All diagnostic evaluations, prescriptions, and emergency decisions remain under the sole clinical authority of authenticated, authorized healthcare professionals.
+

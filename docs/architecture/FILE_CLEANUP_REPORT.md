@@ -85,3 +85,4 @@ Transient test output logs in `docs/` (`*.txt`, temporary dry-run json dumps) we
 2. **Backend Services:** `node backend/server.js` -> Booted cleanly on port 5000, authenticated with MongoDB Atlas.
 3. **Python AI Service:** `uvicorn api.main:app` -> Running on port 8000, passing 5/5 unit tests.
 4. **All Active Routes:** Checked across `App.jsx`, `ProtectedRoute.jsx`, and backend route controllers.
+

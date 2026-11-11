@@ -114,3 +114,4 @@ The following files were reviewed and are explicitly **protected**:
 - `frontend/src/services/` (all API client wrappers)
 - `n8n-workflows/` (all orchestration workflows)
 - Root configuration: `package.json`, `vercel.json`, `.gitignore`, `README.md`
+

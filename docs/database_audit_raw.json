@@ -1,0 +1,8346 @@
+{
+  "databaseName": "medicare_rajshahi",
+  "auditTimestamp": "2026-11-11T22:33:49.067Z",
+  "totalCollections": 57,
+  "totalDocuments": 9700,
+  "collections": [
+    {
+      "name": "doctorschedules",
+      "count": 2136,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1",
+          "key": {
+            "doctorId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "branchId_1",
+          "key": {
+            "branchId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1_branchId_1_dayOfWeek_1_active_1",
+          "key": {
+            "doctorId": 1,
+            "branchId": 1,
+            "dayOfWeek": 1,
+            "active": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 14,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctorId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "branchId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "dayOfWeek",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "dayName",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "startTime",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "endTime",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slotDuration",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "maxPatients",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "consultationType",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "rag_knowledge_base",
+      "count": 1728,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entity_type_1",
+          "key": {
+            "entity_type": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entity_id_1",
+          "key": {
+            "entity_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "city_1",
+          "key": {
+            "city": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1",
+          "key": {
+            "is_active": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entity_type_1_is_active_1",
+          "key": {
+            "entity_type": 1,
+            "is_active": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "title_text_summary_text_search_text_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entity_type_1_entity_id_1",
+          "key": {
+            "entity_type": 1,
+            "entity_id": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 15,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "entity_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "entity_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "area",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "last_synced_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "metadata",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "title",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "ragknowledgechunks",
+      "count": 1720,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entityType_1",
+          "key": {
+            "entityType": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entityId_1",
+          "key": {
+            "entityId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "tags_1",
+          "key": {
+            "tags": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "hash_1",
+          "key": {
+            "hash": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "isActive_1",
+          "key": {
+            "isActive": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "lastSyncedAt_1",
+          "key": {
+            "lastSyncedAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entityType_1_entityId_1",
+          "key": {
+            "entityType": 1,
+            "entityId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "entityType_1_hash_1",
+          "key": {
+            "entityType": 1,
+            "hash": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "title_text_content_text_tags_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 17,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "entityType",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "entityId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "branchId",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "title",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "content",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "embedding",
+          "type": "Array<number>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "metadata",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "tags",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hash",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "isActive",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "lastSyncedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "medicines",
+      "count": 737,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "brand_name_1",
+          "key": {
+            "brand_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "generic_name_1",
+          "key": {
+            "generic_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "category_1",
+          "key": {
+            "category": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "manufacturer_1",
+          "key": {
+            "manufacturer": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "brand_name_text_generic_name_text_manufacturer_text_category_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_category_1",
+          "key": {
+            "is_active": 1,
+            "category": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_brand_name_1",
+          "key": {
+            "is_active": 1,
+            "brand_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_generic_name_1",
+          "key": {
+            "is_active": 1,
+            "generic_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "source_key_1_source_id_1",
+          "key": {
+            "source_key": 1,
+            "source_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "is_active_1_categories_1_brand_name_1",
+          "key": {
+            "is_active": 1,
+            "categories": 1,
+            "brand_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "publication_status_1",
+          "key": {
+            "publication_status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 57,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "full_name",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "source_form",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "categories",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "base_unit",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "sales_unit",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "source_discount",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "currency",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "release_characteristics",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "overview",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verification",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "brand_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "generic_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "category_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "subcategory_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "therapeutic_class",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "manufacturer",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "dosage_form",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "strength",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "unit",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "unit_price",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "requires_prescription",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "is_otc",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "description",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "indications",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "dosage_guidelines",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "side_effects",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "precautions",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "image_url",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "images",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "related_medicine_ids",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "active_ingredients",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "publication_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_key",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_url",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_imported_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "external_mrp",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "external_selling_price",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "external_discount_percent",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "external_availability",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pack_size",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "description_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "content_rights_reference",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "image_rights_reference",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medical_description",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "safety_advices",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "alternative_brands",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "faqs",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "catalogimportrows",
+      "count": 650,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "job_1_index_1",
+          "key": {
+            "job": 1,
+            "index": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 7,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "job",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "index",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "data",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "doctorbranches",
+      "count": 428,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1",
+          "key": {
+            "doctorId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1_active_1",
+          "key": {
+            "doctorId": 1,
+            "active": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 12,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctorId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "roomNumber",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "consultationFee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "hospitals",
+      "count": 378,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "city_1_district_1",
+          "key": {
+            "city": 1,
+            "district": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "type_1",
+          "key": {
+            "type": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_verified_1",
+          "key": {
+            "is_verified": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "has_icu_1_has_emergency_1",
+          "key": {
+            "has_icu": 1,
+            "has_emergency": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_area_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_is_verified_-1_name_1",
+          "key": {
+            "is_active": 1,
+            "is_verified": -1,
+            "name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_type_1",
+          "key": {
+            "is_active": 1,
+            "type": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_area_1",
+          "key": {
+            "is_active": 1,
+            "area": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "facility_type_1",
+          "key": {
+            "facility_type": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "google_place_id_1",
+          "key": {
+            "google_place_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 57,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "short_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "district",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "division",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "area",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "latitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "longitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "emergency_phone",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "website",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verification_level",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verified_at",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "verified_by",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "has_icu",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_ccu",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_nicu",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_picu",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_emergency",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_blood_bank",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_pharmacy",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_diagnostic",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_ambulance",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_dialysis",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "bed_count_approx",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "services",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "description",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "admin_user_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "bed_capacity_available",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "bed_capacity_total",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "data_quality_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "facility_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "google_maps_url",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "google_place_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "google_rating",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "google_review_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "has_hdu",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_maternity",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_ot",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "imaging_diagnostic_services",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "last_verified_date",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "open_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_url",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "specialties",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "visiting_hours",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "wards_and_cabins",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "doctors",
+      "count": 371,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "specialization_1",
+          "key": {
+            "specialization": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "city_1_district_1",
+          "key": {
+            "city": 1,
+            "district": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "hospital_id_1",
+          "key": {
+            "hospital_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_verified_1_is_active_1",
+          "key": {
+            "is_verified": 1,
+            "is_active": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_specialization_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "specialty_1",
+          "key": {
+            "specialty": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "workplace_1",
+          "key": {
+            "workplace": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "verified_1",
+          "key": {
+            "verified": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "rating_-1",
+          "key": {
+            "rating": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "city_1",
+          "key": {
+            "city": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "profileUrl_1",
+          "key": {
+            "profileUrl": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "bmdcRegistration_1",
+          "key": {
+            "bmdcRegistration": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "specialties_1",
+          "key": {
+            "specialties": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "source_metadata.profile_url_1",
+          "key": {
+            "source_metadata.profile_url": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "sources.profileUrl_1",
+          "key": {
+            "sources.profileUrl": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "normalized_name_1_specialty_1",
+          "key": {
+            "normalized_name": 1,
+            "specialty": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_verified_-1_rating_-1_reviewCount_-1",
+          "key": {
+            "is_active": 1,
+            "verified": -1,
+            "rating": -1,
+            "reviewCount": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_specialty_1_verified_-1",
+          "key": {
+            "is_active": 1,
+            "specialty": 1,
+            "verified": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_workplace_1",
+          "key": {
+            "is_active": 1,
+            "workplace": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_chambers.name_1",
+          "key": {
+            "is_active": 1,
+            "chambers.name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1_is_active_1",
+          "key": {
+            "slug": 1,
+            "is_active": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "user_id_1",
+          "key": {
+            "user_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "normalized_name_1",
+          "key": {
+            "normalized_name": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 43,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "specialty",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "qualifications",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "training",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "designation",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "workplace",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "experience",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "bmdcRegistration",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "rating",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reviewCount",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "chambers",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "imageUrl",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "profileUrl",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "lastScraped",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "country",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "isOutdated",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "currency",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "available_for_telemedicine",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "user_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "biography",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "degrees",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "education_training",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "fellowships",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "medical_focus",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "normalized_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reviews_data",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_metadata",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_names",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "specialties",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "hospital_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "consultation_fee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "diagnostics",
+      "count": 171,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "google_place_id_1",
+          "key": {
+            "google_place_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_name_1",
+          "key": {
+            "is_active": 1,
+            "name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_area_1",
+          "key": {
+            "is_active": 1,
+            "area": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "city_1_is_verified_1",
+          "key": {
+            "city": 1,
+            "is_verified": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_area_text_search_text_text_summary_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 31,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "area",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "available_tests",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "district",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "division",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "facility_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "google_maps_url",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "google_place_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "has_home_sampling",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hotline",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "latitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "longitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "open_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "rating",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "review_count",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "test_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verification_level",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "bloodinventories",
+      "count": 155,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "bloodGroup_1",
+          "key": {
+            "bloodGroup": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "component_1",
+          "key": {
+            "component": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "inventoryStatus_1",
+          "key": {
+            "inventoryStatus": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "organizationId_1_bloodGroup_1_component_1",
+          "key": {
+            "organizationId": 1,
+            "bloodGroup": 1,
+            "component": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 14,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "component",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "organizationId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "bloodGroup",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "availableUnits",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "collectionDate",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "expiryDate",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "inventoryStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reservedUnits",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "testingStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "unitBatchCode",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "bloodinventorytransactions",
+      "count": 150,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "timestamp_1",
+          "key": {
+            "timestamp": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 11,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "organizationId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "inventoryId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "transactionType",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "bloodGroup",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "component",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "quantity",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "referenceId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "notes",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "timestamp",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "users",
+      "count": 141,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "phone_1",
+          "key": {
+            "phone": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "email_1",
+          "key": {
+            "email": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "admin_username_1",
+          "key": {
+            "admin_username": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 21,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "role",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "last_login",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "admin_username",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "allergies",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "current_medications",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "existing_conditions",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "is_email_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medical_history",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "must_change_password",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "preferred_language",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "previous_surgeries",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "admin_session_version",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "pharmacyinventories",
+      "count": 139,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1",
+          "key": {
+            "pharmacy_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "medicine_id_1",
+          "key": {
+            "medicine_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1_medicine_id_1",
+          "key": {
+            "pharmacy_id": 1,
+            "medicine_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "in_stock_1_stock_quantity_1",
+          "key": {
+            "in_stock": 1,
+            "stock_quantity": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "expiry_date_1",
+          "key": {
+            "expiry_date": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "in_stock_1",
+          "key": {
+            "in_stock": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "stock_status_1",
+          "key": {
+            "stock_status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1_stock_status_1",
+          "key": {
+            "pharmacy_id": 1,
+            "stock_status": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 17,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pharmacy_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medicine_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "batch_number",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "demand_trend",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "discounted_price",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "expiry_date",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "in_stock",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reorder_level",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "risk_level",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "stock_quantity",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "trend_reason",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "unit_price",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "auditlogs",
+      "count": 134,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "actor_id_1_createdAt_-1",
+          "key": {
+            "actor_id": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "action_1",
+          "key": {
+            "action": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "resource_type_1_resource_id_1",
+          "key": {
+            "resource_type": 1,
+            "resource_id": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 9,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "actor_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "actor_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "actor_role",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "action",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ip_address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "pharmacies",
+      "count": 122,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_address_text_area_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "city_1_area_1_is_active_1",
+          "key": {
+            "city": 1,
+            "area": 1,
+            "is_active": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "owner_id_1",
+          "key": {
+            "owner_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_is_verified_-1_name_1",
+          "key": {
+            "is_active": 1,
+            "is_verified": -1,
+            "name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_is_24_7_1",
+          "key": {
+            "is_active": 1,
+            "is_24_7": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_delivery_available_1",
+          "key": {
+            "is_active": 1,
+            "delivery_available": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "source_record_id_1",
+          "key": {
+            "source_record_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 32,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "accepted_payment_methods",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "area",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "banner_image",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "delivery_available",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "delivery_eta_mins",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "delivery_fee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "district",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "featured_notice",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "free_delivery_above",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_24_7",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "latitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "license_number",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "longitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "opening_hours",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "owner_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "rating",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "review_count",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "area_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "tests",
+      "count": 98,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "category_1",
+          "key": {
+            "category": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_name_1_fee_1",
+          "key": {
+            "is_active": 1,
+            "name": 1,
+            "fee": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1_category_1",
+          "key": {
+            "is_active": 1,
+            "category": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "center_name_1",
+          "key": {
+            "center_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_synonyms_text_center_name_text_search_text_text_summary_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_1_center_name_1",
+          "key": {
+            "name": 1,
+            "center_name": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 24,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "center_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "center_address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "center_area",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "center_phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "currency",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "diagnostic_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "discounted_fee",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "fee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "home_sample_collection",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospital_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "preparation",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "report_delivery_time",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "synonyms",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "otpverifications",
+      "count": 85,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "email_1",
+          "key": {
+            "email": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "expires_at_1",
+          "key": {
+            "expires_at": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "email_1_purpose_1_verified_1",
+          "key": {
+            "email": 1,
+            "purpose": 1,
+            "verified": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "phone_1",
+          "key": {
+            "phone": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "phone_1_purpose_1_verified_1",
+          "key": {
+            "phone": 1,
+            "purpose": 1,
+            "verified": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 13,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "otp_hash",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "purpose",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "expires_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "attempt_count",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "resend_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "last_resend_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "metadata",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "healthmeasurements",
+      "count": 60,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1_kind_1_measuredAt_-1",
+          "key": {
+            "patient": 1,
+            "kind": 1,
+            "measuredAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 10,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "kind",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "value",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "unit",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "measuredAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "payments",
+      "count": 39,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "payment_number_1",
+          "key": {
+            "payment_number": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "transaction_id_1",
+          "key": {
+            "transaction_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "idempotency_key_1",
+          "key": {
+            "idempotency_key": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "order_id_1",
+          "key": {
+            "order_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "createdAt_-1",
+          "key": {
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "appointment_id_1",
+          "key": {
+            "appointment_id": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 23,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "payment_number",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "order_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "patient_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "amount",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "currency",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "gateway",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "method",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "transaction_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "gateway_transaction_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "service_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospital_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pharmacy_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "customer_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "customer_phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "customer_email",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "paid_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "failed_at",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "status_history",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "notifications",
+      "count": 38,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "user_id_1_is_read_1_createdAt_-1",
+          "key": {
+            "user_id": 1,
+            "is_read": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 10,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "user_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "title",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "message",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_read",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "channels",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "appointments",
+      "count": 36,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1_appointment_date_-1",
+          "key": {
+            "patient_id": 1,
+            "appointment_date": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctor_id_1_appointment_date_1",
+          "key": {
+            "doctor_id": 1,
+            "appointment_date": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "appointmentId_1",
+          "key": {
+            "appointmentId": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "serialNumber_1",
+          "key": {
+            "serialNumber": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patientId_1",
+          "key": {
+            "patientId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1",
+          "key": {
+            "doctorId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "branchId_1",
+          "key": {
+            "branchId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "paymentStatus_1",
+          "key": {
+            "paymentStatus": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "sslTransactionId_1",
+          "key": {
+            "sslTransactionId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "holdExpiresAt_1",
+          "key": {
+            "holdExpiresAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1_branchId_1_appointmentDate_1_time_slot_1_status_1",
+          "key": {
+            "doctorId": 1,
+            "branchId": 1,
+            "appointmentDate": 1,
+            "time_slot": 1,
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patientId_1_appointmentDate_-1",
+          "key": {
+            "patientId": 1,
+            "appointmentDate": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1_holdExpiresAt_1",
+          "key": {
+            "status": 1,
+            "holdExpiresAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctorId_1_branchId_1_appointmentDate_1_time_slot_1",
+          "key": {
+            "doctorId": 1,
+            "branchId": 1,
+            "appointmentDate": 1,
+            "time_slot": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "doctorId_1_appointmentDate_-1",
+          "key": {
+            "doctorId": 1,
+            "appointmentDate": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "patientEmail_1_appointmentDate_-1",
+          "key": {
+            "patientEmail": 1,
+            "appointmentDate": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "patientId_1_agentRequestKey_1",
+          "key": {
+            "patientId": 1,
+            "agentRequestKey": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "doctorId_1_appointmentDate_1_time_slot_1",
+          "key": {
+            "doctorId": 1,
+            "appointmentDate": 1,
+            "time_slot": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patientId_1_clientRequestKey_1",
+          "key": {
+            "patientId": 1,
+            "clientRequestKey": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 37,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patientId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctorId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "branchId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "branch_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "chamber_index",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "appointmentDate",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "appointment_date",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "startTime",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "time_slot",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "appointmentType",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "consultation_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "consultationFee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "consultation_fee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "currency",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "paymentStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "holdExpiresAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "emailDeliveryStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pdfUrl",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "patientName",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patientEmail",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patientPhone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "gender",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "age",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "consultationReason",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient_phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "appointmentId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "paymentId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "sslTransactionId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_notes",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "prescriptions",
+      "count": 28,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "prescription_number_1",
+          "key": {
+            "prescription_number": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1_createdAt_-1",
+          "key": {
+            "patient_id": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "appointment_id_1",
+          "key": {
+            "appointment_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctor_id_1_createdAt_-1",
+          "key": {
+            "doctor_id": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 22,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_specialization",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_bmdc_reg",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospital_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "diagnosis",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "chief_complaints",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "vitals",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medicines",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "tests_advised",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "advice",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "follow_up_date",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "file_url",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "source_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verified_by",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "prescription_number",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "inventoryaudits",
+      "count": 27,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacyId_1",
+          "key": {
+            "pharmacyId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "medicineId_1",
+          "key": {
+            "medicineId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "timestamp_1",
+          "key": {
+            "timestamp": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacyId_1_medicineId_1_timestamp_-1",
+          "key": {
+            "pharmacyId": 1,
+            "medicineId": 1,
+            "timestamp": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 13,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pharmacyId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medicineId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "userId",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "action",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "previousQuantity",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "newQuantity",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "batchNumber",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reason",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "timestamp",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "hospitalresources",
+      "count": 21,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "hospital_id_1",
+          "key": {
+            "hospital_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "hospital_id_1_resource_type_1",
+          "key": {
+            "hospital_id": 1,
+            "resource_type": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 21,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospital_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "resource_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "resource_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "total_capacity",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "available_count",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "occupied_count",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "reserved_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "maintenance_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "occupancy_percentage",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_bookable",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "booking_policy",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "price_per_day",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "last_updated",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "updated_by",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verification_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "medicineingestionjobs",
+      "count": 20,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "job_id_1",
+          "key": {
+            "job_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "category_1",
+          "key": {
+            "category": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "category_slug_1",
+          "key": {
+            "category_slug": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 21,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "job_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "category_slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "checkpoints",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "created_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "duplicate_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "error_log",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "failed_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "inserted_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "mode",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "processed_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "report",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "review_count",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "skipped_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "source_folder",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "total_screenshots",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updated_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updated_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "medicinecategories",
+      "count": 17,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_1",
+          "key": {
+            "name": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1_sort_order_1_name_1",
+          "key": {
+            "status": 1,
+            "sort_order": 1,
+            "name": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 13,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "created_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "description",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medicine_count",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "parent_category",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "sort_order",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "source_folder",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_url",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updated_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "bloodorganizations",
+      "count": 15,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_1",
+          "key": {
+            "name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "verificationStatus_1",
+          "key": {
+            "verificationStatus": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "location_2dsphere",
+          "key": {
+            "location": "2dsphere"
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_address_text_phone_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 21,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "address",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "division",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "homeCollectionEnabled",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "location",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "nameBn",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "operatingHours",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "plusCode",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "rating",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reviewsCount",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "services",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verificationStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "symptommappings",
+      "count": 9,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "symptom_key_1",
+          "key": {
+            "symptom_key": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "synonyms_1",
+          "key": {
+            "synonyms": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "canonical_name_text_name_bn_text_synonyms_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 12,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "symptom_key",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "associated_conditions",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "canonical_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "emergency_level",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name_bn",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "red_flag_alert",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "synonyms",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "druginteractions",
+      "count": 8,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "drug_a_1",
+          "key": {
+            "drug_a": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "drug_b_1",
+          "key": {
+            "drug_b": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "drug_a_1_drug_b_1",
+          "key": {
+            "drug_a": 1,
+            "drug_b": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 11,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "drug_b",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "drug_a",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "clinical_explanation",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "mechanism",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "recommended_action",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "severity",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "clinicalconditions",
+      "count": 7,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_1",
+          "key": {
+            "name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "slug_1",
+          "key": {
+            "slug": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "category_1",
+          "key": {
+            "category": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "name_text_name_bn_text_typical_symptoms_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 20,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "slug",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "conflicting_findings",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "evidence_quality",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "icd10_code",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "icd11_code",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "missing_info_checks",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name_bn",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "prevalence_tier",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "recommended_investigations",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "red_flags",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "source",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "supporting_findings",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "typical_symptoms",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "clinicalguidelines",
+      "count": 7,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "condition_name_1",
+          "key": {
+            "condition_name": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "condition_name_1_source_organization_1",
+          "key": {
+            "condition_name": 1,
+            "source_organization": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 18,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "condition_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "source_organization",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "alternative_treatment",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "condition_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "first_line_treatment",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "guideline_title",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "monitoring_requirements",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "precautions_and_warnings",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "publication_date",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "referral_criteria",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "source_url",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "supportive_management",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "version",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "ambulances",
+      "count": 6,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "ambulance_id_1",
+          "key": {
+            "ambulance_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "is_active_1_status_1_ambulance_type_1",
+          "key": {
+            "is_active": 1,
+            "status": 1,
+            "ambulance_type": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "area_1_city_1",
+          "key": {
+            "area": 1,
+            "city": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "provider_name_text_ambulance_type_text_area_text_search_text_text_summary_text",
+          "key": {
+            "_fts": "text",
+            "_ftsx": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 24,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ambulance_id",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "alt_phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ambulance_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "area",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "available_24_7",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "base_fare",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "city",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "district",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "equipment",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "latitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "longitude",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "operator",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "per_km_rate",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "provider_name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "search_text",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "summary",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "healthrecords",
+      "count": 6,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "publicId_1",
+          "key": {
+            "publicId": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_1_deletedAt_1_eventDate_-1",
+          "key": {
+            "patient": 1,
+            "deletedAt": 1,
+            "eventDate": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1",
+          "key": {
+            "patient": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "kind_1",
+          "key": {
+            "kind": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "reportDate_1",
+          "key": {
+            "reportDate": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "deletedAt_1",
+          "key": {
+            "deletedAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1_kind_1_deletedAt_1",
+          "key": {
+            "patient": 1,
+            "kind": 1,
+            "deletedAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1_reportDate_-1_deletedAt_1",
+          "key": {
+            "patient": 1,
+            "reportDate": -1,
+            "deletedAt": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 21,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "publicId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "title",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "kind",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "categoryLabel",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospitalOrLabName",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reportDate",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "eventDate",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "notes",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "tags",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "verification",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "fileName",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "mime",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "size",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ocrStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ocrData",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "deletedAt",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "pharmacyorders",
+      "count": 5,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "order_number_1",
+          "key": {
+            "order_number": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1",
+          "key": {
+            "pharmacy_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1_status_1_createdAt_-1",
+          "key": {
+            "pharmacy_id": 1,
+            "status": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1_createdAt_-1",
+          "key": {
+            "patient_id": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1_request_key_1",
+          "key": {
+            "patient_id": 1,
+            "request_key": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 25,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pharmacy_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "items",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "prescription_id",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "prescription_required",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "prescription_image",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "prescription_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "verified_by",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "subtotal",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "delivery_fee",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "discount",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "total_amount",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "delivery_address",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "delivery_type",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "payment_method",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "payment_status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "timeline",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "cancel_reason",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "notes",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "order_number",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "catalogimports",
+      "count": 2,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "publicId_1",
+          "key": {
+            "publicId": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "sourceKey_1_createdAt_-1",
+          "key": {
+            "sourceKey": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 21,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "publicId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "sourceKey",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "actor",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "total",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "format",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "validation_report",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "skipped",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "processed",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "inserted",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updated",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "failed",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "cursor",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "mode",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "leaseExpiresAt",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "leaseToken",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "error",
+          "type": "string",
+          "isObjectId": "",
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "healthshares",
+      "count": 1,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "publicId_1",
+          "key": {
+            "publicId": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "tokenHash_1",
+          "key": {
+            "tokenHash": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_1_createdAt_-1",
+          "key": {
+            "patient": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "tokenHash_1_revokedAt_1_expiresAt_1",
+          "key": {
+            "tokenHash": 1,
+            "revokedAt": 1,
+            "expiresAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1",
+          "key": {
+            "patient": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "isPrimaryPersonalQR_1",
+          "key": {
+            "isPrimaryPersonalQR": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "revokedAt_1",
+          "key": {
+            "revokedAt": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1_isPrimaryPersonalQR_1_revokedAt_1",
+          "key": {
+            "patient": 1,
+            "isPrimaryPersonalQR": 1,
+            "revokedAt": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 20,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "publicId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "tokenHash",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "label",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "isPrimaryPersonalQR",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "accessModePolicy",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pinHash",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "recordIds",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "prescriptionIds",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "fields",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "approvedViewers",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "allowEmergencyRequests",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "accessCount",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "lastAccessedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "expiresAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "revokedAt",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "bloodrequests",
+      "count": 1,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "trackingCode_1",
+          "key": {
+            "trackingCode": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "bloodGroup_1",
+          "key": {
+            "bloodGroup": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "urgency_1",
+          "key": {
+            "urgency": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "requestStatus_1",
+          "key": {
+            "requestStatus": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 22,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "trackingCode",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patientName",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "contact",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "bloodGroup",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "component",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "unitsRequired",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospital",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "hospitalLocation",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "requiredDate",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "urgency",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "additionalInstructions",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "reason",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "notes",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "timeline",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "patientId",
+          "type": "null",
+          "isObjectId": null,
+          "isArray": false
+        },
+        {
+          "field": "requestStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "assignedOrganizations",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "catalogsources",
+      "count": 1,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "key_1",
+          "key": {
+            "key": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 12,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "key",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "authorized",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdBy",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "descriptionRights",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "imageRights",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "licenseReference",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "syncAllowed",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "ambulancetrips",
+      "count": 1,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "tripNumber_1",
+          "key": {
+            "tripNumber": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_1_requestKey_1",
+          "key": {
+            "patient": 1,
+            "requestKey": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "driver_1_status_1_createdAt_-1",
+          "key": {
+            "driver": 1,
+            "status": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1_createdAt_-1",
+          "key": {
+            "patient": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 17,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "tripNumber",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "requestKey",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "patient",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "driver",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ambulanceId",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "pickup",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "destination",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "contactName",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "contactPhone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "history",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "fareMinor",
+          "type": "number",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "paymentStatus",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "prescriptiondrafts",
+      "count": 1,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctor_id_1",
+          "key": {
+            "doctor_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "appointment_id_1",
+          "key": {
+            "appointment_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "doctor_id_1_appointment_id_1",
+          "key": {
+            "doctor_id": 1,
+            "appointment_id": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 20,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "appointment_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "advice",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "ai_differential_suggestions",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "chief_complaints",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "confirmed_diagnosis",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "doctor_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "medicines",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "normalized_symptoms",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "patient_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "safety_acknowledged",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "safety_warnings",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "selected_diagnoses",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "symptoms_input",
+          "type": "Array<empty>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "tests_advised",
+          "type": "Array<string>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "vitals",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "accountinventories",
+      "count": 1,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "user_id_1",
+          "key": {
+            "user_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "account_identifier_1",
+          "key": {
+            "account_identifier": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "email_1",
+          "key": {
+            "email": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "phone_1",
+          "key": {
+            "phone": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "admin_username_1",
+          "key": {
+            "admin_username": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "role_1",
+          "key": {
+            "role": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "registered_at_1",
+          "key": {
+            "registered_at": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "role_1_status_1",
+          "key": {
+            "role": 1,
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "registered_at_-1",
+          "key": {
+            "registered_at": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 19,
+      "fields": [
+        {
+          "field": "_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "user_id",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "__v",
+          "type": "number",
+          "isObjectId": 0,
+          "isArray": false
+        },
+        {
+          "field": "account_identifier",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "createdAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "email",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "event_history",
+          "type": "Array<Object>",
+          "isObjectId": false,
+          "isArray": true
+        },
+        {
+          "field": "is_active",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "is_verified",
+          "type": "boolean",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "last_event",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "last_login",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "organization",
+          "type": "Object",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "phone",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "registered_at",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "role",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "updatedAt",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        },
+        {
+          "field": "last_password_change",
+          "type": "Date",
+          "isObjectId": false,
+          "isArray": false
+        }
+      ],
+      "hasTimestamps": true
+    },
+    {
+      "name": "feepolicies",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "category_1_effectiveAt_-1",
+          "key": {
+            "category": 1,
+            "effectiveAt": -1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "inventoryimports",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "publicId_1",
+          "key": {
+            "publicId": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "expiresAt_1",
+          "key": {
+            "expiresAt": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "donationappointments",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "trackingCode_1",
+          "key": {
+            "trackingCode": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "donorId_1",
+          "key": {
+            "donorId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "organizationId_1",
+          "key": {
+            "organizationId": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "refunds",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "order_id_1",
+          "key": {
+            "order_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "invoices",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "invoice_number_1",
+          "key": {
+            "invoice_number": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "order_id_1",
+          "key": {
+            "order_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "ledgerentries",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "eventKey_1",
+          "key": {
+            "eventKey": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "environment_1_occurredAt_-1_category_1",
+          "key": {
+            "environment": 1,
+            "occurredAt": -1,
+            "category": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "homecollectionrequests",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "trackingCode_1",
+          "key": {
+            "trackingCode": 1
+          },
+          "unique": true
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "bloodvolunteers",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "medicinereminders",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "refill_date_1",
+          "key": {
+            "refill_date": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "is_active_1",
+          "key": {
+            "is_active": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1_is_active_1_createdAt_-1",
+          "key": {
+            "patient_id": 1,
+            "is_active": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "adminloginattempts",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "expiresAt_1",
+          "key": {
+            "expiresAt": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "medicineimages",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "medicine_id_1",
+          "key": {
+            "medicine_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "category_slug_1",
+          "key": {
+            "category_slug": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "medicine_slug_1",
+          "key": {
+            "medicine_slug": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "image_role_1",
+          "key": {
+            "image_role": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "storage_key_1",
+          "key": {
+            "storage_key": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "checksum_sha256_1",
+          "key": {
+            "checksum_sha256": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "verification_status_1",
+          "key": {
+            "verification_status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "medicine_id_1_image_role_1",
+          "key": {
+            "medicine_id": 1,
+            "image_role": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "category_slug_1_medicine_slug_1",
+          "key": {
+            "category_slug": 1,
+            "medicine_slug": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "ambulancetrackings",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "ambulanceId_1",
+          "key": {
+            "ambulanceId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "driverId_1",
+          "key": {
+            "driverId": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "isTrackingActive_1",
+          "key": {
+            "isTrackingActive": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "isTrackingActive_1_lastUpdatedAt_-1",
+          "key": {
+            "isTrackingActive": 1,
+            "lastUpdatedAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "orders",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "order_number_1",
+          "key": {
+            "order_number": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "order_status_1_payment_status_1",
+          "key": {
+            "order_status": 1,
+            "payment_status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "createdAt_-1",
+          "key": {
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "pharmacyreviews",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1",
+          "key": {
+            "pharmacy_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_id_1",
+          "key": {
+            "patient_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "order_id_1",
+          "key": {
+            "order_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "status_1",
+          "key": {
+            "status": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "pharmacy_id_1_order_id_1",
+          "key": {
+            "pharmacy_id": 1,
+            "order_id": 1
+          },
+          "unique": true
+        },
+        {
+          "name": "pharmacy_id_1_status_1_createdAt_-1",
+          "key": {
+            "pharmacy_id": 1,
+            "status": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "blooddonors",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "contact_1",
+          "key": {
+            "contact": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "bloodGroup_1",
+          "key": {
+            "bloodGroup": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "availability_1",
+          "key": {
+            "availability": 1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    },
+    {
+      "name": "healthaccesses",
+      "count": 0,
+      "sizeBytes": 0,
+      "storageSizeBytes": 0,
+      "avgObjSizeBytes": 0,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1_createdAt_-1",
+          "key": {
+            "patient": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        },
+        {
+          "name": "share_1",
+          "key": {
+            "share": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "patient_1",
+          "key": {
+            "patient": 1
+          },
+          "unique": false
+        },
+        {
+          "name": "share_1_createdAt_-1",
+          "key": {
+            "share": 1,
+            "createdAt": -1
+          },
+          "unique": false
+        }
+      ],
+      "fieldCount": 0,
+      "fields": [],
+      "hasTimestamps": false
+    }
+  ]
+}

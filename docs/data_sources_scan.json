@@ -1,0 +1,2973 @@
+{
+  "localStorageUsages": [
+    {
+      "file": "backend/scripts/auditDataSourcesAndFallbacks.js",
+      "line": 40,
+      "snippet": "if (line.includes('localStorage.')) {"
+    },
+    {
+      "file": "frontend/src/components/AdminPanel/AdminLayout.jsx",
+      "line": 43,
+      "snippet": "return localStorage.getItem('niramoy_admin_theme') === 'dark';"
+    },
+    {
+      "file": "frontend/src/components/AdminPanel/AdminLayout.jsx",
+      "line": 68,
+      "snippet": "localStorage.setItem('niramoy_admin_theme', darkMode ? 'dark' : 'light');"
+    },
+    {
+      "file": "frontend/src/components/AI/AgentWorkspace.jsx",
+      "line": 36,
+      "snippet": "const [localTheme, setLocalTheme] = useState(() => localStorage.getItem('niramoy-ai-theme') || 'light');"
+    },
+    {
+      "file": "frontend/src/components/AI/AgentWorkspace.jsx",
+      "line": 227,
+      "snippet": "localStorage.setItem('niramoy-ai-theme', next);"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 232,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 257,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 282,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 325,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 364,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 378,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/UnifiedPharmacyPage.jsx",
+      "line": 405,
+      "snippet": "const token = localStorage.getItem('token') || localStorage.getItem('auth_token');"
+    },
+    {
+      "file": "frontend/src/components/Portal/CatalogAdmin.jsx",
+      "line": 189,
+      "snippet": "Authorization: `Bearer ${localStorage.getItem(\"niramoy_admin_token\")}`,"
+    },
+    {
+      "file": "frontend/src/components/Portal/PortalLayout.jsx",
+      "line": 89,
+      "snippet": "localStorage.getItem(\"niramoy_portal_theme\") === \"dark\" ||"
+    },
+    {
+      "file": "frontend/src/components/Portal/PortalLayout.jsx",
+      "line": 90,
+      "snippet": "(!localStorage.getItem(\"niramoy_portal_theme\") &&"
+    },
+    {
+      "file": "frontend/src/components/Portal/PortalLayout.jsx",
+      "line": 91,
+      "snippet": "localStorage.getItem(\"theme\") === \"dark\"),"
+    },
+    {
+      "file": "frontend/src/components/Portal/PortalLayout.jsx",
+      "line": 97,
+      "snippet": "localStorage.setItem(\"niramoy_portal_theme\", dark ? \"dark\" : \"light\");"
+    },
+    {
+      "file": "frontend/src/components/Portal/PortalUI.jsx",
+      "line": 49,
+      "snippet": "localStorage.getItem(\"niramoy_language\") === \"bn\" ? \"bn-BD\" : \"en-GB\";"
+    },
+    {
+      "file": "frontend/src/components/Privacy/PrivacyConsentCenter.jsx",
+      "line": 14,
+      "snippet": "const saved = localStorage.getItem('niramoy_privacy_permissions');"
+    },
+    {
+      "file": "frontend/src/components/Privacy/PrivacyConsentCenter.jsx",
+      "line": 23,
+      "snippet": "const saved = localStorage.getItem('niramoy_audit_logs');"
+    },
+    {
+      "file": "frontend/src/components/Privacy/PrivacyConsentCenter.jsx",
+      "line": 35,
+      "snippet": "try { localStorage.setItem('niramoy_privacy_permissions', JSON.stringify(updated)); } catch (_) {}"
+    },
+    {
+      "file": "frontend/src/components/Privacy/PrivacyConsentCenter.jsx",
+      "line": 45,
+      "snippet": "try { localStorage.setItem('niramoy_audit_logs', JSON.stringify(nextLogs.slice(0, 50))); } catch (_) {}"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 17,
+      "snippet": "const savedToken = localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 18,
+      "snippet": "const savedUser = localStorage.getItem(USER_KEY) || localStorage.getItem('medicare_user');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 24,
+      "snippet": "localStorage.removeItem(TOKEN_KEY);"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 25,
+      "snippet": "localStorage.removeItem(USER_KEY);"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 26,
+      "snippet": "localStorage.removeItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 27,
+      "snippet": "localStorage.removeItem('medicare_user');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 36,
+      "snippet": "localStorage.setItem(TOKEN_KEY, tokenStr);"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 37,
+      "snippet": "localStorage.setItem(USER_KEY, JSON.stringify(userData));"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 43,
+      "snippet": "localStorage.removeItem(TOKEN_KEY);"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 44,
+      "snippet": "localStorage.removeItem(USER_KEY);"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 45,
+      "snippet": "localStorage.removeItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 46,
+      "snippet": "localStorage.removeItem('medicare_user');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 176,
+      "snippet": "const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 197,
+      "snippet": "const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 214,
+      "snippet": "localStorage.setItem(USER_KEY, JSON.stringify(data.data.user));"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 220,
+      "snippet": "const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/context/AuthContext.jsx",
+      "line": 229,
+      "snippet": "localStorage.setItem(USER_KEY, JSON.stringify(data.data.user));"
+    },
+    {
+      "file": "frontend/src/context/CartContext.jsx",
+      "line": 8,
+      "snippet": "const saved = localStorage.getItem(\"niramoy_cart\") || localStorage.getItem(\"medicare_cart\");"
+    },
+    {
+      "file": "frontend/src/context/CartContext.jsx",
+      "line": 17,
+      "snippet": "localStorage.setItem(\"niramoy_cart\", JSON.stringify(items));"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 53,
+      "snippet": "const stored = localStorage.getItem(STORAGE_KEY);"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 66,
+      "snippet": "localStorage.setItem(STORAGE_KEY, newLang);"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 7,
+      "snippet": "const token = localStorage.getItem(ADMIN_TOKEN_KEY);"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 62,
+      "snippet": "localStorage.setItem(ADMIN_TOKEN_KEY, token);"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 63,
+      "snippet": "localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(user));"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 66,
+      "snippet": "localStorage.removeItem(ADMIN_TOKEN_KEY);"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 67,
+      "snippet": "localStorage.removeItem(ADMIN_USER_KEY);"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 69,
+      "snippet": "getToken: () => localStorage.getItem(ADMIN_TOKEN_KEY),"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 71,
+      "snippet": "try { return JSON.parse(localStorage.getItem(ADMIN_USER_KEY)); } catch { return null; }"
+    },
+    {
+      "file": "frontend/src/services/adminApi.js",
+      "line": 73,
+      "snippet": "isAuthenticated: () => !!localStorage.getItem(ADMIN_TOKEN_KEY)"
+    },
+    {
+      "file": "frontend/src/services/agentApi.js",
+      "line": 3,
+      "snippet": "const token = localStorage.getItem('niramoy_token') || localStorage.getItem('medicare_token');"
+    },
+    {
+      "file": "frontend/src/services/api.js",
+      "line": 67,
+      "snippet": "const token = localStorage.getItem(\"niramoy_token\") || localStorage.getItem(\"medicare_token\");"
+    },
+    {
+      "file": "frontend/src/services/api.js",
+      "line": 255,
+      "snippet": "const token = localStorage.getItem(\"token\");"
+    },
+    {
+      "file": "frontend/src/services/clinicalApi.js",
+      "line": 5,
+      "snippet": "localStorage.getItem(\"niramoy_token\") ||"
+    },
+    {
+      "file": "frontend/src/services/clinicalApi.js",
+      "line": 6,
+      "snippet": "localStorage.getItem(\"medicare_token\");"
+    },
+    {
+      "file": "frontend/src/services/portalApi.js",
+      "line": 7,
+      "snippet": "localStorage.getItem(\"niramoy_token\") ||"
+    },
+    {
+      "file": "frontend/src/services/portalApi.js",
+      "line": 8,
+      "snippet": "localStorage.getItem(\"medicare_token\");"
+    },
+    {
+      "file": "frontend/test/admin/console.spec.js",
+      "line": 5,
+      "snippet": "if (signedIn) await page.addInitScript(user => { localStorage.setItem('niramoy_admin_token','test-token');localStorage.setItem('niramoy_admin_user',JSON.stringify(user)); },user);"
+    },
+    {
+      "file": "frontend/test/portal/medicineCatalog.spec.js",
+      "line": 4,
+      "snippet": "await page.addInitScript(lang => localStorage.setItem('niramoy_language',lang),lang);"
+    },
+    {
+      "file": "frontend/test/portal/medicineNavigation.spec.js",
+      "line": 4,
+      "snippet": "await page.addInitScript(()=>localStorage.setItem('niramoy_language','en'));"
+    },
+    {
+      "file": "frontend/test/portal/workspaces.spec.js",
+      "line": 9,
+      "snippet": "localStorage.setItem(\"niramoy_language\", lang);"
+    },
+    {
+      "file": "frontend/test/portal/workspaces.spec.js",
+      "line": 11,
+      "snippet": "localStorage.setItem(\"niramoy_token\", \"synthetic-ui-token\");"
+    },
+    {
+      "file": "frontend/test/portal/workspaces.spec.js",
+      "line": 12,
+      "snippet": "localStorage.setItem("
+    },
+    {
+      "file": "frontend/test/portal/workspaces.spec.js",
+      "line": 256,
+      "snippet": "const user = JSON.parse(localStorage.getItem(\"niramoy_user\"));"
+    },
+    {
+      "file": "frontend/test/portal/workspaces.spec.js",
+      "line": 259,
+      "snippet": "localStorage.setItem(\"niramoy_user\", JSON.stringify(user));"
+    },
+    {
+      "file": "frontend/test/portal-e2e/journeys.spec.js",
+      "line": 8,
+      "snippet": "localStorage.setItem(\"niramoy_language\", \"en\");"
+    },
+    {
+      "file": "frontend/test/portal-e2e/journeys.spec.js",
+      "line": 9,
+      "snippet": "localStorage.setItem(\"niramoy_token\", session.token);"
+    },
+    {
+      "file": "frontend/test/portal-e2e/journeys.spec.js",
+      "line": 10,
+      "snippet": "localStorage.setItem(\"niramoy_user\", JSON.stringify(session.user));"
+    },
+    {
+      "file": "scripts/updateAIAndHero.js",
+      "line": 7,
+      "snippet": "\"const [localTheme, setLocalTheme] = useState(() => localStorage.getItem('niramoy-ai-theme') || 'auto');\","
+    },
+    {
+      "file": "scripts/updateAIAndHero.js",
+      "line": 8,
+      "snippet": "\"const [localTheme, setLocalTheme] = useState(() => localStorage.getItem('niramoy-ai-theme') || 'light');\""
+    }
+  ],
+  "sessionStorageUsages": [
+    {
+      "file": "backend/scripts/auditDataSourcesAndFallbacks.js",
+      "line": 44,
+      "snippet": "if (line.includes('sessionStorage.')) {"
+    },
+    {
+      "file": "backend/scripts/updateFloatingAssistant.js",
+      "line": 10,
+      "snippet": "sessionId = sessionStorage.getItem('niramoy_ai_session_id');"
+    },
+    {
+      "file": "backend/scripts/updateFloatingAssistant.js",
+      "line": 13,
+      "snippet": "sessionStorage.setItem('niramoy_ai_session_id', sessionId);"
+    },
+    {
+      "file": "backend/scripts/updateFloatingAssistant.js",
+      "line": 20,
+      "snippet": "if (!code.includes('sessionStorage.getItem(\\'niramoy_ai_session_id\\')')) {"
+    },
+    {
+      "file": "frontend/src/components/AI/FloatingAIAssistant.jsx",
+      "line": 62,
+      "snippet": "const saved = sessionStorage.getItem(STORAGE_KEY_MESSAGES);"
+    },
+    {
+      "file": "frontend/src/components/AI/FloatingAIAssistant.jsx",
+      "line": 82,
+      "snippet": "sessionStorage.setItem(STORAGE_KEY_MESSAGES, JSON.stringify(messages.slice(-20)));"
+    },
+    {
+      "file": "frontend/src/components/AI/FloatingAIAssistant.jsx",
+      "line": 338,
+      "snippet": "const stored = sessionStorage.getItem('niramoy_user_coords');"
+    },
+    {
+      "file": "frontend/src/components/AI/FloatingAIAssistant.jsx",
+      "line": 344,
+      "snippet": "sessionId = sessionStorage.getItem('niramoy_ai_session_id');"
+    },
+    {
+      "file": "frontend/src/components/AI/FloatingAIAssistant.jsx",
+      "line": 347,
+      "snippet": "sessionStorage.setItem('niramoy_ai_session_id', sessionId);"
+    },
+    {
+      "file": "frontend/src/components/AI/FloatingAIAssistant.jsx",
+      "line": 437,
+      "snippet": "sessionStorage.removeItem(STORAGE_KEY_MESSAGES);"
+    },
+    {
+      "file": "frontend/src/components/Map/HealthcareMapPage.jsx",
+      "line": 144,
+      "snippet": "try { sessionStorage.setItem('niramoy_user_coords', JSON.stringify(coords)); } catch (_) {}"
+    },
+    {
+      "file": "frontend/src/components/Public/AIPage.jsx",
+      "line": 76,
+      "snippet": "const stored = sessionStorage.getItem('niramoy_user_coords');"
+    }
+  ],
+  "jsonImports": [
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 4,
+      "snippet": "const rawHospitals = require('../../data/hospitals/raw_hospitals_extracted.json');"
+    },
+    {
+      "file": "backend/scripts/syncFrontendHospitals.js",
+      "line": 4,
+      "snippet": "const curated = require('../../data/hospitals/verified_hospitals_curated.json');"
+    }
+  ],
+  "externalApiUrls": [
+    {
+      "file": "backend/models/ClinicalGuideline.js",
+      "line": 34,
+      "url": "https://dghs.gov.bd/guidelines"
+    },
+    {
+      "file": "backend/scripts/collect_and_store_doctor_images.js",
+      "line": 5,
+      "url": "https://bddoctordirectory.hamidslab.com/city/rajshahi/"
+    },
+    {
+      "file": "backend/scripts/collect_and_store_doctor_images.js",
+      "line": 6,
+      "url": "https://medic.bd/doctors/rajshahi-division"
+    },
+    {
+      "file": "backend/scripts/collect_and_store_doctor_images.js",
+      "line": 50,
+      "url": "https://bddoctordirectory.hamidslab.com/"
+    },
+    {
+      "file": "backend/scripts/collect_and_store_doctor_images.js",
+      "line": 50,
+      "url": "https://medic.bd/"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 89,
+      "url": "http://rmch.gov.bd"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 90,
+      "url": "http://rmch.gov.bd/facilities-and-services"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 124,
+      "url": "https://bmch.com.bd"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 125,
+      "url": "https://bmch.com.bd/hospital-facilities"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 159,
+      "url": "https://ibmcr.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 160,
+      "url": "https://ibmcr.org/hospital-overview"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 194,
+      "url": "https://ibfbd.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 195,
+      "url": "https://ibfbd.org/hospitals/rajshahi"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 229,
+      "url": "http://nhfrajshahi.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 230,
+      "url": "http://nhfrajshahi.org/facilities"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 264,
+      "url": "http://dghs.gov.bd/hospitals/rajshahi-shishu"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 298,
+      "url": "http://christianmissionhospital.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 299,
+      "url": "http://christianmissionhospital.org/about"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 333,
+      "url": "https://mod.gov.bd/cmh-rajshahi"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 367,
+      "url": "https://kidneyfoundationbd.com"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 368,
+      "url": "https://kidneyfoundationbd.com/rajshahi-branch"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 402,
+      "url": "http://rajshahicancerhospital.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 436,
+      "url": "https://police.gov.bd/units/rajshahi-hospital"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 470,
+      "url": "https://railway.gov.bd/hospitals/rajshahi"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 504,
+      "url": "http://bnsbrajshahi.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 505,
+      "url": "http://bnsbrajshahi.org/hospital"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 539,
+      "url": "https://makkaeyehospital.com"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 573,
+      "url": "http://rajshahidiabetic.org"
+    },
+    {
+      "file": "backend/scripts/curateHospitalData.js",
+      "line": 574,
+      "url": "http://rajshahidiabetic.org/services"
+    },
+    {
+      "file": "backend/scripts/extractGoogleMapsDiagnosticsFull.js",
+      "line": 178,
+      "url": "https://www.google.com/maps/search/Diagnostics+in+rajshahi/@24.3636649,88.6241339,15z?hl=en"
+    },
+    {
+      "file": "backend/scripts/extractGoogleMapsDiagnosticsFull.js",
+      "line": 180,
+      "url": "https://www.google.com/maps/search/Diagnostic+Center+Laxmipur+Rajshahi/@24.3722,88.5866,15z?hl=en"
+    },
+    {
+      "file": "backend/scripts/extractGoogleMapsHospitals.js",
+      "line": 104,
+      "url": "https://www.google.com/maps/search/hospital+in+rajshahi/@24.36368,88.5932338,13z?hl=en"
+    },
+    {
+      "file": "backend/scripts/extractGoogleMapsHospitals.js",
+      "line": 105,
+      "url": "https://www.google.com/maps/search/Hospitals+in+Laxmipur+Rajshahi/@24.3725,88.5865,15z?hl=en"
+    },
+    {
+      "file": "backend/scripts/extract_arogga_category.js",
+      "line": 12,
+      "url": "https://www.arogga.com/category/medicine/6574/non-opioid-analgesics"
+    },
+    {
+      "file": "backend/scripts/extract_arogga_category.js",
+      "line": 13,
+      "url": "https://www.arogga.com/category/medicine/6574/non-opioid-analgesics"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 39,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 174,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 215,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 256,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 297,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 338,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 379,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 420,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/scripts/generateN8nWorkflow.js",
+      "line": 556,
+      "url": "https://niramoy-health.vercel.app/api/rag/sync"
+    },
+    {
+      "file": "backend/scripts/refactorRagSync.js",
+      "line": 149,
+      "url": "https://maps.google.com"
+    },
+    {
+      "file": "backend/scripts/resolveHospitalMapsUrl.js",
+      "line": 4,
+      "url": "https://maps.app.goo.gl/nLTTdMX7am98h6k3A"
+    },
+    {
+      "file": "backend/scripts/resolveHospitalMapsUrl.js",
+      "line": 16,
+      "url": "https://maps.app.goo.gl/nLTTdMX7am98h6k3A"
+    },
+    {
+      "file": "backend/scripts/restore_371_doctors.js",
+      "line": 270,
+      "url": "https://doctors.hamidslab.com/images/92/53992.jpg"
+    },
+    {
+      "file": "backend/scripts/restore_371_doctors.js",
+      "line": 297,
+      "url": "https://doctors.hamidslab.com/images/88/9088.jpg"
+    },
+    {
+      "file": "backend/scripts/scrape_missing_specialties.js",
+      "line": 110,
+      "url": "https://medic.bd/doctors/alternative-medicine"
+    },
+    {
+      "file": "backend/scripts/scrape_missing_specialties.js",
+      "line": 111,
+      "url": "https://medic.bd/doctors/nuclear-medicine"
+    },
+    {
+      "file": "backend/scripts/scrape_missing_specialties.js",
+      "line": 112,
+      "url": "https://medic.bd/doctors/pathology-laboratory-medicine"
+    },
+    {
+      "file": "backend/scripts/scrape_missing_specialties.js",
+      "line": 113,
+      "url": "https://medic.bd/doctors/radiology-imaging"
+    },
+    {
+      "file": "backend/scripts/scrape_missing_specialties.js",
+      "line": 114,
+      "url": "https://medic.bd/doctors/reproductive-medicine-infertility"
+    },
+    {
+      "file": "backend/scripts/syncFrontendHospitals.js",
+      "line": 10,
+      "url": "https://maps.app.goo.gl/nLTTdMX7am98h6k3A"
+    },
+    {
+      "file": "backend/scripts/testFastResponse.js",
+      "line": 6,
+      "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}"
+    },
+    {
+      "file": "backend/scripts/updateAiProvider.js",
+      "line": 31,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 51,
+      "url": "https://fonts.googleapis.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 52,
+      "url": "https://fonts.gstatic.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 53,
+      "url": "https://images.unsplash.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 54,
+      "url": "https://sandbox.sslcommerz.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 54,
+      "url": "https://securepay.sslcommerz.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 55,
+      "url": "https://sandbox.sslcommerz.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 55,
+      "url": "https://securepay.sslcommerz.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 58,
+      "url": "https://sandbox.sslcommerz.com"
+    },
+    {
+      "file": "backend/server.js",
+      "line": 58,
+      "url": "https://securepay.sslcommerz.com"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 85,
+      "url": "https://n8n.srv1106977.hstgr.cloud/webhook/niramoy-ai-chat"
+    },
+    {
+      "file": "backend/services/aiProvider.js",
+      "line": 222,
+      "url": "https://api.x.ai/v1/chat/completions"
+    },
+    {
+      "file": "backend/services/aiProvider.js",
+      "line": 262,
+      "url": "https://niramoy-health.vercel.app"
+    },
+    {
+      "file": "backend/services/aiProvider.js",
+      "line": 421,
+      "url": "https://api.openai.com/v1/chat/completions"
+    },
+    {
+      "file": "backend/services/ragKnowledgeService.js",
+      "line": 420,
+      "url": "https://maps.google.com"
+    },
+    {
+      "file": "backend/services/smsService.js",
+      "line": 43,
+      "url": "https://api.mimsms.com/api/sendsms"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 17,
+      "url": "https://securepay.sslcommerz.com/gwprocess/v4/api.php"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 18,
+      "url": "https://sandbox.sslcommerz.com/gwprocess/v4/api.php"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 23,
+      "url": "https://securepay.sslcommerz.com/validator/api/validationserverAPI.php"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 24,
+      "url": "https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php"
+    },
+    {
+      "file": "backend/services/whatsappService.js",
+      "line": 30,
+      "url": "https://api.whatsapp.com/send?phone=${international}&text=${encodeURIComponent(message"
+    },
+    {
+      "file": "backend/services/whatsappService.js",
+      "line": 57,
+      "url": "https://graph.facebook.com/v21.0/${metaPhoneId}/messages"
+    },
+    {
+      "file": "backend/services/whatsappService.js",
+      "line": 189,
+      "url": "https://api.ultramsg.com/${ultraInstance}/messages/chat"
+    },
+    {
+      "file": "backend/services/whatsappService.js",
+      "line": 224,
+      "url": "https://api.twilio.com/2010-04-01/Accounts/${twilioSid}/Messages.json"
+    },
+    {
+      "file": "backend/test/aroggaCatalog.test.js",
+      "line": 13,
+      "url": "https://www.arogga.com/product/123/test"
+    },
+    {
+      "file": "backend/test/aroggaCatalog.test.js",
+      "line": 35,
+      "url": "https://images.example.test/product-123.webp"
+    },
+    {
+      "file": "backend/test/healthPassport.test.js",
+      "line": 46,
+      "url": "https://niramoy.health/health-pass#${rawToken}"
+    },
+    {
+      "file": "backend/test/hospitalDirectory.test.js",
+      "line": 55,
+      "url": "http://rmch.gov.bd"
+    },
+    {
+      "file": "backend/test/hospitalDirectory.test.js",
+      "line": 212,
+      "url": "http://christianmissionhospital.org"
+    },
+    {
+      "file": "backend/test/hospitalDirectory.test.js",
+      "line": 222,
+      "url": "http://christianmissionhospital.org"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 132,
+      "url": "https://www.arogga.com/product/123/napa"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 178,
+      "url": "https://example.test/product/bestfresh"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 676,
+      "url": "https://example.test/image.png"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 979,
+      "url": "https://licensed-feed.test/catalog"
+    },
+    {
+      "file": "backend/test/testAllEndpointsAudit.js",
+      "line": 171,
+      "url": "https://niramoy-preview-pr12.vercel.app"
+    },
+    {
+      "file": "backend/test/testAllEndpointsAudit.js",
+      "line": 173,
+      "url": "https://niramoy-preview-pr12.vercel.app"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 244,
+      "url": "https://bddoctordirectory.hamidslab.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 245,
+      "url": "https://bddoctordirectory.hamidslab.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 249,
+      "url": "https://bddoctordirectory.hamidslab.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 255,
+      "url": "https://other.com/doctor/xyz/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 311,
+      "url": "https://example.com/dr-karim.jpg"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 312,
+      "url": "https://sourceb.com/dr-karim"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 408,
+      "url": "https://example.com/ahmed.jpg"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 422,
+      "url": "https://webb.com/ahmed"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 522,
+      "url": "https://bddoctor.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 523,
+      "url": "https://bddoctor.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 525,
+      "url": "https://bddoctor.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/test/testDoctorDeduplication.js",
+      "line": 526,
+      "url": "https://bddoctor.com/doctor/dr-test/"
+    },
+    {
+      "file": "backend/utils/geoHelper.js",
+      "line": 63,
+      "url": "https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin"
+    },
+    {
+      "file": "backend/utils/geoHelper.js",
+      "line": 65,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest"
+    },
+    {
+      "file": "frontend/src/components/AI/AgentCards.jsx",
+      "line": 12,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${data.latitude},${data.longitude}"
+    },
+    {
+      "file": "frontend/src/components/AI/AgentCards.jsx",
+      "line": 12,
+      "url": "https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.address"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 324,
+      "url": "https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${center.latitude},${center.longitude}"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 332,
+      "url": "https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${dest}"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 334,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${dest}"
+    },
+    {
+      "file": "frontend/src/components/Doctor/DoctorDiscovery.jsx",
+      "line": 962,
+      "url": "https://bddoctordirectory.hamidslab.com"
+    },
+    {
+      "file": "frontend/src/components/Doctor/DoctorProfile.jsx",
+      "line": 72,
+      "url": "https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(chamber.address"
+    },
+    {
+      "file": "frontend/src/components/Doctor/TeleconsultationRoom.jsx",
+      "line": 150,
+      "url": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "frontend/src/components/Doctor/TeleconsultationRoom.jsx",
+      "line": 170,
+      "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "file": "frontend/src/components/Hospitals/HospitalSearchPage.jsx",
+      "line": 98,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&origin=${userCoords.lat},${userCoords.lng}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Hospitals/HospitalSearchPage.jsx",
+      "line": 100,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Hospitals/HospitalSearchPage.jsx",
+      "line": 101,
+      "url": "https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.name"
+    },
+    {
+      "file": "frontend/src/components/Hospitals/HospitalSearchPage.jsx",
+      "line": 487,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&origin=${userCoords.lat},${userCoords.lng}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Hospitals/HospitalSearchPage.jsx",
+      "line": 489,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Hospitals/HospitalSearchPage.jsx",
+      "line": 490,
+      "url": "https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.name"
+    },
+    {
+      "file": "frontend/src/components/Layout/NiramoyFooter.jsx",
+      "line": 49,
+      "url": "https://facebook.com"
+    },
+    {
+      "file": "frontend/src/components/Layout/NiramoyFooter.jsx",
+      "line": 58,
+      "url": "https://instagram.com"
+    },
+    {
+      "file": "frontend/src/components/Layout/NiramoyFooter.jsx",
+      "line": 67,
+      "url": "https://linkedin.com"
+    },
+    {
+      "file": "frontend/src/components/Map/HealthcareMapPage.jsx",
+      "line": 502,
+      "url": "https://www.google.com/maps/dir/?api=1&origin=${userLocation.latitude},${userLocation.longitude}&destination=${item.latitude},${item.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Map/HealthcareMapPage.jsx",
+      "line": 503,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Map/NiramoyInteractiveMap.jsx",
+      "line": 10,
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "file": "frontend/src/components/Map/NiramoyInteractiveMap.jsx",
+      "line": 239,
+      "url": "https://www.google.com/maps/dir/?api=1&origin=${userLocation.latitude},${userLocation.longitude}&destination=${lat},${lng}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Map/NiramoyInteractiveMap.jsx",
+      "line": 240,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyDetail.jsx",
+      "line": 269,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyDetail.jsx",
+      "line": 270,
+      "url": "https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pharmacy.name"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyDirectory.jsx",
+      "line": 208,
+      "url": "https://www.google.com/maps/dir/?api=1&origin=${userLocation.latitude},${userLocation.longitude}&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyDirectory.jsx",
+      "line": 210,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyDirectory.jsx",
+      "line": 213,
+      "url": "https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pharmacy.name"
+    },
+    {
+      "file": "frontend/src/components/Portal/PatientPortal.jsx",
+      "line": 1249,
+      "url": "https://www.openstreetmap.org/?mlat="
+    },
+    {
+      "file": "frontend/src/components/Public/FacilityDirectoryPage.jsx",
+      "line": 270,
+      "url": "https://www.google.com/maps/dir/?api=1&destination=${fac.lat},${fac.lng}&travelmode=driving"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 22,
+      "url": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 29,
+      "url": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 36,
+      "url": "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 43,
+      "url": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 50,
+      "url": "https://images.unsplash.com/photo-1594824813579-247b9933256d?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 57,
+      "url": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 64,
+      "url": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 71,
+      "url": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 78,
+      "url": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 85,
+      "url": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 92,
+      "url": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 99,
+      "url": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 106,
+      "url": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 113,
+      "url": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 120,
+      "url": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 127,
+      "url": "https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 134,
+      "url": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80"
+    }
+  ],
+  "fallbackPatterns": [],
+  "mockOrDummyVariables": [
+    {
+      "file": "backend/controllers/adminAuthController.js",
+      "line": 104,
+      "snippet": "const adminFallback = {"
+    },
+    {
+      "file": "backend/controllers/adminAuthController.js",
+      "line": 113,
+      "snippet": "const token = generateAdminToken(adminFallback);"
+    },
+    {
+      "file": "backend/controllers/adminAuthController.js",
+      "line": 115,
+      "snippet": "return successResponse(res, { user: adminFallback, token }, \"Admin login successful\");"
+    },
+    {
+      "file": "backend/controllers/authController.js",
+      "line": 358,
+      "snippet": "console.warn(\"[SMS Fallback Log] SMS error:\", err.message);"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 278,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 286,
+      "snippet": "sampleType: 'Blood (Fasting)',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 294,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 302,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 310,
+      "snippet": "sampleType: 'Imaging',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 318,
+      "snippet": "sampleType: 'Ultrasound',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 326,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 327,
+      "snippet": "preparation: 'Morning sample preferred before taking thyroid medication',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 334,
+      "snippet": "sampleType: 'Urine',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 335,
+      "snippet": "preparation: 'Clean-catch midstream urine sample collected in sterile container',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 342,
+      "snippet": "sampleType: 'Blood (Fasting)',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 343,
+      "snippet": "preparation: '8-10 hours overnight fasting required before sample',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 350,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 358,
+      "snippet": "sampleType: 'Electrophysiology',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 366,
+      "snippet": "sampleType: 'Ultrasound',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 374,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 382,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 390,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 398,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 406,
+      "snippet": "sampleType: 'Stool',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 407,
+      "snippet": "preparation: 'Collect fresh sample in clean dry container provided by lab',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 414,
+      "snippet": "sampleType: 'Blood + Urine',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 422,
+      "snippet": "sampleType: 'Blood + Urine',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 430,
+      "snippet": "sampleType: 'Blood + ECG',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 438,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 439,
+      "snippet": "preparation: 'Morning sample preferred',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 453,
+      "snippet": "sampleType: 'Imaging',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 463,
+      "snippet": "sampleType: 'Ultrasound',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 474,
+      "snippet": "preparation: 'Fresh midstream sample in clean container',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 483,
+      "snippet": "sampleType: 'Scan',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 493,
+      "snippet": "sampleType: 'Electrophysiology',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 502,
+      "snippet": "sampleType: 'Clinical Sample',"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 544,
+      "snippet": "sampleType: meta.sampleType,"
+    },
+    {
+      "file": "backend/controllers/hospitalController.js",
+      "line": 594,
+      "snippet": "sampleType: entry.sampleType,"
+    },
+    {
+      "file": "backend/models/Test.js",
+      "line": 41,
+      "snippet": "home_sample_collection: { type: Boolean, default: false },"
+    },
+    {
+      "file": "backend/routes/bloodBank.js",
+      "line": 48,
+      "snippet": "const FALLBACK_ORGANIZATIONS = ["
+    },
+    {
+      "file": "backend/routes/bloodBank.js",
+      "line": 378,
+      "snippet": "console.warn('DB query deferred, using fallback organizations:', dbErr.message);"
+    },
+    {
+      "file": "backend/routes/bloodBank.js",
+      "line": 382,
+      "snippet": "organizations = [...FALLBACK_ORGANIZATIONS];"
+    },
+    {
+      "file": "backend/routes/bloodBank.js",
+      "line": 546,
+      "snippet": "const activeOrgs = FALLBACK_ORGANIZATIONS.slice(0, 5);"
+    },
+    {
+      "file": "backend/routes/clinical.js",
+      "line": 110,
+      "snippet": "model_version: \"fallback-heuristic-1.0.0\","
+    },
+    {
+      "file": "backend/routes/clinical.js",
+      "line": 116,
+      "snippet": "disclaimer: \"⚠️ Screening indicator (Offline Fallback)\""
+    },
+    {
+      "file": "backend/routes/clinical.js",
+      "line": 117,
+      "snippet": "}, \"CKD screening processed via gateway fallback\");"
+    },
+    {
+      "file": "backend/scripts/auditDataSourcesAndFallbacks.js",
+      "line": 29,
+      "snippet": "fallbackPatterns: [],"
+    },
+    {
+      "file": "backend/scripts/auditDataSourcesAndFallbacks.js",
+      "line": 30,
+      "snippet": "mockOrDummyVariables: []"
+    },
+    {
+      "file": "backend/scripts/auditDataSourcesAndFallbacks.js",
+      "line": 60,
+      "snippet": "findings.mockOrDummyVariables.push({ file: relPath, line: lineNum + 1, snippet: line.trim() });"
+    },
+    {
+      "file": "backend/scripts/auditDataSourcesAndFallbacks.js",
+      "line": 70,
+      "snippet": "console.log('Mock/Fallback references:', findings.mockOrDummyVariables.length);"
+    },
+    {
+      "file": "backend/scripts/audit_codebase_data_dependencies.js",
+      "line": 37,
+      "snippet": "if (content.includes('MOCK_') || content.includes('mockDoctors') || content.includes('mockHospitals') || content.includes('mockMedicines')) {"
+    },
+    {
+      "file": "backend/scripts/audit_codebase_data_dependencies.js",
+      "line": 38,
+      "snippet": "findings.hardcodedDatasets.push({ file: relPath, pattern: 'MOCK_* pattern' });"
+    },
+    {
+      "file": "backend/scripts/audit_codebase_data_dependencies.js",
+      "line": 64,
+      "snippet": "console.log('\\n--- MOCK DATASETS IN CODE ---');"
+    },
+    {
+      "file": "backend/scripts/audit_duplicates.js",
+      "line": 22,
+      "snippet": "const sampleDup = await Doctor.find({ name: /Noor-E-Atia Lovely/i }).lean();"
+    },
+    {
+      "file": "backend/scripts/audit_duplicates.js",
+      "line": 23,
+      "snippet": "console.log(`Found ${sampleDup.length} records for Dr. Noor-E-Atia Lovely:`);"
+    },
+    {
+      "file": "backend/scripts/audit_duplicates.js",
+      "line": 24,
+      "snippet": "sampleDup.forEach(d => console.log(`  - ID: ${d._id} | Slug: ${d.slug} | Specialty: \"${d.specialty}\" | Chambers: ${d.chambers?.length}`));"
+    },
+    {
+      "file": "backend/scripts/audit_facility_extraction.js",
+      "line": 36,
+      "snippet": "sampleDoc: doc.name,"
+    },
+    {
+      "file": "backend/scripts/audit_facility_extraction.js",
+      "line": 50,
+      "snippet": "console.log(`Sample workplaces (first 10):`, Array.from(workplaces).slice(0, 10));"
+    },
+    {
+      "file": "backend/scripts/audit_hospitals_data.js",
+      "line": 27,
+      "snippet": "console.log('Sample hospital in MongoDB:', {"
+    },
+    {
+      "file": "backend/scripts/check_medicine_diff.js",
+      "line": 37,
+      "snippet": "console.log('Sample missing:', missingFiles.slice(0, 10));"
+    },
+    {
+      "file": "backend/scripts/check_tests.js",
+      "line": 8,
+      "snippet": "const sample = await Test.findOne().lean();"
+    },
+    {
+      "file": "backend/scripts/collect_and_store_doctor_images.js",
+      "line": 248,
+      "snippet": "console.log('Sample files:', files.slice(0, 10));"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 10,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 20,
+      "snippet": "sampleType: 'Blood (Fasting)',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 30,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 40,
+      "snippet": "sampleType: 'Blood (Fasting)',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 42,
+      "snippet": "preparation: '8-10 hours overnight fasting required before sample',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 50,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 60,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 70,
+      "snippet": "sampleType: 'Imaging',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 80,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 82,
+      "snippet": "preparation: 'Morning sample preferred before taking thyroid medication',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 90,
+      "snippet": "sampleType: 'Ultrasound',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 100,
+      "snippet": "sampleType: 'Urine',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 102,
+      "snippet": "preparation: 'Clean-catch midstream urine sample collected in sterile container',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 110,
+      "snippet": "sampleType: 'Electrophysiology',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 120,
+      "snippet": "sampleType: 'Ultrasound',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 130,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 140,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 150,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 160,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 170,
+      "snippet": "sampleType: 'Stool',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 172,
+      "snippet": "preparation: 'Collect fresh sample in clean dry container provided by lab',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 180,
+      "snippet": "sampleType: 'Blood + Urine',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 190,
+      "snippet": "sampleType: 'Blood + Urine',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 200,
+      "snippet": "sampleType: 'Blood + ECG',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 210,
+      "snippet": "sampleType: 'Blood',"
+    },
+    {
+      "file": "backend/scripts/enrich_diagnostic_catalog.js",
+      "line": 212,
+      "snippet": "preparation: 'Morning sample preferred',"
+    },
+    {
+      "file": "backend/scripts/extractGoogleMapsHospitals.js",
+      "line": 275,
+      "snippet": "console.log('Sample verified hospitals:');"
+    },
+    {
+      "file": "backend/scripts/extract_facilities.js",
+      "line": 342,
+      "snippet": "console.log(`\\nSample Extracted Diagnostic Centers (Top 10):`);"
+    },
+    {
+      "file": "backend/scripts/extract_facilities.js",
+      "line": 347,
+      "snippet": "console.log(`\\nSample Extracted Hospitals (Top 10):`);"
+    },
+    {
+      "file": "backend/scripts/forensicDatabaseAudit.js",
+      "line": 53,
+      "snippet": "const sample = count > 0 ? await coll.findOne({}, { projection: { password: 0, token: 0, resetPasswordToken: 0, verificationToken: 0 } }) : null;"
+    },
+    {
+      "file": "backend/scripts/forensicDatabaseAudit.js",
+      "line": 55,
+      "snippet": "const fields = sample ? Object.keys(sample).map(k => {"
+    },
+    {
+      "file": "backend/scripts/forensicDatabaseAudit.js",
+      "line": 56,
+      "snippet": "const val = sample[k];"
+    },
+    {
+      "file": "backend/scripts/importGoogleMapsDiagnostics.js",
+      "line": 15,
+      "snippet": "{ name: 'Thyroid Function Test (TSH, FT4)', fee: 1100, preparation: 'Morning sample preferred', active: true },"
+    },
+    {
+      "file": "backend/scripts/importGoogleMapsHospitals.js",
+      "line": 261,
+      "snippet": "sampleHospitals: verifiedHospitals.slice(0, 10).map(h => ({"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 21,
+      "snippet": "const sample = await Medicine.findOne({ source_key: 'arogga_catalog' });"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 22,
+      "snippet": "if (sample) {"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 23,
+      "snippet": "console.log('Sample arogga_catalog item:');"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 24,
+      "snippet": "console.log('  brand_name:', sample.brand_name);"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 25,
+      "snippet": "console.log('  image_url:', sample.image_url);"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 26,
+      "snippet": "console.log('  images:', sample.images);"
+    },
+    {
+      "file": "backend/scripts/inspectDb.js",
+      "line": 27,
+      "snippet": "console.log('  image_rights_reference:', sample.image_rights_reference);"
+    },
+    {
+      "file": "backend/scripts/inspectDiagnosticDb.js",
+      "line": 39,
+      "snippet": "sampleCenters: centers.slice(0, 3).map(s => ({"
+    },
+    {
+      "file": "backend/scripts/inspectDoctorAccount.js",
+      "line": 20,
+      "snippet": "const sampleDoctors = await mongoose.connection.collection('doctors').find().limit(5).toArray();"
+    },
+    {
+      "file": "backend/scripts/inspectDoctorAccount.js",
+      "line": 21,
+      "snippet": "console.log('Sample doctors in DB:');"
+    },
+    {
+      "file": "backend/scripts/inspectDoctorAccount.js",
+      "line": 22,
+      "snippet": "sampleDoctors.forEach(d => {"
+    },
+    {
+      "file": "backend/scripts/inspectHospitals.js",
+      "line": 9,
+      "snippet": "console.log('Sample names and areas:');"
+    },
+    {
+      "file": "backend/scripts/inspectPharmacies.js",
+      "line": 11,
+      "snippet": "const sample = await Pharmacy.find().limit(5).lean();"
+    },
+    {
+      "file": "backend/scripts/inspectPharmacies.js",
+      "line": 13,
+      "snippet": "console.log('Sample pharmacies:', JSON.stringify(sample, null, 2));"
+    },
+    {
+      "file": "backend/scripts/inspect_doctor_dups.js",
+      "line": 8,
+      "snippet": "const sampleNames = ['Noor-E-Atia Lovely', 'Abdullah Al Mamun', 'Ashik Iqbal'];"
+    },
+    {
+      "file": "backend/scripts/inspect_doctor_dups.js",
+      "line": 10,
+      "snippet": "for (const name of sampleNames) {"
+    },
+    {
+      "file": "backend/scripts/inspect_hospitals_db.js",
+      "line": 19,
+      "snippet": "const sample = await Hospital.findOne({});"
+    },
+    {
+      "file": "backend/scripts/inspect_hospitals_db.js",
+      "line": 20,
+      "snippet": "console.log('Sample Hospital keys:', Object.keys(sample.toObject()));"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 24,
+      "snippet": "const sample = await db.collection('medicines').findOne({});"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 25,
+      "snippet": "console.log('Sample Medicine:', {"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 26,
+      "snippet": "_id: sample._id,"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 27,
+      "snippet": "name: sample.name || sample.brand_name,"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 28,
+      "snippet": "generic: sample.generic_name,"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 29,
+      "snippet": "strength: sample.strength,"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 30,
+      "snippet": "price: sample.price || sample.unit_price,"
+    },
+    {
+      "file": "backend/scripts/inspect_medicines_db.js",
+      "line": 31,
+      "snippet": "images: sample.images"
+    },
+    {
+      "file": "backend/scripts/inspect_mock_resources.js",
+      "line": 4,
+      "snippet": "const match = content.match(/export const MOCK_RESOURCES = (\\{[\\s\\S]*?\\n\\};)/);"
+    },
+    {
+      "file": "backend/scripts/inspect_mock_resources.js",
+      "line": 8,
+      "snippet": "console.log('MOCK_RESOURCES has hospital keys:', keys.length, keys);"
+    },
+    {
+      "file": "backend/scripts/inspect_mock_resources.js",
+      "line": 10,
+      "snippet": "console.log('Could not match MOCK_RESOURCES');"
+    },
+    {
+      "file": "backend/scripts/refactorRagSync.js",
+      "line": 208,
+      "snippet": "- **Sample Collection:** On-site & Home Collection Supported"
+    },
+    {
+      "file": "backend/scripts/refactorRagSync.js",
+      "line": 215,
+      "snippet": "### Home Sample Collection Booking:"
+    },
+    {
+      "file": "backend/scripts/runDatabaseAudit.js",
+      "line": 53,
+      "snippet": "const sampleLimit = Math.min(totalDocs, 500);"
+    },
+    {
+      "file": "backend/scripts/runDatabaseAudit.js",
+      "line": 54,
+      "snippet": "const docs = await db.collection(collName).find({}).limit(sampleLimit).toArray();"
+    },
+    {
+      "file": "backend/scripts/runDatabaseAudit.js",
+      "line": 134,
+      "snippet": "const presentPct = ((stats.count / sampleLimit) * 100).toFixed(1);"
+    },
+    {
+      "file": "backend/scripts/runDatabaseAudit.js",
+      "line": 135,
+      "snippet": "const nullPct = ((stats.nullCount / sampleLimit) * 100).toFixed(1);"
+    },
+    {
+      "file": "backend/scripts/runDatabaseAudit.js",
+      "line": 136,
+      "snippet": "const emptyPct = ((stats.emptyCount / sampleLimit) * 100).toFixed(1);"
+    },
+    {
+      "file": "backend/scripts/runDatabaseAudit.js",
+      "line": 137,
+      "snippet": "const missingPct = (((sampleLimit - stats.count) / sampleLimit) * 100).toFixed(1);"
+    },
+    {
+      "file": "backend/scripts/syncFrontendHospitals.js",
+      "line": 34,
+      "snippet": "export const MOCK_RESOURCES = {"
+    },
+    {
+      "file": "backend/scripts/testClinicalApi.js",
+      "line": 91,
+      "snippet": "console.log(\"Sample brands:\", brands.slice(0, 4).map(b => `${b.brand_name} (${b.manufacturer})`));"
+    },
+    {
+      "file": "backend/scripts/testPythonAiService.js",
+      "line": 103,
+      "snippet": "const samples = [];"
+    },
+    {
+      "file": "backend/scripts/testPythonAiService.js",
+      "line": 113,
+      "snippet": "samples.push(v);"
+    },
+    {
+      "file": "backend/scripts/testPythonAiService.js",
+      "line": 118,
+      "snippet": "lead_ii_samples: samples"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 45,
+      "snippet": "const fallbackResult = await aiProvider.callGemini({"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 55,
+      "snippet": "if (fallbackResult && fallbackResult.reply) {"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 56,
+      "snippet": "console.log('[Safe Fallback]: Google Gemini generated grounded clinical reply successfully!');"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 57,
+      "snippet": "emit({ type: 'text_delta', text: fallbackResult.reply });"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 61,
+      "snippet": "} else if (fallbackResult.entities && fallbackResult.entities.length > 0) {"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 62,
+      "snippet": "emit({ type: 'ui_payload', widget: 'DIAGNOSTIC_CARDS', data: fallbackResult.entities });"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 66,
+      "snippet": "} catch (fallbackErr) {"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 67,
+      "snippet": "console.warn('[Gemini Fallback Warning]:', fallbackErr.message, '- Using local clinical engine');"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 79,
+      "snippet": "console.log('[Safe Fallback]: Local Clinical Engine generated grounded reply successfully!');"
+    },
+    {
+      "file": "backend/scripts/updateOrchestratorFallback.js",
+      "line": 103,
+      "snippet": "console.log('Successfully updated orchestrator.js with multi-tier safe fallback!');"
+    },
+    {
+      "file": "backend/scripts/update_frontend_doctors.js",
+      "line": 44,
+      "snippet": "* Niramoy — Real Rajshahi Doctors Fallback Cache"
+    },
+    {
+      "file": "backend/seed/seedDemoAndTransactions.js",
+      "line": 94,
+      "snippet": "const sampleTransactions = ["
+    },
+    {
+      "file": "backend/seed/seedDemoAndTransactions.js",
+      "line": 413,
+      "snippet": "await Payment.insertMany(sampleTransactions);"
+    },
+    {
+      "file": "backend/seed/seedDemoAndTransactions.js",
+      "line": 414,
+      "snippet": "console.log(`Successfully seeded ${sampleTransactions.length} platform transactions with full status transition history.`);"
+    },
+    {
+      "file": "backend/seed.js",
+      "line": 211,
+      "snippet": "{ name: 'Thyroid Function Test (TSH)', category: 'Hormone & Immunology', fee: 600, preparation: 'Early morning sample preferred, medication instructions apply', delivery: 'Next Day', synonyms: ['TSH', 'Thyroid Stimulating Hormone', 'থাইরয়েড টেস্ট'] },"
+    },
+    {
+      "file": "backend/seed.js",
+      "line": 212,
+      "snippet": "{ name: 'Urine Routine Examination (R/M/E)', category: 'Pathology', fee: 180, preparation: 'Clean catch midstream morning urine sample', delivery: 'Same Day (within 2 hours)', synonyms: ['Urine RE', 'Urine Routine', 'প্রস্রাব পরীক্ষা'] },"
+    },
+    {
+      "file": "backend/seed.js",
+      "line": 502,
+      "snippet": "home_sample_collection: ['Complete Blood Count (CBC)', 'Lipid Profile', 'Fasting Blood Sugar (FBS)', 'HbA1c (Glycated Hemoglobin)'].includes(t.name),"
+    },
+    {
+      "file": "backend/services/accountInventoryService.js",
+      "line": 208,
+      "snippet": "* No mocked or fabricated data; executes safely with batching."
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 164,
+      "snippet": "const fallbackResult = await aiProvider.callGemini({"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 174,
+      "snippet": "if (fallbackResult && fallbackResult.reply) {"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 175,
+      "snippet": "console.log('[Safe Fallback]: Google Gemini generated grounded clinical reply successfully!');"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 176,
+      "snippet": "emit({ type: 'text_delta', text: fallbackResult.reply });"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 180,
+      "snippet": "} else if (fallbackResult.entities && fallbackResult.entities.length > 0) {"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 181,
+      "snippet": "emit({ type: 'ui_payload', widget: 'DIAGNOSTIC_CARDS', data: fallbackResult.entities });"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 185,
+      "snippet": "} catch (fallbackErr) {"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 186,
+      "snippet": "console.warn('[Gemini Fallback Warning]:', fallbackErr.message, '- Using local clinical engine');"
+    },
+    {
+      "file": "backend/services/aiAgent/orchestrator.js",
+      "line": 198,
+      "snippet": "console.log('[Safe Fallback]: Local Clinical Engine generated grounded reply successfully!');"
+    },
+    {
+      "file": "backend/services/aiProvider.js",
+      "line": 28,
+      "snippet": "3. DIAGNOSTICS & HOME SAMPLE COLLECTION (/diagnostics):"
+    },
+    {
+      "file": "backend/services/aiProvider.js",
+      "line": 31,
+      "snippet": "- Home sample collection is available: phlebotomists collect blood/urine samples directly from home in Rajshahi."
+    },
+    {
+      "file": "backend/services/aiProvider.js",
+      "line": 101,
+      "snippet": "return \"local_fallback\";"
+    },
+    {
+      "file": "backend/services/aiService.js",
+      "line": 469,
+      "snippet": "const fallbackDoctors = await Doctor.find({ is_active: { $ne: false } }).limit(3).lean();"
+    },
+    {
+      "file": "backend/services/aiService.js",
+      "line": 470,
+      "snippet": "return this.formatDoctorResults(fallbackDoctors, lang, false);"
+    },
+    {
+      "file": "backend/services/prescriptionOcrService.js",
+      "line": 122,
+      "snippet": "console.warn('[PrescriptionOCR] Mammoth DOCX parsing fallback:', docxErr.message);"
+    },
+    {
+      "file": "backend/services/ragKnowledgeService.js",
+      "line": 109,
+      "snippet": "title: 'Diagnostic Centers and Home Sample Collection (ডায়াগনস্টিক টেস্ট ও হোম স্যাম্পল)',"
+    },
+    {
+      "file": "backend/services/ragKnowledgeService.js",
+      "line": 112,
+      "snippet": "### Diagnostic Centers and Home Sample Collection in Rajshahi"
+    },
+    {
+      "file": "backend/services/ragKnowledgeService.js",
+      "line": 121,
+      "snippet": "- **Home Sample Collection:** Certified medical phlebotomists can collect blood and urine samples directly from your residence in Rajshahi. Book through \\`/diagnostics\\`."
+    },
+    {
+      "file": "backend/services/ragKnowledgeService.js",
+      "line": 475,
+      "snippet": "- **Sample Collection:** On-site & Home Collection Supported"
+    },
+    {
+      "file": "backend/services/ragKnowledgeService.js",
+      "line": 482,
+      "snippet": "### Home Sample Collection Booking:"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 115,
+      "snippet": "? this._generateSandboxFallbackUrl(transactionId, amount, appointment)"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 120,
+      "snippet": "? this._generateSandboxFallbackUrl(transactionId, amount, appointment)"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 134,
+      "snippet": "if (val_id.startsWith(\"SIM_VAL_\") || val_id === \"SANDBOX_MOCK_VAL\") {"
+    },
+    {
+      "file": "backend/services/sslcommerzService.js",
+      "line": 232,
+      "snippet": "_generateSandboxFallbackUrl(transactionId, amount, appointment) {"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 11,
+      "snippet": "this._localFallback = null;"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 14,
+      "snippet": "getLocalFallback() {"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 15,
+      "snippet": "if (!this._localFallback) {"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 17,
+      "snippet": "this._localFallback = new LocalStorageProvider({ baseUrl: this.baseUrl });"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 19,
+      "snippet": "return this._localFallback;"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 37,
+      "snippet": "return this.getLocalFallback().upload(storageKey, buffer, mimeType, metadata);"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 79,
+      "snippet": "if (!bucket) return this.getLocalFallback().get(storageKey);"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 84,
+      "snippet": "if (this.getLocalFallback().exists(storageKey)) {"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 85,
+      "snippet": "return this.getLocalFallback().get(storageKey);"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 102,
+      "snippet": "if (!bucket) return this.getLocalFallback().exists(storageKey);"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 106,
+      "snippet": "return this.getLocalFallback().exists(storageKey);"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 114,
+      "snippet": "if (!bucket) return this.getLocalFallback().getMetadata(storageKey);"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 118,
+      "snippet": "if (await this.getLocalFallback().exists(storageKey)) {"
+    },
+    {
+      "file": "backend/services/storage/GridFSStorageProvider.js",
+      "line": 119,
+      "snippet": "return this.getLocalFallback().getMetadata(storageKey);"
+    },
+    {
+      "file": "backend/services/storage/S3StorageProvider.js",
+      "line": 13,
+      "snippet": "this.fallbackLocal = null;"
+    },
+    {
+      "file": "backend/services/whatsappService.js",
+      "line": 39,
+      "snippet": "* @param {string} options.message - Text message content (for text / fallback)"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 73,
+      "snippet": "const mock=t.mock.method(axios,'get',async()=>({data:{status:'VALID',amount:'1000.00',currency:'BDT',tran_id:'expected',...patch}}));"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 79,
+      "snippet": "t.mock.method(gateway,'validateOrder',async()=>({success:false}));"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 84,
+      "snippet": "t.mock.method(gateway,'validateOrder',async()=>({success:true,status:'VALID',bankTranId:'TEST-REFERENCE',raw:{status:'VALID'}}));"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 100,
+      "snippet": "t.mock.method(gateway,'validateOrder',async()=>({success:true,status:'VALID',raw:{status:'VALID'}}));"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 109,
+      "snippet": "t.mock.method(gateway,'validateOrder',async()=>({success:true,status:'VALID',raw:{status:'VALID'}}));"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 110,
+      "snippet": "t.mock.method(require('../services/financeService'),'recordReceipt',async()=>{throw new Error('Test ledger failure');});"
+    },
+    {
+      "file": "backend/test/adminFinance.integration.test.js",
+      "line": 116,
+      "snippet": "t.mock.method(gateway,'validateOrder',async()=>({success:true,status:'VALID',raw:{status:'VALID'}}));"
+    },
+    {
+      "file": "backend/test/aroggaCatalog.test.js",
+      "line": 25,
+      "snippet": "assert.throws(()=>inspect('id,name\\n1,Sample'));"
+    },
+    {
+      "file": "backend/test/diagnosticDirectory.test.js",
+      "line": 168,
+      "snippet": "const sample = await Hospital.findOne({ name: /Revive/ }).lean();"
+    },
+    {
+      "file": "backend/test/diagnosticDirectory.test.js",
+      "line": 169,
+      "snippet": "assert.ok(sample, 'Sample center must exist');"
+    },
+    {
+      "file": "backend/test/diagnosticDirectory.test.js",
+      "line": 171,
+      "snippet": "const res = await request(app).get(`/api/diagnostics/${sample._id}`);"
+    },
+    {
+      "file": "backend/test/diagnosticDirectory.test.js",
+      "line": 174,
+      "snippet": "assert.equal(res.body.data.name, sample.name);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 130,
+      "snippet": "path: '/mock/path/napa.png'"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 164,
+      "snippet": "const mockImageBuffer = await sharp({"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 177,
+      "snippet": "screenshotPathOrBuffer: mockImageBuffer,"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 253,
+      "snippet": "const sample = await Medicine.findOne({ category: 'Eye Preparations' }).lean();"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 254,
+      "snippet": "assert.ok(sample.brand_name);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 255,
+      "snippet": "assert.ok(sample.slug);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 256,
+      "snippet": "assert.ok(sample.image_url);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 257,
+      "snippet": "assert.equal(sample.image_rights_reference, 'Ingested and permanently archived in Niramoy catalog storage');"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 258,
+      "snippet": "assert.equal(sample.publication_status, 'published');"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 280,
+      "snippet": "const sampleMed = listRes.body.data[0];"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 281,
+      "snippet": "assert.ok(sampleMed.brand_name);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 282,
+      "snippet": "assert.ok(sampleMed.slug);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 285,
+      "snippet": "const slugRes = await request(app).get(`/api/medicines/${sampleMed.slug}`);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 287,
+      "snippet": "assert.equal(slugRes.body.data.medicine.slug, sampleMed.slug);"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 290,
+      "snippet": "const imageUrl = sampleMed.image_url;"
+    },
+    {
+      "file": "backend/test/medicineCatalogIngestion.test.js",
+      "line": 307,
+      "snippet": "const dosageRes = await request(app).get(`/api/medicines?category=Eye%20Preparations&dosage_form=${encodeURIComponent(sampleMed.dosage_form)}`);"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 741,
+      "snippet": "const mock = t.mock.method(Medicine, \"bulkWrite\", async function (...args) {"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 746,
+      "snippet": "mock.mock.restore();"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 819,
+      "snippet": "const mock = t.mock.method(Prescription, \"create\", async () => {"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 823,
+      "snippet": "mock.mock.restore();"
+    },
+    {
+      "file": "backend/test/portal.integration.test.js",
+      "line": 988,
+      "snippet": "t.mock.method(require(\"axios\"), \"get\", async (url, options) => {"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 83,
+      "snippet": "const result = await extractDocumentText(pdfBuffer, 'application/pdf', 'sample_prescription.pdf');"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 90,
+      "snippet": "const sampleText = `"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 100,
+      "snippet": "const candidates = parsePrescriptionLines(sampleText);"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 156,
+      "snippet": "const paracetamolSample = await Medicine.findOne({ brand_name: 'Ace 500', is_active: true });"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 157,
+      "snippet": "assert.ok(paracetamolSample, 'Target sample medicine should exist');"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 159,
+      "snippet": "const alternatives = await findSafeAlternatives(paracetamolSample);"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 163,
+      "snippet": "assert.notEqual(String(alt._id), String(paracetamolSample._id), 'Alternative must not be the same medicine');"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 164,
+      "snippet": "assert.equal(alt.generic_name.toLowerCase(), paracetamolSample.generic_name.toLowerCase(), 'Must have same active ingredient');"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 165,
+      "snippet": "assert.equal(alt.strength.toLowerCase(), paracetamolSample.strength.toLowerCase(), 'Must have same strength');"
+    },
+    {
+      "file": "backend/test/prescriptionOcr.test.js",
+      "line": 166,
+      "snippet": "assert.equal(alt.dosage_form.toLowerCase(), paracetamolSample.dosage_form.toLowerCase(), 'Must have same dosage form');"
+    },
+    {
+      "file": "backend/test/test-map-and-grok.js",
+      "line": 60,
+      "snippet": "console.log(\"\\n[Test 5] Testing Grok AI Integration & Safe Fallbacks...\");"
+    },
+    {
+      "file": "backend/test/test-map-and-grok.js",
+      "line": 77,
+      "snippet": "console.log(\"✓ AI engine executed successfully with verified entities and fallback\");"
+    },
+    {
+      "file": "backend/test/testAllEndpointsAudit.js",
+      "line": 90,
+      "snippet": "const sampleDoctor = docListRes.body.data[0];"
+    },
+    {
+      "file": "backend/test/testAllEndpointsAudit.js",
+      "line": 91,
+      "snippet": "const slug = sampleDoctor?.slug || sampleDoctor?._id;"
+    },
+    {
+      "file": "backend/test/testAllEndpointsAudit.js",
+      "line": 94,
+      "snippet": "assert(docProfRes.status === 200, `GET /api/doctors/:slug returned HTTP ${docProfRes.status} for ${sampleDoctor?.name}`);"
+    },
+    {
+      "file": "backend/test/testAllEndpointsAudit.js",
+      "line": 100,
+      "snippet": "const branchRes = await request(`/api/doctors/${sampleDoctor._id}/branches`);"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 137,
+      "snippet": "const sampleDoctor = await Doctor.findOne();"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 138,
+      "snippet": "assert(!!sampleDoctor, `Found active doctor: ${sampleDoctor?.name}`);"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 141,
+      "snippet": ".get(`/api/doctors/${sampleDoctor._id}/branches`);"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 173,
+      "snippet": "doctorId: sampleDoctor._id,"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 201,
+      "snippet": "doctorId: sampleDoctor._id,"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 334,
+      "snippet": "const buffer = Buffer.from(sampleCsv);"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 364,
+      "snippet": "doctor_name: sampleDoctor.name,"
+    },
+    {
+      "file": "backend/test/testFullSystemE2E.js",
+      "line": 441,
+      "snippet": "message: `Your appointment with ${sampleDoctor.name} has been confirmed.`,"
+    },
+    {
+      "file": "backend/test/testWhatsAppOtpFlow.js",
+      "line": 95,
+      "snippet": "const dummyHash = crypto.createHash(\"sha256\").update(\"123456\").digest(\"hex\");"
+    },
+    {
+      "file": "backend/test/testWhatsAppOtpFlow.js",
+      "line": 98,
+      "snippet": "otp_hash: dummyHash,"
+    },
+    {
+      "file": "backend/test-ai-system.js",
+      "line": 27,
+      "snippet": "console.log(\"\\n[Test 1] Testing AI Provider Abstraction & Fallback Engine...\");"
+    },
+    {
+      "file": "backend/test-ai-system.js",
+      "line": 76,
+      "snippet": "const mockRx = {"
+    },
+    {
+      "file": "backend/test-ai-system.js",
+      "line": 102,
+      "snippet": "const pdfBuf = await generatePrescriptionPdf(mockRx);"
+    },
+    {
+      "file": "frontend/src/App.jsx",
+      "line": 139,
+      "snippet": "<React.Suspense fallback={<PageLoader />}>"
+    },
+    {
+      "file": "frontend/src/App.jsx",
+      "line": 291,
+      "snippet": "{/* Fallback */}"
+    },
+    {
+      "file": "frontend/src/components/Admin/AdminDashboard.jsx",
+      "line": 13,
+      "snippet": "{ timestamp: new Date(Date.now() - 10800000).toISOString().substring(0, 19).replace('T', ' '), actor: 'GOVERNANCE_BOT', action: 'AUDIT_COMPLIANCE', detail: 'Zero static JSON file fallbacks permitted in production pipeline' }"
+    },
+    {
+      "file": "frontend/src/components/Admin/EarlyWarningCenter.jsx",
+      "line": 16,
+      "snippet": "{ name: 'Lab Processing Queue Index', score: 70, status: 'Moderate', color: '#3b82f6', desc: 'Sample turnaround time efficiency' },"
+    },
+    {
+      "file": "frontend/src/components/AI/AIReportExplainer.jsx",
+      "line": 8,
+      "snippet": "const sampleReports = {"
+    },
+    {
+      "file": "frontend/src/components/AI/AIReportExplainer.jsx",
+      "line": 36,
+      "snippet": "const [reportResult, setReportResult] = useState(sampleReports.cbc);"
+    },
+    {
+      "file": "frontend/src/components/AI/AIReportExplainer.jsx",
+      "line": 42,
+      "snippet": "setReportResult(sampleReports[reportKey]);"
+    },
+    {
+      "file": "frontend/src/components/AI/AIReportExplainer.jsx",
+      "line": 71,
+      "snippet": "Select Sample Diagnostic Report or Upload:"
+    },
+    {
+      "file": "frontend/src/components/AI/ExplainableAiModal.jsx",
+      "line": 114,
+      "snippet": "<th>Sample Size</th>"
+    },
+    {
+      "file": "frontend/src/components/Dashboard/PatientDashboard.jsx",
+      "line": 346,
+      "snippet": "const res = await pharmaciesAPI.checkPrescriptionAvailability(rx._id || rx.id || 'sample-rx');"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 58,
+      "snippet": "src: '/assets/healthcare/diagnostic-blood-samples-2.webp',"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 78,
+      "snippet": "{ id: 't-1', name: 'Complete Blood Count (CBC)', category: 'Blood Tests & Hematology', categoryKey: 'blood', price: 400, fee: 400, sample: 'Blood', sampleType: 'Blood', preparation: 'No special fasting needed', turnaround: '4-6 Hours', description: 'Measures RBC, WBC, Platelets, Hemoglobin, Hematocrit and ESR.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 79,
+      "snippet": "{ id: 't-2', name: 'Lipid Profile (Full)', category: 'Liver & Lipid Profile', categoryKey: 'lipid', price: 1200, fee: 1200, sample: 'Blood (Fasting)', sampleType: 'Blood (Fasting)', preparation: '10-12 hours overnight fasting required', turnaround: '8-12 Hours', description: 'Evaluates Total Cholesterol, HDL, LDL, VLDL and Triglycerides.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 80,
+      "snippet": "{ id: 't-3', name: 'HbA1c (Diabetes Index)', category: 'Diabetes & Endocrinology', categoryKey: 'diabetes', price: 800, fee: 800, sample: 'Blood', sampleType: 'Blood', preparation: 'Can be done anytime, fasting not mandatory', turnaround: '4-6 Hours', description: 'Monitors average blood glucose levels over the last 3 months.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 81,
+      "snippet": "{ id: 't-4', name: 'Fasting Blood Sugar (FBS)', category: 'Diabetes & Endocrinology', categoryKey: 'diabetes', price: 150, fee: 150, sample: 'Blood (Fasting)', sampleType: 'Blood (Fasting)', preparation: '8-10 hours overnight fasting required before sample', turnaround: '2-3 Hours', description: 'Diagnoses and monitors prediabetes and diabetes mellitus.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 82,
+      "snippet": "{ id: 't-5', name: 'Serum Creatinine & Electrolytes', category: 'Kidney Function & Electrolytes', categoryKey: 'kidney', price: 750, fee: 750, sample: 'Blood', sampleType: 'Blood', preparation: 'Stay normally hydrated; avoid heavy exertion', turnaround: '4 Hours', description: 'Tests renal filtration function and sodium/potassium balance.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 83,
+      "snippet": "{ id: 't-6', name: 'Liver Function Test (LFT - SGPT, SGOT, Bilirubin)', category: 'Liver & Lipid Profile', categoryKey: 'lipid', price: 1100, fee: 1100, sample: 'Blood', sampleType: 'Blood', preparation: 'Fasting preferred; avoid alcohol and fatty meals 24h prior', turnaround: '6-8 Hours', description: 'Comprehensive liver enzyme assay (SGPT/ALT, SGOT/AST, Bilirubin, ALP).' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 84,
+      "snippet": "{ id: 't-7', name: 'Digital Chest X-Ray (PA View)', category: 'Digital X-Ray & Radiology', categoryKey: 'xray', price: 600, fee: 600, sample: 'Imaging', sampleType: 'Imaging', preparation: 'Remove metal necklaces, pins, and jewelry', turnaround: '1-2 Hours', description: 'High-resolution digital radiology examination of lungs, heart and ribs.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 85,
+      "snippet": "{ id: 't-8', name: 'Thyroid Function Test (TSH, FT4)', category: 'Diabetes & Endocrinology', categoryKey: 'diabetes', price: 1100, fee: 1100, sample: 'Blood', sampleType: 'Blood', preparation: 'Morning sample preferred before taking thyroid medication', turnaround: '8-12 Hours', description: 'Assesses thyroid gland activity, hypothyroidism or hyperthyroidism.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 86,
+      "snippet": "{ id: 't-9', name: 'Ultrasonography (Whole Abdomen)', category: 'Ultrasonography', categoryKey: 'usg', price: 1500, fee: 1500, sample: 'Ultrasound', sampleType: 'Ultrasound', preparation: 'Full urinary bladder required; 4-6 hours fasting recommended', turnaround: '2-3 Hours', description: 'High-frequency 3D ultrasound scanning of liver, kidneys, pancreas, spleen.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 87,
+      "snippet": "{ id: 't-10', name: 'Urine Routine & Microscopic (R/E)', category: 'Urine & Clinical Pathology', categoryKey: 'urine', price: 250, fee: 250, sample: 'Urine', sampleType: 'Urine', preparation: 'Clean-catch midstream urine sample collected in sterile container', turnaround: '2 Hours', description: 'Detects urinary tract infections (UTI), proteinuria, pus cells and crystals.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 88,
+      "snippet": "{ id: 't-11', name: '12-Lead Electrocardiogram (ECG)', category: 'Cardiology & ECG', categoryKey: 'cardiac', price: 350, fee: 350, sample: 'Electrophysiology', sampleType: 'Electrophysiology', preparation: 'Wear comfortable loose clothing; relax 10 minutes prior', turnaround: '30 Minutes', description: 'Records electrical impulses of heart to detect arrhythmia and ischemia.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 89,
+      "snippet": "{ id: 't-12', name: '2D Echocardiogram with Color Doppler', category: 'Cardiology & ECG', categoryKey: 'cardiac', price: 2200, fee: 2200, sample: 'Ultrasound', sampleType: 'Ultrasound', preparation: 'No fasting required; bring previous heart reports if available', turnaround: '1-2 Hours', description: 'Detailed heart ultrasound assessing ejection fraction and valve function.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 90,
+      "snippet": "{ id: 't-13', name: 'Serum Uric Acid', category: 'Kidney Function & Electrolytes', categoryKey: 'kidney', price: 350, fee: 350, sample: 'Blood', sampleType: 'Blood', preparation: 'Overnight fasting recommended; avoid high-purine foods', turnaround: '3-4 Hours', description: 'Screens for gout, joint inflammation and kidney stones risk.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 91,
+      "snippet": "{ id: 't-14', name: 'Serum Calcium & Vitamin D3 (25-OH)', category: 'Diabetes & Endocrinology', categoryKey: 'diabetes', price: 2500, fee: 2500, sample: 'Blood', sampleType: 'Blood', preparation: 'No special fasting needed', turnaround: '12-24 Hours', description: 'Evaluates bone mineralization, calcium homeostasis and immune health.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 92,
+      "snippet": "{ id: 't-15', name: 'Dengue NS1 Antigen & Antibody', category: 'Blood Tests & Hematology', categoryKey: 'blood', price: 800, fee: 800, sample: 'Blood', sampleType: 'Blood', preparation: 'Can be done at any time during fever', turnaround: '1-2 Hours', description: 'Rapid diagnostic detection for acute Dengue viral infection and antibodies.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 93,
+      "snippet": "{ id: 't-16', name: 'C-Reactive Protein (CRP) Quantitative', category: 'Blood Tests & Hematology', categoryKey: 'blood', price: 500, fee: 500, sample: 'Blood', sampleType: 'Blood', preparation: 'No fasting required', turnaround: '2-4 Hours', description: 'Sensitive biological marker for acute inflammation and systemic infection.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 95,
+      "snippet": "{ id: 't-18', name: 'Executive Full Body Health Checkup', category: 'Health Screening Packages', categoryKey: 'package', price: 3800, fee: 3800, sample: 'Blood + Urine', sampleType: 'Blood + Urine', preparation: '10-12 hours overnight fasting mandatory; drink water only', turnaround: 'Same Day Digital', isPackage: true, description: 'Includes 68 Vital Parameters: CBC, LFT, KFT (Creatinine, Urea), Lipid Profile, Fasting Sugar, Urine R/E.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 96,
+      "snippet": "{ id: 't-19', name: 'Comprehensive Diabetes Wellness Package', category: 'Health Screening Packages', categoryKey: 'package', price: 1800, fee: 1800, sample: 'Blood + Urine', sampleType: 'Blood + Urine', preparation: 'Overnight 10 hours fasting required', turnaround: 'Same Day Digital', isPackage: true, description: 'Includes HbA1c (3-Month Average), Fasting Blood Sugar, Lipid Profile, Serum Creatinine and Urine Microalbumin.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 97,
+      "snippet": "{ id: 't-20', name: 'Heart Health & Screening Package', category: 'Health Screening Packages', categoryKey: 'package', price: 2600, fee: 2600, sample: 'Blood + ECG', sampleType: 'Blood + ECG', preparation: '10-12 hours fasting for lipid assay', turnaround: 'Same Day Digital', isPackage: true, description: 'Includes Lipid Profile, 12-Lead Digital ECG, Serum Electrolytes, Blood Glucose and Cardiac Review.' },"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 98,
+      "snippet": "{ id: 't-21', name: 'Women’s Wellness & Thyroid Care Package', category: 'Health Screening Packages', categoryKey: 'package', price: 2400, fee: 2400, sample: 'Blood', sampleType: 'Blood', preparation: 'Morning sample preferred', turnaround: 'Same Day Digital', isPackage: true, description: 'Includes Thyroid Panel (TSH, FT4), Complete Blood Count (CBC with Hemoglobin), Serum Calcium and Vitamin D3.' }"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 236,
+      "snippet": "sample: 'Clinical Sample',"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 506,
+      "snippet": "sample: 'Clinical Sample',"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 547,
+      "snippet": "setBookingError(isBangla ? 'হোম স্যাম্পল কালেকশনের জন্য ঠিকানা দিন।' : 'Please enter sample collection address.');"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 575,
+      "snippet": "notes: `Tests: ${selectedTests.map(t => t.name).join(', ')}. Mode: ${isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}. Fee: ৳${total}`,"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 751,
+      "snippet": "{ label: isBangla ? 'হোম স্যাম্পল' : 'Home Sample', val: '24/7', color: '#7C3AED' }"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 961,
+      "snippet": "{/* Home Sample Collection Quick Filter Toggle */}"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1086,
+      "snippet": "{/* Category Badge & Sample Type */}"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1093,
+      "snippet": "<span className=\"diag-sample-badge\">"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1099,
+      "snippet": "🏡 {isBangla ? 'হোম কালেকশন' : 'Home Sample'}"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1656,
+      "snippet": "<span>{isBangla ? 'হোম স্যাম্পল কালেকশন' : 'Home Sample Collection'}</span>"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1718,
+      "snippet": "<option value=\"07:30 AM\">07:30 AM (Fasting Sample)</option>"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1728,
+      "snippet": "<span>{isBangla ? 'স্যাম্পল কালেকশনের ঠিকানা *' : 'Sample Collection Address *'}</span>"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1771,
+      "snippet": "<div><strong>{isBangla ? 'মোড:' : 'Mode:'}</strong> {bookingConfirmed.isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}</div>"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DiagnosticCenterView.jsx",
+      "line": 1813,
+      "snippet": "<span>{isBangla ? 'স্যাম্পল কালেকশন চার্জ:' : 'Sample Collection Charge:'}</span>"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DocumentComparisonView.jsx",
+      "line": 3,
+      "snippet": "import { MOCK_OCR_DOCUMENTS } from '../../data/hospitalStore';"
+    },
+    {
+      "file": "frontend/src/components/Diagnostic/DocumentComparisonView.jsx",
+      "line": 7,
+      "snippet": "const [selectedReports, setSelectedReports] = useState(MOCK_OCR_DOCUMENTS);"
+    },
+    {
+      "file": "frontend/src/components/Doctor/AppointmentBookingModal.jsx",
+      "line": 137,
+      "snippet": "const fallbackBranch = {"
+    },
+    {
+      "file": "frontend/src/components/Doctor/AppointmentBookingModal.jsx",
+      "line": 144,
+      "snippet": "setBranches([fallbackBranch]);"
+    },
+    {
+      "file": "frontend/src/components/Doctor/AppointmentBookingModal.jsx",
+      "line": 145,
+      "snippet": "setSelectedBranch(fallbackBranch);"
+    },
+    {
+      "file": "frontend/src/components/Doctor/AppointmentBookingModal.jsx",
+      "line": 172,
+      "snippet": "console.warn('Slot query fallback:', err);"
+    },
+    {
+      "file": "frontend/src/components/Map/HealthcareMapPage.jsx",
+      "line": 297,
+      "snippet": "{/* Location Alerts / Fallback Notice */}"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 3,
+      "snippet": "import { MOCK_OCR_DOCUMENTS } from '../../data/hospitalStore';"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 26,
+      "snippet": "const res = queryMedicalMemoryRAG(ragQuery, MOCK_OCR_DOCUMENTS);"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 30,
+      "snippet": "const setSampleQuery = (q) => {"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 32,
+      "snippet": "const res = queryMedicalMemoryRAG(q, MOCK_OCR_DOCUMENTS);"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 78,
+      "snippet": "{/* Quick Sample Queries */}"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 88,
+      "snippet": "onClick={() => setSampleQuery(q)}"
+    },
+    {
+      "file": "frontend/src/components/Patient/MedicalMemoryTimeline.jsx",
+      "line": 154,
+      "snippet": "onClick={() => setSelectedDocModal(MOCK_OCR_DOCUMENTS.find(d => d.id === item.docId))}"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/InventoryManager.jsx",
+      "line": 946,
+      "snippet": "a.download = \"niramoy_inventory_sample_template.csv\";"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/InventoryManager.jsx",
+      "line": 951,
+      "snippet": "Download Sample Excel Template (.csv)"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyOwnerDashboard.jsx",
+      "line": 49,
+      "snippet": "useFallbackPharmacy();"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyOwnerDashboard.jsx",
+      "line": 52,
+      "snippet": "useFallbackPharmacy();"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyOwnerDashboard.jsx",
+      "line": 58,
+      "snippet": "const useFallbackPharmacy = () => {"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyStore.jsx",
+      "line": 32,
+      "snippet": "const fallbackPharm = {"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyStore.jsx",
+      "line": 39,
+      "snippet": "setPharmacies([fallbackPharm]);"
+    },
+    {
+      "file": "frontend/src/components/Pharmacy/PharmacyStore.jsx",
+      "line": 40,
+      "snippet": "setSelectedPharmacy(fallbackPharm);"
+    },
+    {
+      "file": "frontend/src/components/Portal/MedicineImage.jsx",
+      "line": 9,
+      "snippet": "const [attemptFallback, setAttemptFallback] = useState(false);"
+    },
+    {
+      "file": "frontend/src/components/Portal/MedicineImage.jsx",
+      "line": 30,
+      "snippet": "const currentSrc = attemptFallback && resolvedPrimary && !resolvedPrimary.startsWith('http')"
+    },
+    {
+      "file": "frontend/src/components/Portal/MedicineImage.jsx",
+      "line": 40,
+      "snippet": "if (!attemptFallback && resolvedPrimary && !resolvedPrimary.startsWith('http')) {"
+    },
+    {
+      "file": "frontend/src/components/Portal/MedicineImage.jsx",
+      "line": 41,
+      "snippet": "setAttemptFallback(true);"
+    },
+    {
+      "file": "frontend/src/components/Portal/MedicineImage.jsx",
+      "line": 52,
+      "snippet": "srcSet={!attemptFallback && resolvedThumb && resolvedThumb !== resolvedPrimary ? `${resolvedThumb} 300w, ${resolvedPrimary} 600w` : undefined}"
+    },
+    {
+      "file": "frontend/src/components/Portal/PrescriptionResultsView.jsx",
+      "line": 281,
+      "snippet": "/* No Catalog Match Fallback */"
+    },
+    {
+      "file": "frontend/src/components/Public/AIPage.jsx",
+      "line": 12,
+      "snippet": "const SAMPLE_PROMPTS_EN = ["
+    },
+    {
+      "file": "frontend/src/components/Public/AIPage.jsx",
+      "line": 21,
+      "snippet": "const SAMPLE_PROMPTS_BN = ["
+    },
+    {
+      "file": "frontend/src/components/Public/AIPage.jsx",
+      "line": 367,
+      "snippet": "{(isBangla ? SAMPLE_PROMPTS_BN : SAMPLE_PROMPTS_EN).map((p, i) => ("
+    },
+    {
+      "file": "frontend/src/config/hospitalResourceConfig.js",
+      "line": 3,
+      "snippet": "* Provides metadata formatting and live-fallback mapping from MongoDB Hospital documents."
+    },
+    {
+      "file": "frontend/src/config/hospitalResourceConfig.js",
+      "line": 27,
+      "snippet": "* Eliminates any need for hardcoded mock resources."
+    },
+    {
+      "file": "frontend/src/data/hospitalStore.js",
+      "line": 98,
+      "snippet": "export const MOCK_OCR_DOCUMENTS = ["
+    },
+    {
+      "file": "frontend/src/i18n/bn.js",
+      "line": 389,
+      "snippet": "sampleQuestions: 'প্রস্তাবিত প্রশ্নাবলী:',"
+    },
+    {
+      "file": "frontend/src/i18n/en.js",
+      "line": 353,
+      "snippet": "homeCollection: 'Home Sample Collection Available',"
+    },
+    {
+      "file": "frontend/src/i18n/en.js",
+      "line": 384,
+      "snippet": "sampleQuestions: 'Suggested questions:',"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 92,
+      "snippet": "const t = useCallback((key, paramsOrFallback, fallback) => {"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 96,
+      "snippet": "let defaultFallback = undefined;"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 98,
+      "snippet": "if (typeof paramsOrFallback === 'object' && paramsOrFallback !== null) {"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 99,
+      "snippet": "params = paramsOrFallback;"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 100,
+      "snippet": "defaultFallback = fallback;"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 101,
+      "snippet": "} else if (typeof paramsOrFallback === 'string') {"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 102,
+      "snippet": "defaultFallback = paramsOrFallback;"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 115,
+      "snippet": "if (defaultFallback !== undefined) {"
+    },
+    {
+      "file": "frontend/src/i18n/LanguageContext.jsx",
+      "line": 116,
+      "snippet": "val = defaultFallback;"
+    },
+    {
+      "file": "frontend/src/services/documentAiEngine.js",
+      "line": 5,
+      "snippet": "import { MOCK_OCR_DOCUMENTS } from '../data/hospitalStore';"
+    },
+    {
+      "file": "frontend/src/services/documentAiEngine.js",
+      "line": 41,
+      "snippet": "export function compareMedicalReports(reportsList = MOCK_OCR_DOCUMENTS) {"
+    },
+    {
+      "file": "frontend/src/services/documentAiEngine.js",
+      "line": 108,
+      "snippet": "export function detectDocumentConflicts(reportsList = MOCK_OCR_DOCUMENTS) {"
+    },
+    {
+      "file": "frontend/src/services/documentAiEngine.js",
+      "line": 149,
+      "snippet": "export function queryMedicalMemoryRAG(patientQuery = '', documents = MOCK_OCR_DOCUMENTS) {"
+    },
+    {
+      "file": "scripts/downloadHealthcareImages.js",
+      "line": 93,
+      "snippet": "description: 'Scientist analyzing medical laboratory samples',"
+    }
+  ]
+}
