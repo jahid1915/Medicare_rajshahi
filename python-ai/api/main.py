@@ -35,6 +35,7 @@ app.include_router(signal_router, prefix="/ai/v1")
 app.include_router(ops_router, prefix="/ai/v1")
 app.include_router(pharmacy_router, prefix="/ai/v1")
 
+@app.get("/health")
 @app.get("/ai/v1/health")
 async def health_check():
     return {
