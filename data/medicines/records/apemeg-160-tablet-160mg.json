@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_apemeg-160-tablet-160mg_62fa3199",
+  "slug": "apemeg-160-tablet-160mg",
+  "identity": {
+    "brandName": "Apemeg 160",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "160mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet- (160mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 337.5,
+    "listPrice": 375,
+    "discountPercent": 10,
+    "priceUnit": "Tablet- (160mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:14.800Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "29cc5f1c630bc7e90d7695af650027012f45a2886bce68214959d993dadb5a4f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/detail.webp",
+        "checksumSha256": "ba18e9ab411c75399db3d6dcd184a719cd2a699de560a35fc1e93f6f193ced35"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/thumbnail.webp",
+        "checksumSha256": "28976de7c1530d4d54f5bfb73d0de694f521287ce8631cfed881894f9d1f4648"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "apemeg-160-tablet-160mg.png",
+        "checksumSha256": "62fa3199da8d6169da5da198541a16534d92263ec1aa309f61b376100fe5abe6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\apemeg-160-tablet-160mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32304/apemeg-160-tablet-160mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:14.800Z",
+    "lastUpdatedAt": "2026-10-28T07:58:14.800Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:14.800Z"
+  }
+}

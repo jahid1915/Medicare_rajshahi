@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_orostar-coolmint-120ml-other-other-120ml_eaa44c55",
+  "slug": "orostar-coolmint-120ml-other-other-120ml",
+  "identity": {
+    "brandName": "Orostar Coolmint 120ml Other",
+    "genericName": "Eucalypytol 0.002% + Menthol 0.042% + Methyl Salicylate 0.0¢",
+    "activeIngredients": [
+      "Eucalypytol 0.002%",
+      "Menthol 0.042%",
+      "Methyl Salicylate 0.0¢"
+    ],
+    "strength": "120ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.04,
+    "listPrice": 0.04,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:00.349Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "861fa78691f1f5aea993a4dcc61ecc1c1b6c10baee0057d42f4abcf3b479125d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/detail.webp",
+        "checksumSha256": "cd79f0f71385b088072400419bda3d5e656bc8c72cc5559b45fb9aa8b5b5ff0e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/thumbnail.webp",
+        "checksumSha256": "5f5757f97b8ba7f1e04b40490f71b476146474558b6b0ebe7b50d6b17cafee95"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "orostar-coolmint-120ml-mouthwash-120ml.png",
+        "checksumSha256": "eaa44c55ed71dc250ade142e11799d2c7c05b7f19d957771b6f162f95d13ad11",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\orostar-coolmint-120ml-mouthwash-120ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22713/orostar-coolmint-120ml-mouthwash-120ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:00.349Z",
+    "lastUpdatedAt": "2026-10-28T07:58:00.349Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:00.349Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tofacent-5-tablet-5mg_2ff7f130",
+  "slug": "tofacent-5-tablet-5mg",
+  "identity": {
+    "brandName": "Tofacent 5",
+    "genericName": "Tofacitinib.",
+    "activeIngredients": [
+      "Tofacitinib."
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:40.849Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/original.webp",
+      "width": 480,
+      "height": 349,
+      "mimeType": "image/webp",
+      "checksumSha256": "f41660c96ee9b59b82380cb8fad9aad6c3b1a09fec1fb3c09c8119e91f604e51",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/detail.webp",
+        "checksumSha256": "a499a2cb4c1d05a329a9ccf96dba4a583449f81b70a24497e577ea2d6f6312a0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/thumbnail.webp",
+        "checksumSha256": "847fbb2c3bfddc3a197fd8183cc77a31afbf7388fc46ecd328dbf7220f2d63ee"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tofacent-5-tablet-5mg.png",
+        "checksumSha256": "2ff7f130cf026ceb8a1ee4a252243a2b7680f363ad54c1ca069bfbc8a066cedd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\tofacent-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18834/tofacent-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:40.849Z",
+    "lastUpdatedAt": "2026-10-28T08:03:40.849Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:40.849Z"
+  }
+}

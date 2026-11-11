@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 
 export default function MobileBottomNav() {
+  return null;
+}
   const { user, logout } = useAuth();
   const { t } = useLanguage();
   const location = useLocation();

@@ -2,15 +2,45 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Truck, PhoneCall, ShieldCheck, MapPin, AlertTriangle, Clock,
-  Filter, CheckCircle2, ChevronRight, X, HeartPulse, UserPlus, Info
+  Filter, CheckCircle2, ChevronRight, X, HeartPulse, UserPlus, Info,
+  Search, Stethoscope, Activity, Zap, Check, ArrowRight
 } from 'lucide-react';
+import { useLanguage } from '../../i18n';
+import HeroImageCrossfade from '../Common/HeroImageCrossfade';
+
+const AMBULANCE_CAROUSEL_IMAGES = [
+  {
+    src: '/assets/healthcare/emergency-ambulance-1.jpg',
+    alt: '24/7 Rapid emergency response ambulance in Rajshahi',
+    badge: 'Rapid 24/7 Emergency Dispatch',
+    subtext: '15-20 Min ETA'
+  },
+  {
+    src: '/assets/healthcare/emergency-ambulance-paramedic-2.jpg',
+    alt: 'Paramedic EMT on board with life support equipment',
+    badge: 'Trained Paramedic Onboard',
+    subtext: 'ICU Ventilator'
+  },
+  {
+    src: '/assets/healthcare/emergency-ambulance-dispatch-3.jpg',
+    alt: 'Emergency ambulance with siren en route in Rajshahi',
+    badge: 'Priority Regional Transfer',
+    subtext: 'GPS Tracked'
+  },
+  {
+    src: '/assets/healthcare/emergency-ambulance-stretcher-4.jpg',
+    alt: 'Modern mobile patient stretcher and medical transfer equipment',
+    badge: 'Safe Bedside Patient Transfer',
+    subtext: 'Critical Care'
+  }
+];
 
 const AMBULANCE_TYPES = [
-  'All Types',
-  'Basic Ambulance (BLS)',
-  'AC Ambulance',
-  'ICU Ambulance',
-  'Specialized Ambulance'
+  { id: 'All Types', en: 'All Types', bn: 'সকল ধরন' },
+  { id: 'Basic Ambulance (BLS)', en: 'Basic Ambulance (BLS)', bn: 'বেসিক লাইফ সাপোর্ট (BLS)' },
+  { id: 'AC Ambulance', en: 'AC Ambulance', bn: 'এসি অ্যাম্বুলেন্স' },
+  { id: 'ICU Ambulance', en: 'ICU Ambulance', bn: 'আইসিইউ অ্যাম্বুলেন্স' },
+  { id: 'Specialized Ambulance', en: 'Specialized Ambulance', bn: 'স্পেশালাইজড নিওনেটাল' }
 ];
 
 const RAJSHAHI_AMBULANCE_PROVIDERS = [
@@ -101,6 +131,7 @@ const RAJSHAHI_AMBULANCE_PROVIDERS = [
 ];
 
 export default function AmbulancePage() {
+  const { t, isBangla, formatNumber } = useLanguage();
   const [selectedType, setSelectedType] = useState('All Types');
   const [selectedArea, setSelectedArea] = useState('All Areas');
   const [searchQuery, setSearchQuery] = useState('');
@@ -115,7 +146,14 @@ export default function AmbulancePage() {
     urgencyLevel: 'urgent' // 'immediate' | 'urgent' | 'scheduled'
   });
 
-  const areas = ['All Areas', 'Laxmipur', 'Boalia', 'Rajpara', 'Shah Makhdum', 'Motihar'];
+  const areas = [
+    { id: 'All Areas', en: 'All Areas', bn: 'সকল এলাকা' },
+    { id: 'Laxmipur', en: 'Laxmipur', bn: 'লক্ষ্মীপুর' },
+    { id: 'Boalia', en: 'Boalia', bn: 'বোয়ালিয়া' },
+    { id: 'Rajpara', en: 'Rajpara', bn: 'রাজপাড়া' },
+    { id: 'Shah Makhdum', en: 'Shah Makhdum', bn: 'শাহ মখদুম' },
+    { id: 'Motihar', en: 'Motihar', bn: 'মতিহার' }
+  ];
 
   const filteredProviders = useMemo(() => {
     return RAJSHAHI_AMBULANCE_PROVIDERS.filter(item => {
@@ -124,7 +162,8 @@ export default function AmbulancePage() {
       const matchSearch = searchQuery.trim() === '' ||
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.operator.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.area.toLowerCase().includes(searchQuery.toLowerCase());
+        item.area.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.type.toLowerCase().includes(searchQuery.toLowerCase());
       return matchType && matchArea && matchSearch;
     });
   }, [selectedType, selectedArea, searchQuery]);
@@ -136,288 +175,862 @@ export default function AmbulancePage() {
   };
 
   return (
-    <div className="ambulance-page" style={{ color: 'var(--color-text, #142422)', paddingBottom: '80px' }}>
-      {/* Critical Emergency Top Banner */}
+    <div className="ambulance-page" style={{ background: '#f8fafc', minHeight: '100vh', color: '#0f172a', paddingBottom: '90px' }}>
+      
+      {/* 1. TOP EMERGENCY DISPATCH STATUS BAR (Polished emergency header) */}
       <div style={{
-        background: '#dc2626', color: '#ffffff', padding: '14px 20px',
-        textAlign: 'center', fontWeight: 700, fontSize: '0.92rem'
+        background: 'linear-gradient(90deg, #991b1b 0%, #b91c1c 45%, #7f1d1d 100%)',
+        color: '#ffffff',
+        padding: '10px 20px',
+        fontSize: '0.84rem',
+        fontWeight: 600,
+        boxShadow: '0 2px 8px rgba(185, 28, 28, 0.25)'
       }}>
-        <div style={{ maxWidth: '1080px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <AlertTriangle size={18} /> CRITICAL MEDICAL EMERGENCY?
-          </span>
-          <span>Dial <strong>999</strong> (National Emergency) or <strong>16263</strong> (Health Helpline) immediately.</span>
-          <a
-            href="tel:999"
-            style={{
-              background: '#ffffff', color: '#dc2626', padding: '4px 14px', borderRadius: '99px',
-              textDecoration: 'none', fontWeight: 900, fontSize: '0.85rem'
-            }}
-          >
-            Call 999 Now
-          </a>
+        <div style={{
+          maxWidth: '1240px',
+          margin: '0 auto',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '12px'
+        }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{
+              display: 'inline-block',
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: '#4ade80',
+              boxShadow: '0 0 10px #4ade80'
+            }} />
+            <span style={{ fontWeight: 800, letterSpacing: '0.02em' }}>
+              {isBangla ? '২৪/৭ জরুরি অ্যাম্বুলেন্স ডিসপ্যাচ হটলাইন (রাজশাহী)' : '24/7 Rajshahi Ambulance & Emergency Dispatch Hotline'}
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <a
+              href="tel:0721775094"
+              style={{
+                background: 'rgba(255, 255, 255, 0.15)',
+                color: '#ffffff',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px'
+              }}
+            >
+              <PhoneCall size={12} /> RMCH: 0721-775094
+            </a>
+            <a
+              href="tel:01712114422"
+              style={{
+                background: 'rgba(255, 255, 255, 0.15)',
+                color: '#ffffff',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px'
+              }}
+            >
+              <PhoneCall size={12} /> Red Crescent: 01712-114422
+            </a>
+            <a
+              href="tel:999"
+              style={{
+                background: '#ffffff',
+                color: '#dc2626',
+                padding: '4px 14px',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                fontWeight: 900,
+                fontSize: '0.8rem',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.15)'
+              }}
+            >
+              {isBangla ? 'জাতীয় জরুরি: ৯৯৯' : 'National: 999'}
+            </a>
+            <a
+              href="tel:16263"
+              style={{
+                background: 'rgba(255, 255, 255, 0.2)',
+                color: '#ffffff',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                fontWeight: 800,
+                fontSize: '0.78rem'
+              }}
+            >
+              {isBangla ? 'স্বাস্থ্য বাতায়ন: ১৬২৬৩' : 'Health: 16263'}
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Hero Header */}
-      <section style={{
-        background: 'linear-gradient(135deg, #0d7c6e 0%, #085249 100%)',
-        color: '#ffffff',
-        padding: '52px 20px',
-        position: 'relative'
-      }}>
-        <div style={{ maxWidth: '1080px', margin: '0 auto' }}>
+      {/* 2. MAIN HERO SECTION (Luminous, airy medical card matching Doctor & Blood Bank) */}
+      <div style={{ maxWidth: '1240px', margin: '24px auto 0', padding: '0 20px' }}>
+        <section style={{
+          background: 'linear-gradient(135deg, #fef2f2 0%, #ffffff 42%, #f0fdfa 100%)',
+          borderRadius: '24px',
+          border: '1.5px solid rgba(239, 68, 68, 0.15)',
+          boxShadow: '0 12px 36px -4px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(220, 38, 38, 0.03)',
+          padding: '36px 40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
           <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
-            padding: '4px 12px', borderRadius: '99px',
-            background: 'rgba(255,255,255,0.15)', fontSize: '0.8rem', fontWeight: 700, marginBottom: '14px'
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '36px',
+            alignItems: 'center'
           }}>
-            <Truck size={14} /> EMERGENCY & MEDICAL TRANSPORT
+            {/* Left Content Column */}
+            <div>
+              {/* Badge */}
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '5px 14px',
+                borderRadius: '999px',
+                background: 'rgba(239, 68, 68, 0.09)',
+                color: '#dc2626',
+                border: '1px solid rgba(239, 68, 68, 0.2)',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                marginBottom: '14px',
+                textTransform: 'uppercase'
+              }}>
+                <Truck size={14} /> {isBangla ? 'নিরাময় জরুরি অ্যাম্বুলেন্স নেটওয়ার্ক • রাজশাহী' : 'NIRAMOY AMBULANCE NETWORK • RAJSHAHI'}
+              </div>
+
+              {/* Title */}
+              <h1 style={{
+                fontSize: 'clamp(2rem, 3.4vw, 2.75rem)',
+                fontWeight: 900,
+                margin: '0 0 12px 0',
+                color: '#0f172a',
+                lineHeight: 1.15,
+                letterSpacing: '-0.025em'
+              }}>
+                {isBangla ? (
+                  <>জরুরি অ্যাম্বুলেন্স সেবা <span style={{ color: '#dc2626' }}>মিনিটেই সংযোগ।</span></>
+                ) : (
+                  <>Ambulance & Emergency <span style={{ color: '#dc2626' }}>Connected in Minutes.</span></>
+                )}
+              </h1>
+
+              {/* Subtitle */}
+              <p style={{
+                fontSize: '0.98rem',
+                color: '#475569',
+                margin: '0 0 24px 0',
+                lineHeight: 1.6,
+                maxWidth: '560px'
+              }}>
+                {isBangla
+                  ? 'রাজশাহী জেলা ও বিভাগীয় অঞ্চলের সরকারি-বেসরকারি ভেরিফায়েড অ্যাম্বুলেন্স সরাসরি কল বা ডিসপ্যাচ রিকোয়েস্ট করুন। বেসিক লাইফ সাপোর্ট, এসি, আইসিইউ এবং নিওনেটাল সাপোর্ট সার্বক্ষণিক প্রস্তুত।'
+                  : 'Direct, verified ambulance dispatch across Rajshahi Division. Basic Life Support, AC, ICU, and Neonatal transport coordinated with local medical centers.'}
+              </p>
+
+              {/* Search Bar Input */}
+              <div style={{
+                position: 'relative',
+                maxWidth: '520px',
+                marginBottom: '20px'
+              }}>
+                <Search
+                  size={18}
+                  style={{
+                    position: 'absolute',
+                    left: '16px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: '#0d7c6e',
+                    pointerEvents: 'none'
+                  }}
+                />
+                <input
+                  type="text"
+                  placeholder={isBangla ? 'অ্যাম্বুলেন্স সার্ভিস, এলাকা বা ধরন খুঁজুন (যেমন: RMCH, ICU, লক্ষ্মীপুর)...' : 'Search provider by name, area, or type (e.g. RMCH, ICU, Laxmipur)...'}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '12px 18px 12px 46px',
+                    borderRadius: '999px',
+                    border: '1.5px solid #cbd5e1',
+                    fontSize: '0.9rem',
+                    color: '#0f172a',
+                    outline: 'none',
+                    background: '#ffffff',
+                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+                    transition: 'all 0.2s ease'
+                  }}
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    style={{
+                      position: 'absolute',
+                      right: '14px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      color: '#94a3b8'
+                    }}
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+
+              {/* Quick Action CTA Buttons */}
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <a
+                  href="tel:999"
+                  style={{
+                    background: '#dc2626',
+                    color: '#ffffff',
+                    padding: '10px 20px',
+                    borderRadius: '999px',
+                    textDecoration: 'none',
+                    fontWeight: 800,
+                    fontSize: '0.88rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    boxShadow: '0 4px 14px rgba(220, 38, 38, 0.3)',
+                    transition: 'transform 0.15s ease'
+                  }}
+                >
+                  <AlertTriangle size={16} /> {isBangla ? 'জাতীয় কল: ৯৯৯' : 'Emergency Call: 999'}
+                </a>
+                <button
+                  onClick={() => {
+                    const firstIcu = RAJSHAHI_AMBULANCE_PROVIDERS.find(p => p.type.includes('ICU')) || RAJSHAHI_AMBULANCE_PROVIDERS[0];
+                    setBookingModalProvider(firstIcu);
+                    setBookingSuccess(false);
+                    setBookingForm(prev => ({ ...prev, ambulanceType: firstIcu.type }));
+                  }}
+                  style={{
+                    background: '#0d7c6e',
+                    color: '#ffffff',
+                    padding: '10px 20px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontWeight: 800,
+                    fontSize: '0.88rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    boxShadow: '0 4px 14px rgba(13, 124, 110, 0.25)'
+                  }}
+                >
+                  <Zap size={16} /> {isBangla ? 'জরুরি ডিসপ্যাচ রিকোয়েস্ট' : 'Request Dispatch'}
+                </button>
+                <Link
+                  to="/register/ambulance"
+                  style={{
+                    background: '#ffffff',
+                    color: '#0d7c6e',
+                    border: '1.5px solid #0d7c6e',
+                    padding: '9px 18px',
+                    borderRadius: '999px',
+                    textDecoration: 'none',
+                    fontWeight: 700,
+                    fontSize: '0.85rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <UserPlus size={15} /> {isBangla ? 'অপারেটর নিবন্ধন' : 'Operator Register'}
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Crossfade Visual Card (4 unique ambulance images, 1s smooth transition) */}
+            <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%', maxWidth: '460px', margin: '0 auto' }}>
+              <HeroImageCrossfade
+                images={AMBULANCE_CAROUSEL_IMAGES}
+                aspectRatio="16 / 10"
+                interval={4500}
+                duration={1000}
+                badgeIcon={Truck}
+              />
+            </div>
           </div>
-          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.7rem)', fontWeight: 900, margin: '0 0 10px 0', letterSpacing: '-0.02em' }}>
-            Ambulance & Emergency Services
-          </h1>
-          <p style={{ fontSize: '1.02rem', color: 'rgba(255,255,255,0.9)', maxWidth: '680px', margin: 0, lineHeight: 1.5 }}>
-            Direct, verified ambulance dispatch across Rajshahi Division. Basic Life Support, AC, ICU, and Neonatal transport coordinated with local medical centers.
-          </p>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* Main Content Area */}
-      <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '36px 20px' }}>
-
-        {/* Operational Disclaimer Note */}
+      {/* 3. QUICK STATS ROW (Matching Hospitals in Rajshahi in screenshot 2) */}
+      <div style={{ maxWidth: '1240px', margin: '24px auto 0', padding: '0 20px' }}>
         <div style={{
-          background: 'var(--color-bg-muted, #f8fafc)', border: '1px solid var(--color-border, #e2eceb)',
-          borderRadius: '12px', padding: '14px 18px', marginBottom: '28px',
-          display: 'flex', gap: '12px', alignItems: 'center', fontSize: '0.85rem', color: 'var(--color-text-secondary, #2f4847)'
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+          gap: '14px'
         }}>
-          <Info size={20} style={{ color: 'var(--color-primary, #0d7c6e)', flexShrink: 0 }} />
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
+          }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0d7c6e' }}>6+</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'ভেরিফায়েড অ্যাম্বুলেন্স' : 'Total Fleets'}
+            </div>
+          </div>
+
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
+          }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#dc2626' }}>15-25m</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'গড় রেসপন্স টাইম' : 'Avg. Response'}
+            </div>
+          </div>
+
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
+          }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0284c7' }}>2</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'আইসিইউ ও নিওনেটাল' : 'ICU & Neonatal'}
+            </div>
+          </div>
+
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
+          }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#16a34a' }}>100%</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'অক্সিজেন সজ্জিত' : 'Oxygen Equipped'}
+            </div>
+          </div>
+
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
+          }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#7c3aed' }}>24/7</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'জরুরি ডিসপ্যাচ' : 'Active Hotline'}
+            </div>
+          </div>
+
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)'
+          }}>
+            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0f766e' }}>Rajshahi</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'পুরো বিভাগ কভারেজ' : 'Division Coverage'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. MAIN CONTENT AREA */}
+      <div style={{ maxWidth: '1240px', margin: '28px auto 0', padding: '0 20px' }}>
+
+        {/* Operational Protocol Note */}
+        <div style={{
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderRadius: '14px',
+          padding: '14px 18px',
+          marginBottom: '24px',
+          display: 'flex',
+          gap: '12px',
+          alignItems: 'center',
+          fontSize: '0.86rem',
+          color: '#334155',
+          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.02)'
+        }}>
+          <Info size={20} style={{ color: '#0d7c6e', flexShrink: 0 }} />
           <div>
-            <strong>Verified Dispatch Protocol:</strong> Niramoy connects you directly with certified ambulance operators and hospital fleets. We do not display simulated GPS animations; contact drivers directly via one-tap call for verified arrival estimates.
+            <strong style={{ color: '#0f172a' }}>
+              {isBangla ? 'ভেরিফায়েড ডিসপ্যাচ প্রোটোকল:' : 'Verified Dispatch Protocol:'}
+            </strong>{' '}
+            {isBangla
+              ? 'নিরাময় আপনাকে সরাসরি প্রত্যয়িত অ্যাম্বুলেন্স অপারেটর এবং হাসপাতাল অ্যাম্বুলেন্সের সাথে সংযুক্ত করে। কোনো মধ্যস্বত্বভোগী নেই; সরাসরি চালকের সাথে কথা বলে তাৎক্ষণিক পৌঁছানোর সময় নিশ্চিত করুন।'
+              : 'Niramoy connects you directly with certified ambulance operators and hospital fleets. We do not display simulated GPS animations; contact drivers directly via one-tap call for verified arrival estimates.'}
           </div>
         </div>
 
-        {/* Filter Controls */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px',
-          marginBottom: '24px', background: 'var(--color-surface, #ffffff)', padding: '16px',
-          borderRadius: '16px', border: '1px solid var(--color-border, #e2eceb)'
-        }}>
-          {/* Search */}
-          <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px', color: 'var(--color-text-muted, #47615f)' }}>
-              Search Provider
-            </label>
-            <input
-              type="text"
-              placeholder="e.g. RMCH, ICU, Laxmipur..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%', padding: '8px 12px', borderRadius: '8px',
-                border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem', outline: 'none'
-              }}
-            />
+        {/* 5. CATEGORY FILTER PILLS (Matching Popular Specialties in Doctor Directory in screenshot 1) */}
+        <div style={{ marginBottom: '20px' }}>
+          <div style={{
+            fontSize: '0.78rem',
+            fontWeight: 800,
+            textTransform: 'uppercase',
+            letterSpacing: '0.04em',
+            color: '#64748b',
+            marginBottom: '10px'
+          }}>
+            {isBangla ? 'অ্যাম্বুলেন্স ধরন অনুযায়ী ফিল্টার (৫)' : 'AMBULANCE CATEGORY (5)'}
           </div>
-
-          {/* Type Filter */}
-          <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px', color: 'var(--color-text-muted, #47615f)' }}>
-              Ambulance Category
-            </label>
-            <select
-              value={selectedType}
-              onChange={(e) => setSelectedType(e.target.value)}
-              style={{
-                width: '100%', padding: '8px 12px', borderRadius: '8px',
-                border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem', outline: 'none', background: '#fff'
-              }}
-            >
-              {AMBULANCE_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
-            </select>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {AMBULANCE_TYPES.map(cat => {
+              const active = selectedType === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedType(cat.id)}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '999px',
+                    fontSize: '0.84rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                    border: active ? 'none' : '1px solid #cbd5e1',
+                    background: active ? '#0d7c6e' : '#ffffff',
+                    color: active ? '#ffffff' : '#334155',
+                    boxShadow: active ? '0 4px 12px rgba(13, 124, 110, 0.28)' : 'none'
+                  }}
+                >
+                  {isBangla ? cat.bn : cat.en}
+                </button>
+              );
+            })}
           </div>
+        </div>
 
-          {/* Area Filter */}
-          <div>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px', color: 'var(--color-text-muted, #47615f)' }}>
-              Location / Area
-            </label>
-            <select
-              value={selectedArea}
-              onChange={(e) => setSelectedArea(e.target.value)}
-              style={{
-                width: '100%', padding: '8px 12px', borderRadius: '8px',
-                border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem', outline: 'none', background: '#fff'
-              }}
-            >
-              {areas.map(a => <option key={a} value={a}>{a}</option>)}
-            </select>
+        {/* 6. AREA SELECTOR PILLS (Matching Hospitals in Rajshahi in screenshot 2) */}
+        <div style={{ marginBottom: '28px' }}>
+          <div style={{
+            fontSize: '0.78rem',
+            fontWeight: 800,
+            textTransform: 'uppercase',
+            letterSpacing: '0.04em',
+            color: '#64748b',
+            marginBottom: '10px'
+          }}>
+            {isBangla ? 'রাজশাহীর এলাকা (৬)' : 'RAJSHAHI LOCATIONS (6)'}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {areas.map(a => {
+              const active = selectedArea === a.id;
+              const count = a.id === 'All Areas'
+                ? RAJSHAHI_AMBULANCE_PROVIDERS.length
+                : RAJSHAHI_AMBULANCE_PROVIDERS.filter(p => p.area.toLowerCase() === a.id.toLowerCase()).length;
+              return (
+                <button
+                  key={a.id}
+                  onClick={() => setSelectedArea(a.id)}
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '999px',
+                    fontSize: '0.82rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                    border: active ? 'none' : '1px solid #e2e8f0',
+                    background: active ? '#0284c7' : '#ffffff',
+                    color: active ? '#ffffff' : '#475569',
+                    boxShadow: active ? '0 4px 10px rgba(2, 132, 199, 0.25)' : 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  <span>{isBangla ? a.bn : a.en}</span>
+                  <span style={{
+                    fontSize: '11px',
+                    padding: '1px 6px',
+                    borderRadius: '999px',
+                    background: active ? 'rgba(255,255,255,0.25)' : '#f1f5f9',
+                    color: active ? '#ffffff' : '#64748b'
+                  }}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Results Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
-            Available Verified Fleets in Rajshahi ({filteredProviders.length})
-          </h2>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '20px',
+          flexWrap: 'wrap',
+          gap: '12px'
+        }}>
+          <div>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+              {isBangla
+                ? `উপলব্ধ ভেরিফায়েড অ্যাম্বুলেন্স (${formatNumber(filteredProviders.length)})`
+                : `Available Verified Fleets in Rajshahi (${filteredProviders.length})`}
+            </h2>
+            <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '2px' }}>
+              {isBangla ? 'সরাসরি ড্রাইভারের সাথে যোগাযোগ করে তাৎক্ষণিক বুকিং করুন' : 'Direct driver contact with verified equipment checklist'}
+            </div>
+          </div>
           <Link
             to="/register/ambulance"
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem',
-              fontWeight: 700, color: 'var(--color-primary, #0d7c6e)', textDecoration: 'none'
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.86rem',
+              fontWeight: 700,
+              color: '#0d7c6e',
+              textDecoration: 'none'
             }}
           >
-            <UserPlus size={16} /> Register as Ambulance Operator
+            <UserPlus size={16} /> {isBangla ? 'অ্যাম্বুলেন্স অপারেটর নিবন্ধন' : 'Register Ambulance Operator'}
           </Link>
         </div>
 
         {/* Provider Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px', marginBottom: '48px' }}>
-          {filteredProviders.map(provider => (
-            <div
-              key={provider.id}
-              style={{
-                background: 'var(--color-surface, #ffffff)',
-                border: '1px solid var(--color-border, #e2eceb)',
-                borderRadius: '16px',
-                padding: '24px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
-              }}
-            >
-              <div>
-                {/* Header row */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', marginBottom: '8px' }}>
-                  <span style={{
-                    padding: '3px 10px', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 700,
-                    background: provider.type.includes('ICU') ? '#fee2e2' : '#e0f2fe',
-                    color: provider.type.includes('ICU') ? '#b91c1c' : '#0369a1',
-                    border: `1px solid ${provider.type.includes('ICU') ? '#fca5a5' : '#bae6fd'}`
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+          gap: '22px',
+          marginBottom: '48px'
+        }}>
+          {filteredProviders.map(provider => {
+            const isIcu = provider.type.includes('ICU');
+            const isAc = provider.type.includes('AC');
+            return (
+              <div
+                key={provider.id}
+                style={{
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '18px',
+                  padding: '24px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.04)',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                }}
+              >
+                <div>
+                  {/* Category & Verified Header Row */}
+                  <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '8px',
+                    marginBottom: '12px'
                   }}>
-                    {provider.type}
-                  </span>
-                  {provider.isVerified && (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.75rem', fontWeight: 700, color: '#16a34a' }}>
-                      <ShieldCheck size={14} /> Verified
+                    <span style={{
+                      padding: '4px 12px',
+                      borderRadius: '999px',
+                      fontSize: '0.74rem',
+                      fontWeight: 800,
+                      background: isIcu ? '#fee2e2' : isAc ? '#e0f2fe' : '#f0fdf4',
+                      color: isIcu ? '#b91c1c' : isAc ? '#0284c7' : '#16a34a',
+                      border: `1px solid ${isIcu ? '#fca5a5' : isAc ? '#bae6fd' : '#bbf7d0'}`
+                    }}>
+                      {provider.type}
                     </span>
-                  )}
-                </div>
-
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: '0 0 4px 0', lineHeight: 1.3 }}>
-                  {provider.name}
-                </h3>
-                <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted, #47615f)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <MapPin size={13} /> {provider.area}, Rajshahi • {provider.operator}
-                </div>
-
-                {/* Equipment chips */}
-                <div style={{ marginBottom: '16px' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--color-text-muted, #47615f)', marginBottom: '6px' }}>
-                    Vehicle Equipment & Medical Support
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {provider.equipment.map((eq, i) => (
-                      <span key={i} style={{
-                        fontSize: '0.72rem', padding: '2px 8px', borderRadius: '6px',
-                        background: 'var(--color-bg-muted, #f8fafc)', border: '1px solid var(--color-border, #e2eceb)',
-                        color: 'var(--color-text-secondary, #2f4847)'
+                    {provider.isVerified && (
+                      <span style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        fontSize: '0.76rem',
+                        fontWeight: 800,
+                        color: '#16a34a',
+                        background: '#f0fdf4',
+                        padding: '3px 8px',
+                        borderRadius: '6px'
                       }}>
-                        {eq}
+                        <ShieldCheck size={14} /> {isBangla ? 'ভেরিফায়েড' : 'Verified'}
                       </span>
-                    ))}
+                    )}
+                  </div>
+
+                  {/* Provider Name */}
+                  <h3 style={{
+                    fontSize: '1.18rem',
+                    fontWeight: 900,
+                    margin: '0 0 6px 0',
+                    lineHeight: 1.3,
+                    color: '#0f172a'
+                  }}>
+                    {provider.name}
+                  </h3>
+
+                  {/* Location & Operator */}
+                  <div style={{
+                    fontSize: '0.84rem',
+                    color: '#64748b',
+                    marginBottom: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}>
+                    <MapPin size={14} color="#0d7c6e" />
+                    <span>{provider.area}, Rajshahi • {provider.operator}</span>
+                  </div>
+
+                  {/* Equipment checklist chips */}
+                  <div style={{ marginBottom: '16px' }}>
+                    <div style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.03em',
+                      color: '#64748b',
+                      marginBottom: '8px'
+                    }}>
+                      {isBangla ? 'মেডিকেল সাপোর্ট ও সরঞ্জাম' : 'Medical Equipment & Support'}
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {provider.equipment.map((eq, i) => (
+                        <span
+                          key={i}
+                          style={{
+                            fontSize: '0.73rem',
+                            padding: '3px 9px',
+                            borderRadius: '8px',
+                            background: '#f8fafc',
+                            border: '1px solid #e2e8f0',
+                            color: '#334155',
+                            fontWeight: 600,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px'
+                          }}
+                        >
+                          <Check size={12} color="#0d7c6e" />
+                          {eq}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Transparent Rate Guide */}
+                  <div style={{
+                    fontSize: '0.8rem',
+                    color: '#334155',
+                    marginBottom: '18px',
+                    background: '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                    padding: '9px 12px',
+                    borderRadius: '10px'
+                  }}>
+                    <strong style={{ color: '#0f172a' }}>
+                      {isBangla ? 'ভাড়া নির্দেশিকা:' : 'Tariff Guide:'}
+                    </strong>{' '}
+                    {provider.rateGuide}
                   </div>
                 </div>
 
-                {/* Rate guide */}
-                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary, #2f4847)', marginBottom: '16px', background: 'var(--color-bg-muted, #f8fafc)', padding: '8px 12px', borderRadius: '8px' }}>
-                  <strong>Rate:</strong> {provider.rateGuide}
+                {/* Action Buttons Row */}
+                <div style={{
+                  display: 'flex',
+                  gap: '8px',
+                  borderTop: '1px solid #f1f5f9',
+                  paddingTop: '16px'
+                }}>
+                  <a
+                    href={`tel:${provider.phone.replace(/[^0-9]/g, '')}`}
+                    style={{
+                      flex: 1,
+                      padding: '11px 14px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      fontSize: '0.88rem',
+                      fontWeight: 800,
+                      textDecoration: 'none',
+                      background: '#0d7c6e',
+                      color: '#ffffff',
+                      borderRadius: '10px',
+                      boxShadow: '0 4px 12px rgba(13, 124, 110, 0.25)',
+                      transition: 'background 0.15s ease'
+                    }}
+                  >
+                    <PhoneCall size={16} /> {isBangla ? 'চালকে কল দিন' : 'Call Driver'}
+                  </a>
+                  <button
+                    onClick={() => {
+                      setBookingModalProvider(provider);
+                      setBookingSuccess(false);
+                      setBookingForm(prev => ({ ...prev, ambulanceType: provider.type }));
+                    }}
+                    style={{
+                      padding: '11px 16px',
+                      fontSize: '0.86rem',
+                      fontWeight: 700,
+                      background: '#ffffff',
+                      border: '1.5px solid #cbd5e1',
+                      color: '#334155',
+                      borderRadius: '10px',
+                      cursor: 'pointer',
+                      transition: 'border-color 0.15s ease'
+                    }}
+                  >
+                    {isBangla ? 'অনুরোধ' : 'Request'}
+                  </button>
                 </div>
               </div>
-
-              {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid var(--color-border, #e2eceb)', paddingTop: '16px' }}>
-                <a
-                  href={`tel:${provider.phone.replace(/[^0-9]/g, '')}`}
-                  className="btn btn-primary"
-                  style={{
-                    flex: 1, padding: '10px 12px', display: 'flex', alignItems: 'center',
-                    justifyContent: 'center', gap: '6px', fontSize: '0.88rem', fontWeight: 800,
-                    textDecoration: 'none'
-                  }}
-                >
-                  <PhoneCall size={16} /> Call Driver
-                </a>
-                <button
-                  onClick={() => {
-                    setBookingModalProvider(provider);
-                    setBookingSuccess(false);
-                    setBookingForm(prev => ({ ...prev, ambulanceType: provider.type }));
-                  }}
-                  className="btn btn-secondary"
-                  style={{ padding: '10px 14px', fontSize: '0.85rem' }}
-                >
-                  Request Dispatch
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Provider Registration Callout */}
+        {/* 7. OPERATOR REGISTRATION CALLOUT (Clean modern card) */}
         <div style={{
-          background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2eceb)',
-          borderRadius: '20px', padding: '36px 32px', textAlign: 'center'
+          background: 'linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%)',
+          border: '1.5px solid rgba(13, 124, 110, 0.18)',
+          borderRadius: '20px',
+          padding: '40px 32px',
+          textAlign: 'center',
+          boxShadow: '0 8px 24px -4px rgba(13, 124, 110, 0.05)'
         }}>
-          <Truck size={36} style={{ color: 'var(--color-primary, #0d7c6e)', margin: '0 auto 12px auto' }} />
-          <h3 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 8px 0' }}>
-            Are You an Ambulance Operator in Rajshahi?
+          <div style={{
+            width: '56px',
+            height: '56px',
+            borderRadius: '16px',
+            background: '#e6f7f5',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 16px auto',
+            color: '#0d7c6e'
+          }}>
+            <Truck size={28} />
+          </div>
+          <h3 style={{ fontSize: '1.4rem', fontWeight: 900, margin: '0 0 10px 0', color: '#0f172a' }}>
+            {isBangla ? 'আপনি কি রাজশাহীর একজন অ্যাম্বুলেন্স চালক বা মালিক?' : 'Are You an Ambulance Operator in Rajshahi?'}
           </h3>
-          <p style={{ fontSize: '0.92rem', color: 'var(--color-text-secondary, #2f4847)', maxWidth: '560px', margin: '0 auto 20px auto', lineHeight: 1.6 }}>
-            Join the verified Niramoy Emergency Dispatch Network. Receive real-time hospital referral notifications, verified badge status, and transparent passenger dispatch.
+          <p style={{
+            fontSize: '0.94rem',
+            color: '#475569',
+            maxWidth: '580px',
+            margin: '0 auto 24px auto',
+            lineHeight: 1.6
+          }}>
+            {isBangla
+              ? 'নিরাময় জরুরি নেটওয়ার্কে আপনার অ্যাম্বুলেন্স যুক্ত করুন। যাচাইকৃত ব্যাজ, হাসপাতাল রেফারাল নোটিফিকেশন এবং জরুরি রোগীদের সাথে সরাসরি যুক্ত হওয়ার সুযোগ পান।'
+              : 'Join the verified Niramoy Emergency Dispatch Network. Receive real-time hospital referral notifications, verified badge status, and transparent passenger dispatch.'}
           </p>
-          <Link to="/register/ambulance" className="btn btn-primary" style={{ fontWeight: 700 }}>
-            Register Ambulance Fleet
+          <Link
+            to="/register/ambulance"
+            style={{
+              background: '#0d7c6e',
+              color: '#ffffff',
+              padding: '12px 26px',
+              borderRadius: '999px',
+              fontWeight: 800,
+              fontSize: '0.92rem',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: '0 4px 14px rgba(13, 124, 110, 0.28)'
+            }}
+          >
+            <UserPlus size={16} /> {isBangla ? 'অ্যাম্বুলেন্স অপারেটর নিবন্ধন করুন' : 'Register Ambulance Fleet'}
           </Link>
         </div>
       </div>
 
-      {/* Booking / Dispatch Request Modal */}
+      {/* 8. BOOKING / DISPATCH REQUEST MODAL */}
       {bookingModalProvider && (
         <div style={{
-          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '20px', zIndex: 1000
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(15, 23, 42, 0.65)',
+          backdropFilter: 'blur(6px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px',
+          zIndex: 1000
         }}
         onClick={(e) => { if (e.target === e.currentTarget) setBookingModalProvider(null); }}
         >
           <div style={{
-            background: 'var(--color-surface, #ffffff)', borderRadius: '20px',
-            maxWidth: '560px', width: '100%', overflow: 'hidden',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
+            background: '#ffffff',
+            borderRadius: '20px',
+            maxWidth: '540px',
+            width: '100%',
+            overflow: 'hidden',
+            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
+            border: '1px solid #e2e8f0'
           }}>
             {/* Modal Header */}
             <div style={{
-              padding: '20px 24px', borderBottom: '1px solid var(--color-border, #e2eceb)',
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              background: 'var(--color-bg-muted, #f8fafc)'
+              padding: '20px 24px',
+              borderBottom: '1px solid #f1f5f9',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              background: 'linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%)'
             }}>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: 0 }}>
-                  Request Ambulance Dispatch
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 900, margin: 0, color: '#0f172a' }}>
+                  {isBangla ? 'জরুরি অ্যাম্বুলেন্স ডিসপ্যাচ অনুরোধ' : 'Request Ambulance Dispatch'}
                 </h3>
-                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted, #47615f)' }}>
+                <div style={{ fontSize: '0.82rem', color: '#0d7c6e', fontWeight: 700, marginTop: '2px' }}>
                   {bookingModalProvider.name}
                 </div>
               </div>
               <button
                 onClick={() => setBookingModalProvider(null)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted, #47615f)' }}
+                style={{
+                  background: '#f1f5f9',
+                  border: 'none',
+                  borderRadius: '50%',
+                  width: '32px',
+                  height: '32px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  color: '#64748b'
+                }}
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
 
@@ -425,40 +1038,74 @@ export default function AmbulancePage() {
             <div style={{ padding: '24px' }}>
               {bookingSuccess ? (
                 <div style={{ textAlign: 'center', padding: '16px 0' }}>
-                  <CheckCircle2 size={44} style={{ color: 'var(--color-primary, #0d7c6e)', margin: '0 auto 12px auto' }} />
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0 0 6px 0' }}>
-                    Dispatch Request Transmitted
+                  <div style={{
+                    width: '64px',
+                    height: '64px',
+                    borderRadius: '50%',
+                    background: '#f0fdf4',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 16px auto',
+                    color: '#16a34a'
+                  }}>
+                    <CheckCircle2 size={36} />
+                  </div>
+                  <h4 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0 0 8px 0', color: '#0f172a' }}>
+                    {isBangla ? 'ডিসপ্যাচ অনুরোধ পাঠানো হয়েছে' : 'Dispatch Request Transmitted'}
                   </h4>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary, #2f4847)', lineHeight: 1.6, marginBottom: '20px' }}>
-                    The dispatch operator at <strong>{bookingModalProvider.name}</strong> has received your patient coordinates. Please keep your phone reachable. You can also dial them directly now:
+                  <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.6, marginBottom: '24px' }}>
+                    {isBangla ? (
+                      <><strong>{bookingModalProvider.name}</strong> এর ডিসপ্যাচ ডেস্কে আপনার রোগীর তথ্য পাঠানো হয়েছে। চালক দ্রুত আপনার সাথে যোগাযোগ করবেন। প্রয়োজনে সরাসরি কল করুন:</>
+                    ) : (
+                      <>The dispatch operator at <strong>{bookingModalProvider.name}</strong> has received your patient coordinates. Please keep your phone reachable. You can also dial them directly now:</>
+                    )}
                   </p>
                   <a
                     href={`tel:${bookingModalProvider.phone.replace(/[^0-9]/g, '')}`}
-                    className="btn btn-primary"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px', textDecoration: 'none' }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '12px 24px',
+                      borderRadius: '999px',
+                      background: '#0d7c6e',
+                      color: '#ffffff',
+                      textDecoration: 'none',
+                      fontWeight: 800,
+                      fontSize: '0.92rem',
+                      boxShadow: '0 4px 14px rgba(13, 124, 110, 0.3)'
+                    }}
                   >
-                    <PhoneCall size={16} /> Call Driver Directly ({bookingModalProvider.phone})
+                    <PhoneCall size={16} /> {isBangla ? 'সরাসরি চালককে কল দিন' : 'Call Driver Directly'} ({bookingModalProvider.phone})
                   </a>
                 </div>
               ) : (
                 <form onSubmit={handleBookingSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>
-                      Patient Name *
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '4px', color: '#0f172a' }}>
+                      {isBangla ? 'রোগীর নাম *' : 'Patient Name *'}
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Rahima Begum"
+                      placeholder={isBangla ? 'উদা: রহিমা খাতুন' : 'e.g. Rahima Begum'}
                       value={bookingForm.patientName}
                       onChange={(e) => setBookingForm({ ...bookingForm, patientName: e.target.value })}
-                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem' }}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        border: '1.5px solid #cbd5e1',
+                        fontSize: '0.9rem',
+                        outline: 'none'
+                      }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>
-                      Attendant Phone Number *
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '4px', color: '#0f172a' }}>
+                      {isBangla ? 'যোগাযোগকারী মোবাইল নম্বর *' : 'Attendant Phone Number *'}
                     </label>
                     <input
                       type="tel"
@@ -466,47 +1113,91 @@ export default function AmbulancePage() {
                       placeholder="017XXXXXXXX"
                       value={bookingForm.contactPhone}
                       onChange={(e) => setBookingForm({ ...bookingForm, contactPhone: e.target.value })}
-                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem' }}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        border: '1.5px solid #cbd5e1',
+                        fontSize: '0.9rem',
+                        outline: 'none'
+                      }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>
-                      Exact Pickup Location / Address in Rajshahi *
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '4px', color: '#0f172a' }}>
+                      {isBangla ? 'রোগী পিকআপের সঠিক ঠিকানা (রাজশাহী) *' : 'Exact Pickup Location in Rajshahi *'}
                     </label>
                     <textarea
                       rows={2}
                       required
-                      placeholder="House/Street, Area (e.g. House 14, Road 2, Shalbagan)"
+                      placeholder={isBangla ? 'বাড়ি/রোড নম্বর, এলাকা (উদা: বাড়ি ১৪, রোড ২, শালবাগান, বোয়ালিয়া)' : 'House/Street, Area (e.g. House 14, Road 2, Shalbagan)'}
                       value={bookingForm.pickupLocation}
                       onChange={(e) => setBookingForm({ ...bookingForm, pickupLocation: e.target.value })}
-                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem' }}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        border: '1.5px solid #cbd5e1',
+                        fontSize: '0.9rem',
+                        outline: 'none',
+                        resize: 'none'
+                      }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '4px' }}>
-                      Destination Hospital
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '4px', color: '#0f172a' }}>
+                      {isBangla ? 'গন্তব্য হাসপাতাল' : 'Destination Hospital'}
                     </label>
                     <input
                       type="text"
                       value={bookingForm.destinationHospital}
                       onChange={(e) => setBookingForm({ ...bookingForm, destinationHospital: e.target.value })}
-                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--color-border, #e2eceb)', fontSize: '0.88rem' }}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        border: '1.5px solid #cbd5e1',
+                        fontSize: '0.9rem',
+                        outline: 'none'
+                      }}
                     />
                   </div>
 
-                  <div style={{ display: 'flex', gap: '10px', marginTop: '8px' }}>
-                    <button type="submit" className="btn btn-primary" style={{ flex: 1, padding: '10px' }}>
-                      Confirm Request
+                  <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
+                    <button
+                      type="submit"
+                      style={{
+                        flex: 1,
+                        padding: '12px',
+                        borderRadius: '10px',
+                        background: '#0d7c6e',
+                        color: '#ffffff',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontWeight: 800,
+                        fontSize: '0.92rem',
+                        boxShadow: '0 4px 12px rgba(13, 124, 110, 0.25)'
+                      }}
+                    >
+                      {isBangla ? 'রিকোয়েস্ট নিশ্চিত করুন' : 'Confirm Dispatch Request'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setBookingModalProvider(null)}
-                      className="btn btn-secondary"
-                      style={{ padding: '10px 16px' }}
+                      style={{
+                        padding: '12px 18px',
+                        borderRadius: '10px',
+                        background: '#f1f5f9',
+                        color: '#475569',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontWeight: 700,
+                        fontSize: '0.88rem'
+                      }}
                     >
-                      Cancel
+                      {isBangla ? 'বাতিল' : 'Cancel'}
                     </button>
                   </div>
                 </form>

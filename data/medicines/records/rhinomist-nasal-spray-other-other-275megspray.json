@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rhinomist-nasal-spray-other-other-275megspray_14e3af35",
+  "slug": "rhinomist-nasal-spray-other-other-275megspray",
+  "identity": {
+    "brandName": "Rhinomist Nasal Spray Other",
+    "genericName": "Fluticasone Furoate Nasal prep",
+    "activeIngredients": [
+      "Fluticasone Furoate Nasal prep"
+    ],
+    "strength": "27.5meg/Spray",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5248.84,
+    "listPrice": 5832.04,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:03.711Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "d206d897cc7ae814672b28563c39f16f91ca82a6293ff1bf481a72de67fa2d3a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/detail.webp",
+        "checksumSha256": "d549359e78b251b9771384bbf932caa37e9d8058904ab2a12436abd3b46c244d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/thumbnail.webp",
+        "checksumSha256": "fb8ff2f6293178903104160d90e42518d7fa6723e1ab9b1d5e7b51023bcf2527"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rhinomist-nasal-spray-nasal-spray-27-5mcg-spray.png",
+        "checksumSha256": "14e3af3570419ffd5035170a8529fb7165df1150a774181d0ce1be780492df32",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\rhinomist-nasal-spray-nasal-spray-27-5mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/39230/rhinomist-nasal-spray-nasal-spray-27-5mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:03.711Z",
+    "lastUpdatedAt": "2026-10-28T07:58:03.711Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:03.711Z"
+  }
+}

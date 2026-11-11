@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_clopid-75-tablet-75mg_157b9f36",
+  "slug": "clopid-75-tablet-75mg",
+  "identity": {
+    "brandName": "Clopid 75",
+    "genericName": "Clopidogrel",
+    "activeIngredients": [
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:45.562Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "6f0ecd6127577d21b1e70c2f76dc217f0841a0960df254693d243a0a1d47e11b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/detail.webp",
+        "checksumSha256": "10f017093457110b95861b9d050450ebc7f7d19c4cca41b7ac6b67311aff40d7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/thumbnail.webp",
+        "checksumSha256": "b49487739880d4653d48ed520d499ddeea0a033321df761dc4503c029b74701c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-75-tablet-75mg/6f0ecd612757/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "clopid-75-tablet-75mg.png",
+        "checksumSha256": "157b9f36483d65d5b51f5704eb389d43f40bf542a003b6241093eb2006c849f5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\clopid-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4374/clopid-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:45.562Z",
+    "lastUpdatedAt": "2026-10-28T07:54:45.562Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:45.562Z"
+  }
+}

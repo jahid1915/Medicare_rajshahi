@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_combipres-drop-eyeear-drops-eyeear-drops_c247d2b9",
+  "slug": "combipres-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Combipres Drop Eye/Ear Drops",
+    "genericName": "Brimonidine Tartrate 0.2% + Timolol Maleate 0.5% Eye prep",
+    "activeIngredients": [
+      "Brimonidine Tartrate 0.2%",
+      "Timolol Maleate 0.5% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.2%+0.5%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.2%+0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:01.439Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "0399e0faa43c23d659e301d60ee1899fa2291e593daa6016bcdc028d178d43f1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/detail.webp",
+        "checksumSha256": "cbca860d6decddd290ab7e60d9c2bfd084fd6210963ec310756d9885e89ab7c0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/thumbnail.webp",
+        "checksumSha256": "577e76d41e1720854fcb4bfe7db564c2dfc853d3e96de9c5d9a9a1ede27da636"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/combipres-drop-eyeear-drops-eyeear-drops/0399e0faa43c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "combipres-eye-drop-0-2-0-5.png",
+        "checksumSha256": "c247d2b96a7de3f9cf1fca7b3867e000f4c056adf74f510ec37f0ad620256070",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\combipres-eye-drop-0-2-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26079/combipres-eye-drop-0-2-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:01.439Z",
+    "lastUpdatedAt": "2026-10-28T07:57:01.439Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:01.439Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_benzac-cream-topicalointment-topicalointment-4_e58aa9c9",
+  "slug": "benzac-cream-topicalointment-topicalointment-4",
+  "identity": {
+    "brandName": "Benzac Cream Topical/Ointment",
+    "genericName": "Benzoyl Peroxide 4%",
+    "activeIngredients": [
+      "Benzoyl Peroxide 4%"
+    ],
+    "strength": "4%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 135.41,
+    "listPrice": 150.46,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:46.059Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/original.webp",
+      "width": 480,
+      "height": 272,
+      "mimeType": "image/webp",
+      "checksumSha256": "9f1fc751cc107a77995f7d4b3d762dc4a252f5ebdd218a9911f6f875a8e9e0f2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/detail.webp",
+        "checksumSha256": "cfb49929ecb2593d239749690d13c60c5eadd178d677849472569254cd976bdb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/thumbnail.webp",
+        "checksumSha256": "a3396e7ed0ebbb2247da5c20c5724f88209bac3a20cae4642afe7f8f9012da68"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "benzac-cream-4.png",
+        "checksumSha256": "e58aa9c9a4139c95352563faea6efb2304c7a31bb8492fda22cc1cfdd535b1b3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\benzac-cream-4.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2388/benzac-cream-4"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:46.060Z",
+    "lastUpdatedAt": "2026-10-28T08:00:46.060Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:46.060Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ticamet-250-cozycap-capsule-capsule-250mcg_df8f711d",
+  "slug": "ticamet-250-cozycap-capsule-capsule-250mcg",
+  "identity": {
+    "brandName": "Ticamet 250 Cozycap Capsule",
+    "genericName": "Salmeterol + Fluticasone",
+    "activeIngredients": [
+      "Salmeterol",
+      "Fluticasone"
+    ],
+    "strength": "250mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(50meg+250meg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 564.96,
+    "listPrice": 627.73,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(50meg+250meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:10.126Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "b2a046051317df7db482902c760c2fe72ce2eb78e221c0f50c5d99b7e5da5678",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/detail.webp",
+        "checksumSha256": "3310b032802221ab0bf1ae90991e725c9c487ac749468027fe239825713e2769"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/thumbnail.webp",
+        "checksumSha256": "1715d5f32d1be7cc43f017bd9828c03d19daa253337c483f1ec37f1d4e156c28"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ticamet-250-cozycap-capsule-50mcg-250mcg.png",
+        "checksumSha256": "df8f711d1425344b08e8e4b05e2957975d5832983824253d923223f437e66900",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\ticamet-250-cozycap-capsule-50mcg-250mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18672/ticamet-250-cozycap-capsule-50mcg-250mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:10.126Z",
+    "lastUpdatedAt": "2026-10-28T08:04:10.126Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:10.126Z"
+  }
+}

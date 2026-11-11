@@ -17,5 +17,7 @@ const auditLogSchema = new mongoose.Schema({
 auditLogSchema.index({ actor_id: 1, createdAt: -1 });
 auditLogSchema.index({ action: 1 });
 auditLogSchema.index({ resource_type: 1, resource_id: 1 });
+auditLogSchema.pre('save', function(next) { next(this.isNew ? null : new Error('Audit events are append-only')); });
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'deleteOne', 'deleteMany', 'findOneAndDelete']) auditLogSchema.pre(operation, function(next) { next(new Error('Audit events are append-only')); });
 
 module.exports = mongoose.model("AuditLog", auditLogSchema);

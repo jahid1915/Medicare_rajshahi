@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lacrigel-drop-eyeear-drops-eyeear-drops-1_a6c1d0ed",
+  "slug": "lacrigel-drop-eyeear-drops-eyeear-drops-1",
+  "identity": {
+    "brandName": "Lacrigel Drop Eye/Ear Drops",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:08.616Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "bea188c5515417c8091956f17944a067e62453f423927dac5dc983b17becdd60",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/detail.webp",
+        "checksumSha256": "2287ca707c546e332032c01e2ff5a3971455d60e5d154752d53dd857122f4ad9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/thumbnail.webp",
+        "checksumSha256": "d7607d8c3011a2afd7facbb4f0fccd9ab2be66028d446b29a3298faa294ca6ec"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-drop-eyeear-drops-eyeear-drops-1/bea188c55154/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lacrigel-eye-drop-1.png",
+        "checksumSha256": "a6c1d0edeebd699cd4f04d073c27f5074c6b2a5654acac24890a3a3de905b849",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lacrigel-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31310/lacrigel-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:08.616Z",
+    "lastUpdatedAt": "2026-10-28T07:57:08.616Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:08.616Z"
+  }
+}

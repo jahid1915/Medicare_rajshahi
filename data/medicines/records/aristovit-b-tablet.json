@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aristovit-b-tablet_9e0ca267",
+  "slug": "aristovit-b-tablet",
+  "identity": {
+    "brandName": "Aristovit B",
+    "genericName": "Vitamin B complex",
+    "activeIngredients": [
+      "Vitamin B complex"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "60 Tablets (1Box)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 533.48,
+    "listPrice": 592.76,
+    "discountPercent": 10,
+    "priceUnit": "60 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:46.490Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "f3d7abb185d93c3dcb34c9ea1a853f46c964a461b73df13ed8dfb25cd577a76c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/detail.webp",
+        "checksumSha256": "dd60323746a511af44a2cf962e1665cb4c682cae6afec755d3463121976e9f51"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/thumbnail.webp",
+        "checksumSha256": "53d90e6212a2e414a2878acef8b84dd07ec09ad9ee9d73afbaa10564b5822bd6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aristovit-b-tablet.png",
+        "checksumSha256": "9e0ca26708fb3593641b46ba3fce065df73b738a07902e449ac466bcfd32f954",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\aristovit-b-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1507/aristovit-b-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:46.490Z",
+    "lastUpdatedAt": "2026-10-28T08:01:46.490Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:46.490Z"
+  }
+}

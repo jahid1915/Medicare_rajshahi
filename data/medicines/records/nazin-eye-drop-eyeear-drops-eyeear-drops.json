@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nazin-eye-drop-eyeear-drops-eyeear-drops_a56314e9",
+  "slug": "nazin-eye-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Nazin Eye Drop Eye/Ear Drops",
+    "genericName": "Naphazoline Nitrate 0.005% + Zinc Sulphate 0.02% Eye prep",
+    "activeIngredients": [
+      "Naphazoline Nitrate 0.005%",
+      "Zinc Sulphate 0.02% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.05%+0.2%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.05,
+    "listPrice": 0.06,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.05%+0.2%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:15.087Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "e349c85c98dca4fc8e303cbed91ac498227a628ec9d21eba832260672a184b4a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/detail.webp",
+        "checksumSha256": "b797fc81061170b4ef9d49c3d2a97cbb84601795c424e39fb6bd9829e18b1ccb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/thumbnail.webp",
+        "checksumSha256": "ff546ddec5114bc9941404d3ad57b01733f24e65e78d5e0accb8f3daaf1129f8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/nazin-eye-drop-eyeear-drops-eyeear-drops/e349c85c98dc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nazin-eye-drop-eye-drop-0-05-0-2.png",
+        "checksumSha256": "a56314e96d8eba2313ea6c7ebe7f2673e10df36fa651e80ad2eb212164ec2c37",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\nazin-eye-drop-eye-drop-0-05-0-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23048/nazin-eye-drop-eye-drop-0-05-0-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:15.087Z",
+    "lastUpdatedAt": "2026-10-28T07:57:15.087Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:15.087Z"
+  }
+}

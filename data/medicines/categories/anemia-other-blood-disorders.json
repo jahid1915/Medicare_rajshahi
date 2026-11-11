@@ -1,0 +1,325 @@
+{
+  "name": "Anemia Other Blood Disorders",
+  "slug": "anemia-other-blood-disorders",
+  "folder": "03_anemia_other_blood_disorders",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "alneed-gold-capsule-capsule",
+      "brandName": "Alneed Gold Capsule",
+      "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "aristovit-m-tablet",
+      "brandName": "Aristovit M",
+      "genericName": "Multivitamins + Multiminerals",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "b-9-100ml-syrup-syrup-100ml",
+      "brandName": "B-9 100ml Syrup",
+      "genericName": "Folic Acid",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "bicozin-i-syrup-syrup-100ml",
+      "brandName": "Bicozin I Syrup",
+      "genericName": "Iron Polymaltose + Vitamin B Complex + Zinc",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "citofer-210-tablet-210mg",
+      "brandName": "Citofer 210",
+      "genericName": "Ferric Citrate",
+      "price": 5180.96,
+      "imageVerified": true
+    },
+    {
+      "slug": "compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml",
+      "brandName": "Compiron Drops Pediatric Drops Eye/Ear Drops",
+      "genericName": "Iron Hydroxide Polymaltose",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "compiron-syrup-syrup-200ml",
+      "brandName": "Compiron Syrup",
+      "genericName": "Iron Hydroxide Polymaltose",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "defaz-ci-capsule-capsule",
+      "brandName": "Defaz CI Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "epomax-5000-injection-injection-05ml",
+      "brandName": "Epomax 5000 Injection",
+      "genericName": "Erythropoietin",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "feglo-fz-tablet-225mg",
+      "brandName": "Feglo-FZ",
+      "genericName": "Ferrous Ascorbate + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "feofol-ci-capsule-capsule",
+      "brandName": "Feofol CI Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid",
+      "price": 533.75,
+      "imageVerified": true
+    },
+    {
+      "slug": "fericit-tablet-210mg",
+      "brandName": "Fericit",
+      "genericName": "Ferric Citrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ferix-v-capsule-capsule-6180mg",
+      "brandName": "Ferix-V Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+      "price": 0.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ferozi-ci-capsule-capsule-6180mg",
+      "brandName": "Ferozi-CI Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+      "price": 0.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ferromax-capsule-capsule-30mg",
+      "brandName": "Ferromax Capsule",
+      "genericName": "Ferric Maltol",
+      "price": 579.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "feup-210-tablet-210mg",
+      "brandName": "Feup 210",
+      "genericName": "Ferric Citrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "feviz-plus-capsule-capsule",
+      "brandName": "Feviz PLUS Capsule",
+      "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+      "price": 554.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "filofer-30-capsule-capsule-30mg",
+      "brandName": "Filofer 30 Capsule",
+      "genericName": "Ferric Maltol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "folison-tablet-5mg",
+      "brandName": "Folison",
+      "genericName": "Folic Acid",
+      "price": 53.46,
+      "imageVerified": true
+    },
+    {
+      "slug": "hemofix-fz-tablet-225mg",
+      "brandName": "Hemofix FZ",
+      "genericName": "Ferrous Ascorbate + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ipec-plus-tablet",
+      "brandName": "Ipec Plus",
+      "genericName": "Iron Polymaltose Complex (Elemental Iron) + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ipec-super-capsule-capsule",
+      "brandName": "Ipec SUPER Capsule",
+      "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+      "price": 532.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "irobest-tablet",
+      "brandName": "Irobest",
+      "genericName": "Iron Polymaltose Complex (Elemental Iron) + Folic Acid + Zinc",
+      "price": 31.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "malifa-30-capsule-capsule-30mg",
+      "brandName": "Malifa 30 Capsule",
+      "genericName": "Ferric Maltol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mecol-05-tablet-05mg",
+      "brandName": "Mecol 0.5",
+      "genericName": "Mecobalamin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mecolagin-05-tablet-05mg",
+      "brandName": "Mecolagin 0.5",
+      "genericName": "Mecobalamin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "methicol-tablet-05mg",
+      "brandName": "Methicol",
+      "genericName": "Mecobalamin",
+      "price": 36.27,
+      "imageVerified": true
+    },
+    {
+      "slug": "monimix-other-other",
+      "brandName": "Monimix Other",
+      "genericName": "Iron + Folic acid + Vitamin B Complex + Vitamin C + Zinc",
+      "price": 75.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "multivit-plus-tablet",
+      "brandName": "Multivit PLUS",
+      "genericName": "Multivitamins + Multiminerals",
+      "price": 567.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "nervex-05-tablet-tablet-05mg",
+      "brandName": "Nervex 0.5 Tablet",
+      "genericName": "Mecobalamin",
+      "price": 540.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "neural-tablet-05mg",
+      "brandName": "Neural",
+      "genericName": "Mecobalamin",
+      "price": 538.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "nuvifer-capsule-capsule-30mg",
+      "brandName": "Nuvifer Capsule",
+      "genericName": "Ferric Maltol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "oroxat-50-tablet-50mg",
+      "brandName": "Oroxat 50",
+      "genericName": "Roxadustat",
+      "price": 769.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "oroxat-70-tablet-70mg",
+      "brandName": "Oroxat 70",
+      "genericName": "Roxadustat",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "phoscon-tablet-210mg",
+      "brandName": "Phoscon",
+      "genericName": "Ferric Citrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "prenat-xl-capsule-capsule",
+      "brandName": "Prenat XL Capsule",
+      "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "preneed-ci-capsule-capsule",
+      "brandName": "Preneed-CI Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "revocit-tablet-210mg",
+      "brandName": "Revocit",
+      "genericName": "Ferric Citrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "supravit-m-capsule-capsule",
+      "brandName": "Supravit M Capsule",
+      "genericName": "Multivitamins + Multiminerals",
+      "price": 547.93,
+      "imageVerified": true
+    },
+    {
+      "slug": "zeefol-ci-capsule-capsule",
+      "brandName": "Zeefol CI Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+      "price": 61.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "zepiron-plus-capsule-capsule",
+      "brandName": "Zepiron Plus Capsule",
+      "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "zepiron-tablet",
+      "brandName": "Zepiron",
+      "genericName": "Iron Polymaltose Complex (Elemental Iron) + Folic Acid + Zinc",
+      "price": 94.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "zif-a-other-other",
+      "brandName": "Zif-A Other",
+      "genericName": "Ferrous Ascorbate + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "zif-ci-capsule-capsule",
+      "brandName": "Zif-CI Capsule",
+      "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "zif-forte-capsule-capsule",
+      "brandName": "Zif Forte Capsule",
+      "genericName": "Carbonyl Iron + Folic acid + Vitamin B complex + Vitamin C + Z",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

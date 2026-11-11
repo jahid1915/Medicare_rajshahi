@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_remmo-20-tablet-20mg_f55c2789",
+  "slug": "remmo-20-tablet-20mg",
+  "identity": {
+    "brandName": "Remmo 20",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:27.065Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "119e238ce6bc9aa34b0eeff34d19284aa6f10687b92cf0dd659971755b1c7428",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/detail.webp",
+        "checksumSha256": "a6a1244635f4db1076a72fb22aebdb5d79f89568618ece34e6d8308c30237d68"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/thumbnail.webp",
+        "checksumSha256": "13b46e4152fc6ec5b9727b676c6294df0f19cee182ee376761c0dedc6c2fc29b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "remmo-20-tablet-20mg.png",
+        "checksumSha256": "f55c2789304ff521f90b5877eedf2124fa1e5758521d637beeeeec14cc666080",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\remmo-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28476/remmo-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:27.065Z",
+    "lastUpdatedAt": "2026-10-28T07:59:27.065Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:27.065Z"
+  }
+}

@@ -2,13 +2,13 @@ import React from 'react';
 import { useLanguage } from '../../i18n';
 
 /**
- * Compact slider/toggle [ EN | বাংলা ]
- * Designed specifically for Niramoy's medical aesthetic:
- * - Extremely compact footprint (~96px × 30px)
- * - Zero page reload
- * - Smooth sliding pill animation
- * - High accessibility (keyboard & touch friendly)
- * - Adapts cleanly to both translucent dark headers and light surfaces
+ * Compact high-contrast slider/toggle [ EN | বাংলা ]
+ * Designed for Niramoy's modern clean healthcare aesthetic:
+ * - Crystal clear visibility on both light and translucent surfaces
+ * - Crisp slate-700 text for unselected state (never invisible white-on-white)
+ * - Deep teal slider pill for selected state with white text
+ * - Zero page reload, instant language toggle
+ * - Clean UTF-8 Bengali typography
  */
 export default function LanguageToggle({ variant = 'nav', className = '' }) {
   const { language, setLanguage } = useLanguage();
@@ -17,9 +17,6 @@ export default function LanguageToggle({ variant = 'nav', className = '' }) {
   const toggleLanguage = () => {
     setLanguage(isBn ? 'en' : 'bn');
   };
-
-  // Determine color scheme based on navbar or dashboard surface
-  const isNav = variant === 'nav';
 
   return (
     <div
@@ -33,10 +30,9 @@ export default function LanguageToggle({ variant = 'nav', className = '' }) {
         height: 32,
         padding: '2px',
         borderRadius: '9999px',
-        background: isNav ? 'rgba(255, 255, 255, 0.12)' : 'var(--color-bg-muted, #f1f5f9)',
-        border: isNav ? '1px solid rgba(255, 255, 255, 0.22)' : '1px solid var(--color-border, #e2e8f0)',
-        backdropFilter: isNav ? 'blur(10px)' : 'none',
-        WebkitBackdropFilter: isNav ? 'blur(10px)' : 'none',
+        background: '#f1f5f9',
+        border: '1.5px solid #cbd5e1',
+        boxShadow: 'inset 0 1px 2px rgba(15, 23, 42, 0.06)',
         cursor: 'pointer',
         userSelect: 'none',
         flexShrink: 0
@@ -49,6 +45,7 @@ export default function LanguageToggle({ variant = 'nav', className = '' }) {
         }
       }}
       tabIndex={0}
+      title={isBn ? 'Switch to English' : 'বাংলায় পরিবর্তন করুন'}
     >
       {/* Sliding Pill Indicator */}
       <div
@@ -59,12 +56,8 @@ export default function LanguageToggle({ variant = 'nav', className = '' }) {
           left: isBn ? 'calc(50% + 1px)' : 2,
           width: 'calc(50% - 3px)',
           borderRadius: '9999px',
-          background: isNav
-            ? 'linear-gradient(135deg, #0d7c6e 0%, #14b8a6 100%)'
-            : 'var(--color-primary, #0d7c6e)',
-          boxShadow: isNav
-            ? '0 2px 8px rgba(13, 124, 110, 0.45)'
-            : '0 2px 6px rgba(13, 124, 110, 0.25)',
+          background: 'linear-gradient(135deg, #0d7c6e 0%, #0f766e 100%)',
+          boxShadow: '0 2px 6px rgba(13, 124, 110, 0.35)',
           transition: 'left 0.22s cubic-bezier(0.4, 0, 0.2, 1)',
           pointerEvents: 'none'
         }}
@@ -87,13 +80,11 @@ export default function LanguageToggle({ variant = 'nav', className = '' }) {
           border: 'none',
           background: 'transparent',
           cursor: 'pointer',
-          padding: '0 4px',
-          fontSize: '0.74rem',
-          fontWeight: !isBn ? 800 : 500,
+          padding: '0 6px',
+          fontSize: '0.76rem',
+          fontWeight: !isBn ? 900 : 700,
           letterSpacing: '0.04em',
-          color: !isBn
-            ? '#ffffff'
-            : (isNav ? 'rgba(255, 255, 255, 0.72)' : 'var(--color-text-secondary, #64748b)'),
+          color: !isBn ? '#ffffff' : '#334155',
           transition: 'color 0.2s ease',
           lineHeight: 1
         }}
@@ -113,18 +104,16 @@ export default function LanguageToggle({ variant = 'nav', className = '' }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          width: 46,
+          width: 48,
           height: '100%',
           border: 'none',
           background: 'transparent',
           cursor: 'pointer',
-          padding: '0 4px',
-          fontSize: '0.74rem',
-          fontWeight: isBn ? 800 : 500,
-          fontFamily: "'Hind Siliguri', 'Noto Sans Bengali', var(--font-body)",
-          color: isBn
-            ? '#ffffff'
-            : (isNav ? 'rgba(255, 255, 255, 0.72)' : 'var(--color-text-secondary, #64748b)'),
+          padding: '0 6px',
+          fontSize: '0.78rem',
+          fontWeight: isBn ? 900 : 700,
+          fontFamily: "'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif",
+          color: isBn ? '#ffffff' : '#334155',
           transition: 'color 0.2s ease',
           lineHeight: 1
         }}

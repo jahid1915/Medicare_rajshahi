@@ -1,6 +1,6 @@
-﻿import React from "react";
+import React from "react";
 import ResourceStatusBadge from "./ResourceStatusBadge";
-import { RESOURCE_TYPE_CONFIG } from "../../data/rajshahiHospitals";
+import { RESOURCE_TYPE_CONFIG } from "../../config/hospitalResourceConfig";
 import { Clock, Info } from "lucide-react";
 
 function formatLastUpdated(ts) {

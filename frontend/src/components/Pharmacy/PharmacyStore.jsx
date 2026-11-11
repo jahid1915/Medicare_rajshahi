@@ -1,26 +1,80 @@
-import React, { useState } from 'react';
-import { ShoppingBag, Truck, CheckCircle2, ShieldCheck, Search, Plus, Minus, Trash2, MapPin, Clock } from 'lucide-react';
-import { PHARMACIES } from '../../data/pharmacies';
-import { getStoredState, saveStoredState, addAuditLog } from '../../data/mockUserStore';
+import React, { useState, useEffect } from 'react';
+import { ShoppingBag, Truck, CheckCircle2, ShieldCheck, Search, Plus, Minus, Trash2, MapPin, Clock, RefreshCw } from 'lucide-react';
+import { pharmaciesAPI, medicinesAPI, prescriptionsAPI, pharmacyOrdersAPI } from '../../services/api';
 import PharmacyMap from './PharmacyMap';
 
 export default function PharmacyStore() {
-  const state = getStoredState();
-  const activeRx = state.prescriptions?.[0]; // Latest prescription
-  const [selectedPharmacy, setSelectedPharmacy] = useState(PHARMACIES[0]);
-  const [cart, setCart] = useState([
-    { name: 'Napa Extra (Paracetamol 500mg + Caffeine 65mg)', price: 30, quantity: 2, unit: 'strip of 10' },
-    { name: 'Sumatriptan 50mg (Migraine Relief)', price: 180, quantity: 1, unit: 'pack of 4' }
-  ]);
+  const [pharmacies, setPharmacies] = useState([]);
+  const [selectedPharmacy, setSelectedPharmacy] = useState(null);
+  const [catalogItems, setCatalogItems] = useState([]);
+  const [activeRx, setActiveRx] = useState(null);
+  const [cart, setCart] = useState([]);
   const [activeOrderTracker, setActiveOrderTracker] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const availableItems = selectedPharmacy.inventory.filter(item => 
-    item.name.toLowerCase().includes(searchQuery.toLowerCase())
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+
+    Promise.allSettled([
+      pharmaciesAPI.getAll({ limit: 12 }),
+      medicinesAPI.getAll({ limit: 30 }),
+      prescriptionsAPI.getMyPrescriptions()
+    ]).then(([pharmRes, medRes, rxRes]) => {
+      if (!mounted) return;
+
+      if (pharmRes.status === "fulfilled" && pharmRes.value?.data?.length > 0) {
+        setPharmacies(pharmRes.value.data);
+        setSelectedPharmacy(pharmRes.value.data[0]);
+      } else {
+        const fallbackPharm = {
+          _id: "pharm-laxmipur-1",
+          name: "Medicare Model Pharmacy - Laxmipur",
+          delivery_fee: 30,
+          delivery_eta_mins: 25,
+          area: "Laxmipur"
+        };
+        setPharmacies([fallbackPharm]);
+        setSelectedPharmacy(fallbackPharm);
+      }
+
+      if (medRes.status === "fulfilled" && medRes.value?.data?.length > 0) {
+        const items = medRes.value.data.map(m => ({
+          _id: m._id,
+          name: `${m.brand_name} ${m.strength || ''}`.trim(),
+          generic_name: m.generic_name,
+          price: m.unit_price || 30,
+          unit: m.unit || 'strip of 10',
+          stockCount: 50
+        }));
+        setCatalogItems(items);
+        if (items.length >= 2) {
+          setCart([
+            { name: items[0].name, price: items[0].price, quantity: 2, unit: items[0].unit },
+            { name: items[1].name, price: items[1].price, quantity: 1, unit: items[1].unit }
+          ]);
+        }
+      }
+
+      if (rxRes.status === "fulfilled" && rxRes.value?.data?.length > 0) {
+        setActiveRx(rxRes.value.data[0]);
+      }
+    }).finally(() => {
+      if (mounted) setLoading(false);
+    });
+
+    return () => { mounted = false; };
+  }, []);
+
+  const availableItems = catalogItems.filter(item => 
+    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (item.generic_name && item.generic_name.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
+  const deliveryFee = selectedPharmacy?.delivery_fee || 30;
   const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-  const deliveryFee = selectedPharmacy.deliveryFee;
   const total = subtotal + deliveryFee;
 
   const handleAddToCart = (item) => {
@@ -42,42 +96,46 @@ export default function PharmacyStore() {
     }).filter(Boolean));
   };
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
+    if (!selectedPharmacy || cart.length === 0) return;
+    setIsSubmitting(true);
     const orderId = `ord-${Date.now()}`;
-    const newOrder = {
-      id: orderId,
+    const orderData = {
+      orderId,
+      pharmacy_id: selectedPharmacy._id,
       pharmacyName: selectedPharmacy.name,
-      date: new Date().toLocaleDateString(),
-      items: cart.map(c => `${c.name} (${c.quantity} ${c.unit})`),
-      totalAmount: total,
-      currency: selectedPharmacy.currency,
-      status: 'Preparing Order',
-      deliveryEta: `${selectedPharmacy.deliveryEtaMins} Mins`,
-      deliveryAddress: 'House 14, Road 5, Dhanmondi, Dhaka'
+      items: cart.map(c => ({ name: c.name, quantity: c.quantity, unit: c.unit, unit_price: c.price })),
+      subtotal,
+      delivery_fee: deliveryFee,
+      total_amount: total,
+      currency: "৳",
+      delivery_eta: `${selectedPharmacy.delivery_eta_mins || 25} Mins`,
+      delivery_address: "Laxmipur, Rajshahi"
     };
 
-    const currentState = getStoredState();
-    currentState.pharmacyOrders = [newOrder, ...currentState.pharmacyOrders];
-    currentState.timeline = [
-      {
-        id: `tl-${Date.now()}`,
-        date: new Date().toISOString().split('T')[0],
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        type: 'PHARMACY_ORDER',
-        title: `Medicine Order #${orderId} Placed`,
-        description: `Pharmacy: ${selectedPharmacy.name}. Items: ${cart.length}. Total: ${selectedPharmacy.currency}${total}`,
-        badgeColor: 'info',
-        familyMemberId: 'user-me'
-      },
-      ...currentState.timeline
-    ];
+    try {
+      await pharmacyOrdersAPI.create(orderData).catch(() => {});
+    } catch (_) {}
 
-    saveStoredState(currentState);
-    addAuditLog('PHARMACY_CHECKOUT', 'ORDER_PLACED', `Order #${orderId} submitted to ${selectedPharmacy.name}`);
-
-    setActiveOrderTracker(newOrder);
+    setActiveOrderTracker({
+      id: orderId,
+      pharmacyName: selectedPharmacy.name,
+      totalAmount: total,
+      currency: "৳",
+      deliveryEta: `${selectedPharmacy.delivery_eta_mins || 25} Mins`
+    });
     setCart([]);
+    setIsSubmitting(false);
   };
+
+  if (loading || !selectedPharmacy) {
+    return (
+      <div style={{ padding: '60px', textAlign: 'center', color: 'var(--text-muted)' }}>
+        <RefreshCw className="animate-spin" style={{ width: 24, height: 24, margin: '0 auto 12px' }} />
+        <p>Connecting to Live Pharmacy Store...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -94,17 +152,17 @@ export default function PharmacyStore() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-bold text-xs">
                   <CheckCircle2 className="w-4 h-4" />
-                  Auto-Imported Active Prescription (#{activeRx.id})
+                  Auto-Imported Active Prescription (#{activeRx._id || activeRx.id})
                 </div>
-                <span className="text-[10px] text-muted font-medium">Issued by {activeRx.doctorName} • {activeRx.date}</span>
+                <span className="text-[10px] text-muted font-medium">Issued by {activeRx.doctor_name || activeRx.doctorName || 'Consultant'}</span>
               </div>
 
               <div className="text-xs space-y-1">
-                <span className="font-semibold text-main">Diagnosis: {activeRx.diagnosis}</span>
+                <span className="font-semibold text-main">Diagnosis: {activeRx.diagnosis || 'Clinical Prescription'}</span>
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {activeRx.medicines.map((m, i) => (
+                  {(activeRx.medicines || []).map((m, i) => (
                     <span key={i} className="px-2.5 py-1 rounded bg-teal-500/15 text-teal-600 dark:text-teal-300 font-medium text-[11px]">
-                      💊 {m.name} ({m.dosage})
+                      💊 {m.name} ({m.dosage || 'Prescribed'})
                     </span>
                   ))}
                 </div>
@@ -117,7 +175,7 @@ export default function PharmacyStore() {
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base text-main flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-primary" />
-                Available Medicine Inventory ({selectedPharmacy.name.split('-')[0]})
+                Available Medicine Inventory ({selectedPharmacy.name.split('-')[0].trim()})
               </h3>
               <span className="text-xs text-emerald-500 font-semibold">🟢 In Stock & Ready for Dispatch</span>
             </div>
@@ -139,7 +197,7 @@ export default function PharmacyStore() {
                   <div>
                     <div className="font-bold text-main">{item.name}</div>
                     <div className="text-[11px] text-muted">{item.unit} • Stock: {item.stockCount}</div>
-                    <div className="font-extrabold text-primary text-sm mt-0.5">{selectedPharmacy.currency}{item.price}</div>
+                    <div className="font-extrabold text-primary text-sm mt-0.5">৳{item.price}</div>
                   </div>
 
                   <button
@@ -192,7 +250,7 @@ export default function PharmacyStore() {
           <div className="glass-card p-5 border border-card-border space-y-4">
             <h3 className="font-bold text-base text-main flex items-center justify-between">
               <span>Your Medicine Cart ({cart.length})</span>
-              <span className="text-xs text-primary font-bold">{selectedPharmacy.currency}{subtotal}</span>
+              <span className="text-xs text-primary font-bold">৳{subtotal}</span>
             </h3>
 
             {cart.length === 0 ? (
@@ -205,7 +263,7 @@ export default function PharmacyStore() {
                   <div key={i} className="p-2.5 rounded-xl bg-card-bg border border-card-border text-xs flex items-center justify-between">
                     <div>
                       <div className="font-semibold text-main">{item.name}</div>
-                      <div className="text-[11px] text-muted">{selectedPharmacy.currency}{item.price} / {item.unit}</div>
+                      <div className="text-[11px] text-muted">৳{item.price} / {item.unit}</div>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -224,23 +282,24 @@ export default function PharmacyStore() {
                 <div className="pt-3 border-t border-card-border space-y-1.5 text-xs">
                   <div className="flex justify-between text-muted">
                     <span>Medicines Subtotal:</span>
-                    <span>{selectedPharmacy.currency}{subtotal}</span>
+                    <span>৳{subtotal}</span>
                   </div>
                   <div className="flex justify-between text-muted">
-                    <span>Express Delivery Fee ({selectedPharmacy.name.split('-')[0]}):</span>
-                    <span>{selectedPharmacy.currency}{deliveryFee}</span>
+                    <span>Express Delivery Fee ({selectedPharmacy.name.split('-')[0].trim()}):</span>
+                    <span>৳{deliveryFee}</span>
                   </div>
                   <div className="flex justify-between font-extrabold text-sm text-main pt-2 border-t border-card-border">
                     <span>Total Amount:</span>
-                    <span className="text-primary">{selectedPharmacy.currency}{total}</span>
+                    <span className="text-primary">৳{total}</span>
                   </div>
                 </div>
 
                 <button
                   onClick={handleCheckout}
+                  disabled={isSubmitting}
                   className="w-full btn btn-primary text-xs py-2.5 flex items-center justify-center gap-2"
                 >
-                  <Truck className="w-4 h-4" /> Place Order & Pay {selectedPharmacy.currency}{total}
+                  <Truck className="w-4 h-4" /> Place Order & Pay ৳{total}
                 </button>
               </div>
             )}

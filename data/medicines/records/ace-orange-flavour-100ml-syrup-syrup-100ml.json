@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ace-orange-flavour-100ml-syrup-syrup-100ml_fb298c16",
+  "slug": "ace-orange-flavour-100ml-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "Ace (Orange Flavour) 100ml Syrup",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "nge Flavour) 100ml Syrup",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "nge Flavour) 100ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:22.608Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "fe7c95afac6910e689781e3d33e4f9f30c64d3ca8b65c927f9ba710d2ca777ec",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/detail.webp",
+        "checksumSha256": "544b9a5969bf5064c0336593893ff956a6bbc1494969e82cb34f690c901104ce"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/thumbnail.webp",
+        "checksumSha256": "fdc150cf9d98733be59df34f650b150633a26424d1eeffdb10b3c0cd4be1b094"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ace-orange-flavour-100ml-syrup-120mg-5ml.png",
+        "checksumSha256": "fb298c16345deb9b282ec97b9539ca337c526334119491b11c597d636beb7242",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\ace-orange-flavour-100ml-syrup-120mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/91708/ace-orange-flavour-100ml-syrup-120mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:22.608Z",
+    "lastUpdatedAt": "2026-10-28T08:01:22.608Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:22.608Z"
+  }
+}

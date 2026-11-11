@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_minoxil-5-lotion-lotion-5_a4376c84",
+  "slug": "minoxil-5-lotion-lotion-5",
+  "identity": {
+    "brandName": "Minoxil 5% Lotion",
+    "genericName": "Minoxidil Topical",
+    "activeIngredients": [
+      "Minoxidil Topical"
+    ],
+    "strength": "5%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:01:05.904Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "769f1dc8927983731e66541084e9ce67dca300ccd8e7451438d8fc09572173de",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/detail.webp",
+        "checksumSha256": "1ce995a9c03bbe4738cd5b7a20ce45f938257f2b875aaff487e78cf1d3259820"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/thumbnail.webp",
+        "checksumSha256": "a322a040c0d74a7cfc1b62bba6da168d518ae2c814d7b243f47b5d4fee0002bc"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "minoxil-5-scalp-lotion-5.png",
+        "checksumSha256": "a4376c8468a9397394151129ec0fd501af15e3c879cc040e7b9252076d18e075",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\minoxil-5-scalp-lotion-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/33246/minoxil-5-scalp-lotion-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:05.904Z",
+    "lastUpdatedAt": "2026-10-28T08:01:05.904Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:05.904Z"
+  }
+}

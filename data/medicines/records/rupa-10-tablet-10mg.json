@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rupa-10-tablet-10mg_fcf90e38",
+  "slug": "rupa-10-tablet-10mg",
+  "identity": {
+    "brandName": "Rupa 10",
+    "genericName": "Rupatadine",
+    "activeIngredients": [
+      "Rupatadine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:38.713Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "47e22fd55449057c535397b67c3dbdacdbd32fb4456fc2e32862f777429edfef",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/detail.webp",
+        "checksumSha256": "a887908971ab076a27fa48916e58a7d068b83e6f18dde85938ad8ab2459383ba"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/thumbnail.webp",
+        "checksumSha256": "c173e15a722ebbdc7ec113088bb607469491e1216e72823552fcbca4001f4d5a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rupa-10-tablet-10mg.png",
+        "checksumSha256": "fcf90e3857d05afe4600c2ec882128870219ba9446172ab3b763af1af2cdca93",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\rupa-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16838/rupa-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:38.713Z",
+    "lastUpdatedAt": "2026-10-28T08:03:38.713Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:38.713Z"
+  }
+}

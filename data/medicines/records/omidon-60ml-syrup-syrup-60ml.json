@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_omidon-60ml-syrup-syrup-60ml_8d226520",
+  "slug": "omidon-60ml-syrup-syrup-60ml",
+  "identity": {
+    "brandName": "Omidon 60ml Syrup",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "60ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(smg/5mi)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(smg/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:59.643Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "d9ae6e1bc5b7b553589e4f7dfd347a3693870f16e2d8f5f80994497073b88bc2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/detail.webp",
+        "checksumSha256": "df70b1ba76d4c213cb664e368f36d0d522d7810f9c830ff99b4926c13b4d49d0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/thumbnail.webp",
+        "checksumSha256": "683007016e14009a0d53b91aad3371e84cf2a5077a8a4a26c48686eb68007429"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "omidon-60ml-syrup-5mg-5ml.png",
+        "checksumSha256": "8d2265206062f24fcede852f4e0cb78c457df325d94a544805a47479112222ae",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\omidon-60ml-syrup-5mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28356/omidon-60ml-syrup-5mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:59.643Z",
+    "lastUpdatedAt": "2026-10-28T08:02:59.643Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:59.643Z"
+  }
+}

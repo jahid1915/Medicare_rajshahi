@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "7c1382133ac8993d953951e678492c4ab73af5a518e65da8cf244e11255ba4a9",
+  "size": 4796,
+  "uploadedAt": "2026-10-28T08:04:12.248Z",
+  "medicineSlug": "tofen-1-tablet-1mg",
+  "categorySlug": "respiratory-system",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

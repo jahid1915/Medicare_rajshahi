@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml_a217d7c0",
+  "slug": "xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
+  "identity": {
+    "brandName": "Xpa Paediatric Drops Pediatric Drops Eye/Ear Drops",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "80mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(80mg/mi)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(80mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:44.502Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "47cef12ee9e373d8296a0cf77044d1d85b0aacabe7426b08aeaa91efa7738d8d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/detail.webp",
+        "checksumSha256": "9795f927ce7906c84b3423f7529842b63feb6c68bf240526ebe8e0cf8c1ae3c3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/thumbnail.webp",
+        "checksumSha256": "0bbde0f006bd782ef2d19dab9f755ac7d78c26d752a1361db6ba84ea11ac505d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xpa-paediatric-drops-pediatric-drops-80mg-ml.png",
+        "checksumSha256": "a217d7c0966fa274ed1d59faf2e83071ffabd5085f5840a3058e9d4c9476cf53",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\xpa-paediatric-drops-pediatric-drops-80mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20590/xpa-paediatric-drops-pediatric-drops-80mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:44.502Z",
+    "lastUpdatedAt": "2026-10-28T08:01:44.502Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:44.502Z"
+  }
+}

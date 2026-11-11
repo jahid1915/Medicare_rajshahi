@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_azmasol-hfa-refill-inhaler-inhaler-100mcgpuff_49f3ff25",
+  "slug": "azmasol-hfa-refill-inhaler-inhaler-100mcgpuff",
+  "identity": {
+    "brandName": "Azmasol HFA Refill Inhaler",
+    "genericName": "Salbutamol",
+    "activeIngredients": [
+      "Salbutamol"
+    ],
+    "strength": "100mcg/puff",
+    "dosageForm": "Inhaler",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Inhaler"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 225,
+    "listPrice": 250,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:46.047Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "212ff2eb4027366b0db58cc2069a1e9ded340f476e74a5b63d4a97bf94a77489",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/detail.webp",
+        "checksumSha256": "3963700b3aab96d2faecf7dd9ed88b8a004daa9654167c551d871b2114dfaa22"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/thumbnail.webp",
+        "checksumSha256": "f0bbeffb6eba8beca1527132b3e7627cdfda70a2d46e2baed410400b531ab02d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/azmasol-hfa-refill-inhaler-inhaler-100mcgpuff/212ff2eb4027/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "azmasol-hfa-refill-inhaler-100mcg-puff.png",
+        "checksumSha256": "49f3ff25d4c0c0c43ac08b6fc44e6c4bbe9c77efb202c874648f33b73b3a79da",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\azmasol-hfa-refill-inhaler-100mcg-puff.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28300/azmasol-hfa-refill-inhaler-100mcg-puff"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:46.047Z",
+    "lastUpdatedAt": "2026-10-28T08:03:46.047Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:46.047Z"
+  }
+}

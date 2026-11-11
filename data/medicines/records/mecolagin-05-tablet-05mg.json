@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mecolagin-05-tablet-05mg_fef229f8",
+  "slug": "mecolagin-05-tablet-05mg",
+  "identity": {
+    "brandName": "Mecolagin 0.5",
+    "genericName": "Mecobalamin",
+    "activeIngredients": [
+      "Mecobalamin"
+    ],
+    "strength": "0/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(0.5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(0.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:33.692Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "7f4cc91bf3f31bec86e51effab43c348616c5f7e23166a0eea486f71b64b6a33",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/detail.webp",
+        "checksumSha256": "1ad1fef0664f06f9f3fbd852dd34176510d470c0dbb9a9f22a68bcd9f8dc626d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/thumbnail.webp",
+        "checksumSha256": "6e606be40bdb8ca0828407cacc9103b69005f0cc7d5ed2e858c82984d5264404"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mecolagin-0-5-tablet-0-5mg.png",
+        "checksumSha256": "fef229f8f6552c531fb02bba10663ea93137b786d423b49097a0f0163e013160",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\mecolagin-0-5-tablet-0-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11336/mecolagin-0-5-tablet-0-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:33.692Z",
+    "lastUpdatedAt": "2026-10-28T07:56:33.692Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:33.692Z"
+  }
+}

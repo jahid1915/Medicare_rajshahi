@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_neoclomide-50-tablet-50mg_412cf3d7",
+  "slug": "neoclomide-50-tablet-50mg",
+  "identity": {
+    "brandName": "Neoclomide 50",
+    "genericName": "Cyclophosphamide",
+    "activeIngredients": [
+      "Cyclophosphamide"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "2 Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:47.860Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "7a2f4d1b1af79f503cfccf3f766f10f21eac96008de4c30167f140874c0ff0ee",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/detail.webp",
+        "checksumSha256": "f60cf5a5e291d769809ae784448789cc36bc729e04507584e0128a881990b0a8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/thumbnail.webp",
+        "checksumSha256": "f85efddb008cbc7848aa8bd4ce59bde3e6bd4589f2c2db7224ee62621465c10b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "neoclomide-50-tablet-50mg.png",
+        "checksumSha256": "412cf3d744c5fcf05f8194da8e142ad2391ef8c47c468960df403fbd98c8b7c2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\neoclomide-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12701/neoclomide-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:47.860Z",
+    "lastUpdatedAt": "2026-10-28T07:58:47.860Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:47.860Z"
+  }
+}

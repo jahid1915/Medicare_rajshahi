@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_algin-50-tablet-50mg_06a866e3",
+  "slug": "algin-50-tablet-50mg",
+  "identity": {
+    "brandName": "Algin 50",
+    "genericName": "Tiemonium Methylsulphate",
+    "activeIngredients": [
+      "Tiemonium Methylsulphate"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 76.5,
+    "listPrice": 85,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:30.393Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "7fcc23bb3ea82e190abaec3a68258103954fc5b3ac888c620a15eaa55441b684",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/detail.webp",
+        "checksumSha256": "5cdf879e2a9b2c9e9f73d5637a22add4db9dc2ddeff01c11fab1a633a157322b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/thumbnail.webp",
+        "checksumSha256": "d8f1e86f9c5e534117af898bb96b5ccf9397896ed9df8259baf419ca0404a780"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/algin-50-tablet-50mg/7fcc23bb3ea8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "algin-50-tablet-50mg.png",
+        "checksumSha256": "06a866e3864381e535e4c5be1febaf9d954e0ceb3b5a6b7b8fec4745edab6db3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\algin-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26185/algin-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:30.393Z",
+    "lastUpdatedAt": "2026-10-28T08:02:30.393Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:30.393Z"
+  }
+}

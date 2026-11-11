@@ -56,13 +56,14 @@ function DoctorAvatarThumb({ src, name }) {
 export default function AppointmentBookingModal({ doctor, onClose, onBookingSuccess }) {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { language, t } = useLanguage();
+  const { lang, language, t, formatCurrency, formatNumber, translateSpecialty } = useLanguage();
+  const isBangla = (lang || language) === 'bn';
 
   // Doctor Details
   const doctorId = doctor?._id || doctor?.id || doctor?.slug;
-  const doctorName = doctor?.name || 'Specialist Physician';
-  const doctorSpecialty = doctor?.specialty || doctor?.specialtyName || 'Specialist Doctor';
-  const doctorSubtitle = doctor?.designation || doctor?.qualifications || doctor?.workplace || 'Chamber Specialist';
+  const doctorName = doctor?.name || (isBangla ? 'বিশেষজ্ঞ চিকিৎসক' : 'Specialist Physician');
+  const doctorSpecialty = doctor?.specialty || doctor?.specialtyName || (isBangla ? 'বিশেষজ্ঞ ডাক্তার' : 'Specialist Doctor');
+  const doctorSubtitle = doctor?.designation || doctor?.qualifications || doctor?.workplace || (isBangla ? 'চেম্বার বিশেষজ্ঞ' : 'Chamber Specialist');
   const doctorImg = doctor?.imageUrl || doctor?.avatar;
 
   // Step state: 'branch_schedule' | 'patient_info' | 'otp_verify' | 'confirmed'
@@ -135,7 +136,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
         if (isMounted) {
           const fallbackBranch = {
             _id: 'default-branch',
-            name: doctor?.workplace || 'Rajshahi Medical Chamber',
+            name: doctor?.workplace || (isBangla ? 'রাজশাহী মেডিকেল চেম্বার' : 'Rajshahi Medical Chamber'),
             address: 'Medical College Road, Laxmipur, Rajshahi',
             phone: '01711223344',
             consultationFee: doctor?.consultation_fee || 800
@@ -149,9 +150,9 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     }
     fetchBranches();
     return () => { isMounted = false; };
-  }, [doctorId]);
+  }, [doctorId, isBangla]);
 
-  // 2. Fetch Dynamic Slots when Branch or Date changes (Part 1, 2, 5)
+  // 2. Fetch Dynamic Slots when Branch or Date changes
   const fetchSlots = useCallback(async () => {
     if (!doctorId || !selectedBranch?._id || !selectedDate) return;
     setLoadingSlots(true);
@@ -190,7 +191,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     fetchSlots();
   }, [fetchSlots]);
 
-  // Intelligent refresh when window regains focus (Part 5)
+  // Intelligent refresh when window regains focus
   useEffect(() => {
     const handleFocus = () => {
       if (step === 'branch_schedule') {
@@ -234,12 +235,12 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
   // ─── Step 1 Proceed -> Step 2 (Patient Info) ───
   const handleProceedFromSchedule = () => {
     if (!selectedSlot) {
-      alert('Please select an available appointment time slot.');
+      alert(isBangla ? 'অনুগ্রহ করে একটি সময়সূচি স্লট নির্বাচন করুন।' : 'Please select an available appointment time slot.');
       return;
     }
     const current = slots.find(s => s.time === selectedSlot);
     if (current && !current.available) {
-      alert('This slot has already been booked. Please select another available time.');
+      alert(isBangla ? 'এই স্লটটি ইতিমধ্যে বুক করা হয়েছে। অনুগ্রহ করে অন্য সময় বেছে নিন।' : 'This slot has already been booked. Please select another available time.');
       fetchSlots();
       return;
     }
@@ -252,15 +253,15 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     setAuthError('');
 
     if (!patientForm.name.trim()) {
-      setAuthError('Please enter your full name.');
+      setAuthError(isBangla ? 'অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।' : 'Please enter your full name.');
       return;
     }
     if (!patientForm.email.trim() || !patientForm.email.includes('@')) {
-      setAuthError('Please enter a valid email address to receive your confirmation code.');
+      setAuthError(isBangla ? 'যাচাইকরণ কোড পেতে অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।' : 'Please enter a valid email address to receive your confirmation code.');
       return;
     }
     if (!selectedSlot) {
-      setAuthError('Please select an appointment time slot.');
+      setAuthError(isBangla ? 'অনুগ্রহ করে অ্যাপয়েন্টমেন্টের সময় স্লট নির্বাচন করুন।' : 'Please select an appointment time slot.');
       return;
     }
 
@@ -278,19 +279,19 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
       setCanResend(false);
       setStep('otp_verify');
     } catch (err) {
-      setAuthError(err.message || 'Failed to dispatch email verification code. Please check your email and retry.');
+      setAuthError(err.message || (isBangla ? 'ইমেইল যাচাইকরণ কোড পাঠাতে ব্যর্থ হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।' : 'Failed to dispatch email verification code. Please check your email and retry.'));
     } finally {
       setAuthLoading(false);
     }
   };
 
-  // ─── Step 3: Verify OTP & Confirm in Supabase ───
+  // ─── Step 3: Verify OTP & Confirm in Database ───
   const handleVerifyOtp = async (e) => {
     if (e) e.preventDefault();
     setAuthError('');
 
     if (!otpCode.trim() || otpCode.trim().length !== 6) {
-      setAuthError('Please enter the 6-digit verification code sent to your email.');
+      setAuthError(isBangla ? 'আপনার ইমেইলে প্রেরিত ৬ ডিজিটের যাচাইকরণ কোডটি লিখুন।' : 'Please enter the 6-digit verification code sent to your email.');
       return;
     }
 
@@ -341,14 +342,16 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                             err.message?.toLowerCase().includes('just booked');
 
       if (isSlotConflict) {
-        const conflictMsg = 'This appointment slot was just booked by another patient.\n\nPlease select another available time.';
+        const conflictMsg = isBangla
+          ? 'এই অ্যাপয়েন্টমেন্ট স্লটটি মাত্রই অন্য একজন রোগী বুক করে ফেলেছেন।\n\nঅনুগ্রহ করে অন্য একটি সময় নির্বাচন করুন।'
+          : 'This appointment slot was just booked by another patient.\n\nPlease select another available time.';
         setAuthError(conflictMsg);
         fetchSlots();
         setTimeout(() => {
           setStep('branch_schedule');
         }, 2000);
       } else {
-        setAuthError(err.message || 'Verification failed. Please check your code and retry.');
+        setAuthError(err.message || (isBangla ? 'যাচাইকরণ ব্যর্থ হয়েছে। অনুগ্রহ করে কোডটি পরীক্ষা করে পুনরায় চেষ্টা করুন।' : 'Verification failed. Please check your code and retry.'));
       }
     } finally {
       setAuthLoading(false);
@@ -372,7 +375,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
       setCountdown(60);
       setCanResend(false);
     } catch (err) {
-      setAuthError(err.message || 'Failed to resend verification code');
+      setAuthError(err.message || (isBangla ? 'কোড পুনরায় পাঠাতে ব্যর্থ হয়েছে' : 'Failed to resend verification code'));
     } finally {
       setAuthLoading(false);
     }
@@ -387,7 +390,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
       setEmailResent(true);
       setTimeout(() => setEmailResent(false), 4000);
     } catch (err) {
-      alert(err.message || 'Failed to resend confirmation email.');
+      alert(err.message || (isBangla ? 'নিশ্চিতকরণ ইমেইল পুনরায় পাঠাতে ব্যর্থ হয়েছে।' : 'Failed to resend confirmation email.'));
     }
   };
 
@@ -425,7 +428,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   fontSize: '0.68rem', fontWeight: 800, padding: '2px 8px', borderRadius: '99px',
                   background: 'rgba(13,124,110,0.1)', color: 'var(--primary, #0d7c6e)'
                 }}>
-                  {doctorSpecialty}
+                  {translateSpecialty(doctorSpecialty)}
                 </span>
               </div>
               <p style={{ fontSize: '0.78rem', color: '#64748b', margin: '3px 0 0 0' }}>
@@ -452,10 +455,10 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
           borderBottom: '1px solid #f1f5f9', gap: '8px', overflowX: 'auto', fontSize: '0.75rem', fontWeight: 700
         }}>
           {[
-            { id: 'branch_schedule', label: language === 'bn' ? '১. চেম্বার ও সময়' : '1. Branch & Slot' },
-            { id: 'patient_info', label: language === 'bn' ? '২. রোগীর বিবরণ' : '2. Patient Details' },
-            { id: 'otp_verify', label: language === 'bn' ? '৩. ওটিপি যাচাই' : '3. Email OTP' },
-            { id: 'confirmed', label: language === 'bn' ? '৪. নিশ্চিতকরণ' : '4. Confirmed' }
+            { id: 'branch_schedule', label: isBangla ? '১. চেম্বার ও সময়' : '1. Branch & Slot' },
+            { id: 'patient_info', label: isBangla ? '২. রোগীর বিবরণ' : '2. Patient Details' },
+            { id: 'otp_verify', label: isBangla ? '৩. ওটিপি যাচাই' : '3. Email OTP' },
+            { id: 'confirmed', label: isBangla ? '৪. নিশ্চিতকরণ' : '4. Confirmed' }
           ].map((st, idx) => {
             const isActive = step === st.id;
             return (
@@ -483,11 +486,11 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               {/* Branch Selection */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#1e293b', marginBottom: '8px' }}>
-                  🏥 Select Hospital Branch / Chamber (ডাক্তারের চেম্বার নির্বাচন করুন):
+                  {isBangla ? '🏥 শাখা / চেম্বার নির্বাচন করুন:' : '🏥 Select Hospital Branch / Chamber:'}
                 </label>
                 {loadingBranches ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#64748b', fontSize: '0.85rem' }}>
-                    <Loader2 size={16} className="animate-spin" /> Loading branches from database...
+                    <Loader2 size={16} className="animate-spin" /> {isBangla ? 'শাখা ও চেম্বারের তালিকা লোড হচ্ছে...' : 'Loading branches from database...'}
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
@@ -514,7 +517,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                             📍 {b.address}
                           </p>
                           <div style={{ fontSize: '0.72rem', color: '#0d7c6e', fontWeight: 700, marginTop: '6px' }}>
-                            Fee: ৳{b.consultationFee || fee} BDT
+                            {isBangla ? `ফি: ${formatCurrency(b.consultationFee || fee)}` : `Fee: ৳${b.consultationFee || fee} BDT`}
                           </div>
                         </div>
                       );
@@ -526,12 +529,22 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               {/* Consultation Type */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#1e293b', marginBottom: '8px' }}>
-                  🩺 Consultation Type:
+                  {isBangla ? '🩺 পরামর্শের ধরন:' : '🩺 Consultation Type:'}
                 </label>
                 <div style={{ display: 'flex', gap: '10px' }}>
                   {[
-                    { id: 'Online Consultation', label: 'Online Telemedicine', icon: Video, desc: 'Video Consultation' },
-                    { id: 'In-person Consultation', label: 'In-Person Chamber', icon: Stethoscope, desc: 'Visit Hospital Branch' }
+                    {
+                      id: 'Online Consultation',
+                      label: isBangla ? 'অনলাইন টেলিমেডিসিন' : 'Online Telemedicine',
+                      icon: Video,
+                      desc: isBangla ? 'ভিডিও কনসাল্টেশন' : 'Video Consultation'
+                    },
+                    {
+                      id: 'In-person Consultation',
+                      label: isBangla ? 'চেম্বারে সরাসরি সাক্ষাৎ' : 'In-Person Chamber',
+                      icon: Stethoscope,
+                      desc: isBangla ? 'হাসপাতাল শাখায় উপস্থিতি' : 'Visit Hospital Branch'
+                    }
                   ].map((ct) => {
                     const isSelected = consultationType === ct.id;
                     return (
@@ -562,7 +575,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               {/* Date Selection */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: '#1e293b', marginBottom: '8px' }}>
-                  📅 Select Appointment Date:
+                  {isBangla ? '📅 অ্যাপয়েন্টমেন্টের তারিখ নির্বাচন করুন:' : '📅 Select Appointment Date:'}
                 </label>
                 <input
                   type="date"
@@ -576,15 +589,17 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 />
               </div>
 
-              {/* Dynamic Slot Availability Grid (Parts 1, 4, 21, 25) */}
+              {/* Dynamic Slot Availability Grid */}
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
                   <label style={{ fontSize: '0.82rem', fontWeight: 800, color: '#1e293b' }}>
-                    ⏰ Select Available Time Slot:
+                    {isBangla ? '⏰ উপলব্ধ সময়সূচি (স্লট) বেছে নিন:' : '⏰ Select Available Time Slot:'}
                   </label>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                      {slots.filter(s => s.available).length} of {slots.length} available
+                      {isBangla
+                        ? `${formatNumber(slots.filter(s => s.available).length)} / ${formatNumber(slots.length)} টি উপলব্ধ`
+                        : `${slots.filter(s => s.available).length} of ${slots.length} available`}
                     </span>
                     <button
                       type="button"
@@ -594,34 +609,36 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                         display: 'inline-flex', alignItems: 'center', gap: '4px',
                         color: 'var(--primary, #0d7c6e)', fontSize: '0.74rem', fontWeight: 700, padding: 0
                       }}
-                      title="Refresh slot availability from database"
+                      title={isBangla ? 'স্লটের প্রাপ্যতা রিফ্রেশ করুন' : 'Refresh slot availability from database'}
                     >
                       <RefreshCw size={12} className={loadingSlots ? 'animate-spin' : ''} />
-                      Refresh
+                      {isBangla ? 'রিফ্রেশ' : 'Refresh'}
                     </button>
                   </div>
                 </div>
 
-                {/* Slot Status Legend (Part 4) */}
+                {/* Slot Status Legend */}
                 <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '12px', fontSize: '0.72rem', color: '#475569' }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     <span style={{ width: 12, height: 12, borderRadius: 3, border: '1.5px solid #cbd5e1', background: '#ffffff' }} />
-                    Available
+                    {isBangla ? 'উপলব্ধ' : 'Available'}
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     <span style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--primary, #0d7c6e)' }} />
-                    Selected
+                    {isBangla ? 'নির্বাচিত' : 'Selected'}
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     <span style={{ width: 12, height: 12, borderRadius: 3, background: '#d1fae5', border: '1.5px solid #10b981' }} />
-                    <strong style={{ color: '#065f46' }}>Booked (Locked)</strong>
+                    <strong style={{ color: '#065f46' }}>{isBangla ? 'বুক করা (লক)' : 'Booked (Locked)'}</strong>
                   </span>
                 </div>
 
                 {loadingSlots ? (
                   <div style={{ padding: '24px', textAlign: 'center', color: '#64748b' }}>
                     <Loader2 size={20} className="animate-spin" style={{ margin: '0 auto 8px', color: 'var(--primary, #0d7c6e)' }} />
-                    <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>Checking real-time slot availability in database...</span>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                      {isBangla ? 'সরাসরি ডেটাবেস থেকে সময়সূচি যাচাই করা হচ্ছে...' : 'Checking real-time slot availability in database...'}
+                    </span>
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(115px, 1fr))', gap: '10px' }}>
@@ -636,32 +653,31 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                       let border = '1.5px solid #cbd5e1';
                       let color = '#0f172a';
                       let cursor = 'pointer';
-                      let tooltip = 'Click to select this available consultation slot';
+                      let tooltip = isBangla ? 'এই স্লটটি নির্বাচন করতে ক্লিক করুন' : 'Click to select this available consultation slot';
 
                       if (isSelected) {
                         bg = 'linear-gradient(135deg, var(--primary, #0d7c6e) 0%, #064e3b 100%)';
                         border = '2px solid #064e3b';
                         color = '#ffffff';
-                        tooltip = 'Selected appointment time slot';
+                        tooltip = isBangla ? 'নির্বাচিত সময় স্লট' : 'Selected appointment time slot';
                       } else if (isBooked) {
-                        // PART 1 & PART 4: Booked slot = GREEN + LOCKED + disabled
                         bg = '#d1fae5';
                         border = '1.5px solid #10b981';
                         color = '#065f46';
                         cursor = 'not-allowed';
-                        tooltip = 'This slot has already been booked. Please select another available time.';
+                        tooltip = isBangla ? 'এই স্লটটি ইতিমধ্যে বুক করা হয়েছে।' : 'This slot has already been booked. Please select another available time.';
                       } else if (isHeld) {
                         bg = '#fffbeb';
                         border = '1.5px solid #f59e0b';
                         color = '#92400e';
                         cursor = 'not-allowed';
-                        tooltip = 'This slot is temporarily held for a checkout. Please choose another slot.';
+                        tooltip = isBangla ? 'এই স্লটটি বুকিং প্রক্রিয়ায় রয়েছে।' : 'This slot is temporarily held for a checkout. Please choose another slot.';
                       } else if (!isAvail) {
                         bg = '#f1f5f9';
                         border = '1.5px solid #e2e8f0';
                         color = '#94a3b8';
                         cursor = 'not-allowed';
-                        tooltip = 'This slot is unavailable.';
+                        tooltip = isBangla ? 'এই স্লটটি অনুপলব্ধ।' : 'This slot is unavailable.';
                       }
 
                       return (
@@ -699,7 +715,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                             {s.time}
                           </div>
 
-                          {/* Visual State Badges (Part 1 & 4) */}
+                          {/* Visual State Badges */}
                           {isBooked && (
                             <span style={{
                               display: 'inline-flex', alignItems: 'center', gap: '3px',
@@ -707,7 +723,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                               background: '#ecfdf5', padding: '2px 6px', borderRadius: '6px',
                               border: '1px solid #a7f3d0'
                             }}>
-                              <Lock size={10} style={{ color: '#059669' }} /> Booked
+                              <Lock size={10} style={{ color: '#059669' }} /> {isBangla ? 'বুক করা' : 'Booked'}
                             </span>
                           )}
 
@@ -717,7 +733,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                               fontSize: '0.64rem', fontWeight: 800, color: '#b45309',
                               background: '#fef3c7', padding: '2px 5px', borderRadius: '6px'
                             }}>
-                              <Clock size={10} /> Held
+                              <Clock size={10} /> {isBangla ? 'অপেক্ষমাণ' : 'Held'}
                             </span>
                           )}
 
@@ -727,7 +743,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                               fontSize: '0.64rem', fontWeight: 800, color: '#ffffff',
                               background: 'rgba(255,255,255,0.2)', padding: '2px 6px', borderRadius: '6px'
                             }}>
-                              <Check size={10} /> Selected
+                              <Check size={10} /> {isBangla ? 'নির্বাচিত' : 'Selected'}
                             </span>
                           )}
 
@@ -736,7 +752,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                               fontSize: '0.64rem', fontWeight: 600, color: '#0d7c6e',
                               opacity: 0.8
                             }}>
-                              Available
+                              {isBangla ? 'উপলব্ধ' : 'Available'}
                             </span>
                           )}
                         </button>
@@ -750,9 +766,11 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
                 <div>
                   <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
-                    {language === 'bn' ? 'পরামর্শ ফি:' : 'Consultation Fee:'}
+                    {isBangla ? 'পরামর্শ ফি:' : 'Consultation Fee:'}
                   </span>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--primary, #0d7c6e)' }}>৳{fee} BDT</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--primary, #0d7c6e)' }}>
+                    {formatCurrency(fee)}
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -765,7 +783,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                     display: 'flex', alignItems: 'center', gap: '8px'
                   }}
                 >
-                  {language === 'bn' ? 'পরবর্তী ধাপে যান' : 'Continue to Details'} <ArrowRight size={16} />
+                  {isBangla ? 'পরবর্তী ধাপে যান' : 'Continue to Details'} <ArrowRight size={16} />
                 </button>
               </div>
             </div>
@@ -776,10 +794,10 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
             <form onSubmit={handleProceedFromPatientInfo} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
-                  Patient Details (রোগীর তথ্য)
+                  {isBangla ? 'রোগীর বিবরণ ও তথ্য' : 'Patient Details'}
                 </h4>
                 <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
-                  Selected: <strong>{selectedDate} ({selectedSlot})</strong>
+                  {isBangla ? 'নির্বাচিত:' : 'Selected:'} <strong>{selectedDate} ({selectedSlot})</strong>
                 </span>
               </div>
 
@@ -796,10 +814,12 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#166534', fontWeight: 800, fontSize: '0.84rem' }}>
                   <Mail size={16} style={{ color: 'var(--primary, #0d7c6e)' }} />
-                  Patient Email Address (ইমেইল ঠিকানা) *
+                  {isBangla ? 'রোগীর ইমেইল ঠিকানা *' : 'Patient Email Address *'}
                 </div>
                 <p style={{ margin: '4px 0 10px 0', fontSize: '0.74rem', color: '#15803d', lineHeight: 1.4 }}>
-                  Your 6-digit confirmation code and official PDF appointment voucher will be delivered to this email.
+                  {isBangla
+                    ? 'আপনার ৬ ডিজিটের যাচাইকরণ কোড এবং অফিশিয়াল পিডিএফ অ্যাপয়েন্টমেন্ট ভাউচার এই ইমেইলে পাঠানো হবে।'
+                    : 'Your 6-digit confirmation code and official PDF appointment voucher will be delivered to this email.'}
                 </p>
                 <input
                   type="email"
@@ -817,12 +837,12 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                  Full Name (রোগীর সম্পূর্ণ নাম) *
+                  {isBangla ? 'রোগীর সম্পূর্ণ নাম *' : 'Full Name *'}
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Jahid Hasan"
+                  placeholder={isBangla ? 'উদাঃ মো: জাহিদ হাসান' : 'e.g. Jahid Hasan'}
                   value={patientForm.name}
                   onChange={(e) => setPatientForm({ ...patientForm, name: e.target.value })}
                   style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '0.85rem' }}
@@ -832,7 +852,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                    Contact Phone (যোগাযোগের ফোন নম্বর - ঐচ্ছিক)
+                    {isBangla ? 'যোগাযোগের ফোন নম্বর (ঐচ্ছিক)' : 'Contact Phone (Optional)'}
                   </label>
                   <input
                     type="tel"
@@ -844,14 +864,14 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 </div>
                 <div>
                   <NiramoySelect
-                    label="Gender (লিঙ্গ)"
+                    label={isBangla ? 'লিঙ্গ' : 'Gender'}
                     required
                     value={patientForm.gender}
                     onChange={(e) => setPatientForm({ ...patientForm, gender: e.target.value })}
                     options={[
-                      { value: 'male', label: 'Male (পুরুষ)' },
-                      { value: 'female', label: 'Female (মহিলা)' },
-                      { value: 'other', label: 'Other (অন্যান্য)' }
+                      { value: 'male', label: isBangla ? 'পুরুষ (Male)' : 'Male' },
+                      { value: 'female', label: isBangla ? 'মহিলা (Female)' : 'Female' },
+                      { value: 'other', label: isBangla ? 'অন্যান্য (Other)' : 'Other' }
                     ]}
                   />
                 </div>
@@ -860,7 +880,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                    Age (বয়স)
+                    {isBangla ? 'বয়স' : 'Age'}
                   </label>
                   <input
                     type="text"
@@ -872,8 +892,8 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 </div>
                 <div>
                   <NiramoySelect
-                    label="Blood Group (রক্তের গ্রুপ)"
-                    placeholder="Select Blood Group"
+                    label={isBangla ? 'রক্তের গ্রুপ' : 'Blood Group'}
+                    placeholder={isBangla ? 'রক্তের গ্রুপ নির্বাচন করুন' : 'Select Blood Group'}
                     value={patientForm.bloodGroup}
                     onChange={(e) => setPatientForm({ ...patientForm, bloodGroup: e.target.value })}
                     options={[
@@ -893,11 +913,11 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                    Address (ঠিকানা)
+                    {isBangla ? 'ঠিকানা' : 'Address'}
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Kazihata, Rajshahi"
+                    placeholder={isBangla ? 'উদাঃ কাজিহাটা, রাজশাহী' : 'e.g. Kazihata, Rajshahi'}
                     value={patientForm.address}
                     onChange={(e) => setPatientForm({ ...patientForm, address: e.target.value })}
                     style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '0.85rem' }}
@@ -905,7 +925,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                    Emergency Contact (জরুরী নম্বর)
+                    {isBangla ? 'জরুরী নম্বর' : 'Emergency Contact'}
                   </label>
                   <input
                     type="tel"
@@ -919,11 +939,11 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                  Short Reason for Consultation (পরামর্শের কারণ - ঐচ্ছিক)
+                  {isBangla ? 'পরামর্শের সংক্ষিপ্ত কারণ (ঐচ্ছিক)' : 'Short Reason for Consultation (Optional)'}
                 </label>
                 <textarea
                   rows="2"
-                  placeholder="e.g. Follow-up consultation, fever, or health checkup..."
+                  placeholder={isBangla ? 'উদাঃ ফলো-আপ পরামর্শ, জ্বর বা নিয়মিত স্বাস্থ্য পরীক্ষা...' : 'e.g. Follow-up consultation, fever, or health checkup...'}
                   value={patientForm.consultationReason}
                   onChange={(e) => setPatientForm({ ...patientForm, consultationReason: e.target.value })}
                   style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '0.85rem' }}
@@ -936,7 +956,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   onClick={() => setStep('branch_schedule')}
                   style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 700, cursor: 'pointer' }}
                 >
-                  ← Back to Schedule
+                  {isBangla ? '← সময়সূচিতে ফিরুন' : '← Back to Schedule'}
                 </button>
                 <button
                   type="submit"
@@ -948,7 +968,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   }}
                 >
                   {authLoading && <Loader2 size={16} className="animate-spin" />}
-                  Send Email Verification Code <ArrowRight size={16} />
+                  {isBangla ? 'ইমেইল যাচাইকরণ কোড পাঠান' : 'Send Email Verification Code'} <ArrowRight size={16} />
                 </button>
               </div>
             </form>
@@ -966,11 +986,12 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               </div>
 
               <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0 0 6px' }}>
-                Verify Your Email Address
+                {isBangla ? 'আপনার ইমেইল যাচাই করুন' : 'Verify Your Email Address'}
               </h3>
               <p style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: 440, margin: '0 auto 20px', lineHeight: 1.5 }}>
-                We have dispatched a 6-digit verification code to <strong style={{ color: '#0f172a' }}>{patientForm.email}</strong>.
-                <br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>Code expires in 10 minutes. Please check your inbox or spam folder.</span>
+                {isBangla
+                  ? <>আমরা <strong>{patientForm.email}</strong> ঠিকানায় একটি ৬-সংখ্যার যাচাইকরণ কোড পাঠিয়েছি।<br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>কোডটির মেয়াদ ১০ মিনিট। অনুগ্রহ করে ইনবক্স বা স্প্যাম ফোল্ডার চেক করুন।</span></>
+                  : <>We have dispatched a 6-digit verification code to <strong style={{ color: '#0f172a' }}>{patientForm.email}</strong>.<br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>Code expires in 10 minutes. Please check your inbox or spam folder.</span></>}
               </p>
 
               {authError && (
@@ -1008,39 +1029,67 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   }}
                 >
                   {authLoading && <Loader2 size={16} className="animate-spin" />}
-                  Verify & Confirm Appointment
+                  {isBangla ? 'যাচাই ও অ্যাপয়েন্টমেন্ট নিশ্চিত করুন' : 'Verify & Confirm Appointment'}
                 </button>
 
                 <div style={{ marginTop: '14px', fontSize: '0.72rem', color: '#64748b', textAlign: 'center', lineHeight: 1.5 }}>
-                  By verifying, you agree to Niramoy's{' '}
-                  <button
-                    type="button"
-                    onClick={() => setLegalModal({ open: true, topic: 'cancellation' })}
-                    style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary, #0d7c6e)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
-                  >
-                    Appointment & Cancellation Terms
-                  </button>{' '}
-                  and{' '}
-                  <button
-                    type="button"
-                    onClick={() => setLegalModal({ open: true, topic: 'disclaimer' })}
-                    style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary, #0d7c6e)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
-                  >
-                    Medical Consultation Notice
-                  </button>.
+                  {isBangla ? (
+                    <>
+                      যাচাই করার মাধ্যমে, আপনি নিরাময়ের{' '}
+                      <button
+                        type="button"
+                        onClick={() => setLegalModal({ open: true, topic: 'cancellation' })}
+                        style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary, #0d7c6e)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        অ্যাপয়েন্টমেন্ট ও বাতিলকরণ নীতিমালা
+                      </button>{' '}
+                      এবং{' '}
+                      <button
+                        type="button"
+                        onClick={() => setLegalModal({ open: true, topic: 'disclaimer' })}
+                        style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary, #0d7c6e)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        চিকিৎসা পরামর্শ সংক্রান্ত নির্দেশিকা
+                      </button>{' '}
+                      মেনে নিচ্ছেন।
+                    </>
+                  ) : (
+                    <>
+                      By verifying, you agree to Niramoy's{' '}
+                      <button
+                        type="button"
+                        onClick={() => setLegalModal({ open: true, topic: 'cancellation' })}
+                        style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary, #0d7c6e)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        Appointment & Cancellation Terms
+                      </button>{' '}
+                      and{' '}
+                      <button
+                        type="button"
+                        onClick={() => setLegalModal({ open: true, topic: 'disclaimer' })}
+                        style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary, #0d7c6e)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        Medical Consultation Notice
+                      </button>.
+                    </>
+                  )}
                 </div>
               </form>
 
               <div style={{ marginTop: '20px', fontSize: '0.8rem', color: '#64748b' }}>
                 {countdown > 0 ? (
-                  <span>Resend code in <strong>{countdown}s</strong></span>
+                  <span>
+                    {isBangla
+                      ? `পুনরায় কোড পাঠান ${formatNumber(countdown)} সেকেন্ডে`
+                      : `Resend code in ${countdown}s`}
+                  </span>
                 ) : (
                   <button
                     type="button"
                     onClick={handleResendOtp}
                     style={{ background: 'none', border: 'none', color: 'var(--primary, #0d7c6e)', fontWeight: 800, cursor: 'pointer' }}
                   >
-                    Resend Email Verification Code
+                    {isBangla ? 'ইমেইলে পুনরায় কোড পাঠান' : 'Resend Email Verification Code'}
                   </button>
                 )}
               </div>
@@ -1050,7 +1099,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 onClick={() => setStep('patient_info')}
                 style={{ marginTop: '16px', background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.78rem', cursor: 'pointer' }}
               >
-                ← Change Email or Patient Details
+                {isBangla ? '← ইমেইল বা রোগীর বিবরণ পরিবর্তন করুন' : '← Change Email or Patient Details'}
               </button>
             </div>
           )}
@@ -1067,38 +1116,44 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               </div>
 
               <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                ✓ Official Appointment Confirmed & Verified
+                {isBangla ? '✓ অফিশিয়াল অ্যাপয়েন্টমেন্ট নিশ্চিত ও যাচাইকৃত' : '✓ Official Appointment Confirmed & Verified'}
               </span>
 
               <div style={{
                 margin: '16px 0', padding: '16px', borderRadius: '14px',
                 background: '#f8fafc', border: '2px dashed #0d7c6e'
               }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>YOUR OFFICIAL SERIAL ID</div>
+                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>
+                  {isBangla ? 'আপনার অফিশিয়াল সিরিয়াল নম্বর' : 'YOUR OFFICIAL SERIAL ID'}
+                </div>
                 <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--primary, #0d7c6e)', fontFamily: 'monospace' }}>
                   {confirmedBooking.serialNumber || confirmedBooking.serial_number || 'NRM-CONFIRMED'}
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#16a34a', fontWeight: 800, marginTop: '4px' }}>
-                  Verified by Niramoy Healthcare • Authoritative Supabase Record
+                  {isBangla ? 'নিরাময় ডিজিটাল হেলথকেয়ার দ্বারা যাচাইকৃত • অফিশিয়াল রেকর্ড' : 'Verified by Niramoy Healthcare • Authoritative Confirmed Record'}
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', textAlign: 'left', fontSize: '0.8rem', background: '#f8fafc', padding: '14px', borderRadius: '12px', marginBottom: '16px' }}>
-                <div><strong>Doctor:</strong> {doctorName}</div>
-                <div><strong>Branch:</strong> {selectedBranch?.name}</div>
-                <div><strong>Date:</strong> {selectedDate}</div>
-                <div><strong>Time:</strong> {selectedSlot}</div>
-                <div><strong>Patient:</strong> {patientForm.name}</div>
-                <div><strong>Consultation Fee:</strong> ৳{fee} BDT</div>
+                <div><strong>{isBangla ? 'চিকিৎসক:' : 'Doctor:'}</strong> {doctorName}</div>
+                <div><strong>{isBangla ? 'শাখা/চেম্বার:' : 'Branch:'}</strong> {selectedBranch?.name}</div>
+                <div><strong>{isBangla ? 'তারিখ:' : 'Date:'}</strong> {selectedDate}</div>
+                <div><strong>{isBangla ? 'সময়:' : 'Time:'}</strong> {selectedSlot}</div>
+                <div><strong>{isBangla ? 'রোগী:' : 'Patient:'}</strong> {patientForm.name}</div>
+                <div><strong>{isBangla ? 'পরামর্শ ফি:' : 'Consultation Fee:'}</strong> {formatCurrency(fee)}</div>
               </div>
 
               <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '12px', fontSize: '0.78rem', color: '#166534', marginBottom: '16px', lineHeight: 1.5 }}>
-                📩 A confirmation email with the official PDF voucher attachment has been dispatched to <strong>{patientForm.email}</strong>.
+                {isBangla ? (
+                  <>📩 অফিশিয়াল পিডিএফ ভাউচারসহ একটি নিশ্চিতকরণ ইমেইল পাঠানো হয়েছে <strong>{patientForm.email}</strong> ঠিকানায়।</>
+                ) : (
+                  <>📩 A confirmation email with the official PDF voucher attachment has been dispatched to <strong>{patientForm.email}</strong>.</>
+                )}
               </div>
 
               {emailResent && (
                 <div style={{ padding: '8px 12px', borderRadius: '8px', background: '#f0fdf4', color: '#166534', fontSize: '0.78rem', fontWeight: 700, marginBottom: '14px' }}>
-                  ✓ Confirmation email re-sent with PDF attachment!
+                  {isBangla ? '✓ পিডিএফ সংযুক্তি সহ নিশ্চিতকরণ ইমেইল পুনরায় পাঠানো হয়েছে!' : '✓ Confirmation email re-sent with PDF attachment!'}
                 </div>
               )}
 
@@ -1116,7 +1171,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                     color: '#fff', boxShadow: '0 8px 20px rgba(13,124,110,0.25)'
                   }}
                 >
-                  <Download size={18} /> Download Official Appointment PDF
+                  <Download size={18} /> {isBangla ? 'অফিশিয়াল অ্যাপয়েন্টমেন্ট পিডিএফ ডাউনলোড করুন' : 'Download Official Appointment PDF'}
                 </a>
 
                 <div style={{ display: 'flex', gap: '10px' }}>
@@ -1129,7 +1184,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                       cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
                     }}
                   >
-                    <Mail size={14} /> Resend Email
+                    <Mail size={14} /> {isBangla ? 'ইমেইল পুনরায় পাঠান' : 'Resend Email'}
                   </button>
 
                   <button
@@ -1144,7 +1199,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                       cursor: 'pointer'
                     }}
                   >
-                    View Appointments →
+                    {isBangla ? 'অ্যাপয়েন্টমেন্ট সমূহ দেখুন →' : 'View Appointments →'}
                   </button>
                 </div>
               </div>

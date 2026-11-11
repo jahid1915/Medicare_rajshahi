@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xorel-20-capsule-capsule-20mg_f2154abf",
+  "slug": "xorel-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Xorel 20 Capsule",
+    "genericName": "Rabeprazole",
+    "activeIngredients": [
+      "Rabeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Xorel 20 Capsule",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Xorel 20 Capsule",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:09.282Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "a43127fb2cafe193a04c8fd74ea6a17be1a3202ce04974fa549dd321f16272cc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/detail.webp",
+        "checksumSha256": "622c98132a0bd9fd54160963c497f30986668b4b534c331108db394278b6a1cc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/thumbnail.webp",
+        "checksumSha256": "23170539a6877c4bea9f739c0a8f0cf30073958d0bad8c8148f0db609a3caba2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xorel-20-capsule-20mg.png",
+        "checksumSha256": "f2154abfe4c2dd314e334c7e0582f40c288371ca0fc61add3c5f3a4274325d33",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\xorel-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26655/xorel-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:09.282Z",
+    "lastUpdatedAt": "2026-10-28T08:03:09.282Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:09.282Z"
+  }
+}

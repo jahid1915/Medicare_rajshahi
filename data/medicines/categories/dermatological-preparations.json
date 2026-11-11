@@ -1,0 +1,325 @@
+{
+  "name": "Dermatological Preparations",
+  "slug": "dermatological-preparations",
+  "folder": "10_dermatological_preparations",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "adagel-plus-gel-topicalointment-topicalointment",
+      "brandName": "Adagel Plus Gel Topical/Ointment",
+      "genericName": "Adapalene 0.1% + Benzoyl Peroxide 2.5%",
+      "price": 5180.01,
+      "imageVerified": true
+    },
+    {
+      "slug": "adapel-cream-topicalointment-topicalointment-010",
+      "brandName": "Adapel Cream Topical/Ointment",
+      "genericName": "Adapalene 0.1% Topical",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "bactrocin-ointment-topicalointment-topicalointment-2",
+      "brandName": "Bactrocin Ointment Topical/Ointment",
+      "genericName": "Mupirocin 2% Topical",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "benzac-cream-topicalointment-topicalointment-4",
+      "brandName": "Benzac Cream Topical/Ointment",
+      "genericName": "Benzoyl Peroxide 4%",
+      "price": 135.41,
+      "imageVerified": true
+    },
+    {
+      "slug": "clinface-gel-15gm-topicalointment-topicalointment-15gm",
+      "brandName": "Clinface Gel 15gm Topical/Ointment",
+      "genericName": "Clindamycin Phosphate 1.2% + Tretinoin 0.025% Topical",
+      "price": 0.02,
+      "imageVerified": true
+    },
+    {
+      "slug": "cosmotrin-cream-topicalointment-topicalointment-025",
+      "brandName": "Cosmotrin Cream Topical/Ointment",
+      "genericName": "Tretinoin Topical",
+      "price": 0.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "curafin-30gm-cream-topicalointment-topicalointment-30gm",
+      "brandName": "Curafin 30gm Cream Topical/Ointment",
+      "genericName": "Amorolfine Hydrochloride",
+      "price": 0.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "depiquin-cream-topicalointment-topicalointment-4",
+      "brandName": "Depiquin Cream Topical/Ointment",
+      "genericName": "Hydroquinone",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "dermomix-cream-topicalointment-topicalointment",
+      "brandName": "Dermomix Cream Topical/Ointment",
+      "genericName": "Clobetasol Propionates Terbinafine",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "derobin-ointment-topicalointment-topicalointment-30gm",
+      "brandName": "Derobin Ointment Topical/Ointment",
+      "genericName": "Dithranol+Salicylic Acid+Coal Tar",
+      "price": 253.37,
+      "imageVerified": true
+    },
+    {
+      "slug": "econate-plus-cream-topicalointment-topicalointment",
+      "brandName": "Econate Plus Cream Topical/Ointment",
+      "genericName": "Econazole Nitrate 1% + Triamcinolone Acetonide 0.1 Topical",
+      "price": 549.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "elimate-plus-lotion-lotion",
+      "brandName": "Elimate Plus Lotion",
+      "genericName": "Crotamiton + Permethrin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "eucera-50gm-cream-topicalointment-topicalointment-50gm",
+      "brandName": "Eucera 50gm Cream Topical/Ointment",
+      "genericName": "Urea Topical",
+      "price": 5112.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "facid-bt-cream-topicalointment-topicalointment",
+      "brandName": "Facid BT Cream Topical/Ointment",
+      "genericName": "Fusidic acid + Betamethasone",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "fona-cream-topicalointment-topicalointment-010",
+      "brandName": "Fona Cream Topical/Ointment",
+      "genericName": "Adapalene 0.1% Topical",
+      "price": 54.36,
+      "imageVerified": true
+    },
+    {
+      "slug": "fungidal-hc-cream-topicalointment-topicalointment",
+      "brandName": "Fungidal HC Cream Topical/Ointment",
+      "genericName": "Hydrocortisone 1% + Miconazole Nitrate 2% Topical",
+      "price": 549.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "giane-35-tablet-35mcg",
+      "brandName": "Giane 35",
+      "genericName": "Cyproterone Acetate + Ethinylestradiol",
+      "price": 179.93,
+      "imageVerified": true
+    },
+    {
+      "slug": "hairgain-5-lotion-lotion-5",
+      "brandName": "Hairgain 5% Lotion",
+      "genericName": "Minoxidil Topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "hexisol-250ml-other-other-250ml",
+      "brandName": "Hexisol 250ml Other",
+      "genericName": "Chlorhexidine Gluconate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "hexisol-500ml-other-other-500ml",
+      "brandName": "Hexisol 500ml Other",
+      "genericName": "Chlorhexidine Gluconate",
+      "price": 5194.09,
+      "imageVerified": true
+    },
+    {
+      "slug": "hexisol-50ml-other-other-50ml",
+      "brandName": "Hexisol 50ml Other",
+      "genericName": "Chlorhexidine Gluconate",
+      "price": 549.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "hexisol-60ml-other-other-60ml",
+      "brandName": "Hexisol 60ml Other",
+      "genericName": "Chlorhexidine Gluconate",
+      "price": 567.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "isotrin-20-capsule-capsule-20mg",
+      "brandName": "Isotrin 20 Capsule",
+      "genericName": "Isotretinoin",
+      "price": 5678.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "kerasol-6-cream-topicalointment-topicalointment-6",
+      "brandName": "Kerasol 6% Cream Topical/Ointment",
+      "genericName": "Salicylic Acid 6% & 12% Topical",
+      "price": 558.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g",
+      "brandName": "Leeford Scrabic Permethrin Anti-Scabies Medicated Soap 75g Other",
+      "genericName": "Permethrin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lorix-cream-topicalointment-topicalointment-5",
+      "brandName": "Lorix Cream Topical/Ointment",
+      "genericName": "Permethrin 5% Topical",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "lorix-plus-lotion-lotion-10",
+      "brandName": "Lorix Plus Lotion",
+      "genericName": "Crotamiton 10% topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lulizol-20gm-cream-topicalointment-topicalointment-20gm",
+      "brandName": "Lulizol 20gm Cream Topical/Ointment",
+      "genericName": "Luliconazole",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "minoxil-5-lotion-lotion-5",
+      "brandName": "Minoxil 5% Lotion",
+      "genericName": "Minoxidil Topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nizoder-shampoo-120ml-other-other-120ml",
+      "brandName": "Nizoder Shampoo 120ml Other",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "pevisone-10gm-cream-topicalointment-topicalointment-10gm",
+      "brandName": "Pevisone 10gm Cream Topical/Ointment",
+      "genericName": "Econazole Nitrate 1% + Triamcinolone Acetonide 0.1 Topical",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "pevitin-15-cream-topicalointment-topicalointment",
+      "brandName": "Pevitin 15 Cream Topical/Ointment",
+      "genericName": "Econazole Nitrate 1% + Triamcinolone Acetonide 0.1 Topical",
+      "price": 63.34,
+      "imageVerified": true
+    },
+    {
+      "slug": "retigel-topicalointment-topicalointment-005mg100ml",
+      "brandName": "Retigel Topical/Ointment",
+      "genericName": "Isotretinoin 0.05% Topical",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "splendora-5-lotion-lotion-5",
+      "brandName": "Splendora 5% Lotion",
+      "genericName": "Minoxidil Topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "spotclen-cream-topicalointment-topicalointment-4",
+      "brandName": "Spotclen Cream Topical/Ointment",
+      "genericName": "Hydroquinone",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "sunmask-cream-60g-topicalointment-topicalointment-60g",
+      "brandName": "Sunmask Cream 60g Topical/Ointment",
+      "genericName": null,
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "tetrasol-30ml-solution-solution-30ml",
+      "brandName": "Tetrasol 30ml Solution",
+      "genericName": "Monosulfiram 25%",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "trugain-5-lotion-lotion-5",
+      "brandName": "Trugain 5% Lotion",
+      "genericName": "Minoxidil Topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "unix-c-lotion-70ml-lotion-70ml",
+      "brandName": "Unix C Lotion 70ml",
+      "genericName": "Crotamiton + Permethrin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "viodin-1-mouthwash-other-other-1",
+      "brandName": "Viodin 1% Mouthwash Other",
+      "genericName": "Povidone lodine 1% Mouth-Wash/Gargle",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "viodin-10-100ml-solution-solution-10",
+      "brandName": "Viodin 10% 100ml Solution",
+      "genericName": "Povidone lodine 10% Topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "viodin-10-15ml-solution-solution-10",
+      "brandName": "Viodin 10% 15ml Solution",
+      "genericName": "Povidone lodine 10% Topical",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "voricare-200-tablet-200mg",
+      "brandName": "Voricare 200",
+      "genericName": "Voriconazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xenogrow-5-lotion-lotion-5",
+      "brandName": "Xenogrow 5% Lotion",
+      "genericName": "Minoxidil Topical",
+      "price": 542.94,
+      "imageVerified": true
+    },
+    {
+      "slug": "xfin-250-tablet-250mg",
+      "brandName": "Xfin 250",
+      "genericName": "Terbinafine",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

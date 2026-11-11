@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_imruza-25-tablet-25mg_f681c94f",
+  "slug": "imruza-25-tablet-25mg",
+  "identity": {
+    "brandName": "Imruza 25",
+    "genericName": "Azathioprine",
+    "activeIngredients": [
+      "Azathioprine"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:30.968Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "1687f40fba71da0118bcd9270a1562ab6149f883f3e3aaff8800a06dfcacf509",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/detail.webp",
+        "checksumSha256": "16675f2614274f7bf343eeeaec2ac27f1463d2a7a2a43326a76c081fe47d7dc0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/thumbnail.webp",
+        "checksumSha256": "742715be8e5e065486d009cc0f330954a31c063e2741de58144fafb5e2f32cff"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "imruza-25-tablet-25mg.png",
+        "checksumSha256": "f681c94f11e79738a76c8e0f51453d2483fd798c9a37d334854eedd835e6c32c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\imruza-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/45251/imruza-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:30.968Z",
+    "lastUpdatedAt": "2026-10-28T07:58:30.968Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:30.968Z"
+  }
+}

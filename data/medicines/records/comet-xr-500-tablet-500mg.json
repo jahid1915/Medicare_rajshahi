@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_comet-xr-500-tablet-500mg_d5fc1a73",
+  "slug": "comet-xr-500-tablet-500mg",
+  "identity": {
+    "brandName": "Comet XR 500",
+    "genericName": "Metformin Hydrochloride",
+    "activeIngredients": [
+      "Metformin Hydrochloride"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 554.18,
+    "listPrice": 615.76,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:06.804Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "da74b9b9e3a69a854b20be81108591fc661a3002556e2b398367892676807578",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/detail.webp",
+        "checksumSha256": "b67d92f419d2b898b337fe5459892ff7b238e8d49c502051e6db66a3a5f90af2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/thumbnail.webp",
+        "checksumSha256": "0f28f45f148ddb83bcd99d93627dbefa18b23f4a5348eea8f10b9a0edcd86966"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "comet-xr-500-tablet-500mg.png",
+        "checksumSha256": "d5fc1a734f5dab7ec5bdbd325598cc8eac7da665e076c4dbbd95e1e724826c13",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\comet-xr-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4544/comet-xr-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:06.804Z",
+    "lastUpdatedAt": "2026-10-28T08:00:06.804Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:06.804Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fastdol-tablet-375mg_4a3fc61c",
+  "slug": "fastdol-tablet-375mg",
+  "identity": {
+    "brandName": "Fastdol",
+    "genericName": "Paracetamol + Tramadol Hydrochloride",
+    "activeIngredients": [
+      "Paracetamol",
+      "Tramadol Hydrochloride"
+    ],
+    "strength": "37/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "| Tablet-(325mg+37.5mg)",
+    "manufacturer": "i The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "| Tablet-(325mg+37.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:27.010Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "2e3b5098df95713ba2788eedabde683f668460d5772a3355010c17deb9ad05aa",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/detail.webp",
+        "checksumSha256": "f3625e4cb538a2be15ab6d859574748e57eba79ea92620f3e86769f9cb5ea644"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/thumbnail.webp",
+        "checksumSha256": "679392835fad7c21fd3de25ad3871bd7369a390bdf935dec8ab08d790fe46730"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fastdol-tablet-325mg-37-5mg.png",
+        "checksumSha256": "4a3fc61c2d55644d000274b7e0f48d8e78a6b1d54ac12cbbc312dd12492289d5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\fastdol-tablet-325mg-37-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7319/fastdol-tablet-325mg-37-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:27.010Z",
+    "lastUpdatedAt": "2026-10-28T08:01:27.010Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:27.010Z"
+  }
+}

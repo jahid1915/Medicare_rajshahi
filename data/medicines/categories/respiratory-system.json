@@ -1,0 +1,325 @@
+{
+  "name": "Respiratory System",
+  "slug": "respiratory-system",
+  "folder": "15_respiratory_system",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml",
+      "brandName": "Ambrox Pediatric Drops Eye/Ear Drops",
+      "genericName": "Ambroxol",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "azmasol-200-bexicap-capsule-capsule-200mcg",
+      "brandName": "Azmasol 200 Bexicap Capsule",
+      "genericName": "Salbutamol",
+      "price": 522.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "azmasol-hfa-inhaler-inhaler-100mcgpuff",
+      "brandName": "Azmasol HFA Inhaler",
+      "genericName": "Salbutamol",
+      "price": 225,
+      "imageVerified": true
+    },
+    {
+      "slug": "azmasol-hfa-refill-inhaler-inhaler-100mcgpuff",
+      "brandName": "Azmasol HFA Refill Inhaler",
+      "genericName": "Salbutamol",
+      "price": 225,
+      "imageVerified": true
+    },
+    {
+      "slug": "bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff",
+      "brandName": "Bexitrol F 25/250 HFA Inhaler",
+      "genericName": "Salmeterol + Fluticasone",
+      "price": 715.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "bexitrol-f-50250-bexicap-capsule-capsule-250mcg",
+      "brandName": "Bexitrol F 50/250 Bexicap Capsule",
+      "genericName": "Salmeterol + Fluticasone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "brezofil-200-tablet-200mg",
+      "brandName": "Brezofil 200",
+      "genericName": "Doxophyliine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dexpoten-plus-syrup-syrup-25mg5ml",
+      "brandName": "Dexpoten Plus Syrup",
+      "genericName": "Dextromethorphan HBr + Phenylephrine HCI + Triprolidine HCI",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "docopa-200-tablet-200mg",
+      "brandName": "Docopa 200",
+      "genericName": "Doxophyliine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "doxofyl-200-tablet-200mg",
+      "brandName": "Doxofyl 200",
+      "genericName": "Doxophyliine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "doxoven-200-tablet-200mg",
+      "brandName": "Doxoven 200",
+      "genericName": "Doxophyliine",
+      "price": 72.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "lumona-10-tablet-10mg",
+      "brandName": "Lumona 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "m-kast-10-tablet-10mg",
+      "brandName": "M-Kast 10",
+      "genericName": "Montelukast",
+      "price": 201.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "m-lucas-10-tablet-10mg",
+      "brandName": "M-Lucas 10",
+      "genericName": "Montelukast",
+      "price": 229.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "monas-10-tablet-10mg",
+      "brandName": "Monas 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "monas-4-tablet-4mg",
+      "brandName": "Monas 4",
+      "genericName": "Montelukast",
+      "price": 94.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "monas-5-tablet-5mg",
+      "brandName": "Monas 5",
+      "genericName": "Montelukast",
+      "price": 121.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "monas-oft-4-tablet-4mg",
+      "brandName": "Monas OFT 4",
+      "genericName": "Montelukast",
+      "price": 101.7,
+      "imageVerified": true
+    },
+    {
+      "slug": "monocast-10-tablet-10mg",
+      "brandName": "Monocast 10",
+      "genericName": "Montelukast",
+      "price": 157.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "montair-10-tablet-10mg",
+      "brandName": "Montair 10",
+      "genericName": "Montelukast",
+      "price": 5158.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "montair-odt-5-tablet-5mg",
+      "brandName": "Montair ODT 5",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "montela-10-tablet-10mg",
+      "brandName": "Montela 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "montene-10-tablet-10mg",
+      "brandName": "Montene 10",
+      "genericName": "Montelukast",
+      "price": 157.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "montex-10-tablet-10mg",
+      "brandName": "Montex 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "montril-10-tablet-10mg",
+      "brandName": "Montril 10",
+      "genericName": "Montelukast",
+      "price": 157.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "mucolyt-100ml-syrup-syrup-100ml",
+      "brandName": "Mucolyt 100ml Syrup",
+      "genericName": "Bromhexine Hydrochloride",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ocof-100ml-syrup-syrup-100ml",
+      "brandName": "Ocof 100ml Syrup",
+      "genericName": "Dextromethorphan HBr + Phenylephrine HCI + Triprolidine HCI",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "odmon-10-tablet-10mg",
+      "brandName": "Odmon 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "prosma-syrup-syrup-1mg5ml",
+      "brandName": "Prosma Syrup",
+      "genericName": "Ketotifen",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "prosma-tablet-1mg",
+      "brandName": "Prosma",
+      "genericName": "Ketotifen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "provair-10-tablet-10mg",
+      "brandName": "Provair 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "reversair-10-tablet-10mg",
+      "brandName": "Reversair 10",
+      "genericName": "Montelukast",
+      "price": 220.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "salflu-250-rotacap-capsule-capsule-250mcg",
+      "brandName": "Salflu 250 Rotacap Capsule",
+      "genericName": "Salmeterol + Fluticasone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sulprex-nebuliser-solution-solution-25mg3ml",
+      "brandName": "Sulprex Nebuliser Solution",
+      "genericName": "Ipratropium Bromide + Salbutamol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "symbion-6200-bexicap-capsule-capsule-6mcg",
+      "brandName": "Symbion 6/200 Bexicap Capsule",
+      "genericName": "Budesonide + Formoterol Fumarate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ticamet-250-cozycap-capsule-capsule-250mcg",
+      "brandName": "Ticamet 250 Cozycap Capsule",
+      "genericName": "Salmeterol + Fluticasone",
+      "price": 564.96,
+      "imageVerified": true
+    },
+    {
+      "slug": "ticamet-hfa-250-refill-inhaler-inhaler-250mcg",
+      "brandName": "Ticamet HFA 250 Refill Inhaler",
+      "genericName": "Salmeterol + Fluticasone",
+      "price": 625.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "tioriva-bexicap-capsule-capsule-18mcg",
+      "brandName": "Tioriva Bexicap Capsule",
+      "genericName": "Tiotropium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tofen-1-tablet-1mg",
+      "brandName": "Tofen 1",
+      "genericName": "Ketotifen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tofen-syrup-syrup-1mg5ml",
+      "brandName": "Tofen Syrup",
+      "genericName": "Ketotifen",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "trilock-10-tablet-10mg",
+      "brandName": "Trilock 10",
+      "genericName": "Montelukast",
+      "price": 214.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "tuspel-syrup-syrup-15mg5ml",
+      "brandName": "Tuspel Syrup",
+      "genericName": "Guaifenesin+Dextromethorphan+Menthol",
+      "price": 76.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "windel-plus-nebuliser-solution-solution-25mg3ml",
+      "brandName": "Windel Plus Nebuliser Solution",
+      "genericName": "Ipratropium Bromide + Salbutamol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xofyl-200-tablet-200mg",
+      "brandName": "Xofyl 200",
+      "genericName": "Doxophyliine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xyflo-10-tablet-10mg",
+      "brandName": "Xyflo 10",
+      "genericName": "Montelukast",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

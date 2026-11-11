@@ -1,0 +1,270 @@
+[
+  {
+    "name": "LABAID ltd Diagnostic Rajshahi Branch",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Gastro liver specialist Dr. Md. Mobussirul Ferdous",
+    "reason": "Matches exclusion pattern: /dr\\./i"
+  },
+  {
+    "name": "Micropath Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "রাজশাহী এ্যাপোলো হাসপাতাল",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Islami Bank Medical College Hospital, Rajshahi",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Bumrungrad International Hospital Representative Office Rajshahi Bangladesh",
+    "reason": "Matches exclusion pattern: /representative office/i"
+  },
+  {
+    "name": "Popular Diagnostic Center Ltd. (Rajshahi)",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "রাজশাহী জেনারেল হাসপাতাল",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Ibn Sina Diagnostic and Consultation Center, Rajshahi",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Medipath Diagnostic Complex",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "কিডনী ফাউন্ডেশন হাসপাতাল এন্ড রিসার্চ ইনস্টিটিউট রাজশাহী শাখা",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Rajshahi Central hospital",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Apollo Hospitals Chennai Information Centre, Rajshahi",
+    "reason": "Matches exclusion pattern: /information centre/i"
+  },
+  {
+    "name": "New Life Medical Institute & Ultrasound Rajshahi",
+    "reason": "Matches exclusion pattern: /ultrasound/i"
+  },
+  {
+    "name": "পপুলার হাসপাতাল",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Rajshahi General Hospital And Diagnostic Center (MRI UNIT)",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Lotus Health & Infertility, Rajshahi. (লোটাস হেলথ এন্ড ইনফার্টিলিটি)",
+    "reason": "Matches exclusion pattern: /infertility\\b/i"
+  },
+  {
+    "name": "Plasma Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Shapla Diagnostic Complex",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Metro Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "BIOPATH ULTRASOUND AND CONSULTATION CENTER",
+    "reason": "Matches exclusion pattern: /consultation center/i"
+  },
+  {
+    "name": "Ward 16 (Rajshahi Medical College Hospital)",
+    "reason": "Matches exclusion pattern: /ward\\s*\\d+/i"
+  },
+  {
+    "name": "Revive Diagnostics - রিভাইভ ডায়াগনস্টিকস",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Rajshahi Medical College",
+    "reason": "Matches exclusion pattern: /college\\s*$/i"
+  },
+  {
+    "name": "ডেন্টাল ইউনিট ( সদর হাসপাতাল)",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "'The Royal' Medical Admission Care, Rajshahi.",
+    "reason": "Matches exclusion pattern: /admission care/i"
+  },
+  {
+    "name": "Rajshahi Hospital Jame Masjid",
+    "reason": "Matches exclusion pattern: /jame masjid/i"
+  },
+  {
+    "name": "Jazeera Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Ward 7 Rajshahi Medical College Hospital",
+    "reason": "Matches exclusion pattern: /ward\\s*\\d+/i"
+  },
+  {
+    "name": "Professor's Vet & Pet Care - প্রফেসর'স ভেট এন্ড পেট কেয়ার",
+    "reason": "Matches exclusion pattern: /veterinary|vet & pet/i"
+  },
+  {
+    "name": "Life Sign Lab",
+    "reason": "Matches exclusion pattern: /lab$/i"
+  },
+  {
+    "name": "আব্দুল্লাহ আই কেয়ার ও ডায়াবেটিস সেন্টার রাজশাহী",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "সদর হাসপাতাল মোড়",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Rajshahi Cancer Hospital",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "মা ও শিশু কল্যান কেন্দ্র",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "মানবিক সেবা ফাউন্ডেশন",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Intern Doctors Hostel , Rajshahi Medical College",
+    "reason": "Matches exclusion pattern: /hostel/i"
+  },
+  {
+    "name": "মেরী স্টোপস ক্লিনিক রাজশাহী",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "ইনস্টিটিউট অব হেলথ টেকনোলজি,রাজশাহী",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Rajshahi Medical University (RMU)",
+    "reason": "Matches exclusion pattern: /university/i"
+  },
+  {
+    "name": "Doctors Choice - Largest Medical Equipment Supplier In Rajshahi",
+    "reason": "Matches exclusion pattern: /supplier/i"
+  },
+  {
+    "name": "Life Line Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Medilab Diagnostic & Consultation Center, Laxmipur, Rajshahi",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Moon Diagnostic & Consultation Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Famous Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Prime Care Diagnostic and consultation centre",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Laxmipur Mor (Mintu Chattar)",
+    "reason": "Matches exclusion pattern: /chattar/i"
+  },
+  {
+    "name": "ইবনে সিনা",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Al Amin hospital",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "City Diagnostic Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Popular Diagnostic Centre Limited, Building-1",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Sigma diagnostic and consultation centre, rajshahi",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Dr. H.N.M Shafiquzzaman",
+    "reason": "Matches exclusion pattern: /dr\\./i"
+  },
+  {
+    "name": "Hospital Main Gate / Gate 4",
+    "reason": "Matches exclusion pattern: /gate\\s*\\d/i"
+  },
+  {
+    "name": "Super Fast Imaging & Diagnostic Centre",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Rajshahi medical Caesar OT",
+    "reason": "Matches exclusion pattern: /caesar ot/i"
+  },
+  {
+    "name": "National Ambulance Rajshahi",
+    "reason": "Matches exclusion pattern: /ambulance/i"
+  },
+  {
+    "name": "The Apollo Diagnostic & Consultation Center",
+    "reason": "Matches exclusion pattern: /diagnostic/i"
+  },
+  {
+    "name": "Rajshahi Ambulance Service",
+    "reason": "Matches exclusion pattern: /ambulance/i"
+  },
+  {
+    "name": "Quantum Foundation Rajshahi Center",
+    "reason": "Matches exclusion pattern: /foundation rajshahi center/i"
+  },
+  {
+    "name": "অপারেশন থিয়েটার",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Word 17 Rajshahi Medical",
+    "reason": "Matches exclusion pattern: /word\\s*\\d+/i"
+  },
+  {
+    "name": "Rajshahi Medical Mosque Field",
+    "reason": "Matches exclusion pattern: /mosque/i"
+  },
+  {
+    "name": "Dr.Devi Shetty Hospital, India.-Narayana Health-information CENTRE BD..NOW PDCL -SR.PRO,RAJSHAHI.",
+    "reason": "Matches exclusion pattern: /dr\\./i"
+  },
+  {
+    "name": "প্রফেসর ডাঃ আ ন ম মোজাম্মেল হক",
+    "reason": "Duplicate listing or branch variant"
+  },
+  {
+    "name": "Police Hospital Mor (পুলিশ হাসপাতাল মোড়)",
+    "reason": "Matches exclusion pattern: /mor\\b/i"
+  },
+  {
+    "name": "UTC Ultrasound And Thyroid Centre",
+    "reason": "Matches exclusion pattern: /ultrasound/i"
+  }
+]

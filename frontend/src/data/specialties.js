@@ -40,7 +40,7 @@ export const SPECIALTIES = [
   },
   {
     id: 'cardiothoracic-surgery',
-    name: 'Cardiothoracic surgery',
+    name: 'Cardiothoracic Surgery',
     slug: 'cardiac-thoracic-surgery',
     image: '/specialties/cardiac-thoracic-surgery.webp',
     icon: 'Activity',

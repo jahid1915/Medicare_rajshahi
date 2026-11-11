@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ezylife-10-tablet-10mg_73e45704",
+  "slug": "ezylife-10-tablet-10mg",
+  "identity": {
+    "brandName": "Ezylife 10",
+    "genericName": "Sodium picosulfate",
+    "activeIngredients": [
+      "Sodium picosulfate"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet- (10mg)",
+    "manufacturer": "Ge Pharmasia Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 564.8,
+    "listPrice": 627.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet- (10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:43.244Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "aed358ba930e8af4309a1ae98b72283e63d3c1e0f2b7af62d9c82cbc53f316d7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/detail.webp",
+        "checksumSha256": "a556360e9663872190027283eb7f9712dd6b8bab72cdada36fa8fd762d739271"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/thumbnail.webp",
+        "checksumSha256": "daa5f6785d9d0477b201c69ba785521b944a33a0b35ff85d659dd2d739c9bc3b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ezylife-10-tablet-10mg.png",
+        "checksumSha256": "73e457049a21a3aec8eec36996244d42aaea2fc1a830eb1965ab4f97c5b2c05a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\ezylife-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7252/ezylife-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:43.244Z",
+    "lastUpdatedAt": "2026-10-28T08:02:43.244Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:43.244Z"
+  }
+}

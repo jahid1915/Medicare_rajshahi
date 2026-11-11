@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_volinac-gel-topicalointment-topicalointment-50gm_09a57044",
+  "slug": "volinac-gel-topicalointment-topicalointment-50gm",
+  "identity": {
+    "brandName": "Volinac Gel Topical/Ointment",
+    "genericName": "Diclofenac Disthylamine + Methyl Saicylate + Menthol + Linse",
+    "activeIngredients": [
+      "Diclofenac Disthylamine",
+      "Methyl Saicylate",
+      "Menthol",
+      "Linse"
+    ],
+    "strength": "50gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:30.261Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "119c5abeac6471d9489875cb88f43b46f686a7274554f9968d35bdca0afa83c5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/detail.webp",
+        "checksumSha256": "483e66363d172e884b24b8bc17d7c5d8353fffc1511abf99a6b116f6f6b60128"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/thumbnail.webp",
+        "checksumSha256": "1d02c28e8a7d838f4ef070507d4e214af4e9efbacfa3ead565f082efb536e9ed"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "volinac-gel-50gm.png",
+        "checksumSha256": "09a570446c71e6defda6c8efe8f862886790f818f46d41ce3885d925404f40a7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\volinac-gel-50gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20198/volinac-gel-50gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:30.261Z",
+    "lastUpdatedAt": "2026-10-28T07:59:30.261Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:30.261Z"
+  }
+}

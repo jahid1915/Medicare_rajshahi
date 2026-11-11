@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aquafresh-pf-eyeear-drops_d41fa247",
+  "slug": "aquafresh-pf-eyeear-drops",
+  "identity": {
+    "brandName": "Aquafresh PF",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(1%)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "eye_drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T05:59:47.157Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "0abfc17a523cb8cbd47722463d2ed79c0737aaf6cc83a4e4b737777a4dea6fa2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/detail.webp",
+        "checksumSha256": "1710c37cda381fbbbfe25e7517b6e8e00dd8302c0082ccc5bd1b8864ddfe2e78"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/thumbnail.webp",
+        "checksumSha256": "685ee874f3bf9707ecd914de086d17cbdf01e2f6a3969eda4a169aa6fc9b5d49"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-eyeear-drops/0abfc17a523c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aquafresh-pf-eye-drop-1.png",
+        "checksumSha256": "d41fa247d8432add09e04a181944d3346e0ca7d433a8327f15cd1c3fe8f11976",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\aquafresh-pf-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66547/aquafresh-pf-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T05:59:47.157Z",
+    "lastUpdatedAt": "2026-10-28T05:59:47.157Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T05:59:47.157Z"
+  }
+}

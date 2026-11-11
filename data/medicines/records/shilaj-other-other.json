@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_shilaj-other-other_5bca4396",
+  "slug": "shilaj-other-other",
+  "identity": {
+    "brandName": "Shilaj Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "10 Capsules (1Strip) -",
+    "manufacturer": "2) The ibn sina Pharmaceutical ind. Lta. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.82,
+    "listPrice": 35.36,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1Strip) -",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:56:02.955Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "b3c0f1c887c169f272deb16ae0088bd3d908d0e6cfac127c5158b06181898a9d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/detail.webp",
+        "checksumSha256": "064a6ae684a83b860ba17576718bb4cad41702e92314ec5c8e1c0df66a4de67c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/thumbnail.webp",
+        "checksumSha256": "bce8f8407aef6f8c5a2cda80801025e8ed9e736f630ab818f95a9aa8b66678ed"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "shilaj.png",
+        "checksumSha256": "5bca4396c3da0f4b85dd7dc4137307aa9a6a364100dc7ce930d2880c7d6dde67",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\shilaj.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/35557/shilaj"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:02.955Z",
+    "lastUpdatedAt": "2026-10-28T07:56:02.955Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:02.955Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cozen-capsule-capsule-600mg_e9ea1442",
+  "slug": "cozen-capsule-capsule-600mg",
+  "identity": {
+    "brandName": "Cozen Capsule",
+    "genericName": "Marine Collagen",
+    "activeIngredients": [
+      "Marine Collagen"
+    ],
+    "strength": "600mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(600mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(600mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:32.589Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "4d1477599cd3ae4b0dd4658456ee5c29a01ca26b9c26d565ac67734038439e3e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/detail.webp",
+        "checksumSha256": "a8fd59ecf8200ea97a61eeaf97412386eb80958ff793a1d25aa67bf93ad69a17"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/thumbnail.webp",
+        "checksumSha256": "6700576165fa0cc7ae4d034379a95e214515241589f94fcbcfb0827116e313da"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cozen-capsule-600mg.png",
+        "checksumSha256": "e9ea1442a07390b86f115a60afe7a25cea0b77061044855d6f52e0fa7176829e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\cozen-capsule-600mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/39739/cozen-capsule-600mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:32.589Z",
+    "lastUpdatedAt": "2026-10-28T07:55:32.589Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:32.589Z"
+  }
+}

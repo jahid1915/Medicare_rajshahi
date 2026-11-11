@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_indever-10-tablet-10mg_9e5fc2e8",
+  "slug": "indever-10-tablet-10mg",
+  "identity": {
+    "brandName": "Indever 10",
+    "genericName": "Propranolol Hydrochloride",
+    "activeIngredients": [
+      "Propranolol Hydrochloride"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 9.18,
+    "listPrice": 10.2,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:39.131Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "5f32ca4ce4ac79eeba1b27309bf5e13d050280b9d83d7436a3515e3f23395f18",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/detail.webp",
+        "checksumSha256": "619086f42a2edcf650aaaa875e8d26cc50dcc11968f440afcc8628b7b2bd796c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/thumbnail.webp",
+        "checksumSha256": "07eb26c99fef505bd948650a7b5cdce5aff1e1c2d50fd3c908d75e322ea052a2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "indever-10-tablet-10mg.png",
+        "checksumSha256": "9e5fc2e866dc1f7c78458c7e67ed90530075c515ab5e3ce80dab752359dc90df",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\indever-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/48384/indever-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:39.131Z",
+    "lastUpdatedAt": "2026-10-28T07:59:39.131Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:39.131Z"
+  }
+}

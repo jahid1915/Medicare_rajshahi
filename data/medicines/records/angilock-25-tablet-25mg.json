@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_angilock-25-tablet-25mg_d2eaf071",
+  "slug": "angilock-25-tablet-25mg",
+  "identity": {
+    "brandName": "Angilock 25",
+    "genericName": "Losartan Potassium",
+    "activeIngredients": [
+      "Losartan Potassium"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:39.254Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "db983c6b1695e47ba3f4071808e2086a11618a1aff9f94be86e4742248345693",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/detail.webp",
+        "checksumSha256": "1a38a6c6d71a8c704f966736052936dd558dd26b59736e46fe7b8c3ad46f90bb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/thumbnail.webp",
+        "checksumSha256": "2f6a16cae9bbc88ff1501122b433a42745e8f162a9276c1310477b99110e79b6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "angilock-25-tablet-25mg.png",
+        "checksumSha256": "d2eaf0718d8c304620e878eecaac1931f3baf4f8ce3686f46f8fb005994c6e6d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\angilock-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1158/angilock-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:39.254Z",
+    "lastUpdatedAt": "2026-10-28T07:54:39.254Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:39.254Z"
+  }
+}

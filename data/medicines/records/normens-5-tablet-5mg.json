@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_normens-5-tablet-5mg_d5c0df83",
+  "slug": "normens-5-tablet-5mg",
+  "identity": {
+    "brandName": "Normens 5",
+    "genericName": "Norethisterone",
+    "activeIngredients": [
+      "Norethisterone"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:31.697Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "7b527840b1fe01cb7fc236a02e18eed0f725c768f0c248696ccda1fe3a8a3645",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/detail.webp",
+        "checksumSha256": "699dc60d75fa1034178aa299b4b4d7380b9d566de6441e5f12c1453a91841029"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/thumbnail.webp",
+        "checksumSha256": "7465fa825869f1bd8d68bdac34493ae9e55296963454755ae13076e9db97ed62"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "normens-5-tablet-5mg.png",
+        "checksumSha256": "d5c0df83f725635926190c477791aaef8fa6b207482eef88addf37f3bdf9d420",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\normens-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13199/normens-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:31.697Z",
+    "lastUpdatedAt": "2026-10-28T08:00:31.697Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:31.697Z"
+  }
+}

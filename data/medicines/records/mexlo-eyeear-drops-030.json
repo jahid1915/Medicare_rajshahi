@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mexlo-eyeear-drops-030_e96d034b",
+  "slug": "mexlo-eyeear-drops-030",
+  "identity": {
+    "brandName": "Mexlo",
+    "genericName": "Lomefloxacin 0.3% Eye or Ear prep",
+    "activeIngredients": [
+      "Lomefloxacin 0.3% Eye or Ear prep"
+    ],
+    "strength": "0.30%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye/Ear Drops-(0.30%)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye/Ear Drops-(0.30%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:55.908Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "0baffdfad822f0bae1720fc91dd18f3d14d7adccf16b05a2cb929d89f90512b7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/detail.webp",
+        "checksumSha256": "eecb863ed289dde4de6600bcf834ea53e68030ed608490775ad2505b0e1d1692"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/thumbnail.webp",
+        "checksumSha256": "55109e02caee441569573299cb1f2207b5570372c769778af1b36977c953d73a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/mexlo-eyeear-drops-030/0baffdfad822/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "are temporary and usually subside on their own. Inform your doctor if they -1",
+      "rsist for a longer duration. It may cause short term blurring of vision when first used. Use caution before driving or ak sy",
+      "ing machines. Do not wear contact lenses while using it.",
+      "E [-]",
+      "es of Mexio Fay",
+      "cterial eye infections",
+      "te effects of Mexio",
+      "mmon",
+      "rning sensation in eye",
+      "w to use Mexlo"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mexlo-eye-ear-drops-0-30.png",
+        "checksumSha256": "e96d034b60ad89719bb5fb2463fad2bf3270b67f42403027e14638d12b80f858",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\mexlo-eye-ear-drops-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24486/mexlo-eye-ear-drops-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:00:55.908Z",
+    "lastUpdatedAt": "2026-10-28T06:00:55.908Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:55.908Z"
+  }
+}

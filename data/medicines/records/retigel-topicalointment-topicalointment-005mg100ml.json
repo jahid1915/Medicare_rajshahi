@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_retigel-topicalointment-topicalointment-005mg100ml_ac59a3aa",
+  "slug": "retigel-topicalointment-topicalointment-005mg100ml",
+  "identity": {
+    "brandName": "Retigel Topical/Ointment",
+    "genericName": "Isotretinoin 0.05% Topical",
+    "activeIngredients": [
+      "Isotretinoin 0.05% Topical"
+    ],
+    "strength": "0/05mg/100ml",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.05,
+    "listPrice": 0.06,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:09.667Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/original.webp",
+      "width": 480,
+      "height": 317,
+      "mimeType": "image/webp",
+      "checksumSha256": "590137ee50c16d5731feeb2d3730a81eed6be071516e7c24ec38e3b9e8ff5b93",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/detail.webp",
+        "checksumSha256": "71d8d693f13aa1defe351500ad00ee3c62439bbec260dac62a66f771eba582be"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/thumbnail.webp",
+        "checksumSha256": "7e1d9d7ca63b720d21a10040e0e6088b8cf70e4d377fdb743cf5793d158740cf"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "retigel-gel-0-05mg-100ml.png",
+        "checksumSha256": "ac59a3aa683d3d77c7b3b51a7ab0d913794aada95e80613230dcb7d83cf46bc8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\retigel-gel-0-05mg-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26514/retigel-gel-0-05mg-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:09.667Z",
+    "lastUpdatedAt": "2026-10-28T08:01:09.667Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:09.667Z"
+  }
+}

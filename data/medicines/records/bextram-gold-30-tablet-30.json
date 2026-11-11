@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bextram-gold-30-tablet-30_1b7b75b0",
+  "slug": "bextram-gold-30-tablet-30",
+  "identity": {
+    "brandName": "Bextram GOLD (30)",
+    "genericName": "Multivitamin and Multimineral A-Z Gold preparations",
+    "activeIngredients": [
+      "Multivitamin",
+      "Multimineral A-Z Gold preparations"
+    ],
+    "strength": "30",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "30 Tablets (1Box)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "30 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:49.185Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/original.webp",
+      "width": 480,
+      "height": 348,
+      "mimeType": "image/webp",
+      "checksumSha256": "f2d619b6ae0b9444c6e4e1b6f7871e7ad3af344b7dae19896347a750b1c9728d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/detail.webp",
+        "checksumSha256": "ab023e5d077604c76791eeeacf30d18a5512f174d296797a61e8d0a305e279a1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/thumbnail.webp",
+        "checksumSha256": "1326cef5d0a6009b3469330c971bab13e5f1ac94b8db2d29228f3c1b58e12d6d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bextram-gold-30-tablet.png",
+        "checksumSha256": "1b7b75b0aa2dab075a9041166dc64cb811b1efd255c1baed45752c3614553480",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\bextram-gold-30-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2559/bextram-gold-30-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:49.185Z",
+    "lastUpdatedAt": "2026-10-28T08:01:49.185Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:49.185Z"
+  }
+}

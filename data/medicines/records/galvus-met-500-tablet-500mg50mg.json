@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_galvus-met-500-tablet-500mg50mg_6daf1a20",
+  "slug": "galvus-met-500-tablet-500mg50mg",
+  "identity": {
+    "brandName": "Galvus-Met 500",
+    "genericName": "Metformin Hydrochloride + Vildagliptin",
+    "activeIngredients": [
+      "Metformin Hydrochloride",
+      "Vildagliptin"
+    ],
+    "strength": "500mg/50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Te mea er Tablet-(500mg+50mg)",
+    "manufacturer": "Ba 115: yr vee Nevian Lifescience PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5298.6,
+    "listPrice": 5887.33,
+    "discountPercent": 10,
+    "priceUnit": "Te mea er Tablet-(500mg+50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:17.173Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "2c1064e92ba4de595fba0cb93a4c01e3d8c485371f4cc90eb424bccc6657dae2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/detail.webp",
+        "checksumSha256": "8e1f4ef82a58396be92866626d6192d59ecaddd6f925fc0c4d35f79109f37448"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/thumbnail.webp",
+        "checksumSha256": "79b9d713555af5b13dfe95c08c4da1726bcacbbdbeb738fd5c7d2de2054471b3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-500-tablet-500mg50mg/2c1064e92ba4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "galvus-met-500-tablet-500mg-50mg.png",
+        "checksumSha256": "6daf1a208d4785f5be32e4226edf2e144614e979fa2189431303d811adca4f10",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\galvus-met-500-tablet-500mg-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24100/galvus-met-500-tablet-500mg-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:17.173Z",
+    "lastUpdatedAt": "2026-10-28T08:00:17.173Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:17.173Z"
+  }
+}

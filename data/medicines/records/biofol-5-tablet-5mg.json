@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_biofol-5-tablet-5mg_e69a1243",
+  "slug": "biofol-5-tablet-5mg",
+  "identity": {
+    "brandName": "Biofol 5",
+    "genericName": "Folinic Acid (Calcium folinate)",
+    "activeIngredients": [
+      "Folinic Acid (Calcium folinate)"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:50.993Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "eb9cf258a729e9d6f0701fd62ed92694966884f7bbfd575f2ff9122c268e1d8a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/detail.webp",
+        "checksumSha256": "829b211495dfc0348757dcff26e94e9bff23fdf96432ed410ccad964d60d8782"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/thumbnail.webp",
+        "checksumSha256": "ac792244bdb9bd065c4265891eb659d9515d690d5240a41668465980313f59d7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "biofol-5-tablet-5mg.png",
+        "checksumSha256": "e69a12431ffab921ced01617ccc9894e771d23b09cf9d64fe73714d06f152155",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\biofol-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2611/biofol-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:50.993Z",
+    "lastUpdatedAt": "2026-10-28T08:01:50.993Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:50.993Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_supravit-m-capsule-capsule_f3ad5e24",
+  "slug": "supravit-m-capsule-capsule",
+  "identity": {
+    "brandName": "Supravit M Capsule",
+    "genericName": "Multivitamins + Multiminerals",
+    "activeIngredients": [
+      "Multivitamins",
+      "Multiminerals"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "15 Capsules (1 Strip)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 547.93,
+    "listPrice": 608.81,
+    "discountPercent": 10,
+    "priceUnit": "15 Capsules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:47.324Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "d06170e7fdf150ed0b5d52ca352f3c1cb9da392c56ec88df293b326748b4a590",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/detail.webp",
+        "checksumSha256": "47bd5be411d49b248830f5dd500e209e62c5eae1e8b7d001e275507e13526973"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/thumbnail.webp",
+        "checksumSha256": "73bc9839950b6b9df7c0588b1aa37227115302fc2f4737e277ffcc0f8928f7fe"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "supravit-m-capsule.png",
+        "checksumSha256": "f3ad5e2461d9668ccd8f265681a44d2fff9f26e65fc2035d5874f35ab8189349",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\supravit-m-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18127/supravit-m-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:47.324Z",
+    "lastUpdatedAt": "2026-10-28T07:56:47.324Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:47.324Z"
+  }
+}

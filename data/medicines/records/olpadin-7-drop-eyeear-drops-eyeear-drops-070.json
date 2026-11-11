@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_olpadin-7-drop-eyeear-drops-eyeear-drops-070_13674fe4",
+  "slug": "olpadin-7-drop-eyeear-drops-eyeear-drops-070",
+  "identity": {
+    "brandName": "Olpadin 7 Drop Eye/Ear Drops",
+    "genericName": "Olopatadine",
+    "activeIngredients": [
+      "Olopatadine"
+    ],
+    "strength": "0.70%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.70%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.7,
+    "listPrice": 0.78,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.70%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:22.235Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f76f689b4d64684fd258e651ae3e0794ed915d94c9d361c45ccba86868e6b85d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/detail.webp",
+        "checksumSha256": "56e70007237e636fdb4c8915b2fac3b367594ad58045936858cca4c8ae1a1d85"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/thumbnail.webp",
+        "checksumSha256": "e305b989fc6700213fa4ae5a868dc6ed384d7582f087d013805901e7610705c0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "olpadin-7-eye-drop-0-70.png",
+        "checksumSha256": "13674fe411659496bb46d11b1e3633bd1fb95e95a2d178978b583841832d5fde",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\olpadin-7-eye-drop-0-70.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31672/olpadin-7-eye-drop-0-70"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:22.235Z",
+    "lastUpdatedAt": "2026-10-28T07:57:22.235Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:22.235Z"
+  }
+}

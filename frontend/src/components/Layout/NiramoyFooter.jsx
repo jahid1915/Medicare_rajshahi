@@ -6,7 +6,7 @@ import { useLanguage } from '../../i18n';
 
 export default function NiramoyFooter() {
   const currentYear = new Date().getFullYear();
-  const { t, isBangla } = useLanguage();
+  const { t, isBangla, toBengaliDigits } = useLanguage();
 
   const handleNavClick = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
@@ -113,7 +113,9 @@ export default function NiramoyFooter() {
         {/* Bottom Copyright Row */}
         <div className="footer-bottom-row">
           <p className="footer-copyright">
-            {t('footer.copyright', `© ${currentYear} Niramoy. All rights reserved.`)}
+            {isBangla 
+              ? `© ${toBengaliDigits(currentYear)} Niramoy। সর্বস্বত্ব সংরক্ষিত।` 
+              : `© ${currentYear} Niramoy. All rights reserved.`}
           </p>
         </div>
 

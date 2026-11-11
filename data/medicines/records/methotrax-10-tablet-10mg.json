@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_methotrax-10-tablet-10mg_88af430c",
+  "slug": "methotrax-10-tablet-10mg",
+  "identity": {
+    "brandName": "Methotrax 10",
+    "genericName": "Methotrexate",
+    "activeIngredients": [
+      "Methotrexate"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:35.920Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "5a6661684fccee625419a7e64f77a1050b8dac8947d11c1d073a07546533f4db",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/detail.webp",
+        "checksumSha256": "cf6e364d3acfc1c45e46bedf926bcd411bf6465eefd3778e9faf3e3b04026a2c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/thumbnail.webp",
+        "checksumSha256": "452db8e6526af1e98d45765be5cca852ea72e23e43de36fa6e7d6d9dbef38621"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "methotrax-10-tablet-10mg.png",
+        "checksumSha256": "88af430c5a7c88de7957c77884f6bb322cb1c3a144531fd98ac03086e7604cdb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\methotrax-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/21148/methotrax-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:35.920Z",
+    "lastUpdatedAt": "2026-10-28T08:03:35.920Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:35.920Z"
+  }
+}

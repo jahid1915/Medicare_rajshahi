@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_qfol-400-capsule-capsule-400mcg_16e75bdc",
+  "slug": "qfol-400-capsule-capsule-400mcg",
+  "identity": {
+    "brandName": "Qfol 400 Capsule",
+    "genericName": "65-5-Methyltetrahydrofolate",
+    "activeIngredients": [
+      "65-5-Methyltetrahydrofolate"
+    ],
+    "strength": "400mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(400meg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 271.4,
+    "listPrice": 301.56,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(400meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:57.496Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "fa07946eb06623f63bb0fe55ad2be30409d638172ed265edb47edd98e917f820",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/detail.webp",
+        "checksumSha256": "d005df91c74412bec79ca6b8f8d8c194649f3b85e1aa7d62eeb8ba3fe663625a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/thumbnail.webp",
+        "checksumSha256": "116927956cdbd53ea85d7d090a2e3812802dfd16e140d25642e463678232e302"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "qfol-400-capsule-400mcg.png",
+        "checksumSha256": "16e75bdc9899d49374352ae86adc2c37dd66ff448f42b08c2e301a7668d5f06a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\qfol-400-capsule-400mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/61067/qfol-400-capsule-400mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:57.496Z",
+    "lastUpdatedAt": "2026-10-28T07:55:57.496Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:57.496Z"
+  }
+}

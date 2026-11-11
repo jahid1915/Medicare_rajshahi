@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_coralcal-dx-tablet-400iu_03b2a365",
+  "slug": "coralcal-dx-tablet-400iu",
+  "identity": {
+    "brandName": "Coralcal-DX",
+    "genericName": "Calcium 600 mg + Vitamin D 400 IU",
+    "activeIngredients": [
+      "Calcium 600 mg",
+      "Vitamin D 400 IU"
+    ],
+    "strength": "400iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+4001U)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 153.8,
+    "listPrice": 170.89,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+4001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:59.946Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "22427b16da5f8cc231019e93029332e2cc10d8dc7552e1de3b76fddc1e50c497",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/detail.webp",
+        "checksumSha256": "94e4eaf5bc7a16489c809e907e1fb98c5db6d93b2204ede72f9d865743475b14"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/thumbnail.webp",
+        "checksumSha256": "deb4c3635615717ca1d22aca7c5e3a8b939acc6fe4703d3105da39ca52ba5dcb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "coralcal-dx-tablet-600mg-400iu.png",
+        "checksumSha256": "03b2a36558f263b09d6ffccd55c4f23aad5dbb71bd3b40ef12955a6b7256c397",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\coralcal-dx-tablet-600mg-400iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4628/coralcal-dx-tablet-600mg-400iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:59.946Z",
+    "lastUpdatedAt": "2026-10-28T08:01:59.946Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:59.946Z"
+  }
+}

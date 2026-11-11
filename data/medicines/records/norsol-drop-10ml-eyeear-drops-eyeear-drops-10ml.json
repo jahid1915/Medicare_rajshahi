@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml_8b5ffef8",
+  "slug": "norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml",
+  "identity": {
+    "brandName": "Norsol Drop 10ml Eye/Ear Drops",
+    "genericName": "Sodium Chloride 0.9%",
+    "activeIngredients": [
+      "Sodium Chloride 0.9%"
+    ],
+    "strength": "10ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "sal Decongestants & Other Nasal Preparations > Norsol Drop 10ml",
+    "manufacturer": "OSL Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.9,
+    "listPrice": 1,
+    "discountPercent": 10,
+    "priceUnit": "sal Decongestants & Other Nasal Preparations > Norsol Drop 10ml",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:58.500Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "47259c067733cafa794113568e9e0c8b591993c11944433ee4fbd1d0eb957b6b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/detail.webp",
+        "checksumSha256": "a997003330dc6248469f659c794f0cc1fa00fe23f76434c3cbf591e9eb3c11ce"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/thumbnail.webp",
+        "checksumSha256": "ddee024c3e978079a764e6f1aadda25b5ecd21f1e1bffc782394e0798c92ccde"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "norsol-drop-10ml-solution-0-90.png",
+        "checksumSha256": "8b5ffef8b3f3fedfb2034ad3dcd0d0bfe5dcf55d60c63be31428bf0b78c0084e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\norsol-drop-10ml-solution-0-90.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/44165/norsol-drop-10ml-solution-0-90"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:58.500Z",
+    "lastUpdatedAt": "2026-10-28T07:57:58.500Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:58.500Z"
+  }
+}

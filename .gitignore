@@ -3,7 +3,7 @@ node_modules/
 frontend/node_modules/
 backend/node_modules/
 
-# Environment files — NEVER commit these
+# Environment secrets — NEVER commit these
 .env
 *.env
 .env.*
@@ -11,25 +11,55 @@ frontend/.env
 frontend/.env.local
 backend/.env
 
-# Build output
-dist/
-frontend/dist/
-build/
+# Explicitly allow safe templates only
+!.env.example
+!backend/.env.example
+!backend/.env.admin.example
+!frontend/.env.example
 
-# Logs
-*.log
-npm-debug.log*
+# Local sensitive notes & credential documentation — NEVER commit to GitHub
+/passwords.md
+passwords.md
+/SECURITY_NOTES.local.md
+SECURITY_NOTES.local.md
+*passwords*.md
+*secret*.md
+*credentials*.md
 
-# IDE
-.vscode/
-.idea/
+# Private credentials, certificates, and keys
+*.pem
+*.key
+*.p12
+*.pfx
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Audit & temporary reports
+# Generated credential exports and database dumps
+credential-export*
+database-dump*
+account-inventory-export*
+niramoy-account-inventory-*.csv
 *.report.json
 *.report.csv
 medicbd_import_report.*
 mongodb-audit-report.*
+
+# Build output
+dist/
+frontend/dist/
+build/
+*.traineddata
+
+# Test outputs
+!backend/.env.portal.example
+frontend/test-results/
+frontend/playwright-report/
+
+# Logs
+.npm-cache/
+*.log
+npm-debug.log*
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

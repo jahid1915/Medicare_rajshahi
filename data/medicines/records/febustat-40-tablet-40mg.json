@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_febustat-40-tablet-40mg_b6ea1e8e",
+  "slug": "febustat-40-tablet-40mg",
+  "identity": {
+    "brandName": "Febustat 40",
+    "genericName": "Febuxostat",
+    "activeIngredients": [
+      "Febuxostat"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:03.551Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "23971ebb2a436ed89a36a9eba74e3d80bfdbe54ccf87335d76ff16d270ff984b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/detail.webp",
+        "checksumSha256": "34bac53a0b540bf9d088a008ba1910720fa7cc8e882bd378ccf24a55585de808"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/thumbnail.webp",
+        "checksumSha256": "03ab40c4236a0e14824e2aa3562567cb0bdb54e6609ab0d9bcb8c77b6e32196c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "febustat-40-tablet-40mg.png",
+        "checksumSha256": "b6ea1e8e1e3d159cc63a65f1b91f7ff4303af0c7df56f7e2863244baf5bfc12b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\febustat-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7348/febustat-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:03.551Z",
+    "lastUpdatedAt": "2026-10-28T07:59:03.551Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:03.551Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_iracet-500-tablet-500mg_a2adda15",
+  "slug": "iracet-500-tablet-500mg",
+  "identity": {
+    "brandName": "Iracet 500",
+    "genericName": "Levetiracetam",
+    "activeIngredients": [
+      "Levetiracetam"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:19.764Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "7f0f2b936115ad20c1f2acfbfd1f635fcd9a1983a8e03ba9ee6838d1f1a890c8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/detail.webp",
+        "checksumSha256": "6c2dfdcab6cac67073ce4b89d61d259e7b6ac0ae4b0902215c913d5b1ace4b9d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/thumbnail.webp",
+        "checksumSha256": "bf91ade48df5a1b2051700bff18322a13f3fb63f123bfea5314b3ad146a099fe"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "iracet-500-tablet-500mg.png",
+        "checksumSha256": "a2adda15e823f9a507cb0610dfef92b41872bb21590b7203241a038b8017d6a6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\iracet-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9632/iracet-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:19.764Z",
+    "lastUpdatedAt": "2026-10-28T08:00:19.764Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:19.764Z"
+  }
+}

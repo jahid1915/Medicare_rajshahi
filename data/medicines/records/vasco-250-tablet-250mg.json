@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_vasco-250-tablet-250mg_c62e8cbe",
+  "slug": "vasco-250-tablet-250mg",
+  "identity": {
+    "brandName": "Vasco 250",
+    "genericName": "Vitamin C (Ascorbic Acid)",
+    "activeIngredients": [
+      "Vitamin C (Ascorbic Acid)"
+    ],
+    "strength": "250mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(250mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(250mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:23.489Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "af993bf9d671ac06a9ccd21e0d3ac1c4692c4003e241034110b18274e0870f1d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/detail.webp",
+        "checksumSha256": "6a13961b075935f083c45cc0925e5800f122d9a67788a4c35a2bbced2c602ed8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/thumbnail.webp",
+        "checksumSha256": "1baa43a5c9cc26f8aafb47ee57f7be9949a0d813d7ebde7ff12930101c0b5ce8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "vasco-250-tablet-250mg.png",
+        "checksumSha256": "c62e8cbeb21f7c2d1ed4c7e73e38f15f50c74ef9512caafa9f8350e08579a588",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\vasco-250-tablet-250mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19691/vasco-250-tablet-250mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:23.489Z",
+    "lastUpdatedAt": "2026-10-28T08:02:23.489Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:23.489Z"
+  }
+}

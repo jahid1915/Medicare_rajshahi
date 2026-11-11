@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rabe-20-tablet-20mg_1d0ec98a",
+  "slug": "rabe-20-tablet-20mg",
+  "identity": {
+    "brandName": "Rabe 20",
+    "genericName": "Rabeprazole",
+    "activeIngredients": [
+      "Rabeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:04.437Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "d2efe3b17a33b88598778b627cdae990ee52fa0201d580047ed287c85d777ff5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/detail.webp",
+        "checksumSha256": "319efe7b2f34e952268997437ab6483fd824bba155ae944b6cff4300eb923b63"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/thumbnail.webp",
+        "checksumSha256": "e151a11ae2a174dfaaa66658c3fed7d9a81fc6b0b69328a44c71bdbfdc090307"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rabe-20-tablet-20mg.png",
+        "checksumSha256": "1d0ec98a08ee3e5f84e917704886fb84f5391260cbe27cdfa46841885118524c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\rabe-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15822/rabe-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:04.437Z",
+    "lastUpdatedAt": "2026-10-28T08:03:04.437Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:04.437Z"
+  }
+}

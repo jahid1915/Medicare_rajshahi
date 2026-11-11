@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_defaz-ci-capsule-capsule_e0b2dcb0",
+  "slug": "defaz-ci-capsule-capsule",
+  "identity": {
+    "brandName": "Defaz CI Capsule",
+    "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+    "activeIngredients": [
+      "Carbonyl Iron",
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (1 Strip)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:15.457Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "1e9b1a1dc8a5f1b53287f1db595270ee0c95caa0809dea49c6961594050023b1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/detail.webp",
+        "checksumSha256": "7a354543a41b9bd56f6792603b91953591971e855022e19acd5aad6264bc0319"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/thumbnail.webp",
+        "checksumSha256": "f6b423bef2e8ef372c6f2a36b30d517b386c637a84f1553d783d23ec2e298d26"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "defaz-ci-capsule.png",
+        "checksumSha256": "e0b2dcb0e2e85ead28cafb7e7ac54a81a1f893e9f64651154584bf5350e46d84",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\defaz-ci-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5428/defaz-ci-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:15.457Z",
+    "lastUpdatedAt": "2026-10-28T07:56:15.457Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:15.457Z"
+  }
+}

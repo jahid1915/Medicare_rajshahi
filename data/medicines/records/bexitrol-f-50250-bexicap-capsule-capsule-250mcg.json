@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bexitrol-f-50250-bexicap-capsule-capsule-250mcg_57da52ff",
+  "slug": "bexitrol-f-50250-bexicap-capsule-capsule-250mcg",
+  "identity": {
+    "brandName": "Bexitrol F 50/250 Bexicap Capsule",
+    "genericName": "Salmeterol + Fluticasone",
+    "activeIngredients": [
+      "Salmeterol",
+      "Fluticasone"
+    ],
+    "strength": "250mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(50meg+250meg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(50meg+250meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:47.537Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "7447ab451a84045128cd70a974b189f539f4146a8b632295ca80550cbe695ccc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/detail.webp",
+        "checksumSha256": "31927b7715fc123de972fc94f488c047d69029619dc9781fa60a012141b182ba"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/thumbnail.webp",
+        "checksumSha256": "34fe15d465ecc45d8cedec54c3a9e5dbe1e1a6e40488d1b01756c57b4f9dba6f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bexitrol-f-50-250-bexicap-capsule-50mcg-250mcg.png",
+        "checksumSha256": "57da52ffaa4c64a034cf08d54f0b48f04b53d5bc6ac6fa8fbfe8eb4b0bec37fa",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\bexitrol-f-50-250-bexicap-capsule-50mcg-250mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2555/bexitrol-f-50-250-bexicap-capsule-50mcg-250mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:47.537Z",
+    "lastUpdatedAt": "2026-10-28T08:03:47.537Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:47.537Z"
+  }
+}

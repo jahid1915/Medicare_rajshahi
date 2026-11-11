@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lijenta-m-500-tablet-25mg500mg_b7f6c10d",
+  "slug": "lijenta-m-500-tablet-25mg500mg",
+  "identity": {
+    "brandName": "Lijenta-M 500",
+    "genericName": "Linagliptin + Metformin Hydrochloride",
+    "activeIngredients": [
+      "Linagliptin",
+      "Metformin Hydrochloride"
+    ],
+    "strength": "2/5mg/500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg+500mg)",
+    "manufacturer": "NIPRO JMI Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg+500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:22.116Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "51697038151cc39fbd3f563f6e5e6b3eb56a4e3ea3bdef14f7b2df3ed95b2fb2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/detail.webp",
+        "checksumSha256": "7d0a39371fc54fa676366a4f98b281a9ecdc691d4c9ceb4de9132fcf67da1c06"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/thumbnail.webp",
+        "checksumSha256": "ae46fe9aa04607c9adf94b1ca5506de2bf6bb605f2c615ca40b3eb4418ac4925"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/lijenta-m-500-tablet-25mg500mg/51697038151c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lijenta-m-500-tablet-2-5mg-500mg.png",
+        "checksumSha256": "b7f6c10d2edd5b8144e83c1288cde1b3ea7fd15625359c68ce3b700c9dae43f3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\lijenta-m-500-tablet-2-5mg-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10514/lijenta-m-500-tablet-2-5mg-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:22.116Z",
+    "lastUpdatedAt": "2026-10-28T08:00:22.116Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:22.116Z"
+  }
+}

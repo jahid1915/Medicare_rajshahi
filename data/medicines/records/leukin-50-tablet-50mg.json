@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_leukin-50-tablet-50mg_aaf21ed6",
+  "slug": "leukin-50-tablet-50mg",
+  "identity": {
+    "brandName": "Leukin 50",
+    "genericName": "Mercaptopurine",
+    "activeIngredients": [
+      "Mercaptopurine"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5185.84,
+    "listPrice": 5762.04,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:36.836Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "a709deada6dbcb07a1b5014708bd470d387bb4a989cf2b03e024144b205e6b22",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/detail.webp",
+        "checksumSha256": "4a3079de09bae01b477c76198d3bd7a10d09215e983f09f1e6bf28e1f6ccbb15"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/thumbnail.webp",
+        "checksumSha256": "81f234910079c7571dc306a2d56b8cf3555d1359b40f4c85ea90656be1c13ae9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "leukin-50-tablet-50mg.png",
+        "checksumSha256": "aaf21ed635c68ff017c20ed672e18a355a98eb302d9570b78b0df45a98d648d3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\leukin-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10356/leukin-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:36.836Z",
+    "lastUpdatedAt": "2026-10-28T07:58:36.836Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:36.836Z"
+  }
+}

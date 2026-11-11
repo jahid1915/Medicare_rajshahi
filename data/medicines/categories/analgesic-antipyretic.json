@@ -1,0 +1,220 @@
+{
+  "name": "Analgesic Antipyretic",
+  "slug": "analgesic-antipyretic",
+  "folder": "11_analgesic_antipyretic",
+  "processedCount": 30,
+  "insertedCount": 1,
+  "updatedCount": 29,
+  "records": [
+    {
+      "slug": "ace-125-suppository-suppository-125mg",
+      "brandName": "Ace 125 Suppository",
+      "genericName": "Paracetamol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ace-500-suppository-suppository-500mg",
+      "brandName": "Ace 500 Suppository",
+      "genericName": "Paracetamol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ace-500-tablet-500mg",
+      "brandName": "Ace 500",
+      "genericName": "Paracetamol",
+      "price": 510.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ace-mango-flavour-100ml-syrup-syrup-100ml",
+      "brandName": "Ace (Mango Flavour) 100ml Syrup",
+      "genericName": "Paracetamol",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ace-orange-flavour-100ml-syrup-syrup-100ml",
+      "brandName": "Ace (Orange Flavour) 100ml Syrup",
+      "genericName": "Paracetamol",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ace-raspberry-60ml-syrup-syrup-60ml",
+      "brandName": "Ace Raspberry 60ml Syrup",
+      "genericName": "Paracetamol",
+      "price": 31.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "anadol-plus-tablet-375mg",
+      "brandName": "Anadol Plus",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 72.27,
+      "imageVerified": true
+    },
+    {
+      "slug": "caripran-15-capsule-capsule-15mg",
+      "brandName": "Caripran 1.5 Capsule",
+      "genericName": "Cariprazine",
+      "price": 570.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "caripran-3-capsule-capsule-3mg",
+      "brandName": "Caripran 3 Capsule",
+      "genericName": "Cariprazine",
+      "price": 5118.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
+      "brandName": "Fast Paediatric Drops Pediatric Drops Eye/Ear Drops",
+      "genericName": "Paracetamol",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "fastdol-tablet-375mg",
+      "brandName": "Fastdol",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fevedol-tablet-375mg",
+      "brandName": "Fevedol",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "napa-125-suppository-suppository-125mg",
+      "brandName": "Napa 125 Suppository",
+      "genericName": "Paracetamol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "napa-250-suppository-suppository-250mg",
+      "brandName": "Napa 250 Suppository",
+      "genericName": "Paracetamol",
+      "price": 22.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "napa-iv-infusion-iv-infusion-10mgml",
+      "brandName": "Napa IV Infusion",
+      "genericName": "Paracetamol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "napa-one-tablet-1000mg",
+      "brandName": "Napa One",
+      "genericName": "Paracetamol",
+      "price": 20.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
+      "brandName": "Napa Paediatric Drops Pediatric Drops Eye/Ear Drops",
+      "genericName": "Paracetamol",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "napa-rapid-tablet-500mg",
+      "brandName": "Napa Rapid",
+      "genericName": "Paracetamol",
+      "price": 11.7,
+      "imageVerified": true
+    },
+    {
+      "slug": "napadol-tablet-375mg",
+      "brandName": "Napadol",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 586.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "pangesic-tablet-375mg",
+      "brandName": "Pangesic",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 543.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "paracetamol-500-tablet-500mg",
+      "brandName": "Paracetamol 500",
+      "genericName": "Paracetamol",
+      "price": 510.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "renova-500-tablet-500mg",
+      "brandName": "Renova 500",
+      "genericName": "Paracetamol",
+      "price": 510.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "renova-60ml-syrup-syrup-60ml",
+      "brandName": "Renova 60ml Syrup",
+      "genericName": "Paracetamol",
+      "price": 531.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "resadol-tablet-375mg",
+      "brandName": "Resadol",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "reset-500-tablet-500mg",
+      "brandName": "Reset 500",
+      "genericName": "Paracetamol",
+      "price": 510.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tamen-500-tablet-500mg",
+      "brandName": "Tamen 500",
+      "genericName": "Paracetamol",
+      "price": 510.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "utracet-tablet-375mg",
+      "brandName": "Utracet",
+      "genericName": "Paracetamol + Tramadol Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xcel-500-tablet-500mg",
+      "brandName": "Xcel 500",
+      "genericName": "Paracetamol",
+      "price": 510.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
+      "brandName": "Xpa Paediatric Drops Pediatric Drops Eye/Ear Drops",
+      "genericName": "Paracetamol",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "xpa-syrup-syrup-120mg5ml",
+      "brandName": "Xpa Syrup",
+      "genericName": "Paracetamol",
+      "price": 31.5,
+      "imageVerified": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_citofer-210-tablet-210mg_70b75d93",
+  "slug": "citofer-210-tablet-210mg",
+  "identity": {
+    "brandName": "Citofer 210",
+    "genericName": "Ferric Citrate",
+    "activeIngredients": [
+      "Ferric Citrate"
+    ],
+    "strength": "210mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "eer 21 tablet-(210mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5180.96,
+    "listPrice": 5756.62,
+    "discountPercent": 10,
+    "priceUnit": "eer 21 tablet-(210mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:12.204Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "57c815d9215fb08682866c28a98e0a73114fcd811bd200318968f94f058f7e5b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/detail.webp",
+        "checksumSha256": "86b9f568c68160dbfb063829328ba19bbbb081200451261b56e8abd3e92af622"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/thumbnail.webp",
+        "checksumSha256": "1bfe8e00323d753acbf06c927de6b654e7cdd029a2da676a97b7b5160a566b61"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "citofer-210-tablet-210mg.png",
+        "checksumSha256": "70b75d930c2d99e081cd5cdc583c0de38c770c625daf73f6e9ec2a207961007e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\citofer-210-tablet-210mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32945/citofer-210-tablet-210mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:12.204Z",
+    "lastUpdatedAt": "2026-10-28T07:56:12.204Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:12.204Z"
+  }
+}

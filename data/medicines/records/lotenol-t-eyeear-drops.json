@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lotenol-t-eyeear-drops_d5ab4c91",
+  "slug": "lotenol-t-eyeear-drops",
+  "identity": {
+    "brandName": "Lotenol T",
+    "genericName": "Loteprednol Etabonate 0.5% + Tobramycin 0.3% Eye prep",
+    "activeIngredients": [
+      "Loteprednol Etabonate 0.5%",
+      "Tobramycin 0.3% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.5%+0.3%)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5180.68,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(0.5%+0.3%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:42.941Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "3b3f57b88e579c5258f41ccfc4b513e49c32bc24854bade20754c40245ae8a6d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/detail.webp",
+        "checksumSha256": "106f97f16c8e842be0a7a8f696c8e0d08a4601f9f9d18666d939bc95673fa9ab"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/thumbnail.webp",
+        "checksumSha256": "b600d78da6c13e814dbfd38fea018af87712201a7ff8a192df3fb416a00c48a7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [
+      ", and most anaerobic bacteria.",
+      "caution",
+      "tory of herpes simplex infections May exacerbate infections by nonsusceptible organisms Monitor IOP if used >10",
+      "sacterial keratitis reported from inadvertent contamination of multiple dose ophthalmic solution Immunosuppression",
+      "ulting from prolonged use of steroid use may result in secondary bacterial and fungal infections; steroids may also",
+      "sk symptoms of infections and enhance existing ocular infections Ocular hypertension andor glaucoma reported",
+      "h prolonged corticosteroid use Discontinue use if sensitivity reaction to tobramycin develops Corticosteroid use",
+      "lowing cataract surgery may delay healing Lactation: Excretion in milk unknown; use caution",
+      "te Effect",
+      "longed use may increase: IOP, which may be associated with possible development of glaucoma and infrequent"
+    ],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "include discomfort and irritation at the application site. If these side effects persist for E",
+      "onger duration, inform your doctor. In case by accident, this medicine goes into your ears, nose or mouth, By",
+      "mediately rinse it with water. Inform your doctor if you are pregnant or breastfeeding or are allergic to this medicine",
+      "taking any other medication. It is advised not to drive or operate heavy machinery after use of this medicine as it []",
+      "y cause blurring of vision and may affect your ability to drive. 2h gy",
+      "es of Lotenol T ER)",
+      "dion with i . =",
+      "2 infection with inflammation % sy",
+      "te effects of Lotenol T",
+      "= 0"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lotenol-t-eye-drop-0-5-0-3.png",
+        "checksumSha256": "d5ab4c91166702c28935daa20db68021c3e9dbfc4e610bb731f79465ff24447c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lotenol-t-eye-drop-0-5-0-3.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26334/lotenol-t-eye-drop-0-5-0-3"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:00:42.941Z",
+    "lastUpdatedAt": "2026-10-28T06:00:42.941Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:42.941Z"
+  }
+}

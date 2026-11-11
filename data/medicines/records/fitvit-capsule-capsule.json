@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fitvit-capsule-capsule_5190d43c",
+  "slug": "fitvit-capsule-capsule",
+  "identity": {
+    "brandName": "Fitvit Capsule",
+    "genericName": "Apple Vinegar + Garcinia cambogia + Ginger Root + Cayenne",
+    "activeIngredients": [
+      "Apple Vinegar",
+      "Garcinia cambogia",
+      "Ginger Root",
+      "Cayenne"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(300 mg+50 mg+50 mg+50 mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(300 mg+50 mg+50 mg+50 mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:42.338Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "cf6077fbaa6d3d419732b0db970032d20176c157154b84aaec2001062876eb90",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/detail.webp",
+        "checksumSha256": "f056697587d720ecc9d44cbb760cf8b4e9ab0e53ff6ccab3dc0b34195ec7d4a5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/thumbnail.webp",
+        "checksumSha256": "1119a8b57be925b9b42174b07c8b1c2f65b8eac661dde13b4d5d216950006584"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fitvit-capsule-300-mg-50-mg-50-mg-50-mg.png",
+        "checksumSha256": "5190d43cc7b961f7212999daf1ee174447c43d4fd8fac1f9a871b46cc0ada118",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\fitvit-capsule-300-mg-50-mg-50-mg-50-mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/48266/fitvit-capsule-300-mg-50-mg-50-mg-50-mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:42.338Z",
+    "lastUpdatedAt": "2026-10-28T07:55:42.338Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:42.338Z"
+  }
+}

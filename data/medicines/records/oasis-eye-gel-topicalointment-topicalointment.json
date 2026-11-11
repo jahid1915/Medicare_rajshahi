@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_oasis-eye-gel-topicalointment-topicalointment_311a6256",
+  "slug": "oasis-eye-gel-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Oasis Eye Gel Topical/Ointment",
+    "genericName": "Hypromellose 0.3 % Eye prep",
+    "activeIngredients": [
+      "Hypromellose 0.3 % Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": 0.33,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:20.177Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "f69c554ec1b80a04b22c3d60a8aec439f9a6a31ea8156d6904ae76bf6caa17c6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/detail.webp",
+        "checksumSha256": "bbb4afa551a7c58224d76e263487100d3a28f1e64968a595b7df3b2513b9f5f4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/thumbnail.webp",
+        "checksumSha256": "cb1957098294861f9d61825c1457e8fb6cfd33f724349eb9324d94238088aa80"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "oasis-eye-gel-eye-gel-0-30.png",
+        "checksumSha256": "311a62567e62fbeeccc747122d475b2a5c3fde8b66ec832e78e5e323845346da",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\oasis-eye-gel-eye-gel-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/72998/oasis-eye-gel-eye-gel-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:20.177Z",
+    "lastUpdatedAt": "2026-10-28T07:57:20.177Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:20.177Z"
+  }
+}

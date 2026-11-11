@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_maxpro-20-tablet-20mg_47f07655",
+  "slug": "maxpro-20-tablet-20mg",
+  "identity": {
+    "brandName": "Maxpro 20",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 88.62,
+    "listPrice": 98.47,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:11.868Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/original.webp",
+      "width": 480,
+      "height": 326,
+      "mimeType": "image/webp",
+      "checksumSha256": "996e2802d2e2d7e0da56bdbd8bc355f3f2236eeadb592b33df77961885349dda",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/detail.webp",
+        "checksumSha256": "0caedf53cb7b8876f79a2300c6bb16b1308e48216750dce6b7eca886b5e1d728"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/thumbnail.webp",
+        "checksumSha256": "990fce447f7bcdff2907c2fd9803b94b514acc741c7f276e4a338c55b38dc91f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "maxpro-20-tablet-20mg.png",
+        "checksumSha256": "47f0765500eefa84c1bebacc830f5995b29c531ee03815d995b5d50af14295ad",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\maxpro-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11270/maxpro-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:11.868Z",
+    "lastUpdatedAt": "2026-10-28T07:59:11.868Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:11.868Z"
+  }
+}

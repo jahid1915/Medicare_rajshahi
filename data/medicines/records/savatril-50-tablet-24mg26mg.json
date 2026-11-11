@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_savatril-50-tablet-24mg26mg_786ca6a2",
+  "slug": "savatril-50-tablet-24mg26mg",
+  "identity": {
+    "brandName": "Savatril 50",
+    "genericName": "Sacubitril + Valsartan",
+    "activeIngredients": [
+      "Sacubitril",
+      "Valsartan"
+    ],
+    "strength": "24mg/26mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(24mg+26mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(24mg+26mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:14.281Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "cfe8d3d5c56e84da1c61439bbbbbf2b7305c0ac93240330a619567771ac6d284",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/detail.webp",
+        "checksumSha256": "0fc760eadf5081aeaef9f191738d635b93fcacf0e1f61167b27f341702b9a4b5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/thumbnail.webp",
+        "checksumSha256": "c2b398f67c7be18cc22bc66c7b619728ca1fc9c0a422f120fbda34ea62706c44"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "savatril-50-tablet-24mg-26mg.png",
+        "checksumSha256": "786ca6a26cdaf3307e74fb5c069c514009476acfb9036c2bd9101dab2ff702d3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\savatril-50-tablet-24mg-26mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/44021/savatril-50-tablet-24mg-26mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:14.281Z",
+    "lastUpdatedAt": "2026-10-28T07:55:14.281Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:14.281Z"
+  }
+}

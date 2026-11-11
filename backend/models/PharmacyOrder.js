@@ -10,6 +10,7 @@ const orderItemSchema = new mongoose.Schema({
   generic_name: { type: String, default: "" },
   dosage_form: { type: String, default: "Tablet" },
   strength: { type: String, default: "" },
+  image_url: { type: String, default: null },
   quantity: { type: Number, required: true, min: 1 },
   unit_price: { type: Number, required: true, min: 0 },
   total_price: { type: Number, required: true, min: 0 }
@@ -34,6 +35,8 @@ const pharmacyOrderSchema = new mongoose.Schema({
     required: true,
     index: true
   },
+  request_key: { type: String },
+  pharmacy_name: { type: String, default: '' },
   pharmacy_id: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Pharmacy",
@@ -91,6 +94,7 @@ const pharmacyOrderSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 pharmacyOrderSchema.index({ pharmacy_id: 1, status: 1, createdAt: -1 });
+pharmacyOrderSchema.index({ patient_id: 1, request_key: 1 }, { unique: true, partialFilterExpression: { request_key: { $type: 'string' } } });
 pharmacyOrderSchema.index({ patient_id: 1, createdAt: -1 });
 
 module.exports = mongoose.model("PharmacyOrder", pharmacyOrderSchema);

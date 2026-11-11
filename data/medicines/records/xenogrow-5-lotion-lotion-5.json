@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xenogrow-5-lotion-lotion-5_01d43c3e",
+  "slug": "xenogrow-5-lotion-lotion-5",
+  "identity": {
+    "brandName": "Xenogrow 5% Lotion",
+    "genericName": "Minoxidil Topical",
+    "activeIngredients": [
+      "Minoxidil Topical"
+    ],
+    "strength": "5%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 542.94,
+    "listPrice": 603.27,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:17.993Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "864aec807599b053f9f885e21f6788b4284e684dc4dd1d7c89bdc3f0cd79f37d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/detail.webp",
+        "checksumSha256": "c0e812ed32ab37e19fd554c5045cdbf1d7f23f277e7845c85849c6fa53ddca30"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/thumbnail.webp",
+        "checksumSha256": "028ca3dda07ae487813dd3bda6001f6d4392474cc33c07d67bf0270a02a45b97"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xenogrow-5-scalp-lotion-5.png",
+        "checksumSha256": "01d43c3eebde5cf645374f2717c294231e97cb20bca1b66bd19c5193d286bddb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\xenogrow-5-scalp-lotion-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20415/xenogrow-5-scalp-lotion-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:17.993Z",
+    "lastUpdatedAt": "2026-10-28T08:01:17.993Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:17.993Z"
+  }
+}

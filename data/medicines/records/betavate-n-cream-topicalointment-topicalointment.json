@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_betavate-n-cream-topicalointment-topicalointment_b9415c0d",
+  "slug": "betavate-n-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Betavate-N Cream Topical/Ointment",
+    "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+    "activeIngredients": [
+      "Betamethasone 0.1%",
+      "Neomycin Sulphate 0.5% Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 519.8,
+    "listPrice": 577.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:42.202Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/original.webp",
+      "width": 480,
+      "height": 319,
+      "mimeType": "image/webp",
+      "checksumSha256": "4c3fcb2a4b24a498bf7a538520620c2d9c74fe5f5d0e866942d8a98c73be9919",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/detail.webp",
+        "checksumSha256": "e8d99de83bd9d0965cdd2f1d43eb73fad1ace1ba96e62de8dad8db998430c762"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/thumbnail.webp",
+        "checksumSha256": "8f03c52f4b907b98ae6bc1cba181d51c7ef35e17c04f618aa9e9e2df2a119611"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "betavate-n-cream-0-1-0-5.png",
+        "checksumSha256": "b9415c0da2097133ee5c89b0f9ce83fe5dba5b6b3263535c6afe03cb807f0236",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\betavate-n-cream-0-1-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/39887/betavate-n-cream-0-1-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:42.202Z",
+    "lastUpdatedAt": "2026-10-28T07:57:42.202Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:42.202Z"
+  }
+}

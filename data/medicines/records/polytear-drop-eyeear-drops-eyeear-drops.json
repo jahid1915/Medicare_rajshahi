@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_polytear-drop-eyeear-drops-eyeear-drops_d133766b",
+  "slug": "polytear-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "PolyTear Drop Eye/Ear Drops",
+    "genericName": "Polyethylene Glycol 400 0.4% + Propylene Glycol 0.3% Eye pr",
+    "activeIngredients": [
+      "Polyethylene Glycol 400 0.4%",
+      "Propylene Glycol 0.3% Eye pr"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(0.4%+0.3%)",
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "eye_drop-(0.4%+0.3%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:24.541Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "fbfe3162f88b4c3a76ba52a90d7aeb835eed67de195544a21f0f4463e144a063",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/detail.webp",
+        "checksumSha256": "dcb6bf203bacbbd7a4b8f6b6cdefeeda469144248f5de689882a860156c54d31"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/thumbnail.webp",
+        "checksumSha256": "7a30661cdc4aa08fa2d0bc70a4b6a73e826c793268a2c37a8cfe3f2874dc1a10"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "polytear-eye-drop-0-4-0-3.png",
+        "checksumSha256": "d133766bd8116c5fdc0f0214a4289aac9001a0acf92eb9337db402fda107a88f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\polytear-eye-drop-0-4-0-3.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66598/polytear-eye-drop-0-4-0-3"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:24.541Z",
+    "lastUpdatedAt": "2026-10-28T07:57:24.541Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:24.541Z"
+  }
+}

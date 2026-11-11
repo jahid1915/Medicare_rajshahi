@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_othera-20-tablet-20mg-medicine-medicine-20mg_dc8e50ef",
+  "slug": "othera-20-tablet-20mg-medicine-medicine-20mg",
+  "identity": {
+    "brandName": "othera 20 tablet 20mg Medicine",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "& Anti-Rheumatic > Osteoarthritis, Rheumatoid Arthritis, NSAIDs > Othera 20 Tablet",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 99.5,
+    "listPrice": 110.56,
+    "discountPercent": 10,
+    "priceUnit": "& Anti-Rheumatic > Osteoarthritis, Rheumatoid Arthritis, NSAIDs > Othera 20 Tablet",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:23.748Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "21223a9592338823afffd0c05032e57da8c0e1536c9e46e4f32b99342070a8c9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/detail.webp",
+        "checksumSha256": "bec31bc75a41944d2b274328345e8929f23f528ef52ab3bec3978f18164b5f38"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/thumbnail.webp",
+        "checksumSha256": "4b7097a544c8879c6bc2c2934afd08d9bd0c4717c2604f9b7f43373d30a722a4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "othera-20-tablet-20mg.png",
+        "checksumSha256": "dc8e50ef896a0c2ca01adc814e6560a523ed7939b31e6fd4c7ae893625eb2a19",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\othera-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31304/othera-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:23.748Z",
+    "lastUpdatedAt": "2026-10-28T07:59:23.748Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:23.748Z"
+  }
+}

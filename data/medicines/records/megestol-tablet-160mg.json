@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_megestol-tablet-160mg_90e98e79",
+  "slug": "megestol-tablet-160mg",
+  "identity": {
+    "brandName": "Megestol",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "160mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(160mg)",
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(160mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:42.061Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "9457f0b6742d4c08ce58da46beeb3d795edb055fccdf52987e5c6a1b8b130189",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/detail.webp",
+        "checksumSha256": "9c38a742cc07fdff6764363d0c37525fc201e9cafad99c1a6106858cbbbedd79"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/thumbnail.webp",
+        "checksumSha256": "c75ed085071b3de3c7ff46c50b0936ae2f886145413bcd279342eed69e9fbee6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "megestol-tablet-160mg.png",
+        "checksumSha256": "90e98e797192c8c96e7b1b9f7e8d68356cefc0597801c25dc7a84401e861597d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\megestol-tablet-160mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11439/megestol-tablet-160mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:42.061Z",
+    "lastUpdatedAt": "2026-10-28T07:58:42.061Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:42.061Z"
+  }
+}

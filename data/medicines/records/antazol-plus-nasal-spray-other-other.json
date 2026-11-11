@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_antazol-plus-nasal-spray-other-other_f65d75dc",
+  "slug": "antazol-plus-nasal-spray-other-other",
+  "identity": {
+    "brandName": "Antazol Plus Nasal Spray Other",
+    "genericName": "Sodium Cromoglycate + Xylometazoline Nasal Prep",
+    "activeIngredients": [
+      "Sodium Cromoglycate",
+      "Xylometazoline Nasal Prep"
+    ],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.03,
+    "listPrice": 0.03,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:57:36.850Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "e2d83b24729f529fa5d2e0ef5b92efada6339512358272fe6a604282b7e0772f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/detail.webp",
+        "checksumSha256": "317ff57976f5720e95f5b4c57f28143040f4bb9516b4eb40d9556a2ab58dc266"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/thumbnail.webp",
+        "checksumSha256": "0762c53125a39e0e19afa0e1aa6ef7fbccc89f3c9f7553c6884238ea4689f42d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "antazol-plus-nasal-spray-nasal-spray-2-6mg-0-0325mg-spray.png",
+        "checksumSha256": "f65d75dcc695af29787506a2ade1153c2227b49d21991f1579b35a4c90515821",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\antazol-plus-nasal-spray-nasal-spray-2-6mg-0-0325mg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1265/antazol-plus-nasal-spray-nasal-spray-2-6mg-0-0325mg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:36.850Z",
+    "lastUpdatedAt": "2026-10-28T07:57:36.850Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:36.850Z"
+  }
+}

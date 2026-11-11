@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dexalax-30-capsule-capsule-30mg_20e6c9a1",
+  "slug": "dexalax-30-capsule-capsule-30mg",
+  "identity": {
+    "brandName": "Dexalax 30 Capsule",
+    "genericName": "Dexlansoprazole",
+    "activeIngredients": [
+      "Dexlansoprazole"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(30mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:34.873Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "421f684f1c12ce5cc43da01203c381dfe2829ede85af30e56c7727c46a787d00",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/detail.webp",
+        "checksumSha256": "06ce6dde987c30df62b8dcb2cb3de6e6521e9fe28da7e6ffc5c6578ef2e31fd0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/thumbnail.webp",
+        "checksumSha256": "94a1023da44a3405250d8041fc662543bc7fb80626d1b8949ad06d3337ae2303"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dexalax-30-capsule-30mg.png",
+        "checksumSha256": "20e6c9a120bbc0079b6f1f12234980e3f3f8d8c0affdf61cc4fd532d20a6c434",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\dexalax-30-capsule-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23517/dexalax-30-capsule-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:34.873Z",
+    "lastUpdatedAt": "2026-10-28T08:02:34.873Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:34.873Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pevitin-15-cream-topicalointment-topicalointment_6d7170a9",
+  "slug": "pevitin-15-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Pevitin 15 Cream Topical/Ointment",
+    "genericName": "Econazole Nitrate 1% + Triamcinolone Acetonide 0.1 Topical",
+    "activeIngredients": [
+      "Econazole Nitrate 1%",
+      "Triamcinolone Acetonide 0.1 Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 63.34,
+    "listPrice": 70.38,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:08.702Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "2695043b2af3c57ff80b15e60efcc3f5a876da5b98a629793e5de4dfd036e6df",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/detail.webp",
+        "checksumSha256": "58aa189222719bfcd27ee2bf06520017ceb8f2dcb6fe68c78e0efd854127c519"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/thumbnail.webp",
+        "checksumSha256": "611698ac5e87b473141072e1fbc1255cefbd0e44d9b114a8b96452cfd62f9a30"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pevitin-15-cream-1-0-1.png",
+        "checksumSha256": "6d7170a9de6a4ae9e71836d171c1499f432057a7ec7d471778184ee3dc05c3be",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\pevitin-15-cream-1-0-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32569/pevitin-15-cream-1-0-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:08.702Z",
+    "lastUpdatedAt": "2026-10-28T08:01:08.702Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:08.702Z"
+  }
+}

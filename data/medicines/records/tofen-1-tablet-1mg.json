@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tofen-1-tablet-1mg_885a404a",
+  "slug": "tofen-1-tablet-1mg",
+  "identity": {
+    "brandName": "Tofen 1",
+    "genericName": "Ketotifen",
+    "activeIngredients": [
+      "Ketotifen"
+    ],
+    "strength": "1mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(1mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(1mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:12.188Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "012c6160c03fb5b6429149b54c9fd97b392fc860ac3a2c97477e2dc7da1fa24f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/detail.webp",
+        "checksumSha256": "a1d884c71604462eba37deb42f41552ca23c6d931f22a1c26dfc76dd2ca6b980"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/thumbnail.webp",
+        "checksumSha256": "7c1382133ac8993d953951e678492c4ab73af5a518e65da8cf244e11255ba4a9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/tofen-1-tablet-1mg/012c6160c03f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tofen-1-tablet-1mg.png",
+        "checksumSha256": "885a404ac6f9c2a6ffdf110e0e6fc947bf21198129e796e5ebda88fef9ac2bf5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\tofen-1-tablet-1mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18843/tofen-1-tablet-1mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:12.188Z",
+    "lastUpdatedAt": "2026-10-28T08:04:12.188Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:12.188Z"
+  }
+}

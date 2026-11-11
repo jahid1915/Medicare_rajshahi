@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_adovas-100ml-syrup-syrup-100ml_2cb0ca28",
+  "slug": "adovas-100ml-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "Adovas 100ml Syrup",
+    "genericName": "Vasakarista",
+    "activeIngredients": [
+      "Vasakarista"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Adovas 100ml Syrup",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Adovas 100ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:21.979Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "9c5955a797ca4b054f9b42b62c1cfe48239af4b8566b1c633e66f3c6aefae98b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/detail.webp",
+        "checksumSha256": "ebe5eb561ecfb5e878d7afc4807776be400870d0b7c0ee1bd1012c57a215a19b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/thumbnail.webp",
+        "checksumSha256": "1146fc59b06057667a03d1a2be596d7353f0f2b314100230000641295353b168"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/adovas-100ml-syrup-syrup-100ml/9c5955a797ca/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "adovas-100ml-syrup-100ml.png",
+        "checksumSha256": "2cb0ca283b2f27f89acd52c36a9d16ae510a71d307fa87a17537755471bc0b6a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\adovas-100ml-syrup-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27486/adovas-100ml-syrup-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:21.979Z",
+    "lastUpdatedAt": "2026-10-28T07:55:21.979Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:21.979Z"
+  }
+}

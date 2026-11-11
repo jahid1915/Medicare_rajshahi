@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nutrivit-c-250-tablet-250mg_d9d0dec8",
+  "slug": "nutrivit-c-250-tablet-250mg",
+  "identity": {
+    "brandName": "Nutrivit C 250",
+    "genericName": "Vitamin C (Ascorbic Acid)",
+    "activeIngredients": [
+      "Vitamin C (Ascorbic Acid)"
+    ],
+    "strength": "250mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(250mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(250mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:16.998Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "23ef53dc1ecea46fdcfd5486765ca2ed0aa0a059ec25c8555c3ea8121335487e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/detail.webp",
+        "checksumSha256": "74132688a37058a9519fca120a355ec322d09a0099ee8aa973603ca8d1f210fa"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/thumbnail.webp",
+        "checksumSha256": "0d42bb4adf307b4ba948cacae39aa41f022cacac22c6f8f34f7fc2825063741d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nutrivit-c-250-tablet-250mg.png",
+        "checksumSha256": "d9d0dec807bccb2a8b049a0c0146d0fdfca21c58198661b63975e713923e531b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\nutrivit-c-250-tablet-250mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13360/nutrivit-c-250-tablet-250mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:16.998Z",
+    "lastUpdatedAt": "2026-10-28T08:02:16.998Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:16.998Z"
+  }
+}

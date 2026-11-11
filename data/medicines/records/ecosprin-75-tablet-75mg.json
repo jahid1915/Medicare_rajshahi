@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ecosprin-75-tablet-75mg_052bd936",
+  "slug": "ecosprin-75-tablet-75mg",
+  "identity": {
+    "brandName": "Ecosprin 75",
+    "genericName": "Aspirin",
+    "activeIngredients": [
+      "Aspirin"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:47.815Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/original.webp",
+      "width": 480,
+      "height": 328,
+      "mimeType": "image/webp",
+      "checksumSha256": "2d5198e841a535bcea6a127603a4161dbc4557ab516c6b84b16c996b26382b1f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/detail.webp",
+        "checksumSha256": "8d46568cdf9208735b88cddac0582319ef333a0ba88dae1841741ed12599568a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/thumbnail.webp",
+        "checksumSha256": "3f30247b3d2595ccea2cbbeb4aa021fc2e5a71fa62aad11efe87fd66c57cc3d9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-75-tablet-75mg/2d5198e841a5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ecosprin-75-tablet-75mg.png",
+        "checksumSha256": "052bd936c16e73d36d59684809dd6a5f92fbf563f7c21326fe39394c5e76439a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\ecosprin-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6208/ecosprin-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:47.815Z",
+    "lastUpdatedAt": "2026-10-28T07:54:47.815Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:47.815Z"
+  }
+}

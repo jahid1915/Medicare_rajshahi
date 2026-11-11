@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flagyl-400-tablet-400mg_457733e6",
+  "slug": "flagyl-400-tablet-400mg",
+  "identity": {
+    "brandName": "Flagyl 400",
+    "genericName": "Metronidazole",
+    "activeIngredients": [
+      "Metronidazole"
+    ],
+    "strength": "400mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(400mg)",
+    "manufacturer": "synoviapharmapic. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 515.3,
+    "listPrice": 572.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(400mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:50.905Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/original.webp",
+      "width": 480,
+      "height": 349,
+      "mimeType": "image/webp",
+      "checksumSha256": "b09eee2bdaae42a26fcbaf2ab049e7556c190c3a347f6831090a3d5a351dac80",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/detail.webp",
+        "checksumSha256": "857b388abc8bfc74d9cbf69baa0f0f8d2fc4093d41129dd662937c05d8635a05"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/thumbnail.webp",
+        "checksumSha256": "044a30951b9d73ac97aae8792e345fbc681914b1171fc5e30e93ddd9f7977bb5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flagyl-400-tablet-400mg.png",
+        "checksumSha256": "457733e689fdd0b1b17fd3618d942520368c260fa561cdc038d155af65e70205",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\flagyl-400-tablet-400mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7737/flagyl-400-tablet-400mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:50.905Z",
+    "lastUpdatedAt": "2026-10-28T08:02:50.905Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:50.905Z"
+  }
+}

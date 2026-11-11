@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_endofree-tablet-25mg_5c9a6e76",
+  "slug": "endofree-tablet-25mg",
+  "identity": {
+    "brandName": "Endofree",
+    "genericName": "Letrozole",
+    "activeIngredients": [
+      "Letrozole"
+    ],
+    "strength": "2/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:21.757Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "54d9e153bf5234c9e26905f77af106d1f27b31c840876f94bfa8237e0e57bec2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/detail.webp",
+        "checksumSha256": "72897d6b6eaca314dd1618ea758422adf19f1dcb755c97ee269c754bcd4e5e66"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/thumbnail.webp",
+        "checksumSha256": "10f7780a3ff8598dae8d9f2cd9534b1e510e14778d19d4804b2574d9681f7354"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "endofree-tablet-2-5mg.png",
+        "checksumSha256": "5c9a6e7635bae150ab6a99a5465e32e4bc256ade72dba4fe2b75e7d7b85ba773",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\endofree-tablet-2-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6511/endofree-tablet-2-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:21.757Z",
+    "lastUpdatedAt": "2026-10-28T07:58:21.757Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:21.757Z"
+  }
+}

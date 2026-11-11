@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nervex-05-tablet-tablet-05mg_1e049373",
+  "slug": "nervex-05-tablet-tablet-05mg",
+  "identity": {
+    "brandName": "Nervex 0.5 Tablet",
+    "genericName": "Mecobalamin",
+    "activeIngredients": [
+      "Mecobalamin"
+    ],
+    "strength": "0/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "\\nemia > Megaloblastic Anemia > Nervex 0.5 Tablet",
+    "manufacturer": "Quod Orion Pharma Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 540.5,
+    "listPrice": 600.56,
+    "discountPercent": 10,
+    "priceUnit": "\\nemia > Megaloblastic Anemia > Nervex 0.5 Tablet",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:37.385Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "858580bc6ad1d3e6b3e7f208828d9a9d1b94fcb6fd77b872192c35a8b7ae0232",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/detail.webp",
+        "checksumSha256": "cffb282e11cf44b2d741b4d91177eb3a8db658ad37b78d69eebe7b1850b26a01"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/thumbnail.webp",
+        "checksumSha256": "cc3c3044b930629e8dc24c5d881eb71e710bd13e841a5f257802511de9897cec"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nervex-0-5-tablet-0-5mg.png",
+        "checksumSha256": "1e04937311c837d105cb67978a5203ffec51c405871e59a2e53a902b56ff6a7b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\nervex-0-5-tablet-0-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12824/nervex-0-5-tablet-0-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:37.385Z",
+    "lastUpdatedAt": "2026-10-28T07:56:37.385Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:37.385Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xyflo-10-tablet-10mg_7d0773cb",
+  "slug": "xyflo-10-tablet-10mg",
+  "identity": {
+    "brandName": "Xyflo 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:16.450Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "08a22021af6158927f32d43d77d0b168fe6fb24e621cd1817c53c92cc8317dea",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/detail.webp",
+        "checksumSha256": "1af4b6bd66a7b9daea73e20362ba7ef494f320903c0cb4f44505dcd2139d5437"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/thumbnail.webp",
+        "checksumSha256": "23487945e61cbd3791baafc670d2c263d551589ef4b53cd260b7e8b605d35a42"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xyflo-10-tablet-10mg.png",
+        "checksumSha256": "7d0773cb3c93e63c5d08ea719b7f1d2afbb0882647de5a2c48fd13c99e5215ab",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\xyflo-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20626/xyflo-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:16.450Z",
+    "lastUpdatedAt": "2026-10-28T08:04:16.450Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:16.450Z"
+  }
+}

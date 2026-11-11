@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_multivit-plus-tablet_7f8ea455",
+  "slug": "multivit-plus-tablet",
+  "identity": {
+    "brandName": "Multivit PLUS",
+    "genericName": "Multivitamins + Multiminerals",
+    "activeIngredients": [
+      "Multivitamins",
+      "Multiminerals"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "30 Tablets (1Box)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 567.5,
+    "listPrice": 630.56,
+    "discountPercent": 10,
+    "priceUnit": "30 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:36.224Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "c6c757ac50053d32f0e6aa2e383a47c68188f01324618af173e8a2dae7f28a96",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/detail.webp",
+        "checksumSha256": "679e6d57f5b4bedb8fec652c78a1cbd771e991d9c7f8b29beaad1ecd9ea810f9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/thumbnail.webp",
+        "checksumSha256": "a33b0a2e39d21aef8a7b07925e4719a08cd8f30e5b0be31be7aa1ee8f8a1de66"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "multivit-plus-tablet.png",
+        "checksumSha256": "7f8ea4555f70bcb8eca784396070171333249242bd04b7bd9a9e19baa1fe2b1a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\multivit-plus-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12275/multivit-plus-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:36.224Z",
+    "lastUpdatedAt": "2026-10-28T07:56:36.224Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:36.224Z"
+  }
+}

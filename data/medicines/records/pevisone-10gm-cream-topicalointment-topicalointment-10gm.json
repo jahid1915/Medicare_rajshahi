@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pevisone-10gm-cream-topicalointment-topicalointment-10gm_0d6f9762",
+  "slug": "pevisone-10gm-cream-topicalointment-topicalointment-10gm",
+  "identity": {
+    "brandName": "Pevisone 10gm Cream Topical/Ointment",
+    "genericName": "Econazole Nitrate 1% + Triamcinolone Acetonide 0.1 Topical",
+    "activeIngredients": [
+      "Econazole Nitrate 1%",
+      "Triamcinolone Acetonide 0.1 Topical"
+    ],
+    "strength": "10gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "synoviapharmapic. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:07.746Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "d4c4e4c1e181b39de01fae347814319dfb57a996abe4331b4f6bfec2e7e7733d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/detail.webp",
+        "checksumSha256": "4961cf9a1756f5901e5fde9ef297ae554e301e2d37d4084e8d59868b3c277666"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/thumbnail.webp",
+        "checksumSha256": "3442b75647e7f7eac77e2514b1fe0d4bc0dfd237c4a5e2760975f5cc951067c4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pevisone-10gm-cream-1-0-1.png",
+        "checksumSha256": "0d6f9762692a60f1ba28774ca0be1a22fab07edd9d333bc7902cb4d8f78905e8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\pevisone-10gm-cream-1-0-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14884/pevisone-10gm-cream-1-0-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:07.746Z",
+    "lastUpdatedAt": "2026-10-28T08:01:07.746Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:07.746Z"
+  }
+}

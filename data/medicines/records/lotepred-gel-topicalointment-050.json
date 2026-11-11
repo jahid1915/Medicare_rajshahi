@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lotepred-gel-topicalointment-050_098f42bb",
+  "slug": "lotepred-gel-topicalointment-050",
+  "identity": {
+    "brandName": "Lotepred Gel",
+    "genericName": "Loteprednol Etabonate 0.5% Eye prep",
+    "activeIngredients": [
+      "Loteprednol Etabonate 0.5% Eye prep"
+    ],
+    "strength": "0.50%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.5,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:47.660Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "b555f93155eb005392357a637f7398cfb97f84d74c05100b54e77258e9cbbd72",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/detail.webp",
+        "checksumSha256": "efd55cb36b066d82fe98fd2cbb875fb61f60de7de12efc9de6262b2c56a5af69"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/thumbnail.webp",
+        "checksumSha256": "89a4894cf63c1a3d315afbf0c4e8888247eacb3e3e15cd036b03ce28204e615e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-050/b555f93155eb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "such as mood changes or stomach problems can happen when you start taking Lotepred Gel. Inform",
+      "your doctor if this bothers you.",
+      "Do not stop taking Lotepred Gel suddenly without talking to your doctor first as it may worsen your symptoms.",
+      "] Brief Description",
+      "lication",
+      "ergic conjunctivitis, Ocular inflammation",
+      "ult Dose",
+      "hthalmic Steroid-Responsive Inflammatory Conditions Indicated for the treatment of steroid-responsive",
+      "lammatory conditions of the palpebral and bulbar conjunctiva, cornea, and anterior segment of the globe (eg,",
+      "2rgic conjunctivitis, acne rosacea, superficial punctate keratitis, herpes zoster keratitis, iitis, cyclitis, selected"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lotepred-gel-0-50.png",
+        "checksumSha256": "098f42bb88b099b2d3411028496fb77c0c14c8d360a11587e73c7e133b3cc769",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lotepred-gel-0-50.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10936/lotepred-gel-0-50"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:00:47.661Z",
+    "lastUpdatedAt": "2026-10-28T06:00:47.661Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:47.661Z"
+  }
+}

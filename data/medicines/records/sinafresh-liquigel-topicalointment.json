@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sinafresh-liquigel-topicalointment_4ca710e1",
+  "slug": "sinafresh-liquigel-topicalointment",
+  "identity": {
+    "brandName": "SinaFresh Liquigel",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": "110ml drop",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "110ml drop",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:47.044Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "73bde7f75f4249e7a0773df60c2ad4119589ce99cda4b723fba52f3772e39af7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/detail.webp",
+        "checksumSha256": "8266725774a112cb34e7cff0c7ca93c388dd6750d48db694889f0bef216d5287"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/thumbnail.webp",
+        "checksumSha256": "8f75368a8038073ef69472d4fd7486545c36478fc2dd6f5a52ef1366b2c47a9c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-topicalointment/73bde7f75f42/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sinafresh-liquigel-ophthalmic-solution-10mg-ml.png",
+        "checksumSha256": "4ca710e1b24de152e007d2b35eb3733c090a751c1d6ecd31289d505d980b6bfd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\sinafresh-liquigel-ophthalmic-solution-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17548/sinafresh-liquigel-ophthalmic-solution-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:01:47.044Z",
+    "lastUpdatedAt": "2026-10-28T06:01:47.044Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:47.044Z"
+  }
+}

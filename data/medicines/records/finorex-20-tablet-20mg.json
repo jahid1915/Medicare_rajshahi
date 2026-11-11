@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_finorex-20-tablet-20mg_1ef7f304",
+  "slug": "finorex-20-tablet-20mg",
+  "identity": {
+    "brandName": "Finorex 20",
+    "genericName": "Finerenone",
+    "activeIngredients": [
+      "Finerenone"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "/ Tablet-(20mg)",
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "/ Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:26.377Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "7bb8831807aa7e5c3eae256fcba9d889bec5d0196b229b858c261bb6c70b66f0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/detail.webp",
+        "checksumSha256": "a89a85e4d03ed0e9239396555e76fbaa7b57e23581226bad6dcbf391892d7a32"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/thumbnail.webp",
+        "checksumSha256": "01c749d30feb65b33a8772ba576059c6a5bd4785577bc85de0fcbc17f6e2fffb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "finorex-20-tablet-20mg.png",
+        "checksumSha256": "1ef7f304395f1c8ae8019ba0601efbf5d3631c6ce5f9c8febc674c9cbb4dc3eb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\finorex-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/29801/finorex-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:26.377Z",
+    "lastUpdatedAt": "2026-10-28T07:58:26.377Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:26.377Z"
+  }
+}

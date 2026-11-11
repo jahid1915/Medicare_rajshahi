@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xfin-250-tablet-250mg_40c28208",
+  "slug": "xfin-250-tablet-250mg",
+  "identity": {
+    "brandName": "Xfin 250",
+    "genericName": "Terbinafine",
+    "activeIngredients": [
+      "Terbinafine"
+    ],
+    "strength": "250mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(250mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(250mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:18.632Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "8b19f0b570a0d2ed42815af028e67ed31b27309e0033ecb0f38306528c5fce57",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/detail.webp",
+        "checksumSha256": "7b0c21e37719d445cb3886698a28559f05e2440c74df6e9dfc746b2d7990460d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/thumbnail.webp",
+        "checksumSha256": "9f8571e3653597f55e196016dc845de2bc9d00b5a771207892931fee2acaca43"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/xfin-250-tablet-250mg/8b19f0b570a0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xfin-250-tablet-250mg.png",
+        "checksumSha256": "40c28208b2e510fc5b329f8c90b73d131fa4df29f91ad103cdc165b5c8ac32c3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\xfin-250-tablet-250mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/44755/xfin-250-tablet-250mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:18.632Z",
+    "lastUpdatedAt": "2026-10-28T08:01:18.632Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:18.632Z"
+  }
+}

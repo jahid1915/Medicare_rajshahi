@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_zolium-05-tablet-05mg_bc12bab9",
+  "slug": "zolium-05-tablet-05mg",
+  "identity": {
+    "brandName": "Zolium 0.5",
+    "genericName": "Alprazolam",
+    "activeIngredients": [
+      "Alprazolam"
+    ],
+    "strength": "0/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(0.5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 30.6,
+    "listPrice": 34,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(0.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:59.712Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "60cadce68b9f4c31e7349c9c0b53ccbd5e9cdb960303b9b6369ce9f0988eed8b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/detail.webp",
+        "checksumSha256": "7cbac3d7191d351f89b1822e5a6fbf8456c8c2aa7b7b6b3a40b4ad7368e9f072"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/thumbnail.webp",
+        "checksumSha256": "6a07d82121ebd95917a697bc04706cc56b31261a218b5b60b8e343ff9d4a2ea1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "zolium-0-5-tablet-0-5mg.png",
+        "checksumSha256": "bc12bab90c7a366da917c709dd4a2d71e9d3a02924a2c88f0ec7ff65f6909ab2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\zolium-0-5-tablet-0-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20985/zolium-0-5-tablet-0-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:59.712Z",
+    "lastUpdatedAt": "2026-10-28T07:59:59.712Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:59.712Z"
+  }
+}

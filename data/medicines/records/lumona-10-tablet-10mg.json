@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lumona-10-tablet-10mg_adcb5e40",
+  "slug": "lumona-10-tablet-10mg",
+  "identity": {
+    "brandName": "Lumona 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:51.640Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "6197d6e9a80b5ad67ab0231007f7e78a5a8701b9fe25ea813711e818b87bdda3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/detail.webp",
+        "checksumSha256": "8a49bd33b54c523dd747014d405c3864512b8eafc9a6ba7fbf883535dfb53d24"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/thumbnail.webp",
+        "checksumSha256": "5536dd5090c809b42d580d47242b9359696676d10c398f1174e00c3d538afa03"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lumona-10-tablet-10mg.png",
+        "checksumSha256": "adcb5e401b497f54cc863c1006a67a5da2c5449db3049e75b6ed01d3e0ae87f5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\lumona-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11028/lumona-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:51.640Z",
+    "lastUpdatedAt": "2026-10-28T08:03:51.640Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:51.640Z"
+  }
+}

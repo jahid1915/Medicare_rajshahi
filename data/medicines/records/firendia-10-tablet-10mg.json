@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_firendia-10-tablet-10mg_286bea2c",
+  "slug": "firendia-10-tablet-10mg",
+  "identity": {
+    "brandName": "Firendia 10",
+    "genericName": "Finerenone.",
+    "activeIngredients": [
+      "Finerenone."
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "fl Tablet-(10mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "fl Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:28.335Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "f7f1ec92ccfdd364181b63b02171dd678373182587e5068941fa0ee47a2ec06a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/detail.webp",
+        "checksumSha256": "3f8874aba529a45714699d3a87bca0f7aac14ef90cfed485bde6437fde049964"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/thumbnail.webp",
+        "checksumSha256": "0f5c497b47fbb806eff9fdec9c21458f83b721ab88d97b26b59158d93d7c385e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "firendia-10-tablet-10mg.png",
+        "checksumSha256": "286bea2ca80ea90bfb136e6e525666eeb8bc20fdbe7dd519b228fe287ea3d66b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\firendia-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/45164/firendia-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:28.335Z",
+    "lastUpdatedAt": "2026-10-28T07:58:28.335Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:28.335Z"
+  }
+}

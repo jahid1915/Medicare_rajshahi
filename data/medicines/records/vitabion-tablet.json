@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_vitabion-tablet_1e071183",
+  "slug": "vitabion-tablet",
+  "identity": {
+    "brandName": "Vitabion",
+    "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+    "activeIngredients": [
+      "Vitamin B1",
+      "Vitamin B6",
+      "Vitamin B12"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:24.727Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "c3cef25f45c9992901f49c46455bf9c642478d00ff28c45748d4390b44117815",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/detail.webp",
+        "checksumSha256": "90ac978db929475dc80369c0a72e2023dabcc46bdd725469cbb45ea3143587f2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/thumbnail.webp",
+        "checksumSha256": "bd12da6d73697717a9e410dd4719cc42897706fd50bfb55b67d927de2d6f196d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "vitabion-tablet.png",
+        "checksumSha256": "1e0711831db58432607076caa144ea2abf9de2a734d2837cd76d97681f6ab3d8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\vitabion-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20095/vitabion-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:24.727Z",
+    "lastUpdatedAt": "2026-10-28T08:02:24.727Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:24.727Z"
+  }
+}

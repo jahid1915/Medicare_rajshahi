@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_anestho-iv-1gm-injection-injection-1gm_e028f8a5",
+  "slug": "anestho-iv-1gm-injection-injection-1gm",
+  "identity": {
+    "brandName": "Anestho IV 1gm Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": "1gm",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 90.9,
+    "listPrice": 101,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:29.968Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "7262dd6a5bac83089c37e0fbc9e10136cd08779d6ccf65fe259fcd6690c40e6c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/detail.webp",
+        "checksumSha256": "b5c287cb936dc822ffb4db507894d2a820e125cf81e4050afebeb7cd84ab6320"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/thumbnail.webp",
+        "checksumSha256": "3f72776089b04b8b73a3e873bd6911cfca70b0b602ef0b0ef1e7f7ef788ce827"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "anestho-iv-1gm-injection-1gm.png",
+        "checksumSha256": "e028f8a567df9ab1680ee87f65116d4efdb13fa467ff840ec3db9d05400d547d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\anestho-iv-1gm-injection-1gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1138/anestho-iv-1gm-injection-1gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:29.968Z",
+    "lastUpdatedAt": "2026-10-28T08:05:29.968Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:29.968Z"
+  }
+}

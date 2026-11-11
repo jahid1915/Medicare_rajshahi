@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml_b6f6823e",
+  "slug": "flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml",
+  "identity": {
+    "brandName": "Flacol Pediatric Drop Pediatric Drops Eye/Ear Drops",
+    "genericName": "Simethicone",
+    "activeIngredients": [
+      "Simethicone"
+    ],
+    "strength": "67mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(67mg/m)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(67mg/m)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:50.025Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "f6c5d33d51a5902d586f84cffff2a70433209baa9882f891a469414f3d277253",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/detail.webp",
+        "checksumSha256": "28829ed8892049ed80ee30f368d067fa885f6d1d7fcfebb18fdb5cf5feb9ac56"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/thumbnail.webp",
+        "checksumSha256": "40b688f0080625cd99c7a5f5062689c18cca45095f95cb614b8e06066c606112"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flacol-pediatric-drop-pediatric-drops-67mg-ml.png",
+        "checksumSha256": "b6f6823e8c86401d60d77bc908e22607cfc84281aee56320537c9371a29fa427",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\flacol-pediatric-drop-pediatric-drops-67mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7730/flacol-pediatric-drop-pediatric-drops-67mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:50.025Z",
+    "lastUpdatedAt": "2026-10-28T08:02:50.025Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:50.025Z"
+  }
+}

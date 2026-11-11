@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tamiren-tablet-20mg_1d8bc275",
+  "slug": "tamiren-tablet-20mg",
+  "identity": {
+    "brandName": "Tamiren",
+    "genericName": "Tamoxifen",
+    "activeIngredients": [
+      "Tamoxifen"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:51.425Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "50d7d49ead96db68eb2467e5e3b990e4224f678275942e071d75eb888f9bfe8c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/detail.webp",
+        "checksumSha256": "3564ab79ec197fc4459b99db606ab1af84b3ec7cda633d3120e2ff82dbdfc30b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/thumbnail.webp",
+        "checksumSha256": "dc33a6b58339f2de38fdcea16aca2183c4bfc7cbfc61df14fe00fe6753332294"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tamiren-tablet-20mg.png",
+        "checksumSha256": "1d8bc275ccb8950c03af6470fdaa9dbbb89dd38c8b097f4095b5b4f1feace738",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\tamiren-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/62249/tamiren-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:51.425Z",
+    "lastUpdatedAt": "2026-10-28T07:58:51.425Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:51.425Z"
+  }
+}

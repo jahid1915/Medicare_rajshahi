@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aquafresh-pf-drop-eyeear-drops-eyeear-drops_d41fa247",
+  "slug": "aquafresh-pf-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Aquafresh PF Drop Eye/Ear Drops",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(1%)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "eye_drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:58.018Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "96b2769af4d7e7fea6d3e6800a75f58f0c228ac1a74e029dd3df095a40156b40",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/detail.webp",
+        "checksumSha256": "898cb6aa14110d3d01e2155e49a888c0ea8e352213085a166be80fe2f480de31"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/thumbnail.webp",
+        "checksumSha256": "2657f954845c7c603efc0f0a55bd7fa0e78d65a0303e557922a7de3fd0cf1773"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aquafresh-pf-eye-drop-1.png",
+        "checksumSha256": "d41fa247d8432add09e04a181944d3346e0ca7d433a8327f15cd1c3fe8f11976",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\aquafresh-pf-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66547/aquafresh-pf-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:58.018Z",
+    "lastUpdatedAt": "2026-10-28T07:56:58.018Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:58.018Z"
+  }
+}

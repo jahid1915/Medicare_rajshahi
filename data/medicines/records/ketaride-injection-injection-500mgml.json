@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ketaride-injection-injection-500mgml_fc07ebaa",
+  "slug": "ketaride-injection-injection-500mgml",
+  "identity": {
+    "brandName": "Ketaride Injection",
+    "genericName": "Ketamine",
+    "activeIngredients": [
+      "Ketamine"
+    ],
+    "strength": "500mg/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 103.5,
+    "listPrice": 115,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:43.662Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "4946df18ec88d6373b8108957e78f75ad32022c45e0b9da499bb4940197fcb4a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/detail.webp",
+        "checksumSha256": "17bff6ae8ff9818bdef0ca0bd27f0c5bf0160b4d73504e809ce0bb9695a5c2f7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/thumbnail.webp",
+        "checksumSha256": "931bab56c475e5f47ef4ed42422ce262a6a76422c621578bdfc24454ee49d15d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ketaride-injection-500mg-ml.png",
+        "checksumSha256": "fc07ebaa590761cf2c20ea2c701c00109ae8bc79abe3e523b9213e65ed66cb34",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\ketaride-injection-500mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22781/ketaride-injection-500mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:43.662Z",
+    "lastUpdatedAt": "2026-10-28T08:05:43.662Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:43.662Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_joinix-ts-tablet-600mg750mg_3eda866d",
+  "slug": "joinix-ts-tablet-600mg750mg",
+  "identity": {
+    "brandName": "Joinix TS",
+    "genericName": "Chondroitin + Glucosamine",
+    "activeIngredients": [
+      "Chondroitin",
+      "Glucosamine"
+    ],
+    "strength": "600mg/750mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+750mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+750mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:46.770Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "bda7450a6195e3f3eb1b849a5525d8f7d1b6cb125febc514eb2802bdf84ec9e1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/detail.webp",
+        "checksumSha256": "515c4d80e241a798dd8e5fd77d94fe5536984210b9162ccbe124062f3fe747ae"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/thumbnail.webp",
+        "checksumSha256": "1e7001f3df197902f9e6e2995074f9d45d6bf12f26cc27c9ba649ca477f7e857"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "joinix-ts-tablet-600mg-750mg.png",
+        "checksumSha256": "3eda866d10b7a70ada3233e5d22d556784f1b1dd1f6c55f8f8a29c9b2ebb665e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\joinix-ts-tablet-600mg-750mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9769/joinix-ts-tablet-600mg-750mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:46.770Z",
+    "lastUpdatedAt": "2026-10-28T08:04:46.770Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:46.770Z"
+  }
+}

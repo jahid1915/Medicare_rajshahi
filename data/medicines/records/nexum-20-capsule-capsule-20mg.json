@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nexum-20-capsule-capsule-20mg_4ef1db32",
+  "slug": "nexum-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Nexum 20 Capsule",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 563.18,
+    "listPrice": 625.76,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:20.837Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "89a219f2c09dc5d9de07065a3d7ac31dbd8c394bfa9e5242e07af367570114b0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/detail.webp",
+        "checksumSha256": "4028e090de37fb6207f615d54e6c0301305524ef04fcb78ca709979b7cc1d90d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/thumbnail.webp",
+        "checksumSha256": "2196878497c2976c038df5c704a7274aa9d1067a8f009213db17841f0b87bfe3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nexum-20-capsule-20mg.png",
+        "checksumSha256": "4ef1db329845c77d6cc2b148e39ea59cb923a0167cdea48c46e9e760abe4e718",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\nexum-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12927/nexum-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:20.837Z",
+    "lastUpdatedAt": "2026-10-28T07:59:20.837Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:20.837Z"
+  }
+}

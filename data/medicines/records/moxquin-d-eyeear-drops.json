@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_moxquin-d-eyeear-drops_428d88c7",
+  "slug": "moxquin-d-eyeear-drops",
+  "identity": {
+    "brandName": "Moxquin D",
+    "genericName": "Dexamethasone + Moxifloxacin eye prep",
+    "activeIngredients": [
+      "Dexamethasone",
+      "Moxifloxacin eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "1x 5m drop.",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5208.8,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "1x 5m drop.",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:01.008Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "1c4edc42a690514caa2cc4937c1a218cfa4bbb07b261bcc6709a6178ca324435",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/detail.webp",
+        "checksumSha256": "4d34aac11395370c8300b5ab0e7b4bb56709214092c310e558df8cdff17e381a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/thumbnail.webp",
+        "checksumSha256": "99ceef7b88da2aa57504a56951e3b538d8fdd7d8ecf984ab5736ec8c06166fa5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-eyeear-drops/1c4edc42a690/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "include discomfort and irritation at the application site. If this side effect persists for a longer =",
+      "ration, inform your doctor. In case by accident, this medicine goes into your ears, nose or mouth, immediately rinse 8 By",
+      "vith water. Inform your doctor if you are pregnant or breastfeeding or are allergic to this medicine or taking any",
+      "\\er medication. It is advised not to drive or operate heavy machinery after use of this medicine as it may cause [<]",
+      "ring of vision and may affect your ability to drive. By",
+      "es of Moxquin D Py",
+      "cterial infections 1 By",
+      "te effects of Moxquin D °",
+      "mmon |",
+      "cirrtation = By"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "moxquin-d-eye-drop.png",
+        "checksumSha256": "428d88c7ef20a8745b208e9a3749f12e0f11c7b1cebca06454789365c03b35ab",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\moxquin-d-eye-drop.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24516/moxquin-d-eye-drop"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:01:01.008Z",
+    "lastUpdatedAt": "2026-10-28T06:01:01.008Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:01.008Z"
+  }
+}

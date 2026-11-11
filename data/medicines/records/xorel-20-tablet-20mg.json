@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xorel-20-tablet-20mg_bfb64265",
+  "slug": "xorel-20-tablet-20mg",
+  "identity": {
+    "brandName": "Xorel 20",
+    "genericName": "Rabeprazole",
+    "activeIngredients": [
+      "Rabeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:10.150Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "123becf3e6f384861351d0bf66933503b6720d160b9b6b3fd82d0a810894521b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/detail.webp",
+        "checksumSha256": "10d429528b12c24989d82187329aa0afc09789d923ee84bd800720dd7bcf0c93"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/thumbnail.webp",
+        "checksumSha256": "9dd789020d744ded29c542044d850bef7dd8b64126ed93ee1edd72cc53a53aaf"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xorel-20-tablet-20mg.png",
+        "checksumSha256": "bfb642655869750b8606155215f5e1945faa78cbdcbdeb077f017a0b80b8ab0a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\xorel-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26706/xorel-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:10.150Z",
+    "lastUpdatedAt": "2026-10-28T08:03:10.150Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:10.150Z"
+  }
+}

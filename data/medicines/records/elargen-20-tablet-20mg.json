@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_elargen-20-tablet-20mg_19f6e0b8",
+  "slug": "elargen-20-tablet-20mg",
+  "identity": {
+    "brandName": "Elargen 20",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:28.694Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "fa107a74c2ca28c75983b63884a30256f53d891e9ef9d37b7e83c431e31e32f7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/detail.webp",
+        "checksumSha256": "1e1d462d4e1f73d4970836e4cbc340a6ad337b8cc69c34d6ffb536c069f3e553"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/thumbnail.webp",
+        "checksumSha256": "a2a4fb9155fd132759c3a8e665e146e15088fc68a485a2089cdf1e3c2d7c907c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "elargen-20-tablet-20mg.png",
+        "checksumSha256": "19f6e0b868e178ffa2e8e638b4a57e4c9127bde40043bff4fba293e468355405",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\elargen-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32882/elargen-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:28.694Z",
+    "lastUpdatedAt": "2026-10-28T08:03:28.694Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:28.694Z"
+  }
+}

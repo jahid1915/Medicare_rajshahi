@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_motigut-10-tablet-10mg_def94a28",
+  "slug": "motigut-10-tablet-10mg",
+  "identity": {
+    "brandName": "Motigut 10",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:57.554Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "541ba1670c6952d991a7d82228fafcc6f0080c57d7fb5112d593804f3acedd2a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/detail.webp",
+        "checksumSha256": "99fdf5eebdd3710a1715a84e71ea388cf1fe79796305f504652da0b69eda3859"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/thumbnail.webp",
+        "checksumSha256": "1caaf63fddb0d4a3871c794fd43204cf70dbb4903b994d8653b83882350c7ba5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "motigut-10-tablet-10mg.png",
+        "checksumSha256": "def94a28c53f111bd8889dffa1c82c14286720a63d3816186dfe909a195a7d52",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\motigut-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12114/motigut-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:57.554Z",
+    "lastUpdatedAt": "2026-10-28T08:02:57.554Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:57.554Z"
+  }
+}

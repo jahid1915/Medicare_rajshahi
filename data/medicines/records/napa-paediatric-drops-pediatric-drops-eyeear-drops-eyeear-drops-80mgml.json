@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml_fbe5b155",
+  "slug": "napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
+  "identity": {
+    "brandName": "Napa Paediatric Drops Pediatric Drops Eye/Ear Drops",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "80mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(80mg/mi)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(80mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:32.978Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "5620bfeec4fa49520a909179899c6599cb2cdb4be9d9a34ddf7ed9a0d6bde8e8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/detail.webp",
+        "checksumSha256": "1b9be14e256248c584eb2d1ff8f530ed0f1000a1941b86ab9862aaf7aba34618"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/thumbnail.webp",
+        "checksumSha256": "709ca641ad9e5bf53189835e6adb19e90969e6d10308a898f59fa6e77dda840d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "napa-paediatric-drops-pediatric-drops-80mg-ml.png",
+        "checksumSha256": "fbe5b155cf538cc0b697eb6ca81a0a964f26d69cc906e4a1ab132c01bafd18cb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\napa-paediatric-drops-pediatric-drops-80mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12464/napa-paediatric-drops-pediatric-drops-80mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:32.978Z",
+    "lastUpdatedAt": "2026-10-28T08:01:32.978Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:32.978Z"
+  }
+}

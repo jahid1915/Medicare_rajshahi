@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xylomet-01-drops-eyeear-drops-eyeear-drops-01_bdd16de6",
+  "slug": "xylomet-01-drops-eyeear-drops-eyeear-drops-01",
+  "identity": {
+    "brandName": "Xylomet 0.1% Drops Eye/Ear Drops",
+    "genericName": "Xylometazoline Hydrochloride 0.1% Nasal prep",
+    "activeIngredients": [
+      "Xylometazoline Hydrochloride 0.1% Nasal prep"
+    ],
+    "strength": "0.1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Drops-(010%)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Drops-(010%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:11.444Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "a18076e100203c84d554d52b88811ea4067c73aa446dc91d9fedf85ff55becb4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/detail.webp",
+        "checksumSha256": "217b2aef73de260612c5a3efe8a9cc48a642fb81e4f36d7ab449360ed9047da9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/thumbnail.webp",
+        "checksumSha256": "5b40f690080879baa5276aa6e4d10f0fc1c8c0ac5b0932d8f5c224eabf10018c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xylomet-0-1-drops-0-10.png",
+        "checksumSha256": "bdd16de6eca6ac6e142fdad9d69eee038fdf0a11e08a29ac08cea69932d93473",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\xylomet-0-1-drops-0-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23610/xylomet-0-1-drops-0-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:11.444Z",
+    "lastUpdatedAt": "2026-10-28T07:58:11.444Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:11.444Z"
+  }
+}

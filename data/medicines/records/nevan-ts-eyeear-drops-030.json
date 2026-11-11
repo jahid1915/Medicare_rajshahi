@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nevan-ts-eyeear-drops-030_58c4de89",
+  "slug": "nevan-ts-eyeear-drops-030",
+  "identity": {
+    "brandName": "Nevan TS",
+    "genericName": "Nepafenac Eye prep",
+    "activeIngredients": [
+      "Nepafenac Eye prep"
+    ],
+    "strength": "0.30%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.30%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(0.30%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:19.139Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/original.webp",
+      "width": 483,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "ddf9cea3e109dfc5e0a1464361d0ccfd5c4535cca6000e97566424c8929a7976",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/detail.webp",
+        "checksumSha256": "74fb0d9c035f74c338d8220e4929e5f8594652ae940608df1ce342929e1e2426"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/thumbnail.webp",
+        "checksumSha256": "df0110b7493d5c92b1702873abad12bbbd8e832c2396b611c0840e8bdc6c9294"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nevan-ts-eye-drop-0-30.png",
+        "checksumSha256": "58c4de89745b950cbd2e29d8498548df9003622c19a60ff66d999a9f06e7eb30",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\nevan-ts-eye-drop-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/51635/nevan-ts-eye-drop-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:01:19.139Z",
+    "lastUpdatedAt": "2026-10-28T06:01:19.139Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:19.139Z"
+  }
+}

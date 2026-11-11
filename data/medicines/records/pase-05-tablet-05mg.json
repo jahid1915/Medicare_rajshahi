@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pase-05-tablet-05mg_ab8049ea",
+  "slug": "pase-05-tablet-05mg",
+  "identity": {
+    "brandName": "Pase 0.5",
+    "genericName": "Clonazepam",
+    "activeIngredients": [
+      "Clonazepam"
+    ],
+    "strength": "0/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(0.5mg)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 87.75,
+    "listPrice": 97.5,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(0.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:46.017Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "f0fccf6971de1745b0d6fec4b8b80b387932c1c733c32bb12b656e5d3709fdf3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/detail.webp",
+        "checksumSha256": "510601cd49a50dcd03746da7235cf5e1abfb0f2257e29e32605bc39c3124fd72"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/thumbnail.webp",
+        "checksumSha256": "f21278155454c7295b8d5a204673c4dcee2269c7ce2e80b7b56a7e57dd236306"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pase-0-5-tablet-0-5mg.png",
+        "checksumSha256": "ab8049ea0eea0af37d7d6bc2aba95962bd04c87b7233d0b286403f35543acdea",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\pase-0-5-tablet-0-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14593/pase-0-5-tablet-0-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:46.017Z",
+    "lastUpdatedAt": "2026-10-28T07:59:46.017Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:46.017Z"
+  }
+}

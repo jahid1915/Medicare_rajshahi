@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cinkara-450ml-syrup-syrup-450ml_89ec639c",
+  "slug": "cinkara-450ml-syrup-syrup-450ml",
+  "identity": {
+    "brandName": "Cinkara 450ml Syrup",
+    "genericName": "Herbal Multivitamin",
+    "activeIngredients": [
+      "Herbal Multivitamin"
+    ],
+    "strength": "450ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "syrup-(as0mi)",
+    "manufacturer": "2) Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "syrup-(as0mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:31.542Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "85ae246ea27605b316458bf02b2f70b7cfa33977edceb4f21e6cf3b05b310edc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/detail.webp",
+        "checksumSha256": "7b46cff584dccf4fb3dac3ec1135e974c8cb7d97f4afdaf70c68ca2a6c0d061b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/thumbnail.webp",
+        "checksumSha256": "faef625e3fef9e51c4472526f370f409cd7f260758efc6f05672e97f12021287"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cinkara-450ml-syrup-450ml.png",
+        "checksumSha256": "89ec639c6cc31b889a7f7946ae18c3579a0440fbef888abe4c988a219d771e90",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\cinkara-450ml-syrup-450ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28325/cinkara-450ml-syrup-450ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:31.542Z",
+    "lastUpdatedAt": "2026-10-28T07:55:31.542Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:31.542Z"
+  }
+}

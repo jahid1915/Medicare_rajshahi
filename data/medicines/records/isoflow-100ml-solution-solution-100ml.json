@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_isoflow-100ml-solution-solution-100ml_5e8bc11a",
+  "slug": "isoflow-100ml-solution-solution-100ml",
+  "identity": {
+    "brandName": "Isoflow 100ml Solution",
+    "genericName": "Isoflurane",
+    "activeIngredients": [
+      "Isoflurane"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "1 100m Bottle",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 3090.6,
+    "listPrice": 3434,
+    "discountPercent": 10,
+    "priceUnit": "1 100m Bottle",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:05:41.289Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "9e02139639b1a035d2a8042e69a465a94e903035f187c43c66d18e896dc43246",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/detail.webp",
+        "checksumSha256": "ce50c3f7d36b6bd2726900f5e62ebb1bf17d6b995f578391b7808d7143a5c827"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/thumbnail.webp",
+        "checksumSha256": "1bf566a2058896c224fde05bf5d1fa3fc3e634826c84736b02972617859ed1f9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "isoflow-100ml-solution-100.png",
+        "checksumSha256": "5e8bc11a692baee4400a28e3c5a256ff87e3f44c8447743c0d69bdb960d90ef9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\isoflow-100ml-solution-100.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/91229/isoflow-100ml-solution-100"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:41.289Z",
+    "lastUpdatedAt": "2026-10-28T08:05:41.289Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:41.289Z"
+  }
+}

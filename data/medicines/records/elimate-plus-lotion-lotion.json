@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_elimate-plus-lotion-lotion_81a1c292",
+  "slug": "elimate-plus-lotion-lotion",
+  "identity": {
+    "brandName": "Elimate Plus Lotion",
+    "genericName": "Crotamiton + Permethrin",
+    "activeIngredients": [
+      "Crotamiton",
+      "Permethrin"
+    ],
+    "strength": null,
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:53.096Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "982da696fdfeaf4e06d7eaccdcdea7549afb7c9c2134846e179e56f2c6b3331b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/detail.webp",
+        "checksumSha256": "0e28ccb597d896db1792526cb2c2059c8440bb0f33c630bb34c8e54b88365c8d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/thumbnail.webp",
+        "checksumSha256": "11825225d228ac9a4b77ccb34739220471523b1d117dd5eda06e986614395afa"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "elimate-plus-lotion.png",
+        "checksumSha256": "81a1c292c3f2e691fc072fa7130fa25731f62868b034a6594839520b148f54c5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\elimate-plus-lotion.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25618/elimate-plus-lotion"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:53.096Z",
+    "lastUpdatedAt": "2026-10-28T08:00:53.096Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:53.096Z"
+  }
+}

@@ -4,6 +4,7 @@ import {
   BookOpen, Search, Tag, Clock, Calendar, UserCheck, AlertTriangle,
   ArrowRight, X, ChevronRight, Share2, Sparkles, Filter, CheckCircle2
 } from 'lucide-react';
+import { useLanguage } from '../../i18n';
 
 const CATEGORIES = [
   'All',
@@ -25,6 +26,27 @@ const CATEGORIES = [
   'Medicine Awareness',
   'Emergency Awareness'
 ];
+
+const CATEGORY_BN_MAP = {
+  'All': 'সকল বিষয়',
+  'Heart Health': 'হৃদরোগ ও কার্ডিয়াক',
+  'Diabetes': 'ডায়াবেটিস নিয়ন্ত্রণ',
+  'Preventive Healthcare': 'প্রতিরোধমূলক স্বাস্থ্য',
+  'Nutrition': 'পুষ্টি ও খাদ্যাভ্যাস',
+  'Mental Wellness': 'মানসিক সুস্থতা',
+  'Women\'s Health': 'নারী ও মাতৃস্বাস্থ্য',
+  'Child Health': 'শিশু স্বাস্থ্য',
+  'Elderly Care': 'প্রবীণ স্বাস্থ্যসেবা',
+  'Skin Care': 'ত্বক ও চর্মরোগ',
+  'Respiratory Health': 'শ্বাসতন্ত্রের যত্ন',
+  'Digestive Health': 'পরিপাকতন্ত্র ও গ্যাস্ট্রিক',
+  'Eye Care': 'চোখের যত্ন',
+  'Dental Health': 'দাঁতের স্বাস্থ্য',
+  'First Aid': 'প্রাথমিক চিকিৎসা',
+  'Sleep & Recovery': 'ঘুম ও বিশ্রাম',
+  'Medicine Awareness': 'ওষুধ সচেতনতা',
+  'Emergency Awareness': 'জরুরি স্বাস্থ্য প্রস্তুতি'
+};
 
 const HEALTH_ARTICLES = [
   {
@@ -535,6 +557,7 @@ Acute ischemic stroke occurs when blood flow to an area of the brain is obstruct
 
 
 export default function HealthTipsPage() {
+  const { t, isBangla, formatNumber } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeArticle, setActiveArticle] = useState(null);
@@ -568,13 +591,15 @@ export default function HealthTipsPage() {
             padding: '4px 12px', borderRadius: '99px',
             background: 'rgba(255,255,255,0.15)', fontSize: '0.8rem', fontWeight: 700, marginBottom: '16px'
           }}>
-            <BookOpen size={14} /> CLINICAL HEALTH RESOURCES
+            <BookOpen size={14} /> {isBangla ? 'ক্লিনিকাল স্বাস্থ্য নির্দেশিকা' : 'CLINICAL HEALTH RESOURCES'}
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, margin: '0 0 12px 0', letterSpacing: '-0.02em' }}>
-            Health Tips & Medical Resources
+            {isBangla ? 'স্বাস্থ্য পরামর্শ ও চিকিৎসা সচেতনতা' : 'Health Tips & Medical Resources'}
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)', maxWidth: '640px', margin: 0, lineHeight: 1.5 }}>
-            Evidence-based medical education, preventive health guidance, and regional health advisories reviewed by licensed physicians.
+            {isBangla
+              ? 'অভিজ্ঞ চিকিৎসকদের পর্যালোচিত প্রমাণভিত্তিক স্বাস্থ্য শিক্ষা, রোগ প্রতিরোধ পরামর্শ ও রাজশাহী অঞ্চলের স্বাস্থ্য নির্দেশনা।'
+              : 'Evidence-based medical education, preventive health guidance, and regional health advisories reviewed by licensed physicians.'}
           </p>
         </div>
       </section>
@@ -592,7 +617,7 @@ export default function HealthTipsPage() {
             <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted, #47615f)' }} />
             <input
               type="text"
-              placeholder="Search by symptom, condition, or author..."
+              placeholder={isBangla ? 'উপসর্গ, রোগ বা ডাক্তারের নাম দিয়ে খুঁজুন...' : 'Search by symptom, condition, or author...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -610,7 +635,7 @@ export default function HealthTipsPage() {
                 fontSize: '0.85rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px'
               }}
             >
-              <X size={14} /> Clear Search
+              <X size={14} /> {isBangla ? 'সার্চ মুছুন' : 'Clear Search'}
             </button>
           )}
         </div>
@@ -622,6 +647,7 @@ export default function HealthTipsPage() {
         }}>
           {CATEGORIES.map(cat => {
             const active = selectedCategory === cat;
+            const label = isBangla ? (CATEGORY_BN_MAP[cat] || cat) : cat;
             return (
               <button
                 key={cat}
@@ -639,7 +665,7 @@ export default function HealthTipsPage() {
                   transition: 'all 0.15s ease'
                 }}
               >
-                {cat}
+                {label}
               </button>
             );
           })}
@@ -663,7 +689,7 @@ export default function HealthTipsPage() {
               background: 'var(--color-primary-50, #f0faf9)', color: 'var(--color-primary, #0d7c6e)',
               fontSize: '0.78rem', fontWeight: 800, marginBottom: '14px', textTransform: 'uppercase'
             }}>
-              <Sparkles size={14} /> Featured Medical Guide
+              <Sparkles size={14} /> {isBangla ? 'বিশেষ স্বাস্থ্য নির্দেশিকা' : 'Featured Medical Guide'}
             </div>
             <h2 style={{ fontSize: '1.5rem', fontWeight: 900, margin: '0 0 12px 0', color: 'var(--color-text, #142422)' }}>
               {featuredArticle.title}
@@ -687,7 +713,7 @@ export default function HealthTipsPage() {
               className="btn btn-primary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px', fontWeight: 700 }}
             >
-              Read Full Article <ArrowRight size={16} />
+              {isBangla ? 'সম্পূর্ণ আর্টিকেলটি পড়ুন' : 'Read Full Article'} <ArrowRight size={16} />
             </button>
           </div>
         )}
@@ -695,25 +721,29 @@ export default function HealthTipsPage() {
         {/* Article Grid */}
         <div style={{ marginBottom: '20px' }}>
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, margin: '0 0 20px 0' }}>
-            {selectedCategory === 'All' ? 'Latest Health Articles' : `${selectedCategory} Articles`}
+            {selectedCategory === 'All'
+              ? (isBangla ? 'সর্বশেষ স্বাস্থ্য আর্টিকেল' : 'Latest Health Articles')
+              : (isBangla ? `${CATEGORY_BN_MAP[selectedCategory] || selectedCategory} বিষয়ক আর্টিকেল` : `${selectedCategory} Articles`)}
             <span style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--color-text-muted, #47615f)', marginLeft: '10px' }}>
-              ({filteredArticles.length} found)
+              ({formatNumber(filteredArticles.length)} {isBangla ? 'টি পাওয়া গেছে' : 'found'})
             </span>
           </h2>
 
           {filteredArticles.length === 0 ? (
             <div style={{ padding: '60px 20px', textAlign: 'center', background: 'var(--color-surface, #ffffff)', borderRadius: '16px', border: '1px solid var(--color-border, #e2eceb)' }}>
               <BookOpen size={40} style={{ color: 'var(--color-text-muted, #47615f)', margin: '0 auto 12px auto', opacity: 0.5 }} />
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 6px 0' }}>No matching articles</h3>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 6px 0' }}>
+                {isBangla ? 'কোনো আর্টিকেল পাওয়া যায়নি' : 'No matching articles'}
+              </h3>
               <p style={{ color: 'var(--color-text-muted, #47615f)', fontSize: '0.9rem', margin: '0 0 16px 0' }}>
-                Try adjusting your search terms or selecting another category.
+                {isBangla ? 'সার্চ পরিবর্তন করুন অথবা অন্য ক্যাটাগরি নির্বাচন করুন।' : 'Try adjusting your search terms or selecting another category.'}
               </p>
               <button
                 onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.85rem' }}
               >
-                Reset Filters
+                {isBangla ? 'ফিল্টার রিসেট করুন' : 'Reset Filters'}
               </button>
             </div>
           ) : (
@@ -755,7 +785,7 @@ export default function HealthTipsPage() {
                       background: 'var(--color-primary-50, #f0faf9)', color: 'var(--color-primary, #0d7c6e)',
                       fontSize: '0.75rem', fontWeight: 700, marginBottom: '12px'
                     }}>
-                      {article.category}
+                      {isBangla ? (CATEGORY_BN_MAP[article.category] || article.category) : article.category}
                     </div>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 10px 0', lineHeight: 1.35, color: 'var(--color-text, #142422)' }}>
                       {article.title}
@@ -794,10 +824,12 @@ export default function HealthTipsPage() {
           <AlertTriangle size={24} style={{ color: '#d97706', flexShrink: 0, marginTop: '2px' }} />
           <div>
             <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#92400e', margin: '0 0 6px 0' }}>
-              Medical Disclaimer for Health Tips
+              {isBangla ? 'স্বাস্থ্য পরামর্শের মেডিকেল ডিসক্লেইমার' : 'Medical Disclaimer for Health Tips'}
             </h4>
             <p style={{ margin: 0, fontSize: '0.88rem', color: '#92400e', lineHeight: 1.6 }}>
-              All health articles published on Niramoy are prepared for educational purposes and do not replace personalized clinical advice from a certified medical practitioner. Always consult a licensed doctor for symptom evaluation or prescription adjustments. In severe medical emergencies, immediately dial <strong>999</strong> or visit your nearest hospital emergency ward.
+              {isBangla
+                ? <>নিরাময়ে প্রকাশিত সকল স্বাস্থ্য সম্পর্কিত আর্টিকেল কেবল সাধারণ শিক্ষামূলক সচেতনতার জন্য এবং তা কোনোভাবেই চিকিৎসকের সরাসরি পরামর্শের বিকল্প নয়। যেকোনো ওষুধ সেবন বা রোগ নির্ণয়ে চিকিৎসকের পরামর্শ নিন। তীব্র স্বাস্থ্য সংকটে অবিলম্বে <strong>৯৯৯</strong> এ কল করুন অথবা নিকটস্থ হাসপাতালের জরুরি বিভাগে যান।</>
+                : <>All health articles published on Niramoy are prepared for educational purposes and do not replace personalized clinical advice from a certified medical practitioner. Always consult a licensed doctor for symptom evaluation or prescription adjustments. In severe medical emergencies, immediately dial <strong>999</strong> or visit your nearest hospital emergency ward.</>}
             </p>
           </div>
         </div>
@@ -838,7 +870,7 @@ export default function HealthTipsPage() {
                 background: 'var(--color-primary-50, #f0faf9)', color: 'var(--color-primary, #0d7c6e)',
                 fontSize: '0.78rem', fontWeight: 700
               }}>
-                {activeArticle.category}
+                {isBangla ? (CATEGORY_BN_MAP[activeArticle.category] || activeArticle.category) : activeArticle.category}
               </span>
               <button
                 onClick={() => setActiveArticle(null)}
@@ -877,7 +909,7 @@ export default function HealthTipsPage() {
                   marginBottom: '24px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', color: 'var(--color-primary, #0d7c6e)', fontWeight: 800, fontSize: '0.9rem' }}>
-                    <CheckCircle2 size={16} /> Key Clinical Takeaways
+                    <CheckCircle2 size={16} /> {isBangla ? 'গুরুত্বপূর্ণ চিকিৎসা নির্দেশনা' : 'Key Clinical Takeaways'}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '0.88rem', color: 'var(--color-text, #142422)', lineHeight: 1.6 }}>
                     {activeArticle.keyPoints.map((pt, kIdx) => (
@@ -914,7 +946,10 @@ export default function HealthTipsPage() {
                 background: 'var(--color-bg-muted, #f8fafc)', border: '1px solid var(--color-border, #e2eceb)',
                 fontSize: '0.8rem', color: 'var(--color-text-muted, #47615f)'
               }}>
-                <strong>Clinical Review Notice:</strong> This article was authored and reviewed by licensed medical professionals. Information is subject to updates as clinical guidelines evolve.
+                <strong>{isBangla ? 'মেডিকেল পর্যালোচনা বিজ্ঞপ্তি:' : 'Clinical Review Notice:'}</strong>{' '}
+                {isBangla
+                  ? 'এই আর্টিকেলটি নিবন্ধিত চিকিৎসকদের দ্বারা রচিত ও পরীক্ষিত। চিকিৎসা নির্দেশিকা পরিবর্তনের সাথে সাথে তা নিয়মিত আপডেট করা হয়।'
+                  : 'This article was authored and reviewed by licensed medical professionals. Information is subject to updates as clinical guidelines evolve.'}
               </div>
             </div>
 
@@ -928,14 +963,14 @@ export default function HealthTipsPage() {
               background: 'var(--color-bg-muted, #f8fafc)'
             }}>
               <Link to="/doctors" onClick={() => setActiveArticle(null)} className="btn btn-primary" style={{ fontSize: '0.85rem' }}>
-                Consult a Doctor
+                {isBangla ? 'ডাক্তারের পরামর্শ নিন' : 'Consult a Doctor'}
               </Link>
               <button
                 onClick={() => setActiveArticle(null)}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.85rem', background: '#ffffff' }}
               >
-                Close
+                {isBangla ? 'বন্ধ করুন' : 'Close'}
               </button>
             </div>
           </div>

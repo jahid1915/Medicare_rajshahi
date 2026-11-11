@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xofyl-200-tablet-200mg_95049090",
+  "slug": "xofyl-200-tablet-200mg",
+  "identity": {
+    "brandName": "Xofyl 200",
+    "genericName": "Doxophyliine",
+    "activeIngredients": [
+      "Doxophyliine"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:15.802Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "0cf5411b6da0d6a54990d860774924da357e80c91f05e7ea882f4d9aac9873c8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/detail.webp",
+        "checksumSha256": "1d83ed632700bf9d6f74a6877a9224f7747bcd82389cbc5be6de058b5bee3b7d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/thumbnail.webp",
+        "checksumSha256": "bc31b38f578381e475ca0e8eefdc81a2cacab9518dbbd09c57285f5bf70fc311"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xofyl-200-tablet-200mg.png",
+        "checksumSha256": "95049090ef54b2e1ec3bbbbabd3297ad29deb558dd711d4b009ec3a5e515bd6a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\xofyl-200-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26598/xofyl-200-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:15.802Z",
+    "lastUpdatedAt": "2026-10-28T08:04:15.802Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:15.802Z"
+  }
+}

@@ -76,7 +76,7 @@ const ROLE_CONFIG = [
     icon: Truck,
     color: '#dc2626',
     tagline: 'Register your ambulance service in Rajshahi to receive direct patient requests and hospital transfer dispatch.',
-    redirect: '/dashboard',
+    redirect: '/ambulance-portal',
     perks: [
       'Verified ambulance dispatch listing across Rajshahi Division',
       'Direct patient and hospital phone dispatch without broker cuts',
@@ -84,6 +84,19 @@ const ROLE_CONFIG = [
     ]
   }
 ];
+
+// Safe masking helper for email & phone numbers
+const maskIdentifier = (str) => {
+  if (!str) return '';
+  if (str.includes('@')) {
+    return str.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + '***' + c);
+  }
+  const clean = str.replace(/\s+/g, '');
+  if (clean.length >= 7) {
+    return `${clean.slice(0, 3)}****${clean.slice(-3)}`;
+  }
+  return clean;
+};
 
 export default function RegisterPage() {
   const { register, sendOtp, verifyOtp, isAuthenticated, user } = useAuth();
@@ -98,6 +111,42 @@ export default function RegisterPage() {
   const [loadingLists, setLoadingLists] = useState(false);
   const [legalModal, setLegalModal] = useState({ open: false, topic: 'terms' });
 
+  // Common Form States (Must be declared before any route-based useEffect)
+  const [form, setForm] = useState({
+    name: '', email: '', phone: '', password: '', confirmPassword: '',
+    // Patient
+    date_of_birth: '', gender: '', address: '', blood_group: '',
+    // Doctor
+    specialization: '', qualifications: '', bmdc_number: '', chamber_address: '',
+    // Pharmacy Owner
+    pharmacy_id: '', pharmacy_name: '', pharmacy_area: 'Laxmipur', pharmacy_address: '', pharmacy_license: '',
+    // Hospital Authority
+    hospital_id: '', hospital_name: '', hospital_type: 'private', hospital_address: '', hospital_department: '',
+    // Ambulance Provider
+    ambulance_type: 'Basic Ambulance (BLS)', vehicle_number: '', ambulance_area: 'Laxmipur'
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  // Patient Registration & OTP States (Full Name, Email, Phone, Password, Confirm Password)
+  const [patientForm, setPatientForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirmPassword: '',
+    channel: 'whatsapp' // 'whatsapp' | 'email' | 'phone'
+  });
+  const [showPatientPassword, setShowPatientPassword] = useState(false);
+  const [otpStep, setOtpStep] = useState(location.state?.step === 'verify' ? 'verify' : 'form'); // 'form' | 'verify'
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
+  const [otpCountdown, setOtpCountdown] = useState(0);
+  const [otpLoading, setOtpLoading] = useState(false);
+  const [whatsappDirectUrl, setWhatsappDirectUrl] = useState('');
+  const otpInputRefs = [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)];
+
   // Route-based default role selection
   useEffect(() => {
     const path = location.pathname.toLowerCase();
@@ -110,22 +159,6 @@ export default function RegisterPage() {
     else if (path.includes('/register/pharmacy')) setActiveRole('pharmacy_owner');
     else if (path.includes('/register/ambulance')) setActiveRole('ambulance_op');
   }, [location.pathname]);
-
-  // Patient Registration & OTP States (Full Name, Email, Phone, Password, Confirm Password)
-  const [patientForm, setPatientForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-    channel: 'email' // 'email' | 'phone'
-  });
-  const [showPatientPassword, setShowPatientPassword] = useState(false);
-  const [otpStep, setOtpStep] = useState(location.state?.step === 'verify' ? 'verify' : 'form'); // 'form' | 'verify'
-  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
-  const [otpCountdown, setOtpCountdown] = useState(0);
-  const [otpLoading, setOtpLoading] = useState(false);
-  const otpInputRefs = [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)];
 
   // Resend Countdown Timer
   useEffect(() => {
@@ -191,13 +224,14 @@ export default function RegisterPage() {
 
     setOtpLoading(true);
     try {
-      await sendOtp({
+      const resData = await sendOtp({
         name: patientForm.name.trim(),
         email: patientForm.email.trim().toLowerCase(),
         phone: patientForm.phone.trim(),
         channel: patientForm.channel,
         purpose: 'PATIENT_REGISTRATION'
       });
+      if (resData?.whatsappUrl) setWhatsappDirectUrl(resData.whatsappUrl);
       setOtpStep('verify');
       setOtpDigits(['', '', '', '', '', '']);
       setOtpCountdown(60);
@@ -234,24 +268,6 @@ export default function RegisterPage() {
       setOtpLoading(false);
     }
   };
-
-  const [form, setForm] = useState({
-    name: '', email: '', phone: '', password: '', confirmPassword: '',
-    // Patient
-    date_of_birth: '', gender: '', address: '', blood_group: '',
-    // Doctor
-    specialization: '', qualifications: '', bmdc_number: '', chamber_address: '',
-    // Pharmacy Owner
-    pharmacy_id: '', pharmacy_name: '', pharmacy_area: 'Laxmipur', pharmacy_address: '', pharmacy_license: '',
-    // Hospital Authority
-    hospital_id: '', hospital_name: '', hospital_type: 'private', hospital_address: '', hospital_department: '',
-    // Ambulance Provider
-    ambulance_type: 'Basic Ambulance (BLS)', vehicle_number: '', ambulance_area: 'Laxmipur'
-  });
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
 
   // Load hospitals & pharmacies for selection
   useEffect(() => {
@@ -355,7 +371,12 @@ export default function RegisterPage() {
       const targetPath = currentRoleConfig.redirect;
       navigate(from || targetPath, { replace: true });
     } catch (err) {
-      setError(err.message || 'Registration failed. Please check details and try again.');
+      const msg = err.message || '';
+      if (/ETIMEDOUT|27017|Mongo|socket/i.test(msg)) {
+        setError(isBangla ? 'সার্ভার সংযোগে সাময়িক বিলম্ব হচ্ছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।' : 'Connection is momentarily slow. Please try again in a few moments.');
+      } else {
+        setError(msg || (isBangla ? 'নিবন্ধন সম্পন্ন করা যায়নি। পুনরায় চেষ্টা করুন।' : 'Registration failed. Please check details and try again.'));
+      }
     } finally {
       setLoading(false);
     }
@@ -482,38 +503,51 @@ export default function RegisterPage() {
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Primary Verification Method (যাচাইকরণ মাধ্যম)
                     </label>
-                    <div style={{ display: 'flex', background: '#f1f5f9', borderRadius: '10px', padding: 3, border: '1px solid var(--color-border)' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, background: '#f1f5f9', borderRadius: '10px', padding: 4, border: '1px solid var(--color-border)' }}>
+                      <button
+                        type="button"
+                        onClick={() => setPatientForm(p => ({ ...p, channel: 'whatsapp' }))}
+                        style={{
+                          padding: '9px 6px', border: 'none', borderRadius: '8px',
+                          background: patientForm.channel === 'whatsapp' ? '#25D366' : 'transparent',
+                          color: patientForm.channel === 'whatsapp' ? 'white' : 'var(--color-text-muted)',
+                          fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
+                          boxShadow: patientForm.channel === 'whatsapp' ? '0 2px 8px rgba(37,211,102,0.35)' : 'none',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+                          transition: 'all 0.2s ease'
+                        }}
+                      >
+                        💬 WhatsApp
+                      </button>
                       <button
                         type="button"
                         onClick={() => setPatientForm(p => ({ ...p, channel: 'email' }))}
                         style={{
-                          flex: 1, padding: '8px 12px', border: 'none', borderRadius: '8px',
+                          padding: '9px 6px', border: 'none', borderRadius: '8px',
                           background: patientForm.channel === 'email' ? 'white' : 'transparent',
                           color: patientForm.channel === 'email' ? 'var(--color-primary)' : 'var(--color-text-muted)',
-                          fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer',
+                          fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
                           boxShadow: patientForm.channel === 'email' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
                           transition: 'all 0.2s ease'
                         }}
                       >
-                        <Mail style={{ width: 14, height: 14 }} />
-                        Email OTP (ইমেইল ওটিপি)
+                        <Mail style={{ width: 13, height: 13 }} /> Email
                       </button>
                       <button
                         type="button"
                         onClick={() => setPatientForm(p => ({ ...p, channel: 'phone' }))}
                         style={{
-                          flex: 1, padding: '8px 12px', border: 'none', borderRadius: '8px',
+                          padding: '9px 6px', border: 'none', borderRadius: '8px',
                           background: patientForm.channel === 'phone' ? 'white' : 'transparent',
                           color: patientForm.channel === 'phone' ? 'var(--color-primary)' : 'var(--color-text-muted)',
-                          fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer',
+                          fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
                           boxShadow: patientForm.channel === 'phone' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
                           transition: 'all 0.2s ease'
                         }}
                       >
-                        <Phone style={{ width: 14, height: 14 }} />
-                        Phone OTP (মোবাইল ওটিপি)
+                        <Phone style={{ width: 13, height: 13 }} /> SMS
                       </button>
                     </div>
                   </div>
@@ -647,25 +681,25 @@ export default function RegisterPage() {
               ) : (
                 /* ═══ 6-DIGIT OTP VERIFICATION SCREEN ═══ */
                 <form onSubmit={handlePatientVerifyOtp} className="auth-form" noValidate>
-                  <div style={{ background: '#f8fafc', border: '1px solid #e2eceb', borderRadius: '12px', padding: '16px', marginBottom: 20, textAlign: 'center' }}>
-                    <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(13,124,110,0.1)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px auto' }}>
-                      <CheckCircle2 style={{ width: 22, height: 22 }} />
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2eceb', borderRadius: '14px', padding: '18px 16px', marginBottom: 20, textAlign: 'center' }}>
+                    <div style={{ width: 48, height: 48, borderRadius: '50%', background: patientForm.channel === 'whatsapp' ? 'rgba(37,211,102,0.15)' : 'rgba(13,124,110,0.1)', color: patientForm.channel === 'whatsapp' ? '#128C7E' : 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px auto', fontSize: '24px' }}>
+                      {patientForm.channel === 'whatsapp' ? '💬' : <CheckCircle2 style={{ width: 24, height: 24 }} />}
                     </div>
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 6px 0', color: 'var(--color-text-primary)' }}>
-                      Verify Your Account
+                    <h3 style={{ fontSize: '1.08rem', fontWeight: 800, margin: '0 0 6px 0', color: 'var(--color-text-primary)' }}>
+                      Verify Your Account (অ্যাকাউন্ট যাচাইকরণ)
                     </h3>
-                    <p style={{ fontSize: '0.84rem', color: 'var(--color-text-secondary)', margin: 0 }}>
-                      We sent a 6-digit verification code to:{' '}
+                    <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                      {patientForm.channel === 'whatsapp' ? 'Dispatched 6-digit verification code to WhatsApp: ' : patientForm.channel === 'email' ? 'Dispatched 6-digit verification code to Email: ' : 'Dispatched 6-digit verification code via SMS to: '}
                       <strong style={{ color: 'var(--color-text-primary)' }}>
                         {patientForm.channel === 'email' ? maskIdentifier(patientForm.email) : maskIdentifier(patientForm.phone)}
                       </strong>
                     </p>
                     <button
                       type="button"
-                      onClick={() => { setOtpStep('phone'); setError(''); }}
-                      style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginTop: 6 }}
+                      onClick={() => { setOtpStep('form'); setError(''); }}
+                      style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginTop: 12 }}
                     >
-                      Change contact details
+                      Change contact details (তথ্য পরিবর্তন)
                     </button>
                   </div>
 

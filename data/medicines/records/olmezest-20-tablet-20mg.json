@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_olmezest-20-tablet-20mg_d68a1ed9",
+  "slug": "olmezest-20-tablet-20mg",
+  "identity": {
+    "brandName": "Olmezest 20",
+    "genericName": "Olmesartan Medoxomil",
+    "activeIngredients": [
+      "Olmesartan Medoxomil"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "9. Sun Pharmaceutical (Bangladesh) Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:04.110Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "fd75ef8d08ff36a5a20b3967396c66775896a2eb83478672eddfa0e3c7debc19",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/detail.webp",
+        "checksumSha256": "52e02d59fc9971d7e0e0f834f32c7904cc9321410bbb32c9e3485dfa21a04baf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/thumbnail.webp",
+        "checksumSha256": "e0a6ec0f3476f75cd35d51bf71b67bdb6b6e5848637ed09d7b41612fcde64f6a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "olmezest-20-tablet-20mg.png",
+        "checksumSha256": "d68a1ed9f5af8657090dd8dfc835fb34f0b404f79167a1340f45cc1cefdda18d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\olmezest-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13577/olmezest-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:04.110Z",
+    "lastUpdatedAt": "2026-10-28T07:55:04.110Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:04.110Z"
+  }
+}

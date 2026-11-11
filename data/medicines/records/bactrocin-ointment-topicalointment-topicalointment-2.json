@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bactrocin-ointment-topicalointment-topicalointment-2_7de91ed5",
+  "slug": "bactrocin-ointment-topicalointment-topicalointment-2",
+  "identity": {
+    "brandName": "Bactrocin Ointment Topical/Ointment",
+    "genericName": "Mupirocin 2% Topical",
+    "activeIngredients": [
+      "Mupirocin 2% Topical"
+    ],
+    "strength": "2%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:45.236Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/original.webp",
+      "width": 480,
+      "height": 328,
+      "mimeType": "image/webp",
+      "checksumSha256": "28b6f516939f8b68f5028a15e85a09950b4071eff3a5327c8f29815dbffd059e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/detail.webp",
+        "checksumSha256": "53c4e17bba74ef539e77a40f0d5c1cf8a88a2d6c5f757c5f57a24674d1cee392"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/thumbnail.webp",
+        "checksumSha256": "8a9ff9e1f716fa3a670fa64ecbdf7ba0ed9a11fbabb70c8e566687ed426f8fac"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bactrocin-ointment-2.png",
+        "checksumSha256": "7de91ed53b0af5d1fcfef07584d442801902132ec98247dc98d97eb316540371",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\bactrocin-ointment-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23696/bactrocin-ointment-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:45.236Z",
+    "lastUpdatedAt": "2026-10-28T08:00:45.236Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:45.236Z"
+  }
+}

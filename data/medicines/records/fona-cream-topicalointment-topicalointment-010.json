@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fona-cream-topicalointment-topicalointment-010_cb446ab1",
+  "slug": "fona-cream-topicalointment-topicalointment-010",
+  "identity": {
+    "brandName": "Fona Cream Topical/Ointment",
+    "genericName": "Adapalene 0.1% Topical",
+    "activeIngredients": [
+      "Adapalene 0.1% Topical"
+    ],
+    "strength": "010%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 54.36,
+    "listPrice": 60.4,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:00:55.570Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/original.webp",
+      "width": 480,
+      "height": 310,
+      "mimeType": "image/webp",
+      "checksumSha256": "aa983c17b60f01a3db6e783dda4e40d510981532b8346da91f8d03f3f5e5d984",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/detail.webp",
+        "checksumSha256": "37f87e49e3afe042475a62fe9175d31d48f7d2ebad23175da43b05b681a009d1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/thumbnail.webp",
+        "checksumSha256": "9ddd4dc26bca93cd60e2b1fd383e3b339bf0d0d64b91a5792045b06794f67b42"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fona-cream-0-10.png",
+        "checksumSha256": "cb446ab1c941f854cbd5d114d0285709437bebfc2ca3a057570cdefa8c13e19b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\fona-cream-0-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24613/fona-cream-0-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:55.570Z",
+    "lastUpdatedAt": "2026-10-28T08:00:55.570Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:55.570Z"
+  }
+}

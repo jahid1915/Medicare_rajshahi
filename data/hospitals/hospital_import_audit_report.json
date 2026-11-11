@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-10-28T20:32:30.645Z",
+  "totalVerifiedCurated": 80,
+  "existingEnriched": 80,
+  "newInserted": 0,
+  "unlocatedDeactivated": 69,
+  "totalActiveHospitals": 73,
+  "sampleHospitals": [
+    {
+      "name": "Rajshahi City Hospital",
+      "area": "Rajshahi City",
+      "rating": 4.3,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01773724040"
+    },
+    {
+      "name": "Rajshahi Metropolitan Hospital",
+      "area": "Rajshahi City",
+      "rating": 4,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01781258778"
+    },
+    {
+      "name": "Rajshahi Royel Hospital Private Limited.",
+      "area": "Laxmipur",
+      "rating": 3.4,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01762685090"
+    },
+    {
+      "name": "Christian Mission Hospital, Rajshahi",
+      "area": "Kazihata",
+      "rating": 4.5,
+      "bed_capacity_total": 100,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01733845247"
+    },
+    {
+      "name": "Zamzam Islami Hospital",
+      "area": "Rajshahi City",
+      "rating": 4,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01711192600"
+    },
+    {
+      "name": "Rajshahi Medical College Hospital",
+      "area": "Laxmipur",
+      "rating": 4.3,
+      "bed_capacity_total": 1200,
+      "has_icu": true,
+      "has_emergency": true,
+      "phone": "0721-775094"
+    },
+    {
+      "name": "Rajshahi Model Hospital",
+      "area": "Laxmipur",
+      "rating": 3.7,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": null
+    },
+    {
+      "name": "Barind Medical College & Hospital",
+      "area": "Rajshahi City",
+      "rating": 4.2,
+      "bed_capacity_total": 500,
+      "has_icu": true,
+      "has_emergency": true,
+      "phone": "01770733355"
+    },
+    {
+      "name": "Amana Hospital Ltd.",
+      "area": "Laxmipur",
+      "rating": 3.5,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01705403610"
+    },
+    {
+      "name": "Rajshahi Central Hospital",
+      "area": "Rajshahi City",
+      "rating": 4.3,
+      "bed_capacity_total": null,
+      "has_icu": false,
+      "has_emergency": true,
+      "phone": "01997383940"
+    }
+  ]
+}

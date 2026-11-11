@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n';
@@ -7,176 +7,281 @@ import LegalContextModal from '../Legal/LegalContextModal';
 import {
   Mail, Lock, Eye, EyeOff, AlertCircle, Loader2,
   CheckCircle2, Stethoscope, Shield, Users, ArrowRight,
-  Phone, Smartphone, Building2, Pill, UserCheck,
-  UserRound, Hospital
+  Phone, Smartphone, ArrowLeft, KeyRound, ShieldCheck,
+  HeartPulse, Pill, Building2, Truck
 } from 'lucide-react';
+
+const ROLE_SELECTOR_OPTIONS = [
+  { id: 'patient', label: 'Patient', labelBn: 'রোগী', icon: HeartPulse },
+  { id: 'doctor', label: 'Doctor', labelBn: 'ডাক্তার', icon: Stethoscope },
+  { id: 'pharmacy', label: 'Pharmacy', labelBn: 'ফার্মেসি', icon: Pill },
+  { id: 'hospital', label: 'Hospital', labelBn: 'হাসপাতাল', icon: Building2 },
+  { id: 'ambulance', label: 'Ambulance', labelBn: 'অ্যাম্বুলেন্স', icon: Truck },
+];
 
 const FEATURES = [
   { icon: Stethoscope, text: '350+ Verified Healthcare Professionals' },
-  { icon: Shield, text: 'Trusted & Verified Information' },
-  { icon: Users, text: 'Growing Rajshahi Healthcare Network' },
+  { icon: Shield, text: 'Trusted & Verified Medical Network' },
+  { icon: Users, text: 'Serving Rajshahi Division with Integrated Care' },
 ];
 
 function getDashboardForRole(role) {
-  if (['hospital_admin','hospital_management','receptionist'].includes(role)) return '/hospital-portal';
-  if (['pharmacy_owner','pharmacist'].includes(role)) return '/pharmacy-portal';
-  if (['doctor','specialist_doctor','nurse','lab_tech','radiology_tech'].includes(role)) return '/doctor-portal';
-  if (['super_admin','compliance_auditor','researcher'].includes(role)) return '/admin';
+  if (['hospital_admin', 'hospital_management', 'receptionist'].includes(role)) return '/hospital-portal';
+  if (['pharmacy_owner', 'pharmacist'].includes(role)) return '/pharmacy-portal';
+  if (['doctor', 'specialist_doctor', 'nurse', 'lab_tech', 'radiology_tech'].includes(role)) return '/doctor-portal';
+  if (['ambulance_op', 'ambulance_driver'].includes(role)) return '/ambulance-portal';
+  if (['super_admin', 'compliance_auditor', 'researcher'].includes(role)) return '/admin';
   return '/dashboard';
 }
 
-const DEMO_ACCOUNTS = [
-  { roleKey: 'patient', label: '🧑‍⚕️ Patient (Rahim)', identifier: '01711223344', password: 'Pass@123456', role: 'patient' },
-  { roleKey: 'patient', label: '🧑‍⚕️ Patient (Email)', identifier: 'patient@niramoy.health', password: 'Patient@123456', role: 'patient' },
-  { roleKey: 'doctor', label: '🩺 Doctor', identifier: 'doctor@niramoy.health', password: 'Doctor@123456', role: 'doctor' },
-  { roleKey: 'hospital_admin', label: '🏥 Hospital Authority', identifier: 'hospital.admin@niramoy.health', password: 'Hospital@123456', role: 'hospital_admin' },
-  { roleKey: 'pharmacy_owner', label: '💊 Pharmacy Owner', identifier: 'pharmacy.owner@niramoy.health', password: 'Pharmacy@123456', role: 'pharmacy_owner' },
-  { roleKey: 'super_admin', label: '👑 Super Admin', identifier: 'admin@niramoy.health', password: 'Admin@123456', role: 'super_admin' },
-];
+const maskContact = (str) => {
+  if (!str) return '';
+  if (str.includes('@')) {
+    return str.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + '***' + c);
+  }
+  const clean = str.replace(/[\s\-\(\)\+]/g, '');
+  if (clean.length >= 7) {
+    return `${clean.slice(0, 3)}****${clean.slice(-3)}`;
+  }
+  return clean;
+};
 
 export default function SignInPage() {
-  const { t, isBangla } = useLanguage();
-  const { login, sendOtp, verifyOtp, isAuthenticated, user } = useAuth();
+  const { isBangla } = useLanguage();
+  const { login, sendOtp, verifyOtp, forgotPassword, verifyForgotOtp, resetPassword, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from || null;
+  const searchParams = new URLSearchParams(location.search);
+  const returnTo = searchParams.get('returnTo');
+  const from = location.state?.from || returnTo || null;
+  const roleParam = searchParams.get('role');
+  const initialRole = ['patient', 'doctor', 'pharmacy', 'hospital', 'ambulance'].includes(roleParam) ? roleParam : 'patient';
 
-  const PORTAL_OPTIONS = [
-    {
-      id: 'patient',
-      nameEn: 'Patient',
-      nameBn: 'রোগী',
-      roleName: 'Patient',
-      icon: UserRound,
-    },
-    {
-      id: 'doctor',
-      nameEn: 'Doctor',
-      nameBn: 'ডাক্তার',
-      roleName: 'Doctor',
-      icon: Stethoscope,
-    },
-    {
-      id: 'hospital_admin',
-      nameEn: 'Hospital',
-      nameBn: 'হাসপাতাল',
-      roleName: 'Hospital Authority',
-      icon: Hospital,
-    },
-    {
-      id: 'pharmacy_owner',
-      nameEn: 'Pharmacy',
-      nameBn: 'ফার্মেসি',
-      roleName: 'Pharmacy Owner',
-      icon: Pill,
-    },
-  ];
+  // Role selection state matching account type selector
+  const [selectedRole, setSelectedRole] = useState(initialRole);
 
-  const [activeTab, setActiveTab] = useState('patient');
+  // View state: 'signin' | 'patient_otp' | 'forgot_identifier' | 'forgot_otp' | 'forgot_reset' | 'forgot_success'
+  const [viewMode, setViewMode] = useState('signin');
 
-  const currentPortal = PORTAL_OPTIONS.find(p => p.id === activeTab);
-  const activePortalLabelEn = currentPortal ? currentPortal.roleName : (activeTab === 'super_admin' ? 'Platform Admin' : 'User');
-  const activePortalLabelBn = currentPortal ? currentPortal.nameBn : (activeTab === 'super_admin' ? 'অ্যাডমিন' : 'ইউজার');
+  // Unified Sign In Form State
   const [form, setForm] = useState({ identifier: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  // Legal Modal State for interactive contextual terms
+  // Passwordless Patient WhatsApp OTP State
+  const [patientPhone, setPatientPhone] = useState('');
+  const [patientOtpCode, setPatientOtpCode] = useState('');
+  const [patientOtpStep, setPatientOtpStep] = useState('phone'); // 'phone' | 'verify'
+  const [patientOtpCountdown, setPatientOtpCountdown] = useState(0);
+
+  // In-window Forgot Password Flow State
+  const [resetIdentifier, setResetIdentifier] = useState('');
+  const [maskedDestination, setMaskedDestination] = useState('');
+  const [resetToken, setResetToken] = useState('');
+  const [resetOtpDigits, setResetOtpDigits] = useState(['', '', '', '', '', '']);
+  const [resetCountdown, setResetCountdown] = useState(0);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+
+  const otpInputRefs = [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)];
+
+  // Legal Modal
   const [legalModal, setLegalModal] = useState({ open: false, topic: 'terms' });
 
-  // Phone OTP States for Patients
-  const [patientAuthMode, setPatientAuthMode] = useState('otp'); // 'otp' | 'password'
-  const [otpStep, setOtpStep] = useState('phone'); // 'phone' | 'verify'
-  const [patientPhone, setPatientPhone] = useState('');
-  const [otpCode, setOtpCode] = useState('');
-  const [otpCountdown, setOtpCountdown] = useState(0);
-  const [otpLoading, setOtpLoading] = useState(false);
-
-  // Resend Countdown Timer
+  // Countdown timers
   useEffect(() => {
-    if (otpCountdown > 0) {
-      const timer = setTimeout(() => setOtpCountdown(c => c - 1), 1000);
-      return () => clearTimeout(timer);
+    if (patientOtpCountdown > 0) {
+      const t = setTimeout(() => setPatientOtpCountdown(c => c - 1), 1000);
+      return () => clearTimeout(t);
     }
-  }, [otpCountdown]);
+  }, [patientOtpCountdown]);
 
-  const handleRequestOtp = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    setError('');
-    if (!patientPhone.trim()) {
-      setError('Please enter your 11-digit mobile phone number (e.g. 017XXXXXXXX).');
-      return;
+  useEffect(() => {
+    if (resetCountdown > 0) {
+      const t = setTimeout(() => setResetCountdown(c => c - 1), 1000);
+      return () => clearTimeout(t);
     }
-    setOtpLoading(true);
-    try {
-      await sendOtp({ phone: patientPhone.trim() });
-      setOtpStep('verify');
-      setOtpCountdown(60);
-    } catch (err) {
-      setError(err.message || 'Failed to send OTP code.');
-    } finally {
-      setOtpLoading(false);
-    }
-  };
+  }, [resetCountdown]);
 
-  const handleVerifyOtp = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    setError('');
-    if (!otpCode || otpCode.trim().length !== 6) {
-      setError('Please enter the 6-digit verification code.');
-      return;
-    }
-    setOtpLoading(true);
-    try {
-      const data = await verifyOtp({ phone: patientPhone.trim(), otp: otpCode.trim() });
-      navigate(from || getDashboardForRole(data.user.role), { replace: true });
-    } catch (err) {
-      setError(err.message || 'Invalid or expired verification code.');
-    } finally {
-      setOtpLoading(false);
-    }
-  };
-
+  // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && user) {
       navigate(from || getDashboardForRole(user.role), { replace: true });
     }
   }, [isAuthenticated, user, navigate, from]);
 
-
   if (isAuthenticated && user) {
     return null;
   }
 
-  const fillDemo = (demo) => {
-    setActiveTab(demo.roleKey);
-    setForm({ identifier: demo.identifier, password: demo.password });
+  // ── Unified Sign In (Email or WhatsApp Phone + Password) ───────────────────
+  const handlePasswordLogin = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
     setError('');
+
+    const cleanId = form.identifier.trim();
+    if (!cleanId) {
+      setError(isBangla ? 'ইমেইল অ্যাড্রেস বা হোয়াটসঅ্যাপ নম্বর লিখুন।' : 'Please enter your email address or WhatsApp number.');
+      return;
+    }
+    if (!form.password) {
+      setError(isBangla ? 'আপনার অ্যাকাউন্টের পাসওয়ার্ড লিখুন।' : 'Please enter your password.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const data = await login({
+        identifier: cleanId,
+        email: cleanId,
+        phone: cleanId,
+        password: form.password
+      });
+      navigate(from || getDashboardForRole(data.user.role), { replace: true });
+    } catch (err) {
+      const rawMsg = err.message || '';
+      if (/ETIMEDOUT|27017|Mongo|socket/i.test(rawMsg)) {
+        setError(isBangla ? 'সার্ভার সংযোগে সাময়িক বিলম্ব হচ্ছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।' : 'Connection is momentarily slow. Please try again in a few moments.');
+      } else {
+        setError(rawMsg || (isBangla ? 'লগইন ব্যর্থ হয়েছে। তথ্য যাচাই করুন।' : 'Login failed. Please check your credentials.'));
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // ── Optional Passwordless Patient WhatsApp OTP Flow ────────────────────────
+  const handleSendPatientOtp = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
     setError('');
-    if (!form.identifier || !form.password) {
-      setError(
-        activeTab === 'patient' 
-          ? 'Please enter your mobile number (or email) and password.' 
-          : 'Please enter your email/phone and password.'
-      );
+    const cleanPhone = patientPhone.trim();
+    if (!cleanPhone) {
+      setError(isBangla ? '১১ সংখ্যার মোবাইল নম্বর লিখুন।' : 'Please enter your 11-digit mobile phone number.');
       return;
     }
     setLoading(true);
     try {
-      const data = await login({ 
-        identifier: form.identifier.trim(), 
-        email: form.identifier.trim(), 
-        phone: form.identifier.trim(), 
-        password: form.password 
-      });
+      await sendOtp({ phone: cleanPhone, channel: 'whatsapp' });
+      setPatientOtpStep('verify');
+      setPatientOtpCountdown(60);
+    } catch (err) {
+      setError(err.message || 'Failed to dispatch verification code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyPatientOtp = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setError('');
+    if (!patientOtpCode || patientOtpCode.length !== 6) {
+      setError(isBangla ? '৬ সংখ্যার ওটিপি কোড লিখুন।' : 'Please enter the 6-digit verification code.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const data = await verifyOtp({ phone: patientPhone.trim(), otp: patientOtpCode.trim() });
       navigate(from || getDashboardForRole(data.user.role), { replace: true });
     } catch (err) {
-      setError(err.message || 'Login failed. Please check your credentials.');
+      setError(err.message || 'Invalid or expired verification code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // ── In-window Forgot Password Flow ─────────────────────────────────────────
+  const handleRequestPasswordResetOtp = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setError('');
+    const cleanTarget = resetIdentifier.trim();
+    if (!cleanTarget) {
+      setError(isBangla ? 'আপনার নিবন্ধিত ইমেইল বা হোয়াটসঅ্যাপ নম্বর লিখুন।' : 'Please enter your registered email address or WhatsApp number.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await forgotPassword(cleanTarget);
+      setMaskedDestination(res?.identifier || maskContact(cleanTarget));
+      setResetOtpDigits(['', '', '', '', '', '']);
+      setResetCountdown(60);
+      setViewMode('forgot_otp');
+      setTimeout(() => otpInputRefs[0].current?.focus(), 150);
+    } catch (err) {
+      setError(err.message || 'Failed to request reset code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetDigitChange = (index, value) => {
+    const digit = value.replace(/\D/g, '').slice(-1);
+    const newDigits = [...resetOtpDigits];
+    newDigits[index] = digit;
+    setResetOtpDigits(newDigits);
+    if (digit && index < 5) {
+      otpInputRefs[index + 1].current?.focus();
+    }
+  };
+
+  const handleResetDigitKeyDown = (index, e) => {
+    if (e.key === 'Backspace' && !resetOtpDigits[index] && index > 0) {
+      otpInputRefs[index - 1].current?.focus();
+    }
+  };
+
+  const handleResetDigitPaste = (e) => {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+    if (!pasted) return;
+    const newDigits = Array(6).fill('');
+    for (let i = 0; i < pasted.length; i++) newDigits[i] = pasted[i];
+    setResetOtpDigits(newDigits);
+    otpInputRefs[Math.min(pasted.length, 5)].current?.focus();
+  };
+
+  const handleVerifyPasswordResetOtp = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setError('');
+    const fullOtp = resetOtpDigits.join('');
+    if (fullOtp.length !== 6) {
+      setError(isBangla ? '৬ সংখ্যার ওটিপি কোড সম্পূর্ণ লিখুন।' : 'Please enter all 6 digits of the verification code.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await verifyForgotOtp(resetIdentifier.trim(), fullOtp);
+      setResetToken(res.reset_token);
+      setViewMode('forgot_reset');
+    } catch (err) {
+      setError(err.message || 'Invalid or expired verification code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCompletePasswordReset = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setError('');
+
+    if (!newPassword || newPassword.length < 6) {
+      setError(isBangla ? 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।' : 'New password must be at least 6 characters.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setError(isBangla ? 'উভয় পাসওয়ার্ড একই হতে হবে।' : 'Passwords do not match.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await resetPassword(resetToken, newPassword, confirmPassword);
+      setViewMode('forgot_success');
+    } catch (err) {
+      setError(err.message || 'Failed to update password.');
     } finally {
       setLoading(false);
     }
@@ -188,141 +293,236 @@ export default function SignInPage() {
       <div className="auth-visual">
         <div className="auth-visual__grid" />
         <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 400 }}>
-          {/* Logo */}
           <Link to="/" style={{ display: 'inline-block', marginBottom: 'var(--sp-10)', textDecoration: 'none' }}>
             <NiramoyLogo size="lg" variant="light" tagline="Digital Health Network" />
           </Link>
 
-          <div className="auth-visual__title">Welcome back.</div>
-          <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 'var(--text-lg)', lineHeight: 1.7, marginBottom: 'var(--sp-10)' }}>
-            Sign in to access your role portal — Patient, Doctor, Pharmacy Owner, Hospital Authority, or Platform Admin.
+          <div className="auth-visual__title">
+            {isBangla ? 'নিরাময়ে স্বাগতম' : 'Welcome to Niramoy'}
+          </div>
+          <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1rem', lineHeight: 1.65, marginBottom: 'var(--sp-8)' }}>
+            {isBangla
+              ? 'একটি সমন্বিত পোর্টালে আপনার নিবন্ধিত ইমেইল বা হোয়াটসঅ্যাপ নম্বর দিয়ে নিরাপদে লগইন করুন।'
+              : 'Log in securely with your registered email address or WhatsApp phone number across all member roles.'}
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
             {FEATURES.map((f, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <f.icon style={{ width: 16, height: 16, color: 'rgba(255,255,255,0.9)' }} />
+                  <f.icon style={{ width: 16, height: 16, color: 'rgba(255,255,255,0.95)' }} />
                 </div>
-                <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: 'var(--text-sm)', fontWeight: 500 }}>{f.text}</span>
+                <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 'var(--text-sm)', fontWeight: 500 }}>{f.text}</span>
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Bottom: Supported Roles card - pinned to bottom via space-between */}
+        <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 400, padding: '14px 16px', borderRadius: 12, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.5 }}>
+          🛡️ <strong>Supported Roles:</strong> Patient, Doctor, Pharmacy Owner, Hospital Authority & Ambulance Provider.
         </div>
       </div>
 
       {/* Right Form Panel */}
       <div className="auth-form-side">
-        <div className="auth-form-card" style={{ maxWidth: 500, width: '100%' }}>
+        <div className="auth-form-card">
           <Link to="/" className="auth-card-logo" style={{ textDecoration: 'none', marginBottom: 16, display: 'inline-block' }}>
             <NiramoyLogo size="md" />
           </Link>
 
-          <h1 className="auth-form-card__title" style={{ marginBottom: '6px' }}>
-            {t('auth.signInTitle', 'Enter Portal')}
-          </h1>
-          <p className="auth-form-card__subtitle" style={{ marginBottom: '16px' }}>
-            {isBangla ? 'কোনো অ্যাকাউন্ট নেই? ' : "Don't have an account? "}
-            <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 700 }}>
-              {isBangla ? 'নতুন অ্যাকাউন্ট তৈরি করুন' : 'Become a Member'}
-            </Link>
-          </p>
+          {/* ═══ VIEW 1: UNIFIED LOG IN FORM ═══ */}
+          {viewMode === 'signin' && (
+            <>
+              <h1 className="auth-form-card__title" style={{ marginBottom: 6, fontSize: '1.65rem' }}>
+                {isBangla ? 'নিরাময়ে লগইন' : 'Log in to Niramoy'}
+              </h1>
+              <p className="auth-form-card__subtitle" style={{ marginBottom: 16 }}>
+                {isBangla ? 'কোনো অ্যাকাউন্ট নেই? ' : "Don't have an account? "}
+                <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 700 }}>
+                  {isBangla ? 'সদস্য হন (Become a Member)' : 'Become a Member'}
+                </Link>
+              </p>
 
-          {/* Redesigned Healthcare Portal Selector */}
-          <div className="portal-selector-wrapper">
-            <div className="portal-selector-label" id="portal-selector-label">
-              {isBangla ? 'পোর্টাল নির্বাচন করুন' : 'CONTINUE AS'}
-            </div>
-            <div
-              className="portal-selector-grid"
-              role="tablist"
-              aria-labelledby="portal-selector-label"
-            >
-              {PORTAL_OPTIONS.map((portal) => {
-                const isSelected = activeTab === portal.id;
-                const IconComponent = portal.icon;
-                return (
+              {/* Account Type Selector matching uploaded design */}
+              <div className="auth-role-section">
+                <span className="auth-role-section__label">
+                  {isBangla ? 'অ্যাকাউন্টের ধরন নির্বাচন করুন' : 'SELECT ACCOUNT TYPE'}
+                </span>
+                <div className="auth-role-grid">
+                  {ROLE_SELECTOR_OPTIONS.map((r) => {
+                    const isSelected = selectedRole === r.id;
+                    const Icon = r.icon;
+                    return (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => { setSelectedRole(r.id); setError(''); }}
+                        className={`auth-role-card ${isSelected ? 'auth-role-card--active' : ''}`}
+                        aria-pressed={isSelected}
+                      >
+                        <Icon className="auth-role-card__icon" />
+                        <span className="auth-role-card__label">
+                          {isBangla ? r.labelBn : r.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {from && (
+                <div className="auth-info" style={{ marginBottom: 16 }}>
+                  {isBangla ? 'চালিয়ে যেতে অনুগ্রহ করে লগইন করুন।' : 'Please log in to continue.'}
+                </div>
+              )}
+
+              {error && (
+                <div className="auth-error" style={{ marginBottom: 16 }}>
+                  <AlertCircle style={{ width: 16, height: 16, flexShrink: 0 }} />
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handlePasswordLogin} className="auth-form" noValidate>
+                {/* Identifier: Email or WhatsApp Number */}
+                <div className="auth-field">
+                  <label htmlFor="identifier">
+                    {isBangla ? 'ইমেইল অ্যাড্রেস বা হোয়াটসঅ্যাপ নম্বর *' : 'Email Address or WhatsApp Number *'}
+                  </label>
+                  <div className="auth-input-wrap">
+                    <Smartphone style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} />
+                    <input
+                      id="identifier"
+                      type="text"
+                      placeholder={isBangla ? 'আপনার ইমেইল বা হোয়াটসঅ্যাপ নম্বর লিখুন' : 'Enter your email or WhatsApp number'}
+                      value={form.identifier}
+                      onChange={e => { setForm({ ...form, identifier: e.target.value }); setError(''); }}
+                      autoComplete="username"
+                      required
+                      disabled={loading}
+                      autoFocus
+                    />
+                  </div>
+                </div>
+
+                {/* Password Field with Show/Hide Toggle */}
+                <div className="auth-field">
+                  <label htmlFor="password">
+                    {isBangla ? 'পাসওয়ার্ড *' : 'Password *'}
+                  </label>
+                  <div className="auth-input-wrap">
+                    <Lock style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} />
+                    <input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder={isBangla ? 'আপনার পাসওয়ার্ড লিখুন' : 'Enter your password'}
+                      value={form.password}
+                      onChange={e => { setForm({ ...form, password: e.target.value }); setError(''); }}
+                      autoComplete="current-password"
+                      required
+                      disabled={loading}
+                    />
+                    <button
+                      type="button"
+                      className="auth-pw-toggle"
+                      onClick={() => setShowPassword(v => !v)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      tabIndex={-1}
+                    >
+                      {showPassword ? <EyeOff style={{ width: 17, height: 17 }} /> : <Eye style={{ width: 17, height: 17 }} />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Forgot Password / Change Password Link (Subtle, below password field) */}
+                <div style={{ textAlign: 'right', marginTop: -6, marginBottom: 14 }}>
                   <button
-                    key={portal.id}
-                    id={`portal-tab-${portal.id}`}
                     type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-controls="portal-auth-panel"
-                    tabIndex={0}
-                    className={`portal-card-btn ${isSelected ? 'active' : ''}`}
                     onClick={() => {
-                      setActiveTab(portal.id);
+                      setResetIdentifier(form.identifier.trim());
                       setError('');
+                      setViewMode('forgot_identifier');
+                    }}
+                    style={{
+                      background: 'none', border: 'none', padding: 0,
+                      fontSize: '0.8rem', color: 'var(--color-primary)',
+                      fontWeight: 700, cursor: 'pointer', textDecoration: 'none'
                     }}
                   >
-                    <div className="portal-card-icon-wrap" aria-hidden="true">
-                      <IconComponent size={16} strokeWidth={2} />
-                    </div>
-                    <span className="portal-card-name-en">{portal.nameEn}</span>
-                    <span className="portal-card-name-bn">{portal.nameBn}</span>
-                    {isSelected && <span className="portal-card-indicator" aria-hidden="true" />}
+                    {isBangla ? 'পাসওয়ার্ড ভুলে গেছেন? / পরিবর্তন' : 'Forgot Password?'}
                   </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Role specific info box */}
-          {activeTab === 'patient' ? (
-            <div className="auth-mode-toggle-card">
-              <div className="auth-mode-toggle-header">
-                <div className="auth-mode-title">
-                  <strong>{isBangla ? '📱 মোবাইল ওটিপি সাইন ইন' : '📱 Phone OTP Sign-in'}</strong>
                 </div>
+
+                {/* Submit Log In Button */}
+                <button
+                  id="log-in-submit"
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8 }}
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> {isBangla ? 'লগইন হচ্ছে...' : 'Logging in…'}</>
+                  ) : (
+                    <>
+                      {isBangla
+                        ? (selectedRole === 'patient' ? 'লগইন করুন' : `${ROLE_SELECTOR_OPTIONS.find(r => r.id === selectedRole)?.labelBn || ''} হিসেবে লগইন`)
+                        : (selectedRole === 'patient' ? 'Log In' : `Log In as ${ROLE_SELECTOR_OPTIONS.find(r => r.id === selectedRole)?.label || ''}`)}
+                      <ArrowRight style={{ width: 16, height: 16 }} />
+                    </>
+                  )}
+                </button>
+              </form>
+
+              {/* Patient alternative: Passwordless WhatsApp OTP toggle */}
+              <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--color-border)', textAlign: 'center' }}>
                 <button
                   type="button"
-                  className="auth-mode-switch-btn"
                   onClick={() => {
-                    setPatientAuthMode(m => m === 'otp' ? 'password' : 'otp');
                     setError('');
+                    setViewMode('patient_otp');
+                  }}
+                  style={{
+                    background: 'none', border: 'none', color: '#128C7E',
+                    fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer',
+                    display: 'inline-flex', alignItems: 'center', gap: 6
                   }}
                 >
-                  {patientAuthMode === 'otp'
-                    ? (isBangla ? 'পাসওয়ার্ড ব্যবহার করুন' : 'Use Password')
-                    : (isBangla ? 'ফোন ওটিপি ব্যবহার করুন' : 'Use Phone OTP')}
+                  <span>💬</span> {isBangla ? 'রোগী হিসেবে হোয়াটসঅ্যাপ ওটিপি দিয়ে লগইন করতে চান?' : 'Patient? Log in with WhatsApp OTP instead'}
                 </button>
               </div>
-              <p style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: '0.8rem', lineHeight: 1.5 }}>
-                {patientAuthMode === 'otp'
-                  ? (isBangla ? 'আপনার মোবাইল নম্বর লিখুন। এসএমএস-এর মাধ্যমে একটি ৬ সংখ্যার ওটিপি কোড পাঠানো হবে।' : 'Enter your mobile number to receive a secure 6-digit verification code via SMS.')
-                  : (isBangla ? 'আপনার নিবন্ধিত ফোন নম্বর/ইমেইল এবং পাসওয়ার্ড প্রদান করুন।' : 'Enter your registered phone/email and account password.')}
-              </p>
-            </div>
-          ) : (
-            <div style={{ padding: '10px 14px', borderRadius: '10px', background: 'rgba(2,132,199,0.08)', border: '1px solid rgba(2,132,199,0.2)', marginBottom: '16px', fontSize: '0.78rem', color: '#0369a1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <strong>{isBangla ? 'পেশাদারদের সাইন ইন:' : 'Professional Sign-in:'}</strong> {isBangla ? 'ডাক্তার, হাসপাতাল এবং ফার্মেসির জন্য যাচাইকৃত অ্যাকাউন্টের শংসাপত্র প্রয়োজন।' : 'Doctors, Hospitals, and Pharmacies require verified credentials.'}
-              </div>
-              <Link to={`/register?role=${activeTab}`} style={{ color: '#0284c7', fontWeight: 800, textDecoration: 'underline', flexShrink: 0, marginLeft: '8px' }}>
-                {isBangla ? 'নিবন্ধন করুন →' : 'Sign Up →'}
-              </Link>
-            </div>
+            </>
           )}
 
-          {from && (
-            <div className="auth-info" style={{ marginBottom: 'var(--sp-5)' }}>
-              Please sign in to continue.
-            </div>
-          )}
-
-          {error && (
-            <div className="auth-error" style={{ marginBottom: 'var(--sp-5)' }}>
-              <AlertCircle style={{ width: 16, height: 16, flexShrink: 0 }} />
-              {error}
-            </div>
-          )}
-
-          {/* ═══ PATIENT PHONE OTP FLOW ═══ */}
-          {activeTab === 'patient' && patientAuthMode === 'otp' ? (
+          {/* ═══ VIEW 2: PASSWORDLESS PATIENT WHATSAPP OTP ═══ */}
+          {viewMode === 'patient_otp' && (
             <div>
-              {otpStep === 'phone' ? (
-                <form onSubmit={handleRequestOtp} className="auth-form" noValidate>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+                <button
+                  type="button"
+                  onClick={() => { setViewMode('signin'); setError(''); }}
+                  style={{ background: 'none', border: 'none', color: 'var(--color-text-secondary)', cursor: 'pointer', padding: 4 }}
+                >
+                  <ArrowLeft style={{ width: 18, height: 18 }} />
+                </button>
+                <h1 className="auth-form-card__title" style={{ margin: 0, fontSize: '1.45rem' }}>
+                  {isBangla ? 'হোয়াটসঅ্যাপ ওটিপি লগইন' : 'WhatsApp OTP Log-in'}
+                </h1>
+              </div>
+              <p className="auth-form-card__subtitle" style={{ marginBottom: 18 }}>
+                {isBangla ? 'আপনার ১১ সংখ্যার মোবাইল নম্বর দিয়ে পাসওয়ার্ড ছাড়াই নিরাপদে প্রবেশ করুন।' : 'Enter your registered mobile number to receive a verification code on WhatsApp.'}
+              </p>
+
+              {error && (
+                <div className="auth-error" style={{ marginBottom: 16 }}>
+                  <AlertCircle style={{ width: 16, height: 16, flexShrink: 0 }} />
+                  {error}
+                </div>
+              )}
+
+              {patientOtpStep === 'phone' ? (
+                <form onSubmit={handleSendPatientOtp} className="auth-form" noValidate>
                   <div className="auth-field">
                     <label htmlFor="patient-phone">
                       {isBangla ? 'মোবাইল ফোন নম্বর' : 'Mobile Phone Number'}
@@ -334,46 +534,45 @@ export default function SignInPage() {
                         type="tel"
                         placeholder="e.g. 017XXXXXXXX"
                         value={patientPhone}
-                        onChange={e => setPatientPhone(e.target.value)}
+                        onChange={e => { setPatientPhone(e.target.value); setError(''); }}
                         autoComplete="tel"
                         required
-                        disabled={otpLoading}
-                        style={{ fontSize: '1rem', letterSpacing: '0.5px' }}
+                        disabled={loading}
+                        autoFocus
                       />
                     </div>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)', marginTop: 4 }}>
-                      {isBangla ? 'আপনার মোবাইলে একটি ৬ সংখ্যার ওটিপি কোড পাঠানো হবে।' : 'A 6-digit OTP will be dispatched via SMS to your mobile phone.'}
+                    <span style={{ fontSize: '0.74rem', color: 'var(--color-text-muted)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <span style={{ color: '#25D366' }}>💬</span> {isBangla ? 'আপনার নম্বরে হোয়াটসঅ্যাপে ৬ সংখ্যার ওটিপি কোড পাঠানো হবে।' : 'A 6-digit OTP will be dispatched to your WhatsApp number.'}
                     </span>
                   </div>
 
                   <button
-                    id="btn-send-otp"
                     type="submit"
                     className="btn btn-primary"
-                    style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', marginTop: 'var(--sp-3)', gap: 8 }}
-                    disabled={otpLoading}
+                    style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8, marginTop: 8 }}
+                    disabled={loading}
                   >
-                    {otpLoading ? (
+                    {loading ? (
                       <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> {isBangla ? 'কোড পাঠানো হচ্ছে...' : 'Sending OTP…'}</>
                     ) : (
                       <>
-                        {isBangla ? 'ওটিপি কোড পাঠান' : 'Send Verification Code'}
+                        {isBangla ? 'হোয়াটসঅ্যাপে ওটিপি পাঠান' : 'Send WhatsApp OTP'}
                         <ArrowRight style={{ width: 16, height: 16 }} />
                       </>
                     )}
                   </button>
                 </form>
               ) : (
-                <form onSubmit={handleVerifyOtp} className="auth-form" noValidate>
-                  <div style={{ background: '#f8fafc', border: '1px solid #e2eceb', borderRadius: '12px', padding: '12px', marginBottom: 16 }}>
+                <form onSubmit={handleVerifyPatientOtp} className="auth-form" noValidate>
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2eceb', borderRadius: '12px', padding: '12px 14px', marginBottom: 16 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '0.82rem', color: '#475569' }}>
-                        {isBangla ? 'কোড পাঠানো হয়েছে: ' : 'Code sent to: '}<strong>{patientPhone}</strong>
+                      <span style={{ fontSize: '0.84rem', color: '#475569' }}>
+                        💬 {isBangla ? 'কোড পাঠানো হয়েছে: ' : 'Dispatched to: '}<strong>{patientPhone}</strong>
                       </span>
                       <button
                         type="button"
-                        onClick={() => { setOtpStep('phone'); setOtpCode(''); setError(''); }}
-                        style={{ background: 'none', border: 'none', color: 'var(--color-primary, #0d7c6e)', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                        onClick={() => { setPatientOtpStep('phone'); setPatientOtpCode(''); setError(''); }}
+                        style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
                       >
                         {isBangla ? 'পরিবর্তন' : 'Change'}
                       </button>
@@ -391,50 +590,43 @@ export default function SignInPage() {
                         type="text"
                         maxLength={6}
                         placeholder="••••••"
-                        value={otpCode}
-                        onChange={e => setOtpCode(e.target.value.replace(/\D/g, ''))}
+                        value={patientOtpCode}
+                        onChange={e => setPatientOtpCode(e.target.value.replace(/\D/g, ''))}
                         autoFocus
                         required
-                        disabled={otpLoading}
-                        style={{
-                          fontSize: '1.4rem', letterSpacing: '6px', textAlign: 'center', fontWeight: 800,
-                          fontFamily: 'monospace'
-                        }}
+                        disabled={loading}
+                        style={{ fontSize: '1.4rem', letterSpacing: '6px', textAlign: 'center', fontWeight: 800, fontFamily: 'monospace' }}
                       />
                     </div>
                   </div>
 
                   <button
-                    id="btn-verify-otp"
                     type="submit"
                     className="btn btn-primary"
-                    style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', marginTop: 'var(--sp-2)', gap: 8 }}
-                    disabled={otpLoading || otpCode.length !== 6}
+                    style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8 }}
+                    disabled={loading || patientOtpCode.length !== 6}
                   >
-                    {otpLoading ? (
+                    {loading ? (
                       <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> {isBangla ? 'যাচাই করা হচ্ছে...' : 'Verifying…'}</>
                     ) : (
                       <>
-                        {isBangla ? 'যাচাই করে প্রবেশ করুন' : 'Verify & Sign In'}
+                        {isBangla ? 'যাচাই করে প্রবেশ করুন' : 'Verify & Log In'}
                         <CheckCircle2 style={{ width: 16, height: 16 }} />
                       </>
                     )}
                   </button>
 
                   <div style={{ marginTop: 14, textAlign: 'center' }}>
-                    {otpCountdown > 0 ? (
+                    {patientOtpCountdown > 0 ? (
                       <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
-                        {isBangla ? `পুনরায় পাঠানোর সময়: ` : `Resend code in `}<strong>{otpCountdown}s</strong>
+                        {isBangla ? `পুনরায় পাঠানোর সময়: ` : `Resend code in `}<strong>{patientOtpCountdown}s</strong>
                       </span>
                     ) : (
                       <button
                         type="button"
-                        onClick={handleRequestOtp}
-                        disabled={otpLoading}
-                        style={{
-                          background: 'none', border: 'none', color: 'var(--color-primary, #0d7c6e)',
-                          fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer', textDecoration: 'underline'
-                        }}
+                        onClick={handleSendPatientOtp}
+                        disabled={loading}
+                        style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer', textDecoration: 'underline' }}
                       >
                         {isBangla ? 'পুনরায় কোড পাঠান' : 'Resend Verification Code'}
                       </button>
@@ -443,131 +635,309 @@ export default function SignInPage() {
                 </form>
               )}
             </div>
-          ) : (
-            /* ═══ PASSWORD AUTH FLOW (Staff & Optional Patient Password) ═══ */
-            <form onSubmit={handleSubmit} className="auth-form" noValidate>
-              <div className="auth-field">
-                <label htmlFor="identifier">
-                  {activeTab === 'patient' 
-                    ? (isBangla ? 'মোবাইল নম্বর বা ইমেইল' : 'Mobile Number or Email') 
-                    : (isBangla ? 'ইমেইল বা ফোন নম্বর' : 'Email Address or Phone')}
-                </label>
-                <div className="auth-input-wrap">
-                  {activeTab === 'patient' ? (
-                    <Phone style={{ width: 16, height: 16 }} />
-                  ) : (
-                    <Mail style={{ width: 16, height: 16 }} />
-                  )}
-                  <input
-                    id="identifier"
-                    type="text"
-                    placeholder={
-                      activeTab === 'patient'
-                        ? "e.g., 01711223344 or patient@gmail.com"
-                        : "you@example.com or phone"
-                    }
-                    value={form.identifier}
-                    onChange={e => setForm({ ...form, identifier: e.target.value })}
-                    autoComplete="username"
-                    required
-                    aria-label="Mobile Number or Email"
-                  />
-                </div>
-              </div>
-
-              <div className="auth-field">
-                <label htmlFor="password">
-                  {isBangla ? 'পাসওয়ার্ড' : 'Password'}
-                </label>
-                <div className="auth-input-wrap">
-                  <Lock style={{ width: 16, height: 16 }} />
-                  <input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder={isBangla ? 'পাসওয়ার্ড লিখুন' : 'Enter your password'}
-                    value={form.password}
-                    onChange={e => setForm({ ...form, password: e.target.value })}
-                    autoComplete="current-password"
-                    required
-                    aria-label="Password"
-                  />
-                  <button
-                    type="button"
-                    className="auth-pw-toggle"
-                    onClick={() => setShowPassword(v => !v)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff style={{ width: 15, height: 15 }} /> : <Eye style={{ width: 15, height: 15 }} />}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                id="sign-in-submit"
-                type="submit"
-                className="btn btn-primary"
-                style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', marginTop: 'var(--sp-2)', gap: 8 }}
-                disabled={loading}
-              >
-                {loading ? (
-                  <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> {isBangla ? 'সাইন ইন হচ্ছে...' : 'Signing in…'}</>
-                ) : (
-                  <>
-                    {isBangla 
-                      ? `${activePortalLabelBn} পোর্টাল-এ প্রবেশ করুন`
-                      : `Enter Portal as ${activePortalLabelEn}`}
-                    <ArrowRight style={{ width: 16, height: 16 }} />
-                  </>
-                )}
-              </button>
-            </form>
           )}
 
-          {activeTab !== 'patient' && activeTab !== 'super_admin' && (
-            <div style={{ marginTop: '16px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>
-              {isBangla ? 'নতুন ডাক্তার, ফার্মেসি মালিক অথবা হাসপাতাল কর্তৃপক্ষ? ' : 'Are you a new doctor, pharmacy owner, or hospital authority? '}
-              <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 700 }}>
-                Register your facility / সাইন আপ করুন →
-              </Link>
+          {/* ═══ VIEW 3: IN-WINDOW FORGOT PASSWORD (STEP 1: IDENTIFIER) ═══ */}
+          {viewMode === 'forgot_identifier' && (
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+                <button
+                  type="button"
+                  onClick={() => { setViewMode('signin'); setError(''); }}
+                  style={{ background: 'none', border: 'none', color: 'var(--color-text-secondary)', cursor: 'pointer', padding: 4 }}
+                >
+                  <ArrowLeft style={{ width: 18, height: 18 }} />
+                </button>
+                <h1 className="auth-form-card__title" style={{ margin: 0, fontSize: '1.45rem' }}>
+                  {isBangla ? 'পাসওয়ার্ড পুনরুদ্ধার' : 'Reset Your Password'}
+                </h1>
+              </div>
+              <p className="auth-form-card__subtitle" style={{ marginBottom: 20 }}>
+                {isBangla
+                  ? 'আপনার অ্যাকাউন্টের নিবন্ধিত ইমেইল বা হোয়াটসঅ্যাপ নম্বর লিখুন।'
+                  : 'Enter your registered email address or WhatsApp number to receive a secure recovery code.'}
+              </p>
+
+              {error && (
+                <div className="auth-error" style={{ marginBottom: 16 }}>
+                  <AlertCircle style={{ width: 16, height: 16, flexShrink: 0 }} />
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleRequestPasswordResetOtp} className="auth-form" noValidate>
+                <div className="auth-field">
+                  <label htmlFor="reset-id">
+                    {isBangla ? 'ইমেইল অ্যাড্রেস বা হোয়াটসঅ্যাপ নম্বর *' : 'Email Address or WhatsApp Number *'}
+                  </label>
+                  <div className="auth-input-wrap">
+                    <Mail style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} />
+                    <input
+                      id="reset-id"
+                      type="text"
+                      placeholder={isBangla ? 'e.g. user@gmail.com বা 017XXXXXXXX' : 'e.g. user@gmail.com or 017XXXXXXXX'}
+                      value={resetIdentifier}
+                      onChange={e => { setResetIdentifier(e.target.value); setError(''); }}
+                      required
+                      disabled={loading}
+                      autoFocus
+                    />
+                  </div>
+                  <span style={{ fontSize: '0.74rem', color: 'var(--color-text-muted)', marginTop: 4 }}>
+                    {isBangla ? 'নিবন্ধিত ঠিকানায় ৬ সংখ্যার একটি ওটিপি কোড পাঠানো হবে।' : 'A 6-digit recovery code will be dispatched to your verified contact.'}
+                  </span>
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8, marginTop: 8 }}
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> Sending Code…</>
+                  ) : (
+                    <>
+                      {isBangla ? 'কোড পাঠান' : 'Send Recovery Code'}
+                      <ArrowRight style={{ width: 16, height: 16 }} />
+                    </>
+                  )}
+                </button>
+
+                <div style={{ textAlign: 'center', marginTop: 16 }}>
+                  <button
+                    type="button"
+                    onClick={() => { setViewMode('signin'); setError(''); }}
+                    style={{ background: 'none', border: 'none', color: 'var(--color-text-muted)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline' }}
+                  >
+                    {isBangla ? '← লগইন উইন্ডোতে ফিরুন' : '← Return to Log In'}
+                  </button>
+                </div>
+              </form>
             </div>
           )}
 
-          {/* Discreet Admin Login Access */}
-          <div style={{ marginTop: '12px', textAlign: 'center' }}>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab(activeTab === 'super_admin' ? 'patient' : 'super_admin');
-                setError('');
-              }}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '2px 8px',
-                fontSize: '0.73rem',
-                color: activeTab === 'super_admin' ? 'var(--color-primary)' : 'var(--color-text-muted)',
-                fontWeight: activeTab === 'super_admin' ? 700 : 500,
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                opacity: 0.85
-              }}
-            >
-              {activeTab === 'super_admin'
-                ? (isBangla ? '← সাধারণ পোর্টালে ফিরুন' : '← Return to Healthcare Portals')
-                : (isBangla ? 'সিস্টেম অ্যাডমিন পোর্টাল' : 'Platform Admin Sign-in')}
-            </button>
-          </div>
+          {/* ═══ VIEW 4: IN-WINDOW FORGOT PASSWORD (STEP 2: OTP VERIFICATION) ═══ */}
+          {viewMode === 'forgot_otp' && (
+            <div>
+              <div style={{ textAlign: 'center', marginBottom: 16 }}>
+                <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(13,124,110,0.1)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px auto' }}>
+                  <KeyRound style={{ width: 22, height: 22 }} />
+                </div>
+                <h1 className="auth-form-card__title" style={{ margin: '0 0 6px 0', fontSize: '1.35rem' }}>
+                  {isBangla ? 'যাচাইকরণ কোড লিখুন' : 'Enter Verification Code'}
+                </h1>
+                <p style={{ fontSize: '0.84rem', color: 'var(--color-text-secondary)', margin: 0 }}>
+                  {isBangla ? 'কোডটি পাঠানো হয়েছে: ' : 'We sent a 6-digit recovery code to: '}
+                  <strong>{maskedDestination || resetIdentifier}</strong>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => { setViewMode('forgot_identifier'); setError(''); }}
+                  style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginTop: 6 }}
+                >
+                  {isBangla ? 'ঠিকানা পরিবর্তন করুন' : 'Change contact details'}
+                </button>
+              </div>
 
-          <p className="auth-footer" style={{ marginTop: '16px' }}>
+              {error && (
+                <div className="auth-error" style={{ marginBottom: 16 }}>
+                  <AlertCircle style={{ width: 16, height: 16, flexShrink: 0 }} />
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleVerifyPasswordResetOtp} className="auth-form" noValidate>
+                <div className="auth-field" style={{ marginBottom: 20 }}>
+                  <label style={{ textAlign: 'center', display: 'block', marginBottom: 10, fontWeight: 700, fontSize: '0.85rem' }}>
+                    {isBangla ? '৬ সংখ্যার কোড' : '6-Digit Security Code'}
+                  </label>
+                  <div
+                    onPaste={handleResetDigitPaste}
+                    style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: '8px', maxWidth: '340px', margin: '0 auto' }}
+                  >
+                    {resetOtpDigits.map((digit, idx) => (
+                      <input
+                        key={idx}
+                        ref={otpInputRefs[idx]}
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        maxLength={1}
+                        value={digit}
+                        onChange={e => handleResetDigitChange(idx, e.target.value)}
+                        onKeyDown={e => handleResetDigitKeyDown(idx, e)}
+                        disabled={loading}
+                        aria-label={`Digit ${idx + 1}`}
+                        style={{
+                          width: '100%', height: '50px', fontSize: '1.45rem', fontWeight: '800',
+                          textAlign: 'center', borderRadius: '10px',
+                          border: digit ? '2px solid var(--color-primary)' : '1.5px solid var(--color-border)',
+                          background: digit ? 'rgba(13,124,110,0.04)' : 'white',
+                          color: 'var(--color-text-primary)', outline: 'none', boxSizing: 'border-box'
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8 }}
+                  disabled={loading || resetOtpDigits.join('').length !== 6}
+                >
+                  {loading ? (
+                    <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> Verifying…</>
+                  ) : (
+                    <>
+                      {isBangla ? 'কোড যাচাই করুন' : 'Verify Code'}
+                      <ShieldCheck style={{ width: 16, height: 16 }} />
+                    </>
+                  )}
+                </button>
+
+                <div style={{ marginTop: 14, textAlign: 'center' }}>
+                  {resetCountdown > 0 ? (
+                    <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
+                      {isBangla ? `পুনরায় পাঠানোর সময়: ` : `Resend in `}<strong>{resetCountdown}s</strong>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleRequestPasswordResetOtp}
+                      disabled={loading}
+                      style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer', textDecoration: 'underline' }}
+                    >
+                      {isBangla ? 'পুনরায় কোড পাঠান' : 'Resend Code'}
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* ═══ VIEW 5: IN-WINDOW FORGOT PASSWORD (STEP 3: NEW PASSWORD) ═══ */}
+          {viewMode === 'forgot_reset' && (
+            <div>
+              <h1 className="auth-form-card__title" style={{ marginBottom: 6, fontSize: '1.45rem' }}>
+                {isBangla ? 'নতুন পাসওয়ার্ড নির্ধারণ করুন' : 'Set New Password'}
+              </h1>
+              <p className="auth-form-card__subtitle" style={{ marginBottom: 20 }}>
+                {isBangla ? 'আপনার অ্যাকাউন্টের জন্য কমপক্ষে ৬ অক্ষরের একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন।' : 'Create a secure new password of at least 6 characters.'}
+              </p>
+
+              {error && (
+                <div className="auth-error" style={{ marginBottom: 16 }}>
+                  <AlertCircle style={{ width: 16, height: 16, flexShrink: 0 }} />
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleCompletePasswordReset} className="auth-form" noValidate>
+                <div className="auth-field">
+                  <label htmlFor="new-pw">
+                    {isBangla ? 'নতুন পাসওয়ার্ড *' : 'New Password *'}
+                  </label>
+                  <div className="auth-input-wrap">
+                    <Lock style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} />
+                    <input
+                      id="new-pw"
+                      type={showNewPassword ? 'text' : 'password'}
+                      placeholder={isBangla ? 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)' : 'Enter new password (min 6 characters)'}
+                      value={newPassword}
+                      onChange={e => { setNewPassword(e.target.value); setError(''); }}
+                      required
+                      disabled={loading}
+                      autoFocus
+                    />
+                    <button
+                      type="button"
+                      className="auth-pw-toggle"
+                      onClick={() => setShowNewPassword(v => !v)}
+                      aria-label="Toggle password visibility"
+                      tabIndex={-1}
+                    >
+                      {showNewPassword ? <EyeOff style={{ width: 15, height: 15 }} /> : <Eye style={{ width: 15, height: 15 }} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="auth-field">
+                  <label htmlFor="confirm-pw">
+                    {isBangla ? 'নতুন পাসওয়ার্ড নিশ্চিত করুন *' : 'Confirm New Password *'}
+                  </label>
+                  <div className="auth-input-wrap">
+                    <Lock style={{ width: 16, height: 16, color: 'var(--color-text-muted)' }} />
+                    <input
+                      id="confirm-pw"
+                      type={showNewPassword ? 'text' : 'password'}
+                      placeholder={isBangla ? 'পুনরায় পাসওয়ার্ড লিখুন' : 'Confirm new password'}
+                      value={confirmPassword}
+                      onChange={e => { setConfirmPassword(e.target.value); setError(''); }}
+                      required
+                      disabled={loading}
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8, marginTop: 8 }}
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> Updating Password…</>
+                  ) : (
+                    <>
+                      {isBangla ? 'পাসওয়ার্ড পরিবর্তন সম্পন্ন করুন' : 'Update Password'}
+                      <CheckCircle2 style={{ width: 16, height: 16 }} />
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* ═══ VIEW 6: IN-WINDOW FORGOT PASSWORD (STEP 4: SUCCESS) ═══ */}
+          {viewMode === 'forgot_success' && (
+            <div style={{ textAlign: 'center', padding: '12px 0' }}>
+              <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
+                <CheckCircle2 style={{ width: 32, height: 32 }} />
+              </div>
+              <h1 className="auth-form-card__title" style={{ margin: '0 0 8px 0', fontSize: '1.45rem' }}>
+                {isBangla ? 'পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!' : 'Password Reset Successful!'}
+              </h1>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.88rem', lineHeight: 1.5, marginBottom: 24 }}>
+                {isBangla
+                  ? 'আপনার নতুন পাসওয়ার্ড সফলভাবে সংরক্ষিত হয়েছে। এখন আপনি নতুন পাসওয়ার্ড দিয়ে লগইন করতে পারেন।'
+                  : 'Your account password has been updated securely. You can now log in with your new password.'}
+              </p>
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  setForm({ identifier: resetIdentifier, password: '' });
+                  setViewMode('signin');
+                  setError('');
+                }}
+                style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8 }}
+              >
+                {isBangla ? 'এখন লগইন করুন' : 'Log In Now'}
+                <ArrowRight style={{ width: 16, height: 16 }} />
+              </button>
+            </div>
+          )}
+
+          {/* Footer Terms & Privacy Policy */}
+          <p className="auth-footer" style={{ marginTop: 24 }}>
             By continuing, you agree to Niramoy's{' '}
             <button
               type="button"
               onClick={() => setLegalModal({ open: true, topic: 'terms' })}
-              style={{
-                background: 'none', border: 'none', padding: 0,
-                color: 'var(--color-primary)', fontWeight: 700,
-                cursor: 'pointer', textDecoration: 'underline'
-              }}
+              style={{ background: 'none', border: 'none', padding: 0, color: 'var(--color-primary)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
             >
               Terms of Service
             </button>{' '}
@@ -575,11 +945,7 @@ export default function SignInPage() {
             <button
               type="button"
               onClick={() => setLegalModal({ open: true, topic: 'privacy' })}
-              style={{
-                background: 'none', border: 'none', padding: 0,
-                color: 'var(--color-primary)', fontWeight: 700,
-                cursor: 'pointer', textDecoration: 'underline'
-              }}
+              style={{ background: 'none', border: 'none', padding: 0, color: 'var(--color-primary)', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
             >
               Privacy Policy
             </button>.

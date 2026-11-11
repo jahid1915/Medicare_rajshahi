@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alneed-gold-capsule-capsule_b252cdce",
+  "slug": "alneed-gold-capsule-capsule",
+  "identity": {
+    "brandName": "Alneed Gold Capsule",
+    "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+    "activeIngredients": [
+      "Elemental Iron (ron Polymaltose Complex)",
+      "Folic Acid",
+      "Zin"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (1 Strip)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:07.901Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "1b2810538ae739015fc5232c116bea1c3dc465eb964fe7d445c02a5f36147ceb",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/detail.webp",
+        "checksumSha256": "2228e7af3dbbec9afa6df57ebc06fb9dfe7c9e9b2f781bb52325dcff9a87b8e1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/thumbnail.webp",
+        "checksumSha256": "1192cb1b5a077c2cef7c55f06a275c94fcc8c3e3a235d6f833472fa8619bf6f4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alneed-gold-capsule.png",
+        "checksumSha256": "b252cdcee45d6b97838eae545e0944b555aed51ab33a53f247d65459e9098646",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\alneed-gold-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22950/alneed-gold-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:07.901Z",
+    "lastUpdatedAt": "2026-10-28T07:56:07.901Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:07.901Z"
+  }
+}

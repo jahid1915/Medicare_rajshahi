@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_napadol-tablet-375mg_d869795f",
+  "slug": "napadol-tablet-375mg",
+  "identity": {
+    "brandName": "Napadol",
+    "genericName": "Paracetamol + Tramadol Hydrochloride",
+    "activeIngredients": [
+      "Paracetamol",
+      "Tramadol Hydrochloride"
+    ],
+    "strength": "37/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(325mg+37.5mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 586.4,
+    "listPrice": 651.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(325mg+37.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:34.990Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "0c069fc187963115efa251e141df8b457081c5bbb391c430556f10cbe3323b53",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/detail.webp",
+        "checksumSha256": "72baa150f0e28a2c156f34b7f263e0c45fede9dbe5c9a91102f9ec63fc1321db"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/thumbnail.webp",
+        "checksumSha256": "807f2ec7abc625c9eba3c371e7e1e6ee75db71d498471ee2c5fcd0422fa6bf3d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "napadol-tablet-325mg-37-5mg.png",
+        "checksumSha256": "d869795f8f088c36388455891cf3805b1036faeb26eaf086056f4bacadcf3e4e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\napadol-tablet-325mg-37-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25311/napadol-tablet-325mg-37-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:34.990Z",
+    "lastUpdatedAt": "2026-10-28T08:01:34.990Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:34.990Z"
+  }
+}

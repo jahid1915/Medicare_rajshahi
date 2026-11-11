@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_maximilk-capsule-capsule_fddab171",
+  "slug": "maximilk-capsule-capsule",
+  "identity": {
+    "brandName": "Maximilk Capsule",
+    "genericName": "Fennel Fenugreek Cumin Aniseed Cumin & Dill Powder",
+    "activeIngredients": [
+      "Fennel Fenugreek Cumin Aniseed Cumin & Dill Powder"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "6 Capsules (1 Strip) ”",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "6 Capsules (1 Strip) ”",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:55:49.653Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "152916350f740e3f1d76a6f082a5a5b5c0b019564b8742704b8ea3ade21f1a42",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/detail.webp",
+        "checksumSha256": "94d97eeb4dba1e0e722b002197e23e12eae3ab697c4337955ef0238c328ce9e1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/thumbnail.webp",
+        "checksumSha256": "87c8022d2bdd080758c5de0c59b0900c196aa88c3159ecf86b140ec2448e3ff2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "maximilk-capsule.png",
+        "checksumSha256": "fddab171b24f1e4efcfad73796d2cc3f527e1a190145ad153315d7c4fc90b42b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\maximilk-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/45562/maximilk-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:49.653Z",
+    "lastUpdatedAt": "2026-10-28T07:55:49.653Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:49.653Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_caryon-10-tablet-10mg_02750079",
+  "slug": "caryon-10-tablet-10mg",
+  "identity": {
+    "brandName": "Caryon 10",
+    "genericName": "Dydrogesterone",
+    "activeIngredients": [
+      "Dydrogesterone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:03.785Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "91ff89177d283ae7b6978da100ba5f1954dd6c6a677f9aa534da69c3cb263970",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/detail.webp",
+        "checksumSha256": "60e12a4da4911d004736891a5cc697cf83c0c463530873c9c7559b0611cf0b48"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/thumbnail.webp",
+        "checksumSha256": "df35c88968de3fa0bdeb5ade28e712c99b42c970655b9a25388abf9956f19a3d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "caryon-10-tablet-10mg.png",
+        "checksumSha256": "027500793f529f737515fc8bface6a4b8b22836de87a269d8a9fb235dfc6fb01",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\caryon-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28810/caryon-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:03.785Z",
+    "lastUpdatedAt": "2026-10-28T08:00:03.785Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:03.785Z"
+  }
+}

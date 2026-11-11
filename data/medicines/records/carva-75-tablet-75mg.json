@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_carva-75-tablet-75mg_b023d674",
+  "slug": "carva-75-tablet-75mg",
+  "identity": {
+    "brandName": "Carva 75",
+    "genericName": "Aspirin",
+    "activeIngredients": [
+      "Aspirin"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:42.901Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "feab074a477c850b0e0cb710ba0bad8bf9164662df3f59f622f2874babb73d71",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/detail.webp",
+        "checksumSha256": "37029336f33003cc8bc4fef32d92df92d2aa2281493d1ce8f650c22788cf5e79"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/thumbnail.webp",
+        "checksumSha256": "07ca186e6a2ecba9a3933f21164d515379f0cdf65b3557301bba5850eb6deb7c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "carva-75-tablet-75mg.png",
+        "checksumSha256": "b023d674654f7e1232f80c8eaa1f2a0012b7210a990ec7dce08d3a219e4311ba",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\carva-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/3349/carva-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:42.901Z",
+    "lastUpdatedAt": "2026-10-28T07:54:42.901Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:42.901Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "a99d5d46ef47dacdb5d9de7086e7faa35e3a0b9072ad4847d5b39c81371d4478",
+  "size": 2924,
+  "uploadedAt": "2026-10-28T07:58:37.999Z",
+  "medicineSlug": "lexel-25-tablet-25mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

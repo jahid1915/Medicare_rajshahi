@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-rise-1000-tablet-1000iu_098ff6fe",
+  "slug": "d-rise-1000-tablet-1000iu",
+  "identity": {
+    "brandName": "D-Rise 1000",
+    "genericName": "Cholecalciferol",
+    "activeIngredients": [
+      "Cholecalciferol"
+    ],
+    "strength": "1000iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": ": tablet-(10001U)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 575.6,
+    "listPrice": 639.56,
+    "discountPercent": 10,
+    "priceUnit": ": tablet-(10001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:34.225Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "80dff4faa96a833be7420b560aa3524ab380464908080ad0e971f966f7de5e83",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/detail.webp",
+        "checksumSha256": "298cdfafa1a0709f45860ca64b18ec801cf6936c33e7cb38f8fb0a8bbc312ad2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/thumbnail.webp",
+        "checksumSha256": "243ce5d40931c0290e018c0a91471b0fd7c50883c698d473606dec0f2938dbd5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-rise-1000-tablet-1000iu.png",
+        "checksumSha256": "098ff6fe04e10efde6bca5050bd22964aed376a9c5425548aaadc2eecf1bba64",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-rise-1000-tablet-1000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/67405/d-rise-1000-tablet-1000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:34.225Z",
+    "lastUpdatedAt": "2026-10-28T08:04:34.225Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:34.225Z"
+  }
+}

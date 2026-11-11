@@ -2,7 +2,7 @@ import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import NiramoyNavbar from './PublicHeader';
 import NiramoyFooter from './NiramoyFooter';
-import MobileBottomNav from './MobileBottomNav';
+import FloatingAIAssistant from '../AI/FloatingAIAssistant';
 
 export default function PublicLayout() {
   const location = useLocation();
@@ -17,7 +17,7 @@ export default function PublicLayout() {
         </div>
       </main>
       <NiramoyFooter />
-      <MobileBottomNav />
+      {!['/ai', '/ai-assistant'].includes(location.pathname) && <FloatingAIAssistant />}
     </div>
   );
 }

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ginton-30capsules-capsule_10314315",
+  "slug": "ginton-30capsules-capsule",
+  "identity": {
+    "brandName": "Ginton 30capsules",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Sexual Wellness > Ginton 30capsules",
+    "manufacturer": "2) Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 586.4,
+    "listPrice": 651.56,
+    "discountPercent": 10,
+    "priceUnit": "Sexual Wellness > Ginton 30capsules",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:48.068Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "d0f2c8f3dc16667c86885b45c264c88207c9927b7cd42ce1ba28ecbb8dfa9be3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/detail.webp",
+        "checksumSha256": "c07ae40825179e9b35fc5970d39fb4f7dfad09def4f39c3c9e9f64ee11d38cfa"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/thumbnail.webp",
+        "checksumSha256": "efd12c482416e6edfb5a51d349b4ed164622e4f24ceb55045583e0129e7c6664"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ginton-30capsules.png",
+        "checksumSha256": "1031431528e23ee80fb77540882c05d6ecbf898b85e221ec11864a891b490a2f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\ginton-30capsules.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28735/ginton-30capsules"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:48.068Z",
+    "lastUpdatedAt": "2026-10-28T07:55:48.068Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:48.068Z"
+  }
+}

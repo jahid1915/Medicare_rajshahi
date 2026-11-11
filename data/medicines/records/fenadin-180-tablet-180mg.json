@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fenadin-180-tablet-180mg_84175821",
+  "slug": "fenadin-180-tablet-180mg",
+  "identity": {
+    "brandName": "Fenadin 180",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "180mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(180mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(180mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:29.835Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "690264e955b54309d438f30d0cd06e29531cb71c32293be0dbdfe0b6d53d36e9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/detail.webp",
+        "checksumSha256": "485ec6d61683b5e82ff3e3aa2f6b2028622702da27fccdbe96371671fa33e0b6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/thumbnail.webp",
+        "checksumSha256": "b8da70cd1837de1c5db3e21ea706f1041aa95e3ab55128b9b119d46b498a738c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fenadin-180-tablet-180mg.png",
+        "checksumSha256": "841758219c3f8a94029333e90c93b4165dcca3f29a075a1a32e70aaf4ea79ea7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\fenadin-180-tablet-180mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7393/fenadin-180-tablet-180mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:29.835Z",
+    "lastUpdatedAt": "2026-10-28T08:03:29.835Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:29.835Z"
+  }
+}

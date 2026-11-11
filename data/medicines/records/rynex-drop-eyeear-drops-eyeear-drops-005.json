@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rynex-drop-eyeear-drops-eyeear-drops-005_95d827f2",
+  "slug": "rynex-drop-eyeear-drops-eyeear-drops-005",
+  "identity": {
+    "brandName": "Rynex Drop Eye/Ear Drops",
+    "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+    "activeIngredients": [
+      "Oxymetazoline Hydrochloride .05 % Nasal prep"
+    ],
+    "strength": "0.05%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Nasal Drop-(0.05%)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.05,
+    "listPrice": 0.06,
+    "discountPercent": 10,
+    "priceUnit": "Nasal Drop-(0.05%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:07.378Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "7af83f19b668333e0234ff47fb14899c41dead87c5e6c870384cbd7f75186e97",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/detail.webp",
+        "checksumSha256": "3a0003135fe53026fc84adc3566a9df9a9553dc51a1f193b26e62e5cb8fa28c5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/thumbnail.webp",
+        "checksumSha256": "43829bef5a242da5ec92aa0bbc853d1c49f3237403e0c6d4c3f3c1166d5456c4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-005/7af83f19b668/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rynex-nasal-drop-0-05.png",
+        "checksumSha256": "95d827f213da0181de436c8fdc4c7df714ee7310702d686a6c4c48fc6e7bf7f1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\rynex-nasal-drop-0-05.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22711/rynex-nasal-drop-0-05"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:07.378Z",
+    "lastUpdatedAt": "2026-10-28T07:58:07.378Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:07.378Z"
+  }
+}

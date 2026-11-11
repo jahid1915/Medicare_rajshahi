@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rhinozol-01-drop-eyeear-drops-eyeear-drops-01_13ddedb0",
+  "slug": "rhinozol-01-drop-eyeear-drops-eyeear-drops-01",
+  "identity": {
+    "brandName": "Rhinozol 0.1% Drop Eye/Ear Drops",
+    "genericName": "Xylometazoline Hydrochloride 0.1% Nasal prep",
+    "activeIngredients": [
+      "Xylometazoline Hydrochloride 0.1% Nasal prep"
+    ],
+    "strength": "0.1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Nasal Drop-(010%)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Nasal Drop-(010%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:05.614Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "302514d73ec87cc83679c554b921540637184102f80dc7e9bfc27468d8349bcb",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/detail.webp",
+        "checksumSha256": "206ed07623899b6e4483935f4668af727f9581fbee8f849700ee696d38e87982"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/thumbnail.webp",
+        "checksumSha256": "d8e39fc28f7c5c3e6d488b677def00bd891e182d7e334b90c5acd25f3991b8a3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/rhinozol-01-drop-eyeear-drops-eyeear-drops-01/302514d73ec8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rhinozol-0-1-nasal-drop-0-10.png",
+        "checksumSha256": "13ddedb0afb442b2ec94c954d726eb123404497e6cac43d9c178b8f1fc5ad216",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\rhinozol-0-1-nasal-drop-0-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22842/rhinozol-0-1-nasal-drop-0-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:05.614Z",
+    "lastUpdatedAt": "2026-10-28T07:58:05.614Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:05.614Z"
+  }
+}

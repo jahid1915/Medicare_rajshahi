@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fexomin-120-tablet-120mg_85ca38cc",
+  "slug": "fexomin-120-tablet-120mg",
+  "identity": {
+    "brandName": "Fexomin 120",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "120mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "f Tablet-(120mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "f Tablet-(120mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:33.424Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "f04d114b43ddf90a6a86c573ab737a5fe0a402000039368b360894335fcd5e52",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/detail.webp",
+        "checksumSha256": "17ea9cef3ce66ec3b2c53a8367335845f3d28d66075a9e0bfed6a6f51d01364e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/thumbnail.webp",
+        "checksumSha256": "5642fad2ef1773c871f3c7924f55e6c64407f203a8c339996383c65d0a06fdd9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fexomin-120-tablet-120mg.png",
+        "checksumSha256": "85ca38cce7194ed7cb985c59b21e68bc9b1fae40e1a75f246f94ff889d1b03ee",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\fexomin-120-tablet-120mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7569/fexomin-120-tablet-120mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:33.424Z",
+    "lastUpdatedAt": "2026-10-28T08:03:33.424Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:33.424Z"
+  }
+}

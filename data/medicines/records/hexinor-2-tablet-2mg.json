@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hexinor-2-tablet-2mg_a253feb2",
+  "slug": "hexinor-2-tablet-2mg",
+  "identity": {
+    "brandName": "Hexinor 2",
+    "genericName": "Trihexyphenidyl Hydrochloride",
+    "activeIngredients": [
+      "Trihexyphenidyl Hydrochloride"
+    ],
+    "strength": "2mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 549.5,
+    "listPrice": 610.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:38.266Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "29af8c1752d53578bbc4f4f7cdd9d542807a8e00f8300adbac6b0f899e1c767b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/detail.webp",
+        "checksumSha256": "6be9cdf3dced5bdff137ab2ec876560471a2831d1d895da3b5bc910a618fd917"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/thumbnail.webp",
+        "checksumSha256": "92a90a20a27d01a732a0415b47850e0a943eff5f9018bd36bb700a91ab99ac84"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hexinor-2-tablet-2mg.png",
+        "checksumSha256": "a253feb22f6894eeb1db322c335644151e20085dd9e4cb044368e82d52fa66ad",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\hexinor-2-tablet-2mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9076/hexinor-2-tablet-2mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:38.266Z",
+    "lastUpdatedAt": "2026-10-28T07:59:38.266Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:38.266Z"
+  }
+}

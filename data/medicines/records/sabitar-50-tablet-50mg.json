@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sabitar-50-tablet-50mg_53103247",
+  "slug": "sabitar-50-tablet-50mg",
+  "identity": {
+    "brandName": "Sabitar 50",
+    "genericName": "Sacubitril + Valsartan",
+    "activeIngredients": [
+      "Sacubitril",
+      "Valsartan"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(50mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:13.305Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "2b758ad7b31455805869385da752ef459e7ee919724d4695c3cc11a4f82f373f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/detail.webp",
+        "checksumSha256": "a636f58164a0e5abe397089a5a03433122f55a830272b638be0a344cf13e969d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/thumbnail.webp",
+        "checksumSha256": "592d40a72dff8286363c6f8946541875dfcba1317aa3c13ab21ecc980e4a13ba"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sabitar-50-tablet-50mg.png",
+        "checksumSha256": "531032476e969814aed35f0e1d02c188b9dbb97ed5aa120bbd2b8ef17b8693de",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\sabitar-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23931/sabitar-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:13.305Z",
+    "lastUpdatedAt": "2026-10-28T07:55:13.305Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:13.305Z"
+  }
+}

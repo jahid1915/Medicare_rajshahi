@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dimerol-mr-60-tablet-60mg_8bccfba2",
+  "slug": "dimerol-mr-60-tablet-60mg",
+  "identity": {
+    "brandName": "Dimerol MR 60",
+    "genericName": "Gliclazide",
+    "activeIngredients": [
+      "Gliclazide"
+    ],
+    "strength": "60mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(60mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(60mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:13.357Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "f69722651d93ce1ea9b4350a9042b3857011ba4668c2d8b76ba1efa4fc1e1557",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/detail.webp",
+        "checksumSha256": "a5752f58d6190153ab8e58731b47800822e576e9a361e92e0567fa22bb8543bd"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/thumbnail.webp",
+        "checksumSha256": "19c59d5649e8a9c1958c4a94411a8040f080d10561a35fd86428817b313f5fb0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dimerol-mr-60-tablet-60mg.png",
+        "checksumSha256": "8bccfba23d736085dfce52a46d8363d76f05c94f3837e47120e35244bb01bec2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\dimerol-mr-60-tablet-60mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5657/dimerol-mr-60-tablet-60mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:13.357Z",
+    "lastUpdatedAt": "2026-10-28T08:00:13.357Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:13.357Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_depiquin-cream-topicalointment-topicalointment-4_09734f32",
+  "slug": "depiquin-cream-topicalointment-topicalointment-4",
+  "identity": {
+    "brandName": "Depiquin Cream Topical/Ointment",
+    "genericName": "Hydroquinone",
+    "activeIngredients": [
+      "Hydroquinone"
+    ],
+    "strength": "4%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:49.403Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/original.webp",
+      "width": 480,
+      "height": 308,
+      "mimeType": "image/webp",
+      "checksumSha256": "b4e34892d5f5f8d9847ebfe7d4a782d10b13f0e9cba78b101ac2c1632af28955",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/detail.webp",
+        "checksumSha256": "30f87e4bd1eb082c55132108068ac45e9be60ad1cf816629f628746636c88eec"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/thumbnail.webp",
+        "checksumSha256": "9c666197a6e06485ea59ed7d54ee241b61c3b875f12fe80207f5210d95476599"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "depiquin-cream-4.png",
+        "checksumSha256": "09734f32e0ae54983b7c07440f3d247c6b89a9e0dd68375f8e41528c84b54a9c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\depiquin-cream-4.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5178/depiquin-cream-4"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:49.403Z",
+    "lastUpdatedAt": "2026-10-28T08:00:49.403Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:49.403Z"
+  }
+}

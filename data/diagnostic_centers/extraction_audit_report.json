@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-10-28T19:57:16.930Z",
+  "sourceUrl": "https://www.google.com/maps/search/Diagnostics+in+rajshahi/@24.3636649,88.6241339,15z?hl=en",
+  "totalListingsEncountered": 214,
+  "totalUniqueCentersVerified": 173,
+  "totalExcludedNonMedical": 3,
+  "totalExcludedNoLocation": 0,
+  "areaDistribution": {
+    "Laxmipur": 151,
+    "Natore Road": 1,
+    "Ghoshpara": 2,
+    "Station Road": 5,
+    "Kazla": 10,
+    "Kazihata": 2,
+    "C&B More": 1,
+    "Motihar": 1
+  },
+  "withPhoneCount": 126,
+  "withRatingCount": 123,
+  "excludedNonMedical": [
+    {
+      "name": "Surveying Lab",
+      "reason": "Non-medical educational engineering laboratory"
+    },
+    {
+      "name": "Fluid Lab, Civil Engineering Dept. ,RUET",
+      "reason": "Non-medical educational engineering laboratory"
+    },
+    {
+      "name": "Environment Lab, Civil Engineering",
+      "reason": "Non-medical educational engineering laboratory"
+    }
+  ],
+  "excludedNoLocation": []
+}

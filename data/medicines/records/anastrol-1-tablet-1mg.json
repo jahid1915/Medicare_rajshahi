@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_anastrol-1-tablet-1mg_2fe54adc",
+  "slug": "anastrol-1-tablet-1mg",
+  "identity": {
+    "brandName": "Anastrol 1",
+    "genericName": "Anastrozole",
+    "activeIngredients": [
+      "Anastrozole"
+    ],
+    "strength": "1mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(1mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(1mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:13.954Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "6bceed4d7ce99b495f968a97110fc02677b995f351e912dc1ce4d9ef0207582d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/detail.webp",
+        "checksumSha256": "ba29c289524033114031a8dbe08d7c2130557eeeff3ef2221f02642d61933342"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/thumbnail.webp",
+        "checksumSha256": "05ee609335e9932ff3650e66d8288fb142ea6a25a97866e15b47d50dcb437e83"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "anastrol-1-tablet-1mg.png",
+        "checksumSha256": "2fe54adc5b1c606322dab9e9d87bd2b458ca653959a3a80e934be6d657cbad9e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\anastrol-1-tablet-1mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/45056/anastrol-1-tablet-1mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:13.955Z",
+    "lastUpdatedAt": "2026-10-28T07:58:13.955Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:13.955Z"
+  }
+}

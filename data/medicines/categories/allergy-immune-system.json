@@ -1,0 +1,283 @@
+{
+  "name": "Allergy Immune System",
+  "slug": "allergy-immune-system",
+  "folder": "14_allergy_immune_system",
+  "processedCount": 39,
+  "insertedCount": 39,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "alatrol-10-tablet-10mg",
+      "brandName": "Alatrol 10",
+      "genericName": "Cetirizine Dihydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "alatrol-60ml-syrup-syrup-60ml",
+      "brandName": "Alatrol 60ml Syrup",
+      "genericName": "Cetirizine Dihydrochloride",
+      "price": 531.67,
+      "imageVerified": true
+    },
+    {
+      "slug": "alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml",
+      "brandName": "Alatrol Paediatric Drops Pediatric Drops Eye/Ear Drops",
+      "genericName": "Cetirizine Dihydrochloride",
+      "price": 25.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "alcet-solution-solution-25mg5ml",
+      "brandName": "Alcet Solution",
+      "genericName": "Levocetrizine Dihydrochloride 0.1%",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "artica-10-tablet-10mg",
+      "brandName": "Artica 10",
+      "genericName": "Hydroxyzine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "artica-25-tablet-25mg",
+      "brandName": "Artica 25",
+      "genericName": "Hydroxyzine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "atrizin-10-tablet-10mg",
+      "brandName": "Atrizin 10",
+      "genericName": "Cetirizine Dihydrochloride",
+      "price": 540.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "axodin-120-tablet-120mg",
+      "brandName": "Axodin 120",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bet-a-tablet-500mcg",
+      "brandName": "Bet-A",
+      "genericName": "Betamethasone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bexidal-50-tablet-50mg",
+      "brandName": "Bexidal 50",
+      "genericName": "Mebhydrolin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bilan-20-tablet-20mg",
+      "brandName": "Bilan 20",
+      "genericName": "Bilastine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bilfast-20-tablet-20mg",
+      "brandName": "Bilfast 20",
+      "genericName": "Bilastine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bilista-20-tablet-20mg",
+      "brandName": "Bilista 20",
+      "genericName": "Bilastine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "billi-20-tablet-20mg",
+      "brandName": "Billi 20",
+      "genericName": "Bilastine",
+      "price": 202.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "clarigen-tablet-5mg",
+      "brandName": "Clarigen",
+      "genericName": "Levocetirizine Hydrochloride",
+      "price": 20.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "delfex-120-tablet-120mg",
+      "brandName": "Delfex 120",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "delfex-180-tablet-180mg",
+      "brandName": "Delfex 180",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 63.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "deslor-5-tablet-5mg",
+      "brandName": "Deslor 5",
+      "genericName": "Desloratadine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "diprosal-lotion-lotion-001",
+      "brandName": "Diprosal Lotion",
+      "genericName": "Betamethasone valerate 0.01% Topical",
+      "price": 0.01,
+      "imageVerified": true
+    },
+    {
+      "slug": "ebatin-10-tablet-10mg",
+      "brandName": "Ebatin 10",
+      "genericName": "Ebastine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "elargen-20-tablet-20mg",
+      "brandName": "Elargen 20",
+      "genericName": "Bilastine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fenadin-180-tablet-180mg",
+      "brandName": "Fenadin 180",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fenadin-50ml-suspension-suspension-50ml",
+      "brandName": "Fenadin 50ml Suspension",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 549.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "fexo-180-tablet-180mg",
+      "brandName": "Fexo 180",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fexo-60-tablet-60mg",
+      "brandName": "Fexo 60",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fexomin-120-tablet-120mg",
+      "brandName": "Fexomin 120",
+      "genericName": "Fexofenadine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "histal-tablet-4mg",
+      "brandName": "Histal",
+      "genericName": "Chiorpheniramine Maleate",
+      "price": 57.56,
+      "imageVerified": true
+    },
+    {
+      "slug": "loratin-10-tablet-10mg",
+      "brandName": "Loratin 10",
+      "genericName": "Loratadine",
+      "price": 27.09,
+      "imageVerified": true
+    },
+    {
+      "slug": "methotrax-10-tablet-10mg",
+      "brandName": "Methotrax 10",
+      "genericName": "Methotrexate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "momelo-nasal-spray-suspension-suspension",
+      "brandName": "Momelo Nasal Spray Suspension",
+      "genericName": "Mometasone Furoate + Olopatadine",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "oradin-10-tablet-10mg",
+      "brandName": "Oradin 10",
+      "genericName": "Loratadine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "roxyzin-25-tablet-25mg",
+      "brandName": "Roxyzin 25",
+      "genericName": "Hydroxyzine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rupa-10-tablet-10mg",
+      "brandName": "Rupa 10",
+      "genericName": "Rupatadine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rupadin-10-tablet-10mg",
+      "brandName": "Rupadin 10",
+      "genericName": "Rupatadine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "seasonix-tablet-5mg",
+      "brandName": "Seasonix",
+      "genericName": "Levocetirizine Hydrochloride",
+      "price": 540.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "tofacent-5-tablet-5mg",
+      "brandName": "Tofacent 5",
+      "genericName": "Tofacitinib.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tofacit-5-tablet-5mg",
+      "brandName": "Tofacit 5",
+      "genericName": "Tofacitinib.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xyril-10-tablet-10mg",
+      "brandName": "Xyril 10",
+      "genericName": "Hydroxyzine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xyril-25-tablet-25mg",
+      "brandName": "Xyril 25",
+      "genericName": "Hydroxyzine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

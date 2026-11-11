@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_esonix-20-tablet-20mg_e479410d",
+  "slug": "esonix-20-tablet-20mg",
+  "identity": {
+    "brandName": "Esonix 20",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 88.2,
+    "listPrice": 98,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:56.591Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "e4a928ffe84a7ac6d445d408898eccf3eaf14f38aa424e53739b6add804af248",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/detail.webp",
+        "checksumSha256": "cfeff93780aeffb231ef168fdf1d7ff4b64c762e2f88a993bdc3cfa5bb0f4042"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/thumbnail.webp",
+        "checksumSha256": "e4bc2c6803d0600960da155720869930ac6bf24fcd7dad8c6da8a3eff1e3efb8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esonix-20-tablet-20mg/e4a928ffe84a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "esonix-20-tablet-20mg.png",
+        "checksumSha256": "e479410dcc6b8f64ecc8eaed432e610e78a2209a5b967ac9ca48654542e91f89",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\esonix-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6870/esonix-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:56.591Z",
+    "lastUpdatedAt": "2026-10-28T07:58:56.591Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:56.591Z"
+  }
+}

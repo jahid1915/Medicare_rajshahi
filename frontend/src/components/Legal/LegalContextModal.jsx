@@ -4,8 +4,9 @@ import {
   X, Shield, FileText, Lock, AlertTriangle, CheckCircle2,
   Calendar, Clock, ExternalLink, HelpCircle, PhoneCall
 } from 'lucide-react';
+import { useLanguage } from '../../i18n';
 
-export const LEGAL_TOPICS = {
+export const LEGAL_TOPICS_EN = {
   terms: {
     id: 'terms',
     title: 'Terms of Service',
@@ -128,18 +129,146 @@ export const LEGAL_TOPICS = {
   }
 };
 
+export const LEGAL_TOPICS_BN = {
+  terms: {
+    id: 'terms',
+    title: 'ব্যবহারের শর্তাবলী',
+    badge: 'প্ল্যাটফর্মের চুক্তি',
+    icon: FileText,
+    color: '#0d7c6e',
+    summary: 'Niramoy ডিজিটাল স্বাস্থ্যসেবা ব্যবহারের আইনি নিয়ম ও শর্তাবলী।',
+    pageUrl: '/terms',
+    sections: [
+      {
+        heading: '১. গ্রহণযোগ্যতা ও উদ্দেশ্য',
+        text: 'Niramoy ব্যবহারের মাধ্যমে আপনি রাজশাহীতে যাচাইকৃত স্বাস্থ্য সমন্বয় সেবা গ্রহণে সম্মত হচ্ছেন। Niramoy রোগীদের সাথে স্বাধীন, বিএমডিসি-নিবন্ধিত চিকিৎসক ও লাইসেন্সপ্রাপ্ত স্বাস্থ্যকেন্দ্রের প্রযুক্তিগত সেতুবন্ধন হিসেবে কাজ করে।',
+        highlight: 'Niramoy আপনাকে চিকিৎসকের সাথে সংযুক্ত করে, কিন্তু নিজে সরাসরি কোনো চিকিৎসা প্রদান করে না।'
+      },
+      {
+        heading: '২. অ্যাকাউন্ট নিরাপত্তা ও ওটিপি',
+        text: 'রোগীদের অ্যাকাউন্ট নিরাপদ ৬-সংখ্যার মোবাইল ওটিপির মাধ্যমে সুরক্ষিত। ওটিপি কখনোই সাধারণ টেক্সটে জমা থাকে না এবং ৫ মিনিটে মেয়াদোত্তীর্ণ হয়। ওটিপি কারো সাথে শেয়ার করবেন না।',
+        highlight: 'আপনার ফোন নম্বরই আপনার নিরাপদ চাবি। Niramoy টিম কখনোই আপনার ওটিপি চাইবে না।'
+      },
+      {
+        heading: '৩. নিখুঁত বুকিং ও স্লট সংরক্ষণ',
+        text: 'অ্যাপয়েন্টমেন্ট স্লট নির্বাচনের পর Niramoy তা অবিলম্বে সংরক্ষণ করে যাতে ডাবল-বুকিং না ঘটে। একবার নিশ্চিত হলে তাৎক্ষণিক ডিজিটাল ভাউচার তৈরি হয়।',
+        highlight: 'একই সময়ে দুজন রোগীর ডাবল বুকিংয়ের কোনো সুযোগ নেই।'
+      },
+      {
+        heading: '৪. চিকিৎসকের স্বাধীন দায়িত্ব',
+        text: 'সকল চিকিৎসক, হাসপাতাল এবং ফার্মেসি স্বাধীন পেশাজীবী। চিকিৎসা পরামর্শ, ওষুধ নির্ধারণ ও ক্লিনিক্যাল ফলাফলের দায়িত্ব সংশ্লিষ্ট চিকিৎসকের।',
+        highlight: 'ক্লিনিক্যাল সিদ্ধান্ত রেজিস্টার্ড ডাক্তার কর্তৃক গৃহীত হয়, কোনো কৃত্রিম বুদ্ধিমত্তা দ্বারা নয়।'
+      }
+    ]
+  },
+  privacy: {
+    id: 'privacy',
+    title: 'গোপনীয়তা নীতি',
+    badge: 'তথ্য সুরক্ষা ও গোপনীয়তা',
+    icon: Lock,
+    color: '#0284c7',
+    summary: 'আপনার স্বাস্থ্য রেকর্ড, পরামর্শের ইতিহাস এবং মোবাইল নম্বর যেভাবে সুরক্ষিত থাকে।',
+    pageUrl: '/privacy',
+    sections: [
+      {
+        heading: '১. কঠোর ডেটা পৃথকীকরণ',
+        text: 'আপনার চিকিৎসা রেকর্ড ও প্রেসক্রিপশন সম্পূর্ণ আলাদা ও গোপন থাকে। অন্য কোনো রোগী বা অননুমোদিত কেউ আপনার তথ্যে প্রবেশ করতে পারে না।',
+        highlight: 'সম্পূর্ণ সুরক্ষিত ও বিচ্ছিন্ন ডাটাবেস। কেবল আপনি এবং আপনার নির্বাচিত ডাক্তারই সক্রিয় তথ্য দেখতে পারেন।'
+      },
+      {
+        heading: '২. আমরা যেসব তথ্য রাখি',
+        text: 'আমরা আপনার যাচাইকৃত মোবাইল নম্বর, অ্যাপয়েন্টমেন্ট হিস্ট্রি, ডাক্তারের পরামর্শ নোট এবং জরুরি যোগাযোগের তথ্য সংরক্ষণ করি।',
+        highlight: 'আমরা কখনোই কোনো বাণিজ্যিক বিজ্ঞাপনদাতার কাছে আপনার তথ্য বিক্রি বা হস্তান্তর করি না।'
+      },
+      {
+        heading: '৩. এনক্রিপশন স্ট্যান্ডার্ড',
+        text: 'আপনার ব্রাউজার এবং Niramoy-এর মধ্যকার সকল যোগাযোগ ২৫৬-বিট টিএলএস এনক্রিপশনে সুরক্ষিত থাকে।',
+        highlight: 'সকল সেশন টোকেন ও ভেরিফিকেশন কোড কঠোর ক্রিপ্টোগ্রাফিক সুরক্ষায় আবদ্ধ।'
+      }
+    ]
+  },
+  disclaimer: {
+    id: 'disclaimer',
+    title: 'মেডিকেল ডিসক্লেইমার',
+    badge: 'চিকিৎসাগত সতর্কবার্তা',
+    icon: AlertTriangle,
+    color: '#d97706',
+    summary: 'জরুরি পরিস্থিতিতে হেল্পলাইন ও সরাসরি হাসপাতালে যাওয়ার আবশ্যকীয় নির্দেশিকা।',
+    pageUrl: '/disclaimer',
+    sections: [
+      {
+        heading: '১. সরাসরি জরুরি অ্যাম্বুলেন্স রেসকিউ নয়',
+        text: 'Niramoy নিয়মিত স্বাস্থ্য বুকিংয়ের ডিজিটাল মাধ্যম। বুকে তীব্র ব্যথা, অতিরিক্ত রক্তক্ষরণ বা গুরুতর শ্বাসকষ্টের ক্ষেত্রে দেরি না করে অবিলম্বে ৯৯৯ নম্বরে কল করুন বা আরএমসিএইচ জরুরি বিভাগে যান।',
+        highlight: '🚨 আশঙ্কাজনক সংকটাপন্ন মুহূর্তে অবিলম্বে ৯৯৯ নম্বরে কল করুন বা সরাসরি হাসপাতালে যান।'
+      },
+      {
+        heading: '২. শুধুমাত্র তথ্যমূলক ট্রায়াজ সহায়তা',
+        text: 'Niramoy-তে প্রদর্শিত স্বাস্থ্য টিপস ও এআই সারাংশ সচেতনতা বৃদ্ধির জন্য। এগুলো কোনো অবস্থাতেই সরাসরি ডাক্তার দেখানোর বিকল্প নয়।',
+        highlight: 'ওষুধ শুরু বা পরিবর্তনের পূর্বে সবসময় আপনার চিকিৎসকের পরামর্শ নিন।'
+      }
+    ]
+  },
+  cancellation: {
+    id: 'cancellation',
+    title: 'অ্যাপয়েন্টমেন্ট ও বাতিলকরণ নীতিমালা',
+    badge: 'বুকিং নির্দেশিকা',
+    icon: Calendar,
+    color: '#7c3aed',
+    summary: 'সময়সূচি পরিবর্তন, সিরিয়াল বাতিল এবং চেম্বারে উপস্থিতির নিয়মাবলী।',
+    pageUrl: '/terms',
+    sections: [
+      {
+        heading: '১. সময় পরিবর্তনের সুযোগ',
+        text: 'রোগী চাইলে চেম্বার সময়ের ৪ ঘণ্টা পূর্ব পর্যন্ত পেশেন্ট ড্যাশবোর্ড থেকে বিনামূল্যে অ্যাপয়েন্টমেন্ট রিশিডিউল করতে পারেন।',
+        highlight: 'চেম্বার শুরুর ৪ ঘণ্টা পূর্ব পর্যন্ত ফ্রিতে সময়সূচি পরিবর্তনের সুযোগ।'
+      },
+      {
+        heading: '২. চেম্বার কিউ ও উপস্থিতি',
+        text: 'অনুগ্রহ করে আনুমানিক সময়ের ১৫ মিনিট পূর্বে চেম্বার ডেস্কে উপস্থিত হোন। জরুরি রোগীর ক্ষেত্রে সামান্য সময় হেরফের হতে পারে।',
+        highlight: 'চেম্বার রিসেপশনে আপনার Niramoy ডিজিটাল পিডিএফ ভাউচার বা এসএমএস দেখান।'
+      }
+    ]
+  },
+  prescription: {
+    id: 'prescription',
+    title: 'ফার্মেসি ও প্রেসক্রিপশন নীতিমালা',
+    badge: 'ওষুধ বিতরণ সুরক্ষা',
+    icon: Shield,
+    color: '#059669',
+    summary: 'প্রেসক্রিপশন ওষুধের যাচাইকরণ, লাইসেন্স নিরীক্ষা এবং খাঁটি ওষুধ সরবরাহ।',
+    pageUrl: '/terms',
+    sections: [
+      {
+        heading: '১. প্রেসক্রিপশন যাচাইকরণ',
+        text: 'অ্যান্টিবায়োটিক এবং নির্ধারিত ওষুধের জন্য রেজিস্টার্ড চিকিৎসকের প্রেসক্রিপশন বাধ্যতামূলক।',
+        highlight: 'লাইসেন্সপ্রাপ্ত ফার্মেসি ওষুধ পাঠানোর পূর্বে ডাক্তারের প্রেসক্রিপশন পরীক্ষা করে।'
+      },
+      {
+        heading: '২. খাঁটি ও মেয়াদযুক্ত ওষুধ',
+        text: 'রাজশাহীর যুক্ত সকল ফার্মেসি ডিজিডিএ-অনুমোদিত এবং খাঁটি ওষুধ সরবরাহ করতে বাধ্য।',
+        highlight: 'ব্যাচ এবং মেয়াদ ট্র্যাকিং সুবিধাসহ ১০০% খাঁটি ওষুধের নিশ্চয়তা।'
+      }
+    ]
+  }
+};
+
+export const LEGAL_TOPICS = LEGAL_TOPICS_EN;
+
 export default function LegalContextModal({
   isOpen,
   onClose,
   initialTopic = 'terms'
 }) {
   const [activeTopic, setActiveTopic] = useState(initialTopic);
+  const { isBangla, t } = useLanguage();
+
+  const topics = isBangla ? LEGAL_TOPICS_BN : LEGAL_TOPICS_EN;
 
   useEffect(() => {
-    if (initialTopic && LEGAL_TOPICS[initialTopic]) {
+    if (initialTopic && topics[initialTopic]) {
       setActiveTopic(initialTopic);
     }
-  }, [initialTopic]);
+  }, [initialTopic, topics]);
 
   useEffect(() => {
     function handleKeyDown(e) {
@@ -151,7 +280,7 @@ export default function LegalContextModal({
 
   if (!isOpen) return null;
 
-  const current = LEGAL_TOPICS[activeTopic] || LEGAL_TOPICS.terms;
+  const current = topics[activeTopic] || topics.terms;
 
   return (
     <div
@@ -244,129 +373,127 @@ export default function LegalContextModal({
               cursor: 'pointer',
               color: '#64748b'
             }}
-            aria-label="Close dialog"
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* Topic Pills */}
+        {/* Tabs Bar */}
         <div style={{
           display: 'flex',
           gap: '6px',
-          padding: '10px 18px',
+          padding: '10px 20px',
           background: '#f8fafc',
-          borderBottom: '1px solid #e2e8f0',
-          overflowX: 'auto',
-          whiteSpace: 'nowrap',
-          scrollbarWidth: 'none'
+          borderBottom: '1px solid #f1f5f9',
+          overflowX: 'auto'
         }}>
-          {Object.values(LEGAL_TOPICS).map(t => {
-            const isActive = activeTopic === t.id;
+          {Object.keys(topics).map(key => {
+            const item = topics[key];
+            const isActive = activeTopic === key;
             return (
               <button
-                key={t.id}
+                key={key}
                 type="button"
-                onClick={() => setActiveTopic(t.id)}
+                onClick={() => setActiveTopic(key)}
                 style={{
                   padding: '6px 12px',
                   borderRadius: '99px',
-                  border: isActive ? `1.5px solid ${t.color}` : '1.5px solid transparent',
+                  border: isActive ? `1.5px solid ${item.color}` : '1px solid #e2e8f0',
                   background: isActive ? '#ffffff' : 'transparent',
-                  color: isActive ? t.color : '#64748b',
+                  color: isActive ? item.color : '#64748b',
                   fontSize: '0.74rem',
-                  fontWeight: 700,
+                  fontWeight: isActive ? 800 : 600,
                   cursor: 'pointer',
-                  display: 'inline-flex',
+                  display: 'flex',
                   alignItems: 'center',
-                  gap: '5px',
+                  gap: '6px',
+                  whiteSpace: 'nowrap',
                   transition: 'all 0.15s ease'
                 }}
               >
-                <t.icon size={12} />
-                {t.title}
+                <item.icon size={12} />
+                {item.title}
               </button>
             );
           })}
         </div>
 
-        {/* Content Body */}
+        {/* Modal Scrollable Body */}
         <div style={{
-          padding: '20px 22px',
+          padding: '22px',
           overflowY: 'auto',
-          flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px'
+          gap: '18px'
         }}>
+          {/* Summary Banner */}
           <div style={{
+            padding: '12px 16px',
+            borderRadius: '12px',
+            background: 'var(--color-primary-50, #f0faf9)',
+            border: '1px solid rgba(13,124,110,0.15)',
             fontSize: '0.85rem',
-            color: '#475569',
-            lineHeight: 1.6,
-            background: 'rgba(13,124,110,0.04)',
-            padding: '12px 14px',
-            borderRadius: '10px',
-            border: '1px solid rgba(13,124,110,0.12)'
+            color: '#134e4a',
+            lineHeight: 1.5,
+            fontWeight: 600
           }}>
-            <strong>Context Summary:</strong> {current.summary}
+            {current.summary}
           </div>
 
-          {current.sections.map((sec, idx) => (
-            <div
-              key={idx}
-              style={{
-                borderRadius: '12px',
-                border: '1px solid #e2e8f0',
-                padding: '14px 16px',
-                background: '#ffffff'
-              }}
-            >
-              <h4 style={{
-                margin: '0 0 6px 0',
-                fontSize: '0.92rem',
-                fontWeight: 800,
-                color: '#0f172a'
-              }}>
-                {sec.heading}
-              </h4>
-              <p style={{
-                margin: '0 0 8px 0',
-                fontSize: '0.82rem',
-                color: '#334155',
-                lineHeight: 1.6
-              }}>
-                {sec.text}
-              </p>
-              {sec.highlight && (
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '6px',
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                  color: current.color,
-                  background: 'rgba(13,124,110,0.06)',
-                  padding: '6px 10px',
-                  borderRadius: '6px'
+          {/* Sections List */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {current.sections.map((sec, idx) => (
+              <div
+                key={idx}
+                style={{
+                  padding: '14px 16px',
+                  borderRadius: '12px',
+                  border: '1px solid #e2eceb',
+                  background: '#ffffff'
+                }}
+              >
+                <h3 style={{
+                  margin: '0 0 6px 0',
+                  fontSize: '0.92rem',
+                  fontWeight: 800,
+                  color: '#0f172a'
                 }}>
-                  <CheckCircle2 size={13} style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span>{sec.highlight}</span>
-                </div>
-              )}
-            </div>
-          ))}
+                  {sec.heading}
+                </h3>
+                <p style={{
+                  margin: '0 0 10px 0',
+                  fontSize: '0.82rem',
+                  color: '#475569',
+                  lineHeight: 1.6
+                }}>
+                  {sec.text}
+                </p>
+                {sec.highlight && (
+                  <div style={{
+                    padding: '8px 12px',
+                    borderRadius: '8px',
+                    background: '#f8fafc',
+                    borderLeft: `3px solid ${current.color}`,
+                    fontSize: '0.78rem',
+                    color: '#0f172a',
+                    fontWeight: 600
+                  }}>
+                    {sec.highlight}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Footer */}
+        {/* Modal Footer */}
         <div style={{
           padding: '14px 22px',
           borderTop: '1px solid #f1f5f9',
-          background: '#f8fafc',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '12px',
-          flexWrap: 'wrap'
+          background: '#f8fafc'
         }}>
           <Link
             to={current.pageUrl}
@@ -375,30 +502,21 @@ export default function LegalContextModal({
               fontSize: '0.8rem',
               fontWeight: 700,
               color: 'var(--color-primary, #0d7c6e)',
+              textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '4px',
-              textDecoration: 'none'
+              gap: '4px'
             }}
           >
-            Read Full Documentation Page <ExternalLink size={13} />
+            {isBangla ? 'সম্পূর্ণ আইনি নথি দেখুন' : 'View Full Document'} <ExternalLink size={13} />
           </Link>
 
           <button
-            type="button"
             onClick={onClose}
-            style={{
-              padding: '8px 20px',
-              borderRadius: '8px',
-              border: 'none',
-              background: 'var(--color-primary, #0d7c6e)',
-              color: '#ffffff',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer'
-            }}
+            className="btn btn-primary"
+            style={{ padding: '8px 18px', fontSize: '0.8rem' }}
           >
-            I Understand / বুঝেছি
+            {isBangla ? 'বুঝেছি / বন্ধ করুন' : 'I Understand'}
           </button>
         </div>
       </div>

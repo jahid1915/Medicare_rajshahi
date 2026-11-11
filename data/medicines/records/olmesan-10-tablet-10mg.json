@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_olmesan-10-tablet-10mg_bc9d0dba",
+  "slug": "olmesan-10-tablet-10mg",
+  "identity": {
+    "brandName": "Olmesan 10",
+    "genericName": "Olmesartan Medoxomil",
+    "activeIngredients": [
+      "Olmesartan Medoxomil"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:59.124Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "2a6a3e7c54d6768e89837432351fea61c2571be27e53efeb4d8a9d14776a75c6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/detail.webp",
+        "checksumSha256": "89e6c254c77994b2903aad275a94f128d5d5b5458610b9d80637c216af6baaaf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/thumbnail.webp",
+        "checksumSha256": "77e54e84944019a28eba6604fff0c0b10a9a1c668bf8ccd0fb40990d7533fd14"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "olmesan-10-tablet-10mg.png",
+        "checksumSha256": "bc9d0dba5dc6e92259acc37c8963dd3d2e76c9b6f5a11bd116a34aa64bb12e45",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\olmesan-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13561/olmesan-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:59.124Z",
+    "lastUpdatedAt": "2026-10-28T07:54:59.124Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:59.124Z"
+  }
+}

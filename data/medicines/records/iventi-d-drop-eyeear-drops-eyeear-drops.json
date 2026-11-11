@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_iventi-d-drop-eyeear-drops-eyeear-drops_af265984",
+  "slug": "iventi-d-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Iventi-D Drop Eye/Ear Drops",
+    "genericName": "Dexamethasone + Moxifloxacin eye prep",
+    "activeIngredients": [
+      "Dexamethasone",
+      "Moxifloxacin eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "1x 5m drop. ”",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "1x 5m drop. ”",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:57:07.537Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "39d5187b76225e8a60edfa771cd1f121415f986a040e5dda4e060542735ee859",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/detail.webp",
+        "checksumSha256": "c7a1729a876bea6c55397ead39e2002ad30612ad718bbcfb6f7695dd24a7f958"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/thumbnail.webp",
+        "checksumSha256": "adb787e839d2de244a097d8188ae87d81f3f3e15d2da95ac4304967826b20f4e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "iventi-d-eye-drop.png",
+        "checksumSha256": "af265984f436676487fdc3e23286ecf6aa9419acb6b2fea1a8e1fd7e6c9c2de3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\iventi-d-eye-drop.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22679/iventi-d-eye-drop"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:07.537Z",
+    "lastUpdatedAt": "2026-10-28T07:57:07.537Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:07.537Z"
+  }
+}

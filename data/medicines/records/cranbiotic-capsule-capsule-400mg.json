@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cranbiotic-capsule-capsule-400mg_e5434162",
+  "slug": "cranbiotic-capsule-capsule-400mg",
+  "identity": {
+    "brandName": "Cranbiotic Capsule",
+    "genericName": "Cranberry [Vaccinium macrocarpon]",
+    "activeIngredients": [
+      "Cranberry [Vaccinium macrocarpon]"
+    ],
+    "strength": "400mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(400mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(400mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:33.970Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "3936a4d1b6ae02feed99de4a51b4256f1f911bc479868ce128d2060a98079ec0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/detail.webp",
+        "checksumSha256": "74bdc051df7c8606b539baa2ea8805f32f5fe254f6f592ac08e5ce6331ab4c48"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/thumbnail.webp",
+        "checksumSha256": "671651dc8994936f663c789041ccd46c3406aa56527364504db9d26e99369f79"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cranbiotic-capsule-400mg.png",
+        "checksumSha256": "e5434162c275615f17a6e86c4713bdf35864bf3e0f002107deb43bcd5cb6319f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\cranbiotic-capsule-400mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28453/cranbiotic-capsule-400mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:33.970Z",
+    "lastUpdatedAt": "2026-10-28T07:55:33.970Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:33.970Z"
+  }
+}

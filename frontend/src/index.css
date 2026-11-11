@@ -1,20 +1,20 @@
-/* ═══════════════════════════════════════════════════════════════
-   NIRAMOY — Healthcare Made Simple
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   NIRAMOY â€” Healthcare Made Simple
    Design System v1.0
    Primary: Deep Medical Teal | Font: Manrope + Inter
-═══════════════════════════════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 
-/* ─── Design Tokens ──────────────────────────────────────────── */
+/* â”€â”€â”€ Design Tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 :root {
   /* Brand Colors */
-  --color-primary: #0d7c6e;
-  --color-primary-dark: #0a6559;
-  --color-primary-light: #13a896;
-  --color-primary-50: #f0faf9;
-  --color-primary-100: #ccf0ec;
-  --color-primary-200: #9de2da;
-  --color-secondary: #34c5b5;
+  --color-primary: #087F8C;
+  --color-primary-dark: #065F69;
+  --color-primary-light: #1677C8;
+  --color-primary-50: #EAF8FA;
+  --color-primary-100: #DFF7EF;
+  --color-primary-200: #b9ecde;
+  --color-secondary: #1677C8;
   --color-accent: #e6f7f5;
 
   /* Neutrals */
@@ -43,7 +43,7 @@
   --color-info: #0277b6;
   --color-info-bg: #f0f9ff;
 
-  /* Typography — Fluid Bengali & English Multi-script Font Stack */
+  /* Typography â€” Fluid Bengali & English Multi-script Font Stack */
   --font-heading: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-bengali: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif;
@@ -155,7 +155,7 @@
   --transition-normal: var(--duration-normal);
 }
 
-/* ─── Base Reset ─────────────────────────────────────────────── */
+/* â”€â”€â”€ Base Reset â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 *,
 *::before,
 *::after {
@@ -209,7 +209,7 @@ textarea {
   font-family: inherit;
 }
 
-/* ─── Typography ─────────────────────────────────────────────── */
+/* â”€â”€â”€ Typography â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 h1,
 h2,
 h3,
@@ -223,7 +223,7 @@ h6 {
   color: var(--color-text);
 }
 
-/* ─── Buttons ────────────────────────────────────────────────── */
+/* â”€â”€â”€ Buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -312,7 +312,7 @@ h6 {
   transform: none !important;
 }
 
-/* ─── Cards ──────────────────────────────────────────────────── */
+/* â”€â”€â”€ Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .card {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
@@ -331,7 +331,7 @@ h6 {
   cursor: pointer;
 }
 
-/* ─── Badges ─────────────────────────────────────────────────── */
+/* â”€â”€â”€ Badges â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -385,13 +385,13 @@ h6 {
   border: 1px solid var(--color-border);
 }
 
-/* ─── Accessible Focus Indicators ────────────────────────────── */
+/* â”€â”€â”€ Accessible Focus Indicators â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 :focus-visible {
   outline: 2.5px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* ─── Form Elements ──────────────────────────────────────────── */
+/* â”€â”€â”€ Form Elements â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .input {
   width: 100%;
   padding: 10px 14px;
@@ -426,7 +426,7 @@ select.input {
   cursor: pointer;
 }
 
-/* ─── Specialty Pills ────────────────────────────────────────── */
+/* â”€â”€â”€ Specialty Pills â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .specialty-pill {
   display: inline-flex;
   align-items: center;
@@ -457,7 +457,7 @@ select.input {
   box-shadow: var(--shadow-primary);
 }
 
-/* ─── Section Layouts ────────────────────────────────────────── */
+/* â”€â”€â”€ Section Layouts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -488,7 +488,7 @@ select.input {
   margin-bottom: var(--sp-4);
 }
 
-/* ─── Grid Utilities ─────────────────────────────────────────── */
+/* â”€â”€â”€ Grid Utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -526,7 +526,7 @@ select.input {
   }
 }
 
-/* ─── Skeleton Loading ───────────────────────────────────────── */
+/* â”€â”€â”€ Skeleton Loading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @keyframes shimmer {
   0% {
     background-position: -400px 0;
@@ -560,7 +560,7 @@ select.input {
   animation: pulse 1.5s ease-in-out infinite;
 }
 
-/* ─── Animations ─────────────────────────────────────────────── */
+/* â”€â”€â”€ Animations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -665,7 +665,7 @@ select.input {
   animation: fadeInUp 0.5s var(--ease-out) both;
 }
 
-/* ─── PUBLIC LAYOUT ──────────────────────────────────────────── */
+/* â”€â”€â”€ PUBLIC LAYOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .public-layout {
   display: flex;
   flex-direction: column;
@@ -694,7 +694,7 @@ select.input {
   }
 }
 
-/* ─── Page Transition System ─── */
+/* â”€â”€â”€ Page Transition System â”€â”€â”€ */
 .niramoy-page-transition {
   animation: niramoyPageIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: opacity, transform;
@@ -713,7 +713,7 @@ select.input {
   }
 }
 
-/* ─── Non-disruptive Page Loader ─── */
+/* â”€â”€â”€ Non-disruptive Page Loader â”€â”€â”€ */
 .niramoy-page-loader {
   display: flex;
   flex-direction: column;
@@ -780,7 +780,7 @@ select.input {
   }
 }
 
-/* ─── NAVBAR (Clean Rectangular Top & Rounded Floating Scrolled System) ─── */
+/* â”€â”€â”€ NAVBAR (Clean Rectangular Top & Rounded Floating Scrolled System) â”€â”€â”€ */
 .navbar {
   position: fixed;
   z-index: 1000;
@@ -801,39 +801,38 @@ select.input {
   will-change: top, width, height, border-radius, box-shadow;
 }
 
-/* State A — Top: Rectangular horizontal bar, integrated with page top */
+/* State A â€” Top: Rectangular horizontal bar, integrated with page top */
 .navbar-top {
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  height: 68px;
-  border-radius: 0;
-  background: rgba(4, 38, 33, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: none;
-}
-
-/* State B — Scrolled: Floating rounded container (premium rounded rectangle) */
-.navbar-scrolled {
-  top: 10px;
-  left: 16px;
-  right: 16px;
-  width: calc(100% - 32px);
+  top: 14px;
+  left: 20px;
+  right: 20px;
+  width: calc(100% - 40px);
   max-width: 1280px;
   margin: 0 auto;
-  height: 58px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(3, 30, 26, 0.94) 0%, rgba(6, 44, 38, 0.90) 100%);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(94, 234, 212, 0.28);
-  box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.48), 0 0 16px rgba(94, 234, 212, 0.08);
+  height: 62px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(8, 127, 140, 0.16);
+  box-shadow: 0 8px 30px rgba(8, 127, 140, 0.08);
+}
+
+/* State B â€” Scrolled: Floating rounded container (premium rounded rectangle) */
+.navbar-scrolled {
+  top: 10px;
+  left: 20px;
+  right: 20px;
+  width: calc(100% - 40px);
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 60px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1.5px solid rgba(8, 127, 140, 0.22);
+  box-shadow: 0 12px 36px rgba(8, 127, 140, 0.12);
 }
 
 .navbar__inner {
@@ -842,9 +841,9 @@ select.input {
   margin: 0 auto;
   padding: 0 18px;
   height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   box-sizing: border-box;
   min-width: 0;
@@ -855,6 +854,7 @@ select.input {
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
+  justify-self: start;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
   user-select: none;
 }
@@ -867,19 +867,20 @@ select.input {
 .navbar__nav {
   display: flex;
   align-items: center;
+  justify-self: center;
   gap: 2px;
-  margin: 0 8px;
+  margin: 0;
   flex-wrap: nowrap;
   min-width: 0;
   flex-shrink: 1;
 }
 
 .navbar__link {
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.83rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #142D45;
   text-decoration: none;
   white-space: nowrap;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
@@ -889,17 +890,17 @@ select.input {
 }
 
 .navbar__link:hover {
-  background: rgba(94, 234, 212, 0.12);
-  color: #5eead4;
-  border-color: rgba(94, 234, 212, 0.22);
+  background: #EAF8FA;
+  color: #087F8C;
+  border-color: rgba(8, 127, 140, 0.2);
 }
 
 .navbar__link.active {
-  background: linear-gradient(135deg, rgba(20, 184, 166, 0.28) 0%, rgba(13, 148, 136, 0.18) 100%);
-  color: #ffffff;
-  font-weight: 600;
-  border: 1px solid rgba(94, 234, 212, 0.35);
-  box-shadow: 0 0 12px rgba(94, 234, 212, 0.15);
+  background: #EAF8FA;
+  color: #087F8C;
+  font-weight: 700;
+  border: 1px solid rgba(8, 127, 140, 0.25);
+  box-shadow: 0 2px 8px rgba(8, 127, 140, 0.1);
 }
 
 .navbar__link:focus-visible {
@@ -910,18 +911,20 @@ select.input {
 .navbar__actions {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 8px;
   flex-shrink: 0;
-  margin-left: auto;
 }
 
 .navbar__signin {
-  font-size: 0.83rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #087F8C;
+  background: #EAF8FA;
   text-decoration: none;
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 7px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(8, 127, 140, 0.25);
   transition: all 0.18s ease;
   white-space: nowrap;
 }
@@ -937,20 +940,20 @@ select.input {
 }
 
 .navbar__cta {
-  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  background: #142D45;
   color: #ffffff !important;
-  padding: 7px 15px;
-  border-radius: 10px;
-  font-size: 0.83rem;
+  padding: 7px 18px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(20, 45, 69, 0.3);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+  box-shadow: 0 4px 14px rgba(20, 45, 69, 0.2);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   flex-shrink: 0;
@@ -1154,7 +1157,7 @@ select.input {
 
 .navbar__mobile-panel {
   position: absolute;
-  top: 0;
+  top: 14px;
   right: 0;
   width: min(320px, 86vw);
   height: 100%;
@@ -1312,6 +1315,11 @@ select.input {
 }
 
 @media (max-width: 1080px) {
+  .navbar__inner {
+    display: flex;
+    justify-content: space-between;
+  }
+
   .navbar__nav {
     display: none !important;
   }
@@ -1372,13 +1380,17 @@ select.input {
   }
 }
 
-/* ─── HERO SECTION ───────────────────────────────────────────── */
+/* â”€â”€â”€ HERO SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hero {
   position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(145deg, #0a6559 0%, #0d7c6e 40%, #13a896 100%);
+  background: 
+    radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(13, 124, 110, 0.25) 0%, transparent 65%),
+    linear-gradient(140deg, #063832 0%, #084c44 25%, #0f3d5c 65%, #1e3a6a 100%);
   overflow: hidden;
   padding-top: var(--navbar-height);
 }
@@ -1517,7 +1529,7 @@ select.input {
   font-weight: 600;
 }
 
-/* ─── HERO 3D VISUAL ─────────────────────────────────────────── */
+/* â”€â”€â”€ HERO 3D VISUAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hero__visual {
   position: relative;
   display: flex;
@@ -1611,10 +1623,10 @@ select.input {
 
 .health-orb__stat {
   position: absolute;
-  background: rgba(4, 38, 33, 0.75);
+  background: linear-gradient(135deg, rgba(11, 30, 56, 0.85) 0%, rgba(8, 22, 42, 0.9) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(94, 234, 212, 0.4);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 20px;
   padding: 8px 14px;
   color: #ffffff;
@@ -1630,7 +1642,7 @@ select.input {
 }
 
 .health-orb__stat:hover {
-  border-color: #5eead4;
+  border-color: #38bdf8;
   transform: translateY(-4px) scale(1.04);
 }
 
@@ -1646,7 +1658,7 @@ select.input {
   color: #5eead4;
 }
 
-/* ─── HERO SEARCH ─────────────────────────────────────────────── */
+/* â”€â”€â”€ HERO SEARCH â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hero-search {
   position: relative;
   max-width: 640px;
@@ -1708,7 +1720,7 @@ select.input {
   transform: scale(1.02);
 }
 
-/* ─── LANDING SECTIONS ───────────────────────────────────────── */
+/* â”€â”€â”€ LANDING SECTIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .landing-page {
   background: var(--color-bg);
 }
@@ -2018,7 +2030,7 @@ select.input {
   margin-bottom: var(--sp-8);
 }
 
-/* ─── FOOTER ─────────────────────────────────────────────────── */
+/* â”€â”€â”€ FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .footer {
   background: var(--color-text);
   color: rgba(255, 255, 255, 0.7);
@@ -2100,7 +2112,7 @@ select.input {
   max-width: 400px;
 }
 
-/* ─── DOCTOR DISCOVERY ───────────────────────────────────────── */
+/* â”€â”€â”€ DOCTOR DISCOVERY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .doctor-discovery {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -2219,23 +2231,29 @@ select.input {
   gap: var(--sp-3);
 }
 
-/* ─── AUTH PAGES ─────────────────────────────────────────────── */
+/* --- AUTH PAGES --- */
 .auth-layout {
+  width: 100%;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 45% 55%;
+  box-sizing: border-box;
 }
 
+/* -- Left Branding Panel -- */
 .auth-visual {
   background: linear-gradient(145deg, #0a6559 0%, #0d7c6e 50%, #13a896 100%);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--sp-12);
+  justify-content: space-between;
+  padding: 48px;
   color: white;
   position: relative;
   overflow: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
 .auth-visual__grid {
@@ -2245,6 +2263,7 @@ select.input {
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
+  pointer-events: none;
 }
 
 .auth-visual__title {
@@ -2256,19 +2275,36 @@ select.input {
   position: relative;
 }
 
+/* -- Right Form Panel -- */
 .auth-form-side {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--sp-12);
+  min-height: 100vh;
+  padding: 48px 40px;
   background: var(--color-bg);
   overflow-y: auto;
+  box-sizing: border-box;
 }
 
 .auth-form-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 460px;
+  box-sizing: border-box;
+}
+
+/* Mobile logo above the form — visible below 1024px, hidden on desktop */
+.auth-card-logo {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+@media (min-width: 1024px) {
+  .auth-card-logo {
+    display: none;
+  }
 }
 
 .auth-form-card__logo {
@@ -2291,13 +2327,110 @@ select.input {
 .auth-form-card__subtitle {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  margin-bottom: var(--sp-8);
+  margin-bottom: var(--sp-5);
 }
 
+/* -- Role Selector -- */
+.auth-role-section {
+  margin-bottom: 20px;
+}
+
+.auth-role-section__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.auth-role-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.auth-role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-role-card:hover:not(.auth-role-card--active) {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.auth-role-card--active,
+.auth-role-card[aria-pressed="true"] {
+  background: #ecfdf5;
+  border-color: #0d9488;
+  color: #0f766e;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px #0d9488;
+}
+
+.auth-role-card:focus-visible {
+  outline: 2.5px solid #0d9488;
+  outline-offset: 2px;
+}
+
+.auth-role-card__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+
+.auth-role-card--active .auth-role-card__icon,
+.auth-role-card[aria-pressed="true"] .auth-role-card__icon {
+  color: #0d9488;
+}
+
+.auth-role-card__label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* -- Form & Inputs -- */
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-5);
+  gap: var(--sp-4);
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
 }
 
 .auth-field label {
@@ -2308,61 +2441,102 @@ select.input {
   margin-bottom: var(--sp-2);
 }
 
+/* Shared input wrapper */
 .auth-input-wrap {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.auth-input-wrap svg:first-child {
+/* Leading icon */
+.auth-input-wrap > svg:first-child {
   position: absolute;
   left: 14px;
-  color: var(--color-text-muted);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #64748b;
   pointer-events: none;
+  flex-shrink: 0;
+  z-index: 1;
 }
 
+/* All inputs inside auth-input-wrap */
 .auth-input-wrap input {
   width: 100%;
-  padding: 12px 14px 12px 42px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
+  height: 48px;
+  padding: 0 14px 0 42px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f1f5f9;
+  color: #0f172a;
   font-family: var(--font-body);
   font-size: var(--text-sm);
+  line-height: 1.4;
   outline: none;
-  transition: border-color var(--duration-fast) var(--ease),
-    box-shadow var(--duration-fast) var(--ease);
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Password / inputs with eye toggle: reserve right space */
+.auth-input-wrap:has(.auth-pw-toggle) input {
+  padding-right: 46px;
 }
 
 .auth-input-wrap input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(13, 124, 110, 0.1);
+  background: #ffffff;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
 }
 
 .auth-input-wrap input::placeholder {
-  color: var(--color-text-muted);
+  color: #94a3b8;
 }
 
+.auth-input-wrap input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f8fafc;
+}
+
+/* Password eye-toggle: absolutely inside the input */
 .auth-pw-toggle {
   position: absolute;
   right: 12px;
-  background: none;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
   border: none;
+  padding: 6px;
   cursor: pointer;
-  color: var(--color-text-muted);
+  color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  border-radius: var(--radius-sm);
-  transition: color var(--duration-fast) var(--ease);
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  z-index: 2;
+  flex-shrink: 0;
+  line-height: 0;
 }
 
 .auth-pw-toggle:hover {
   color: var(--color-primary);
+  background: rgba(13, 124, 110, 0.06);
 }
 
+.auth-pw-toggle:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+/* -- Feedback States -- */
 .auth-error {
   display: flex;
   align-items: flex-start;
@@ -2408,7 +2582,59 @@ select.input {
   text-decoration: none;
 }
 
-/* ─── DASHBOARD LAYOUT ───────────────────────────────────────── */
+/* -- Auth Responsive -- */
+@media (max-width: 1023px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-form-side {
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  .auth-card-logo {
+    display: inline-block;
+  }
+
+  .auth-role-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-form-side {
+    padding: 32px 16px;
+    justify-content: flex-start;
+  }
+
+  .auth-form-card {
+    max-width: 100%;
+  }
+
+  .auth-role-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .auth-role-card {
+    flex: 1 1 calc(33.333% - 8px);
+    min-width: 80px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-role-card {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 72px;
+  }
+}
 .dashboard-root {
   display: flex;
   min-height: 100vh;
@@ -2417,7 +2643,7 @@ select.input {
 
 .dashboard-sidebar {
   position: fixed;
-  top: 0;
+  top: 14px;
   left: 0;
   width: var(--sidebar-width);
   height: 100vh;
@@ -2575,7 +2801,7 @@ select.input {
   max-width: 1200px;
 }
 
-/* ─── PHARMACY SECTION ───────────────────────────────────────── */
+/* â”€â”€â”€ PHARMACY SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pharmacy-card {
   background: var(--color-surface);
   border: 1.5px solid var(--color-border);
@@ -2590,7 +2816,7 @@ select.input {
   transform: translateY(-2px);
 }
 
-/* ─── EMPTY STATES ───────────────────────────────────────────── */
+/* â”€â”€â”€ EMPTY STATES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -2626,7 +2852,7 @@ select.input {
   line-height: 1.7;
 }
 
-/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+/* â”€â”€â”€ RESPONSIVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 1024px) {
   .quick-actions__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2692,10 +2918,6 @@ select.input {
 }
 
 @media (max-width: 768px) {
-  .auth-card-logo {
-    display: none !important;
-  }
-
   .quick-actions__grid {
     grid-template-columns: 1fr;
   }
@@ -2718,14 +2940,6 @@ select.input {
 
   .doctor-profile-grid {
     grid-template-columns: 1fr !important;
-  }
-
-  .auth-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .auth-visual {
-    display: none;
   }
 
   .footer__grid {
@@ -2781,7 +2995,7 @@ select.input {
   }
 }
 
-/* ─── MISC UTILITIES ─────────────────────────────────────────── */
+/* â”€â”€â”€ MISC UTILITIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .text-center {
   text-align: center;
 }
@@ -2830,7 +3044,7 @@ select.input {
   border-radius: 4px;
 }
 
-/* ─── Mobile Bottom Navigation ─── */
+/* â”€â”€â”€ Mobile Bottom Navigation â”€â”€â”€ */
 .mobile-bottom-nav {
   display: none !important;
 }
@@ -2845,13 +3059,13 @@ select.input {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    COMPREHENSIVE MOBILE RESPONSIVE SYSTEM
-   Added for full mobile UX — all rules are additive via @media.
+   Added for full mobile UX â€” all rules are additive via @media.
    Desktop layout remains untouched.
-═══════════════════════════════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* ─── Mobile Utility Classes ──────────────────────────────────── */
+/* â”€â”€â”€ Mobile Utility Classes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .mobile-stack {
   display: flex;
   flex-direction: column;
@@ -2861,7 +3075,7 @@ select.input {
   width: 100%;
 }
 
-/* ─── Responsive Container ────────────────────────────────────── */
+/* â”€â”€â”€ Responsive Container â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 480px) {
   .container {
     padding: 0 var(--sp-4);
@@ -2876,7 +3090,7 @@ select.input {
   }
 }
 
-/* ═══ DASHBOARD MOBILE LAYOUT ═══════════════════════════════════ */
+/* â•â•â• DASHBOARD MOBILE LAYOUT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 768px) {
 
   /* Show the mobile top bar */
@@ -2920,7 +3134,7 @@ select.input {
   }
 }
 
-/* ═══ MODAL MOBILE FULLSCREEN ═══════════════════════════════════ */
+/* â•â•â• MODAL MOBILE FULLSCREEN â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 640px) {
 
   /* Generic modal overlay positioning for mobile */
@@ -2938,7 +3152,7 @@ select.input {
   }
 }
 
-/* ═══ FORM MOBILE LAYOUT ════════════════════════════════════════ */
+/* â•â•â• FORM MOBILE LAYOUT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 640px) {
 
   /* Force single-column for all 2-col and 3-col inline grid forms */
@@ -2962,7 +3176,7 @@ select.input {
   }
 }
 
-/* ═══ REDESIGNED HEALTHCARE PORTAL SELECTOR ══════════════════════════════════ */
+/* â•â•â• REDESIGNED HEALTHCARE PORTAL SELECTOR â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .portal-selector-wrapper {
   margin-bottom: 20px;
   width: 100%;
@@ -3233,7 +3447,7 @@ select.input {
   }
 }
 
-/* ═══ HERO SECTION & QUICK CATEGORIES (DAKTARISHEBA STYLE) ══════ */
+/* â•â•â• HERO SECTION & QUICK CATEGORIES (DAKTARISHEBA STYLE) â•â•â•â•â•â• */
 .hero-quick-categories {
   display: flex;
   gap: 8px;
@@ -3264,7 +3478,7 @@ select.input {
   color: #ffffff;
 }
 
-/* ═══ MISSION / ABOUT SECTION (RESPONSIVE GRID) ═════════════════ */
+/* â•â•â• MISSION / ABOUT SECTION (RESPONSIVE GRID) â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .mission-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3312,7 +3526,7 @@ select.input {
   }
 }
 
-/* ═══ HERO SECTION MOBILE ═══════════════════════════════════════ */
+/* â•â•â• HERO SECTION MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 480px) {
   .hero {
     min-height: auto;
@@ -3375,7 +3589,7 @@ select.input {
   }
 }
 
-/* ═══ DOCTOR DISCOVERY MOBILE ═══════════════════════════════════ */
+/* â•â•â• DOCTOR DISCOVERY MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 768px) {
   .doctor-discovery {
     padding: var(--sp-4) var(--sp-4) !important;
@@ -3397,7 +3611,7 @@ select.input {
   }
 }
 
-/* ═══ DOCTOR PROFILE MOBILE ════════════════════════════════════ */
+/* â•â•â• DOCTOR PROFILE MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 768px) {
   .doctor-profile {
     padding: var(--sp-4) !important;
@@ -3420,7 +3634,7 @@ select.input {
   }
 }
 
-/* ═══ LANDING PAGE GRIDS MOBILE ════════════════════════════════ */
+/* â•â•â• LANDING PAGE GRIDS MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 640px) {
   .quick-actions__grid {
     grid-template-columns: 1fr !important;
@@ -3461,7 +3675,7 @@ select.input {
   }
 }
 
-/* ═══ FOOTER MOBILE ═════════════════════════════════════════════ */
+/* â•â•â• FOOTER MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 640px) {
   .footer {
     padding-top: var(--sp-10) !important;
@@ -3488,7 +3702,7 @@ select.input {
   }
 }
 
-/* ═══ CTA SECTION MOBILE ═══════════════════════════════════════ */
+/* â•â•â• CTA SECTION MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 480px) {
   .cta-section {
     padding: var(--sp-16) var(--sp-4) !important;
@@ -3499,14 +3713,14 @@ select.input {
   }
 }
 
-/* ═══ PHARMACY CARDS MOBILE ═════════════════════════════════════ */
+/* â•â•â• PHARMACY CARDS MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 480px) {
   .pharmacy-card {
     border-radius: var(--radius-lg) !important;
   }
 }
 
-/* ═══ EMPTY STATES MOBILE ══════════════════════════════════════ */
+/* â•â•â• EMPTY STATES MOBILE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 480px) {
   .empty-state {
     padding: var(--sp-10) var(--sp-4) !important;
@@ -3517,7 +3731,7 @@ select.input {
   }
 }
 
-/* ═══ TOUCH TARGET MINIMUM SIZE ═══════════════════════════════ */
+/* â•â•â• TOUCH TARGET MINIMUM SIZE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media (max-width: 768px) {
 
   .btn,
@@ -3546,9 +3760,9 @@ select.input {
   }
 }
 
-/* ═══ NIRAMOY COMPLETE MOBILE RESPONSIVENESS SYSTEM ═══════════════════ */
+/* â•â•â• NIRAMOY COMPLETE MOBILE RESPONSIVENESS SYSTEM â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* ─── 1. GLOBAL CONTAINER & OVERFLOW PROTECTION ──────────────────────── */
+/* â”€â”€â”€ 1. GLOBAL CONTAINER & OVERFLOW PROTECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 html,
 body,
 #root {
@@ -3557,7 +3771,7 @@ body,
   overflow-x: hidden;
 }
 
-/* ─── 2. MOBILE TYPOGRAPHY & TEXT CONTAINMENT ───────────────────────── */
+/* â”€â”€â”€ 2. MOBILE TYPOGRAPHY & TEXT CONTAINMENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 640px) {
   h1 {
     font-size: clamp(1.4rem, 5.5vw, 1.9rem) !important;
@@ -3596,7 +3810,7 @@ body,
   }
 }
 
-/* ─── 3. TOUCH TARGETS (Min 44px for primary mobile interactive elements) ─ */
+/* â”€â”€â”€ 3. TOUCH TARGETS (Min 44px for primary mobile interactive elements) â”€ */
 @media (max-width: 768px) {
 
   button,
@@ -3620,7 +3834,7 @@ body,
   }
 }
 
-/* ─── 4. MOBILE BOTTOM NAVIGATION & SAFE AREAS ───────────────────────── */
+/* â”€â”€â”€ 4. MOBILE BOTTOM NAVIGATION & SAFE AREAS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .mobile-bottom-nav {
   display: none;
 }
@@ -3648,7 +3862,7 @@ body,
   }
 }
 
-/* ─── 5. DASHBOARD LAYOUT & MOBILE SIDEBAR ───────────────────────────── */
+/* â”€â”€â”€ 5. DASHBOARD LAYOUT & MOBILE SIDEBAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 1024px) {
   .dashboard-mobile-bar {
     display: flex !important;
@@ -3689,7 +3903,7 @@ body,
   }
 }
 
-/* ─── 6. PATIENT DASHBOARD ───────────────────────────────────────────── */
+/* â”€â”€â”€ 6. PATIENT DASHBOARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .dashboard-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
@@ -3727,7 +3941,7 @@ body,
   }
 }
 
-/* ─── 7. DOCTOR DISCOVERY & PROFILES ─────────────────────────────────── */
+/* â”€â”€â”€ 7. DOCTOR DISCOVERY & PROFILES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .doctor-directory-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -3773,7 +3987,7 @@ body,
   }
 }
 
-/* ─── 8. PHARMACY DIRECTORY & MEDICINE SEARCH ────────────────────────── */
+/* â”€â”€â”€ 8. PHARMACY DIRECTORY & MEDICINE SEARCH â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .pharmacy-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -3787,7 +4001,7 @@ body,
   }
 }
 
-/* ─── 9. HOSPITALS & BEDS ────────────────────────────────────────────── */
+/* â”€â”€â”€ 9. HOSPITALS & BEDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hospital-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -3801,7 +4015,7 @@ body,
   }
 }
 
-/* ─── 10. AUTHENTICATION (SIGN-IN & REGISTER) ────────────────────────── */
+/* â”€â”€â”€ 10. AUTHENTICATION (SIGN-IN & REGISTER) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .role-tabs-scroll {
   display: flex;
   overflow-x: auto;
@@ -3822,13 +4036,6 @@ body,
 }
 
 @media (max-width: 768px) {
-  .auth-layout {
-    grid-template-columns: 1fr !important;
-  }
-
-  .auth-visual {
-    display: none !important;
-  }
 
   .auth-form-card {
     padding: 24px 18px !important;
@@ -3836,7 +4043,7 @@ body,
   }
 }
 
-/* ─── 11. GLOBAL MODAL MOBILE ENHANCEMENTS ───────────────────────────── */
+/* â”€â”€â”€ 11. GLOBAL MODAL MOBILE ENHANCEMENTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 640px) {
 
   .modal-overlay,
@@ -3860,7 +4067,7 @@ body,
   }
 }
 
-/* ─── 12. TABLES & RESPONSIVE SCROLLING ──────────────────────────────── */
+/* â”€â”€â”€ 12. TABLES & RESPONSIVE SCROLLING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .table-responsive {
   width: 100%;
   overflow-x: auto;
@@ -3873,7 +4080,7 @@ body,
   }
 }
 
-/* ─── 13. INLINE GRID FALLBACK FOR SMALL SCREENS ─────────────────────── */
+/* â”€â”€â”€ 13. INLINE GRID FALLBACK FOR SMALL SCREENS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 640px) {
 
   .landing-page [style*="gridTemplateColumns"],
@@ -3891,7 +4098,7 @@ body,
   }
 }
 
-/* ─── 14. FOOTER & EMERGENCY BAR ─────────────────────────────────────── */
+/* â”€â”€â”€ 14. FOOTER & EMERGENCY BAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 640px) {
   .footer-emergency-bar {
     flex-direction: column !important;
@@ -3900,7 +4107,7 @@ body,
   }
 }
 
-/* ─── 15. ACCESSIBILITY & PREFERS-REDUCED-MOTION ─────────────────────── */
+/* â”€â”€â”€ 15. ACCESSIBILITY & PREFERS-REDUCED-MOTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (prefers-reduced-motion: reduce) {
 
   *,
@@ -3913,7 +4120,7 @@ body,
   }
 }
 
-/* ─── 16. HERO DOCTOR-FOCUSED SEARCH (Parts 8 & 9) ──────────────────── */
+/* â”€â”€â”€ 16. HERO DOCTOR-FOCUSED SEARCH (Parts 8 & 9) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hero-doctor-search {
   width: 100%;
   max-width: 620px;
@@ -4028,7 +4235,7 @@ body,
   }
 }
 
-/* ─── 17. GLOBAL DROPDOWN & SELECT SYSTEM (Parts 17 & 18) ───────── */
+/* â”€â”€â”€ 17. GLOBAL DROPDOWN & SELECT SYSTEM (Parts 17 & 18) â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 select,
 .niramoy-select {
   height: 42px;
@@ -4084,7 +4291,7 @@ select:disabled,
   }
 }
 
-/* ═══ NIRAMOY DOCTOR PORTAL MOBILE-FIRST STYLES ══════════════════ */
+/* â•â•â• NIRAMOY DOCTOR PORTAL MOBILE-FIRST STYLES â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .doctor-portal-root {
   width: 100%;
   max-width: 100%;
@@ -4118,7 +4325,7 @@ select:disabled,
   }
 }
 
-/* ─── Bengali Typography & Multi-language Refinements ─── */
+/* â”€â”€â”€ Bengali Typography & Multi-language Refinements â”€â”€â”€ */
 body.lang-bn {
   font-family: var(--font-bengali), var(--font-body);
 }

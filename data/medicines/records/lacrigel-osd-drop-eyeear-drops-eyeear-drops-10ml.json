@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml_c35a9569",
+  "slug": "lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml",
+  "identity": {
+    "brandName": "Lacrigel OSD Drop Eye/Ear Drops",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "10ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(10mi)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "eye_drop-(10mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:09.388Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "f9a5295fb8238b33dc998fb7fecc8a59a6f0e65c41136871f576c2ad84b9741e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/detail.webp",
+        "checksumSha256": "c06102bfb1575c44888ca3c4274c0e768f9c6e05ac544a4d5add1ec69f594ac8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/thumbnail.webp",
+        "checksumSha256": "84b10f6ff536dd1cf37150c566aca4f8e799cca19303c89e336a30580fc08d6e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lacrigel-osd-eye-drop-10ml.png",
+        "checksumSha256": "c35a95691069858eb1d3e510a8b3b0e4f7eb03b9a2b4e6153d371ed5c8fe3fc4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lacrigel-osd-eye-drop-10ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/63989/lacrigel-osd-eye-drop-10ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:09.388Z",
+    "lastUpdatedAt": "2026-10-28T07:57:09.388Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:09.388Z"
+  }
+}

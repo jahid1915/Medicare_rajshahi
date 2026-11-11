@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flurane-inhalation-solution-solution-100ml_620a54f7",
+  "slug": "flurane-inhalation-solution-solution-100ml",
+  "identity": {
+    "brandName": "Flurane Inhalation Solution",
+    "genericName": "Isoflurane",
+    "activeIngredients": [
+      "Isoflurane"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "Y 1x 100ml Bottle \"",
+    "manufacturer": "A, Techno Drugs LTD. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Y 1x 100ml Bottle \"",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:33.435Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "d6337e6d0a963c056d0094989686e07be878b2a027dd73c56bda02ef44c87781",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/detail.webp",
+        "checksumSha256": "3f6a0c68c64c84a53fb0fcbfae73c2d63567964c95353d5de7c66c243faf752d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/thumbnail.webp",
+        "checksumSha256": "53b80b968f59c6fa42795feb894dc3493e8c6e22cca79f404ac32990522a9a20"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flurane-inhalation-solution-100ml.png",
+        "checksumSha256": "620a54f799d4d822c83220adc0cf4458833fe7decc8e8df4a6f3bd1becd39e3f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\flurane-inhalation-solution-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8023/flurane-inhalation-solution-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:33.435Z",
+    "lastUpdatedAt": "2026-10-28T08:05:33.435Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:33.435Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "dc65ad8898ee992aea14aaa4e3f394f9c671496e4434c4b845a7885dc182bf6e",
+  "size": 3282,
+  "uploadedAt": "2026-10-28T07:58:48.950Z",
+  "medicineSlug": "phenocept-tablet-500mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

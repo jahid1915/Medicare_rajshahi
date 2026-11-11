@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ferix-v-capsule-capsule-6180mg_799ea5ce",
+  "slug": "ferix-v-capsule-capsule-6180mg",
+  "identity": {
+    "brandName": "Ferix-V Capsule",
+    "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+    "activeIngredients": [
+      "Carbonyl Iron",
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": "61/80mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(50mg+0.50mg+61.80mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.5,
+    "listPrice": 61.8,
+    "discountPercent": 99,
+    "priceUnit": "Capsule-(50mg+0.50mg+61.80mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:20.388Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "038fdf8c40ff9bd265c614fa7fe8c7cc8ab8f6149a39d59515891f65cfad3511",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/detail.webp",
+        "checksumSha256": "093f66182f8084f6d72736cba3ba68b27f2da0b32d03374af8c2c6ed331b7bdb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/thumbnail.webp",
+        "checksumSha256": "940c4f39ed1670e3b1fefda440c1e5f4011925a2c2b6477c3be0fe1137e90ed9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ferix-v-capsule-50mg-0-50mg-61-80mg.png",
+        "checksumSha256": "799ea5cef9a5e2a64570cbac8861aa870ca3080db1e246289b3de759a3f72087",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\ferix-v-capsule-50mg-0-50mg-61-80mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22308/ferix-v-capsule-50mg-0-50mg-61-80mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:20.388Z",
+    "lastUpdatedAt": "2026-10-28T07:56:20.388Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:20.388Z"
+  }
+}

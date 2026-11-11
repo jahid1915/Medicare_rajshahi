@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_replet-plus-other-other_ebb97bf1",
+  "slug": "replet-plus-other-other",
+  "identity": {
+    "brandName": "Replet Plus Other",
+    "genericName": "Aspirin + Clopidogrel",
+    "activeIngredients": [
+      "Aspirin",
+      "Clopidogrel"
+    ],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "6 Tablets (1 Strip) -",
+    "manufacturer": "Ke} Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 564.8,
+    "listPrice": 627.56,
+    "discountPercent": 10,
+    "priceUnit": "6 Tablets (1 Strip) -",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:55:12.351Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "fb6ed6986972d69188c62cd20b7670b2a4d64cff1b60894022eb48ef566d14bf",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/detail.webp",
+        "checksumSha256": "63497e109c88f5d6fbab035a299453dce5ff085bd1a9871a0d475e8dacec8aef"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/thumbnail.webp",
+        "checksumSha256": "6c18d6569c596399a15d4b5b1fe5889a20fa4d484b570f82d9c3d039746d0d74"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "replet-plus.png",
+        "checksumSha256": "ebb97bf1a626a1ace8b9e475acd22a854eac4485c8555bfeea0f805e39abc6bc",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\replet-plus.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25008/replet-plus"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:12.351Z",
+    "lastUpdatedAt": "2026-10-28T07:55:12.351Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:12.351Z"
+  }
+}

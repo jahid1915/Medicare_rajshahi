@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bicozin-tablet_f514d6d7",
+  "slug": "bicozin-tablet",
+  "identity": {
+    "brandName": "Bicozin",
+    "genericName": "Vitamin B-complex + Zinc",
+    "activeIngredients": [
+      "Vitamin B-complex",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "30 Tablets (1Box)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "30 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:50.085Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "c10abfbd830e2b089ccdfb65f85cdf06a72a39995959a8212e852ffae2a52559",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/detail.webp",
+        "checksumSha256": "df89efc697f7cb549e116d7db65e1fd16943e6ab32b7b86d42e5128b903201d1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/thumbnail.webp",
+        "checksumSha256": "626d6bc67761723d9ab0d3402a98c1e4039fbe7331709aba55f59066acf4c43f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bicozin-tablet.png",
+        "checksumSha256": "f514d6d779f731bee104e8989076c6bf3080644ebd259e08a359cd79e4fb69ad",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\bicozin-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24947/bicozin-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:50.085Z",
+    "lastUpdatedAt": "2026-10-28T08:01:50.085Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:50.085Z"
+  }
+}

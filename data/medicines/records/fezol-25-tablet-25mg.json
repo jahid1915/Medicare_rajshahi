@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fezol-25-tablet-25mg_ecaee9d8",
+  "slug": "fezol-25-tablet-25mg",
+  "identity": {
+    "brandName": "Fezol 2.5",
+    "genericName": "Letrozole",
+    "activeIngredients": [
+      "Letrozole"
+    ],
+    "strength": "2/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:22.695Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "ac3e3521297160e58a1d668f624085423474115c136c6d8638a4877011ba01b0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/detail.webp",
+        "checksumSha256": "86ad1781c7eb77bdf620aab88f9adc03841844a82e191d41311a23d497ef2096"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/thumbnail.webp",
+        "checksumSha256": "f9baa82404565607d94dd6a43ce59d4d7529fcc7fb4bd8568ebe91eedca601da"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fezol-2-5-tablet-2-5mg.png",
+        "checksumSha256": "ecaee9d82f9f2785a3a1d49f8b14c8e7c7b99d91a7971093ad3da2e3be43fde5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\fezol-2-5-tablet-2-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26829/fezol-2-5-tablet-2-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:22.695Z",
+    "lastUpdatedAt": "2026-10-28T07:58:22.695Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:22.695Z"
+  }
+}

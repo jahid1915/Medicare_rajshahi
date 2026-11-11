@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_renova-500-tablet-500mg_3275824a",
+  "slug": "renova-500-tablet-500mg",
+  "identity": {
+    "brandName": "Renova 500",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 510.8,
+    "listPrice": 567.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:37.483Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "7ca8b04f8c20ab816ea63ec7d30195b7d53e5a455e2116b153842a3e37053ca9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/detail.webp",
+        "checksumSha256": "f1f2a6602a29ddfeced803325567cee4b249a4da9b2f0acc99c6868bc341b5c6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/thumbnail.webp",
+        "checksumSha256": "7c5c62a43334fce031e81f2d51bc266155c76d92d18de5f6b0250840dcec7470"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "renova-500-tablet-500mg.png",
+        "checksumSha256": "3275824afb3c989e2f47cf8c40bae99b220a0fd21c866c8458408efd0700ea00",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\renova-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16231/renova-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:37.483Z",
+    "lastUpdatedAt": "2026-10-28T08:01:37.483Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:37.483Z"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sergel-20-tablet-20mg_1b406e29",
+  "slug": "sergel-20-tablet-20mg",
+  "identity": {
+    "brandName": "Sergel 20",
+    "genericName": "Esomeprazole",
+    "activeIngredients": [
+      "Esomeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(20mg)",
+    "manufacturer": "2 Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(20mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:59:28.547Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "4c28a4a59babdc7553591aeae56f4f3096430511271d9bce2dc987ae8d17130a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/detail.webp",
+        "checksumSha256": "59b8ca5236ea007712a88984e8a5fa1e9ac00972c8ef556a4784ab63d54b32ca"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/thumbnail.webp",
+        "checksumSha256": "b7b0ab56bcef1b7c94283300c5bef477ca5cf4d8ff0f556d031c031a5bfe452a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sergel-20-tablet-20mg.png",
+        "checksumSha256": "1b406e29546f2e12edceafdd6b484a85ac450bf348c78cc1bf0e0bfc0a887f81",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\sergel-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:28.547Z",
+    "lastUpdatedAt": "2026-10-28T07:59:28.547Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:28.547Z"
+  }
+}

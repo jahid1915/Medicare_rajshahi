@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_freshfil-eyeear-drops-1_449309eb",
+  "slug": "freshfil-eyeear-drops-1",
+  "identity": {
+    "brandName": "Freshfil",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 292.5,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:21.034Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/original.webp",
+      "width": 469,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "ad6bb8bd8bdbbd8f7870fefd73c3a610bf0c77678047ed448503f7515a82057b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/detail.webp",
+        "checksumSha256": "99b67a5d7d14aba79725fa3ea39ecea188bc6dd96215a5e80e7036e034d2fec2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/thumbnail.webp",
+        "checksumSha256": "0fe25cf868d86691baffc3207bb67b68c21d28c5754fb63690a35f2230de6b46"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/freshfil-eyeear-drops-1/ad6bb8bd8bdb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "freshfil-eye-drop-1.png",
+        "checksumSha256": "449309eb97e133fb1bb99b1af5b139578b4cd014ba786ac236f0cb449ec96051",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\freshfil-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24536/freshfil-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:00:21.034Z",
+    "lastUpdatedAt": "2026-10-28T06:00:21.034Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:21.034Z"
+  }
+}

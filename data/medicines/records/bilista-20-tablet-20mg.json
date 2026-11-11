@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bilista-20-tablet-20mg_f8ca0039",
+  "slug": "bilista-20-tablet-20mg",
+  "identity": {
+    "brandName": "Bilista 20",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:22.195Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "359c3ce74aa9428f23e58fa55fae88d77aa4cba3671a72a2bad134cde6884cf4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/detail.webp",
+        "checksumSha256": "e55b723c5d81e8a3f12c878b0a55c4871dd29ac57f61ada88df3b7ffc3d01626"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/thumbnail.webp",
+        "checksumSha256": "d6300b7ae6188cfc48dad0db1045f3619414928add5bc56c77919106a313b79d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bilista-20-tablet-20mg.png",
+        "checksumSha256": "f8ca0039772fc94296725e92ab02f58e0e1e89373ab4fe73e215fc4ca32d9353",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\bilista-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/29107/bilista-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:22.195Z",
+    "lastUpdatedAt": "2026-10-28T08:03:22.195Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:22.195Z"
+  }
+}

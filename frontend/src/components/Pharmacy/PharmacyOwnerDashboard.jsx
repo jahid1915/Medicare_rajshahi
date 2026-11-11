@@ -32,6 +32,7 @@ export default function PharmacyOwnerDashboard() {
   const [inventory, setInventory] = useState(DEFAULT_DASHBOARD_INVENTORY);
   const [orders, setOrders] = useState(DEFAULT_ORDERS);
   const [loading, setLoading] = useState(true);
+  const [actionError, setActionError] = useState("");
 
   useEffect(() => {
     fetchDashboardData();
@@ -72,10 +73,12 @@ export default function PharmacyOwnerDashboard() {
   };
 
   const handleUpdateOrderStatus = async (orderId, newStatus, note) => {
+    setActionError("");
     try {
       await pharmacyOrdersAPI.updateStatus(orderId, { status: newStatus, note });
     } catch (e) {
-      console.warn("Order status update offline sync:", e.message);
+      setActionError(e.message || "Unable to update the order status");
+      return;
     }
     setOrders((prev) =>
       prev.map((ord) =>
@@ -91,10 +94,12 @@ export default function PharmacyOwnerDashboard() {
   };
 
   const handleVerifyRx = async (orderId) => {
+    setActionError("");
     try {
       await pharmacyOrdersAPI.verifyRx(orderId);
     } catch (e) {
-      console.warn("Rx verify offline sync:", e.message);
+      setActionError(e.message || "Unable to verify the prescription");
+      return;
     }
     setOrders((prev) =>
       prev.map((ord) =>
@@ -140,6 +145,11 @@ export default function PharmacyOwnerDashboard() {
 
   return (
     <div style={{ padding: "2rem 1.5rem", maxWidth: "1280px", margin: "0 auto" }}>
+      {actionError && (
+        <div role="alert" style={{ marginBottom: "1rem", padding: "0.8rem 1rem", borderRadius: "10px", background: "#fff1f1", border: "1px solid #e7a9a9", color: "#9f1515" }}>
+          {actionError}
+        </div>
+      )}
       {/* Top Header Card */}
       <div
         style={{

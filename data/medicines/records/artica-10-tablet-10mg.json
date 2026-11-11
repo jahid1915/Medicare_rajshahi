@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_artica-10-tablet-10mg_de4f9eee",
+  "slug": "artica-10-tablet-10mg",
+  "identity": {
+    "brandName": "Artica 10",
+    "genericName": "Hydroxyzine Hydrochloride",
+    "activeIngredients": [
+      "Hydroxyzine Hydrochloride"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:15.423Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "0a7357ef9fb08467a7eda5df63062c932614c99129f178725d40122e0e0e228a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/detail.webp",
+        "checksumSha256": "8c2e488c65a0d6b11c5f822e37cf028b975ab6fa7b71cf5890720d5fca41d8fe"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/thumbnail.webp",
+        "checksumSha256": "620406c64e585babf04fee8eb49aa55a2b8cba0eed76a487a8571e3d867ce538"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "artica-10-tablet-10mg.png",
+        "checksumSha256": "de4f9eee070c741fd5d875d26178e02e64577b5edc6ee60e1fd0b7ad4c245802",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\artica-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1616/artica-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:15.423Z",
+    "lastUpdatedAt": "2026-10-28T08:03:15.423Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:15.423Z"
+  }
+}

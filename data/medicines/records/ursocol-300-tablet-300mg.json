@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ursocol-300-tablet-300mg_57f6423f",
+  "slug": "ursocol-300-tablet-300mg",
+  "identity": {
+    "brandName": "Ursocol 300",
+    "genericName": "Ursodeoxycholic Acid",
+    "activeIngredients": [
+      "Ursodeoxycholic Acid"
+    ],
+    "strength": "300mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(300mg)",
+    "manufacturer": "9. Sun Pharmaceutical (Bangladesh) Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(300mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:07.474Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "70fe95f5c4395a60c3f1c3e57ae2ecc05d215b1828f3d489d094f41aed742409",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/detail.webp",
+        "checksumSha256": "ce95860537105c9c9929e5c819555bd30a76fedba7746168f7ce7a7ce2828748"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/thumbnail.webp",
+        "checksumSha256": "444f6ff3a68dc98dbf78402f0f08389e425adacaf97f401605220b8b0982f620"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ursocol-300-tablet-300mg.png",
+        "checksumSha256": "57f6423f455550244b1845f60970a87b2e859f085aa61bba8a204996f45fe48a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\ursocol-300-tablet-300mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28332/ursocol-300-tablet-300mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:07.474Z",
+    "lastUpdatedAt": "2026-10-28T08:03:07.475Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:07.475Z"
+  }
+}

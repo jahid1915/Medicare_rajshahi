@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_b-9-100ml-syrup-syrup-100ml_6a66c193",
+  "slug": "b-9-100ml-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "B-9 100ml Syrup",
+    "genericName": "Folic Acid",
+    "activeIngredients": [
+      "Folic Acid"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "\\nemia > Megaloblastic Anemia, Vitamin-8 > B-9 100ml Syrup",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "\\nemia > Megaloblastic Anemia, Vitamin-8 > B-9 100ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:09.711Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "2e5f88c2ac6ad1961ff062d4bff8ea925ebd7fb83bc8690862e5a4d0ea35f448",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/detail.webp",
+        "checksumSha256": "105d3cc7a65b2e32b2901f9725fcc3d0713cb7436797cb9d55fafd0652ea77a2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/thumbnail.webp",
+        "checksumSha256": "5980a1fb38a4d489c443e8de8a1ff9e940472c137314eeb200077fe19a7c6152"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "b-9-100ml-syrup-2-5mg-5ml.png",
+        "checksumSha256": "6a66c193cbda64c4eddcccc09199f8f48d0fbdea9f5aa686b107abf462bcbc94",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\b-9-100ml-syrup-2-5mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/46594/b-9-100ml-syrup-2-5mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:09.712Z",
+    "lastUpdatedAt": "2026-10-28T07:56:09.712Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:09.712Z"
+  }
+}

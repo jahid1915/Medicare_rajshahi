@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mezest-160-tablet-160mg_a7353a2f",
+  "slug": "mezest-160-tablet-160mg",
+  "identity": {
+    "brandName": "Mezest 160",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "160mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet- (160mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet- (160mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:44.263Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "7a10bc03eea545f3741345243951f496596e29152e23db1fab83b776623f7efd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/detail.webp",
+        "checksumSha256": "72abb3dd7608689e0c5db54d08da0536a45c4ff50edeab212cc68d61b008f7c6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/thumbnail.webp",
+        "checksumSha256": "c90f7f2a2df8439b01c0f3fa0a5127e8dc426b0530b8d56ad4de1ecd784c2a1f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mezest-160-tablet-160mg.png",
+        "checksumSha256": "a7353a2f6b36802eea0b2a3b7cee2ed4d60a6ae28821b837be94b8e60ecc1f84",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\mezest-160-tablet-160mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11761/mezest-160-tablet-160mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:44.263Z",
+    "lastUpdatedAt": "2026-10-28T07:58:44.263Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:44.263Z"
+  }
+}

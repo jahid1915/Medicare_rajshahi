@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_febus-40-tablet-40mg_58355081",
+  "slug": "febus-40-tablet-40mg",
+  "identity": {
+    "brandName": "Febus 40",
+    "genericName": "Febuxostat",
+    "activeIngredients": [
+      "Febuxostat"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5135.7,
+    "listPrice": 5706.33,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:02.361Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "832c109bb48114d94bd292e7bcaf46c828606bc28b4ac4725a4c23f041e2cd9c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/detail.webp",
+        "checksumSha256": "a861fbac9affbcdda4640c34a57bf99935d96d7b55eed43f6cb2dd1f9fde4f23"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/thumbnail.webp",
+        "checksumSha256": "3ec1b6554132282f72dba72bc6449691e8aa2c4d65de051198e566a37dd3a008"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "febus-40-tablet-40mg.png",
+        "checksumSha256": "583550813cb85b2ecccca7f7823f9779568170f046bbfcfd453a2dfeee755f0a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\febus-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7346/febus-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:02.361Z",
+    "lastUpdatedAt": "2026-10-28T07:59:02.361Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:02.361Z"
+  }
+}

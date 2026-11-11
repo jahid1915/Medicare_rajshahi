@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_brezofil-200-tablet-200mg_d8c4ee56",
+  "slug": "brezofil-200-tablet-200mg",
+  "identity": {
+    "brandName": "Brezofil 200",
+    "genericName": "Doxophyliine",
+    "activeIngredients": [
+      "Doxophyliine"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:48.226Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "319e77f6b4059f99ea88c7817be05ea244741b4299da515d73202cacfe197cea",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/detail.webp",
+        "checksumSha256": "d7c8fa941fec69cc914cba6a262c10a57961be88557d067ef6d31f47411556c4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/thumbnail.webp",
+        "checksumSha256": "4e3370f6df29918a17347bc304a106024da30887eddfbcee19b3a6a9dd020adf"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "brezofil-200-tablet-200mg.png",
+        "checksumSha256": "d8c4ee56c139650dea685170acbb22165fbe4c215cd3cfae6e97ec7196a3fc95",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\brezofil-200-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2776/brezofil-200-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:48.226Z",
+    "lastUpdatedAt": "2026-10-28T08:03:48.226Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:48.226Z"
+  }
+}

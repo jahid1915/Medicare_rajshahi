@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_prasurel-10-tablet-10mg_03bc2ab0",
+  "slug": "prasurel-10-tablet-10mg",
+  "identity": {
+    "brandName": "Prasurel 10",
+    "genericName": "Prasugrel",
+    "activeIngredients": [
+      "Prasugrel"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:10.004Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "6469eac467542b22a43520cc09f9ed476721b96be01f2d2fc11e00ffc782afaf",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/detail.webp",
+        "checksumSha256": "1413c1889cbb01239dc75cef8e6a933edd953425b2c31e909eaae538243933fd"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/thumbnail.webp",
+        "checksumSha256": "f36bbeed11c261b87d1681ccf94c57e13695ba8d6589217eab9f78ca088105e8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "prasurel-10-tablet-10mg.png",
+        "checksumSha256": "03bc2ab07cfe3682030d246997220f9cc795ef820cbe1f90aa76ffabfc64f2d1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\prasurel-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15200/prasurel-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:10.004Z",
+    "lastUpdatedAt": "2026-10-28T07:55:10.004Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:10.004Z"
+  }
+}

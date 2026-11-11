@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monocast-10-tablet-10mg_ec127839",
+  "slug": "monocast-10-tablet-10mg",
+  "identity": {
+    "brandName": "Monocast 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 157.5,
+    "listPrice": 175,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:56.751Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "c3bf4037cb2bcb14af56c879c04272894da07fb9e6b526b27c8625bd4ae48741",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/detail.webp",
+        "checksumSha256": "e365250c5e3e3cb3035b0ff65ff93c5f8085cd5ee519e289dd6f2160e1d3029a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/thumbnail.webp",
+        "checksumSha256": "125156da07138d51cc4aa527651468e7c6e0fb5048f59d67fb66bc7cf547b4a3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monocast-10-tablet-10mg.png",
+        "checksumSha256": "ec1278399d2a514db0d47662b2bdc2e788558f0a1473696dc81f5722c0d2fcd6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\monocast-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12038/monocast-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:56.751Z",
+    "lastUpdatedAt": "2026-10-28T08:03:56.751Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:56.751Z"
+  }
+}

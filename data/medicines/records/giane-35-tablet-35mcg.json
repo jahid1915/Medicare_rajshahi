@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_giane-35-tablet-35mcg_3fcfdbe4",
+  "slug": "giane-35-tablet-35mcg",
+  "identity": {
+    "brandName": "Giane 35",
+    "genericName": "Cyproterone Acetate + Ethinylestradiol",
+    "activeIngredients": [
+      "Cyproterone Acetate",
+      "Ethinylestradiol"
+    ],
+    "strength": "35mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2mg+35meg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 179.93,
+    "listPrice": 199.92,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2mg+35meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:57.210Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "b3b3fff9da7f54158b96870df8ed68688992890a792d90200fbbb7b5e55495fe",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/detail.webp",
+        "checksumSha256": "0041ebab1145b3a20e113e56be35a64177c68eb24d463fbe381c9497698fa609"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/thumbnail.webp",
+        "checksumSha256": "010fd8cd4214c63ad5bdd4690faa9bc38c466144405cc852787a3f0c6b5664f0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "giane-35-tablet-2mg-35mcg.png",
+        "checksumSha256": "3fcfdbe4feffba0f6ca61cb10c0d3fe7040ff4655de74e757991bee5f91a4c18",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\giane-35-tablet-2mg-35mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8716/giane-35-tablet-2mg-35mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:57.210Z",
+    "lastUpdatedAt": "2026-10-28T08:00:57.210Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:57.210Z"
+  }
+}

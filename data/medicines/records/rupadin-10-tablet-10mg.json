@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rupadin-10-tablet-10mg_5513360b",
+  "slug": "rupadin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Rupadin 10",
+    "genericName": "Rupatadine",
+    "activeIngredients": [
+      "Rupatadine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:39.487Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "c91ffe23236f688c65c9d81eb38e73241ad525367b89ee5b8a1ee3f54f1e558d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/detail.webp",
+        "checksumSha256": "d524e83e6ad4dd487dcb0a1b6f4f5c65ac0dc0353f37cf0a3052abf2de493ebc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/thumbnail.webp",
+        "checksumSha256": "5c3a164dc553d5484810d22f0cb80b46c917e297bcd332c6775d692c554ac0ae"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rupadin-10-tablet-10mg.png",
+        "checksumSha256": "5513360b796cc63a301f2bc443f2f1a6556499c70b180301a53bd32016addfb1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\rupadin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16843/rupadin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:39.487Z",
+    "lastUpdatedAt": "2026-10-28T08:03:39.487Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:39.487Z"
+  }
+}

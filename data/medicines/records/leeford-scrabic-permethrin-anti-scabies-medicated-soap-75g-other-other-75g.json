@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g_5928df6b",
+  "slug": "leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g",
+  "identity": {
+    "brandName": "Leeford Scrabic Permethrin Anti-Scabies Medicated Soap 75g Other",
+    "genericName": "Permethrin",
+    "activeIngredients": [
+      "Permethrin"
+    ],
+    "strength": "75g",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "D Lecford Healthcare Ltd >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:03.182Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "26ac2e705e6311b449f81f3be254a726f8353554efa34f926c8ef26aec93c73e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/detail.webp",
+        "checksumSha256": "1635e42d380a34ff6d7c325e149fd7183d27383f96c7f09a142e79c63bebebc7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/thumbnail.webp",
+        "checksumSha256": "32f7054f8bd6e4750af59c30ed0e9fb9614452968b8bf7305924ad7932bfb14f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-other-other-75g/26ac2e705e63/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-soap-bar.png",
+        "checksumSha256": "5928df6b62d129fe973def6e2b2e272663765212550aea723324164802995d05",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-soap-bar.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/73269/leeford-scrabic-permethrin-anti-scabies-medicated-soap-75g-soap-bar"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:03.182Z",
+    "lastUpdatedAt": "2026-10-28T08:01:03.182Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:03.182Z"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "name": "Bone Formation Disorders",
+  "slug": "bone-formation-disorders",
+  "folder": "16_bone_formation_disorders",
+  "processedCount": 45,
+  "insertedCount": 43,
+  "updatedCount": 2,
+  "records": [
+    {
+      "slug": "aristo-d3-im-injection-injection-200000iuml",
+      "brandName": "Aristo D3 IM Injection",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "arth-a-ts-tablet-600mg750mg",
+      "brandName": "Arth-A TS",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "arthrosin-ts-tablet-600mg750mg",
+      "brandName": "Arthrosin TS",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bondrova-tablet-150mg",
+      "brandName": "Bondrova",
+      "genericName": "Ibandronic Acid",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "calcitrol-025-capsule-capsule-025mcg",
+      "brandName": "Calcitrol 0.25 Capsule",
+      "genericName": "Calcitriol",
+      "price": 0.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "carticare-max-9-tablet-750mg50mg",
+      "brandName": "Carticare Max (9)",
+      "genericName": "Glucosamine",
+      "price": 5178.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "carticare-ts-tablet-600mg750mg",
+      "brandName": "Carticare TS",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "carticel-ts-tablet-600mg750mg",
+      "brandName": "Carticel TS",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 586.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "contilex-ts-tablet-600mg750mg",
+      "brandName": "Contilex TS",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-balance-2000-licap-capsule-capsule-2000iu",
+      "brandName": "D-Balance 2000 Licap Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-balance-20000-capsule-capsule-20000u",
+      "brandName": "D-Balance 20000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-balance-2000iu-oral-solution-solution-2000-1u",
+      "brandName": "D-Balance 2000IU Oral Solution",
+      "genericName": "Cholecalciferol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-balance-40000-capsule-capsule-40000lu",
+      "brandName": "D-Balance 40000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-balance-50000-capsule-capsule-50000lu",
+      "brandName": "D-Balance 50000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-balance-injection-injection-200000iuml",
+      "brandName": "D-Balance Injection",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-cap-1000-capsule-capsule-1000iu",
+      "brandName": "D-Cap 1000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 567.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-cap-2000-capsule-capsule-2000iu",
+      "brandName": "D-Cap 2000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 94.95,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-cap-40000-capsule-capsule-40000iu",
+      "brandName": "D-Cap 40000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-rise-1000-tablet-1000iu",
+      "brandName": "D-Rise 1000",
+      "genericName": "Cholecalciferol",
+      "price": 575.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-rise-2000-tablet-2000iu",
+      "brandName": "D-Rise 2000",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 22.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-rise-20000-capsule-capsule-20000iu",
+      "brandName": "D-Rise 20000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-rise-40000-capsule-capsule-40000iu",
+      "brandName": "D-Rise 40000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-rise-im-injection-injection-200000iuml",
+      "brandName": "D-Rise IM Injection",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-rise-solution-solution-2000iu",
+      "brandName": "D-Rise Solution",
+      "genericName": "Cholecalciferol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d3-2000-tablet-2000iu",
+      "brandName": "D3-2000",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 522.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "d3-40000-capsule-capsule-40000iu",
+      "brandName": "D3-40000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "defrol-1000-tablet-1000iu",
+      "brandName": "Defrol 1000",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dicaltrol-025-capsule-capsule-025mcg",
+      "brandName": "Dicaltrol 0.25 Capsule",
+      "genericName": "Calcitriol",
+      "price": 0.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "hylo-comod-drop-eyeear-drops-eyeear-drops-010",
+      "brandName": "Hylo-Comod Drop Eye/Ear Drops",
+      "genericName": "Sodium Hyaluronate",
+      "price": 0.1,
+      "imageVerified": true
+    },
+    {
+      "slug": "joinix-plus-tablet-200mg250mg",
+      "brandName": "Joinix Plus",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "joinix-ts-tablet-600mg750mg",
+      "brandName": "Joinix TS",
+      "genericName": "Chondroitin + Glucosamine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "jointec-max-tablet-50mg750mg",
+      "brandName": "Jointec Max",
+      "genericName": "Diacerein + Glucosamine Sulphate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lindac-100-tablet-100mg",
+      "brandName": "Lindac 100",
+      "genericName": "Sulindac",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lindac-200-tablet-200mg",
+      "brandName": "Lindac 200",
+      "genericName": "Sulindac",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lucent-capsule-capsule-025mcg",
+      "brandName": "Lucent Capsule",
+      "genericName": "Calcitriol",
+      "price": 0.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "max-d-1000-tablet-1000iu",
+      "brandName": "Max D 1000",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nabumet-500-tablet-500mg",
+      "brandName": "Nabumet 500",
+      "genericName": "Nabumetone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "osteo-d-40000-soft-gelatin-capsule-capsule-40000iu",
+      "brandName": "Osteo-D 40000 Soft Gelatin Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml",
+      "brandName": "Padi-D 400 Pediatric Drops Eye/Ear Drops",
+      "genericName": "Vitamin D3",
+      "price": 5112.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "radivit-d-2000-tablet-2000iu",
+      "brandName": "Radivit D 2000",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 522.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "salost-dr-35-tablet-35mg",
+      "brandName": "Salost DR 35",
+      "genericName": "Risedronate Sodium (Risedronic acid)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sun-d-20000-capsule-capsule-20000iu",
+      "brandName": "Sun D 20000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sun-d-40000iu-capsule-capsule-40000iu",
+      "brandName": "Sun D 40000IU Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "vita-d3-40000-capsule-capsule-40000iu",
+      "brandName": "Vita D3 40000 Capsule",
+      "genericName": "Cholecalciferol (Vit. D3)",
+      "price": 5157.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "voligel-max-50gm-topicalointment-topicalointment-50gm",
+      "brandName": "Voligel Max 50gm Topical/Ointment",
+      "genericName": "Diclofenac Sodium",
+      "price": 58.5,
+      "imageVerified": true
+    }
+  ]
+}

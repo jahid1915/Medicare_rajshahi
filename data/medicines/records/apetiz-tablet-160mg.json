@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_apetiz-tablet-160mg_4f2a824b",
+  "slug": "apetiz-tablet-160mg",
+  "identity": {
+    "brandName": "Apetiz",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "160mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(160mg)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(160mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:16.442Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "5902915ed771f4067e1bc3d9d843e8a06f188f905429e0b187bf0f59fd1a6abf",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/detail.webp",
+        "checksumSha256": "c1b2e08ab32084b2d8fc14fa4d8b9632340cdf837a2660ed112d9e159e08f24e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/thumbnail.webp",
+        "checksumSha256": "8809c8891c4880e395836ae5361b382929d78bcb2bd13aa9fae9751a4ff9d049"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "apetiz-tablet-160mg.png",
+        "checksumSha256": "4f2a824b9ae6d5c82265c3929a2af6b74e78f3e6a615e517a39065fc6588280a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\apetiz-tablet-160mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1337/apetiz-tablet-160mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:16.442Z",
+    "lastUpdatedAt": "2026-10-28T07:58:16.442Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:16.442Z"
+  }
+}

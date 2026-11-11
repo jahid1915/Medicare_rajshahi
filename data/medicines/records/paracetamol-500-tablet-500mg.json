@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_paracetamol-500-tablet-500mg_ac503c76",
+  "slug": "paracetamol-500-tablet-500mg",
+  "identity": {
+    "brandName": "Paracetamol 500",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "MA Aion Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 510.6,
+    "listPrice": 567.33,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:36.631Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "09fdc773b695b76f8d5f88d28ac78e43cbd5994c4589511974ba555e8ea05fbd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/detail.webp",
+        "checksumSha256": "3c373f0681e91e883457b4f8e0a24798a8c789d6cd53f91bc4c1725802b51270"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/thumbnail.webp",
+        "checksumSha256": "4fc23643f04828f6ea83b9cf5981d68881aeda8d404159f248d0e5d9525a0234"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "paracetamol-500-tablet-500mg.png",
+        "checksumSha256": "ac503c7615780871f2fabfbca4d31018e7248d798b3019ca9da492af7db23a23",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\paracetamol-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14539/paracetamol-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:36.631Z",
+    "lastUpdatedAt": "2026-10-28T08:01:36.631Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:36.631Z"
+  }
+}

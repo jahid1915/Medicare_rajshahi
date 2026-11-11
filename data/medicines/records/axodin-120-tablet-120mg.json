@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_axodin-120-tablet-120mg_f1112fe9",
+  "slug": "axodin-120-tablet-120mg",
+  "identity": {
+    "brandName": "Axodin 120",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "120mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(120mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(120mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:18.405Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "65f33ff41b58d4fd5d96288f1a9508ff494d2500668d6d2b4696e34ed426b067",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/detail.webp",
+        "checksumSha256": "e29cf39c03d5dde607ab4bfb9631b3beaddc19086b11c610d5ff48437c13bf2f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/thumbnail.webp",
+        "checksumSha256": "b05bcbb42f3f9a94d302c12e1f20d375b66c73e0d4b1f7be3a6f57d0d76c79f9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "axodin-120-tablet-120mg.png",
+        "checksumSha256": "f1112fe9ed69f33b22bc1c4b4b3efa403f035837a8c59ada4563fbf1d7639823",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\axodin-120-tablet-120mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1980/axodin-120-tablet-120mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:18.405Z",
+    "lastUpdatedAt": "2026-10-28T08:03:18.405Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:18.405Z"
+  }
+}

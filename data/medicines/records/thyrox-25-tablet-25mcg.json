@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_thyrox-25-tablet-25mcg_85ae475f",
+  "slug": "thyrox-25-tablet-25mcg",
+  "identity": {
+    "brandName": "Thyrox 25",
+    "genericName": "Levothyroxine Sodium",
+    "activeIngredients": [
+      "Levothyroxine Sodium"
+    ],
+    "strength": "25mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25meg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 529.97,
+    "listPrice": 588.86,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:41.912Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "98234b40a5e703130cbc6b68f72986f55831bdc1ae1221e0a34e29bea4338309",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/detail.webp",
+        "checksumSha256": "1f9a31dddfd40e38f728fa40a1660673a0b34bb85346191d4915664255c4c05f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/thumbnail.webp",
+        "checksumSha256": "d92c7fd8122ee5b48c57ff5086d0781a4be50c0e71fc659c439992e20737d93d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "thyrox-25-tablet-25mcg.png",
+        "checksumSha256": "85ae475fcec4b0e818d8dea47fdd0c8d388a7c388586a003e0c3f046d6d1ae66",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\thyrox-25-tablet-25mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26814/thyrox-25-tablet-25mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:41.912Z",
+    "lastUpdatedAt": "2026-10-28T08:00:41.912Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:41.912Z"
+  }
+}

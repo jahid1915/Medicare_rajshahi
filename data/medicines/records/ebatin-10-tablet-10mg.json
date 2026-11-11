@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ebatin-10-tablet-10mg_04f4bcfc",
+  "slug": "ebatin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Ebatin 10",
+    "genericName": "Ebastine",
+    "activeIngredients": [
+      "Ebastine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:28.026Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "ca69c43a711d3ca1001b013417d74c02d460abc426d2eede54b5667742c02f4f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/detail.webp",
+        "checksumSha256": "f790674edbc7841e7f226caa3bd7ea70df90b89fa99c76ade7ad2f99d1726a21"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/thumbnail.webp",
+        "checksumSha256": "e36074fe820be0c6274ea22da51dce6db4fc7e2b4e4769b28b9d6318354dda6b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ebatin-10-tablet-10mg.png",
+        "checksumSha256": "04f4bcfc59efe8a0328df878a6a0bdd0f20b0fa2e837d47468877c13944e0230",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\ebatin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6172/ebatin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:28.026Z",
+    "lastUpdatedAt": "2026-10-28T08:03:28.026Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:28.026Z"
+  }
+}

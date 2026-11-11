@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_linatab-5-tablet-5mg_3564ac76",
+  "slug": "linatab-5-tablet-5mg",
+  "identity": {
+    "brandName": "Linatab 5",
+    "genericName": "Linagliptin",
+    "activeIngredients": [
+      "Linagliptin"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "3 10 Tablets (1 Strip)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "3 10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:23.115Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "2fcfa7e39d3ab3a1bd3ee1723ecccff5e01e49f56b82abf81cb2210268824b6b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/detail.webp",
+        "checksumSha256": "219aa45d569e225d8813cd3547da3d3a2a7e77d302f5f50fe9a1fbf075a81564"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/thumbnail.webp",
+        "checksumSha256": "898b3bda3b61b660aaf413936a69123e62baa13166d907eb1e6ad51b225a1d14"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatab-5-tablet-5mg/2fcfa7e39d3a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "linatab-5-tablet-5mg.png",
+        "checksumSha256": "3564ac764e2f273fbc96cca8c19d1287cd1802a057760fc8c74bfe8bd2c30e06",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\linatab-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10563/linatab-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:23.115Z",
+    "lastUpdatedAt": "2026-10-28T08:00:23.115Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:23.115Z"
+  }
+}

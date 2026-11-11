@@ -1,0 +1,31 @@
+{
+  "name": "Eye Preparations",
+  "slug": "eye-preparations",
+  "folder": "04_eye_preparations",
+  "processedCount": 3,
+  "insertedCount": 0,
+  "updatedCount": 3,
+  "records": [
+    {
+      "slug": "alacot-ds-eyeear-drops-020",
+      "brandName": "alacot-ds-eyeear-drops-020",
+      "genericName": null,
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml",
+      "brandName": "aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml",
+      "genericName": null,
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "bestfresh-drop-eyeear-drops-eyeear-drops",
+      "brandName": "bestfresh-drop-eyeear-drops-eyeear-drops",
+      "genericName": null,
+      "price": 85.5,
+      "imageVerified": true
+    }
+  ]
+}

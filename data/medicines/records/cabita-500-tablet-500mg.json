@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cabita-500-tablet-500mg_09453804",
+  "slug": "cabita-500-tablet-500mg",
+  "identity": {
+    "brandName": "Cabita 500",
+    "genericName": "Capecitabine",
+    "activeIngredients": [
+      "Capecitabine"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 696.71,
+    "listPrice": 774.12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:19.641Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "890eacbdfab564c74284d0fec976162c7b242f0c17bf4a5a1499e12be6e21843",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/detail.webp",
+        "checksumSha256": "d593ac35f721453b11f61ced2b1a452ffca3b8ac1b96fe45863d1ecbcc9f74b1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/thumbnail.webp",
+        "checksumSha256": "d82265d2db020873cb08bb65751a34f59601c670a2dd763339fb4d962018c905"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cabita-500-tablet-500mg.png",
+        "checksumSha256": "09453804af821735e819f8f8b375145a7926581bd889efab20f489978e76ac34",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\cabita-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2968/cabita-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:19.641Z",
+    "lastUpdatedAt": "2026-10-28T07:58:19.641Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:19.641Z"
+  }
+}

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Lock, Shield, Eye } from 'lucide-react';
-import { getStoredState, saveStoredState, addAuditLog } from '../../data/mockUserStore';
 
 const PERMISSIONS = [
   { key: 'aiAccess', label: '🤖 AI Health Assistant', desc: 'Allows AI to read past symptoms for navigation.' },
@@ -10,16 +9,40 @@ const PERMISSIONS = [
 ];
 
 export default function PrivacyConsentCenter() {
-  const state = getStoredState();
-  const [permissions, setPermissions] = useState(state.privacyPermissions);
-  const [auditLogs, setAuditLogs] = useState(state.auditLogs);
+  const [permissions, setPermissions] = useState(() => {
+    try {
+      const saved = localStorage.getItem('niramoy_privacy_permissions');
+      return saved ? JSON.parse(saved) : { aiAccess: true, doctorAccess: true, pharmacyAccess: true, familyAccess: true };
+    } catch (_) {
+      return { aiAccess: true, doctorAccess: true, pharmacyAccess: true, familyAccess: true };
+    }
+  });
+
+  const [auditLogs, setAuditLogs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('niramoy_audit_logs');
+      return saved ? JSON.parse(saved) : [
+        { id: 'log-1', timestamp: new Date().toISOString(), user: 'Current User', action: 'PRIVACY_POLICY_ACCEPTED', detail: 'Initialized end-to-end medical privacy preferences' }
+      ];
+    } catch (_) {
+      return [];
+    }
+  });
 
   const handleToggle = (key) => {
     const updated = { ...permissions, [key]: !permissions[key] };
     setPermissions(updated);
-    const s = getStoredState(); s.privacyPermissions = updated; saveStoredState(s);
-    const newLog = addAuditLog('PATIENT', 'UPDATED_PRIVACY', `'${key}' → ${updated[key]}`);
-    setAuditLogs([newLog, ...auditLogs]);
+    try { localStorage.setItem('niramoy_privacy_permissions', JSON.stringify(updated)); } catch (_) {}
+    const newLog = {
+      id: `log-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      user: 'Current User',
+      action: 'UPDATED_PRIVACY',
+      detail: `'${key}' → ${updated[key]}`
+    };
+    const nextLogs = [newLog, ...auditLogs];
+    setAuditLogs(nextLogs);
+    try { localStorage.setItem('niramoy_audit_logs', JSON.stringify(nextLogs.slice(0, 50))); } catch (_) {}
   };
 
   return (

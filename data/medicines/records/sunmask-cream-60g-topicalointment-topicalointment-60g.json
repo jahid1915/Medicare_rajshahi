@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sunmask-cream-60g-topicalointment-topicalointment-60g_23091e93",
+  "slug": "sunmask-cream-60g-topicalointment-topicalointment-60g",
+  "identity": {
+    "brandName": "Sunmask Cream 60g Topical/Ointment",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "60g",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:12.291Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/original.webp",
+      "width": 480,
+      "height": 349,
+      "mimeType": "image/webp",
+      "checksumSha256": "cc18aecb867d0071f6448a093f78b1e3636924f857800d980da3831c8cdd5cb3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/detail.webp",
+        "checksumSha256": "244edc092b6b618cb6d12cc62b25e84f20242821ea5631430591183bf3bb06ad"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/thumbnail.webp",
+        "checksumSha256": "ef6c1f8355f066eabbbafec7a00e7f1e21d1abdd75d0daeb9ff55c16e11418b9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sunmask-cream-60g.png",
+        "checksumSha256": "23091e93c64f4062814924a5a745d84475a80bc36420e68d5d44b4a013b6f3f9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\sunmask-cream-60g.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28963/sunmask-cream-60g"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:12.291Z",
+    "lastUpdatedAt": "2026-10-28T08:01:12.291Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:12.291Z"
+  }
+}

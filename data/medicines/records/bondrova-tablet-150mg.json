@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bondrova-tablet-150mg_ac3f8604",
+  "slug": "bondrova-tablet-150mg",
+  "identity": {
+    "brandName": "Bondrova",
+    "genericName": "Ibandronic Acid",
+    "activeIngredients": [
+      "Ibandronic Acid"
+    ],
+    "strength": "150mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(150mg)",
+    "manufacturer": "Ke} Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(150mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:04:19.600Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "11ac0560cf3e1b4a4ae058ad73d8e9b5be78e45c4baad614623097d61e5b631f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/detail.webp",
+        "checksumSha256": "24989c7932ef0c9e6d8f55d7f40ca251634de4bd2f0fa194796a996bbfdd4952"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/thumbnail.webp",
+        "checksumSha256": "89fbf7ba54638a9ca8f7525caa1f06bffd894f055bfd11c87eaba31443a149b7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bondrova-tablet-150mg.png",
+        "checksumSha256": "ac3f8604bf8b8d284f4f2ea133a3ae9f8f402767d9a5a3961263be1a8459c302",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\bondrova-tablet-150mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2716/bondrova-tablet-150mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:19.600Z",
+    "lastUpdatedAt": "2026-10-28T08:04:19.600Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:19.600Z"
+  }
+}

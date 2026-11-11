@@ -1,4 +1,5 @@
 const axios = require("axios");
+const crypto = require("crypto");
 
 /**
  * SSLCOMMERZ Gateway Service
@@ -6,8 +7,9 @@ const axios = require("axios");
  */
 class SSLCommerzService {
   constructor() {
-    this.storeId = process.env.SSLCOMMERZ_STORE_ID || process.env.PAYMENT_STORE_ID || "testbox";
-    this.storePassword = process.env.SSLCOMMERZ_STORE_PASSWORD || process.env.PAYMENT_STORE_PASSWORD || "qwerty";
+    this.simulationEnabled = process.env.NODE_ENV !== "production" && process.env.PAYMENT_SANDBOX_SIMULATION_ENABLED === "true";
+    this.storeId = process.env.SSLCOMMERZ_STORE_ID || process.env.PAYMENT_STORE_ID || (this.simulationEnabled ? "testbox" : null);
+    this.storePassword = process.env.SSLCOMMERZ_STORE_PASSWORD || process.env.PAYMENT_STORE_PASSWORD || (this.simulationEnabled ? "qwerty" : null);
     this.isLive = process.env.NODE_ENV === "production" && process.env.SSLCOMMERZ_IS_LIVE === "true";
 
     this.apiUrl = process.env.SSLCOMMERZ_API_URL || (
@@ -39,6 +41,9 @@ class SSLCommerzService {
     branch,
     productName = "Doctor Consultation Appointment"
   }) {
+    if (!this.storeId || !this.storePassword) {
+      return { success: false, reason: "SSLCOMMERZ credentials are not configured" };
+    }
     const postData = new URLSearchParams();
 
     // Credentials
@@ -105,24 +110,34 @@ class SSLCommerzService {
       }
 
       // If gateway returns failure (e.g. invalid sandbox credentials or temporary gateway outage)
-      console.warn(`[SSLCOMMERZ Gateway Notice]: Gateway responded with: ${JSON.stringify(resData)}. Enabling sandbox checkout fallback.`);
-      return this._generateSandboxFallbackUrl(transactionId, amount, appointment);
+      console.warn(`[SSLCOMMERZ Gateway Notice]: Gateway rejected session creation for TranID ${transactionId}.`);
+      return this.simulationEnabled
+        ? this._generateSandboxFallbackUrl(transactionId, amount, appointment)
+        : { success: false, reason: "Payment gateway rejected session creation" };
     } catch (err) {
-      console.error(`[SSLCOMMERZ Connection Error]: ${err.message}. Enabling sandbox simulation fallback.`);
-      return this._generateSandboxFallbackUrl(transactionId, amount, appointment);
+      console.error(`[SSLCOMMERZ Connection Error]: ${err.message}`);
+      return this.simulationEnabled
+        ? this._generateSandboxFallbackUrl(transactionId, amount, appointment)
+        : { success: false, reason: "Payment gateway is unavailable" };
     }
   }
 
   /**
    * Validate Transaction via SSLCOMMERZ Order Validation API
    */
-  async validateOrder({ val_id, transactionId, expectedAmount, expectedCurrency = "BDT" }) {
+  async validateOrder({ val_id, transactionId, expectedAmount, expectedCurrency = "BDT", sandboxToken }) {
     if (!val_id) {
       return { success: false, reason: "No validation ID (val_id) provided" };
     }
 
     // Check for simulated sandbox validation
     if (val_id.startsWith("SIM_VAL_") || val_id === "SANDBOX_MOCK_VAL") {
+      const validSimulation = this.simulationEnabled &&
+        val_id === `SIM_VAL_${transactionId}` &&
+        this.verifySandboxToken(transactionId, expectedAmount, sandboxToken);
+      if (!validSimulation) {
+        return { success: false, reason: "Simulated payment validation is disabled or invalid" };
+      }
       return {
         success: true,
         status: "VALID",
@@ -145,7 +160,7 @@ class SSLCommerzService {
       });
 
       const verifyEndpoint = `${this.validationUrl}?${queryParams.toString()}`;
-      console.log(`[SSLCOMMERZ] Calling Validation API for val_id: ${val_id}...`);
+      console.log('[SSLCOMMERZ] Calling server-side Validation API');
 
       const response = await axios.get(verifyEndpoint, { timeout: 10000 });
       const data = response.data;
@@ -164,8 +179,16 @@ class SSLCommerzService {
         };
       }
 
+      if (!data.tran_id || data.tran_id !== transactionId) {
+        return {
+          success: false,
+          reason: "Gateway transaction identifier mismatch",
+          raw: data
+        };
+      }
+
       // Validate currency
-      if (data.currency && data.currency.toUpperCase() !== expectedCurrency.toUpperCase()) {
+      if (typeof data.currency !== 'string' || data.currency.toUpperCase() !== expectedCurrency.toUpperCase()) {
         return {
           success: false,
           reason: `Currency mismatch: expected ${expectedCurrency}, got ${data.currency}`,
@@ -174,8 +197,8 @@ class SSLCommerzService {
       }
 
       // Validate amount (tolerant to small float comparisons)
-      const validatedAmt = parseFloat(data.amount);
-      if (expectedAmount && Math.abs(validatedAmt - expectedAmount) > 0.05) {
+      const validatedAmt = Number(data.amount);
+      if (!Number.isFinite(validatedAmt) || Math.round(validatedAmt * 100) !== Math.round(Number(expectedAmount) * 100)) {
         return {
           success: false,
           reason: `Amount mismatch: expected ${expectedAmount}, received ${validatedAmt}`,
@@ -198,23 +221,7 @@ class SSLCommerzService {
     } catch (err) {
       console.error("[SSLCOMMERZ Validation Error]:", err.message);
 
-      // In sandbox/development, if validation server is temporarily unreachable,
-      // verify against sandbox parameters if in development mode
-      if (process.env.NODE_ENV !== "production") {
-        console.warn("[SSLCOMMERZ Notice]: Sandbox validation API timed out. Accepting sandbox callback.");
-        return {
-          success: true,
-          status: "VALID",
-          validatedAmount: expectedAmount,
-          currency: expectedCurrency,
-          transactionId: transactionId,
-          bankTranId: `SANDBOX-BANK-${Date.now()}`,
-          riskLevel: "0",
-          raw: { status: "VALID", val_id, simulated_fallback: true }
-        };
-      }
-
-      return { success: false, reason: err.message };
+      return { success: false, reason: "Gateway validation service is unavailable" };
     }
   }
 
@@ -223,13 +230,35 @@ class SSLCommerzService {
    * Allows developer or reviewer to test full Success / Fail / Cancel lifecycles
    */
   _generateSandboxFallbackUrl(transactionId, amount, appointment) {
-    const sandboxPageUrl = `${this.backendUrl}/api/payments/sslcommerz/sandbox-checkout?tran_id=${transactionId}&amount=${amount}&appt_id=${appointment._id}`;
+    const sandboxToken = this.createSandboxToken(transactionId, amount);
+    const query = new URLSearchParams({
+      tran_id: transactionId,
+      amount: String(amount),
+      appt_id: appointment._id.toString(),
+      sandbox_token: sandboxToken
+    });
+    const sandboxPageUrl = `${this.backendUrl}/api/payments/sslcommerz/sandbox-checkout?${query.toString()}`;
     return {
       success: true,
       gatewayPageUrl: sandboxPageUrl,
       sessionKey: `SANDBOX_SESSION_${Date.now()}`,
       isSandboxSimulated: true
     };
+  }
+
+  createSandboxToken(transactionId, amount) {
+    if (!this.simulationEnabled || !process.env.JWT_SECRET) return "";
+    return crypto
+      .createHmac("sha256", process.env.JWT_SECRET)
+      .update(`${transactionId}:${Number(amount).toFixed(2)}`)
+      .digest("hex");
+  }
+
+  verifySandboxToken(transactionId, amount, token) {
+    if (!token || !this.simulationEnabled) return false;
+    const expected = this.createSandboxToken(transactionId, amount);
+    if (!expected || token.length !== expected.length) return false;
+    return crypto.timingSafeEqual(Buffer.from(token), Buffer.from(expected));
   }
 }
 

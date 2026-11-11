@@ -1,0 +1,325 @@
+{
+  "name": "Endocrine Metabolic System",
+  "slug": "endocrine-metabolic-system",
+  "folder": "09_endocrine_metabolic_system",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "actrapid-vial-injection-injection-100iuml",
+      "brandName": "Actrapid Vial Injection",
+      "genericName": "Insulin (Human) R",
+      "price": 5402.55,
+      "imageVerified": true
+    },
+    {
+      "slug": "androcap-capsule-capsule-40mg",
+      "brandName": "Androcap Capsule",
+      "genericName": "Testosterone Undecanoate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "caryon-10-tablet-10mg",
+      "brandName": "Caryon 10",
+      "genericName": "Dydrogesterone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "comet-500-tablet-500mg",
+      "brandName": "Comet 500",
+      "genericName": "Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "comet-850-tablet-850mg",
+      "brandName": "Comet 850",
+      "genericName": "Metformin Hydrochloride",
+      "price": 554.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "comet-xr-500-tablet-500mg",
+      "brandName": "Comet XR 500",
+      "genericName": "Metformin Hydrochloride",
+      "price": 554.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "comprid-80-tablet-80mg",
+      "brandName": "Comprid 80",
+      "genericName": "Gliclazide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "comprid-xr-30-tablet-30mg",
+      "brandName": "Comprid XR 30",
+      "genericName": "Gliclazide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "comprid-xr-60-tablet-60mg",
+      "brandName": "Comprid XR 60",
+      "genericName": "Gliclazide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dialiptin-m-500-tablet-500mg50mg",
+      "brandName": "Dialiptin-M 500",
+      "genericName": "Metformin Hydrochloride + Vildagliptin",
+      "price": 5113.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "diamicron-mr-30-tablet-30mg",
+      "brandName": "Diamicron MR 30",
+      "genericName": "Gliclazide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "diamicron-mr-60-tablet-60mg",
+      "brandName": "Diamicron MR 60",
+      "genericName": "Gliclazide",
+      "price": 298.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "dimerol-80-tablet-80mg",
+      "brandName": "Dimerol 80",
+      "genericName": "Gliclazide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dimerol-mr-60-tablet-60mg",
+      "brandName": "Dimerol MR 60",
+      "genericName": "Gliclazide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "empa-10-tablet-10mg",
+      "brandName": "Empa 10",
+      "genericName": "Empaglifiozin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "empalina-105-tablet-10mg5mg",
+      "brandName": "Empalina 10/5",
+      "genericName": "Empaglifiozin+Linagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "empazin-10-tablet-10mg",
+      "brandName": "Empazin 10",
+      "genericName": "Empaglifiozin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "galvus-met-500-tablet-500mg50mg",
+      "brandName": "Galvus-Met 500",
+      "genericName": "Metformin Hydrochloride + Vildagliptin",
+      "price": 5298.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "galvus-met-850-tablet-850mg50mg",
+      "brandName": "Galvus-Met 850",
+      "genericName": "Metformin Hydrochloride + Vildagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "informet-500-tablet-500mg",
+      "brandName": "Informet 500",
+      "genericName": "Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "iracet-500-tablet-500mg",
+      "brandName": "Iracet 500",
+      "genericName": "Levetiracetam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "jardian-10-tablet-10mg",
+      "brandName": "Jardian 10",
+      "genericName": "Empaglifiozin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lijenta-5-tablet-5mg",
+      "brandName": "Lijenta 5",
+      "genericName": "Linagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lijenta-m-500-tablet-25mg500mg",
+      "brandName": "Lijenta-M 500",
+      "genericName": "Linagliptin + Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "linatab-5-tablet-5mg",
+      "brandName": "Linatab 5",
+      "genericName": "Linagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "linatab-e-510-tablet-10mg5mg",
+      "brandName": "Linatab E 5/10",
+      "genericName": "Empaglifiozin+Linagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "linatab-m-500-tablet-25mg500mg",
+      "brandName": "Linatab M 500",
+      "genericName": "Linagliptin + Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "linatin-m-500-tablet-25mg500mg",
+      "brandName": "Linatin M 500",
+      "genericName": "Linagliptin + Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "linax-5-tablet-5mg",
+      "brandName": "Linax 5",
+      "genericName": "Linagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "linax-plus-500-tablet-25mg500mg",
+      "brandName": "Linax Plus 500",
+      "genericName": "Linagliptin + Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "maxsulin-3070-injection-injection-100iuml",
+      "brandName": "Maxsulin 30/70 Injection",
+      "genericName": "Insulin (Human) Regular + Insulin (Human) Isophane (pre mixec",
+      "price": 5373.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "metfo-500-tablet-500mg",
+      "brandName": "Metfo 500",
+      "genericName": "Metformin Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mixtard-30-vial-injection-injection-100iuml",
+      "brandName": "Mixtard 30 Vial Injection",
+      "genericName": "Insulin (Human) Regular + Insulin (Human) Isophane (pre mixec",
+      "price": 5402.55,
+      "imageVerified": true
+    },
+    {
+      "slug": "normens-5-tablet-5mg",
+      "brandName": "Normens 5",
+      "genericName": "Norethisterone",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "novelon-lite-tablet",
+      "brandName": "Novelon Lite",
+      "genericName": "Drospirenone + Ethinylestradiol",
+      "price": 0.02,
+      "imageVerified": true
+    },
+    {
+      "slug": "progest-10-tablet-10mg",
+      "brandName": "Progest 10",
+      "genericName": "Dydrogesterone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rephaston-10-tablet-10mg",
+      "brandName": "Rephaston 10",
+      "genericName": "Dydrogesterone",
+      "price": 316.7,
+      "imageVerified": true
+    },
+    {
+      "slug": "rosen-28-tablet-003mg",
+      "brandName": "Rosen 28",
+      "genericName": "Drospirenone + Ethinylestradiol",
+      "price": 0.03,
+      "imageVerified": true
+    },
+    {
+      "slug": "secrin-2-tablet-2mg",
+      "brandName": "Secrin 2",
+      "genericName": "Glimepiride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sitagil-m-500-er-tablet-500mg50mg",
+      "brandName": "Sitagil M 500 ER",
+      "genericName": "Metformin Hydrochloride + Sitagliptin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sperm-care-capsule-30s-capsule",
+      "brandName": "Sperm Care Capsule 30's",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "thyrin-25-tablet-25mcg",
+      "brandName": "Thyrin 25",
+      "genericName": "Levothyroxine Sodium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "thyrin-50-tablet-50mcg",
+      "brandName": "Thyrin 50",
+      "genericName": "Levothyroxine Sodium",
+      "price": 530.38,
+      "imageVerified": true
+    },
+    {
+      "slug": "thyrox-25-tablet-25mcg",
+      "brandName": "Thyrox 25",
+      "genericName": "Levothyroxine Sodium",
+      "price": 529.97,
+      "imageVerified": true
+    },
+    {
+      "slug": "thyrox-50-tablet-50mcg",
+      "brandName": "Thyrox 50",
+      "genericName": "Levothyroxine Sodium",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

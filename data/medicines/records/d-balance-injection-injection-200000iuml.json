@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-balance-injection-injection-200000iuml_5926d3bd",
+  "slug": "d-balance-injection-injection-200000iuml",
+  "identity": {
+    "brandName": "D-Balance Injection",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "200000iu/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:30.608Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "6529d7310de393064222f6be568d62f5c76e323b73a86d6d0feb0093e2762676",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/detail.webp",
+        "checksumSha256": "70688e4c2b6434e8aaf71bc943f1bb2a7e84ee3b16deaad71b2e372743408be8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/thumbnail.webp",
+        "checksumSha256": "5fbe3ee1fcc80f5234062021927c07956578f8b2b326241a0f55aa6b44d5a84d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-balance-injection-200000iu-ml.png",
+        "checksumSha256": "5926d3bd003da3e269ae564cdfa156db46f9abc2a41bdf7d9562724c9d01fa2b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-balance-injection-200000iu-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28830/d-balance-injection-200000iu-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:30.608Z",
+    "lastUpdatedAt": "2026-10-28T08:04:30.608Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:30.608Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_frenxit-tablet-500mcg10mg_40d64207",
+  "slug": "frenxit-tablet-500mcg10mg",
+  "identity": {
+    "brandName": "Frenxit",
+    "genericName": "Flupenthixol + Melitracen",
+    "activeIngredients": [
+      "Flupenthixol",
+      "Melitracen"
+    ],
+    "strength": "500mcg/10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500meg+10mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 67.5,
+    "listPrice": 75,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500meg+10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:37.411Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/original.webp",
+      "width": 480,
+      "height": 323,
+      "mimeType": "image/webp",
+      "checksumSha256": "b20dfe7822d59635ce07e4829573b6ba34761b34dbf83b54bbdf696f3a15110f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/detail.webp",
+        "checksumSha256": "6742350495c599d56d5e6f0660f83a1fbd07bfe134bf7a8ebd369e2f2a623297"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/thumbnail.webp",
+        "checksumSha256": "27aab74642382255b635b44098eaa4f82d7db96488511bc1f941513910af6628"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "frenxit-tablet-500mcg-10mg.png",
+        "checksumSha256": "40d64207fda798d4f69a29e2b3937faa0778835ab3f02eedfae4f623a594bd78",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\frenxit-tablet-500mcg-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8202/frenxit-tablet-500mcg-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:37.411Z",
+    "lastUpdatedAt": "2026-10-28T07:59:37.411Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:37.411Z"
+  }
+}

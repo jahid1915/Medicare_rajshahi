@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hylo-comod-drop-eyeear-drops-eyeear-drops-010_32a56245",
+  "slug": "hylo-comod-drop-eyeear-drops-eyeear-drops-010",
+  "identity": {
+    "brandName": "Hylo-Comod Drop Eye/Ear Drops",
+    "genericName": "Sodium Hyaluronate",
+    "activeIngredients": [
+      "Sodium Hyaluronate"
+    ],
+    "strength": "0.10%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.10%)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.1,
+    "listPrice": 0.11,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.10%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:44.630Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "71c8ecc1c3c153454fbc27f081a2b2adbc3cceb444f8b315f0c36678a907a47a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/detail.webp",
+        "checksumSha256": "18b6d85857f2a57d01a628de923c379645173375c7ea985bf6f9a154186dd1c9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/thumbnail.webp",
+        "checksumSha256": "1af954fd693c8b62664a1057e166b350c624b8bc3496c30ae674c8c8e456f2a7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/hylo-comod-drop-eyeear-drops-eyeear-drops-010/71c8ecc1c3c1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hylo-comod-eye-drop-0-10.png",
+        "checksumSha256": "32a56245cf94738ac3b4fc685df376c3b645a8130cd2233e318af6b66d22496d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\hylo-comod-eye-drop-0-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32666/hylo-comod-eye-drop-0-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:44.630Z",
+    "lastUpdatedAt": "2026-10-28T08:04:44.630Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:44.630Z"
+  }
+}

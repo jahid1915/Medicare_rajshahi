@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_splendora-5-lotion-lotion-5_a74713ba",
+  "slug": "splendora-5-lotion-lotion-5",
+  "identity": {
+    "brandName": "Splendora 5% Lotion",
+    "genericName": "Minoxidil Topical",
+    "activeIngredients": [
+      "Minoxidil Topical"
+    ],
+    "strength": "5%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:10.622Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "49cc262f0b5b9a2e1b9ae0516b91535b15ac810e96c44b982ff04cae1467158a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/detail.webp",
+        "checksumSha256": "36f32cceb625f96937b6edf52b6377c79f900f3019dfebbb4806279c4d46ae88"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/thumbnail.webp",
+        "checksumSha256": "b257d14bb182b37b92ee7089523d402c44dda55d78cc045aa610e4543924f913"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "splendora-5-scalp-lotion-5.png",
+        "checksumSha256": "a74713ba70b311d35c350ea23028444fc2ed83c814c145d0f223e15643d76c3b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\splendora-5-scalp-lotion-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25110/splendora-5-scalp-lotion-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:10.622Z",
+    "lastUpdatedAt": "2026-10-28T08:01:10.622Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:10.622Z"
+  }
+}

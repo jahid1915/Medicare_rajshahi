@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-rise-40000-capsule-capsule-40000iu_f1b5a832",
+  "slug": "d-rise-40000-capsule-capsule-40000iu",
+  "identity": {
+    "brandName": "D-Rise 40000 Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "40000iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(400001U)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(400001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:37.461Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "fc1a489563d493b0afe9dd1082548353742d4b6cd1a034c47dce265f75eb7369",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/detail.webp",
+        "checksumSha256": "05d8cd9186c68d06f88e4ce4fe2a8496f3e40620d583f6a424085af86b7bf481"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/thumbnail.webp",
+        "checksumSha256": "8c4350ecc031ce7ca8d8ca0defcef464c9c30ffaf26ad52fe3423280840e378c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-rise-40000-capsule-40000iu.png",
+        "checksumSha256": "f1b5a832e0eb74dbb1011401f82025511382938738df00dc48f9af21508f4a53",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-rise-40000-capsule-40000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28122/d-rise-40000-capsule-40000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:37.461Z",
+    "lastUpdatedAt": "2026-10-28T08:04:37.461Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:37.461Z"
+  }
+}

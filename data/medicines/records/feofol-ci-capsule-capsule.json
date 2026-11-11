@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_feofol-ci-capsule-capsule_0b372901",
+  "slug": "feofol-ci-capsule-capsule",
+  "identity": {
+    "brandName": "Feofol CI Capsule",
+    "genericName": "Carbonyl Iron + Folic Acid",
+    "activeIngredients": [
+      "Carbonyl Iron",
+      "Folic Acid"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "15 Capsules (15trip)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 533.75,
+    "listPrice": 593.06,
+    "discountPercent": 10,
+    "priceUnit": "15 Capsules (15trip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:18.741Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "96bb8beec31860e9d1bcccaf8cd817b4fecbc56e9e3d9a7a96ee2bc25e93dc48",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/detail.webp",
+        "checksumSha256": "64fdb452e0fa96cac69aaa63412907624f8cdc443a0a4708f2d077b607686822"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/thumbnail.webp",
+        "checksumSha256": "d0b6755af2edc9921ba5d8ab45a3e9ee75ee03e2ec7cee517676f1c4ea7e5313"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "feofol-ci-capsule.png",
+        "checksumSha256": "0b372901eb5140cf7af7776865d370e8de8a1f1905aff2d3f9f9065268aeddef",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\feofol-ci-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7450/feofol-ci-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:18.741Z",
+    "lastUpdatedAt": "2026-10-28T07:56:18.741Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:18.741Z"
+  }
+}

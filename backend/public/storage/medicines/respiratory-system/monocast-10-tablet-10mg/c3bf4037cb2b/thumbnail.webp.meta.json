@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "125156da07138d51cc4aa527651468e7c6e0fb5048f59d67fb66bc7cf547b4a3",
+  "size": 5198,
+  "uploadedAt": "2026-10-28T08:03:56.814Z",
+  "medicineSlug": "monocast-10-tablet-10mg",
+  "categorySlug": "respiratory-system",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dementa-5-tablet-5mg_5c2ab106",
+  "slug": "dementa-5-tablet-5mg",
+  "identity": {
+    "brandName": "Dementa 5",
+    "genericName": "Memantine Hydrochloride",
+    "activeIngredients": [
+      "Memantine Hydrochloride"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "8 ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:33.371Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "8c84740dab4134e418a5f566d234c84b3509f9364892fe6909a90a4ef5ff9284",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/detail.webp",
+        "checksumSha256": "a9081824cc33e5f2b62f38196303ccc04e34e38b5c0f22bece2454fc1a7b690f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/thumbnail.webp",
+        "checksumSha256": "de872a0b1535ef651c08d2cdbce8464230766ef10e999eb2290b6a133d3ff74a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dementa-5-tablet-5mg.png",
+        "checksumSha256": "5c2ab1063e658a7ede1db09722ea971178cb6024d18708e20211a5b028817468",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\dementa-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5135/dementa-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:33.371Z",
+    "lastUpdatedAt": "2026-10-28T07:59:33.371Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:33.371Z"
+  }
+}

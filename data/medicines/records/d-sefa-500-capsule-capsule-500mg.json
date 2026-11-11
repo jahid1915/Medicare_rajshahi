@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-sefa-500-capsule-capsule-500mg_9759d8e1",
+  "slug": "d-sefa-500-capsule-capsule-500mg",
+  "identity": {
+    "brandName": "D-Sefa 500 Capsule",
+    "genericName": "Nigella Sativa [Black Seed Oil]",
+    "activeIngredients": [
+      "Nigella Sativa [Black Seed Oil]"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(500mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:35.020Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "b09da716cc89c19caf6dc305c18dfa2950f6b44a67e8789815d45a00233ee0db",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/detail.webp",
+        "checksumSha256": "57dce2eaaa84da098b188a729f1f274727b449f61b905e2bdcbc2328370ba42c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/thumbnail.webp",
+        "checksumSha256": "a8813fdb6b987b48b17b69063c7d1934e4bcc887e8a813246699e7d7bd6c2aa4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-sefa-500-capsule-500mg.png",
+        "checksumSha256": "9759d8e1eab53a3b7bf992719adb5929e0be572f166db5a4486fc2b8e3890434",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\d-sefa-500-capsule-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27977/d-sefa-500-capsule-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:35.020Z",
+    "lastUpdatedAt": "2026-10-28T07:55:35.020Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:35.020Z"
+  }
+}

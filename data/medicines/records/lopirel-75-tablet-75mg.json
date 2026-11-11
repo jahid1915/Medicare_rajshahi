@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lopirel-75-tablet-75mg_69519697",
+  "slug": "lopirel-75-tablet-75mg",
+  "identity": {
+    "brandName": "Lopirel 75",
+    "genericName": "Clopidogrel",
+    "activeIngredients": [
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(75mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:52.393Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "617942e6a66e78bbbc50001f2b42b08ab9a547f5feefe8c44a445647e613ae68",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/detail.webp",
+        "checksumSha256": "703c802f693c9e9c9bf037a6b6ca571055b23ff1691c982fade0cb1ab12616b4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/thumbnail.webp",
+        "checksumSha256": "4e9ba9ff2cb5d6a0968ea5ee7d6c521b04ed3f186872a2ece1a6b49f572cb4a2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lopirel-75-tablet-75mg.png",
+        "checksumSha256": "6951969711003e8c7d12fd7e408ca71665d03a7bcf352e45c74dbf29ba0e83d0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\lopirel-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10795/lopirel-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:52.393Z",
+    "lastUpdatedAt": "2026-10-28T07:54:52.393Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:52.393Z"
+  }
+}

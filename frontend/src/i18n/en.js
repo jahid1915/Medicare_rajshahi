@@ -1,5 +1,6 @@
 /**
  * NIRAMOY — English Language Dictionary
+ * Professional Healthcare Internationalization
  */
 
 export const en = {
@@ -8,7 +9,9 @@ export const en = {
     tagline: 'Healthcare Made Simple | Rajshahi Doctor & Pharmacy Directory',
     subtagline: 'Rajshahi Digital Health'
   },
+
   common: {
+    home: 'Home',
     save: 'Save',
     cancel: 'Cancel',
     confirm: 'Confirm',
@@ -27,6 +30,9 @@ export const en = {
     filter: 'Filter',
     filters: 'Filters',
     details: 'Details',
+    viewDetails: 'View Details',
+    hideDetails: 'Hide Details',
+    showDetails: 'Show Details',
     explore: 'Explore',
     status: 'Status',
     date: 'Date',
@@ -34,6 +40,7 @@ export const en = {
     action: 'Action',
     actions: 'Actions',
     active: 'Active',
+    inactive: 'Inactive',
     completed: 'Completed',
     pending: 'Pending',
     cancelled: 'Cancelled',
@@ -59,8 +66,36 @@ export const en = {
     tomorrow: 'Tomorrow',
     callNow: 'Call Now',
     bookNow: 'Book Now',
-    popular: 'Popular'
+    popular: 'Popular',
+    optional: 'Optional',
+    required: 'Required',
+    step: 'Step',
+    of: 'of',
+    more: 'More',
+    less: 'Less',
+    or: 'or',
+    and: 'and',
+    download: 'Download',
+    downloadPdf: 'Download PDF',
+    print: 'Print',
+    share: 'Share',
+    copy: 'Copy',
+    copied: 'Copied!',
+    refresh: 'Refresh',
+    reset: 'Reset',
+    select: 'Select',
+    selectOption: 'Select an option',
+    verifiedSpecialist: 'Verified Specialist',
+    chamberAvailable: 'Chamber Available',
+    showingResults: 'Showing results for',
+    success: 'Success',
+    error: 'Error',
+    warning: 'Warning',
+    notice: 'Notice',
+    help: 'Help',
+    contactSupport: 'Contact Support'
   },
+
   nav: {
     home: 'Home',
     doctors: 'Doctors',
@@ -68,23 +103,40 @@ export const en = {
     diagnostics: 'Diagnostics',
     pharmacy: 'Pharmacy',
     medicine: 'Medicine',
+    bloodBank: 'Blood Bank',
     ai: 'AI Assistant',
     facilities: 'Facilities',
-    ambulance: 'Ambulance & 24/7',
-    signIn: 'Sign in',
-    register: 'Join',
-    registerFull: 'Join Niramoy',
-    registerShort: 'Join',
+    ambulance: 'Ambulance',
+    signIn: 'Log In',
+    register: 'Become a Member',
+    registerFull: 'Become a Member',
+    registerShort: 'Member',
     dashboard: 'Dashboard',
     signOut: 'Sign Out',
     myAccount: 'My Account',
-    cart: 'Cart'
+    cart: 'Cart',
+    menu: 'Menu',
+    closeMenu: 'Close Menu',
+    healthTips: 'Health Tips',
+    about: 'About Niramoy',
+    contact: 'Contact Us',
+    terms: 'Terms of Service',
+    privacy: 'Privacy Policy',
+    disclaimer: 'Medical Disclaimer'
   },
+
   hero: {
-    tag: 'NIRAMOY HEALTHCARE',
-    titlePrefix: 'Your Healthcare,',
-    titleSuffix: 'Simplified.',
-    subtitle: 'Connect with verified specialist physicians, check real-time chamber availability, and confirm your appointment with ease.',
+    tag: 'NIRAMOY HEALTHCARE • DIGITAL HEALTH NETWORK',
+    titlePrefix: 'Your Health, Guided by',
+    titleSuffix: 'Trust & Compassion.',
+    subtitle: 'Niramoy transforms how families access healthcare across Rajshahi. We bridge verified specialist physicians, real-time hospital bed visibility, accredited diagnostic centers, and 24/7 emergency response into one reassuring, unified sanctuary of care.',
+    verifiedTitle: 'Verified Clinical Precision',
+    verifiedDesc: 'Every doctor profile, BMDC registration, and chamber schedule is rigorously authenticated for complete patient confidence.',
+    realtimeTitle: 'Real-Time Resource Transparency',
+    realtimeDesc: 'Immediate, reliable visibility into hospital beds, ICU facilities, and clinical chambers when timely action matters most.',
+    patientFirstTitle: 'Compassionate Patient-First Care',
+    patientFirstDesc: 'A unified healthcare ecosystem crafted to protect what matters most: dignity, privacy, and the well-being of your family.',
+    pledgeQuote: '“Dedicated to building a healthier, more transparent tomorrow for every family.”',
     searchPlaceholder: 'Search doctor or specialty (e.g. Cardiology, Dr. Sourav)...',
     locationPlaceholder: 'Area / Location (Rajshahi)',
     findDoctorBtn: 'Find Doctor',
@@ -92,6 +144,7 @@ export const en = {
     verifiedSpecialists: '370+ Verified Doctors',
     registeredChambers: '80+ Chambers & Clinics'
   },
+
   services: {
     label: 'Our Services',
     title: 'Everything You Need for Healthcare',
@@ -105,6 +158,7 @@ export const en = {
     emergencyTitle: '24/7 Ambulance & Emergency',
     emergencyDesc: 'Instant emergency contact numbers, ICU ambulance, and blood banks.'
   },
+
   stats: {
     label: 'Healthcare you can trust',
     title: 'Niramoy by the numbers',
@@ -114,6 +168,7 @@ export const en = {
     chambersCount: 'Chambers & Clinics',
     workplacesCount: 'Hospitals & Institutions'
   },
+
   specialties: {
     heading: 'Find Doctors by Specialty',
     subtitle: 'Consult qualified specialists across 31 modern clinical fields in Rajshahi',
@@ -121,6 +176,7 @@ export const en = {
     showFewer: 'Show Fewer',
     consultNow: 'Consult Specialist'
   },
+
   doctors: {
     directoryTitle: 'Find the Right Doctor',
     directorySubtitle: 'Explore verified doctor profiles, specialties, chambers, visiting hours and appointment information in Rajshahi.',
@@ -150,8 +206,12 @@ export const en = {
     callChamber: 'Call Chamber',
     noDoctorsFound: 'No doctors found',
     noDoctorsDesc: 'Try adjusting your specialty, chamber or search filters.',
-    doctorsFound: 'doctor(s) found'
+    doctorsFound: 'doctor(s) found',
+    experienceYears: '{{years}} yrs exp',
+    bmdcVerified: 'BMDC Verified',
+    nextAvailableSlot: 'Next Available'
   },
+
   doctorProfile: {
     about: 'About Doctor',
     specialty: 'Specialty',
@@ -159,13 +219,18 @@ export const en = {
     workplace: 'Current Workplace / Hospital',
     designation: 'Designation',
     bmdcReg: 'BMDC Registration',
-    experience: 'Experience',
+    experience: 'Clinical Experience',
     chamberSchedule: 'Chamber Schedule & Visiting Hours',
     patientReviews: 'Patient Ratings & Reviews',
     consultationFee: 'Consultation Fee',
     bookNow: 'Book Appointment',
-    verifiedPhysician: 'Verified Physician'
+    verifiedPhysician: 'Verified Physician',
+    chambersList: 'Chambers & Consultations',
+    room: 'Room',
+    consultationType: 'Consultation Type',
+    selectChamberToBook: 'Select a chamber below to book an appointment'
   },
+
   booking: {
     title: 'Book Doctor Appointment',
     subtitle: 'Select your preferred chamber, schedule date and time slot.',
@@ -183,7 +248,7 @@ export const en = {
     patientNamePlaceholder: 'Enter patient legal name',
     phoneNumber: 'Mobile Phone Number',
     phonePlaceholder: '017XXXXXXXX',
-    emailAddress: 'Email Address (optional)',
+    emailAddress: 'Email Address (for instant PDF slip)',
     emailPlaceholder: 'you@example.com',
     gender: 'Gender',
     male: 'Male',
@@ -191,15 +256,33 @@ export const en = {
     other: 'Other',
     age: 'Age',
     agePlaceholder: 'e.g. 32',
+    address: 'Address / Area',
+    addressPlaceholder: 'e.g. Laxmipur, Rajshahi',
     symptoms: 'Reason for Visit / Symptoms',
     symptomsPlaceholder: 'Briefly describe symptoms or medical history...',
+    bloodGroup: 'Blood Group',
+    emergencyContact: 'Emergency Contact Phone',
+    requestOtpBtn: 'Send Email Verification Code',
+    otpTitle: 'Verify Your Email',
+    otpSubtitle: 'We sent a 6-digit verification code to {{email}}',
+    otpPlaceholder: 'Enter 6-digit code',
+    verifyAndConfirmBtn: 'Verify Code & Confirm Appointment',
+    resendOtp: 'Resend Code',
+    resendCooldown: 'Resend available in {{seconds}}s',
     confirmBooking: 'Confirm Appointment',
     bookingSuccessful: 'Appointment Booked Successfully!',
-    serialAssigned: 'Your appointment serial has been reserved.',
-    slotUnavailable: 'This time slot is no longer available. Please select another slot.',
-    downloadReceipt: 'Download Appointment Slip',
-    returnDashboard: 'Go to Dashboard'
+    serialAssigned: 'Your serial number has been reserved.',
+    serialNumberLabel: 'Serial Number',
+    appointmentIdLabel: 'Appointment ID',
+    statusLabel: 'Status',
+    paymentStatusLabel: 'Payment Status',
+    unpaidNotice: 'Consultation fee will be collected directly at the chamber reception.',
+    downloadReceipt: 'Download Official PDF Voucher',
+    returnDashboard: 'Go to Patient Dashboard',
+    bookAnother: 'Book Another Appointment',
+    slotUnavailable: 'This time slot is no longer available. Please select another slot.'
   },
+
   pharmacy: {
     title: 'Rajshahi Pharmacy Network',
     subtitle: 'Find verified local pharmacies, compare medicine prices and order prescription medicines.',
@@ -223,25 +306,44 @@ export const en = {
     continueShopping: 'Explore Medicines',
     checkout: 'Proceed to Checkout',
     deliveryAddress: 'Delivery Address in Rajshahi',
+    deliveryAddressPlaceholder: 'House/Road, Area, Rajshahi...',
     homeDelivery: 'Home Delivery',
     pickup: 'Pharmacy Pickup',
     orderSummary: 'Order Summary',
-    placeOrder: 'Place Order'
+    itemsInCart: '{{count}} items in cart',
+    placeOrder: 'Place Order',
+    uploadPrescription: 'Upload Prescription',
+    uploadNotice: 'Upload a clear photo or PDF of your doctor prescription',
+    prescriptionUploaded: 'Prescription attached successfully',
+    open24Hours: 'Open 24/7',
+    deliveryAvailable: 'Home Delivery Available',
+    contactPharmacy: 'Call Pharmacy',
+    medicinesFound: '{{count}} medicines found'
   },
+
   hospitals: {
     title: 'Rajshahi Hospital Directory',
     subtitle: 'Find government and private hospitals, available beds, ICU facilities and emergency wings in Rajshahi.',
     searchPlaceholder: 'Search hospitals by name, area or department...',
     allTypes: 'All Types',
-    government: 'Government',
-    private: 'Private',
+    government: 'Government Hospital',
+    private: 'Private Hospital / Clinic',
     emergency247: '24/7 Emergency Service',
     totalBeds: 'Total Beds',
     availableBeds: 'Available Beds',
     icuAvailable: 'ICU Available',
+    ccuAvailable: 'CCU Available',
+    dialysisAvailable: 'Dialysis Unit',
     viewDetails: 'View Hospital Resources',
-    contactDesk: 'Contact Helpdesk'
+    contactDesk: 'Contact Helpdesk',
+    callHospital: 'Call Emergency Desk',
+    bedStatus: 'Live Bed Status',
+    generalWard: 'General Ward',
+    cabin: 'Private Cabin',
+    icu: 'ICU',
+    lastUpdated: 'Updated {{time}}'
   },
+
   diagnostics: {
     title: 'Diagnostic Centers & Tests',
     subtitle: 'Compare lab test prices, find diagnostic centers and book sample collection in Rajshahi.',
@@ -251,8 +353,28 @@ export const en = {
     homeCollection: 'Home Sample Collection Available',
     bookTest: 'Book Diagnostic Test',
     selectedTests: 'Selected Tests',
-    selectCenter: 'Diagnostic Center'
+    selectCenter: 'Diagnostic Center',
+    labReportDelivery: 'Online Report Delivery',
+    discountNotice: 'Exclusive discount with Niramoy booking'
   },
+
+  ambulance: {
+    title: 'Ambulance & 24/7 Emergency Services',
+    subtitle: 'Immediate dispatch and emergency contacts across Rajshahi Metropolitan and surrounding districts.',
+    emergencyNotice: 'FOR CRITICAL MEDICAL EMERGENCIES, CALL 999 OR PROCEED IMMEDIATELY TO RMCH.',
+    callNowBtn: 'Call Emergency Dispatch',
+    driverName: 'Driver / Supervisor',
+    vehicleType: 'Ambulance Type',
+    icuAmbulance: 'ICU Support Ambulance',
+    acAmbulance: 'AC Standard Ambulance',
+    nonAcAmbulance: 'Non-AC Ambulance',
+    freezerAmbulance: 'Freezer Van',
+    oxygenSupported: 'Oxygen Cylinder Included',
+    hotlineDesk: 'Rajshahi Central Dispatch Desk',
+    bloodBanks: 'Rajshahi Blood Banks',
+    bloodDonationNotice: 'Contact verified volunteer organizations for emergency blood donors'
+  },
+
   ai: {
     title: 'Niramoy AI Health Assistant',
     subtitle: 'Intelligent clinical triage and healthcare navigation for Rajshahi',
@@ -263,12 +385,17 @@ export const en = {
     disclaimer: 'Informational triage guidance only. In medical emergencies, immediately proceed to Rajshahi Medical College Hospital (RMCH) or call 999.',
     criticalAlert: 'CRITICAL EMERGENCY WARNING',
     findingPhysician: 'Finding verified specialists for your query...',
-    suggestedSpecialist: 'Recommended Clinical Specialty'
+    suggestedSpecialist: 'Recommended Clinical Specialty',
+    floatingTooltip: 'Ask Niramoy AI',
+    clearChat: 'Clear Conversation',
+    listening: 'Listening...',
+    micPermission: 'Microphone access required for voice input.'
   },
+
   auth: {
     signInTitle: 'Welcome to Niramoy',
     signInSubtitle: 'Sign in to access your appointments, medical history, and healthcare portal.',
-    registerTitle: 'Join Niramoy Healthcare',
+    registerTitle: 'Become a Member of Niramoy',
     registerSubtitle: 'Create your account to connect with top doctors and manage healthcare effortlessly.',
     patientTab: 'Patient',
     doctorTab: 'Doctor',
@@ -281,7 +408,7 @@ export const en = {
     passwordPlaceholder: 'Enter your password',
     rememberMe: 'Remember this device',
     forgotPassword: 'Forgot password?',
-    signInBtn: 'Sign In',
+    signInBtn: 'Log In',
     registerBtn: 'Create Account',
     orContinueWithOtp: 'Or sign in with 1-Click Phone OTP',
     requestOtp: 'Send OTP Code',
@@ -294,8 +421,46 @@ export const en = {
     alreadyHaveAccount: 'Already have an account?',
     dontHaveAccount: "Don't have an account yet?",
     fullName: 'Full Name',
-    fullNamePlaceholder: 'e.g. Dr. Md. Rahman or Rahim Khan'
+    fullNamePlaceholder: 'e.g. Dr. Md. Rahman or Rahim Khan',
+    phone: 'Phone Number',
+    phonePlaceholder: '017XXXXXXXX',
+    email: 'Email Address',
+    emailPlaceholder: 'you@example.com',
+    resetPasswordTitle: 'Reset Your Password',
+    resetPasswordSubtitle: 'Enter your registered email address and we will send password reset instructions.',
+    sendResetLink: 'Send Reset Link',
+    backToLogin: 'Back to Log In'
   },
+
+  patientDashboard: {
+    title: 'Patient Portal',
+    overview: 'Health Overview',
+    upcomingAppointments: 'Upcoming Appointments',
+    allAppointments: 'My Appointments',
+    recentPrescriptions: 'Recent Prescriptions',
+    medicalTimeline: 'Medical Timeline',
+    favoriteDoctors: 'Saved Doctors',
+    orders: 'Pharmacy Orders',
+    emergencyHotlines: 'Emergency Hotlines',
+    noUpcoming: 'No upcoming appointments scheduled',
+    bookAppointmentBtn: 'Book an Appointment Now',
+    serialBadge: 'Serial: {{serial}}',
+    timeSlot: 'Slot: {{slot}}',
+    doctor: 'Doctor',
+    chamber: 'Chamber / Facility',
+    date: 'Appointment Date',
+    fee: 'Consultation Fee',
+    status: 'Status',
+    action: 'Action',
+    downloadPdf: 'Download Voucher',
+    viewDetails: 'View Details',
+    cancelBooking: 'Cancel Appointment',
+    personalProfile: 'Personal Profile',
+    editProfile: 'Edit Profile',
+    bloodGroup: 'Blood Group',
+    emergencyContact: 'Emergency Contact'
+  },
+
   doctorPortal: {
     dashboard: 'Dashboard',
     appointments: 'Appointments Queue',
@@ -314,17 +479,166 @@ export const en = {
     writePrescription: 'Write Digital Prescription',
     startConsultation: 'Start Video Consultation',
     activeSlot: 'Active Slot',
-    slotToggled: 'Slot availability updated successfully.'
+    slotToggled: 'Slot availability updated successfully.',
+    visitingDays: 'Visiting Days',
+    morningSlots: 'Morning Slots',
+    eveningSlots: 'Evening Slots',
+    toggleAvailability: 'Toggle Chamber Availability',
+    patientQueue: 'Patient Queue'
   },
-  patientDashboard: {
-    overview: 'Health Overview',
-    upcomingAppointments: 'Upcoming Appointments',
-    recentPrescriptions: 'Recent Prescriptions',
-    medicalTimeline: 'Medical Timeline',
-    favoriteDoctors: 'Saved Doctors',
-    orders: 'Pharmacy Orders',
-    emergencyHotlines: 'Emergency Hotlines'
+
+  legal: {
+    clinicalGovernance: 'Clinical Governance & Patient Safety',
+    disclaimerTitle: 'Medical Disclaimer',
+    disclaimerSubtitle: 'Click any disclaimer clause below to view contextual safety guidelines, clinical boundaries, and emergency protocols.',
+    emergencyNoticeTitle: 'EMERGENCY MEDICAL NOTICE — CALL 999 IMMEDIATELY',
+    emergencyNoticeText: 'If you or someone in your care is experiencing severe chest pain, shortness of breath, sudden numbness, uncontrolled bleeding, poisoning, acute trauma, or any life-threatening condition, DO NOT wait for an online response. Call 999 immediately, contact the National Health Helpline at 16263, or proceed at once to the Emergency Department of Rajshahi Medical College Hospital (RMCH).',
+    quickJumpLabel: 'QUICK JUMP BY SAFETY CONTEXT:',
+    meaningAndContext: 'What This Means for You',
+    safetyProtocols: 'Active Safety Guardrails & Protocols',
+    termsTitle: 'Terms of Service',
+    termsSubtitle: 'Terms, obligations, and clinical boundaries governing use of the Niramoy Healthcare platform.',
+    privacyTitle: 'Privacy Policy',
+    privacySubtitle: 'How Niramoy safeguards your medical data, encryption standards, and patient confidentiality.',
+    cookieTitle: 'Cookie Policy',
+    cookieSubtitle: 'How we utilize necessary browser cookies to deliver safe, rapid healthcare sessions.',
+    sections: {
+      platformNature: {
+        title: 'Nature of the Niramoy Platform',
+        badge: 'Technology Intermediary',
+        summary: 'Niramoy connects you with independent licensed doctors and facilities.',
+        fullText: 'Niramoy is a healthcare technology platform designed to streamline doctor discovery, hospital bed resource monitoring, pharmacy catalog lookup, and clinical appointment scheduling across Rajshahi and Bangladesh. Niramoy is not a hospital, medical clinic, or healthcare provider organization. Any doctor-patient relationship is formed directly and exclusively between you and the independent, registered physician you choose to consult.',
+        contextMeaning: 'Niramoy provides the digital network and booking tools. Your medical care, diagnosis, and prescriptions are given directly by your doctor.',
+        actions: [
+          'Doctor credentials are BMDC validated at onboarding',
+          'Prescriptions are signed and authorized solely by attending doctors',
+          'Consultations happen directly in-chamber or via secure video call'
+        ]
+      },
+      educationalContent: {
+        title: 'General Informational & Educational Content',
+        badge: 'Educational Notice',
+        summary: 'Health tips and articles are for educational awareness only.',
+        fullText: 'All health tips, medical articles, educational summaries, drug database descriptions, and wellness materials published on Niramoy are provided for general educational and informational purposes only. Such materials do not constitute individual medical advice, diagnosis, or treatment plans and should never replace an in-person doctor visit.',
+        contextMeaning: 'Articles about nutrition, seasonal illnesses, or health tips help you stay informed, but cannot diagnose illnesses. Always consult a physician for symptoms.',
+        actions: [
+          'Articles are peer-reviewed against standard medical guidelines',
+          'Never alter your prescribed treatment based on online articles',
+          'Ask your doctor if you have questions about any medical topic'
+        ]
+      },
+      aiTools: {
+        title: 'Niramoy AI & Automated Decision-Support Tools',
+        badge: 'Clinical AI Advisory',
+        summary: 'AI symptom assistants guide clinical navigation; doctors make diagnoses.',
+        fullText: 'Niramoy AI assists users in navigating healthcare services, translating lab report terms into plain language, and organizing questions for appointments. Niramoy AI is an intelligent assistant, not an autonomous physician or medical diagnostician. AI outputs cannot prescribe medications, modify existing treatment regimens, or issue clinical orders.',
+        contextMeaning: 'Our AI translates complex lab values into easy-to-understand explanations and suggests relevant specialties, but your doctor always reviews and confirms.',
+        actions: [
+          'Automated safety red-flag triage redirecting to emergency hotlines',
+          'Zero algorithmic prescription generation',
+          'Human doctor review required for clinical decisions'
+        ]
+      },
+      physicianCredentials: {
+        title: 'Physician Credentials & Verification',
+        badge: 'BMDC Validation',
+        summary: 'Verification processes for doctor registration and qualifications.',
+        fullText: 'Niramoy verifies physician credentials against the official registers of the Bangladesh Medical and Dental Council (BMDC). While we take diligent measures to confirm licensing status, qualifications, and affiliations at onboarding and through regular audits, patients are encouraged to verify degrees and credentials directly for their own peace of mind.',
+        contextMeaning: 'We check BMDC numbers and official documentation before listing doctors on Niramoy so you can book with confidence.',
+        actions: [
+          'BMDC registration numbers displayed on verified doctor profiles',
+          'Periodic status cross-referencing with national medical registries',
+          'Transparent patient feedback and verified appointment reviews'
+        ]
+      },
+      hospitalResources: {
+        title: 'Hospital Resource & Bed Availability Data',
+        badge: 'Real-Time / Directory',
+        summary: 'Bed counts and facility updates reflect reports from partner institutions.',
+        fullText: 'Hospital resource listings, ICU bed availability counts, emergency room statuses, and facility capabilities displayed on Niramoy are updated based on institutional reporting and community updates. Because critical care conditions fluctuate rapidly, availability may change between online lookup and physical arrival.',
+        contextMeaning: 'Bed availability numbers give you a real-time snapshot of Rajshahi hospitals. Always call the facility desk before transit during emergencies.',
+        actions: [
+          'Direct one-tap hospital emergency helpline calling',
+          'Timestamps showing when bed counts were last refreshed',
+          'Clear distinction between verified institutional feeds and estimates'
+        ]
+      },
+      pharmacyOrders: {
+        title: 'Medicine Information & Pharmacy Orders',
+        badge: 'Retail Network',
+        summary: 'Pharmacies fulfill prescription and OTC orders independently.',
+        fullText: 'Medicine descriptions, generic compositions, brand equivalents, and pricing on Niramoy are compiled from standard pharmaceutical references in Bangladesh. Niramoy does not manufacture, dispense, or package pharmaceuticals directly. Partner pharmacies are independently licensed by the Directorate General of Drug Administration (DGDA).',
+        contextMeaning: 'When ordering medicine, verified local pharmacies dispense authentic drugs and check your prescription before delivery.',
+        actions: [
+          'Strict prescription upload enforcement for scheduled antibiotics and drugs',
+          'Licensed DGDA retail pharmacies only',
+          'Direct pharmacist consultation support for dosage questions'
+        ]
+      },
+      emergencyProtocols: {
+        title: 'Emergency Protocol & Hotlines',
+        badge: 'Critical Care Escalation',
+        summary: 'Call 999 or proceed to RMCH immediately for medical emergencies.',
+        fullText: 'Niramoy is strictly for non-emergency scheduling, health information, and routine medical care coordination. We do not provide acute trauma response or immediate life-support dispatch. In life-threatening emergencies, every second counts.',
+        contextMeaning: 'Do not use an app or website if someone is having a heart attack, stroke, or severe injury. Call 999 or rush to the nearest emergency room immediately.',
+        actions: [
+          'National emergency number 999 highlighted on all platform screens',
+          'Direct contact links for Rajshahi Medical College Hospital (RMCH) Emergency',
+          'Instant ambulance dispatch hotline directory across Rajshahi'
+        ]
+      },
+      liabilityLimitation: {
+        title: 'Limitation of Platform Liability',
+        badge: 'Terms & Conditions',
+        summary: 'Clear legal boundaries between platform connectivity and medical care.',
+        fullText: 'To the maximum extent permitted by applicable laws of Bangladesh, Niramoy, its founders, and operators shall not be liable for any direct, indirect, incidental, or consequential damages resulting from medical outcomes, clinical negligence of independent practitioners, or communication failures between patients and third-party facilities.',
+        contextMeaning: 'Niramoy is your trusted digital bridge to healthcare. Your doctor remains clinically responsible for your treatment and medical care.',
+        actions: [
+          'Transparent dispute resolution channels for booking issues',
+          'Zero interference in clinical judgment between doctor and patient',
+          'Dedicated patient safety and compliance reporting email'
+        ]
+      }
+    }
   },
+
+  validation: {
+    requiredField: 'This field is required.',
+    validEmail: 'Please enter a valid email address.',
+    validPhone: 'Please enter a valid 11-digit mobile phone number (e.g. 017XXXXXXXX).',
+    otpExpired: 'Verification code has expired. Please request a new code.',
+    invalidOtp: 'Invalid verification code. Please check and try again.',
+    slotTaken: 'This appointment slot has just been reserved. Please choose another slot.',
+    paymentFailed: 'Payment was not completed. Please try again.',
+    genericError: 'An unexpected error occurred. Please try again.',
+    passwordTooShort: 'Password must be at least 6 characters long.',
+    passwordMismatch: 'Passwords do not match.',
+    fillAllRequired: 'Please fill in all required fields.'
+  },
+
+  statuses: {
+    CONFIRMED: 'Confirmed',
+    PENDING: 'Pending',
+    PENDING_PAYMENT: 'Payment Pending',
+    AWAITING_PAYMENT: 'Awaiting Payment',
+    PAID: 'Paid',
+    UNPAID: 'Unpaid',
+    CANCELLED: 'Cancelled',
+    COMPLETED: 'Completed',
+    ACTIVE: 'Active',
+    INACTIVE: 'Inactive',
+    AVAILABLE: 'Available',
+    UNAVAILABLE: 'Unavailable',
+    PROCESSING: 'Processing',
+    DELIVERED: 'Delivered',
+    SHIPPED: 'Shipped',
+    IN_PERSON: 'In-person Chamber',
+    ONLINE: 'Online Video',
+    CHAMBER: 'Chamber',
+    IN_STOCK: 'In Stock',
+    OUT_OF_STOCK: 'Out of Stock'
+  },
+
   footer: {
     tagline: 'Healthcare Made Simple for Rajshahi.',
     description: 'Niramoy connects patients with verified specialist physicians, real-time chamber availability, hospitals, pharmacies, and 24/7 emergency services.',

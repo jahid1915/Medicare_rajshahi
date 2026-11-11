@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_jointec-max-tablet-50mg750mg_50e37444",
+  "slug": "jointec-max-tablet-50mg750mg",
+  "identity": {
+    "brandName": "Jointec Max",
+    "genericName": "Diacerein + Glucosamine Sulphate",
+    "activeIngredients": [
+      "Diacerein",
+      "Glucosamine Sulphate"
+    ],
+    "strength": "50mg/750mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg +750mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg +750mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:47.638Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "6a7a71ff85621f98d858bd25f55d9c4fe3eeb4267a23e95a23aee2c7f484f5e3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/detail.webp",
+        "checksumSha256": "83a50f0aad7a4b9d671f676fe3f2bdc50598aaa8043823eab000d4a96303e252"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/thumbnail.webp",
+        "checksumSha256": "6b7a88eec4c2cf533fb92c702de9781611ce9ed5b8879bae0a0edcc7ce3215fb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "jointec-max-tablet-50mg-750mg.png",
+        "checksumSha256": "50e37444404075b667181140e4abf1b583476f50c9f545f38e083122bfa80bdd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\jointec-max-tablet-50mg-750mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9770/jointec-max-tablet-50mg-750mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:47.638Z",
+    "lastUpdatedAt": "2026-10-28T08:04:47.638Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:47.638Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lacrigel-eyeear-drops-1_a6c1d0ed",
+  "slug": "lacrigel-eyeear-drops-1",
+  "identity": {
+    "brandName": "Lacrigel",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:34.023Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/original.webp",
+      "width": 472,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "1d7680dcf64f0817ce1ecd88e8e9f094e1838affc1a4f64a624a4aa4e00e7a69",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/detail.webp",
+        "checksumSha256": "61dfa3be15dd6ce8ade8fc269e6608bd65d7562d845bcb1fafe547c3d6689ece"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/thumbnail.webp",
+        "checksumSha256": "02479db5f3b890ca6937c1a39e905267df23e9bb4267f249d8a7e4f7341e0661"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lacrigel-eye-drop-1.png",
+        "checksumSha256": "a6c1d0edeebd699cd4f04d073c27f5074c6b2a5654acac24890a3a3de905b849",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lacrigel-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31310/lacrigel-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:00:34.023Z",
+    "lastUpdatedAt": "2026-10-28T06:00:34.023Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:34.023Z"
+  }
+}

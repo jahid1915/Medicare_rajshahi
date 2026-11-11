@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rynex-spray-other-other-005_7a1c0dbf",
+  "slug": "rynex-spray-other-other-005",
+  "identity": {
+    "brandName": "Rynex Spray Other",
+    "genericName": "Oxymetazoline Hydrochloride .025 % Nasal prep",
+    "activeIngredients": [
+      "Oxymetazoline Hydrochloride .025 % Nasal prep"
+    ],
+    "strength": "0.05%",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.05,
+    "listPrice": 0.06,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:08.151Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "c20a6c74ac561547c3bba39e3acdd62c452810cec8ee82d33ca7f81854634bd6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/detail.webp",
+        "checksumSha256": "29331c01754ee3ae23d360a1b390f5b0bee191e229c34684831b73e7e9bb5e38"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/thumbnail.webp",
+        "checksumSha256": "9f6c01c6893caa74b6f09e11b3c686af6dbd74a9db271437992a103ad6db10f5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rynex-spray-nasal-spray-0-05.png",
+        "checksumSha256": "7a1c0dbfca32bbfe89a4434a1d8874ec3f41483144941aad7b7f3e9f40a0e51a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\rynex-spray-nasal-spray-0-05.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22732/rynex-spray-nasal-spray-0-05"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:08.151Z",
+    "lastUpdatedAt": "2026-10-28T07:58:08.151Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:08.151Z"
+  }
+}

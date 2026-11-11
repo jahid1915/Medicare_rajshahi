@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mixtard-30-vial-injection-injection-100iuml_ff67701c",
+  "slug": "mixtard-30-vial-injection-injection-100iuml",
+  "identity": {
+    "brandName": "Mixtard 30 Vial Injection",
+    "genericName": "Insulin (Human) Regular + Insulin (Human) Isophane (pre mixec",
+    "activeIngredients": [
+      "Insulin (Human) Regular",
+      "Insulin (Human) Isophane (pre mixec"
+    ],
+    "strength": "100iu/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": "Parenteral Hypoglycemic Drugs) > Medium Acting Insulin > Mixtard 30 Vial",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5402.55,
+    "listPrice": 6002.83,
+    "discountPercent": 10,
+    "priceUnit": "Parenteral Hypoglycemic Drugs) > Medium Acting Insulin > Mixtard 30 Vial",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:30.701Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "ace779ffdfd4e4258e7c7feb09690e5fc7e961acb831cbf4579133b515b3b8f6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/detail.webp",
+        "checksumSha256": "a2096cf18c546da00052dc14f20f65748f1277795ab9fe864979908a0c0c3216"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/thumbnail.webp",
+        "checksumSha256": "53e51cb61e34a763585aed27cdda74bdc9d7ee4c576f59482af4cb9171b02d47"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mixtard-30-vial-injection-100iu-ml.png",
+        "checksumSha256": "ff67701c7545d6a3f3bd293baadf8872f4bf3e65acc9919bf758c76326d85097",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\mixtard-30-vial-injection-100iu-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11951/mixtard-30-vial-injection-100iu-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:30.701Z",
+    "lastUpdatedAt": "2026-10-28T08:00:30.701Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:30.701Z"
+  }
+}

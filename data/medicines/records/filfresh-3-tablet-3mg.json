@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_filfresh-3-tablet-3mg_8e6815b5",
+  "slug": "filfresh-3-tablet-3mg",
+  "identity": {
+    "brandName": "Filfresh 3",
+    "genericName": "Melatonin",
+    "activeIngredients": [
+      "Melatonin"
+    ],
+    "strength": "3mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(3mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 27.09,
+    "listPrice": 30.1,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(3mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:06.211Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f4735c6bba5d07aa5d2b65d4c291dbe95b668e7a18f8bbd1d721c0dc4191ad3f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/detail.webp",
+        "checksumSha256": "77ff3acc8a9f45cd842d0a50403a8f60e7ad30a26cf6f103cb3e962e45fb3e4a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/thumbnail.webp",
+        "checksumSha256": "cc28c14ddeb65730ba12ae34c95fa5225e5935d5e341495c1d46af1eb61834c8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "filfresh-3-tablet-3mg.png",
+        "checksumSha256": "8e6815b5493e860047b357d73439704a764739e7adbff7affd7c1172f675daff",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\filfresh-3-tablet-3mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7629/filfresh-3-tablet-3mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:06.211Z",
+    "lastUpdatedAt": "2026-10-28T08:02:06.211Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:06.211Z"
+  }
+}

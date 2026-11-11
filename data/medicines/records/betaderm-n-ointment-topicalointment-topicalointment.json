@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_betaderm-n-ointment-topicalointment-topicalointment_821a93d0",
+  "slug": "betaderm-n-ointment-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Betaderm N Ointment Topical/Ointment",
+    "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+    "activeIngredients": [
+      "Betamethasone 0.1%",
+      "Neomycin Sulphate 0.5% Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 519.8,
+    "listPrice": 577.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:40.211Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/original.webp",
+      "width": 480,
+      "height": 306,
+      "mimeType": "image/webp",
+      "checksumSha256": "d37ff7f8aa3d0850cdef36295436bc0a1c94e6578a155839fd9d3faeb9713f03",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/detail.webp",
+        "checksumSha256": "cfc0a8fda2c1816fcbc81dfa873e28375b58475aab8408cb87452e00c3437a21"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/thumbnail.webp",
+        "checksumSha256": "13a0015789c293e47c29e115c268c7c8edf81f44edf2cde3d32f0035bc40143e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "betaderm-n-ointment-0-1-0-5.png",
+        "checksumSha256": "821a93d0064ad2d111959b2be9cf8120150c4e269ed48be94097c8ed5fbb12ca",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\betaderm-n-ointment-0-1-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23654/betaderm-n-ointment-0-1-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:40.211Z",
+    "lastUpdatedAt": "2026-10-28T07:57:40.211Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:40.211Z"
+  }
+}

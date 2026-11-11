@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_disopan-05-tablet-05mg_49400820",
+  "slug": "disopan-05-tablet-05mg",
+  "identity": {
+    "brandName": "Disopan 0.5",
+    "genericName": "Clonazepam",
+    "activeIngredients": [
+      "Clonazepam"
+    ],
+    "strength": "0/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(0.5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(0.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:34.394Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "d1270fbf36bc4c5ac42e5f776fbc3589b95f17c3b2d6a5682e1f6295c2a3e9fe",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/detail.webp",
+        "checksumSha256": "f7052b86dd886bbd40bbaf95ca38501c6799495f51f904fda2270f70444073b0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/thumbnail.webp",
+        "checksumSha256": "e843c8a730f8fa3157d0c5e13fa80b5993d42bdf8f87afa95b291b1180d9759b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "disopan-0-5-tablet-0-5mg.png",
+        "checksumSha256": "49400820b83c5bb4049504baf1d01449b41c71584629c7fd39e25ef0e0bb8b6a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\disopan-0-5-tablet-0-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5739/disopan-0-5-tablet-0-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:34.394Z",
+    "lastUpdatedAt": "2026-10-28T07:59:34.394Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:34.394Z"
+  }
+}

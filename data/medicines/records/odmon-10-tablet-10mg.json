@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_odmon-10-tablet-10mg_eb554518",
+  "slug": "odmon-10-tablet-10mg",
+  "identity": {
+    "brandName": "Odmon 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:04.202Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "787bdb972f75ce624ad2193ae154d54a92f01ff094837684358940097d9ec378",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/detail.webp",
+        "checksumSha256": "6dafd3402ec00779fddbfe66f7a72f3a81638bf281e0d6b2886b3266fcfd112b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/thumbnail.webp",
+        "checksumSha256": "d4700736c29f809b2f08be33992e8d4468207039ed9c7a78d699240e82a78846"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "odmon-10-tablet-10mg.png",
+        "checksumSha256": "eb554518cd789b4203239d28a9cce990c560b69a3c01856724e75d83ee1fc833",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\odmon-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13494/odmon-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:04.202Z",
+    "lastUpdatedAt": "2026-10-28T08:04:04.202Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:04.202Z"
+  }
+}

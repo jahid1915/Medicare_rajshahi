@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_secrin-2-tablet-2mg_b707ecb2",
+  "slug": "secrin-2-tablet-2mg",
+  "identity": {
+    "brandName": "Secrin 2",
+    "genericName": "Glimepiride",
+    "activeIngredients": [
+      "Glimepiride"
+    ],
+    "strength": "2mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:36.466Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "1d46e36429bfaf0d4ff03a745cb29c04b2caa375ed5837255b046d2a88908534",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/detail.webp",
+        "checksumSha256": "2fd71203a35e4784c000dada5e982210368b228a8ed75c100036a959f3a841f3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/thumbnail.webp",
+        "checksumSha256": "d429b36a1045a930f20224687a9826c87588ac2eecacd1c9759c5a661da5f1cf"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "secrin-2-tablet-2mg.png",
+        "checksumSha256": "b707ecb25c3f059014a24f122d492f15030bb3da0b02b46e3468a4b9083aa7a9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\secrin-2-tablet-2mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17178/secrin-2-tablet-2mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:36.466Z",
+    "lastUpdatedAt": "2026-10-28T08:00:36.466Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:36.466Z"
+  }
+}

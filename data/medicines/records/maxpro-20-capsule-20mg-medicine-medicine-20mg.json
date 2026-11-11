@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_maxpro-20-capsule-20mg-medicine-medicine-20mg_34d52d21",
+  "slug": "maxpro-20-capsule-20mg-medicine-medicine-20mg",
+  "identity": {
+    "brandName": "maxpro 20 capsule 20mg Medicine",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "& Anti-Rheumatic > Osteoarthritis, Rheumatoid Arthritis, NSAIDs > Maxpro 20 Capsule",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "& Anti-Rheumatic > Osteoarthritis, Rheumatoid Arthritis, NSAIDs > Maxpro 20 Capsule",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:11.033Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/original.webp",
+      "width": 480,
+      "height": 326,
+      "mimeType": "image/webp",
+      "checksumSha256": "0bcbdb9316a83341e8eba999b5043ffaa6c9387be4744453eceeea9264b3c7fc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/detail.webp",
+        "checksumSha256": "1f74636c26c57892e4cfa00c510c7fd6ae67d1de2a44a17e89fc9a4ff97ed573"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/thumbnail.webp",
+        "checksumSha256": "1e6b804d7cd182cc45690cf10ebcae6904a9288c62ef73d097256f7101894a46"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "maxpro-20-capsule-20mg.png",
+        "checksumSha256": "34d52d2103117dc08802dc6df8815d1f01e904328c4011df72fed45263be567d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\maxpro-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11265/maxpro-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:11.033Z",
+    "lastUpdatedAt": "2026-10-28T07:59:11.033Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:11.033Z"
+  }
+}

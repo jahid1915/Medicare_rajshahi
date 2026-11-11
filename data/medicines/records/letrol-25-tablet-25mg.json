@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_letrol-25-tablet-25mg_0f85995c",
+  "slug": "letrol-25-tablet-25mg",
+  "identity": {
+    "brandName": "Letrol 2.5",
+    "genericName": "Letrozole",
+    "activeIngredients": [
+      "Letrozole"
+    ],
+    "strength": "2/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:34.990Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "63b5789dcc3467d5491cf0eeb3f1a642f6543dfa5628b683f5ef72560f1d6d84",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/detail.webp",
+        "checksumSha256": "6d3debf6ebf97635bad9a4e221b2d986c9b4b039912cce2f6eb775293b468f7a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/thumbnail.webp",
+        "checksumSha256": "993261b01014f40bddd113597fc118c1a58b26cc7c79a6033242afca74d640ab"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "letrol-2-5-tablet-2-5mg.png",
+        "checksumSha256": "0f85995c90bd5de506c038a66383fe98ea5a4f75b52375b3f5c6fb6ff02a85b3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\letrol-2-5-tablet-2-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10350/letrol-2-5-tablet-2-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:34.990Z",
+    "lastUpdatedAt": "2026-10-28T07:58:34.990Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:34.990Z"
+  }
+}

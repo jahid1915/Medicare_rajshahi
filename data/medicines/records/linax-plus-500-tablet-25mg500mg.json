@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_linax-plus-500-tablet-25mg500mg_9f0219cc",
+  "slug": "linax-plus-500-tablet-25mg500mg",
+  "identity": {
+    "brandName": "Linax Plus 500",
+    "genericName": "Linagliptin + Metformin Hydrochloride",
+    "activeIngredients": [
+      "Linagliptin",
+      "Metformin Hydrochloride"
+    ],
+    "strength": "2/5mg/500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg+500mg)",
+    "manufacturer": "The Ibn Sina Pharmaceutical Ind. Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg+500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:27.912Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "3c5b75bd9260de193043be89c2bdc25b69041b52beffd39b8327fe48605ac7f3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/detail.webp",
+        "checksumSha256": "94bd02b3e555f02efddd1215a4985c051b4c3defc18f685bb8e5ab62c177da86"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/thumbnail.webp",
+        "checksumSha256": "c07f0be88d8dcfddbc94c276dc553088cee8055d9fef2575bd655fc195403358"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "linax-plus-500-tablet-2-5mg-500mg.png",
+        "checksumSha256": "9f0219cc06ca4baba666df3a17a8ecf4877492dfafbae06597fccd057164faf8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\linax-plus-500-tablet-2-5mg-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26692/linax-plus-500-tablet-2-5mg-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:27.912Z",
+    "lastUpdatedAt": "2026-10-28T08:00:27.912Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:27.912Z"
+  }
+}

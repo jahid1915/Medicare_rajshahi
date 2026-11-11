@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cozopt-eye-drop-eyeear-drops-eyeear-drops_c4bbff86",
+  "slug": "cozopt-eye-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Cozopt Eye Drop Eye/Ear Drops",
+    "genericName": "Dorzolamide 2% + Timolol 0.5% Eye prep",
+    "activeIngredients": [
+      "Dorzolamide 2%",
+      "Timolol 0.5% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(2%+0.5%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(2%+0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:02.270Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "17a2aa3fbb9c3f01d211a126e7b512410d8c4ca4fb13ea6f7ee91ee4502ba9b0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/detail.webp",
+        "checksumSha256": "10c1fa1d107a8a61fdc04f5f43ad14de58994787b2911a4c36267006c83b3e99"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/thumbnail.webp",
+        "checksumSha256": "0dc9ddb5c067b449925092f1b497db1206fc06683f83b34adf72b38235e5e009"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cozopt-eye-drop-eye-drop-2-0-5.png",
+        "checksumSha256": "c4bbff86a6874aa7192b4912e8a600e3c217c0b3962299bfbb2558b953dbc22e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\cozopt-eye-drop-eye-drop-2-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4755/cozopt-eye-drop-eye-drop-2-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:02.270Z",
+    "lastUpdatedAt": "2026-10-28T07:57:02.270Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:02.270Z"
+  }
+}

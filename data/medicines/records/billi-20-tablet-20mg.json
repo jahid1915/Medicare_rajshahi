@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_billi-20-tablet-20mg_baab4558",
+  "slug": "billi-20-tablet-20mg",
+  "identity": {
+    "brandName": "Billi 20",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 202.5,
+    "listPrice": 225,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:22.878Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "8191e1a0ad888188402fce9d02f05c17ae77305cd91a3902a4091ed6f05a4261",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/detail.webp",
+        "checksumSha256": "13e18509890ce066ea8f9cb70af385527f5a73df864b45d1ab85d9ef34a32356"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/thumbnail.webp",
+        "checksumSha256": "b8db7c963224efccab65af872eae62d043776163c4b6f8ad80b9985fc86c8344"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "billi-20-tablet-20mg.png",
+        "checksumSha256": "baab45586ccc6854ea8ecf13c85dec270e900c330b68e9a3e839798532a87f57",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\billi-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/33002/billi-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:22.878Z",
+    "lastUpdatedAt": "2026-10-28T08:03:22.878Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:22.878Z"
+  }
+}

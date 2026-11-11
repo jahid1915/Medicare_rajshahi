@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lexel-25-tablet-25mg_58094d15",
+  "slug": "lexel-25-tablet-25mg",
+  "identity": {
+    "brandName": "Lexel 2.5",
+    "genericName": "Letrozole",
+    "activeIngredients": [
+      "Letrozole"
+    ],
+    "strength": "2/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:37.924Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "ab478d1a511d744fe484d65a60c3d5fc4cb6c35f0c85876100793dd1195cac57",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/detail.webp",
+        "checksumSha256": "b98d7eeba7b12c42213e1e7e0b90610825d2c2c4fd854d0edb7b249aa5bfd549"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/thumbnail.webp",
+        "checksumSha256": "a99d5d46ef47dacdb5d9de7086e7faa35e3a0b9072ad4847d5b39c81371d4478"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/lexel-25-tablet-25mg/ab478d1a511d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lexel-2-5-tablet-2-5mg.png",
+        "checksumSha256": "58094d15787008cbfd2d870210bf8142c2351a4414432b89e5300f35f4bf143c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\lexel-2-5-tablet-2-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10455/lexel-2-5-tablet-2-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:37.924Z",
+    "lastUpdatedAt": "2026-10-28T07:58:37.924Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:37.924Z"
+  }
+}

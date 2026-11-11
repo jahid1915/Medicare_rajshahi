@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_prosma-syrup-syrup-1mg5ml_0279eaa0",
+  "slug": "prosma-syrup-syrup-1mg5ml",
+  "identity": {
+    "brandName": "Prosma Syrup",
+    "genericName": "Ketotifen",
+    "activeIngredients": [
+      "Ketotifen"
+    ],
+    "strength": "1mg/5ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(img/5mi)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(img/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:04.926Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "d4cd253ff655938403d9568ffbee631bf32b1ccd4d8ed0c4bb10f9cf226d6ebc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/detail.webp",
+        "checksumSha256": "9fad5cc0ffcb3d4d25735e6bbc53fac4e212b5edcbbad951b2b3bf3119c6509e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/thumbnail.webp",
+        "checksumSha256": "59991447922e539c120bcad084176a527a42c047a85c56633e703ea73427c30a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "prosma-syrup-1mg-5ml.png",
+        "checksumSha256": "0279eaa00df572d64a2e5d989a4c3c7ca40fc66b82b9068a1fb08d5f2b90e224",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\prosma-syrup-1mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15568/prosma-syrup-1mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:04.926Z",
+    "lastUpdatedAt": "2026-10-28T08:04:04.926Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:04.926Z"
+  }
+}

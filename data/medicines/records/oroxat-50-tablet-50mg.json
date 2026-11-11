@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_oroxat-50-tablet-50mg_abe68532",
+  "slug": "oroxat-50-tablet-50mg",
+  "identity": {
+    "brandName": "Oroxat 50",
+    "genericName": "Roxadustat",
+    "activeIngredients": [
+      "Roxadustat"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(50mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 769.5,
+    "listPrice": 855,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:40.871Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "95797a85992b1dbc439758209316463e551e02462c5862c293bf31f84b1b9b83",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/detail.webp",
+        "checksumSha256": "cf7ee7231084051b4978c7bfa88460c01fff917d79a1b6d515fecad338e3f5d1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/thumbnail.webp",
+        "checksumSha256": "a1134a00c7ebe81745d7373e7d099025897d7cb93915df37f4371610c6b231a3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "oroxat-50-tablet-50mg.png",
+        "checksumSha256": "abe685321be70ce595ff9e6f5c678b490f65474245e6b42869ec1b9edf8ca084",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\oroxat-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/52019/oroxat-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:40.871Z",
+    "lastUpdatedAt": "2026-10-28T07:56:40.871Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:40.871Z"
+  }
+}

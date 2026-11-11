@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_neurobest-tablet-200mcg_fc4a7e52",
+  "slug": "neurobest-tablet-200mcg",
+  "identity": {
+    "brandName": "Neurobest",
+    "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+    "activeIngredients": [
+      "Vitamin B1",
+      "Vitamin B6",
+      "Vitamin B12"
+    ],
+    "strength": "200mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(100mg+200mg-+200meg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(100mg+200mg-+200meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:15.187Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "5a65b9136cbf281b732ce67fd718cdfd0a45358b3fa63f626362382727b428e9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/detail.webp",
+        "checksumSha256": "18fd21e62c38e135a5fe543456d5107839be451c22b0ed58c32862dfe5f4d6ac"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/thumbnail.webp",
+        "checksumSha256": "132366d065d751a4bdc8b00db115b9d67b730f2ae09d4d3cda3b4741648c48ad"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "neurobest-tablet-100mg-200mg-200mcg.png",
+        "checksumSha256": "fc4a7e524f1fc266e17493077c96951a160bed70b26e1d1f1f0bb2aa6fd225cf",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\neurobest-tablet-100mg-200mg-200mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12874/neurobest-tablet-100mg-200mg-200mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:15.187Z",
+    "lastUpdatedAt": "2026-10-28T08:02:15.187Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:15.187Z"
+  }
+}

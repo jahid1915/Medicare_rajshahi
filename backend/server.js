@@ -1,7 +1,9 @@
 const express = require("express");
+const crypto = require("crypto");
 const cors = require("cors");
 const helmet = require("helmet");
 const dotenv = require("dotenv");
+const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const errorHandler = require("./middleware/errorHandler");
 const { generalLimiter } = require("./middleware/rateLimiter");
@@ -10,8 +12,14 @@ const path = require("path");
 const fs = require("fs");
 
 dotenv.config();
+if (process.env.NODE_ENV !== "test" && fs.existsSync(path.resolve(__dirname, ".env"))) {
+  dotenv.config({ path: path.resolve(__dirname, ".env"), override: true });
+}
 
 const app = express();
+
+// Enable Trust Proxy for reverse proxies (Render, Vercel, Cloudflare, Nginx)
+app.set("trust proxy", 1);
 
 // Connect Database (Catches connection error without unhandled promise rejection)
 connectDB().catch((err) => {
@@ -24,26 +32,26 @@ app.use(async (req, res, next) => {
     try {
       await connectDB();
     } catch (err) {
-      return res.status(503).json({
-        success: false,
-        message: "Database service temporarily unavailable. Please retry in a few moments.",
-        code: "DATABASE_UNAVAILABLE"
-      });
+      // Allow resilient endpoints to proceed with cached/fallback data
+      console.warn("⚠️ [DB Middleware] Reconnecting in background:", err.message);
     }
   }
   next();
 });
 
 // Security Headers via Helmet
+const catalogImageOrigins = (process.env.CATALOG_IMAGE_ORIGINS || '').split(',').map(value => {
+  try { const url = new URL(value.trim()); return url.protocol === 'https:' && !url.username && !url.password && url.origin === value.trim() ? url.origin : null; } catch { return null; }
+}).filter(Boolean);
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'", "'unsafe-inline'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      fontSrc: ["'self'", "data:"],
-      imgSrc: ["'self'", "data:", "blob:", "https://images.unsplash.com", "https://*.sslcommerz.com"],
-      connectSrc: ["'self'", "https://*.vercel.app", "https://sandbox.sslcommerz.com", "https://securepay.sslcommerz.com", "http://localhost:*", "ws://localhost:*"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      fontSrc: ["'self'", "data:", 'https://fonts.gstatic.com'],
+      imgSrc: ["'self'", "data:", "blob:", "https://images.unsplash.com", "https://*.sslcommerz.com", 'https://*.tile.openstreetmap.org', "http://localhost:*", "http://127.0.0.1:*", ...catalogImageOrigins],
+      connectSrc: ["'self'", "https://*.vercel.app", "https://sandbox.sslcommerz.com", "https://securepay.sslcommerz.com", "http://localhost:*", "ws://localhost:*", 'http://127.0.0.1:*', 'ws://127.0.0.1:*'],
       frameSrc: ["'self'", "https://sandbox.sslcommerz.com", "https://securepay.sslcommerz.com"],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
@@ -53,7 +61,7 @@ app.use(helmet({
   },
   crossOriginEmbedderPolicy: false,
   crossOriginOpenerPolicy: { policy: "same-origin" },
-  crossOriginResourcePolicy: { policy: "same-origin" },
+  crossOriginResourcePolicy: { policy: "cross-origin" },
   hsts: {
     maxAge: 31536000,
     includeSubDomains: true,
@@ -94,8 +102,39 @@ app.use(cors({
   },
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With", "Accept"]
+  allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With", "Accept", "X-CSRF-Token", "X-Request-Id"]
 }));
+
+// Request Correlation ID & Tracing Middleware
+app.use((req, res, next) => {
+  const reqId = req.headers["x-request-id"] || crypto.randomUUID();
+  req.id = reqId;
+  res.setHeader("X-Request-Id", reqId);
+  next();
+});
+
+// Cookie Parser Middleware (Zero-dependency, RFC 6265 compliant)
+app.use((req, res, next) => {
+  req.cookies = {};
+  const cookieHeader = req.headers.cookie;
+  if (cookieHeader) {
+    const pairs = cookieHeader.split(";");
+    for (let i = 0; i < pairs.length; i++) {
+      const pair = pairs[i].trim();
+      const idx = pair.indexOf("=");
+      if (idx !== -1) {
+        const key = pair.substring(0, idx).trim();
+        const val = pair.substring(idx + 1).trim();
+        try {
+          req.cookies[key] = decodeURIComponent(val);
+        } catch (_) {
+          req.cookies[key] = val;
+        }
+      }
+    }
+  }
+  next();
+});
 
 // Body Parser
 app.use(express.json({ limit: "10mb" }));
@@ -104,13 +143,23 @@ app.use(express.urlencoded({ extended: true }));
 // Rate Limiting on API
 app.use("/api/", generalLimiter);
 
-// Health Check
+// Health Check with Deep System Metrics
 app.get(["/health", "/api/health"], (req, res) => {
-  res.json({
-    success: true,
-    message: "Medicare API is running healthy",
+  const dbReady = mongoose.connection.readyState === 1;
+  const status = dbReady ? "UP" : "DEGRADED";
+  const memoryUsage = process.memoryUsage();
+  res.status(dbReady ? 200 : 503).json({
+    success: dbReady,
+    message: dbReady ? "Medicare API is running healthy" : "Database is initializing",
+    database: dbReady ? "CONNECTED" : "CONNECTING",
     environment: process.env.NODE_ENV || "production",
-    status: "UP",
+    status,
+    uptimeSeconds: Math.floor(process.uptime()),
+    memory: {
+      rssMb: Math.round(memoryUsage.rss / 1024 / 1024),
+      heapUsedMb: Math.round(memoryUsage.heapUsed / 1024 / 1024)
+    },
+    version: "1.0.0",
     timestamp: new Date().toISOString()
   });
 });
@@ -132,24 +181,40 @@ app.get("/api", (req, res) => {
       "/api/pharmacy-orders",
       "/api/prescriptions",
       "/api/payments",
+      "/api/blood",
+      "/api/medicine-reminders",
       "/api/ai"
     ]
   });
 });
 
 // API Routes
+app.use("/api/public",          require("./routes/public"));
+app.use("/api/admin",           require("./routes/admin"));
 app.use("/api/auth",            require("./routes/auth"));
 app.use("/api/hospitals",       require("./routes/hospitals"));
+app.use("/api/diagnostics",     require("./routes/hospitals"));
+app.use("/api/tests",           require("./routes/tests"));
 app.use("/api/doctors",         require("./routes/doctors"));
 app.use("/api/appointments",    require("./routes/appointments"));
 app.use("/api/payments",        require("./routes/payments"));
 app.use("/api/pharmacies",      require("./routes/pharmacies"));
 app.use("/api/pharmacy",        require("./routes/pharmacies"));
 app.use("/api/medicines",       require("./routes/medicines"));
+app.use("/api/medicine-reminders", require("./routes/medicineReminders"));
 app.use("/api/pharmacy-orders", require("./routes/pharmacyOrders"));
 app.use("/api/prescriptions",   require("./routes/prescriptions"));
+app.use("/api/clinical",        require("./routes/clinical"));
 app.use("/api/notifications",   require("./routes/notifications"));
+app.use("/api/ambulance",       require("./routes/ambulance"));
+app.use("/api/blood",           require("./routes/bloodBank"));
+app.use('/api/portal', require('./routes/portal'));
+app.use('/api/health', require('./routes/health'));
 app.use("/api/ai",              require("./routes/ai"));
+app.use('/api/rag',             require('./routes/rag'));
+
+// Serve local doctor images statically
+app.use('/doctor-images', express.static(path.join(__dirname, '../frontend/public/doctor-images')));
 
 // Serve Frontend Static Build if present (Single Fullstack Deployment)
 const frontendDist = path.join(__dirname, "../frontend/dist");
@@ -207,6 +272,33 @@ if (require.main === module) {
   ╚═══════════════════════════════════════╝
   `);
   });
+
+  // Graceful Shutdown Handlers (Zero-downtime rolling restart compatibility)
+  const handleGracefulShutdown = (signal) => {
+    console.log(`\n🛑 Received ${signal}. Starting graceful shutdown...`);
+    if (server) {
+      server.close(async () => {
+        console.log("🔒 HTTP server closed.");
+        try {
+          await mongoose.connection.close(false);
+          console.log("📦 MongoDB connection closed cleanly.");
+          process.exit(0);
+        } catch (err) {
+          console.error("❌ Error closing MongoDB connection:", err);
+          process.exit(1);
+        }
+      });
+      setTimeout(() => {
+        console.error("⚠️ Graceful shutdown timed out. Forcing exit.");
+        process.exit(1);
+      }, 10000).unref();
+    } else {
+      process.exit(0);
+    }
+  };
+
+  process.on("SIGTERM", () => handleGracefulShutdown("SIGTERM"));
+  process.on("SIGINT", () => handleGracefulShutdown("SIGINT"));
 }
 
 module.exports = app;

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bicozin-i-syrup-syrup-100ml_66eec32e",
+  "slug": "bicozin-i-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "Bicozin I Syrup",
+    "genericName": "Iron Polymaltose + Vitamin B Complex + Zinc",
+    "activeIngredients": [
+      "Iron Polymaltose",
+      "Vitamin B Complex",
+      "Zinc"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(100mi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(100mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:10.850Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "8062fcd6d443ca379e3e92a43e5d2955273369336e79687935842b4bfc81429a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/detail.webp",
+        "checksumSha256": "6f9545757035f6b79b0f2e2ec452bca523bbb5d99d8a474530dd9968417a0b52"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/thumbnail.webp",
+        "checksumSha256": "e661b9f9a5f53a243b00fbb2447716f68224d60796f56abaccc3c33a7c4b3208"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bicozin-i-syrup-100ml.png",
+        "checksumSha256": "66eec32e49a35fc93a2baddb769a217ec5e71f71228f9921f5be0d8e2db7f1d0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\bicozin-i-syrup-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2572/bicozin-i-syrup-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:10.850Z",
+    "lastUpdatedAt": "2026-10-28T07:56:10.850Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:10.850Z"
+  }
+}

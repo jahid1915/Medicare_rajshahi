@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tryptin-25-tablet-25mg_2874914c",
+  "slug": "tryptin-25-tablet-25mg",
+  "identity": {
+    "brandName": "Tryptin 25",
+    "genericName": "Amitriptyline Hydrochloride",
+    "activeIngredients": [
+      "Amitriptyline Hydrochloride"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 515.84,
+    "listPrice": 573.16,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:57.626Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "e982354eed9a6cac74e991ac72961f6cc04a8434bf6e14683425416e83995a1e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/detail.webp",
+        "checksumSha256": "b2080b10479daf0c3db6b2c6271b6832301db084b498cf4cb61e7c946fe4a01c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/thumbnail.webp",
+        "checksumSha256": "2a1d08e2884908adb7e8dd80438eea11493a299b28e1825f3d65006f9f220f59"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tryptin-25-tablet-25mg.png",
+        "checksumSha256": "2874914ca91fd04a660c7156ed265263e877071b72b1bcaaa4c558c6c5bc5ffe",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\tryptin-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19285/tryptin-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:57.626Z",
+    "lastUpdatedAt": "2026-10-28T07:59:57.626Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:57.626Z"
+  }
+}

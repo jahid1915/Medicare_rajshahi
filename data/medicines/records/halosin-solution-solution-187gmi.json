@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_halosin-solution-solution-187gmi_77326080",
+  "slug": "halosin-solution-solution-187gmi",
+  "identity": {
+    "brandName": "Halosin Solution",
+    "genericName": "Halothane",
+    "activeIngredients": [
+      "Halothane"
+    ],
+    "strength": "187g/mi",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 1367.14,
+    "listPrice": 1519.04,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:40.329Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "2bad4eaa60cfd1e47ab7dcf712e582db9d12bc066354a9ea42a2d8a055843d1d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/detail.webp",
+        "checksumSha256": "4a2399a87ef39c2658dacc8ba53d7da993f352b0b3081921446268421f57ed80"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/thumbnail.webp",
+        "checksumSha256": "500f5feac9e67ffea591e63984b14351e358872c450b6ffc07ff8d5c399234ef"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "halosin-solution-1-87g-ml.png",
+        "checksumSha256": "77326080aba74c7a2f7117cc2e757a67c046e615e719dd68eccb820c60dbbff0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\halosin-solution-1-87g-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24855/halosin-solution-1-87g-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:40.329Z",
+    "lastUpdatedAt": "2026-10-28T08:05:40.329Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:40.329Z"
+  }
+}

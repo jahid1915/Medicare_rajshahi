@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_moxquin-d-drop-eyeear-drops-eyeear-drops_428d88c7",
+  "slug": "moxquin-d-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Moxquin D Drop Eye/Ear Drops",
+    "genericName": "Dexamethasone + Moxifloxacin eye prep",
+    "activeIngredients": [
+      "Dexamethasone",
+      "Moxifloxacin eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "1x 5m drop.",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5208.8,
+    "listPrice": 5787.56,
+    "discountPercent": 10,
+    "priceUnit": "1x 5m drop.",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:13.961Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "aff8b923f71c9bf95292de1fe5faa99c490394689ad66d06cb9b833436e2720b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/detail.webp",
+        "checksumSha256": "3baca894f5de4b9d5215dbc7bb31257e1ce62527c6305e396355a8be059f5f66"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/thumbnail.webp",
+        "checksumSha256": "305de69f7fcf6eefe200f678dbe8924b76dfc12b5f4577ef64f9730c0127c414"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "moxquin-d-eye-drop.png",
+        "checksumSha256": "428d88c7ef20a8745b208e9a3749f12e0f11c7b1cebca06454789365c03b35ab",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\moxquin-d-eye-drop.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24516/moxquin-d-eye-drop"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:13.961Z",
+    "lastUpdatedAt": "2026-10-28T07:57:13.961Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:13.961Z"
+  }
+}

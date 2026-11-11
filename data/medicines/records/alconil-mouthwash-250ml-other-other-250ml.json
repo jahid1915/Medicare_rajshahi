@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alconil-mouthwash-250ml-other-other-250ml_bff22ec5",
+  "slug": "alconil-mouthwash-250ml-other-other-250ml",
+  "identity": {
+    "brandName": "Alconil Mouthwash 250ml Other",
+    "genericName": "Eucalypytol 0.002% + Menthol 0.042% + Methyl Salicylate 0.0¢",
+    "activeIngredients": [
+      "Eucalypytol 0.002%",
+      "Menthol 0.042%",
+      "Methyl Salicylate 0.0¢"
+    ],
+    "strength": "250ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.04,
+    "listPrice": 0.04,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:34.267Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "669c990a541897836611dbf400f0fd28c50340a5fe3c9207772c0a483297d94b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/detail.webp",
+        "checksumSha256": "e6bd385e236c69445af2ce0de7b589027db399cb5bc8a7872d28800b7687de0f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/thumbnail.webp",
+        "checksumSha256": "ae2d3dadb002b8379e2fcd0d99d4d00b12e11014a12718a556d4c5f342042ad0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alconil-mouthwash-250ml-mouthwash.png",
+        "checksumSha256": "bff22ec5702fae5a91bf29af4fc1712e0fd94eef81b056ef77632ed85cc42db8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\alconil-mouthwash-250ml-mouthwash.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24898/alconil-mouthwash-250ml-mouthwash"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:34.267Z",
+    "lastUpdatedAt": "2026-10-28T07:57:34.267Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:34.267Z"
+  }
+}

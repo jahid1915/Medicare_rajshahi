@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_combipres-eyeear-drops_c247d2b9",
+  "slug": "combipres-eyeear-drops",
+  "identity": {
+    "brandName": "Combipres",
+    "genericName": "Brimonidine Tartrate 0.2% + Timolol Maleate 0.5% Eye prep",
+    "activeIngredients": [
+      "Brimonidine Tartrate 0.2%",
+      "Timolol Maleate 0.5% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.2%+0.5%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(0.2%+0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:05.353Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/original.webp",
+      "width": 492,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "ee5536b184121a57168d8e6136cd0bbd0608dde4cb4361d9b8a853b6f8d61733",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/detail.webp",
+        "checksumSha256": "29d3766695131058354df8eb99ad3a821eae5082eea38205e19bc9128ddc3a8f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/thumbnail.webp",
+        "checksumSha256": "cbe2946a74eb64a98fa261e401302744773b7145696ce89ac3610125c07e65ec"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [
+      "lowering of BP.",
+      "caution",
+      "tients wearing soft contact lenses should wait for at least 15 min after instilling brimonidine tartrate before inserting",
+      "t contact lenses. Renal or hepatic impairment. CV disease. Use with caution in patients with depression, cerebral",
+      "coronary insufficiency, Raynaud's phenomenon, orthostatic hypotension or thromboangitis obliterans. Pregnancy,",
+      "tation. Lactation: use caution",
+      "te Effect",
+      "159, Alleraic coniunctivitic Coniunctival folliculosic Coniunctival hyperemia Eve pruritus Ocular burning Stinging 1-"
+    ],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "include irritation, redness and burning sensation at",
+      "application site. If these side effects persist for a longer duration, inform your doctor. In case by accident, this",
+      "dicine goes into your ears, nose or mouth, immediately rinse it with water. Inform your doctor if you are pregnant",
+      "breastfeeding or are allergic to this medicine or taking any other medication. It is advised not to drive or operate",
+      "avy machinery after use of this medicine as it may cause blurring of vision and may affect your ability to drive.",
+      "es of Combipres",
+      "ular hypertension",
+      "ucoma",
+      "te effects of Combipres",
+      "mmon"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "combipres-eye-drop-0-2-0-5.png",
+        "checksumSha256": "c247d2b96a7de3f9cf1fca7b3867e000f4c056adf74f510ec37f0ad620256070",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\combipres-eye-drop-0-2-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26079/combipres-eye-drop-0-2-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:00:05.353Z",
+    "lastUpdatedAt": "2026-10-28T06:00:05.353Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:05.353Z"
+  }
+}

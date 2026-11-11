@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_milam-75-tablet-75mg_80848f35",
+  "slug": "milam-75-tablet-75mg",
+  "identity": {
+    "brandName": "Milam 7.5",
+    "genericName": "Midazolam",
+    "activeIngredients": [
+      "Midazolam"
+    ],
+    "strength": "7/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(7.5mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(7.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:42.843Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "4143bcbfdfddc4d615928fd489334f2756e9f876aba2ba9dc92007b61f63d9f3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/detail.webp",
+        "checksumSha256": "1678344b4433ff31a43350788bb9281498141f11ad92bada949d5d69a0614d26"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/thumbnail.webp",
+        "checksumSha256": "935013f1f6114c22861865c195275c979e7b20912657c400f2406639f5caca32"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/milam-75-tablet-75mg/4143bcbfdfdd/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "milam-7-5-tablet-7-5mg.png",
+        "checksumSha256": "80848f356aaf7323d293db882c86135068f6903b8baa19ca2b623d284a464ac9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\milam-7-5-tablet-7-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11844/milam-7-5-tablet-7-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:42.843Z",
+    "lastUpdatedAt": "2026-10-28T07:59:42.843Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:42.843Z"
+  }
+}

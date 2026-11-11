@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lulizol-20gm-cream-topicalointment-topicalointment-20gm_f95e2fd4",
+  "slug": "lulizol-20gm-cream-topicalointment-topicalointment-20gm",
+  "identity": {
+    "brandName": "Lulizol 20gm Cream Topical/Ointment",
+    "genericName": "Luliconazole",
+    "activeIngredients": [
+      "Luliconazole"
+    ],
+    "strength": "20gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:05.261Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/original.webp",
+      "width": 480,
+      "height": 304,
+      "mimeType": "image/webp",
+      "checksumSha256": "a822edc6238f94c0975f7e496a6bdbec2366ebbab4e16f9093326c19b1cec1e2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/detail.webp",
+        "checksumSha256": "9ccb02e74b1f5a001e2ad632eccc8abba70c532f4a37f129be405e24a369171e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/thumbnail.webp",
+        "checksumSha256": "3b50de8f9e9a8c7ec58ed4b365fac59302c2bbe351d66b2df22d610734a08844"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lulizol-20gm-cream-1.png",
+        "checksumSha256": "f95e2fd4726c9328b10fc2bcb82f84f6f8cbc082f931de7e7fa7e9c791a24f3e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\lulizol-20gm-cream-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23894/lulizol-20gm-cream-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:05.261Z",
+    "lastUpdatedAt": "2026-10-28T08:01:05.261Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:05.261Z"
+  }
+}

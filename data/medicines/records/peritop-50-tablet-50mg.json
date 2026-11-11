@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_peritop-50-tablet-50mg_459fed1d",
+  "slug": "peritop-50-tablet-50mg",
+  "identity": {
+    "brandName": "Peritop 50",
+    "genericName": "Itopride Hydrochloride",
+    "activeIngredients": [
+      "Itopride Hydrochloride"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 67.5,
+    "listPrice": 75,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:03.570Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "6739b4e4af930630062dbfc98539dd3b655237ce7dad27fc0a5c11582be09814",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/detail.webp",
+        "checksumSha256": "26bad19b80bdf7754cba195ef67a1db4cdb12ea06cc692b1ee4fdd2a1343a44c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/thumbnail.webp",
+        "checksumSha256": "65c5f756462311fa845d92c3ada52648fd74912bed04b11417ac17c1d4d86d22"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "peritop-50-tablet-50mg.png",
+        "checksumSha256": "459fed1dc0d4f6d56c52a7e600c1e0d7b35953ad651ee3a3881543a71e002ae0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\peritop-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/49084/peritop-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:03.570Z",
+    "lastUpdatedAt": "2026-10-28T08:03:03.570Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:03.570Z"
+  }
+}

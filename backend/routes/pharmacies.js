@@ -3,6 +3,8 @@ const router = express.Router();
 const multer = require("multer");
 const {
   getPharmacies,
+  getPharmacyAreas,
+  getDirectoryReport,
   getPharmacyById,
   getMyPharmacy,
   createPharmacy,
@@ -15,7 +17,9 @@ const {
   exportExcel,
   bulkUpdateStock,
   getPharmacyAnalytics,
-  checkPrescriptionAvailability
+  checkPrescriptionAvailability,
+  getPharmacyReviews,
+  createPharmacyReview
 } = require("../controllers/pharmacyController");
 const { protect, authorize, ownPharmacyOnly } = require("../middleware/auth");
 
@@ -26,9 +30,11 @@ const upload = multer({
 
 // ─── Public Routes ───
 router.get("/", getPharmacies);
-router.get("/availability/by-prescription/:id", checkPrescriptionAvailability);
+router.get("/areas", getPharmacyAreas);
+router.get("/availability/by-prescription/:id", protect, checkPrescriptionAvailability);
 
 // ─── Protected Routes (Staff / Pharmacy Owner) ───
+router.get("/admin/directory-report", protect, authorize("super_admin"), getDirectoryReport);
 router.get("/my-pharmacy",  protect, authorize("pharmacy_owner", "pharmacist", "super_admin"), getMyPharmacy);
 router.get("/analytics",    protect, authorize("pharmacy_owner", "pharmacist", "super_admin"), getPharmacyAnalytics);
 router.get("/export",       protect, authorize("pharmacy_owner", "pharmacist", "super_admin"), exportExcel);
@@ -44,6 +50,8 @@ router.post("/inventory/bulk-update", protect, authorize("pharmacy_owner", "phar
 // Specific Pharmacy Endpoints
 router.get("/:id", getPharmacyById);
 router.get("/:id/inventory", getPharmacyInventory);
+router.get("/:id/reviews", getPharmacyReviews);
+router.post("/:id/reviews", protect, createPharmacyReview);
 
 router.post("/",            protect, authorize("pharmacy_owner", "super_admin"), createPharmacy);
 router.patch("/:id",        protect, authorize("pharmacy_owner", "pharmacist", "super_admin"), ownPharmacyOnly, updatePharmacy);

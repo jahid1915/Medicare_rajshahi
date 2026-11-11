@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_preneed-ci-capsule-capsule_6b41b01f",
+  "slug": "preneed-ci-capsule-capsule",
+  "identity": {
+    "brandName": "Preneed-CI Capsule",
+    "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+    "activeIngredients": [
+      "Carbonyl Iron",
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (1 Strip)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:45.523Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "ddeeca25bf9f8aed4478723ab1ead3bddbb843f2c6f1b14d59d2a89ee8708e21",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/detail.webp",
+        "checksumSha256": "9801e97201e4828109d556af00bc38ba6ab2888eeb1be7ce1099ede8fd1597dc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/thumbnail.webp",
+        "checksumSha256": "22e9effb661ad1019d745a14b10da30fcf5a1d7d0397c262f2d94e6a4a22f328"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "preneed-ci-capsule.png",
+        "checksumSha256": "6b41b01fa621cc3604dc17bea217b8a2e37e76cdb6a67226a2df0972007333ef",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\preneed-ci-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15343/preneed-ci-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:45.523Z",
+    "lastUpdatedAt": "2026-10-28T07:56:45.523Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:45.523Z"
+  }
+}

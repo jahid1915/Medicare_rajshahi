@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_derobin-ointment-topicalointment-topicalointment-30gm_96d71c02",
+  "slug": "derobin-ointment-topicalointment-topicalointment-30gm",
+  "identity": {
+    "brandName": "Derobin Ointment Topical/Ointment",
+    "genericName": "Dithranol+Salicylic Acid+Coal Tar",
+    "activeIngredients": [
+      "Dithranol",
+      "Salicylic Acid",
+      "Coal Tar"
+    ],
+    "strength": "30gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 253.37,
+    "listPrice": 281.52,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:51.728Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "dd64df46e26f6040fdcbbf862ac222a2cc43f5243d739f0bdf0522f041c92ce8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/detail.webp",
+        "checksumSha256": "47e01e09f7a64fc1a0355060d8f9c43dd3117e14b2c5be746a5483e47c0bfda5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/thumbnail.webp",
+        "checksumSha256": "f5552c3572f03d90f06d8311164ad6fad497e9c4537b428427c6a4bd3645f52d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "derobin-ointment-30gm.png",
+        "checksumSha256": "96d71c023bad744f90bd1e1873ed8230fdf81634683424ebc6624b7cd77cfcb8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\derobin-ointment-30gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/72981/derobin-ointment-30gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:51.728Z",
+    "lastUpdatedAt": "2026-10-28T08:00:51.728Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:51.728Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_telmipres-20-tablet-20mg_8f7403b0",
+  "slug": "telmipres-20-tablet-20mg",
+  "identity": {
+    "brandName": "Telmipres 20",
+    "genericName": "Telmisartan",
+    "activeIngredients": [
+      "Telmisartan"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:18.503Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "5250778994cedba92168d3e134f57e149748af174a5b614a4d95a6f6aaca9bfc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/detail.webp",
+        "checksumSha256": "fde521ad49ad407989adb98d2e97d7ede1c3a28a0f431ec50400b1930e4cd147"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/thumbnail.webp",
+        "checksumSha256": "c3b0b4e323b204acf1c57440faf89d67bea827758ecd956f7c476322579e52f8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "telmipres-20-tablet-20mg.png",
+        "checksumSha256": "8f7403b0727a1195b543ab608486b3c4d73923af8bda7281fd76130b65a29b65",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\telmipres-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30476/telmipres-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:18.503Z",
+    "lastUpdatedAt": "2026-10-28T07:55:18.503Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:18.503Z"
+  }
+}

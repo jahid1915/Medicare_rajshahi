@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rolac-10-tablet-10mg_468faeb4",
+  "slug": "rolac-10-tablet-10mg",
+  "identity": {
+    "brandName": "Rolac 10",
+    "genericName": "Ketorolac Tromethamine",
+    "activeIngredients": [
+      "Ketorolac Tromethamine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5151.2,
+    "listPrice": 5723.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:27.879Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/original.webp",
+      "width": 480,
+      "height": 349,
+      "mimeType": "image/webp",
+      "checksumSha256": "a2735d64230a680da07b5cff7cbd0d1dccb9bac37192a93843768c5a831a44dc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/detail.webp",
+        "checksumSha256": "19555183e0cec4fde4a51b430a57fafe7d3b623fcc79535380d69eb6e4fb9f74"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/thumbnail.webp",
+        "checksumSha256": "b94d6782a5d0d99ed0fd7bdf8e48cea47d7147dc3d64acdc4523c07c2d2bfad9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rolac-10-tablet-10mg.png",
+        "checksumSha256": "468faeb4d3ae5216ba422e20c5f5f119efd7db6ab5685b2bd29ea8d85a06fffd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\rolac-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16640/rolac-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:27.879Z",
+    "lastUpdatedAt": "2026-10-28T07:59:27.879Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:27.879Z"
+  }
+}

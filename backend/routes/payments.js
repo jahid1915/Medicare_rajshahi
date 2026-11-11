@@ -15,6 +15,7 @@ const {
 } = require("../controllers/paymentController");
 const { protect, authorize } = require("../middleware/auth");
 const { paymentLimiter } = require("../middleware/rateLimiter");
+const { adminSession, passwordChanged, reauthenticate } = require('../middleware/adminSecurity');
 
 // ─── SSLCOMMERZ Gateway Callbacks (Public: called by SSLCOMMERZ or browser redirects) ───
 router.post("/sslcommerz/ipn",     handleSslCommerzIpn);
@@ -38,6 +39,6 @@ router.get("/:id", getPayment);
 
 // Admin transaction monitoring
 router.get("/", authorize("super_admin", "compliance_auditor"), getAllTransactions);
-router.patch("/:id/transition", authorize("super_admin", "compliance_auditor"), transitionPaymentStatus);
+router.patch("/:id/transition", authorize("super_admin"), adminSession, passwordChanged, paymentLimiter, reauthenticate, transitionPaymentStatus);
 
 module.exports = router;

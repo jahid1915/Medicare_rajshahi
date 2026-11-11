@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bet-a-tablet-500mcg_d0312de4",
+  "slug": "bet-a-tablet-500mcg",
+  "identity": {
+    "brandName": "Bet-A",
+    "genericName": "Betamethasone",
+    "activeIngredients": [
+      "Betamethasone"
+    ],
+    "strength": "500mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mcg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mcg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:19.034Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "0938cf2cc9c99a4dcc1c901828d2ecc1f722e17617b2d8d0dd898a752af065cd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/detail.webp",
+        "checksumSha256": "58f12f1c2b3324805f7e7cd67348b0d2aa043072ea836eb4de86878b6679d3ab"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/thumbnail.webp",
+        "checksumSha256": "97cf5af45866719ec882c8bcf3f3903c5632510d26d028552b3bcfcb1aed323c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bet-a-tablet-500mcg.png",
+        "checksumSha256": "d0312de4acce2b491644b1e9346e7ced9c7263f864bb83d0036f6d790948b4ef",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\bet-a-tablet-500mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2426/bet-a-tablet-500mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:19.034Z",
+    "lastUpdatedAt": "2026-10-28T08:03:19.034Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:19.034Z"
+  }
+}

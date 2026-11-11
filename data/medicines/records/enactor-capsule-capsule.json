@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_enactor-capsule-capsule_c995aa4b",
+  "slug": "enactor-capsule-capsule",
+  "identity": {
+    "brandName": "Enactor Capsule",
+    "genericName": "Habb-E Nishat",
+    "activeIngredients": [
+      "Habb-E Nishat"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (180x)",
+    "manufacturer": "ede Trust Laboratories Ltd >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (180x)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:41.451Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "4daf42a69bee60818dea8c7f258a08672f4fe08eb4c4f69b757e415af70942f0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/detail.webp",
+        "checksumSha256": "30b8d40c8e1c29863ff52bc70414ba9a19b180079ae81419a919da1a0e3828a8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/thumbnail.webp",
+        "checksumSha256": "623fb077cd1567b433d3a7ff48b1374f0c9e514611c83980ea4e85678307cf92"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "enactor-capsule.png",
+        "checksumSha256": "c995aa4bd8b6e085859e11b39aab42ce6fd4f3591667ac606011ff1aa70d2214",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\enactor-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/41035/enactor-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:41.451Z",
+    "lastUpdatedAt": "2026-10-28T07:55:41.451Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:41.451Z"
+  }
+}

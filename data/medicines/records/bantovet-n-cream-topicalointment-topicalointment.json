@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bantovet-n-cream-topicalointment-topicalointment_37a16e19",
+  "slug": "bantovet-n-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Bantovet-N Cream Topical/Ointment",
+    "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+    "activeIngredients": [
+      "Betamethasone 0.1%",
+      "Neomycin Sulphate 0.5% Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "dhl DBL Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 531.5,
+    "listPrice": 590.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:39.030Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "63c7e644d4d050e1671e802c81b6aeded817de5784badb95ac64e7d629d814a8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/detail.webp",
+        "checksumSha256": "3a9ca6ed17f33d3e43e0d7e85de63986f7048e8cf0f443de4ccc803b07c90102"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/thumbnail.webp",
+        "checksumSha256": "b7a6fee21945058423a5eccdc84a7943af22af72469c0143ac63a2b2173cf3fd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bantovet-n-cream-0-1-0-5-w.png",
+        "checksumSha256": "37a16e19bed3bffc6553267023d9df9360836e2f58b959f2f8dba6d3d41e470b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\bantovet-n-cream-0-1-0-5-w.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/44130/bantovet-n-cream-0-1-0-5-w"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:39.030Z",
+    "lastUpdatedAt": "2026-10-28T07:57:39.030Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:39.030Z"
+  }
+}

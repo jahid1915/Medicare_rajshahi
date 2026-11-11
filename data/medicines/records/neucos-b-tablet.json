@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_neucos-b-tablet_3bf7ae59",
+  "slug": "neucos-b-tablet",
+  "identity": {
+    "brandName": "Neucos B",
+    "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+    "activeIngredients": [
+      "Vitamin B1",
+      "Vitamin B6",
+      "Vitamin B12"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:13.109Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "aa36e9a1b12420248f24c2e03a42ccff51cacbd2ef97735186da828914ef8c7d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/detail.webp",
+        "checksumSha256": "3b5e4f0a94d654e66221f2c4aa574d8e110adda50b9c66c55516c75a7715d613"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/thumbnail.webp",
+        "checksumSha256": "66a23bd6ad8020f54ab7b4ba7f25c071623a42c58fb1a1e1370caff5ce0ed839"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "neucos-b-tablet.png",
+        "checksumSha256": "3bf7ae59f783645cff00d4bc1076e0aaba71f76d7b57fdfa6fcb74ffa4130402",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\neucos-b-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12843/neucos-b-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:13.109Z",
+    "lastUpdatedAt": "2026-10-28T08:02:13.109Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:13.109Z"
+  }
+}

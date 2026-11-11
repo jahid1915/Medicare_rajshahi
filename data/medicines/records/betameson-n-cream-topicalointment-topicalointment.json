@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_betameson-n-cream-topicalointment-topicalointment_344ed820",
+  "slug": "betameson-n-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Betameson N Cream Topical/Ointment",
+    "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+    "activeIngredients": [
+      "Betamethasone 0.1%",
+      "Neomycin Sulphate 0.5% Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.5,
+    "listPrice": 35,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:41.255Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/original.webp",
+      "width": 480,
+      "height": 316,
+      "mimeType": "image/webp",
+      "checksumSha256": "404a4f5c6c1cc90d1a9ebad304c6a58932e8d429b3e2783529fae44ba24ba67f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/detail.webp",
+        "checksumSha256": "bc3ab546c21094a5246a89790cedfce49c88d1d56790fd76e2517261a7dbba5f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/thumbnail.webp",
+        "checksumSha256": "be725cf5162dda4144de2477e0b25e651e1b2a95cd5f6bc31115d82e00a40dea"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/betameson-n-cream-topicalointment-topicalointment/404a4f5c6c1c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "betameson-n-cream-0-1-0-5.png",
+        "checksumSha256": "344ed820f359d83c9d3e452db7d95ebecd9aa0386b770e369e8a971231b3b82e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\betameson-n-cream-0-1-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24008/betameson-n-cream-0-1-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:41.255Z",
+    "lastUpdatedAt": "2026-10-28T07:57:41.255Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:41.255Z"
+  }
+}

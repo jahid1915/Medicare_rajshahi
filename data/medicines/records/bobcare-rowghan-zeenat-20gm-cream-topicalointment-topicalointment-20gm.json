@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm_965f6090",
+  "slug": "bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm",
+  "identity": {
+    "brandName": "Bobcare (Rowghan Zeenat) 20gm Cream Topical/Ointment",
+    "genericName": "Rowghan Zeenat",
+    "activeIngredients": [
+      "Rowghan Zeenat"
+    ],
+    "strength": "20gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "2 The Ibn Sina Pharmaceutical Ind. Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5266.64,
+    "listPrice": 5851.82,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:29.373Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "358cb5280496a48f5a7c787fb78056403d582415fed15a1e2081bd1f2bf5efc6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/detail.webp",
+        "checksumSha256": "c582001f75115e68ce99e7c7979d7d0d7916c86a6430ce0823ea58dc92ad6e5a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/thumbnail.webp",
+        "checksumSha256": "9fa5c6eb30203ff8138cde02d7856e7c0afcc3a84ee25131879928a301b7744b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bobcare-rowghan-zeenat-20gm-cream-20gm.png",
+        "checksumSha256": "965f60902e603ddc57074ff2a3e3514be8695ef5f97867bb9f667e1c80af8225",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\bobcare-rowghan-zeenat-20gm-cream-20gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/35496/bobcare-rowghan-zeenat-20gm-cream-20gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:29.373Z",
+    "lastUpdatedAt": "2026-10-28T07:55:29.373Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:29.373Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pantobex-20-tablet-20mg_c43d62f8",
+  "slug": "pantobex-20-tablet-20mg",
+  "identity": {
+    "brandName": "Pantobex 20",
+    "genericName": "Pantoprazole Sodium Sesquihydrate",
+    "activeIngredients": [
+      "Pantoprazole Sodium Sesquihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:00.563Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "c0f47e22e422bc7eddeb9c9db55db380eda4ba58c2681764234577df53216530",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/detail.webp",
+        "checksumSha256": "0c8c00fd1ed59aef1bba22d7b001930922d46a4b4894d36b7c7ae8043c285a1b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/thumbnail.webp",
+        "checksumSha256": "f6ceaea2090079ce02d033b9bafa2c47dae20bc89695cb48922ec061553e1d20"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pantobex-20-tablet-20mg.png",
+        "checksumSha256": "c43d62f8e547b3a006d38fa0c8c9195cd1a0c4ebb9dfe2506727381355d9729f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\pantobex-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14480/pantobex-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:00.563Z",
+    "lastUpdatedAt": "2026-10-28T08:03:00.563Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:00.563Z"
+  }
+}

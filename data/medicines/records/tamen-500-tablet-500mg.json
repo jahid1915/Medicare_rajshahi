@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tamen-500-tablet-500mg_10b70365",
+  "slug": "tamen-500-tablet-500mg",
+  "identity": {
+    "brandName": "Tamen 500",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 510.8,
+    "listPrice": 567.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:41.630Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "64411998ac6df2d2ad8db6e30b58273195510dc68d11ad753ecdc166b96681da",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/detail.webp",
+        "checksumSha256": "888ea638edb61110821410debf9b7d9c1d7111e6d42fa225b47e6a60b6d1ab52"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/thumbnail.webp",
+        "checksumSha256": "f5f3cee84593b85d30670deb1b3fdaf5a9244ab2e78f4966343c7df15d34d168"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tamen-500-tablet-500mg.png",
+        "checksumSha256": "10b70365ce0c7190bae60fb3d78b879b50d13a1cf0d7705dae947e474829456b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\tamen-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18262/tamen-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:41.630Z",
+    "lastUpdatedAt": "2026-10-28T08:01:41.630Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:41.630Z"
+  }
+}

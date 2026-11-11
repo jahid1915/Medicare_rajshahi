@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alatrol-60ml-syrup-syrup-60ml_84e8c557",
+  "slug": "alatrol-60ml-syrup-syrup-60ml",
+  "identity": {
+    "brandName": "Alatrol 60ml Syrup",
+    "genericName": "Cetirizine Dihydrochloride",
+    "activeIngredients": [
+      "Cetirizine Dihydrochloride"
+    ],
+    "strength": "60ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "> Sedating Anti-Histamine > Alatrol 60ml Syrup",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 531.67,
+    "listPrice": 590.74,
+    "discountPercent": 10,
+    "priceUnit": "> Sedating Anti-Histamine > Alatrol 60ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:12.332Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "32d8557d1a8edf675f98c07ecd138e91638ad659060d129c6f8deb734f8f8a76",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/detail.webp",
+        "checksumSha256": "ed97b774a11d9c0672899ec830fa2cb30fc50cadecd4002d52d9c3e9d6a4a4c1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/thumbnail.webp",
+        "checksumSha256": "f232c3dd2201ec2c12ad0e759fa6bafef0cb3b059a30dabbd20ca2ba255e043a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-60ml-syrup-syrup-60ml/32d8557d1a8e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alatrol-60ml-syrup-5mg-5ml.png",
+        "checksumSha256": "84e8c5576becafa29f3494c7effcc0113ef74699a881e76c6114347e7dfa9474",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\alatrol-60ml-syrup-5mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23019/alatrol-60ml-syrup-5mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:12.332Z",
+    "lastUpdatedAt": "2026-10-28T08:03:12.332Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:12.332Z"
+  }
+}

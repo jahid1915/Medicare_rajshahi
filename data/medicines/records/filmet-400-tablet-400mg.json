@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_filmet-400-tablet-400mg_21a0a6aa",
+  "slug": "filmet-400-tablet-400mg",
+  "identity": {
+    "brandName": "Filmet 400",
+    "genericName": "Metronidazole",
+    "activeIngredients": [
+      "Metronidazole"
+    ],
+    "strength": "400mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(400mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 15.3,
+    "listPrice": 17,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(400mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:47.008Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/original.webp",
+      "width": 480,
+      "height": 349,
+      "mimeType": "image/webp",
+      "checksumSha256": "35379661b07b892b9ae6cfc9bcc9602234f26fbd857cc052abe2e41562c8d27d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/detail.webp",
+        "checksumSha256": "2178983bb1f692f5278a2deaef2131980696e6142707a46a27db21ff5ce09a64"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/thumbnail.webp",
+        "checksumSha256": "441dcc038620afeb92db9c04cf84a406027a5a6efcf6d80ed16715e37b4c5a09"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "filmet-400-tablet-400mg.png",
+        "checksumSha256": "21a0a6aa84c95cd610e5b495a02d2c6ebc556635b88d0caddfaa008f27b96bb5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\filmet-400-tablet-400mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7637/filmet-400-tablet-400mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:47.008Z",
+    "lastUpdatedAt": "2026-10-28T08:02:47.008Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:47.008Z"
+  }
+}

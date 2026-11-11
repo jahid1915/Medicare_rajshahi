@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_omidon-10-tablet-10mg_b523ef3f",
+  "slug": "omidon-10-tablet-10mg",
+  "identity": {
+    "brandName": "Omidon 10",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 547.4,
+    "listPrice": 608.22,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:58.659Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "173bc68983b300c15a267b5331ffe4f28acdb3d90b05b92df1f26cb07b3c2d98",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/detail.webp",
+        "checksumSha256": "d3493870a6520dc32c83abf50906ab9fb516d5cecc1a1d764bdb077014868a3f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/thumbnail.webp",
+        "checksumSha256": "1ba867c53e2ae7325549dcf472f8a03718aaa6ae3d8f08f7d7a64a8c032c7b33"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "omidon-10-tablet-10mg.png",
+        "checksumSha256": "b523ef3f6e393b25dc3b377f512841476f4c07d1d166566bf6424fb8b8149782",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\omidon-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/51813/omidon-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:58.659Z",
+    "lastUpdatedAt": "2026-10-28T08:02:58.659Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:58.659Z"
+  }
+}

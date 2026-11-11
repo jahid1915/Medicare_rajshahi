@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_magnox-365-tablet-365mg_522b17fb",
+  "slug": "magnox-365-tablet-365mg",
+  "identity": {
+    "brandName": "Magnox 365",
+    "genericName": "Magnesium Oxide",
+    "activeIngredients": [
+      "Magnesium Oxide"
+    ],
+    "strength": "365mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(365mg)",
+    "manufacturer": "fuss Nuvista Pharma Ltd >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(365mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:10.367Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "48a3596c8c14297b2958e5c5bab1da5912fe5d6990a05b67bd0ac1d707ba5386",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/detail.webp",
+        "checksumSha256": "6c0f7dfa89b7cf37483dac3635bb47a5d26777f23c3451ba09de8b6fc1c0f00d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/thumbnail.webp",
+        "checksumSha256": "36386fe754c93dd3e0111d60730e0f51032b01e882cd3e9765ed9983d75443ed"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "magnox-365-tablet-365mg.png",
+        "checksumSha256": "522b17fb7493c5c77922e2a6270bbc7993c210e6bba2a77bef4dac96942cf1e6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\magnox-365-tablet-365mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32840/magnox-365-tablet-365mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:10.367Z",
+    "lastUpdatedAt": "2026-10-28T08:02:10.367Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:10.367Z"
+  }
+}

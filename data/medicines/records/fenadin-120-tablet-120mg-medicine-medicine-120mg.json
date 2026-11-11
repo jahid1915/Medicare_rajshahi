@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fenadin-120-tablet-120mg-medicine-medicine-120mg_d7dee35c",
+  "slug": "fenadin-120-tablet-120mg-medicine-medicine-120mg",
+  "identity": {
+    "brandName": "fenadin 120 tablet 120mg Medicine",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "120mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "Tablet-(120mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(120mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:29.371Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "076ba22018467a8cf38f95816caf3b071dd6aff5d65ecaff13473775a028914c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/detail.webp",
+        "checksumSha256": "5e02d22a4d359fa6d04e61ec7582f451885a941410aab34c0bd39ab6245a610a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/thumbnail.webp",
+        "checksumSha256": "fa6d4cd7d2437fed21436646439df2240c02e16fa3b5573254fb20c288aba1e2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fenadin-120-tablet-120mg.png",
+        "checksumSha256": "d7dee35c6747ebd6aa7857c4e7501c505cbd84e85702d4ae412f6d99d2415945",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\fenadin-120-tablet-120mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7392/fenadin-120-tablet-120mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:29.371Z",
+    "lastUpdatedAt": "2026-10-28T08:03:29.371Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:29.371Z"
+  }
+}

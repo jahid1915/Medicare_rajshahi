@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_novelon-lite-tablet_280d3cc2",
+  "slug": "novelon-lite-tablet",
+  "identity": {
+    "brandName": "Novelon Lite",
+    "genericName": "Drospirenone + Ethinylestradiol",
+    "activeIngredients": [
+      "Drospirenone",
+      "Ethinylestradiol"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(0.02 mg+3 mg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.02,
+    "listPrice": 0.02,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(0.02 mg+3 mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:32.542Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "39cb3b38eefa723f89879327423bb9640fb8cd18f701341eb788b18be8a67779",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/detail.webp",
+        "checksumSha256": "18949327363f931363d54849cd07cb61a99e723f114a7cc72fb8e16da3bb4e88"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/thumbnail.webp",
+        "checksumSha256": "5906025a9ea185da48c1bf05cc61c39b48ebbd827ce84ed319bbe4963d6b079b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "novelon-lite-tablet-0-02-mg-3-mg.png",
+        "checksumSha256": "280d3cc20bf88ad7827392a9b1fc0dae78be40504cf4967ea66056bc513310d1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\novelon-lite-tablet-0-02-mg-3-mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/21833/novelon-lite-tablet-0-02-mg-3-mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:32.542Z",
+    "lastUpdatedAt": "2026-10-28T08:00:32.542Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:32.542Z"
+  }
+}

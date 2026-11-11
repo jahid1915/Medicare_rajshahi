@@ -1,0 +1,325 @@
+{
+  "name": "ENT Preparations",
+  "slug": "ent-preparations",
+  "folder": "05_ent_preparations",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "afrin-0025-drops-eyeear-drops-eyeear-drops-0025",
+      "brandName": "Afrin 0.025% Drops Eye/Ear Drops",
+      "genericName": "Oxymetazoline Hydrochloride .025 % Nasal prep",
+      "price": 0.02,
+      "imageVerified": true
+    },
+    {
+      "slug": "afrin-005-drop-eyeear-drops-eyeear-drops-005",
+      "brandName": "Afrin 0.05% Drop Eye/Ear Drops",
+      "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "alconil-mouthwash-250ml-other-other-250ml",
+      "brandName": "Alconil Mouthwash 250ml Other",
+      "genericName": "Eucalypytol 0.002% + Menthol 0.042% + Methyl Salicylate 0.0¢",
+      "price": 0.04,
+      "imageVerified": true
+    },
+    {
+      "slug": "antazol-005-drop-eyeear-drops-eyeear-drops-005",
+      "brandName": "Antazol 0.05% Drop Eye/Ear Drops",
+      "genericName": "Xylometazoline Hydrochloride 0.05% Nasal prep",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "antazol-01-drops-eyeear-drops-eyeear-drops-01",
+      "brandName": "Antazol 0.1% Drops Eye/Ear Drops",
+      "genericName": "Xylometazoline Hydrochloride 0.1% Nasal prep",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "antazol-plus-nasal-spray-other-other",
+      "brandName": "Antazol Plus Nasal Spray Other",
+      "genericName": "Sodium Cromoglycate + Xylometazoline Nasal Prep",
+      "price": 0.03,
+      "imageVerified": true
+    },
+    {
+      "slug": "avaspray-nasal-spray-other-other-275megspray",
+      "brandName": "Avaspray Nasal Spray Other",
+      "genericName": "Fluticasone Furoate Nasal prep",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bantovet-n-cream-topicalointment-topicalointment",
+      "brandName": "Bantovet-N Cream Topical/Ointment",
+      "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+      "price": 531.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "betaderm-n-ointment-topicalointment-topicalointment",
+      "brandName": "Betaderm N Ointment Topical/Ointment",
+      "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+      "price": 519.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "betameson-n-cream-topicalointment-topicalointment",
+      "brandName": "Betameson N Cream Topical/Ointment",
+      "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+      "price": 31.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "betavate-n-cream-topicalointment-topicalointment",
+      "brandName": "Betavate-N Cream Topical/Ointment",
+      "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+      "price": 519.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "betson-n-15gm-cream-topicalointment-topicalointment-15gm",
+      "brandName": "Betson N 15gm Cream Topical/Ointment",
+      "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+      "price": 31.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "beuflox-d-drops-eyeear-drops-eyeear-drops",
+      "brandName": "Beuflox D Drops Eye/Ear Drops",
+      "genericName": "Ciprofloxacin 0.3% + Dexamethasone 0.1% E/E prep",
+      "price": 67.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "budicort-05-nebuliser-suspension-suspension-05mg",
+      "brandName": "Budicort 0.5 Nebuliser Suspension",
+      "genericName": "Budesonide",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "candistin-drop-eyeear-drops-eyeear-drops",
+      "brandName": "Candistin Drop Eye/Ear Drops",
+      "genericName": "Ofloxacin + Clotrimazole + Beclomethasone + Lidocaine",
+      "price": 0.02,
+      "imageVerified": true
+    },
+    {
+      "slug": "f-son-nasal-spray-other-other-275megspray",
+      "brandName": "F-Son Nasal Spray Other",
+      "genericName": "Fluticasone Furoate Nasal prep",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flonasin-nasal-spray-other-other",
+      "brandName": "Flonasin Nasal Spray Other",
+      "genericName": "Azelastine + Fluticasone Propionate Nasal prep",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flurodent-mouthwash-other-other-0022",
+      "brandName": "Flurodent Mouthwash Other",
+      "genericName": "Sodium Fluoride 0.022% Mouth prep",
+      "price": 0.02,
+      "imageVerified": true
+    },
+    {
+      "slug": "flutica-nasal-spray-other-other-275megspray",
+      "brandName": "Flutica Nasal Spray Other",
+      "genericName": "Fluticasone Furoate Nasal prep",
+      "price": 5247.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "fungidal-cream-topicalointment-topicalointment-2",
+      "brandName": "Fungidal Cream Topical/Ointment",
+      "genericName": "Miconazole Nitrate 2% Topical",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "gelora-gel-topicalointment-topicalointment-2",
+      "brandName": "Gelora Gel Topical/Ointment",
+      "genericName": "Miconazole 2% Oral Gel",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml",
+      "brandName": "Happysol Nasal Drop 10ml Eye/Ear Drops",
+      "genericName": "Sodium Chloride 0.9%",
+      "price": 0.9,
+      "imageVerified": true
+    },
+    {
+      "slug": "metaspray-nasal-spray-other-other-50megspray",
+      "brandName": "Metaspray Nasal Spray Other",
+      "genericName": "Mometasone Furoate",
+      "price": 226.53,
+      "imageVerified": true
+    },
+    {
+      "slug": "micoral-gel-15gm-topicalointment-topicalointment-15gm",
+      "brandName": "Micoral Gel 15gm Topical/Ointment",
+      "genericName": "Miconazole 2% Oral Gel",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "micoral-gel-30gm-topicalointment-topicalointment-30gm",
+      "brandName": "Micoral Gel 30gm Topical/Ointment",
+      "genericName": "Miconazole 2% Oral Gel",
+      "price": 90.27,
+      "imageVerified": true
+    },
+    {
+      "slug": "n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml",
+      "brandName": "N-Sol 10ml Nasal Drop Eye/Ear Drops",
+      "genericName": "Sodium Chloride 0.9%",
+      "price": 0.9,
+      "imageVerified": true
+    },
+    {
+      "slug": "neobet-cream-topicalointment-topicalointment",
+      "brandName": "Neobet Cream Topical/Ointment",
+      "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+      "price": 31.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "neotison-nasal-spray-other-other-275megspray",
+      "brandName": "Neotison Nasal Spray Other",
+      "genericName": "Fluticasone Furoate Nasal prep",
+      "price": 5247.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml",
+      "brandName": "Norsol Drop 10ml Eye/Ear Drops",
+      "genericName": "Sodium Chloride 0.9%",
+      "price": 0.9,
+      "imageVerified": true
+    },
+    {
+      "slug": "nosomist-drop-eyeear-drops-eyeear-drops-09",
+      "brandName": "Nosomist Drop Eye/Ear Drops",
+      "genericName": "Sodium Chloride 0.9%",
+      "price": 22.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "orostar-coolmint-120ml-other-other-120ml",
+      "brandName": "Orostar Coolmint 120ml Other",
+      "genericName": "Eucalypytol 0.002% + Menthol 0.042% + Methyl Salicylate 0.0¢",
+      "price": 0.04,
+      "imageVerified": true
+    },
+    {
+      "slug": "orostar-plus-250ml-other-other-250ml",
+      "brandName": "Orostar Plus 250ml Other",
+      "genericName": "Eucalyptol + Menthol + Methyl Salicylate + Thymol + Sodium",
+      "price": 135.41,
+      "imageVerified": true
+    },
+    {
+      "slug": "otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml",
+      "brandName": "Otrivin Oxy Fast Relief Adult Nasal Spray 10ml Other",
+      "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+      "price": 5274.72,
+      "imageVerified": true
+    },
+    {
+      "slug": "oxynex-005-drop-eyeear-drops-eyeear-drops-005",
+      "brandName": "Oxynex 0.05% Drop Eye/Ear Drops",
+      "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "rhinomist-nasal-spray-other-other-275megspray",
+      "brandName": "Rhinomist Nasal Spray Other",
+      "genericName": "Fluticasone Furoate Nasal prep",
+      "price": 5248.84,
+      "imageVerified": true
+    },
+    {
+      "slug": "rhinozol-005-drop-eyeear-drops-eyeear-drops-005",
+      "brandName": "Rhinozol 0.05% Drop Eye/Ear Drops",
+      "genericName": "Xylometazoline Hydrochloride 0.05% Nasal prep",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "rhinozol-01-drop-eyeear-drops-eyeear-drops-01",
+      "brandName": "Rhinozol 0.1% Drop Eye/Ear Drops",
+      "genericName": "Xylometazoline Hydrochloride 0.1% Nasal prep",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "rynex-drop-eyeear-drops-eyeear-drops-0025",
+      "brandName": "Rynex Drop Eye/Ear Drops",
+      "genericName": "Oxymetazoline Hydrochloride .025 % Nasal prep",
+      "price": 0.02,
+      "imageVerified": true
+    },
+    {
+      "slug": "rynex-drop-eyeear-drops-eyeear-drops-005",
+      "brandName": "Rynex Drop Eye/Ear Drops",
+      "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "rynex-spray-other-other-005",
+      "brandName": "Rynex Spray Other",
+      "genericName": "Oxymetazoline Hydrochloride .025 % Nasal prep",
+      "price": 0.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "snofas-other-other-275megspray",
+      "brandName": "Snofas Other",
+      "genericName": "Fluticasone Furoate Nasal prep",
+      "price": 5247.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "solospray-nasal-spray-other-other-09",
+      "brandName": "Solospray Nasal Spray Other",
+      "genericName": "Sodium Chloride 0.9%",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "waxsol-drop-eyeear-drops-eyeear-drops-05",
+      "brandName": "Waxsol Drop Eye/Ear Drops",
+      "genericName": "Docusate Sodium",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "xylomet-01-drops-eyeear-drops-eyeear-drops-01",
+      "brandName": "Xylomet 0.1% Drops Eye/Ear Drops",
+      "genericName": "Xylometazoline Hydrochloride 0.1% Nasal prep",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "zeltas-other-other",
+      "brandName": "Zeltas Other",
+      "genericName": "Azelastine + Fluticasone Propionate Nasal prep",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

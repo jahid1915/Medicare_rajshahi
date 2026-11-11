@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_econate-plus-cream-topicalointment-topicalointment_233dd72d",
+  "slug": "econate-plus-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Econate Plus Cream Topical/Ointment",
+    "genericName": "Econazole Nitrate 1% + Triamcinolone Acetonide 0.1 Topical",
+    "activeIngredients": [
+      "Econazole Nitrate 1%",
+      "Triamcinolone Acetonide 0.1 Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 549.5,
+    "listPrice": 610.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:52.426Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "8ef420a184ee7923ada83d0fbebe901c6fc370d2eefef53a58969396e4bb6792",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/detail.webp",
+        "checksumSha256": "79908311642433d2838e22dfea03dd206effda88513a547f557d4d4b5543e798"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/thumbnail.webp",
+        "checksumSha256": "928a8bf2c126c592a0a561f27f3cbe3e0ab8e48b01f2ef3b660f0eb84f739001"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "econate-plus-cream-1-0-1.png",
+        "checksumSha256": "233dd72d007a955e55e75aa37105fcce6fc97575b7744529a0ded378ab13760d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\econate-plus-cream-1-0-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22363/econate-plus-cream-1-0-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:52.426Z",
+    "lastUpdatedAt": "2026-10-28T08:00:52.426Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:52.426Z"
+  }
+}

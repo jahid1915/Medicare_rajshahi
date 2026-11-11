@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml_e53aac6e",
+  "slug": "aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml",
+  "identity": {
+    "brandName": "aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "10ml",
+    "dosageForm": "Drops",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-11-04T21:26:27.429Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/original.webp",
+      "width": 100,
+      "height": 294,
+      "mimeType": "image/webp",
+      "checksumSha256": "efb184630e13a75ffc318973f53840d6fee820bf49f7e5cf362517f8c6dddddc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/detail.webp",
+        "checksumSha256": "82c6899a1e4dd3679f0ddc40cc76bac83ef18876d173e0705b5177356dbde9bc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/thumbnail.webp",
+        "checksumSha256": "05a2fdc9f71e196e90500b8c7f91d0798c01f062e16ae5c3519c8705df5129f0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/efb184630e13/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml.png",
+        "checksumSha256": "e53aac6ed3f4fe5ebc91c3e062b57b3eecab101af69b785fd5900c5af5be9d2d",
+        "path": "D:\\Medi\\backend\\test\\fixtures\\arogga_sample_categories\\04_eye_preparations\\aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml.png"
+      }
+    ],
+    "sourcePages": [],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-11-04T21:26:27.429Z",
+    "lastUpdatedAt": "2026-11-04T21:26:27.429Z",
+    "verificationStatus": "needs_review",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-11-04T21:26:27.429Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_refresh-tear-india-eyeear-drops-05_ec870170",
+  "slug": "refresh-tear-india-eyeear-drops-05",
+  "identity": {
+    "brandName": "Refresh Tear (India)",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "0.5%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.5%)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:42.964Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "fc76efa93327cf22b96beec2bfa55423e9f4db9cd19fdfe1839d7220e8801692",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/detail.webp",
+        "checksumSha256": "5e019d13eb27d19aa6987d5182b43db171f0036a04102e9eb792a4489810d7f3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/thumbnail.webp",
+        "checksumSha256": "806171a874da8299a7e3f5df11be6862eaa0979e780d97904d4d074f2a2cf12a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/refresh-tear-india-eyeear-drops-05/fc76efa93327/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "refresh-tear-india-eye-drop-0-5.png",
+        "checksumSha256": "ec8701700ad9df7343c7c206c2737a066f51c7b0243c9d7364a7dedc07eac73a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\refresh-tear-india-eye-drop-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/56847/refresh-tear-india-eye-drop-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:01:42.964Z",
+    "lastUpdatedAt": "2026-10-28T06:01:42.964Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:42.964Z"
+  }
+}

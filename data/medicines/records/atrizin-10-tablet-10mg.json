@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_atrizin-10-tablet-10mg_cf471a4c",
+  "slug": "atrizin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Atrizin 10",
+    "genericName": "Cetirizine Dihydrochloride",
+    "activeIngredients": [
+      "Cetirizine Dihydrochloride"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 540.5,
+    "listPrice": 600.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:17.282Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "7e483354a80f40c178e1bfc576913187e49a7ed5e8e56460edcb4b354c220cd8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/detail.webp",
+        "checksumSha256": "e3fd3b68b4e597e7403de9ad317f7d4a8def0da88db4ea0708ce5919886192da"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/thumbnail.webp",
+        "checksumSha256": "79b4a6c146ad7b82a4de5e3979b82bfaaa7294200d01b3c33ec323ae252b4ea6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "atrizin-10-tablet-10mg.png",
+        "checksumSha256": "cf471a4cc17cfa4c84f2364b76d6bac809dd78e1932289bfa19c44582fe068b0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\atrizin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1817/atrizin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:17.282Z",
+    "lastUpdatedAt": "2026-10-28T08:03:17.282Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:17.282Z"
+  }
+}

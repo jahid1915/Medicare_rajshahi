@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_montril-10-tablet-10mg_d5c12e97",
+  "slug": "montril-10-tablet-10mg",
+  "identity": {
+    "brandName": "Montril 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 157.5,
+    "listPrice": 175,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:02.053Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "2809429347c51488894bbb21e66b11a4809cb6a4b21313f46ef3753e774ca28b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/detail.webp",
+        "checksumSha256": "bbb77955d3d31c91b00c3e9d54da72e8fadf769ad8aba5540e9c73f7ecb9eeaf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/thumbnail.webp",
+        "checksumSha256": "a635b0a682538ba8b7f00f0ca6395a58f9586e5cb450c37d07836ac0491f91ac"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "montril-10-tablet-10mg.png",
+        "checksumSha256": "d5c12e97fc8be28694f1236af419ddacfd301df8e4d01f0ebad1d181aeeb301d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\montril-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12093/montril-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:02.053Z",
+    "lastUpdatedAt": "2026-10-28T08:04:02.053Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:02.053Z"
+  }
+}

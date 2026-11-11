@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_unix-c-lotion-70ml-lotion-70ml_71723850",
+  "slug": "unix-c-lotion-70ml-lotion-70ml",
+  "identity": {
+    "brandName": "Unix C Lotion 70ml",
+    "genericName": "Crotamiton + Permethrin",
+    "activeIngredients": [
+      "Crotamiton",
+      "Permethrin"
+    ],
+    "strength": "70ml",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:14.512Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "a8fb9ee7bb776dcc9b0494e2dba3733e30d8e35bce286199a781193dfa82f87f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/detail.webp",
+        "checksumSha256": "be7412273b9dfb8b338a5a1f5230aff33ab1ac7127519c20a782e6396aa14f0d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/thumbnail.webp",
+        "checksumSha256": "e3ff0d5b94e45e0fd3e7a007916a2ab4805653cfdf685e06ff30ed52555359c0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "unix-c-lotion-70ml-lotion-5-10.png",
+        "checksumSha256": "7172385078bb8073512f8900238510151f5a7a3850ae5af2a2976690b87844c9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\unix-c-lotion-70ml-lotion-5-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19503/unix-c-lotion-70ml-lotion-5-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:14.512Z",
+    "lastUpdatedAt": "2026-10-28T08:01:14.512Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:14.512Z"
+  }
+}

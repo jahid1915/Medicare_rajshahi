@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_letrozol-tablet-25mg_f8d6efbe",
+  "slug": "letrozol-tablet-25mg",
+  "identity": {
+    "brandName": "Letrozol",
+    "genericName": "Letrozole",
+    "activeIngredients": [
+      "Letrozole"
+    ],
+    "strength": "2/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:35.871Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "6c1a1b548498a4a9be9183e5e07cd98460b370c8d6a9132faf90ba9e812d93a5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/detail.webp",
+        "checksumSha256": "c0bf215718001a2ca59f5c98029cc0d5c78a113b22c87d2eb958d169f6ecc38e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/thumbnail.webp",
+        "checksumSha256": "82640ce04839ea02322bcb37403b0db179d3a7897ea9c2501dd5d9960f92595a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "letrozol-tablet-2-5mg.png",
+        "checksumSha256": "f8d6efbee90b676c61e35eb6a2bbcb71e4a2ab79c80ab0ada4ba586932e6d741",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\letrozol-tablet-2-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10351/letrozol-tablet-2-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:35.871Z",
+    "lastUpdatedAt": "2026-10-28T07:58:35.871Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:35.871Z"
+  }
+}

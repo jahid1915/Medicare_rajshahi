@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rex-tablet-200mg50mg_591a1a5d",
+  "slug": "rex-tablet-200mg50mg",
+  "identity": {
+    "brandName": "Rex",
+    "genericName": "Betacarotene + Vitamin C + Vitamin",
+    "activeIngredients": [
+      "Betacarotene",
+      "Vitamin C",
+      "Vitamin"
+    ],
+    "strength": "200mg/50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(6mg+200mg+50mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 94.5,
+    "listPrice": 105,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(6mg+200mg+50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:21.675Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "49b9b9bc7219c2ccfba95d0b35234048625c324b366b990ef80d9ab213ad8d2a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/detail.webp",
+        "checksumSha256": "92be677052aa3706be3e0acd102daf9ad3142db86e3eb1a1172de07725d647ac"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/thumbnail.webp",
+        "checksumSha256": "94ebc788418ca543df53c3d64106c02f4a7963a9b13514ba1aa9ccf44c1e7e7b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rex-tablet-6mg-200mg-50mg.png",
+        "checksumSha256": "591a1a5d149c93adc8a724806839eec00c1f114810ac45c46066c9a8e8cd3025",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\rex-tablet-6mg-200mg-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16398/rex-tablet-6mg-200mg-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:21.675Z",
+    "lastUpdatedAt": "2026-10-28T08:02:21.675Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:21.675Z"
+  }
+}

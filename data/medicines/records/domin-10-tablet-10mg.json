@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_domin-10-tablet-10mg_d20ecfbb",
+  "slug": "domin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Domin 10",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet- (10mg)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 547.25,
+    "listPrice": 608.06,
+    "discountPercent": 10,
+    "priceUnit": "Tablet- (10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:38.778Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "954f86cde5faa53d1f855dca8187f5385e01392db924537218bee91b86ca5f9c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/detail.webp",
+        "checksumSha256": "7b671be5730fe99a43d54966da8f3fb76324c90a6c2029d4a75999e981374de7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/thumbnail.webp",
+        "checksumSha256": "167e8ed54564e698dfcb4c2d11c47ea5e2c45c3b2c287f82d4b77f1c7d170c01"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "domin-10-tablet-10mg.png",
+        "checksumSha256": "d20ecfbb92bb9e9932669af9fd967865e0b4be400911721bf02014cb53620f7c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\domin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5851/domin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:38.778Z",
+    "lastUpdatedAt": "2026-10-28T08:02:38.778Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:38.778Z"
+  }
+}

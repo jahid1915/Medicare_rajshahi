@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "2c7311fd4f62cc0211d2d369257d89484554c396f9bda8f1d7d38b2873f15a76",
+  "size": 5054,
+  "uploadedAt": "2026-10-28T07:58:47.149Z",
+  "medicineSlug": "mylostat-capsule-capsule-500mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

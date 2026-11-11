@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_avolac-200ml-syrup-syrup-200ml_7aedf774",
+  "slug": "avolac-200ml-syrup-syrup-200ml",
+  "identity": {
+    "brandName": "Avolac 200ml Syrup",
+    "genericName": "Lactulose",
+    "activeIngredients": [
+      "Lactulose"
+    ],
+    "strength": "200ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "notic Purgatives > Avolac 200ml Syrup",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 3.35,
+    "listPrice": 3.72,
+    "discountPercent": 10,
+    "priceUnit": "notic Purgatives > Avolac 200ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:32.131Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "2841abd6cbde7c01b29d4828da259d686f6b9a987cedc99951e08c434dd57921",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/detail.webp",
+        "checksumSha256": "a7691cf21857f03cf19ec4299629783e68785124c64e9354f8705b848bc0ea4b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/thumbnail.webp",
+        "checksumSha256": "5b36c716d0a8d6cd9786ecfbb2d569b1953e9d8db625882aa3f5d35faccc4c95"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "avolac-200ml-syrup-oral-solution-3-35gm-5ml.png",
+        "checksumSha256": "7aedf774f3692f648f0a00db7314feceb5989682adf6eeb60816ac051c0fa090",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\avolac-200ml-syrup-oral-solution-3-35gm-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/47057/avolac-200ml-syrup-oral-solution-3-35gm-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:32.131Z",
+    "lastUpdatedAt": "2026-10-28T08:02:32.131Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:32.131Z"
+  }
+}

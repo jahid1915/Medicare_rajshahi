@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Hepta Health Care",
+    "category": "Hepta Health Care",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Al Arafa Clinic",
+    "category": "Al Arafa Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Rajshahi University Medical Center",
+    "category": "Rajshahi University Medical Center",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Rajshahi Chest Disease Clinic",
+    "category": "Rajshahi Chest Disease Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Dolphin Clinic",
+    "category": "Dolphin Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Belview Clinic",
+    "category": "Belview Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "RAJSHAHI SEBA CLINIC",
+    "category": "RAJSHAHI SEBA CLINIC",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Raninagar Veterinary Hospital",
+    "category": "Raninagar Veterinary Hospital",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Healthplan Bangladesh",
+    "category": "Healthplan Bangladesh",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Bokkho Badhi Clinic - TB Clinic",
+    "category": "Bokkho Badhi Clinic - TB Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Medipyatha Clinic",
+    "category": "Medipyatha Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Rajshahi University Medical Center Unit 2",
+    "category": "Rajshahi University Medical Center Unit 2",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Veterinary Teaching Hospital, University of Rajshahi",
+    "category": "Hospital",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Rajshahi Royal Hospital Pharmacy",
+    "category": "Rajshahi Royal Hospital Pharmacy",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Lab care Clinic",
+    "category": "Lab care Clinic",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "স্বাস্থ্য সেবায় নিশান রাজশাহী",
+    "category": "Hospital",
+    "reason": "Duplicate listing"
+  },
+  {
+    "name": "Priyo Hospital & Pharmacy",
+    "category": "Priyo Hospital & Pharmacy",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  },
+  {
+    "name": "Marie Stopes Clinic, Rajshahi",
+    "category": "Marie Stopes Clinic, Rajshahi",
+    "reason": "Not a hospital (diagnostic center, pharmacy, or non-hospital clinic)"
+  }
+]

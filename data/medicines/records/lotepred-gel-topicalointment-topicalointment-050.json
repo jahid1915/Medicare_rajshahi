@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lotepred-gel-topicalointment-topicalointment-050_098f42bb",
+  "slug": "lotepred-gel-topicalointment-topicalointment-050",
+  "identity": {
+    "brandName": "Lotepred Gel Topical/Ointment",
+    "genericName": "Loteprednol Etabonate 0.5% Eye prep",
+    "activeIngredients": [
+      "Loteprednol Etabonate 0.5% Eye prep"
+    ],
+    "strength": "0.50%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.5,
+    "listPrice": 0.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:10.900Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/original.webp",
+      "width": 480,
+      "height": 309,
+      "mimeType": "image/webp",
+      "checksumSha256": "70b3786697e3d794543867dc95e80aea7aae6dfdc0c6a1028fb43e9349603b08",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/detail.webp",
+        "checksumSha256": "765392fc69db031a479a16ee6ef2722ab76e28078095b14abb214e7812322103"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/thumbnail.webp",
+        "checksumSha256": "357afe3c1208d2297d3bdfdcaef6bb3cc63dadd3c1ff1d914f8808d2bd5600f3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lotepred-gel-0-50.png",
+        "checksumSha256": "098f42bb88b099b2d3411028496fb77c0c14c8d360a11587e73c7e133b3cc769",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lotepred-gel-0-50.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10936/lotepred-gel-0-50"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:10.900Z",
+    "lastUpdatedAt": "2026-10-28T07:57:10.900Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:10.900Z"
+  }
+}

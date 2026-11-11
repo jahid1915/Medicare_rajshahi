@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_prosma-tablet-1mg_a27b4c70",
+  "slug": "prosma-tablet-1mg",
+  "identity": {
+    "brandName": "Prosma",
+    "genericName": "Ketotifen",
+    "activeIngredients": [
+      "Ketotifen"
+    ],
+    "strength": "1mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(1mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(1mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:05.900Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "cc7652af1ebd5777b51603b7ff540bc1a7ea9014daf8f50219dd78c619cb5d9a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/detail.webp",
+        "checksumSha256": "5ac48553ba8545dfa0763ab448198bd5712ac65ddc2f5f411a26ea9fcbdbaf65"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/thumbnail.webp",
+        "checksumSha256": "288f9fa840f1506527f5dc0589f33635ddade0b70e864502f80fc2d45671772f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "prosma-tablet-1mg.png",
+        "checksumSha256": "a27b4c70a4e3375b889c0fd1c53a362e953ab3feec6517ba371c9004b265002f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\prosma-tablet-1mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15569/prosma-tablet-1mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:05.900Z",
+    "lastUpdatedAt": "2026-10-28T08:04:05.900Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:05.900Z"
+  }
+}

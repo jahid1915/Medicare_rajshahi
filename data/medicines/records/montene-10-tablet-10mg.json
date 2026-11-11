@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_montene-10-tablet-10mg_3bd1500e",
+  "slug": "montene-10-tablet-10mg",
+  "identity": {
+    "brandName": "Montene 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 157.5,
+    "listPrice": 175,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:00.518Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "b1e25eb1ccdee425e7badb3c60a398bba46df860b0ae4468f354963c45b40c25",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/detail.webp",
+        "checksumSha256": "8ce0331bc7462292c44bbe662b8ab42f81c52ad9b1f27a6873b4fa57d04809e9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/thumbnail.webp",
+        "checksumSha256": "cf731d889c2bb517d6bbf2714d707d62e1ea67962df5f9daa80243d0f44db91d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "montene-10-tablet-10mg.png",
+        "checksumSha256": "3bd1500e6c6c86b8485bb8c89a3ffec7492f911b31a23c75e648fbaadafa8135",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\montene-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12070/montene-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:00.518Z",
+    "lastUpdatedAt": "2026-10-28T08:04:00.518Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:00.518Z"
+  }
+}

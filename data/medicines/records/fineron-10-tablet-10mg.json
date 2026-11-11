@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fineron-10-tablet-10mg_76891ae0",
+  "slug": "fineron-10-tablet-10mg",
+  "identity": {
+    "brandName": "Fineron 10",
+    "genericName": "Finerenone.",
+    "activeIngredients": [
+      "Finerenone."
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Ess! Everest Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:23.618Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "43ba720a06e79f8e201c78cf133f47ba972deabd400b4435c83fb80a3004d538",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/detail.webp",
+        "checksumSha256": "1426f62f80d733e2121d7f9672ab9d0da1bff4934b13752b6e4e676fda8df53c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/thumbnail.webp",
+        "checksumSha256": "17b594c011293f32beb32f07fe8df537a6c6895d25ff1acacade32ef367eb63e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fineron-10-tablet-10mg.png",
+        "checksumSha256": "76891ae0b9973f90b94bccbd2a0e6691e50af633e85ede0b7dfe7462fadd23ba",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\fineron-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31550/fineron-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:23.618Z",
+    "lastUpdatedAt": "2026-10-28T07:58:23.618Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:23.618Z"
+  }
+}

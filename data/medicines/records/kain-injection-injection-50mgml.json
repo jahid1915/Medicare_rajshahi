@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_kain-injection-injection-50mgml_c957bd84",
+  "slug": "kain-injection-injection-50mgml",
+  "identity": {
+    "brandName": "Kain Injection",
+    "genericName": "Ketamine",
+    "activeIngredients": [
+      "Ketamine"
+    ],
+    "strength": "50mg/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:42.058Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "7b3f99446eae85b412050a6c397216422a5cae33d45a115b6910976cdeb2b857",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/detail.webp",
+        "checksumSha256": "44050e394d21c7007118dd5e2d0ba3826d7339683530a405d2c00e0543ec7bd8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/thumbnail.webp",
+        "checksumSha256": "455db03e3dbee48c8c8ad762e0c974137edb27dadd78f0c4e909d92d3f466124"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "kain-injection-50mg-ml.png",
+        "checksumSha256": "c957bd841f07f92bb993d8430f818dcd24744d97dbd70344e628b776905a2493",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\kain-injection-50mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9799/kain-injection-50mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:42.059Z",
+    "lastUpdatedAt": "2026-10-28T08:05:42.059Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:42.059Z"
+  }
+}

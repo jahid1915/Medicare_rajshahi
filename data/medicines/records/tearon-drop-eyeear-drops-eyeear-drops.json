@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tearon-drop-eyeear-drops-eyeear-drops_8277da78",
+  "slug": "tearon-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Tearon Drop Eye/Ear Drops",
+    "genericName": "Polyethylene Glycol 400 0.4% + Propylene Glycol 0.3% Eye pr",
+    "activeIngredients": [
+      "Polyethylene Glycol 400 0.4%",
+      "Propylene Glycol 0.3% Eye pr"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.4%+0.3%)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 157.5,
+    "listPrice": 175,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.4%+0.3%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:28.617Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "846c030c72c3f2c63e491b67e28bbab82862b2ea6a03dfbbb19254e536e9571f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/detail.webp",
+        "checksumSha256": "223931e6d3d40622434f98ebd5d4e927518aaf511e407b0819422f62396ba1c1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/thumbnail.webp",
+        "checksumSha256": "d41c9ebe3805fff18f840ab29ede48e32acf20eddfb545100f3d791540ec2b2e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tearon-eye-drop-0-4-0-3.png",
+        "checksumSha256": "8277da787f1b7fea27c468c02461eae39713f1f4e065543c87fd18b4c1b8a4c4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\tearon-eye-drop-0-4-0-3.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/21466/tearon-eye-drop-0-4-0-3"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:28.617Z",
+    "lastUpdatedAt": "2026-10-28T07:57:28.617Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:28.617Z"
+  }
+}

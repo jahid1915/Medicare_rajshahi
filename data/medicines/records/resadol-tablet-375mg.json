@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_resadol-tablet-375mg_c31891a5",
+  "slug": "resadol-tablet-375mg",
+  "identity": {
+    "brandName": "Resadol",
+    "genericName": "Paracetamol + Tramadol Hydrochloride",
+    "activeIngredients": [
+      "Paracetamol",
+      "Tramadol Hydrochloride"
+    ],
+    "strength": "37/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "| Tablet-(325mg+37.5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "| Tablet-(325mg+37.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:39.500Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "d61869e87ad6270c0d7c2c91e18959bc0cd3da9edb7dba82269ead73c67368c2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/detail.webp",
+        "checksumSha256": "a95f8941f2ce6601f8880c7750766d70dacbba8df91cc8153ab1ec64419c308d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/thumbnail.webp",
+        "checksumSha256": "93411263ce0c1bb37c3c56e11e04edb65dd1234a25008b987962bb04c04bfc76"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/resadol-tablet-375mg/d61869e87ad6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "resadol-tablet-325mg-37-5mg.png",
+        "checksumSha256": "c31891a59f12282891c8b43da4c30a21649f91fa717fe3d6eeef9574a4a7ff16",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\resadol-tablet-325mg-37-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25344/resadol-tablet-325mg-37-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:39.500Z",
+    "lastUpdatedAt": "2026-10-28T08:01:39.500Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:39.500Z"
+  }
+}

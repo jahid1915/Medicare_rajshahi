@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dibedex-500-60-capsule-capsule-500mg_5d40c723",
+  "slug": "dibedex-500-60-capsule-capsule-500mg",
+  "identity": {
+    "brandName": "Dibedex 500 (60) Capsule",
+    "genericName": "Syzygium",
+    "activeIngredients": [
+      "Syzygium"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(500mg)",
+    "manufacturer": "Index Laboratories LTD >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:36.068Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "380dc2b761f7014adbf5f7db10c6276c7ff1dc540b9c27b84974ffd081f00955",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/detail.webp",
+        "checksumSha256": "7e1b2a3e7272c2d0dbfe58e4b51b5ed310e11e621769991f034f419509f4acd2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/thumbnail.webp",
+        "checksumSha256": "82942b0cf39ec61c29c17e02309c7344cd25a6f0be568d2dc836b374118e4b4e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dibedex-500-60-capsule-500mg.png",
+        "checksumSha256": "5d40c723fc87698709de741a0978c8f320d35ecfcc04e2f0c1ad3b3445df6116",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\dibedex-500-60-capsule-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/67517/dibedex-500-60-capsule-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:36.068Z",
+    "lastUpdatedAt": "2026-10-28T07:55:36.068Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:36.068Z"
+  }
+}

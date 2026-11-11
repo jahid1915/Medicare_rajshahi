@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_momelo-nasal-spray-suspension-suspension_e48b25f6",
+  "slug": "momelo-nasal-spray-suspension-suspension",
+  "identity": {
+    "brandName": "Momelo Nasal Spray Suspension",
+    "genericName": "Mometasone Furoate + Olopatadine",
+    "activeIngredients": [
+      "Mometasone Furoate",
+      "Olopatadine"
+    ],
+    "strength": null,
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:36.616Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "354b12874a863972e5000902c66a9e826b09e1b6bbadf0bc7f7c9ec3e0bc140c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/detail.webp",
+        "checksumSha256": "c4e752712db253f9a85c7b5869c7fc99d22fd52db1da4daa3a0772cbb0f8991b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/thumbnail.webp",
+        "checksumSha256": "d02650b668ada755128b9854fb02f49d9caef2d3d7938c7afa7cfc14a5c23bef"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "momelo-nasal-spray-suspension-nasal-spray-25mcg-600mcg-spray.png",
+        "checksumSha256": "e48b25f641a1dd25bb1fa13a601b5324b4411aed9763a48c634b1982ac8f3f01",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\momelo-nasal-spray-suspension-nasal-spray-25mcg-600mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/67369/momelo-nasal-spray-suspension-nasal-spray-25mcg-600mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:36.616Z",
+    "lastUpdatedAt": "2026-10-28T08:03:36.616Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:36.616Z"
+  }
+}

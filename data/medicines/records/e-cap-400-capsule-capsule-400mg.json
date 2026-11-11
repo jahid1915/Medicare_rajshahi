@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_e-cap-400-capsule-capsule-400mg_29ec1ebe",
+  "slug": "e-cap-400-capsule-capsule-400mg",
+  "identity": {
+    "brandName": "E-Cap 400 Capsule",
+    "genericName": "Vitamin E (Alpha-tocopherol)",
+    "activeIngredients": [
+      "Vitamin E (Alpha-tocopherol)"
+    ],
+    "strength": "400mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(400mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 94.95,
+    "listPrice": 105.5,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(400mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:02.718Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "01c4c2c227e6964c3b8ab0122cb3532731b430a1b5680b11a94a9e56f9fb23af",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/detail.webp",
+        "checksumSha256": "4004cc5b1614beaf2b1b4579e1c1af7ba316a704f947f8ef4671dbc3a4516e32"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/thumbnail.webp",
+        "checksumSha256": "c3fd38c7a62c189b767968fff8d635da4a666ac0ac5571768157775895d9de60"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "e-cap-400-capsule-400mg.png",
+        "checksumSha256": "29ec1ebee69971c213848fda0a25bdd41e9b179632be0e860a7a90dd702b2cdd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\e-cap-400-capsule-400mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6123/e-cap-400-capsule-400mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:02.718Z",
+    "lastUpdatedAt": "2026-10-28T08:02:02.718Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:02.718Z"
+  }
+}

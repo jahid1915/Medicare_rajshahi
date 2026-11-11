@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_finix-20-tablet-tablet-20mg_04a6a6ad",
+  "slug": "finix-20-tablet-tablet-20mg",
+  "identity": {
+    "brandName": "Finix 20 Tablet",
+    "genericName": "Rabeprazole",
+    "activeIngredients": [
+      "Rabeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "> Finix 20 Tablet",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "> Finix 20 Tablet",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:49.041Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/original.webp",
+      "width": 480,
+      "height": 325,
+      "mimeType": "image/webp",
+      "checksumSha256": "78ffe8952c7ac203c17a9cd383b9782bddf412e112ea06b14364260efd88ae9f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/detail.webp",
+        "checksumSha256": "86deb56f28d67c88ae92f69ac5a10b57bed53dba7be0491e0ed2cc429450ad23"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/thumbnail.webp",
+        "checksumSha256": "3a3bd06305b9017eca5b4ee7338e548f05534b1c86653165b393a74c4101a57b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "finix-20-tablet-20mg.png",
+        "checksumSha256": "04a6a6adbfd448c148daf004cdc88414283ed27143b70fe426fcb5d1b11c3f8c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\finix-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7672/finix-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:49.041Z",
+    "lastUpdatedAt": "2026-10-28T08:02:49.041Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:49.041Z"
+  }
+}

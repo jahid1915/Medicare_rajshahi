@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tps-iv-injection-injection-500mg_5ee43107",
+  "slug": "tps-iv-injection-injection-500mg",
+  "identity": {
+    "brandName": "TPS IV Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": "1x 500mg vial -",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 63.05,
+    "listPrice": 70.06,
+    "discountPercent": 10,
+    "priceUnit": "1x 500mg vial -",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:54.536Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "8d0240c0b603fb2a56e21dac81455648eefb9b3b97783999fb6d1dd6614c2b8f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/detail.webp",
+        "checksumSha256": "cc633abdf9527c126836a830a7d068a7982f9bcd91de9dda0456ed41ee33ae75"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/thumbnail.webp",
+        "checksumSha256": "9f4f8a0ab00381d588afc1c8b66f16bd4200e3f1638027779aa5f6ad6224d3c7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tps-iv-injection-500mg.png",
+        "checksumSha256": "5ee43107085dfa76409df27305f64ab474124793319f726776873f9ce95c22c0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\tps-iv-injection-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18984/tps-iv-injection-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:54.536Z",
+    "lastUpdatedAt": "2026-10-28T08:05:54.536Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:54.536Z"
+  }
+}

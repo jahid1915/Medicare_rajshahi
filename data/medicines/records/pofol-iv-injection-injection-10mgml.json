@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pofol-iv-injection-injection-10mgml_913dbee6",
+  "slug": "pofol-iv-injection-injection-10mgml",
+  "identity": {
+    "brandName": "Pofol IV Injection",
+    "genericName": "Propofol",
+    "activeIngredients": [
+      "Propofol"
+    ],
+    "strength": "10mg/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5247.5,
+    "listPrice": 5830.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:05:46.311Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "48494fcd537d59257b4ef4f092526d81cc17393342b4f8b96485f75e110d24ac",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/detail.webp",
+        "checksumSha256": "92f29ae105de756d6f617ea3807a69a6f71b86c812f8c5db29a2fe0b18fb862e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/thumbnail.webp",
+        "checksumSha256": "e4e2c326e1cd0ff816710754eb39ab00ee8d548439177594dc15c1eb7e2ac7ff"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pofol-iv-injection-10mg-ml.png",
+        "checksumSha256": "913dbee660b8967a6588f55df73337bfbbc82e45be957ec7db912b7052145a40",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\pofol-iv-injection-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23443/pofol-iv-injection-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:46.311Z",
+    "lastUpdatedAt": "2026-10-28T08:05:46.311Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:46.311Z"
+  }
+}

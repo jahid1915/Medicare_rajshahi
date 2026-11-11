@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_beuflox-d-drops-eyeear-drops-eyeear-drops_3c097562",
+  "slug": "beuflox-d-drops-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Beuflox D Drops Eye/Ear Drops",
+    "genericName": "Ciprofloxacin 0.3% + Dexamethasone 0.1% E/E prep",
+    "activeIngredients": [
+      "Ciprofloxacin 0.3%",
+      "Dexamethasone 0.1% E",
+      "E prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye/Ear Drops-(0.3%+0.1%)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 67.5,
+    "listPrice": 75,
+    "discountPercent": 10,
+    "priceUnit": "Eye/Ear Drops-(0.3%+0.1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:43.921Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "f3fbbc8806b218b21c67e35209f2747a76b1c220d94c30ad2a9acee2a65cdcff",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/detail.webp",
+        "checksumSha256": "38eaa5b13e5ec27f6fb45c748f2c0477e9c187e1f7163d274930e9ea23de6b06"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/thumbnail.webp",
+        "checksumSha256": "ec430bbf4e733bf77f59f1d0a997b591ca1a6b40a60744af742c3cf96128c751"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "beuflox-d-eye-ear-drops-0-3-0-1.png",
+        "checksumSha256": "3c0975623ac05b0605a189d49874cbc49371f60a21fc3b235349de638cb0f99f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\beuflox-d-eye-ear-drops-0-3-0-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25514/beuflox-d-eye-ear-drops-0-3-0-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:43.921Z",
+    "lastUpdatedAt": "2026-10-28T07:57:43.921Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:43.921Z"
+  }
+}

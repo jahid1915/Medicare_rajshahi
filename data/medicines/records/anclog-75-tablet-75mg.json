@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_anclog-75-tablet-75mg_ba862b87",
+  "slug": "anclog-75-tablet-75mg",
+  "identity": {
+    "brandName": "Anclog 75",
+    "genericName": "Clopidogrel",
+    "activeIngredients": [
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:38.280Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "7d84814e5f26d81695e5d62b5f78f8ac21bc65cd15e44e7285cdfa24af4905e7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/detail.webp",
+        "checksumSha256": "14e74434d2f3078d94009896ebcdb9a92b2be5f1fb5e07dd14307b583f99f995"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/thumbnail.webp",
+        "checksumSha256": "e0e15a6e874bc1458a8406f6ef6fb11005928140ea1076a86bf66c8f87b640ef"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "anclog-75-tablet-75mg.png",
+        "checksumSha256": "ba862b87d771eaf575c1a26a80bc504cbf365cee584838dfaf70b13506dee7b7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\anclog-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1114/anclog-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:38.280Z",
+    "lastUpdatedAt": "2026-10-28T07:54:38.280Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:38.280Z"
+  }
+}

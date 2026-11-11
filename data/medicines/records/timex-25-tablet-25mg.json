@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_timex-25-tablet-25mg_2dd991fc",
+  "slug": "timex-25-tablet-25mg",
+  "identity": {
+    "brandName": "Timex 25",
+    "genericName": "Clomipramine Hydrochloride",
+    "activeIngredients": [
+      "Clomipramine Hydrochloride"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "QuoY Orion Pharma Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:55.726Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "3acc84a108b2c95a099e6b93ca8036ceff51e83f24134fa59955efeac5408d1a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/detail.webp",
+        "checksumSha256": "47a9084e464555f57e1d70973ee23164927cf37b86e94b605d83170124ff38c9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/thumbnail.webp",
+        "checksumSha256": "0119f1fba57d4e25b110c0f6cc6d01ecfeb459f3b47365de70368edc0f28692a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "timex-25-tablet-25mg.png",
+        "checksumSha256": "2dd991fc251c3686a911ed93b7954dd3df865bc64306389195ca0bae70fdfa48",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\timex-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18730/timex-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:55.726Z",
+    "lastUpdatedAt": "2026-10-28T07:59:55.726Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:55.726Z"
+  }
+}

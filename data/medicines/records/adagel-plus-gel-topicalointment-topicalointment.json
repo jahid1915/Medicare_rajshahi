@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_adagel-plus-gel-topicalointment-topicalointment_d4ad31a6",
+  "slug": "adagel-plus-gel-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Adagel Plus Gel Topical/Ointment",
+    "genericName": "Adapalene 0.1% + Benzoyl Peroxide 2.5%",
+    "activeIngredients": [
+      "Adapalene 0.1%",
+      "Benzoyl Peroxide 2.5%"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5180.01,
+    "listPrice": 5755.57,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:43.919Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/original.webp",
+      "width": 480,
+      "height": 306,
+      "mimeType": "image/webp",
+      "checksumSha256": "2004c1b54b66ff74482bdfd779809a228d337a090b5ab253077f472a60555d6e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/detail.webp",
+        "checksumSha256": "ab6530a3ea7b31623fd540b9a79231782a6e0273e30d3217ac3fe538878ac6ed"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/thumbnail.webp",
+        "checksumSha256": "ddde5b6833c89f9d0affffd1bfaecd6ce85af6f9c1d7f7002c57f35c5cfbc876"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "adagel-plus-gel-0-1-2-5.png",
+        "checksumSha256": "d4ad31a6fb4539b7b28ffb9c6dc1af8885fc47b1752a66bcef98194cdc61a338",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\adagel-plus-gel-0-1-2-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24060/adagel-plus-gel-0-1-2-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:43.919Z",
+    "lastUpdatedAt": "2026-10-28T08:00:43.919Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:43.919Z"
+  }
+}

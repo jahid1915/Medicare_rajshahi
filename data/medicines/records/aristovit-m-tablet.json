@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aristovit-m-tablet_9e00e829",
+  "slug": "aristovit-m-tablet",
+  "identity": {
+    "brandName": "Aristovit M",
+    "genericName": "Multivitamins + Multiminerals",
+    "activeIngredients": [
+      "Multivitamins",
+      "Multiminerals"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "30 Tablets (1Box)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "30 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:08.880Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "d9e456e080e155eff207e5f0ea51ccd6fc353dee41c12cdfe9f60611a7187f17",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/detail.webp",
+        "checksumSha256": "c4ccccb5eb292075d1877f448d28de515feae22b4a42eedda473eb5476ee4011"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/thumbnail.webp",
+        "checksumSha256": "e75636ac2d7b0660108862722d72c1351b648442fee559202f34dddd79eea7d1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aristovit-m-tablet.png",
+        "checksumSha256": "9e00e8294422df6f0f09124078d4c3937bed5da48a1bdfd2903e05c53e5e7984",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\aristovit-m-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1508/aristovit-m-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:08.881Z",
+    "lastUpdatedAt": "2026-10-28T07:56:08.881Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:08.881Z"
+  }
+}

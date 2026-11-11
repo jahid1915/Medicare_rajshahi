@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_clinface-gel-15gm-topicalointment-topicalointment-15gm_c5f833bf",
+  "slug": "clinface-gel-15gm-topicalointment-topicalointment-15gm",
+  "identity": {
+    "brandName": "Clinface Gel 15gm Topical/Ointment",
+    "genericName": "Clindamycin Phosphate 1.2% + Tretinoin 0.025% Topical",
+    "activeIngredients": [
+      "Clindamycin Phosphate 1.2%",
+      "Tretinoin 0.025% Topical"
+    ],
+    "strength": "15gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.02,
+    "listPrice": 0.02,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:46.790Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/original.webp",
+      "width": 480,
+      "height": 315,
+      "mimeType": "image/webp",
+      "checksumSha256": "394efb637d907265f14ea060e0e2a1d5247a7ac8e547329e10bd9c02d2f62e2d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/detail.webp",
+        "checksumSha256": "1cd3f66fadcc885d1668d0b58a5f4b5fb9afeb7a022398a3cc4f15efb22785ba"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/thumbnail.webp",
+        "checksumSha256": "3edd5c9e3c595c78cb56ecceef5de524c2ca61954670727268c886fbfa401f2e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "clinface-gel-15gm-gel-1-2gm-025gm-100gm.png",
+        "checksumSha256": "c5f833bff445f2b9b27f3a066948b70f271cb4bd99af5450323e345e88d05410",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\clinface-gel-15gm-gel-1-2gm-025gm-100gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4287/clinface-gel-15gm-gel-1-2gm-025gm-100gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:46.790Z",
+    "lastUpdatedAt": "2026-10-28T08:00:46.790Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:46.790Z"
+  }
+}

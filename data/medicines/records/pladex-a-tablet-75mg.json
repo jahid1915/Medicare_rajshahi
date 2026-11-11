@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pladex-a-tablet-75mg_99a5910a",
+  "slug": "pladex-a-tablet-75mg",
+  "identity": {
+    "brandName": "Pladex A",
+    "genericName": "Aspirin + Clopidogrel",
+    "activeIngredients": [
+      "Aspirin",
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg+75mg)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5112.5,
+    "listPrice": 5680.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg+75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:08.121Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "1050d0daf8cbffa136ded443032c62a05c86ac4a42b22b819230acd335b0d6ee",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/detail.webp",
+        "checksumSha256": "b07541c3a691cd4bf3ed328785e2f9e3eb13ce91fdfc03b25eded9b483ecef48"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/thumbnail.webp",
+        "checksumSha256": "eba0945030d6ae3900d0f6814989e215c63aded5efdd0ff53ef7f490e839cfb6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/pladex-a-tablet-75mg/1050d0daf8cb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pladex-a-tablet-75mg.png",
+        "checksumSha256": "99a5910a0ce5a80134239c817ed4623e69137f441543087d2189bd58342754b8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\pladex-a-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15043/pladex-a-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:08.121Z",
+    "lastUpdatedAt": "2026-10-28T07:55:08.121Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:08.121Z"
+  }
+}

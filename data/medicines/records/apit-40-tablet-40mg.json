@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_apit-40-tablet-40mg_ac51bf31",
+  "slug": "apit-40-tablet-40mg",
+  "identity": {
+    "brandName": "Apit 40",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:17.190Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "9ef7d6daf97b6a730992d1cee767e69555aa639f8d353b628c768ea019b64197",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/detail.webp",
+        "checksumSha256": "df9d8c28c6deed9aea4193c9e93c53e9768ff60d6887a61b6af04bda85602b13"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/thumbnail.webp",
+        "checksumSha256": "e955f432344d0e786b19bfb56b505b36f5c5b43d7c8b22cda191ff66ad44d7b5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "apit-40-tablet-40mg.png",
+        "checksumSha256": "ac51bf3124f22261acf52ed48d2355150b440e761c01f9e3868382b684b3fec4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\apit-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/35877/apit-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:17.190Z",
+    "lastUpdatedAt": "2026-10-28T07:58:17.190Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:17.190Z"
+  }
+}

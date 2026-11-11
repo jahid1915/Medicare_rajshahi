@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_relentus-tablet-2mg_40ed1805",
+  "slug": "relentus-tablet-2mg",
+  "identity": {
+    "brandName": "Relentus",
+    "genericName": "Tizanidine",
+    "activeIngredients": [
+      "Tizanidine"
+    ],
+    "strength": "2mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:26.280Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "38670f602e537559465c70c9ec6043f4ceb1d3db1c737817ccab27926d32fb30",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/detail.webp",
+        "checksumSha256": "3ab10685188e4a0a4e0b965c23b7fe0ae4c0dcc0a96f3c47b2c7baba4e1981e6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/thumbnail.webp",
+        "checksumSha256": "8c719a17964715f2e2f314c8989003fd1a3292b6fc1d0deb60a15cbe817a3fa6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "relentus-tablet-2mg.png",
+        "checksumSha256": "40ed1805abed4e961cb0dddb089f2fcd99c79761ccba848a26d25cb6ec09b56b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\relentus-tablet-2mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16145/relentus-tablet-2mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:26.280Z",
+    "lastUpdatedAt": "2026-10-28T07:59:26.280Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:26.280Z"
+  }
+}

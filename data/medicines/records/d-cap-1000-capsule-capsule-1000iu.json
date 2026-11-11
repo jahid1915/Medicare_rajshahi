@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-cap-1000-capsule-capsule-1000iu_9b8dc196",
+  "slug": "d-cap-1000-capsule-capsule-1000iu",
+  "identity": {
+    "brandName": "D-Cap 1000 Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "1000iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(10001U)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 567.5,
+    "listPrice": 630.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(10001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:31.364Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "45db5c32786cfd33218d2137f02d8c30c88f547472e62da6a2add6871169c3ff",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/detail.webp",
+        "checksumSha256": "d68d2b801fa32362dfa83151b0a2b02b83e809f82cbd7712aa727dc732a7bc3a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/thumbnail.webp",
+        "checksumSha256": "c39d308e4f38022013a33ef48e8efa2a8e357df6924e7dbd9feab22d226a1dd4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-cap-1000-capsule-1000iu.png",
+        "checksumSha256": "9b8dc19667f6054ba94df9f71582c460d159d339f0b1bd0f4ad8f18023e19c7f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-cap-1000-capsule-1000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/56763/d-cap-1000-capsule-1000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:31.364Z",
+    "lastUpdatedAt": "2026-10-28T08:04:31.364Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:31.364Z"
+  }
+}

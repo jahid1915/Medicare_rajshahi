@@ -20,15 +20,23 @@ export function CartProvider({ children }) {
     }
   }, [items]);
 
-  const addToCart = (medicine, pharmacy, quantity = 1) => {
+  const addToCart = (medicine, pharmacy = null, quantity = 1, options = {}) => {
+    const pharmId = pharmacy?._id || pharmacy?.id || "niramoy_partner_hub";
+    const pharmName = pharmacy?.name || "Niramoy Verified Partner Network";
+    const pharmArea = pharmacy?.area || "Rajshahi Central";
+    const pharmDeliveryFee = pharmacy?.delivery_fee ?? 30;
+    const pharmFreeAbove = pharmacy?.free_delivery_above ?? 400;
+
     setItems((prev) => {
       const existingIndex = prev.findIndex(
-        (i) => i.medicineId === (medicine._id || medicine.id) && i.pharmacyId === (pharmacy._id || pharmacy.id)
+        (i) => i.medicineId === (medicine._id || medicine.id) && i.pharmacyId === pharmId
       );
 
       if (existingIndex > -1) {
         const updated = [...prev];
         updated[existingIndex].quantity += quantity;
+        if (options.isAlternative) updated[existingIndex].isAlternative = true;
+        if (options.prescribedName) updated[existingIndex].prescribedName = options.prescribedName;
         return updated;
       }
 
@@ -42,31 +50,33 @@ export function CartProvider({ children }) {
           strength: medicine.strength || "",
           unitPrice: Number(medicine.unit_price || medicine.price || 0),
           quantity,
-          pharmacyId: pharmacy._id || pharmacy.id,
-          pharmacyName: pharmacy.name,
-          pharmacyArea: pharmacy.area || "",
-          pharmacyDeliveryFee: pharmacy.delivery_fee || 35,
-          freeDeliveryAbove: pharmacy.free_delivery_above || 500,
-          requiresPrescription: Boolean(medicine.requires_prescription)
+          pharmacyId: pharmId,
+          pharmacyName: pharmName,
+          pharmacyArea: pharmArea,
+          pharmacyDeliveryFee: pharmDeliveryFee,
+          freeDeliveryAbove: pharmFreeAbove,
+          requiresPrescription: medicine.requires_prescription !== false,
+          isAlternative: !!options.isAlternative,
+          prescribedName: options.prescribedName || null
         }
       ];
     });
   };
 
-  const removeFromCart = (medicineId, pharmacyId) => {
+  const removeFromCart = (medicineId, pharmacyId = null) => {
     setItems((prev) =>
-      prev.filter((i) => !(i.medicineId === medicineId && i.pharmacyId === pharmacyId))
+      prev.filter((i) => !(i.medicineId === medicineId && (!pharmacyId || i.pharmacyId === pharmacyId)))
     );
   };
 
-  const updateQuantity = (medicineId, pharmacyId, newQty) => {
+  const updateQuantity = (medicineId, pharmacyId = null, newQty = 1) => {
     if (newQty <= 0) {
       removeFromCart(medicineId, pharmacyId);
       return;
     }
     setItems((prev) =>
       prev.map((i) =>
-        i.medicineId === medicineId && i.pharmacyId === pharmacyId
+        i.medicineId === medicineId && (!pharmacyId || i.pharmacyId === pharmacyId)
           ? { ...i, quantity: newQty }
           : i
       )
@@ -110,6 +120,7 @@ export function CartProvider({ children }) {
     <CartContext.Provider
       value={{
         items,
+        applyValidatedCart: setItems,
         addToCart,
         removeFromCart,
         updateQuantity,

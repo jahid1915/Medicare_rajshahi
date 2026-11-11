@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ace-500-suppository-suppository-500mg_64271b6b",
+  "slug": "ace-500-suppository-suppository-500mg",
+  "identity": {
+    "brandName": "Ace 500 Suppository",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Suppository",
+    "variant": null,
+    "packageSize": "5 x Suppositories (1 Strip) -",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Suppository"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "5 x Suppositories (1 Strip) -",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:01:20.361Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "ab3835bfbb38209decf29876a08e550d57fe187f03b6854724f030f02dc30390",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/detail.webp",
+        "checksumSha256": "72396bbb76017d8d6bc54e78a699ceca5f65ecca4867ec41be704fd26de71f8e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/thumbnail.webp",
+        "checksumSha256": "d53a8e7304202ae27b31552f19f5420697fe0e283d450f0a1431e64e3d4e5a6c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ace-500-suppository-500mg.png",
+        "checksumSha256": "64271b6be268593ab6a24c61f0ecaa21dfab1ec49ca0cd2aaa8176b5ef30ff4e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\ace-500-suppository-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/81494/ace-500-suppository-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:20.361Z",
+    "lastUpdatedAt": "2026-10-28T08:01:20.361Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:20.361Z"
+  }
+}

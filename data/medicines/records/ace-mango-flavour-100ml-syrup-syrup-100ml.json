@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ace-mango-flavour-100ml-syrup-syrup-100ml_1269fe0c",
+  "slug": "ace-mango-flavour-100ml-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "Ace (Mango Flavour) 100ml Syrup",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "syrup-(120mg/5mi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "syrup-(120mg/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:21.772Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "5f59ff1f56a38dd7c9bb56d464b9dc42d9500f79eba216e4bb38e5ce29b2811a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/detail.webp",
+        "checksumSha256": "250c4bd201a6614acb39db41185843c62c42d72eb9bfd046ba453abff345a4e0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/thumbnail.webp",
+        "checksumSha256": "7a2f1300bc3fc36782b6c8b25a0f3d47b8751e62bd52b8f7ecc8cf2526411048"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ace-mango-flavour-100ml-syrup-120mg-5ml.png",
+        "checksumSha256": "1269fe0cf5269756753feeca49c12bc87606bc92826a0b99fb0e460e5737b430",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\ace-mango-flavour-100ml-syrup-120mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/91707/ace-mango-flavour-100ml-syrup-120mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:21.772Z",
+    "lastUpdatedAt": "2026-10-28T08:01:21.772Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:21.772Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ostocal-d-tablet_d8527486",
+  "slug": "ostocal-d-tablet",
+  "identity": {
+    "brandName": "Ostocal D",
+    "genericName": "Calcium + Vitamin D3",
+    "activeIngredients": [
+      "Calcium",
+      "Vitamin D3"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "(amen) 30 Tablets (1Box)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "(amen) 30 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:18.894Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "24bd9943f7cbce4a7adc9b539690d00b77006727de0c908ef3332fecc2ba4c31",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/detail.webp",
+        "checksumSha256": "830264d76efbdb78f7daa356642f12db7c906aa0dda3e62b3624c114af9009e5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/thumbnail.webp",
+        "checksumSha256": "b3d0711a5fdb09bcce05fb2e5f6209dbddbc1a6de0d0ee37800c0ca713f0bb2e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ostocal-d-tablet.png",
+        "checksumSha256": "d8527486373e8fc7fce3363f154e8c00cbc70d92bb8afe76b794dfd13d5cf6cd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\ostocal-d-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26494/ostocal-d-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:18.894Z",
+    "lastUpdatedAt": "2026-10-28T08:02:18.894Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:18.894Z"
+  }
+}

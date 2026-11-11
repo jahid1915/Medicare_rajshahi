@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml_9435702b",
+  "slug": "otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml",
+  "identity": {
+    "brandName": "Otrivin Oxy Fast Relief Adult Nasal Spray 10ml Other",
+    "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+    "activeIngredients": [
+      "Oxymetazoline Hydrochloride .05 % Nasal prep"
+    ],
+    "strength": "10ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5274.72,
+    "listPrice": 5860.8,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:02.011Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "7d28f8699440b31893810b9aa2ae2dd42648a35678b135180606fa5776b44948",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/detail.webp",
+        "checksumSha256": "c78eec423235e6c07b585af3df3934cf4e3d1e22907753297835107fd0d479f3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/thumbnail.webp",
+        "checksumSha256": "4264b1443e671f133ba6412dab2120e55982ef5eb91356399dab079b1c4d2969"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "otrivin-oxy-fast-relief-adult-nasal-spray-10ml-spray-10ml.png",
+        "checksumSha256": "9435702b02f49f9e5574479e294e98bdebe41d50ff2101a3114993a51bcd89e3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\otrivin-oxy-fast-relief-adult-nasal-spray-10ml-spray-10ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30747/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-spray-10ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:02.011Z",
+    "lastUpdatedAt": "2026-10-28T07:58:02.011Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:02.011Z"
+  }
+}

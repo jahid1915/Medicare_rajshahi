@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tps-iv-injection-injection-1gm_020ef6ee",
+  "slug": "tps-iv-injection-injection-1gm",
+  "identity": {
+    "brandName": "TPS IV Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": "1gm",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 90.6,
+    "listPrice": 100.67,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:53.871Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "f5ae0223500afeae85720af39f22951ea12d1563bbe8f770aa53d04c7b59ec36",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/detail.webp",
+        "checksumSha256": "a844ea839583fcf39f5fec8324f6cfaddd8f42e9bc7a8e5ec3873b860b3255a0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/thumbnail.webp",
+        "checksumSha256": "24a5e3b5fc8df3a840b79fa9b1a6625911cb7f0579e2d932aaead5442aab483c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tps-iv-injection-1gm.png",
+        "checksumSha256": "020ef6ee0ca1a264800c122c4df04bdd1f68e39a53ce96d33131c190f0822bf1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\tps-iv-injection-1gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18983/tps-iv-injection-1gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:53.871Z",
+    "lastUpdatedAt": "2026-10-28T08:05:53.871Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:53.871Z"
+  }
+}

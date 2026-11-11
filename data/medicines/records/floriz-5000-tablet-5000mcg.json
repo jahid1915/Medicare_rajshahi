@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_floriz-5000-tablet-5000mcg_109e6e1b",
+  "slug": "floriz-5000-tablet-5000mcg",
+  "identity": {
+    "brandName": "Floriz 5000",
+    "genericName": "Biotin",
+    "activeIngredients": [
+      "Biotin"
+    ],
+    "strength": "5000mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5000meg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 371.98,
+    "listPrice": 413.31,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5000meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:44.202Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "be618a2ca66ac6de9f7433139401cf674c8095c7438ce070c55c1fbffd28366b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/detail.webp",
+        "checksumSha256": "40153818d3f6dd3a594b097122504a71f595d31afe9f14b7a76dd686968a1019"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/thumbnail.webp",
+        "checksumSha256": "ebc8849a12a477b41a608d1adce28f1365e0ab09117af3e0f45899b39757395b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "floriz-5000-tablet-5000mcg.png",
+        "checksumSha256": "109e6e1b1e5d432d300362a5028b288650215b6533b4c641cc52806dac6d2cba",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\floriz-5000-tablet-5000mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27984/floriz-5000-tablet-5000mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:44.202Z",
+    "lastUpdatedAt": "2026-10-28T07:55:44.202Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:44.202Z"
+  }
+}

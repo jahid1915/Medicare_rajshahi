@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xcel-500-tablet-500mg_1ce10cf1",
+  "slug": "xcel-500-tablet-500mg",
+  "identity": {
+    "brandName": "Xcel 500",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 510.8,
+    "listPrice": 567.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:43.623Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "24af443bacd1df3eeb4f2aa49f2f356c2dba63acfeaa29f41b3916d93adf7993",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/detail.webp",
+        "checksumSha256": "41d2dab9d3ce61fd04a5758a7207cccfb8e88d7fb82e15a5cec5e4b9eeb03bfa"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/thumbnail.webp",
+        "checksumSha256": "bde666b309771f285036ee5c1bde48e79172da2a1d0379d62cdc33b5209a9aef"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xcel-500-tablet-500mg.png",
+        "checksumSha256": "1ce10cf18d5f32271aa7c3431726231fbba4521cc804bdd49a9869ee32797498",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\xcel-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20344/xcel-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:43.623Z",
+    "lastUpdatedAt": "2026-10-28T08:01:43.623Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:43.623Z"
+  }
+}

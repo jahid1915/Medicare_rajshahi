@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_rivotril-1-tablet-1mg_d8bf1d9b",
+  "slug": "rivotril-1-tablet-1mg",
+  "identity": {
+    "brandName": "Rivotril 1",
+    "genericName": "Clonazepam",
+    "activeIngredients": [
+      "Clonazepam"
+    ],
+    "strength": "1mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(1mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(1mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:52.153Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "d6d4c69ba25716e399e1a6fc512d0ede818e18a23607910eeefb7fa885a77221",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/detail.webp",
+        "checksumSha256": "026d80be8a0fab14b071b5713f933b12e929615a5e995f682abc5255bacd867c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/thumbnail.webp",
+        "checksumSha256": "c4ddd1ab217643568c9e43e6c2970074737790c303d37e289176b4d2aaa57ac2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "rivotril-1-tablet-1mg.png",
+        "checksumSha256": "d8bf1d9b8643e414bcedefd21ec4eb243136d8c46e5fa54042aeff8b7a488acd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\rivotril-1-tablet-1mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/33039/rivotril-1-tablet-1mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:52.153Z",
+    "lastUpdatedAt": "2026-10-28T07:59:52.153Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:52.153Z"
+  }
+}

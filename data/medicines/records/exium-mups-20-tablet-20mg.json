@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_exium-mups-20-tablet-20mg_cb509eb2",
+  "slug": "exium-mups-20-tablet-20mg",
+  "identity": {
+    "brandName": "Exium Mups 20",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 99.5,
+    "listPrice": 110.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:01.368Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "8a997316115c8987cd940dd7fd973a7e529002287c54949151cb044bfad3c5d5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/detail.webp",
+        "checksumSha256": "31c2fbe0a4b014ffe1257908c003464934d3930c922f00aa6e44a2be539b031d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/thumbnail.webp",
+        "checksumSha256": "626ccf9755bf9e1a4f570c6cde792200f033cd154c5a2bcf26710660106585b0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "exium-mups-20-tablet-20mg.png",
+        "checksumSha256": "cb509eb238ab90bed11dcb6fa94fcb34b3a0857c016f88fd59383c338c951fa5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\exium-mups-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7152/exium-mups-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:01.368Z",
+    "lastUpdatedAt": "2026-10-28T07:59:01.368Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:01.368Z"
+  }
+}

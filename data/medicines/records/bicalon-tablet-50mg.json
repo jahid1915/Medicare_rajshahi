@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bicalon-tablet-50mg_bf6552f5",
+  "slug": "bicalon-tablet-50mg",
+  "identity": {
+    "brandName": "Bicalon",
+    "genericName": "Bicalutamide",
+    "activeIngredients": [
+      "Bicalutamide"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:18.795Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "9324b8e9e13022b22aade072cff62f018d774058590b12d6670df5a8f2477481",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/detail.webp",
+        "checksumSha256": "f04af8c763733bd9330d63e77668f138d7b2ea4793ae94d3c9102838e00095b7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/thumbnail.webp",
+        "checksumSha256": "091d85024bd110c306cd6ea6dbb52ff0b30a07f2a7dc8111848cfbc7647c7d0c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bicalon-tablet-50mg.png",
+        "checksumSha256": "bf6552f5fdcf3d018b5f292a03657e579c1346068d01549162a2cc65d6b82d1c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\bicalon-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2567/bicalon-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:18.795Z",
+    "lastUpdatedAt": "2026-10-28T07:58:18.795Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:18.795Z"
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "name": "Musculoskeletal Systems",
+  "slug": "musculoskeletal-systems",
+  "folder": "07_musculoskeletal_systems",
+  "processedCount": 32,
+  "insertedCount": 32,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "beklo-10-tablet-10mg",
+      "brandName": "Beklo 10",
+      "genericName": "Baclofen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "esonix-20-tablet-20mg",
+      "brandName": "Esonix 20",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 88.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "esoprol-20-capsule-capsule-20mg",
+      "brandName": "Esoprol 20 Capsule",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "esoral-mups-20-tablet-20mg",
+      "brandName": "Esoral Mups 20",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "esoral-tablet-20mg",
+      "brandName": "Esoral",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 575.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "exium-20-capsule-capsule-20mg",
+      "brandName": "Exium 20 Capsule",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "exium-mups-20-tablet-20mg",
+      "brandName": "Exium Mups 20",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 99.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "febus-40-tablet-40mg",
+      "brandName": "Febus 40",
+      "genericName": "Febuxostat",
+      "price": 5135.7,
+      "imageVerified": true
+    },
+    {
+      "slug": "febustat-40-tablet-40mg",
+      "brandName": "Febustat 40",
+      "genericName": "Febuxostat",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flamex-400-tablet-400mg",
+      "brandName": "Flamex 400",
+      "genericName": "Ibuprofen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flexi-100-tablet-100mg",
+      "brandName": "Flexi 100",
+      "genericName": "Aceclofenac",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flexibac-10-tablet-10mg",
+      "brandName": "Flexibac 10",
+      "genericName": "Baclofen",
+      "price": 5148.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "hpr-ds-500-tablet-500mg",
+      "brandName": "HPR DS 500",
+      "genericName": "Mefenamic Acid",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "imax-20-capsule-capsule-20mg",
+      "brandName": "Imax 20 Capsule",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "indomet-25-capsule-capsule-25mg",
+      "brandName": "Indomet 25 Capsule",
+      "genericName": "Indomethacin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "maxpro-20-tablet-20mg",
+      "brandName": "Maxpro 20",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 88.62,
+      "imageVerified": true
+    },
+    {
+      "slug": "maxpro-40-capsule-capsule-40mg",
+      "brandName": "Maxpro 40 Capsule",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "maxpro-40-tablet-tablet-40mg",
+      "brandName": "Maxpro 40 Tablet",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "maxpro-mups-20-tablet-20mg",
+      "brandName": "Maxpro Mups 20",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 127.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "myolax-50-tablet-50mg",
+      "brandName": "Myolax 50",
+      "genericName": "Tolperisone Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nabumet-500-tablet-500mg",
+      "brandName": "Nabumet 500",
+      "genericName": "Nabumetone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "naprosyn-500-tablet-500mg",
+      "brandName": "Naprosyn 500",
+      "genericName": "Naproxen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nexum-20-capsule-capsule-20mg",
+      "brandName": "Nexum 20 Capsule",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 563.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "opton-20-tablet-tablet-20mg",
+      "brandName": "Opton 20 Tablet",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "progut-20-capsule-capsule-20mg",
+      "brandName": "Progut 20 Capsule",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "raditil-tablet-20mg",
+      "brandName": "Raditil",
+      "genericName": "Tenoxicam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "relentus-tablet-2mg",
+      "brandName": "Relentus",
+      "genericName": "Tizanidine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "remmo-20-tablet-20mg",
+      "brandName": "Remmo 20",
+      "genericName": "Esomeprazole Magnesium Trihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rolac-10-tablet-10mg",
+      "brandName": "Rolac 10",
+      "genericName": "Ketorolac Tromethamine",
+      "price": 5151.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "sergel-20-tablet-20mg",
+      "brandName": "Sergel 20",
+      "genericName": "Esomeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "voligel-max-50gm-topicalointment-topicalointment-50gm",
+      "brandName": "Voligel Max 50gm Topical/Ointment",
+      "genericName": "Diclofenac Sodium",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "volinac-gel-topicalointment-topicalointment-50gm",
+      "brandName": "Volinac Gel Topical/Ointment",
+      "genericName": "Diclofenac Disthylamine + Methyl Saicylate + Menthol + Linse",
+      "price": 58.5,
+      "imageVerified": true
+    }
+  ]
+}

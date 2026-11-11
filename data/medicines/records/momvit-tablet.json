@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_momvit-tablet_d960b493",
+  "slug": "momvit-tablet",
+  "identity": {
+    "brandName": "Momvit",
+    "genericName": "Multivitamin & Multimineral prep for Nursing mother",
+    "activeIngredients": [
+      "Multivitamin & Multimineral prep for Nursing mother"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:11.268Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "b5f6abe00d4922edc6552f7870dda9cf9b9bdff81dc2d85e889bd3b4447266d6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/detail.webp",
+        "checksumSha256": "dff2d7c9db14e3656ddb1963e30630b455769e82b2b0f104829b8ec2abbe7cb9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/thumbnail.webp",
+        "checksumSha256": "76c0205cd7a6aa5623127312c1ba3030016427eab943f568e6b2dd101ad6338e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "momvit-tablet.png",
+        "checksumSha256": "d960b493549e3aebc71f448b9aade54b367fc3c10547d417d1e0c16cd27ed734",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\momvit-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11997/momvit-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:11.268Z",
+    "lastUpdatedAt": "2026-10-28T08:02:11.268Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:11.268Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml_4ca710e1",
+  "slug": "sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml",
+  "identity": {
+    "brandName": "SinaFresh Liquigel Solution Topical/Ointment",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "10mg/ml",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": "110ml drop",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "110ml drop",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:26.094Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "9ec6dd1d1fd1352acbdafaa4e51175d7d6debbdd1bbdee5305b4857c10e72abd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/detail.webp",
+        "checksumSha256": "921e36e92d63994b57cf2db5028118ccf3512ab2f383a02353b1a66b432d3e95"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/thumbnail.webp",
+        "checksumSha256": "705463d556bb32105b4a03013b99680caad664972f55d7c04160e90672a7a339"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sinafresh-liquigel-ophthalmic-solution-10mg-ml.png",
+        "checksumSha256": "4ca710e1b24de152e007d2b35eb3733c090a751c1d6ecd31289d505d980b6bfd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\sinafresh-liquigel-ophthalmic-solution-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17548/sinafresh-liquigel-ophthalmic-solution-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:26.094Z",
+    "lastUpdatedAt": "2026-10-28T07:57:26.094Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:26.094Z"
+  }
+}

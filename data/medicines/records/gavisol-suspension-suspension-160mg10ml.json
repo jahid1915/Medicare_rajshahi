@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_gavisol-suspension-suspension-160mg10ml_89b809f5",
+  "slug": "gavisol-suspension-suspension-160mg10ml",
+  "identity": {
+    "brandName": "Gavisol Suspension",
+    "genericName": "Sodium Alginate + Sodium Bicarbonate + Calcium Carbonate",
+    "activeIngredients": [
+      "Sodium Alginate",
+      "Sodium Bicarbonate",
+      "Calcium Carbonate"
+    ],
+    "strength": "160mg/10ml",
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": "‘Suspension-(500mg+267mg +160mg/10mi)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "‘Suspension-(500mg+267mg +160mg/10mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:52.183Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "70734ceb413bdf0b693b82622105eca05fb66019eccb35ec20dec177751f9784",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/detail.webp",
+        "checksumSha256": "0c2010ad37782469fe59a546c4f5966a4bc7acd518206d54eb17cd253a75b469"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/thumbnail.webp",
+        "checksumSha256": "3df71195e24e7661589a587b90fefc33a64a28dc2dbb61b66183f8f2b43bd5f1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "gavisol-suspension-500mg-267mg-160mg-10ml.png",
+        "checksumSha256": "89b809f5b3af79ad4333c0186ae15cc5036198d30b28d7d23efe42e4f6176346",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\gavisol-suspension-500mg-267mg-160mg-10ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28535/gavisol-suspension-500mg-267mg-160mg-10ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:52.183Z",
+    "lastUpdatedAt": "2026-10-28T08:02:52.183Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:52.183Z"
+  }
+}

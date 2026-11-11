@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monera-100ml-other-other-100ml_d4ab3235",
+  "slug": "monera-100ml-other-other-100ml",
+  "identity": {
+    "brandName": "Monera 100ml Other",
+    "genericName": "Bacopa extract [Natural memory enhancer]",
+    "activeIngredients": [
+      "Bacopa extract [Natural memory enhancer]"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:52.817Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "87b479d5ef1c058f06d8ffcba24c84c96c15f3bce24e6520a8a84b9908713cb0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/detail.webp",
+        "checksumSha256": "9010bc8d83a786ac1348a009c8e08d597b99dbf9986244136808bc7675007400"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/thumbnail.webp",
+        "checksumSha256": "7f09145748992cc56d13dadedb94f9e5d00bdd90fb87c381bb64f0375fa3c1e1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monera-100ml.png",
+        "checksumSha256": "d4ab3235e55d4e35b96e4d0f0cf777b1593a90e79021c7f9fe32fa5cc7dc2eea",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\monera-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/29145/monera-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:52.817Z",
+    "lastUpdatedAt": "2026-10-28T07:55:52.817Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:52.817Z"
+  }
+}

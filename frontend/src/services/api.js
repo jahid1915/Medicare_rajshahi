@@ -24,13 +24,15 @@ export const BASE_URL = getApiBaseUrl();
 const cacheStore = new Map();
 const inFlightRequests = new Map();
 
-// URLs eligible for client-side caching (e.g. metadata, specialties, static lists)
+// URLs eligible for client-side caching (e.g. metadata, specialties, public directory info)
 const CACHEABLE_PATTERNS = [
-  /\/meta\//,
+  /\/public\/homepage/,
+  /\/meta/,
   /\/specialties/,
   /\/categories/,
   /\/hospitals(\?|$)/,
-  /\/doctors\/meta\//
+  /\/pharmacies(\?|$)/,
+  /\/doctors\/meta/
 ];
 
 function isCacheable(method, path) {
@@ -55,7 +57,9 @@ async function request(method, path, body = null, requireAuth = false, customTtl
   }
 
   const fetchPromise = (async () => {
-    const headers = {};
+    const headers = {
+      "X-Requested-With": "XMLHttpRequest"
+    };
     if (!(body instanceof FormData)) {
       headers["Content-Type"] = "application/json";
     }
@@ -65,11 +69,13 @@ async function request(method, path, body = null, requireAuth = false, customTtl
       headers["Authorization"] = `Bearer ${token}`;
     }
 
+    const isAiRoute = path.startsWith("/ai");
+    const timeoutDuration = isAiRoute ? 40000 : 15000;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000); // 12s safety timeout
+    const timeoutId = setTimeout(() => controller.abort(), timeoutDuration);
 
     try {
-      const options = { method, headers, signal: controller.signal };
+      const options = { method, headers, credentials: "include", signal: controller.signal };
       if (body) {
         options.body = (body instanceof FormData) ? body : JSON.stringify(body);
       }
@@ -154,8 +160,30 @@ export const hospitalsAPI = {
     request("PATCH", `/hospitals/${hospitalId}/resources/${resourceId}`, body, true)
 };
 
+// Diagnostics API
+export const diagnosticsAPI = {
+  getAll: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request("GET", `/diagnostics${qs ? "?" + qs : ""}`);
+  },
+  getById: (id) => request("GET", `/diagnostics/${id}`),
+  getTestsCatalog: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request("GET", `/diagnostics/tests/catalog${qs ? "?" + qs : ""}`);
+  },
+  getCategories: () => request("GET", "/diagnostics/categories")
+};
+
+// Public Aggregated API
+export const publicAPI = {
+  getHomepage: () => request("GET", "/public/homepage", null, false, 120000)
+};
+
 // Doctors API
 export const doctorsAPI = {
+  getMeta: () => request("GET", "/doctors/meta", null, false, 300000),
+  getMetaStats: () => request("GET", "/doctors/meta/stats", null, false, 300000),
+  getSpecialties: () => request("GET", "/doctors/meta/specialties", null, false, 300000),
   getAll: (params = {}) => {
     const qs = new URLSearchParams(params).toString();
     return request("GET", `/doctors${qs ? "?" + qs : ""}`);
@@ -203,6 +231,7 @@ export const paymentsAPI = {
 
 // Pharmacies API
 export const pharmaciesAPI = {
+  getAreas:       () => request("GET", "/pharmacies/areas"),
   getAll: (params = {}) => {
     const qs = new URLSearchParams(params).toString();
     return request("GET", `/pharmacies${qs ? "?" + qs : ""}`);
@@ -239,9 +268,12 @@ export const medicinesAPI = {
     const qs = new URLSearchParams(params).toString();
     return request("GET", `/medicines${qs ? "?" + qs : ""}`);
   },
-  getById:        (id) => request("GET", `/medicines/${id}`),
-  getCategories:  () => request("GET", "/medicines/meta/categories"),
-  create:         (body) => request("POST", "/medicines", body, true)
+  getById:                 (id) => request("GET", `/medicines/${id}`),
+  getCategories:           () => request("GET", "/medicines/meta/categories"),
+  create:                  (body) => request("POST", "/medicines", body, true),
+  uploadPrescription:      (formData) => request("POST", "/medicines/prescription/upload-scan", formData),
+  rematchPrescription:     (medicines) => request("POST", "/medicines/prescription/rematch", { medicines }),
+  getClinicalAlternatives: (id) => request("GET", `/medicines/${id}/clinical-alternatives`)
 };
 
 // Pharmacy Orders API
@@ -268,7 +300,8 @@ export const prescriptionsAPI = {
     const qs = new URLSearchParams(params).toString();
     return request("GET", `/prescriptions/my-prescriptions${qs ? "?" + qs : ""}`, null, true);
   },
-  getById:        (id) => request("GET", `/prescriptions/${id}`, null, true)
+  getById:        (id) => request("GET", `/prescriptions/${id}`, null, true),
+  getPdfUrl:      (id) => `${BASE_URL}/prescriptions/${id}/pdf`
 };
 
 // Notifications API
@@ -283,6 +316,19 @@ export const notificationsAPI = {
 
 // AI Healthcare & Navigation API
 export const aiAPI = {
-  chat: (message, language = 'en') => request("POST", "/ai/chat", { message, language })
+  chat: (payload) => {
+    const body = typeof payload === "string" ? { message: payload } : payload;
+    return request("POST", "/ai/chat", body);
+  },
+  analyzeMedicineImage: (formDataOrBody) => {
+    return request("POST", "/ai/analyze-medicine-image", formDataOrBody);
+  },
+  getClinicalSummary: (appointmentId) => {
+    return request("GET", `/ai/clinical-summary/${appointmentId}`, null, true);
+  },
+  suggestPrescription: (diagnosis, symptoms) => {
+    return request("POST", "/ai/suggest-prescription", { diagnosis, symptoms }, true);
+  }
 };
+
 

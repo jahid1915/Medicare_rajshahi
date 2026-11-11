@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_esoral-mups-20-tablet-20mg_a0993ddc",
+  "slug": "esoral-mups-20-tablet-20mg",
+  "identity": {
+    "brandName": "Esoral Mups 20",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:58.340Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/original.webp",
+      "width": 480,
+      "height": 320,
+      "mimeType": "image/webp",
+      "checksumSha256": "620a2d9830038c30a59c6ba018809a8a4fc8d2e61884f01dd6c62160e9809925",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/detail.webp",
+        "checksumSha256": "d31af41ce6bd70738028ba5ccc655d0a94df931acc16e1a5de3434135333f771"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/thumbnail.webp",
+        "checksumSha256": "987075b86024587bd86b729b9a9bca0dcbd8756971b60d560b6b59608b91e813"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "esoral-mups-20-tablet-20mg.png",
+        "checksumSha256": "a0993ddc17fa4597d88806286d0b8c869f9729c20d97268f98a0707dff587a07",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\esoral-mups-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6893/esoral-mups-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:58.340Z",
+    "lastUpdatedAt": "2026-10-28T07:58:58.340Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:58.340Z"
+  }
+}

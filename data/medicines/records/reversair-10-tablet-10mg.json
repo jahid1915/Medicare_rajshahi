@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_reversair-10-tablet-10mg_d983b6c9",
+  "slug": "reversair-10-tablet-10mg",
+  "identity": {
+    "brandName": "Reversair 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet- (10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 220.5,
+    "listPrice": 245,
+    "discountPercent": 10,
+    "priceUnit": "Tablet- (10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:07.229Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "c54e3c8ea1ae0c45ed5cb52b0756620ed5f8ca15f45cf272596dcfcd9ec56005",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/detail.webp",
+        "checksumSha256": "852379070b51dd975cb97c621b96549086a923c97f4ef4367f094e7f79f5439f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/thumbnail.webp",
+        "checksumSha256": "a4e6cb140660c13a30feb5190abe51fa539d7df9c55faa738f3927c1c6cd80c9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/reversair-10-tablet-10mg/c54e3c8ea1ae/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "reversair-10-tablet-10mg.png",
+        "checksumSha256": "d983b6c9867c79220e76bc19b8ebd8308c9b01a911bc8327fe7644df05170e74",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\reversair-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16373/reversair-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:07.229Z",
+    "lastUpdatedAt": "2026-10-28T08:04:07.229Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:07.229Z"
+  }
+}

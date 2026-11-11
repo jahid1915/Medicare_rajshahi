@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_salflu-250-rotacap-capsule-capsule-250mcg_81b2d583",
+  "slug": "salflu-250-rotacap-capsule-capsule-250mcg",
+  "identity": {
+    "brandName": "Salflu 250 Rotacap Capsule",
+    "genericName": "Salmeterol + Fluticasone",
+    "activeIngredients": [
+      "Salmeterol",
+      "Fluticasone"
+    ],
+    "strength": "250mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(50meg+250meg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(50meg+250meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:07.956Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "605c8cfa17b0201d55520bec81040606328e0568309e55f6d4784338f73e0a15",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/detail.webp",
+        "checksumSha256": "a92c9421c59ea659395a27022625574b39baab1330319c53a34a4ed1defa934d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/thumbnail.webp",
+        "checksumSha256": "0280c3ad1be4d23b83e9ef3902e9a62ed89e30077d4fbe8d101c28141dc6fd62"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "salflu-250-rotacap-capsule-50mcg-250mcg.png",
+        "checksumSha256": "81b2d583af23788a7e902e5d8a3303c77877befa7cf4011a166d4a689c1e87e6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\salflu-250-rotacap-capsule-50mcg-250mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16948/salflu-250-rotacap-capsule-50mcg-250mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:07.956Z",
+    "lastUpdatedAt": "2026-10-28T08:04:07.956Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:07.956Z"
+  }
+}

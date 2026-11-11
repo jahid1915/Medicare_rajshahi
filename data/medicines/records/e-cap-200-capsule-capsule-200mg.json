@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_e-cap-200-capsule-capsule-200mg_98d13f88",
+  "slug": "e-cap-200-capsule-capsule-200mg",
+  "identity": {
+    "brandName": "E-Cap 200 Capsule",
+    "genericName": "Vitamin E (Alpha-tocopherol)",
+    "activeIngredients": [
+      "Vitamin E (Alpha-tocopherol)"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(200mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 567.5,
+    "listPrice": 630.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:01.676Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "7c3ce9f011ef70c69a4ad46bb51fcc6f71943fd8c270a65aa0be53241be90c83",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/detail.webp",
+        "checksumSha256": "ccb53c3dc64dc4214840abd0b7c1157e90f67273a0aca61780f6929a62c02c53"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/thumbnail.webp",
+        "checksumSha256": "251b89eede11f98254935084812f80710f3be079cc685a4690a8743027fa1f21"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "e-cap-200-capsule-200mg.png",
+        "checksumSha256": "98d13f88ca8f37eec2596aab41de9a5f82ead3646e4147afe4eec0dd3d56e797",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\e-cap-200-capsule-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6122/e-cap-200-capsule-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:01.677Z",
+    "lastUpdatedAt": "2026-10-28T08:02:01.677Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:01.677Z"
+  }
+}

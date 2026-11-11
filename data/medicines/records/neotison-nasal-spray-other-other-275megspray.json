@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_neotison-nasal-spray-other-other-275megspray_0bf1421b",
+  "slug": "neotison-nasal-spray-other-other-275megspray",
+  "identity": {
+    "brandName": "Neotison Nasal Spray Other",
+    "genericName": "Fluticasone Furoate Nasal prep",
+    "activeIngredients": [
+      "Fluticasone Furoate Nasal prep"
+    ],
+    "strength": "27.5meg/Spray",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5247.5,
+    "listPrice": 5830.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:57.595Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "88af2d38ff410a8a2cffca9dc8da68e31fe380fd85643d039b698efbb5b01dd5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/detail.webp",
+        "checksumSha256": "f8d84dab6bb667d05732d2a0718200d569aa63f7f1e1988fa3cb9635b127e1cf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/thumbnail.webp",
+        "checksumSha256": "21d1a6e820c58d2c397e0370495ced97ae2c08cfabad55fd4422b9c90f81d231"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "neotison-nasal-spray-nasal-spray-27-5mcg-spray.png",
+        "checksumSha256": "0bf1421bccf8fb60748657a64a3106897951e1ec43df30b991f1e937b9a6dbc8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\neotison-nasal-spray-nasal-spray-27-5mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12780/neotison-nasal-spray-nasal-spray-27-5mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:57.595Z",
+    "lastUpdatedAt": "2026-10-28T07:57:57.595Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:57.595Z"
+  }
+}

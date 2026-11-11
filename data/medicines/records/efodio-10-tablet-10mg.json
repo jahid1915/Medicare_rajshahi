@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_efodio-10-tablet-10mg_3bf987bd",
+  "slug": "efodio-10-tablet-10mg",
+  "identity": {
+    "brandName": "Efodio 10",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 540.5,
+    "listPrice": 600.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:41.505Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "d48e297613736b9735904a23ad5bbc691426b4aa92e9c8e6dafd33dab7236a3a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/detail.webp",
+        "checksumSha256": "299df21265109091da9ae498effb27a86b4f60c0f8891df265015cd73d2cc538"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/thumbnail.webp",
+        "checksumSha256": "371f969a23da9332d7a4240838cf30899f07d0972bbd135fcdfe7287c0508d8c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "efodio-10-tablet-10mg.png",
+        "checksumSha256": "3bf987bd736d0367a2477872d1fbfbcec8d30918e0435c5affbb9e2d526e7b67",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\efodio-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6314/efodio-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:41.505Z",
+    "lastUpdatedAt": "2026-10-28T08:02:41.505Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:41.505Z"
+  }
+}

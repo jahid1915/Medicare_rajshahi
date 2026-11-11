@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_montair-10-tablet-10mg_d2e8f6af",
+  "slug": "montair-10-tablet-10mg",
+  "identity": {
+    "brandName": "Montair 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(10mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5158.3,
+    "listPrice": 5731.44,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:57.863Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "b6bbf83a082841f8102739f797053ffd091ca0e2eb2ecfaac890eaec5a71abaa",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/detail.webp",
+        "checksumSha256": "fbc24c55b60d5d290a9aa0a3634cbdd5c2bf9229e879e5b9b559cd8c47fad91b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/thumbnail.webp",
+        "checksumSha256": "83f88d296dc7e71d46b1e5a782616d9afeb67e82b165c309e8bdde7c821688bf"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "montair-10-tablet-10mg.png",
+        "checksumSha256": "d2e8f6af81dece337b169db524e8718b6fc51a5fff77e32ef82975734ae721c3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\montair-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25963/montair-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:57.863Z",
+    "lastUpdatedAt": "2026-10-28T08:03:57.863Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:57.863Z"
+  }
+}

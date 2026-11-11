@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_insperm-tablet_0a80f648",
+  "slug": "insperm-tablet",
+  "identity": {
+    "brandName": "Insperm",
+    "genericName": "Espand",
+    "activeIngredients": [
+      "Espand"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip) o",
+    "manufacturer": "2) Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip) o",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:48.842Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/insperm-tablet/47d273df6dba/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/insperm-tablet/47d273df6dba/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "47d273df6dba25da06579ae8a9793eed72fa6df2dc27bae1808dcaa79be2fe4f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/insperm-tablet/47d273df6dba/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/insperm-tablet/47d273df6dba/detail.webp",
+        "checksumSha256": "d8a8480d16f1e866132d2cc1f35d26d9a93e85475f8b777a6d5b4ff2d99b0f55"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/insperm-tablet/47d273df6dba/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/insperm-tablet/47d273df6dba/thumbnail.webp",
+        "checksumSha256": "daf1d0893228081a3eadb31bc6ef4f8761b5dba3bfb680094cee47165f8f8301"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/insperm-tablet/47d273df6dba/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/insperm-tablet/47d273df6dba/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "insperm-tablet.png",
+        "checksumSha256": "0a80f64858c8adc9382646406ecf619af9e3b883c3f02cf7e5606fa210a36c00",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\insperm-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31223/insperm-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:48.842Z",
+    "lastUpdatedAt": "2026-10-28T07:55:48.842Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:48.842Z"
+  }
+}

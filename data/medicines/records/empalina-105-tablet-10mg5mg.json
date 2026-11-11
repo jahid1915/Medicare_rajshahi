@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_empalina-105-tablet-10mg5mg_b620673c",
+  "slug": "empalina-105-tablet-10mg5mg",
+  "identity": {
+    "brandName": "Empalina 10/5",
+    "genericName": "Empaglifiozin+Linagliptin",
+    "activeIngredients": [
+      "Empaglifiozin",
+      "Linagliptin"
+    ],
+    "strength": "10mg/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg +5mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg +5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:15.198Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/original.webp",
+      "width": 480,
+      "height": 327,
+      "mimeType": "image/webp",
+      "checksumSha256": "6f30b267be6b73084d85fbffea2ca856a93be87d145767b91e53f0e7c41f8e0c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/detail.webp",
+        "checksumSha256": "b3ae9954c1ced66ce0af199b7c03ed73412164923eed08a46b7bc15823d7e4d9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/thumbnail.webp",
+        "checksumSha256": "adf9b7e149a81052764c6bed60f6ac22612d65bde17534f8cf28740df088cd3a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/empalina-105-tablet-10mg5mg/6f30b267be6b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "empalina-10-5-tablet-10mg-5mg.png",
+        "checksumSha256": "b620673cb57983ae646daa1a8847c729f08fffa53b25f37f26dd9163658c13eb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\empalina-10-5-tablet-10mg-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1857/empalina-10-5-tablet-10mg-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:15.198Z",
+    "lastUpdatedAt": "2026-10-28T08:00:15.198Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:15.198Z"
+  }
+}

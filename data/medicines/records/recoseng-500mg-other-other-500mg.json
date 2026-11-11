@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_recoseng-500mg-other-other-500mg_6eb95d9d",
+  "slug": "recoseng-500mg-other-other-500mg",
+  "identity": {
+    "brandName": "Recoseng 500mg Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "500mg",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "60 Capsules (1Box) a",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5381.78,
+    "listPrice": 5979.76,
+    "discountPercent": 10,
+    "priceUnit": "60 Capsules (1Box) a",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:00.356Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "e445df9427db042c5e94d8ef1c9d836cfec3bede4fd2208e5f8d90f0845b941c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/detail.webp",
+        "checksumSha256": "98985923e49c26bbb1edf328b12a8032e126a845a7a76e43ed04e19d51a340bc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/thumbnail.webp",
+        "checksumSha256": "0f21954da70a7aaf1d44b046c167d33340a040687c2bcf2766ea4b4311a05c81"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "recoseng-500mg.png",
+        "checksumSha256": "6eb95d9d3f89a65de132e8169eb5e6d84587fa2b8b9aca902f0cfb658716cfd2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\recoseng-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30086/recoseng-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:00.356Z",
+    "lastUpdatedAt": "2026-10-28T07:56:00.356Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:00.356Z"
+  }
+}

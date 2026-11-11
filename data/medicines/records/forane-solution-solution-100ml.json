@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_forane-solution-solution-100ml_8b805a60",
+  "slug": "forane-solution-solution-100ml",
+  "identity": {
+    "brandName": "Forane Solution",
+    "genericName": "Isoflurane",
+    "activeIngredients": [
+      "Isoflurane"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 3332.39,
+    "listPrice": 3702.66,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:34.339Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "af607e61a3ee356049359058cada3c683391158594b6021cedd8ed94291dafc5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/detail.webp",
+        "checksumSha256": "870ad823b43f64b936e2fe2bfe9140af6b90f57f330bbc2c3be78ed16d181d07"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/thumbnail.webp",
+        "checksumSha256": "08b9b0114bc9ab290dde8caf70470d11fd59d8cd368c964b2fee89ea2b3b4d08"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "forane-solution-100ml.png",
+        "checksumSha256": "8b805a60b1c0bd2dee56b2ff3fc6f01dea47d8574fddaa0d22bfd432361a235e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\forane-solution-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22779/forane-solution-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:34.339Z",
+    "lastUpdatedAt": "2026-10-28T08:05:34.339Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:34.339Z"
+  }
+}

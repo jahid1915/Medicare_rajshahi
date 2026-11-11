@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dialiptin-m-500-tablet-500mg50mg_e966d7af",
+  "slug": "dialiptin-m-500-tablet-500mg50mg",
+  "identity": {
+    "brandName": "Dialiptin-M 500",
+    "genericName": "Metformin Hydrochloride + Vildagliptin",
+    "activeIngredients": [
+      "Metformin Hydrochloride",
+      "Vildagliptin"
+    ],
+    "strength": "500mg/50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg+50mg)",
+    "manufacturer": "S) Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5113.4,
+    "listPrice": 5681.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg+50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:10.465Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "3e49735422273bcc329bd23059ad90e6ce35dc1d07f8f6d9f6290b4630641951",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/detail.webp",
+        "checksumSha256": "d366286986d0b295a2c2628e64c10330e79de9b07814a5cb408c8f445fae9078"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/thumbnail.webp",
+        "checksumSha256": "29e9c07e3fb79cde22f8eb0809c322f296a13976842481d2eaa9f3550208e13f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dialiptin-m-500-tablet-500mg-50mg.png",
+        "checksumSha256": "e966d7afdd0bef35d57de0d5c57f735e38c8b9e0efec26a43fe2ff995f9bf161",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\dialiptin-m-500-tablet-500mg-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5456/dialiptin-m-500-tablet-500mg-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:10.465Z",
+    "lastUpdatedAt": "2026-10-28T08:00:10.465Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:10.465Z"
+  }
+}

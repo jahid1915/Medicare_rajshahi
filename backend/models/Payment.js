@@ -2,6 +2,10 @@ const mongoose = require("mongoose");
 
 const paymentSchema = new mongoose.Schema({
   payment_number: { type: String, unique: true },
+  fee_snapshot: { type: mongoose.Schema.Types.Mixed, immutable: true, default: null },
+  provider_id: { type: mongoose.Schema.Types.ObjectId, default: null },
+  payment_environment: { type: String, enum: ['live', 'sandbox', 'unknown'], default: 'unknown', immutable: true },
+  verified_at: { type: Date, default: null },
 
   // Associated entities
   order_id:       { type: mongoose.Schema.Types.ObjectId, ref: "Order", default: null },
@@ -90,6 +94,11 @@ const paymentSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // Auto-generate payment number and sync camelCase / snake_case references
+paymentSchema.pre('validate', async function() {
+  if (this.isNew && !this.fee_snapshot) {
+    this.fee_snapshot = await require('../services/financeService').snapshot(this.amount, this.service_type);
+  }
+});
 paymentSchema.pre("save", function(next) {
   if (!this.payment_number) {
     const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");

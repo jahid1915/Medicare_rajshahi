@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_imax-20-capsule-capsule-20mg_a4a70743",
+  "slug": "imax-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Imax 20 Capsule",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20mg)",
+    "manufacturer": "Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:08.815Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "a9d7bc5a481b5703ecb6f0010a38cbe482de4b057c3e8db58803e33ef0cbf736",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/detail.webp",
+        "checksumSha256": "0f9d6e66ac3b12fa6c81dc6ac6860646b9c4c7ddd21627326a18b7278cf86ece"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/thumbnail.webp",
+        "checksumSha256": "84673e38b3aba098e79680dbe9d5b1a749c210209d1f9c8095d1ef637adcd9a2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "imax-20-capsule-20mg.png",
+        "checksumSha256": "a4a70743bb5cb81be055a3736982ebaae0957eb96ae4bb4a9911130376b7b11c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\imax-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22407/imax-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:08.815Z",
+    "lastUpdatedAt": "2026-10-28T07:59:08.815Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:08.815Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "c6114df71208efd277a043cbbf88e471550f4e99f35aef4f7d50c0413ce2cdb1",
+  "size": 3300,
+  "uploadedAt": "2026-10-28T07:58:27.351Z",
+  "medicineSlug": "finotab-10-tablet-10mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

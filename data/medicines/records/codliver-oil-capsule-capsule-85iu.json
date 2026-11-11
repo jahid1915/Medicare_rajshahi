@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_codliver-oil-capsule-capsule-85iu_89f6fbcc",
+  "slug": "codliver-oil-capsule-capsule-85iu",
+  "identity": {
+    "brandName": "CodLiver Oil Capsule",
+    "genericName": "Cod Liver Oil (Vitamin A + D)",
+    "activeIngredients": [
+      "Cod Liver Oil (Vitamin A",
+      "D)"
+    ],
+    "strength": "85iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(851U)",
+    "manufacturer": "S) Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(851U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:57.488Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "d243d9a4d9e51e389c6345238390e186ffcfb1d8a75af9cd32c24fbd77e228a3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/detail.webp",
+        "checksumSha256": "bd92e00ff047e488b14082acca7405e448eeb8f6287afb6e6f8d242373e21d58"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/thumbnail.webp",
+        "checksumSha256": "c8a2fc22d97cf8e9d33ca725e15ef32fd956cdbe1c3ae3c1ee6bef12b9359ee3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "codliver-oil-capsule-85iu.png",
+        "checksumSha256": "89f6fbcc6bbef5c05347bae31be0de7efb5b5e4e916b5f8f2d5e3929137b70bb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\codliver-oil-capsule-85iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4473/codliver-oil-capsule-85iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:57.488Z",
+    "lastUpdatedAt": "2026-10-28T08:01:57.488Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:57.488Z"
+  }
+}

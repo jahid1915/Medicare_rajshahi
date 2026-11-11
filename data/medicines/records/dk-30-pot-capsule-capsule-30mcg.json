@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dk-30-pot-capsule-capsule-30mcg_7af2b8fa",
+  "slug": "dk-30-pot-capsule-capsule-30mcg",
+  "identity": {
+    "brandName": "DK (30) Pot Capsule",
+    "genericName": "Vitamin D3 + Vitamin K1 + Vitamin K2",
+    "activeIngredients": [
+      "Vitamin D3",
+      "Vitamin K1",
+      "Vitamin K2"
+    ],
+    "strength": "30mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(4001U+60mcg+30meg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(4001U+60mcg+30meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:39.556Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "493d3fbe417b1c58be18cb25f65becdf15dc656017c3f2f94bf3eac2046f25ac",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/detail.webp",
+        "checksumSha256": "b5a6f37955dcfcfafc215dcc2f089e5731df5fd85d9e6d551093ce149208e045"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/thumbnail.webp",
+        "checksumSha256": "2193b6fae4fc883e2fa2adbebec2f41c940e980e6cf400d14cb072445bb18c57"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dk-30-pot-capsule-400iu-60mcg-30mcg.png",
+        "checksumSha256": "7af2b8fafdafacbbc5c276d6767cab65c777834adde87746d796dabd4d532542",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\dk-30-pot-capsule-400iu-60mcg-30mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/29903/dk-30-pot-capsule-400iu-60mcg-30mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:39.556Z",
+    "lastUpdatedAt": "2026-10-28T07:55:39.556Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:39.556Z"
+  }
+}

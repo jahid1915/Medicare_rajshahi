@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_renova-60ml-syrup-syrup-60ml_f58f6a7c",
+  "slug": "renova-60ml-syrup-syrup-60ml",
+  "identity": {
+    "brandName": "Renova 60ml Syrup",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "60ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Renova 60ml Syrup",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 531.5,
+    "listPrice": 590.56,
+    "discountPercent": 10,
+    "priceUnit": "Renova 60ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:38.293Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "f76dc59fd8413fd664d6b74e5a3d9c63dff42450ec3debf04962ed311e870851",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/detail.webp",
+        "checksumSha256": "9a8d673ecb67d8f1305a986d556e28b75226f4cc83a8b2aaec541ebef0c8e5d0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/thumbnail.webp",
+        "checksumSha256": "372ebd057632b39f85c4985594f7563be38f43f2bc525351bb99650f05fdac06"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "renova-60ml-syrup-120mg-5ml.png",
+        "checksumSha256": "f58f6a7c94635202ec1c2847b98cd0feb2cf806b29ca7fcfd431c60cea97e732",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\renova-60ml-syrup-120mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/38741/renova-60ml-syrup-120mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:38.293Z",
+    "lastUpdatedAt": "2026-10-28T08:01:38.293Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:38.293Z"
+  }
+}

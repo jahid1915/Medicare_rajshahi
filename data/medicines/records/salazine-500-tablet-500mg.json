@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_salazine-500-tablet-500mg_d928cc70",
+  "slug": "salazine-500-tablet-500mg",
+  "identity": {
+    "brandName": "Salazine 500",
+    "genericName": "Sulfasalazine",
+    "activeIngredients": [
+      "Sulfasalazine"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 547.07,
+    "listPrice": 607.86,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:05.385Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "f23130aac655c5313b40241a3e7b31beca821577289b3d5cd73d99e964b2a578",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/detail.webp",
+        "checksumSha256": "674fd2b5154cc7a99fa85d461cc13ec8d9e9013eb129e5d9d634d820cad417e1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/thumbnail.webp",
+        "checksumSha256": "34f366ec63021f62282bce550edd6700ce378cfe6679d0c7660c3b44b7b5f6d2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "salazine-500-tablet-500mg.png",
+        "checksumSha256": "d928cc705f5b2d00916a71f625f5402de8823651036fe9544f6df94437e2ac22",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\salazine-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16926/salazine-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:05.385Z",
+    "lastUpdatedAt": "2026-10-28T08:03:05.385Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:05.385Z"
+  }
+}

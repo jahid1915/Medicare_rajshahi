@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ace-500-tablet-500mg_cc6ad603",
+  "slug": "ace-500-tablet-500mg",
+  "identity": {
+    "brandName": "Ace 500",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 510.8,
+    "listPrice": 567.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:21.115Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "e9a75b85d406ba2d3c8f11bbc9934697d4330870bfc55e12f7161ae91e22f04c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/detail.webp",
+        "checksumSha256": "1c1c098657fe3e1c7a43d9fb64503fc791f09a052eb8acbc738d3555275277b4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/thumbnail.webp",
+        "checksumSha256": "014b78a3dbb76546671f7279c96916fc816d59a3cc703248eea6264f70483666"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-500-tablet-500mg/e9a75b85d406/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ace-500-tablet-500mg.png",
+        "checksumSha256": "cc6ad603937d1cfeb2d5be5f2694d81295eeb549f17404ec9fa6a217df51fab3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\ace-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27740/ace-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:21.115Z",
+    "lastUpdatedAt": "2026-10-28T08:01:21.115Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:21.115Z"
+  }
+}

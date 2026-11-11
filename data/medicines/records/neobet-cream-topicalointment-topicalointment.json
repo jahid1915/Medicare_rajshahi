@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_neobet-cream-topicalointment-topicalointment_ad679805",
+  "slug": "neobet-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Neobet Cream Topical/Ointment",
+    "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+    "activeIngredients": [
+      "Betamethasone 0.1%",
+      "Neomycin Sulphate 0.5% Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.5,
+    "listPrice": 35,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:56.652Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/original.webp",
+      "width": 480,
+      "height": 312,
+      "mimeType": "image/webp",
+      "checksumSha256": "3a69a8d543a9715ea9d89255160a298af71777aede29a6f19cca4e2e38731260",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/detail.webp",
+        "checksumSha256": "8aebfe58932005f9249566b82022bb47f4c6f4d025b5bd17c1799724e80a43d2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/thumbnail.webp",
+        "checksumSha256": "6a8c7c26a1dcd95f4ef0a4af9e7b170e2afc3a50a100c5879f42c025fe013be3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "neobet-cream-0-1-0-5.png",
+        "checksumSha256": "ad679805bb7c36b633cb164b58db1b435e60d62790c1a6aeaef554d65f48b6cc",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\neobet-cream-0-1-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/40275/neobet-cream-0-1-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:56.652Z",
+    "lastUpdatedAt": "2026-10-28T07:57:56.652Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:56.652Z"
+  }
+}

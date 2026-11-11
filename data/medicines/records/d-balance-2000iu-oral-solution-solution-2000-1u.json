@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-balance-2000iu-oral-solution-solution-2000-1u_8c9d4e7a",
+  "slug": "d-balance-2000iu-oral-solution-solution-2000-1u",
+  "identity": {
+    "brandName": "D-Balance 2000IU Oral Solution",
+    "genericName": "Cholecalciferol",
+    "activeIngredients": [
+      "Cholecalciferol"
+    ],
+    "strength": "2000 1U",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "1x 50mi Bottle -",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "1x 50mi Bottle -",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:04:27.439Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "2ab306002ac78bcb5d40ab79efb5a2d4ed15724ecb7b000abe08d170eea88efa",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/detail.webp",
+        "checksumSha256": "09a5b0da0a9d451049d6d6e12f4279662658f1eec361974b1660ededef38692a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/thumbnail.webp",
+        "checksumSha256": "adc837c49a75ce6948e3172fac2dbb996e7e0e04adcb182585b84258fe8d99b4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-balance-2000iu-oral-solution-oral-solution-2000-iu.png",
+        "checksumSha256": "8c9d4e7a384f5a493bb23158e962bb632969f018e5f8c522df97a1f6b96d4b37",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-balance-2000iu-oral-solution-oral-solution-2000-iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/64064/d-balance-2000iu-oral-solution-oral-solution-2000-iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:27.439Z",
+    "lastUpdatedAt": "2026-10-28T08:04:27.439Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:27.439Z"
+  }
+}

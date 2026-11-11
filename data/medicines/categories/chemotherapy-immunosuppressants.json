@@ -1,0 +1,325 @@
+{
+  "name": "Chemotherapy Immunosuppressants",
+  "slug": "chemotherapy-immunosuppressants",
+  "folder": "06_chemotherapy_immunosuppressants",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "anastrol-1-tablet-1mg",
+      "brandName": "Anastrol 1",
+      "genericName": "Anastrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "apemeg-160-tablet-160mg",
+      "brandName": "Apemeg 160",
+      "genericName": "Megestrol Acetate",
+      "price": 337.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "apetiz-suspension-suspension-200mg5ml",
+      "brandName": "Apetiz Suspension",
+      "genericName": "Megestrol Acetate",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "apetiz-tablet-160mg",
+      "brandName": "Apetiz",
+      "genericName": "Megestrol Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "apit-40-tablet-40mg",
+      "brandName": "Apit 40",
+      "genericName": "Megestrol Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bical-50-tablet-50mg",
+      "brandName": "Bical 50",
+      "genericName": "Bicalutamide",
+      "price": 770.79,
+      "imageVerified": true
+    },
+    {
+      "slug": "bicalon-tablet-50mg",
+      "brandName": "Bicalon",
+      "genericName": "Bicalutamide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "cabita-500-tablet-500mg",
+      "brandName": "Cabita 500",
+      "genericName": "Capecitabine",
+      "price": 696.71,
+      "imageVerified": true
+    },
+    {
+      "slug": "cellcept-500-tablet-500mg",
+      "brandName": "Cellcept 500",
+      "genericName": "Mycophenolate Mofetil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "endofree-tablet-25mg",
+      "brandName": "Endofree",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fezol-25-tablet-25mg",
+      "brandName": "Fezol 2.5",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fineron-10-tablet-10mg",
+      "brandName": "Fineron 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "finmax-10-tablet-10mg",
+      "brandName": "Finmax 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "finorex-10-tablet-10mg",
+      "brandName": "Finorex 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "finorex-20-tablet-20mg",
+      "brandName": "Finorex 20",
+      "genericName": "Finerenone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "finotab-10-tablet-10mg",
+      "brandName": "Finotab 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "firendia-10-tablet-10mg",
+      "brandName": "Firendia 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "hydronix-capsule-capsule-500mg",
+      "brandName": "Hydronix Capsule",
+      "genericName": "Hydroxyurea (Hydroxycarbamide)",
+      "price": 64.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "imanix-400-tablet-400mg",
+      "brandName": "Imanix 400",
+      "genericName": "Imatinib",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "imruza-25-tablet-25mg",
+      "brandName": "Imruza 25",
+      "genericName": "Azathioprine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "kanopas-10-tablet-10mg",
+      "brandName": "Kanopas 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lenor-tablet-25mg",
+      "brandName": "Lenor",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lerozol-tablet-25mg",
+      "brandName": "Lerozol",
+      "genericName": "Letrozole",
+      "price": 5182.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "letrol-25-tablet-25mg",
+      "brandName": "Letrol 2.5",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "letrozol-tablet-25mg",
+      "brandName": "Letrozol",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "leukin-50-tablet-50mg",
+      "brandName": "Leukin 50",
+      "genericName": "Mercaptopurine",
+      "price": 5185.84,
+      "imageVerified": true
+    },
+    {
+      "slug": "lexel-25-tablet-25mg",
+      "brandName": "Lexel 2.5",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "loreta-tablet-25mg",
+      "brandName": "Loreta",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "megenox-suspension-suspension-200mg5ml",
+      "brandName": "Megenox Suspension",
+      "genericName": "Megestrol Acetate",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "megestol-suspension-suspension-200mg5ml",
+      "brandName": "Megestol Suspension",
+      "genericName": "Megestrol Acetate",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "megestol-tablet-160mg",
+      "brandName": "Megestol",
+      "genericName": "Megestrol Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "meget-160-tablet-160mg",
+      "brandName": "Meget 160",
+      "genericName": "Megestrol Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mezest-160-tablet-160mg",
+      "brandName": "Mezest 160",
+      "genericName": "Megestrol Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mezest-40-tablet-40mg",
+      "brandName": "Mezest 40",
+      "genericName": "Megestrol Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mmf-500-tablet-500mg",
+      "brandName": "MMF 500",
+      "genericName": "Mycophenolate Mofetil",
+      "price": 588.1,
+      "imageVerified": true
+    },
+    {
+      "slug": "mylostat-capsule-capsule-500mg",
+      "brandName": "Mylostat Capsule",
+      "genericName": "Hydroxyurea (Hydroxycarbamide)",
+      "price": 94.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "neoclomide-50-tablet-50mg",
+      "brandName": "Neoclomide 50",
+      "genericName": "Cyclophosphamide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "phenocept-tablet-500mg",
+      "brandName": "Phenocept",
+      "genericName": "Mycophenolate Mofetil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "renon-10-tablet-10mg",
+      "brandName": "Renon 10",
+      "genericName": "Finerenone.",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rutinib-15gm-cream-topicalointment-topicalointment-15gm",
+      "brandName": "Rutinib 15gm Cream Topical/Ointment",
+      "genericName": "Ruxolitinib",
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "tamiren-tablet-20mg",
+      "brandName": "Tamiren",
+      "genericName": "Tamoxifen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tamona-20-tablet-20mg",
+      "brandName": "Tamona 20",
+      "genericName": "Tamoxifen",
+      "price": 5144.63,
+      "imageVerified": true
+    },
+    {
+      "slug": "tamoxi-20-tablet-20mg",
+      "brandName": "Tamoxi 20",
+      "genericName": "Tamoxifen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "toposar-capsule-capsule-50mg",
+      "brandName": "Toposar Capsule",
+      "genericName": "Etoposide",
+      "price": 5472.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "zoleta-tablet-25mg",
+      "brandName": "Zoleta",
+      "genericName": "Letrozole",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

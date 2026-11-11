@@ -6,6 +6,9 @@ const userSchema = new mongoose.Schema({
   email:    { type: String, unique: true, sparse: true, lowercase: true, trim: true },
   phone:    { type: String, unique: true, sparse: true, trim: true, index: true },
   password: { type: String, select: false, default: null },
+  admin_username: { type: String, uppercase: true, trim: true, unique: true, sparse: true },
+  admin_session_version: { type: Number, default: 0, select: false },
+  must_change_password: { type: Boolean, default: false },
   role: {
     type: String,
     enum: [
@@ -28,12 +31,16 @@ const userSchema = new mongoose.Schema({
     default: "patient"
   },
 
+  // Universal Digital Health Passport Identity
+  patient_id: { type: String, unique: true, sparse: true, index: true },
+
   // Basic Information
   date_of_birth:     { type: Date },
   gender:            { type: String, enum: ["male", "female", "other"] },
   address:           { type: String, trim: true },
   blood_group:       { type: String, trim: true },
   profile_picture:   { type: String },
+  avatar:            { type: String },
   preferred_language:{ type: String, default: "bn" },
 
   // Emergency Information
@@ -60,8 +67,13 @@ const userSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 
-// Hash password before save
+// Auto-assign permanent Patient ID & hash password before save
 userSchema.pre("save", async function(next) {
+  if (this.role === "patient" && !this.patient_id) {
+    const year = new Date().getFullYear();
+    const randomSuffix = Math.floor(10000 + Math.random() * 90000);
+    this.patient_id = `NIR-RAJ-${year}-${randomSuffix}`;
+  }
   if (!this.password || !this.isModified("password")) return next();
   this.password = await bcrypt.hash(this.password, 12);
   next();
@@ -98,6 +110,8 @@ userSchema.methods.calculateProfileCompletion = function() {
 userSchema.methods.toJSON = function() {
   const obj = this.toObject();
   delete obj.password;
+  obj.avatar = obj.avatar || obj.profile_picture;
+  obj.profile_picture = obj.profile_picture || obj.avatar;
   if (this.role === "patient" && typeof this.calculateProfileCompletion === "function") {
     obj.profile_completion = this.calculateProfileCompletion();
   }

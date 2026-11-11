@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_napa-iv-infusion-iv-infusion-10mgml_39208e09",
+  "slug": "napa-iv-infusion-iv-infusion-10mgml",
+  "identity": {
+    "brandName": "Napa IV Infusion",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "10mg/ml",
+    "dosageForm": "Iv Infusion",
+    "variant": null,
+    "packageSize": "1 100m Bottle",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Iv Infusion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "1 100m Bottle",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:30.760Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "95d2e6b9af4ee16fa92812b6e6e6595a57efb3caffc489f5c707e73bf0856fc9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/detail.webp",
+        "checksumSha256": "0dd56166322255537e268be5d3b41e9eb40b16435d69748fa398067b5cf56ef4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/thumbnail.webp",
+        "checksumSha256": "44aedd29afe57a441d76c2f0e22bec89562efd21a60f858e9862c9a7a4a6ddc3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "napa-iv-infusion-iv-infusion-10mg-ml.png",
+        "checksumSha256": "39208e0986f46bfe6827d1ce4317dbe72d0d27676ba9d06245b942100a2f1b96",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\napa-iv-infusion-iv-infusion-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/52767/napa-iv-infusion-iv-infusion-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:30.760Z",
+    "lastUpdatedAt": "2026-10-28T08:01:30.760Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:30.760Z"
+  }
+}

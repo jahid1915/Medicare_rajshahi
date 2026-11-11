@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_montex-10-tablet-10mg_54b89b39",
+  "slug": "montex-10-tablet-10mg",
+  "identity": {
+    "brandName": "Montex 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:01.255Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "f0be71137f5707120063f5979ac777e44bedef7df2f38878aec2116d376a168a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/detail.webp",
+        "checksumSha256": "2d45ce4af7acdf49f7e8de43d7c147c5e290f7805964881fcc79f8673e20d836"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/thumbnail.webp",
+        "checksumSha256": "b38c129e9073eb24ab3ebbd84e2bbe9130fdde4422004df27437e701f9ba6d5c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "montex-10-tablet-10mg.png",
+        "checksumSha256": "54b89b3938d20bcaa0195e8c42110eaab0bc12ea9fcd625683bc0c3fd91cad5f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\montex-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12073/montex-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:01.255Z",
+    "lastUpdatedAt": "2026-10-28T08:04:01.255Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:01.255Z"
+  }
+}

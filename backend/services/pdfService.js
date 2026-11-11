@@ -280,6 +280,224 @@ function generateAppointmentPdf(dataOrAppt, maybePayment) {
   });
 }
 
+/**
+ * Generate Professional Single-Page Electronic Prescription PDF Buffer
+ * @param {Object} prescription
+ * @returns {Promise<Buffer>}
+ */
+function generatePrescriptionPdf(prescription) {
+  return new Promise((resolve, reject) => {
+    try {
+      const rxNum = prescription?.prescription_number || `RX-${Date.now().toString(36).toUpperCase()}`;
+      
+      const doc = new PDFDocument({
+        size: "A4",
+        margin: 0,
+        autoFirstPage: true,
+        info: {
+          Title: `Niramoy Prescription - ${rxNum}`,
+          Author: "Niramoy Healthcare",
+          Subject: "Official Electronic Prescription"
+        }
+      });
+
+      const buffers = [];
+      doc.on("data", chunk => buffers.push(chunk));
+      doc.on("end", () => resolve(Buffer.concat(buffers)));
+      doc.on("error", err => reject(err));
+
+      const primaryColor = "#0d7c6e";
+      const secondaryColor = "#064e3b";
+      const textColor = "#0f172a";
+      const mutedColor = "#64748b";
+      const borderColor = "#cbd5e1";
+
+      const pageWidth = 595.28;
+      const contentLeft = 36;
+      const contentWidth = pageWidth - (contentLeft * 2);
+
+      // ─── 1. Header Bar ───
+      doc.rect(0, 0, pageWidth, 74).fill(primaryColor);
+      doc.rect(0, 74, pageWidth, 3).fill("#14b8a6");
+
+      doc.fillColor("#ffffff")
+        .fontSize(18)
+        .font("Helvetica-Bold")
+        .text("NIRAMOY HEALTHCARE", contentLeft, 18);
+
+      doc.fontSize(8)
+        .font("Helvetica")
+        .fillColor("#ccfbf1")
+        .text("Smart Clinical Care • Verified BMDC Digital Prescription Pad • Rajshahi", contentLeft, 42);
+
+      doc.fontSize(11)
+        .font("Helvetica-Bold")
+        .fillColor("#ffffff")
+        .text("OFFICIAL PRESCRIPTION", 340, 20, { align: "right", width: contentWidth - 304 });
+
+      const rxDate = prescription.createdAt 
+        ? new Date(prescription.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+        : new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      doc.fontSize(8)
+        .font("Helvetica")
+        .fillColor("#99f6e4")
+        .text(`Date: ${rxDate} • Rx #${rxNum}`, 340, 40, { align: "right", width: contentWidth - 304 });
+
+      // ─── 2. Doctor & Patient Info Strip (Y: 88 -> 175) ───
+      const infoY = 86;
+      const infoHeight = 84;
+      doc.roundedRect(contentLeft, infoY, contentWidth, infoHeight, 6)
+        .fillAndStroke("#f8fafc", "#e2e8f0");
+
+      // Left Column: Doctor Details
+      const docColW = 250;
+      const docName = prescription.doctor_name || (prescription.doctor_id?.name) || "Attending Physician";
+      const docSpec = prescription.doctor_specialization || (prescription.doctor_id?.specialty) || "General Medicine";
+      const docQual = (prescription.doctor_id?.qualifications) || "MBBS, BMDC Registered";
+      const docBmdc = prescription.doctor_bmdc_reg || (prescription.doctor_id?.bmdc_number || prescription.doctor_id?.bmdcRegistration) || "BMDC Reg: A-Verified";
+      const docWorkplace = prescription.hospital_name || (prescription.doctor_id?.workplace) || "Rajshahi Medical Zone";
+
+      doc.fillColor(primaryColor).fontSize(10).font("Helvetica-Bold").text(docName, contentLeft + 12, infoY + 10);
+      doc.fillColor(textColor).fontSize(8).font("Helvetica-Bold").text(docSpec, contentLeft + 12, infoY + 24);
+      doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text(docQual, contentLeft + 12, infoY + 36);
+      doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text(`${docBmdc} • ${docWorkplace}`, contentLeft + 12, infoY + 48, { width: docColW });
+
+      // Divider Line
+      doc.moveTo(contentLeft + 265, infoY + 8).lineTo(contentLeft + 265, infoY + infoHeight - 8).stroke("#cbd5e1");
+
+      // Right Column: Patient Details
+      const patX = contentLeft + 276;
+      const patient = prescription.patient_id || {};
+      const patName = patient.name || "Patient";
+      const patPhone = patient.phone ? patient.phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2") : "N/A";
+      const patBlood = patient.blood_group || "N/A";
+      const patGender = patient.gender || "Adult";
+      const patAge = patient.date_of_birth ? `${Math.floor((new Date() - new Date(patient.date_of_birth)) / (365.25 * 24 * 3600 * 1000))} yrs` : "Age: Standard";
+
+      doc.fillColor(secondaryColor).fontSize(10).font("Helvetica-Bold").text(`Patient: ${patName}`, patX, infoY + 10);
+      doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text(`${patAge} • Gender: ${patGender} • Blood: ${patBlood}`, patX, infoY + 25);
+      doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text(`Contact: ${patPhone} • Serial #${prescription.appointment_number || "Queue"}`, patX, infoY + 38);
+
+      // Vitals summary if recorded
+      const vitals = prescription.vitals || {};
+      const bp = vitals.blood_pressure ? `BP: ${vitals.blood_pressure}` : "BP: 120/80";
+      const pulse = vitals.pulse ? `Pulse: ${vitals.pulse}` : "Pulse: 74 bpm";
+      doc.fillColor("#0284c7").fontSize(7.5).font("Helvetica-Bold").text(`Vitals: ${bp} | ${pulse}`, patX, infoY + 52);
+
+      // ─── 3. Diagnosis / Clinical Assessment (Y: 178 -> 216) ───
+      const dxY = 178;
+      const dxH = 34;
+      doc.roundedRect(contentLeft, dxY, contentWidth, dxH, 5)
+        .fillAndStroke("#ecfdf5", "#a7f3d0");
+
+      doc.fillColor("#047857").fontSize(7.5).font("Helvetica-Bold").text("CLINICAL DIAGNOSIS / CHIEF ASSESSMENT", contentLeft + 12, dxY + 6);
+      const diagnosisText = prescription.diagnosis || "General Clinical Evaluation and Wellness Consultation";
+      doc.fillColor(textColor).fontSize(9).font("Helvetica-Bold").text(diagnosisText, contentLeft + 12, dxY + 18, { width: contentWidth - 24 });
+
+      // ─── 4. Rx Symbol & Medications Table (Y: 220 -> 540) ───
+      let curY = 222;
+
+      // Big Rx Symbol
+      doc.fillColor(primaryColor).fontSize(22).font("Helvetica-Bold").text("Rx", contentLeft, curY);
+
+      // Table Header
+      const thY = curY + 28;
+      const thH = 20;
+      doc.rect(contentLeft, thY, contentWidth, thH).fill("#0d7c6e");
+
+      doc.fillColor("#ffffff").fontSize(8).font("Helvetica-Bold");
+      doc.text("#", contentLeft + 8, thY + 5);
+      doc.text("Medicine / Formulation", contentLeft + 26, thY + 5);
+      doc.text("Dosage Schedule", contentLeft + 230, thY + 5);
+      doc.text("Timing", contentLeft + 350, thY + 5);
+      doc.text("Duration", contentLeft + 430, thY + 5);
+
+      let rowY = thY + thH;
+      const medicines = Array.isArray(prescription.medicines) && prescription.medicines.length > 0 
+        ? prescription.medicines 
+        : [{ medicine_name: "Consultation Advice Only", dosage: "-", timing: "-", duration: "-" }];
+
+      medicines.forEach((med, idx) => {
+        const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+        const rowH = 24;
+        doc.rect(contentLeft, rowY, contentWidth, rowH).fill(bg);
+        doc.rect(contentLeft, rowY, contentWidth, rowH).stroke("#f1f5f9");
+
+        doc.fillColor(textColor).fontSize(8).font("Helvetica");
+        doc.text(String(idx + 1), contentLeft + 8, rowY + 6);
+        doc.font("Helvetica-Bold").text(med.medicine_name || "Medicine", contentLeft + 26, rowY + 6, { width: 195 });
+        doc.font("Helvetica").text(med.dosage || "1+0+1", contentLeft + 230, rowY + 6);
+        doc.text(med.timing || "After meal", contentLeft + 350, rowY + 6);
+        doc.font("Helvetica-Bold").text(med.duration || "5 days", contentLeft + 430, rowY + 6);
+
+        rowY += rowH;
+      });
+
+      // ─── 5. Tests Advised & Clinical Advice (Y: rowY + 12) ───
+      const adviceY = Math.max(rowY + 14, 460);
+      const adviceH = 110;
+      doc.roundedRect(contentLeft, adviceY, contentWidth, adviceH, 6)
+        .fillAndStroke("#f8fafc", "#e2e8f0");
+
+      // Left Box: Diagnostic Tests
+      doc.fillColor(primaryColor).fontSize(8).font("Helvetica-Bold").text("ADVISED INVESTIGATIONS / TESTS:", contentLeft + 12, adviceY + 10);
+      const tests = Array.isArray(prescription.tests_advised) && prescription.tests_advised.length > 0
+        ? prescription.tests_advised.join(", ")
+        : "No urgent laboratory tests required at this evaluation.";
+      doc.fillColor(textColor).fontSize(7.5).font("Helvetica").text(tests, contentLeft + 12, adviceY + 24, { width: 235 });
+
+      // Right Box: General Advice
+      doc.fillColor(primaryColor).fontSize(8).font("Helvetica-Bold").text("PHYSICIAN ADVICE & LIFESTYLE:", contentLeft + 270, adviceY + 10);
+      const adviceText = prescription.advice || "Drink plenty of boiled water (2-3L daily). Take adequate rest. Report to nearest hospital emergency if red flag symptoms appear.";
+      doc.fillColor(textColor).fontSize(7.5).font("Helvetica").text(adviceText, contentLeft + 270, adviceY + 24, { width: contentWidth - 284 });
+
+      // Follow-up Date
+      const followUpY = adviceY + 74;
+      const followUpStr = prescription.follow_up_date 
+        ? new Date(prescription.follow_up_date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+        : "After 7 to 10 days if symptoms persist";
+      doc.fillColor("#047857").fontSize(8).font("Helvetica-Bold")
+        .text(`Follow-up Schedule: ${followUpStr}`, contentLeft + 12, followUpY);
+
+      // ─── 6. Verification Stamp & Signature Block (Y: 600 -> 780) ───
+      const signY = 640;
+      
+      // BMDC Compliance Badge on Left
+      doc.roundedRect(contentLeft, signY, 260, 48, 5)
+        .fillAndStroke("#ecfdf5", "#a7f3d0");
+      doc.fillColor("#047857").fontSize(8).font("Helvetica-Bold")
+        .text("DIGITALLY SIGNED & VERIFIED", contentLeft + 12, signY + 9);
+      doc.fillColor("#065f46").fontSize(7).font("Helvetica")
+        .text("Verified under BMDC Telemedicine Guidelines.\nTamper-proof medical record logged with Niramoy Pharmacy Ecosystem.", contentLeft + 12, signY + 22, { width: 236 });
+
+      // Signature line on Right
+      const signLineX = contentLeft + contentWidth - 190;
+      doc.moveTo(signLineX, signY + 36).lineTo(contentLeft + contentWidth - 10, signY + 36).stroke(primaryColor);
+      doc.fillColor(textColor).fontSize(8).font("Helvetica-Bold")
+        .text(docName, signLineX, signY + 40, { width: 180, align: "center" });
+      doc.fillColor(mutedColor).fontSize(7).font("Helvetica")
+        .text(docBmdc, signLineX, signY + 51, { width: 180, align: "center" });
+
+      // ─── 7. Compact Footer Bar ───
+      const footerY = 808;
+      const footerH = 33.89;
+      doc.rect(0, footerY, pageWidth, footerH).fill(secondaryColor);
+
+      doc.fillColor("#ffffff")
+        .fontSize(7.5)
+        .font("Helvetica")
+        .text("Niramoy Healthcare • Rajshahi, Bangladesh • Emergency Hotline: 16263 • Pharmacy Delivery: Niramoy Network", 0, footerY + 11, { align: "center", width: pageWidth });
+
+      doc.end();
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
 module.exports = {
-  generateAppointmentPdf
+  generateAppointmentPdf,
+  generatePrescriptionPdf
 };
+

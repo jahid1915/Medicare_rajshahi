@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_finotab-10-tablet-10mg_b8ecd562",
+  "slug": "finotab-10-tablet-10mg",
+  "identity": {
+    "brandName": "Finotab 10",
+    "genericName": "Finerenone.",
+    "activeIngredients": [
+      "Finerenone."
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(10mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:27.264Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "1e8ae8f4292ddee47c39c8e87d6fbb1012d0752bf46a3b5c88423010f0dbb3f5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/detail.webp",
+        "checksumSha256": "174489b762111c1f2c22713a432c560df74e29a659d92a9b5233695d886db011"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/thumbnail.webp",
+        "checksumSha256": "c6114df71208efd277a043cbbf88e471550f4e99f35aef4f7d50c0413ce2cdb1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finotab-10-tablet-10mg/1e8ae8f4292d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "finotab-10-tablet-10mg.png",
+        "checksumSha256": "b8ecd562075ba66e6a91ad858b5565693a5636734ed35c140ecddd8cc7afdfd3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\finotab-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/82083/finotab-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:27.264Z",
+    "lastUpdatedAt": "2026-10-28T07:58:27.264Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:27.264Z"
+  }
+}

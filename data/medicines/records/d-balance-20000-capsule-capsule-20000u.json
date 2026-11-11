@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-balance-20000-capsule-capsule-20000u_07837075",
+  "slug": "d-balance-20000-capsule-capsule-20000u",
+  "identity": {
+    "brandName": "D-Balance 20000 Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "20000.U.",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20000.U.)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20000.U.)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:26.537Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "f8de5b8efcfd7f9d3d9cf0884a9566f73bb0e08861e2e7dd01e27dc01f4e1b22",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/detail.webp",
+        "checksumSha256": "3810943cfc8e934f0f8c6138dea616163284355c7c94b5a3886c199af1bc9da2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/thumbnail.webp",
+        "checksumSha256": "62c4b240a1c3852d2056a0b475388ae0194f2fc380bb050c044ecad95c923551"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-20000-capsule-capsule-20000u/f8de5b8efcfd/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-balance-20000-capsule-20000i-u.png",
+        "checksumSha256": "0783707517da997519ac7b988c6509d1e28e24cc8e415c7925c9d112d8be6031",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-balance-20000-capsule-20000i-u.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4897/d-balance-20000-capsule-20000i-u"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:26.537Z",
+    "lastUpdatedAt": "2026-10-28T08:04:26.537Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:26.537Z"
+  }
+}

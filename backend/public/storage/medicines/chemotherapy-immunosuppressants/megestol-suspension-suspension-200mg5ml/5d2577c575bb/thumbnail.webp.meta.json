@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "f460c78ac0d0bcd96082eb2311a7ac487f7f1dae6617ffa6724c684b78624069",
+  "size": 3486,
+  "uploadedAt": "2026-10-28T07:58:41.184Z",
+  "medicineSlug": "megestol-suspension-suspension-200mg5ml",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

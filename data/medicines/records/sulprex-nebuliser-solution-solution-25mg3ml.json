@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sulprex-nebuliser-solution-solution-25mg3ml_b414aca1",
+  "slug": "sulprex-nebuliser-solution-solution-25mg3ml",
+  "identity": {
+    "brandName": "Sulprex Nebuliser Solution",
+    "genericName": "Ipratropium Bromide + Salbutamol",
+    "activeIngredients": [
+      "Ipratropium Bromide",
+      "Salbutamol"
+    ],
+    "strength": "2/5mg/3ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "5 x Nebuliser Solutions (1 Strip)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "5 x Nebuliser Solutions (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:08.746Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "db3753609b1807334c060141e4848e90bca210ea5298866de53f1075b8daf93a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/detail.webp",
+        "checksumSha256": "834130cb01a745decd94ddfcacc0e1adac3c6105188554402ca2ddb8796304ef"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/thumbnail.webp",
+        "checksumSha256": "95cd8fd7337ff6dd3fd97b5c0c2e4eaf23d97e62443b28ba6a7beae420354e4b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sulprex-nebuliser-solution-nebuliser-solution-500mcg-2-5mg-3ml.png",
+        "checksumSha256": "b414aca1ee4fd6b8e50778e0c9540754698d9305d87e3f34544b8829bbb5e42b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\sulprex-nebuliser-solution-nebuliser-solution-500mcg-2-5mg-3ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25312/sulprex-nebuliser-solution-nebuliser-solution-500mcg-2-5mg-3ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:08.746Z",
+    "lastUpdatedAt": "2026-10-28T08:04:08.746Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:08.746Z"
+  }
+}

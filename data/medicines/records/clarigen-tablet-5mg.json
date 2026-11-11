@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_clarigen-tablet-5mg_cb69505c",
+  "slug": "clarigen-tablet-5mg",
+  "identity": {
+    "brandName": "Clarigen",
+    "genericName": "Levocetirizine Hydrochloride",
+    "activeIngredients": [
+      "Levocetirizine Hydrochloride"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 20.25,
+    "listPrice": 22.5,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:24.011Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "a8a37468af3c43c4a6e66d5eb2f70b3c0e8febb3e04f3a48542bfd4729692faf",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/detail.webp",
+        "checksumSha256": "36e95903e811f5237d48e75ed129cdb6b48a75a6458fdf2ea96c52c10a8173a6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/thumbnail.webp",
+        "checksumSha256": "7d0093731490b90d8484cff414aaec41833d77444d696f8d5b1f21f41c64ed6e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "clarigen-tablet-5mg.png",
+        "checksumSha256": "cb69505c40d199fd9a55191447a1be6399d71e765f3fcd2ec167b3567796da71",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\clarigen-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4183/clarigen-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:24.011Z",
+    "lastUpdatedAt": "2026-10-28T08:03:24.011Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:24.011Z"
+  }
+}

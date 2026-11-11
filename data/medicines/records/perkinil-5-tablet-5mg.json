@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_perkinil-5-tablet-5mg_ca95b241",
+  "slug": "perkinil-5-tablet-5mg",
+  "identity": {
+    "brandName": "Perkinil 5",
+    "genericName": "Procyclidine Hydrochloride",
+    "activeIngredients": [
+      "Procyclidine Hydrochloride"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 22.5,
+    "listPrice": 25,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:47.092Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "ef902918b2340bf719d10741cca7fb727439aca006f6dbc03ff2002210b2f13a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/detail.webp",
+        "checksumSha256": "5566f324bb1f5aa04ead5d892a2ef0d6946d188af9f4ed9b45baa4dd4f1b5c8e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/thumbnail.webp",
+        "checksumSha256": "6aa0008082518c2b344bccc6336cbd51bab8b31ddf876e222d6b185356a2040e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "perkinil-5-tablet-5mg.png",
+        "checksumSha256": "ca95b241c7d7b9b437e8abb721fc149cbab800ca47f059bcbbca55481a7ee903",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\perkinil-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14836/perkinil-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:47.092Z",
+    "lastUpdatedAt": "2026-10-28T07:59:47.092Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:47.093Z"
+  }
+}

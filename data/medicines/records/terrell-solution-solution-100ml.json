@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_terrell-solution-solution-100ml_3b0bfb2b",
+  "slug": "terrell-solution-solution-100ml",
+  "identity": {
+    "brandName": "Terrell Solution",
+    "genericName": "Isoflurane",
+    "activeIngredients": [
+      "Isoflurane"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "Y 1 100m Bottle our",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 2878.5,
+    "listPrice": 3198.33,
+    "discountPercent": 10,
+    "priceUnit": "Y 1 100m Bottle our",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:48.857Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "280ac34ae10d689661a4372ed14e0c46947942d4ddf990a09f063827b55c4054",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/detail.webp",
+        "checksumSha256": "205072e41259040535107870bf9155224951941dc3b0ed945f60b00d0a2841a1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/thumbnail.webp",
+        "checksumSha256": "acd57f0330d73ec5523fafed2d58ef6c4458453d3258b6949648377b4899ae1f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "terrell-solution-100ml.png",
+        "checksumSha256": "3b0bfb2b344bced621949f236027c17a87d63dd790b80feb444d55c694e36d9c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\terrell-solution-100ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/58850/terrell-solution-100ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:48.857Z",
+    "lastUpdatedAt": "2026-10-28T08:05:48.857Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:48.857Z"
+  }
+}

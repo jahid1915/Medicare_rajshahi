@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_seclo-20-capsule-capsule-20mg_391aca80",
+  "slug": "seclo-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Seclo 20 Capsule",
+    "genericName": "Omeprazole",
+    "activeIngredients": [
+      "Omeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(20mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 54.2,
+    "listPrice": 60.22,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:06.724Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "bebf445b05e07aa8b29956b2b1e553ec33b2249055865c81a5e12574fa43e425",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/detail.webp",
+        "checksumSha256": "e79f289089a7b1b24cc3b4fe2d14813f51bad0c4a027bc0ebcffefa99bf74961"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/thumbnail.webp",
+        "checksumSha256": "bea5d61b33e485bbc2c7a018af8cedc710782e7a390e94f47017b634433d33be"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "seclo-20-capsule-20mg.png",
+        "checksumSha256": "391aca8079332acc707887394f656b449e79e3b3d7b7c830c6236c36beba688c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\seclo-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17160/seclo-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:06.724Z",
+    "lastUpdatedAt": "2026-10-28T08:03:06.724Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:06.724Z"
+  }
+}

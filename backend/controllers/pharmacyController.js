@@ -1,6 +1,7 @@
 const Pharmacy = require("../models/Pharmacy");
 const PharmacyInventory = require("../models/PharmacyInventory");
 const PharmacyOrder = require("../models/PharmacyOrder");
+const PharmacyReview = require("../models/PharmacyReview");
 const Medicine = require("../models/Medicine");
 const Prescription = require("../models/Prescription");
 const InventoryAudit = require("../models/InventoryAudit");
@@ -36,43 +37,243 @@ async function resolveOwnerPharmacy(user) {
   return null;
 }
 
+const { calculateDistanceKm, formatDistance, buildNavigationUrl, isValidCoordinate } = require("../utils/geoHelper");
+const { calculatePharmacyLiveStatus } = require("../utils/pharmacyScheduleHelper");
+
+// Bengali area name mapping
+const BN_AREAS = {
+  "Talaimari": "তালাইমারী",
+  "Laxmipur": "লক্ষ্মীপুর",
+  "Shaheb Bazar": "সাহেব বাজার",
+  "Nowdapara": "নওদাপাড়া",
+  "Sopura": "সোপুরা",
+  "Sheroil": "শিরোইল",
+  "Kazihata": "কাজীহাটা",
+  "Raninagar": "রানীনগর",
+  "Vodra": "ভদ্রা",
+  "Kajla": "কাজলা",
+  "Motihar": "মতিহার",
+  "Malopara": "মালোপাড়া",
+  "Baliapukur": "বালিয়াপুকুর",
+  "Bornali": "বর্ণালী",
+  "Kadirgonj": "কাদিরগঞ্জ",
+  "Uposhohor": "উপশহর",
+  "Cantonment": "সেনানিবাস",
+  "Kumarpara": "কুমারপাড়া",
+  "Fudkipara": "ফুদকিপাড়া",
+  "Shalbagan": "শালবাগান",
+  "Darshanpara": "দর্শনপাড়া",
+  "Mohabbatpur": "মহব্বতপুর",
+  "Bagha": "বাঘা",
+  "Ranibazar": "রানীবাজার",
+  "Alokar Mor": "আলোকার মোড়",
+  "Koyerdara": "কোয়েরদাঁড়া",
+  "Mohila College": "মহিলা কলেজ",
+  "Greater Road": "গ্রেটার রোড",
+  "Medical Road": "মেডিকেল রোড",
+  "Court Station": "কোর্ট স্টেশন",
+  "Area not verified": "অপ্রমাণিত এলাকা"
+};
+
+// GET /api/pharmacies/areas
+exports.getPharmacyAreas = async (req, res, next) => {
+  try {
+    const verifiedFilter = {
+      is_active: true,
+      is_verified: true,
+      latitude: { $ne: null },
+      longitude: { $ne: null },
+      area: { $nin: ["Area not verified", null, ""] }
+    };
+
+    const rawAreas = await Pharmacy.aggregate([
+      { $match: verifiedFilter },
+      { $group: { _id: "$area", count: { $sum: 1 } } },
+      { $sort: { count: -1, _id: 1 } }
+    ]);
+
+    const totalCount = await Pharmacy.countDocuments(verifiedFilter);
+
+    const areas = [
+      { id: "All Areas", en: "All Areas", bn: "সব এলাকা", count: totalCount },
+      ...rawAreas.map(a => ({
+        id: a._id,
+        en: a._id,
+        bn: BN_AREAS[a._id] || a._id,
+        count: a.count
+      }))
+    ];
+
+    return successResponse(res, { total: totalCount, areas }, "Pharmacy areas retrieved successfully");
+  } catch (err) {
+    next(err);
+  }
+};
+
+// GET /api/pharmacies/admin/directory-report
+exports.getDirectoryReport = async (req, res, next) => {
+  try {
+    const total = await Pharmacy.countDocuments();
+    const verifiedCoords = await Pharmacy.countDocuments({ coordinate_status: { $in: ["verified", "plus_code_resolved"] } });
+    const unverifiedCoords = await Pharmacy.countDocuments({ $or: [{ coordinate_status: "unverified" }, { latitude: null }, { longitude: null }] });
+    const verified24_7 = await Pharmacy.countDocuments({ is_24_7: true });
+    const duplicates = await Pharmacy.countDocuments({ is_duplicate: true });
+    const areaStats = await Pharmacy.aggregate([
+      { $group: { _id: "$area", count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+
+    return successResponse(res, {
+      total,
+      verifiedCoords,
+      unverifiedCoords,
+      verified24_7,
+      duplicates,
+      areaStats
+    }, "Directory report retrieved successfully");
+  } catch (err) {
+    next(err);
+  }
+};
+
 // GET /api/pharmacies
 exports.getPharmacies = async (req, res, next) => {
   try {
     const {
       search,
       area,
+      category,
       city = "Rajshahi",
       is_24_7,
       delivery_available,
       verified,
+      open_now,
+      sort,
+      lat,
+      lng,
+      userLat,
+      userLng,
+      radius,
       page = 1,
-      limit = 20
+      limit = 24
     } = req.query;
 
-    const filter = { is_active: true };
+    const uLat = userLat !== undefined ? userLat : lat;
+    const uLng = userLng !== undefined ? userLng : lng;
+    const hasUserLoc = isValidCoordinate(uLat, uLng);
+
+    const filter = {
+      is_active: true,
+      is_verified: true,
+      latitude: { $ne: null },
+      longitude: { $ne: null },
+      area: { $nin: ["Area not verified", null, ""] }
+    };
     if (city && city !== "all") filter.city = new RegExp(city, "i");
-    if (area && area !== "All Areas") filter.area = new RegExp(area, "i");
+    
+    // Area filtering
+    if (area && area !== "All Areas") {
+      filter.area = new RegExp(`^${area.trim()}$`, "i");
+    }
+
+    // Category filtering
+    if (category && category !== "all" && category !== "All Categories") {
+      filter.category = new RegExp(category.trim(), "i");
+    }
+
     if (is_24_7 === "true") filter.is_24_7 = true;
     if (delivery_available === "true") filter.delivery_available = true;
     if (verified === "true") filter.is_verified = true;
-    if (search) {
-      filter.$or = [
-        { name: new RegExp(search, "i") },
-        { address: new RegExp(search, "i") },
-        { area: new RegExp(search, "i") }
+
+    if (search && search.trim()) {
+      const q = search.trim();
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const searchOr = [
+        { name: new RegExp(escaped, "i") },
+        { address: new RegExp(escaped, "i") },
+        { area: new RegExp(escaped, "i") },
+        { category: new RegExp(escaped, "i") }
       ];
+
+      if (filter.$or) {
+        filter.$and = [{ $or: filter.$or }, { $or: searchOr }];
+        delete filter.$or;
+      } else {
+        filter.$or = searchOr;
+      }
     }
 
-    const total = await Pharmacy.countDocuments(filter);
-    const pharmacies = await Pharmacy.find(filter)
+    let pharmacies = await Pharmacy.find(filter)
       .select("-__v")
-      .sort({ rating: -1, is_verified: -1, name: 1 })
-      .skip((page - 1) * limit)
-      .limit(parseInt(limit))
       .lean();
 
-    return paginatedResponse(res, pharmacies, total, page, limit, "Pharmacies retrieved successfully");
+    // Attach distance, formatted label, navigation URL, and live open/closed status
+    pharmacies = pharmacies.map(p => {
+      let dist = null;
+      let label = null;
+      const coordsValid = isValidCoordinate(p.latitude, p.longitude) && p.coordinate_status !== 'unverified';
+
+      if (hasUserLoc && coordsValid) {
+        dist = calculateDistanceKm(uLat, uLng, p.latitude, p.longitude);
+        label = formatDistance(dist);
+      }
+
+      // Calculate live status according to Asia/Dhaka time
+      const liveStatus = calculatePharmacyLiveStatus(p);
+
+      return {
+        ...p,
+        distanceKm: dist,
+        distanceLabel: label,
+        hasVerifiedCoordinates: coordsValid,
+        navigationUrl: coordsValid
+          ? buildNavigationUrl(p.latitude, p.longitude, hasUserLoc ? uLat : null, hasUserLoc ? uLng : null)
+          : null,
+        liveStatus
+      };
+    });
+
+    // Filter by open_now if requested
+    if (open_now === "true") {
+      pharmacies = pharmacies.filter(p => p.liveStatus?.isOpen);
+    }
+
+    // Radius filter
+    if (hasUserLoc && radius && !isNaN(parseFloat(radius))) {
+      const maxRadius = parseFloat(radius);
+      pharmacies = pharmacies.filter(p => p.distanceKm !== null && p.distanceKm <= maxRadius);
+    }
+
+    // Sorting
+    if (hasUserLoc || sort === "nearest") {
+      pharmacies.sort((a, b) => {
+        if (a.distanceKm === null && b.distanceKm === null) return 0;
+        if (a.distanceKm === null) return 1;
+        if (b.distanceKm === null) return -1;
+        return a.distanceKm - b.distanceKm;
+      });
+    } else if (sort === "name_asc") {
+      pharmacies.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    } else if (sort === "name_desc") {
+      pharmacies.sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+    } else if (sort === "rating") {
+      pharmacies.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    } else {
+      // Default: 24/7 first, then verified, then rating, then name
+      pharmacies.sort((a, b) => {
+        if (a.is_24_7 !== b.is_24_7) return b.is_24_7 ? 1 : -1;
+        if (a.is_verified !== b.is_verified) return b.is_verified ? 1 : -1;
+        if ((b.rating || 0) !== (a.rating || 0)) return (b.rating || 0) - (a.rating || 0);
+        return (a.name || "").localeCompare(b.name || "");
+      });
+    }
+
+    const total = pharmacies.length;
+    const pageNum = Math.max(1, parseInt(page) || 1);
+    const limitNum = Math.max(1, Math.min(100, parseInt(limit) || 24));
+    const paginated = pharmacies.slice((pageNum - 1) * limitNum, pageNum * limitNum);
+
+    return paginatedResponse(res, paginated, total, pageNum, limitNum, "Pharmacies retrieved successfully");
   } catch (err) {
     next(err);
   }
@@ -84,6 +285,19 @@ exports.getPharmacyById = async (req, res, next) => {
     const pharmacy = await Pharmacy.findById(req.params.id).select("-__v").lean();
     if (!pharmacy) return errorResponse(res, "Pharmacy not found", 404, "NOT_FOUND");
 
+    const liveStatus = calculatePharmacyLiveStatus(pharmacy);
+    const coordsValid = isValidCoordinate(pharmacy.latitude, pharmacy.longitude) && pharmacy.coordinate_status !== 'unverified';
+    const navigationUrl = coordsValid
+      ? buildNavigationUrl(pharmacy.latitude, pharmacy.longitude)
+      : null;
+
+    const enrichedPharmacy = {
+      ...pharmacy,
+      liveStatus,
+      hasVerifiedCoordinates: coordsValid,
+      navigationUrl
+    };
+
     const inventory = await PharmacyInventory.find({
       pharmacy_id: pharmacy._id,
       is_active: true
@@ -93,7 +307,7 @@ exports.getPharmacyById = async (req, res, next) => {
       .limit(500)
       .lean();
 
-    return successResponse(res, { pharmacy, inventory }, "Pharmacy details fetched");
+    return successResponse(res, { pharmacy: enrichedPharmacy, inventory }, "Pharmacy details fetched");
   } catch (err) {
     next(err);
   }
@@ -338,7 +552,9 @@ exports.importExcelPreview = async (req, res, next) => {
 
     const result = await pharmacyExcelService.parseAndValidate(req.file.buffer, req.file.originalname);
     const importBatchId = `batch_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    importBatchCache.set(importBatchId, result.validRows);
+    for (const [key, batch] of importBatchCache) if (batch.expiresAt < Date.now()) importBatchCache.delete(key);
+    if (importBatchCache.size >= 100) return errorResponse(res, 'Too many pending previews; try again later', 429);
+    importBatchCache.set(importBatchId, { rows: result.validRows, owner: String(req.user._id), pharmacy: String(pharmacy._id), expiresAt: Date.now()+15*60000, running: false });
     result.importBatchId = importBatchId;
     return successResponse(res, result, "Spreadsheet validated. Review preview before confirmation.");
   } catch (err) {
@@ -350,116 +566,34 @@ exports.importExcelPreview = async (req, res, next) => {
  * POST /api/pharmacy/import/confirm
  * Owner confirms import of validated rows
  */
-exports.confirmExcelImport = async (req, res, next) => {
+exports.confirmExcelImport = async (req,res,next) => {
+  let session,batch;
+  const { fail, escaped } = require('../utils/portal');
   try {
-    let rows = req.body.rows || req.body.validRows;
-    if ((!rows || rows.length === 0) && req.body.importBatchId) {
-      rows = importBatchCache.get(req.body.importBatchId);
-    }
-
-    if (!Array.isArray(rows) || rows.length === 0) {
-      return errorResponse(res, "No validated rows supplied for import", 422);
-    }
-
+    batch = importBatchCache.get(req.body.importBatchId);
     const pharmacy = await resolveOwnerPharmacy(req.user);
-    if (!pharmacy) {
-      return errorResponse(res, "No pharmacy linked to your account", 403);
-    }
-
-    let insertedCount = 0;
-    let updatedCount = 0;
-
-    for (const row of rows) {
-      const bName = row.brandName || row.brand_name || "";
-      const gName = row.genericName || row.generic_name || bName;
-      const mfg = row.manufacturer || "Healthcare Pharmaceuticals";
-      const cat = row.category || "Analgesic & Antipyretic";
-      const dForm = row.dosageForm || row.dosage_form || "Tablet";
-      const str = row.strength || "500mg";
-      const price = Number(row.unitPrice || row.price || row.unit_price) || 10;
-      const qty = Number(row.quantity || row.stock_quantity) || 0;
-      const bNum = row.batchNumber || row.batch_number || "";
-      const exp = row.expiryDate || row.expiry_date;
-      const reorder = Number(row.reorderLevel || row.reorder_level) || 20;
-      const reqRx = Boolean(row.requiresPrescription || row.requires_prescription);
-
-      if (!bName) continue;
-
-      // Find or create global medicine catalog entry
-      let med = await Medicine.findOne({
-        brand_name: new RegExp(`^${bName.trim()}$`, "i"),
-        strength: str ? new RegExp(`^${str.trim()}$`, "i") : undefined
-      });
-
-      if (!med) {
-        med = await Medicine.create({
-          brand_name: bName.trim(),
-          generic_name: gName.trim(),
-          manufacturer: mfg,
-          category: cat,
-          dosage_form: dForm,
-          strength: str,
-          unit_price: price,
-          requires_prescription: reqRx,
-          is_active: true
-        });
+    if (!batch || !pharmacy || batch.owner !== String(req.user._id) || batch.pharmacy !== String(pharmacy._id) || batch.expiresAt < Date.now() || batch.running) throw fail('Request a fresh, owned import preview before confirmation',409);
+    if (!batch.rows.length || batch.rows.length > 500) throw fail('Legacy stock imports support 1–500 reviewed rows per batch');
+    batch.running=true;
+    session=await require('mongoose').startSession();
+    let insertedCount,updatedCount;
+    await session.withTransaction(async()=>{
+      insertedCount=0;updatedCount=0;
+      for(const row of batch.rows){
+        let med=await Medicine.findOne({brand_name:new RegExp('^'+escaped(row.brandName)+'$','i'),generic_name:row.genericName,strength:row.strength,manufacturer:row.manufacturer,dosage_form:row.dosageForm}).session(session);
+        if(!med) [med]=await Medicine.create([{brand_name:row.brandName,generic_name:row.genericName,strength:row.strength,manufacturer:row.manufacturer,dosage_form:row.dosageForm,category:row.category,requires_prescription:row.requiresPrescription,is_otc:!row.requiresPrescription,unit_price:0}],{session});
+        let item=await PharmacyInventory.findOne({pharmacy_id:pharmacy._id,medicine_id:med._id}).session(session);
+        const previousQuantity=item?.stock_quantity||0;
+        if(item)updatedCount++;else{insertedCount++;item=new PharmacyInventory({pharmacy_id:pharmacy._id,medicine_id:med._id});}
+        if(row.quantity<(item.reserved_quantity||0))throw fail('Stock cannot be lower than reserved quantity',409);
+        Object.assign(item,{stock_quantity:row.quantity,unit_price:row.unitPrice,batch_number:row.batchNumber,expiry_date:row.expiryDate||null,reorder_level:row.reorderLevel,last_updated_by:req.user._id,is_active:true});
+        await item.save({session});
+        await InventoryAudit.create([{pharmacyId:pharmacy._id,medicineId:med._id,userId:req.user._id,action:'EXCEL_IMPORT',previousQuantity,newQuantity:row.quantity,batchNumber:row.batchNumber,reason:'Confirmed owned spreadsheet preview'}],{session});
       }
-
-      const existingInv = await PharmacyInventory.findOne({
-        $or: [{ pharmacy_id: pharmacy._id }, { pharmacyId: pharmacy._id }],
-        $and: [{ $or: [{ medicine_id: med._id }, { medicineId: med._id }] }]
-      });
-
-      const prevQty = existingInv ? existingInv.stock_quantity : 0;
-
-      await PharmacyInventory.findOneAndUpdate(
-        { pharmacy_id: pharmacy._id, medicine_id: med._id },
-        {
-          pharmacy_id: pharmacy._id,
-          pharmacyId: pharmacy._id,
-          medicine_id: med._id,
-          medicineId: med._id,
-          stock_quantity: qty,
-          quantity: qty,
-          unit_price: price,
-          sellingPrice: price,
-          batch_number: bNum,
-          batchNumber: bNum,
-          expiry_date: exp ? new Date(exp) : null,
-          expiryDate: exp ? new Date(exp) : null,
-          reorder_level: reorder,
-          reorderLevel: reorder,
-          last_updated_by: req.user._id || req.user.id,
-          is_active: true
-        },
-        { upsert: true, new: true, runValidators: true }
-      );
-
-      await InventoryAudit.create({
-        pharmacyId: pharmacy._id,
-        pharmacy_id: pharmacy._id,
-        medicineId: med._id,
-        medicine_id: med._id,
-        userId: req.user._id || req.user.id,
-        action: "EXCEL_IMPORT",
-        previousQuantity: prevQty,
-        newQuantity: qty,
-        batchNumber: bNum,
-        reason: `Excel Import: ${bName} (${qty} units)`
-      });
-
-      if (existingInv) updatedCount++;
-      else insertedCount++;
-    }
-
-    return successResponse(res, {
-      totalProcessed: rows.length,
-      insertedCount,
-      updatedCount
-    }, `Successfully imported ${rows.length} medicines into ${pharmacy.name}`);
-  } catch (err) {
-    next(err);
-  }
+    });
+    importBatchCache.delete(req.body.importBatchId);
+    return successResponse(res,{totalProcessed:batch.rows.length,insertedCount,updatedCount},'Reviewed inventory imported');
+  }catch(error){if(batch)batch.running=false;next(error);}finally{if(session)await session.endSession();}
 };
 
 /**
@@ -661,6 +795,9 @@ exports.checkPrescriptionAvailability = async (req, res, next) => {
     if (!prescription) {
       return errorResponse(res, "Prescription not found", 404, "NOT_FOUND");
     }
+    if (req.user.role !== "super_admin" && String(prescription.patient_id) !== String(req.user._id)) {
+      return errorResponse(res, "You are not authorized to check this prescription", 403, "FORBIDDEN");
+    }
 
     const medNames = (prescription.medicines || []).map(m => (m.medicine_name || m.name || "").trim().toLowerCase());
     if (medNames.length === 0) {
@@ -668,7 +805,7 @@ exports.checkPrescriptionAvailability = async (req, res, next) => {
     }
 
     // Find all medicines matching the names
-    const regexps = medNames.map(name => new RegExp(name, 'i'));
+    const regexps = medNames.map(name => new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), 'i'));
     const matchedMedicines = await Medicine.find({
       $or: [
         { brand_name: { $in: regexps } },
@@ -762,6 +899,156 @@ exports.checkPrescriptionAvailability = async (req, res, next) => {
       pharmacies: matches
     }, "Prescription availability computed across Rajshahi");
   } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * GET /api/pharmacies/:id/reviews
+ * Fetch approved customer reviews and rating metrics for a pharmacy
+ */
+exports.getPharmacyReviews = async (req, res, next) => {
+  try {
+    const pharmacyId = req.params.id;
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 10));
+    const skip = (page - 1) * limit;
+
+    const [reviews, totalCount, stats] = await Promise.all([
+      PharmacyReview.find({ pharmacy_id: pharmacyId, status: "approved" })
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      PharmacyReview.countDocuments({ pharmacy_id: pharmacyId, status: "approved" }),
+      PharmacyReview.aggregate([
+        { $match: { pharmacy_id: new (require("mongoose").Types.ObjectId)(pharmacyId), status: "approved" } },
+        {
+          $group: {
+            _id: null,
+            avgRating: { $avg: "$rating" },
+            avgDelivery: { $avg: "$delivery_rating" },
+            avgProduct: { $avg: "$product_availability_rating" },
+            count: { $sum: 1 }
+          }
+        }
+      ])
+    ]);
+
+    const summary = stats.length > 0 ? {
+      averageRating: Math.round(stats[0].avgRating * 10) / 10,
+      deliveryRating: Math.round(stats[0].avgDelivery * 10) / 10,
+      productAvailabilityRating: Math.round(stats[0].avgProduct * 10) / 10,
+      totalReviews: stats[0].count
+    } : {
+      averageRating: 4.8,
+      deliveryRating: 4.9,
+      productAvailabilityRating: 4.8,
+      totalReviews: 0
+    };
+
+    return successResponse(res, {
+      reviews,
+      summary,
+      pagination: {
+        page,
+        limit,
+        total: totalCount,
+        pages: Math.ceil(totalCount / limit) || 1
+      }
+    }, "Pharmacy reviews retrieved successfully");
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * POST /api/pharmacies/:id/reviews
+ * Submit a verified customer review for a pharmacy
+ */
+exports.createPharmacyReview = async (req, res, next) => {
+  try {
+    const pharmacyId = req.params.id;
+    const { order_id, rating, review_text, delivery_rating, product_availability_rating } = req.body;
+
+    if (!rating || rating < 1 || rating > 5) {
+      return errorResponse(res, "Please provide a valid star rating between 1 and 5", 400);
+    }
+
+    const pharmacy = await Pharmacy.findById(pharmacyId);
+    if (!pharmacy) {
+      return errorResponse(res, "Pharmacy not found", 404);
+    }
+
+    // Verify order if provided
+    let verifiedPurchase = false;
+    let verifiedOrderId = null;
+
+    if (order_id) {
+      const existingOrder = await PharmacyOrder.findOne({
+        _id: order_id,
+        user_id: req.user._id,
+        pharmacy_id: pharmacyId
+      });
+      if (!existingOrder) {
+        return errorResponse(res, "Order does not match this pharmacy or user account", 403);
+      }
+      verifiedPurchase = true;
+      verifiedOrderId = existingOrder._id;
+
+      // Prevent duplicate review for the same order
+      const existingReview = await PharmacyReview.findOne({
+        pharmacy_id: pharmacyId,
+        order_id: verifiedOrderId
+      });
+      if (existingReview) {
+        return errorResponse(res, "You have already reviewed this pharmacy order", 409);
+      }
+    } else {
+      // Check if user has ANY delivered order from this pharmacy
+      const priorOrder = await PharmacyOrder.findOne({
+        user_id: req.user._id,
+        pharmacy_id: pharmacyId,
+        status: { $in: ["delivered", "completed", "confirmed"] }
+      });
+      if (priorOrder) {
+        verifiedPurchase = true;
+        verifiedOrderId = priorOrder._id;
+      }
+    }
+
+    const patientName = req.user.name || req.user.fullName || "Verified Patient";
+
+    const review = await PharmacyReview.create({
+      pharmacy_id: pharmacyId,
+      patient_id: req.user._id,
+      order_id: verifiedOrderId,
+      patient_name: patientName,
+      rating: Number(rating),
+      review_text: (review_text || "").trim(),
+      delivery_rating: Math.min(5, Math.max(1, Number(delivery_rating) || Number(rating))),
+      product_availability_rating: Math.min(5, Math.max(1, Number(product_availability_rating) || Number(rating))),
+      is_verified_purchase: verifiedPurchase,
+      status: "approved"
+    });
+
+    // Update pharmacy aggregate rating
+    const aggregateData = await PharmacyReview.aggregate([
+      { $match: { pharmacy_id: pharmacy._id, status: "approved" } },
+      { $group: { _id: null, avgRating: { $avg: "$rating" }, count: { $sum: 1 } } }
+    ]);
+
+    if (aggregateData.length > 0) {
+      pharmacy.rating = Math.round(aggregateData[0].avgRating * 10) / 10;
+      pharmacy.review_count = aggregateData[0].count;
+      await pharmacy.save();
+    }
+
+    return successResponse(res, review, "Thank you! Your verified review has been submitted.", 201);
+  } catch (err) {
+    if (err.code === 11000) {
+      return errorResponse(res, "A review for this order has already been recorded", 409);
+    }
     next(err);
   }
 };

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fungidal-cream-topicalointment-topicalointment-2_3c7deac3",
+  "slug": "fungidal-cream-topicalointment-topicalointment-2",
+  "identity": {
+    "brandName": "Fungidal Cream Topical/Ointment",
+    "genericName": "Miconazole Nitrate 2% Topical",
+    "activeIngredients": [
+      "Miconazole Nitrate 2% Topical"
+    ],
+    "strength": "2%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:50.375Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "5ff5f76d597464e71bc618f32f5d5b717c416be1d5ce5efa8684e2218daff815",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/detail.webp",
+        "checksumSha256": "f7eb77454e92df9c53ecd347887328300e3a1d574425b77317be90f635389e27"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/thumbnail.webp",
+        "checksumSha256": "9833e1ed5eba0fe0dcfe03ce4e7a506d630773c6de26906f6d05785475ea4cb4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fungidal-cream-2.png",
+        "checksumSha256": "3c7deac3c0a2f4436b29c2d4da61b0b3030c290bf712e59ae4e8694ae93c175d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\fungidal-cream-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32410/fungidal-cream-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:50.375Z",
+    "lastUpdatedAt": "2026-10-28T07:57:50.375Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:50.375Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_telmipres-40-tablet-40mg_e14899fb",
+  "slug": "telmipres-40-tablet-40mg",
+  "identity": {
+    "brandName": "Telmipres 40",
+    "genericName": "Telmisartan",
+    "activeIngredients": [
+      "Telmisartan"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:19.338Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/original.webp",
+      "width": 480,
+      "height": 328,
+      "mimeType": "image/webp",
+      "checksumSha256": "7102a4dd14636dc48cfe9f958053a09b3236378b5d6b8f950c2c0febd3774ad7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/detail.webp",
+        "checksumSha256": "313296e0215d9fc039be3e7b43414787a91b6b0db45ed8f091053cb0ca07a4d7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/thumbnail.webp",
+        "checksumSha256": "702a054e77380467b0a26d402359b8b9498a6f348e84ce8394b992463240ee35"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "telmipres-40-tablet-40mg.png",
+        "checksumSha256": "e14899fbf28b66400f27ee6b18ae2cc0827b9a94ff250190fc5f0754f934bc63",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\telmipres-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24477/telmipres-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:19.338Z",
+    "lastUpdatedAt": "2026-10-28T07:55:19.338Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:19.338Z"
+  }
+}

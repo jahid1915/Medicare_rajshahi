@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hydronix-capsule-capsule-500mg_2df6f04d",
+  "slug": "hydronix-capsule-capsule-500mg",
+  "identity": {
+    "brandName": "Hydronix Capsule",
+    "genericName": "Hydroxyurea (Hydroxycarbamide)",
+    "activeIngredients": [
+      "Hydroxyurea (Hydroxycarbamide)"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(500mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 64.8,
+    "listPrice": 72,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:29.250Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "97adee21d7dfd20ff49acf101b6b70bbf4f08778fa52dbcb2b0066c31890a3cc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/detail.webp",
+        "checksumSha256": "0c1a39b5ce61bea496d292260d7ba0fcfa1a693617b141746ea4f97994327d62"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/thumbnail.webp",
+        "checksumSha256": "656e01930582f22f452dee665f0d75b2d028925084d4336574829722ee35a5a2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hydronix-capsule-500mg.png",
+        "checksumSha256": "2df6f04d0434577930061d0c0dc0607b4ddb93f90d30f5340014cda412aa7ee6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\hydronix-capsule-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9212/hydronix-capsule-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:29.250Z",
+    "lastUpdatedAt": "2026-10-28T07:58:29.250Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:29.250Z"
+  }
+}

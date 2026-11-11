@@ -2,12 +2,15 @@ import React, { useState, useEffect } from "react";
 import ResourceCard from "./ResourceCard";
 import ResourceStatusBadge from "./ResourceStatusBadge";
 import BedBookingModal from "../Hospitals/BedBookingModal";
-import { RAJSHAHI_HOSPITALS, MOCK_RESOURCES, RESOURCE_TYPE_CONFIG } from "../../data/rajshahiHospitals";
-import { ArrowLeft, Phone, MapPin, Shield, ShieldCheck, RefreshCw, AlertTriangle, Building2, BedDouble } from "lucide-react";
+import { RESOURCE_TYPE_CONFIG, deriveResourcesFromHospital } from "../../config/hospitalResourceConfig";
+import { ArrowLeft, Phone, MapPin, Shield, ShieldCheck, RefreshCw, AlertTriangle, Building2, BedDouble, Stethoscope, User } from "lucide-react";
+import { hospitalsAPI } from "../../services/api";
+import { useNavigate } from "react-router-dom";
 
 const CATEGORIES = ["All", "Beds", "Cabins", "Critical Care", "Emergency", "OT", "Other"];
 
 export default function HospitalResourceDashboard({ hospitalId, onBack }) {
+  const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("All");
   const [hospital, setHospital] = useState(null);
   const [resources, setResources] = useState([]);
@@ -17,15 +20,39 @@ export default function HospitalResourceDashboard({ hospitalId, onBack }) {
 
   useEffect(() => {
     setLoading(true);
-    // Simulate API fetch — replace with real API call when backend is ready
-    // GET /api/hospitals/:id and GET /api/hospitals/:id/resources
-    setTimeout(() => {
-      const h = RAJSHAHI_HOSPITALS.find(h => h.id === hospitalId) || RAJSHAHI_HOSPITALS[0];
-      const r = MOCK_RESOURCES[h.id] || [];
-      setHospital(h);
-      setResources(r);
+    if (!hospitalId) {
       setLoading(false);
-    }, 400);
+      return;
+    }
+
+    // Fetch live facility data from MongoDB API
+    hospitalsAPI.getById(hospitalId)
+      .then(res => {
+        if (res && res.data) {
+          const h = res.data;
+          setHospital(h);
+          if (Array.isArray(h.resources) && h.resources.length > 0) {
+            setResources(h.resources);
+          } else {
+            // Attempt to query resource records or synthesize directly from verified hospital properties
+            hospitalsAPI.getResources(h._id || hospitalId)
+              .then(rRes => {
+                if (rRes && rRes.data && rRes.data.length > 0) {
+                  setResources(rRes.data);
+                } else {
+                  setResources(deriveResourcesFromHospital(h));
+                }
+              })
+              .catch(() => {
+                setResources(deriveResourcesFromHospital(h));
+              });
+          }
+        }
+      })
+      .catch(err => {
+        console.error("Failed to load hospital from MongoDB:", err);
+      })
+      .finally(() => setLoading(false));
   }, [hospitalId]);
 
   if (loading || !hospital) {
@@ -132,7 +159,7 @@ export default function HospitalResourceDashboard({ hospitalId, onBack }) {
 
         {/* Service Tags */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "16px" }}>
-          {hospital.services.map(s => (
+          {(hospital.services || hospital.specialties || []).map(s => (
             <span key={s} style={{
               padding: "2px 8px", borderRadius: "6px", fontSize: "0.68rem", fontWeight: 600,
               background: "var(--bg-badge)", color: "var(--text-secondary)",
@@ -227,6 +254,94 @@ export default function HospitalResourceDashboard({ hospitalId, onBack }) {
               }}
             />
           ))}
+        </div>
+      )}
+
+      {/* Associated Practicing Doctors */}
+      {hospital.doctor_ids && hospital.doctor_ids.length > 0 && typeof hospital.doctor_ids[0] === 'object' && (
+        <div style={{ marginTop: "32px", marginBottom: "24px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
+            <h2 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Stethoscope size={20} style={{ color: "var(--primary)" }} />
+              Practicing Doctors & Consultants ({hospital.doctor_ids.length})
+            </h2>
+            <button
+              onClick={() => navigate('/doctors')}
+              style={{
+                fontSize: "0.78rem", fontWeight: 700, color: "var(--primary)",
+                background: "none", border: "none", cursor: "pointer"
+              }}
+            >
+              Browse Doctor Directory →
+            </button>
+          </div>
+
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+            gap: "14px"
+          }}>
+            {hospital.doctor_ids.slice(0, 12).map((doc) => (
+              <div
+                key={doc._id}
+                style={{
+                  background: "var(--bg-card)", border: "1.5px solid var(--border-default)",
+                  borderRadius: "12px", padding: "16px", display: "flex", gap: "12px",
+                  alignItems: "center"
+                }}
+              >
+                <div style={{
+                  width: "48px", height: "48px", borderRadius: "50%",
+                  background: "var(--bg-badge)", overflow: "hidden", flexShrink: 0,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  border: "1px solid var(--border-default)"
+                }}>
+                  {doc.profile_image ? (
+                    <img src={doc.profile_image} alt={doc.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  ) : (
+                    <User size={24} style={{ color: "var(--text-muted)" }} />
+                  )}
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--text-primary)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {doc.name}
+                  </div>
+                  <div style={{ fontSize: "0.75rem", color: "var(--primary)", fontWeight: 600 }}>
+                    {doc.specialty}
+                  </div>
+                  {doc.designation && (
+                    <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {doc.designation}
+                    </div>
+                  )}
+                </div>
+                <button
+                  onClick={() => navigate(`/doctors`)}
+                  style={{
+                    padding: "6px 10px", borderRadius: "6px", fontSize: "0.72rem", fontWeight: 700,
+                    background: "var(--bg-badge)", color: "var(--text-primary)", border: "1px solid var(--border-default)",
+                    cursor: "pointer", flexShrink: 0
+                  }}
+                >
+                  Consult
+                </button>
+              </div>
+            ))}
+          </div>
+          {hospital.doctor_ids.length > 12 && (
+            <div style={{ textAlign: "center", marginTop: "12px" }}>
+              <button
+                onClick={() => navigate('/doctors')}
+                style={{
+                  fontSize: "0.8rem", fontWeight: 700, color: "var(--primary)",
+                  background: "var(--bg-badge)", border: "1px solid var(--border-default)",
+                  padding: "8px 20px", borderRadius: "8px", cursor: "pointer"
+                }}
+              >
+                + View all {hospital.doctor_ids.length} doctors practicing here
+              </button>
+            </div>
+          )}
         </div>
       )}
 

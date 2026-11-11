@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_irobest-tablet_5b38f380",
+  "slug": "irobest-tablet",
+  "identity": {
+    "brandName": "Irobest",
+    "genericName": "Iron Polymaltose Complex (Elemental Iron) + Folic Acid + Zinc",
+    "activeIngredients": [
+      "Iron Polymaltose Complex (Elemental Iron)",
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "_ NIPRO JMI Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.5,
+    "listPrice": 35,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:29.789Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "fcd487cba2c0acf50e29231bee25dc9cd3ee26bca11cf047bd74e35f5ea85f2e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/detail.webp",
+        "checksumSha256": "2cc13c41083a6449b839e5aa8e7525478e940e258ff15a9b99f49970f47041be"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/thumbnail.webp",
+        "checksumSha256": "bdb7138be1a5173d999b818012e4415cd07dd957b94b06a63cc39556956ed317"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "irobest-tablet.png",
+        "checksumSha256": "5b38f3808b174251b5782a1d6f939c520876b4d763b9aed63b0f1631735d6376",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\irobest-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24731/irobest-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:29.789Z",
+    "lastUpdatedAt": "2026-10-28T07:56:29.789Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:29.789Z"
+  }
+}

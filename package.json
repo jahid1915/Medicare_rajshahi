@@ -10,7 +10,16 @@
     "dev:backend": "npm run dev --prefix backend",
     "build:frontend": "npm install --prefix frontend && npm run build --prefix frontend",
     "install:all": "npm install --prefix frontend && npm install --prefix backend",
-    "test:db": "node backend/test-db.js"
+    "test:db": "node backend/test-db.js",
+    "security:scan": "node backend/scripts/preCommitSecurityScan.js",
+    "sync:passwords": "node backend/scripts/syncPasswordsMd.js",
+    "medicines:scan": "node backend/scripts/medicineCatalogCli.js scan",
+    "medicines:extract": "node backend/scripts/medicineCatalogCli.js extract",
+    "medicines:import": "node backend/scripts/medicineCatalogCli.js import",
+    "medicines:verify": "node backend/scripts/medicineCatalogCli.js verify",
+    "medicines:export": "node backend/scripts/medicineCatalogCli.js export",
+    "medicines:report": "node backend/scripts/medicineCatalogCli.js report",
+    "medicines:test": "npm run medicines:test --prefix backend"
   },
   "keywords": [],
   "author": "",

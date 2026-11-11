@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mexlo-drops-eyeear-drops-eyeear-drops-030_e96d034b",
+  "slug": "mexlo-drops-eyeear-drops-eyeear-drops-030",
+  "identity": {
+    "brandName": "Mexlo Drops Eye/Ear Drops",
+    "genericName": "Lomefloxacin 0.3% Eye or Ear prep",
+    "activeIngredients": [
+      "Lomefloxacin 0.3% Eye or Ear prep"
+    ],
+    "strength": "0.30%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye/Ear Drops-(0.30%)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": 0.33,
+    "discountPercent": 10,
+    "priceUnit": "Eye/Ear Drops-(0.30%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:13.111Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "fae19e50465e632d69d6e446106e9aa21518e22a599c3dcb313afc67e1f167de",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/detail.webp",
+        "checksumSha256": "12ece2f9f0317164285c3b310b50200a7db67098f12e49d3e0ba557f4a4b7cd4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/thumbnail.webp",
+        "checksumSha256": "bad444b8a1d5d58b133738dc15ee42dd75857feec61f1af632b651558b45f7b1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mexlo-eye-ear-drops-0-30.png",
+        "checksumSha256": "e96d034b60ad89719bb5fb2463fad2bf3270b67f42403027e14638d12b80f858",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\mexlo-eye-ear-drops-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24486/mexlo-eye-ear-drops-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:13.111Z",
+    "lastUpdatedAt": "2026-10-28T07:57:13.111Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:13.111Z"
+  }
+}

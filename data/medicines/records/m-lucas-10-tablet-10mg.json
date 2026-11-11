@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_m-lucas-10-tablet-10mg_c830b4f4",
+  "slug": "m-lucas-10-tablet-10mg",
+  "identity": {
+    "brandName": "M-Lucas 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 229.5,
+    "listPrice": 255,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:52.983Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "a64fa4512d66f046566667389764814d333ec118cfafe234f8b1f39e30c464f0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/detail.webp",
+        "checksumSha256": "eefbe8f1878ad520dfcdb7c7e11b959257dfe3f01b5bff92a44da63afbea5322"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/thumbnail.webp",
+        "checksumSha256": "868b8bf5d7e753a02e279b5f3304503fe0b461139121125a54d5d930b7cf085b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "m-lucas-10-tablet-10mg.png",
+        "checksumSha256": "c830b4f4d31dfdb525f77dd9d1ee84ad57b03ecb4c6be70873c3aea850bd3c07",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\m-lucas-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11080/m-lucas-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:52.983Z",
+    "lastUpdatedAt": "2026-10-28T08:03:52.983Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:52.983Z"
+  }
+}

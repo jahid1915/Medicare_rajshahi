@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_curafin-30gm-cream-topicalointment-topicalointment-30gm_747b395d",
+  "slug": "curafin-30gm-cream-topicalointment-topicalointment-30gm",
+  "identity": {
+    "brandName": "Curafin 30gm Cream Topical/Ointment",
+    "genericName": "Amorolfine Hydrochloride",
+    "activeIngredients": [
+      "Amorolfine Hydrochloride"
+    ],
+    "strength": "30gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "3 Navana Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.25,
+    "listPrice": 0.28,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:48.578Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/original.webp",
+      "width": 480,
+      "height": 324,
+      "mimeType": "image/webp",
+      "checksumSha256": "a5210feecbf09f4d64f118d7c006f496412e46ad933829f85ea6b678057ce145",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/detail.webp",
+        "checksumSha256": "b4d76c5e73bb58dd3db5358067c24b71e6ff43fe433c14d29ed216ae16a8149f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/thumbnail.webp",
+        "checksumSha256": "b49a8b8243dd7edebe2143a671567de52d7517ff69a859d9955d19e7763ea74a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "curafin-30gm-cream-0-25.png",
+        "checksumSha256": "747b395d663ccd695599da0c6693c0fb3bbb8770a998ab10e8c8a1bb65868c46",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\curafin-30gm-cream-0-25.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28835/curafin-30gm-cream-0-25"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:48.578Z",
+    "lastUpdatedAt": "2026-10-28T08:00:48.578Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:48.578Z"
+  }
+}

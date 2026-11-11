@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monas-5-tablet-5mg_1c1af81e",
+  "slug": "monas-5-tablet-5mg",
+  "identity": {
+    "brandName": "Monas 5",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 121.5,
+    "listPrice": 135,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:55.106Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "0685a4865d059aa2f16321eed9ff71e7c5f4a4771b07b20e879917736f39139d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/detail.webp",
+        "checksumSha256": "6563da6aab871d2a101ba67e36e92aa5ccccdc9fd765cadca60e74af4d106f90"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/thumbnail.webp",
+        "checksumSha256": "800581c8536b2944bf3d0bdc461d05da50d2fac014639c768ac17a92d6cef816"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monas-5-tablet-5mg.png",
+        "checksumSha256": "1c1af81eac8e886ec81693bc67a3dd452d09f7e543d93cb5bef1aa2876e89d20",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\monas-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27567/monas-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:55.106Z",
+    "lastUpdatedAt": "2026-10-28T08:03:55.106Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:55.106Z"
+  }
+}

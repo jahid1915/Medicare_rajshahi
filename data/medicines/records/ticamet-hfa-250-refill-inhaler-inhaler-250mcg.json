@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ticamet-hfa-250-refill-inhaler-inhaler-250mcg_1f0a3f64",
+  "slug": "ticamet-hfa-250-refill-inhaler-inhaler-250mcg",
+  "identity": {
+    "brandName": "Ticamet HFA 250 Refill Inhaler",
+    "genericName": "Salmeterol + Fluticasone",
+    "activeIngredients": [
+      "Salmeterol",
+      "Fluticasone"
+    ],
+    "strength": "250mcg",
+    "dosageForm": "Inhaler",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Inhaler"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 625.5,
+    "listPrice": 695,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:10.836Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "68e7c2e7866b8a6935ac573cc679de5d228b2601657214baa09437c55aa1fe6a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/detail.webp",
+        "checksumSha256": "16a389fb26b3d4cdc044afb84c7af1eb9a49e0cab36d5f9e9fd2373e72c59064"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/thumbnail.webp",
+        "checksumSha256": "0bf0b39467862558b719634e76cbc7bb40307438256a75393cdfafab73454762"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ticamet-hfa-250-refill-inhaler-25mcg-250mcg.png",
+        "checksumSha256": "1f0a3f64ecdd63ff58e84c1d2e6c5f36ea6a647c2e11f4db6db3604a7bc189f2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\ticamet-hfa-250-refill-inhaler-25mcg-250mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/29193/ticamet-hfa-250-refill-inhaler-25mcg-250mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:10.836Z",
+    "lastUpdatedAt": "2026-10-28T08:04:10.836Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:10.836Z"
+  }
+}

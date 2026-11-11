@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pentothal-sodium-injection-injection_48bc1d5f",
+  "slug": "pentothal-sodium-injection-injection",
+  "identity": {
+    "brandName": "Pentothal Sodium Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": null,
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:45.252Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "5696a9e88b8ae9fc6ed34346130916ff63a51589e9558a69ea2b7a630e8e364d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/detail.webp",
+        "checksumSha256": "ebb1a24f27f444c7a6db1d1b927c788e581536eac5fe2042415434f382650aba"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/thumbnail.webp",
+        "checksumSha256": "3f6f8ea6ce902c401df7321bd2b4f5926e8b1f67ebc5aca08a841ea57c4b80e4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pentothal-sodium-injection.png",
+        "checksumSha256": "48bc1d5f05bda6c7169996cda53686213e90b0bf9ff6d1ecb91c2507246deb0f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\pentothal-sodium-injection.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22758/pentothal-sodium-injection"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:45.252Z",
+    "lastUpdatedAt": "2026-10-28T08:05:45.252Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:45.252Z"
+  }
+}

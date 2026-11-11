@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_vitamin-c-250-tablet-250mg_c573b4ef",
+  "slug": "vitamin-c-250-tablet-250mg",
+  "identity": {
+    "brandName": "Vitamin C 250",
+    "genericName": "Vitamin C (Ascorbic Acid)",
+    "activeIngredients": [
+      "Vitamin C (Ascorbic Acid)"
+    ],
+    "strength": "250mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(250mg)",
+    "manufacturer": "MA Aion Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 14.85,
+    "listPrice": 16.5,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(250mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:25.596Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "6b34766d7788693994c49260ecc6fabc63526e4546b98c3a377cfae6be5e4d63",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/detail.webp",
+        "checksumSha256": "b22202cda58d871e8560d361bc465746f16441b71048b8efb2369aa5fa86e55a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/thumbnail.webp",
+        "checksumSha256": "dbeb7b4efa06785213fc9169bb28175ac1a48ea25ba0117b1328bd085c27e20c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "vitamin-c-250-tablet-250mg.png",
+        "checksumSha256": "c573b4ef14738e6804070db7800904d4b9161874a739ec6231ed9865f54da72a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\vitamin-c-250-tablet-250mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20125/vitamin-c-250-tablet-250mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:25.596Z",
+    "lastUpdatedAt": "2026-10-28T08:02:25.596Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:25.596Z"
+  }
+}

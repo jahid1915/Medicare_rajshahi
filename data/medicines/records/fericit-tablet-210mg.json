@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fericit-tablet-210mg_0303f334",
+  "slug": "fericit-tablet-210mg",
+  "identity": {
+    "brandName": "Fericit",
+    "genericName": "Ferric Citrate",
+    "activeIngredients": [
+      "Ferric Citrate"
+    ],
+    "strength": "210mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(210mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(210mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:19.586Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "e6485a20f66648d070012600144dceb8fea7869cc98f1d1a9f1a52f8e5c256b4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/detail.webp",
+        "checksumSha256": "5b4da1f372b1d75d1a3870348dcbe9db3f9e26f3d8e6483e295f3c789fb3f659"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/thumbnail.webp",
+        "checksumSha256": "eef197e52578c6e65e9cb8f7b227f12840569035f442f1c416b81c65ccef5fda"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fericit-tablet-210mg.png",
+        "checksumSha256": "0303f334688b4b61a6223a1d665a5f9733474c5226edbf84d5238969d73a6839",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\fericit-tablet-210mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/71872/fericit-tablet-210mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:19.586Z",
+    "lastUpdatedAt": "2026-10-28T07:56:19.586Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:19.586Z"
+  }
+}

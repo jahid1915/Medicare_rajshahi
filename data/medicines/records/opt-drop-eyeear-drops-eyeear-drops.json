@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_opt-drop-eyeear-drops-eyeear-drops_3e6ac0a1",
+  "slug": "opt-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "OPT Drop Eye/Ear Drops",
+    "genericName": "Olopatadine",
+    "activeIngredients": [
+      "Olopatadine"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(0.70%)",
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.7,
+    "listPrice": 0.78,
+    "discountPercent": 10,
+    "priceUnit": "eye_drop-(0.70%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:23.177Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "1035ebf7b6be92dd39a9e3c55d88ab77fc1c4589da8e0d85cdccc1badc334a54",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/detail.webp",
+        "checksumSha256": "9b72a8c301ee05c5a73efe20ee60162037097cc466c79df51aaacf3d8b2fb71a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/thumbnail.webp",
+        "checksumSha256": "6f4beba17fa6b59b3aa21835d8f4c3a46c5a5144fbe021b72d02a7ac4f9b84ea"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "opt-eye-drop-0-70.png",
+        "checksumSha256": "3e6ac0a1fee5d7cae47b64c5481d8af5a5220ab962254274cc59f36cb75001c0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\opt-eye-drop-0-70.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66695/opt-eye-drop-0-70"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:23.177Z",
+    "lastUpdatedAt": "2026-10-28T07:57:23.177Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:23.177Z"
+  }
+}

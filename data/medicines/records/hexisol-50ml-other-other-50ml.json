@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hexisol-50ml-other-other-50ml_f8517e74",
+  "slug": "hexisol-50ml-other-other-50ml",
+  "identity": {
+    "brandName": "Hexisol 50ml Other",
+    "genericName": "Chlorhexidine Gluconate",
+    "activeIngredients": [
+      "Chlorhexidine Gluconate"
+    ],
+    "strength": "50ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 549.5,
+    "listPrice": 610.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:59.889Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "c6e7d68d3e973c23369a6e17c4acc60b0b0cd89d6e7aa8d726a378c6aeb8e3b4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/detail.webp",
+        "checksumSha256": "5db5dfe00464863dfa9938ca37130a1e518fb15bba5b5424e6e7b488874c2bfe"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/thumbnail.webp",
+        "checksumSha256": "5048483d4ad2b8e8a850179443967990edd9c2cd216084adc3bed55db3187d31"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/hexisol-50ml-other-other-50ml/c6e7d68d3e97/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hexisol-50ml-hand-rub.png",
+        "checksumSha256": "f8517e74af38c36bc63a6e974d82c9db24c3797ae6c243f4f175a085a5cd73d2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\hexisol-50ml-hand-rub.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/48362/hexisol-50ml-hand-rub"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:59.889Z",
+    "lastUpdatedAt": "2026-10-28T08:00:59.889Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:59.889Z"
+  }
+}

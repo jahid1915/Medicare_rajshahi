@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_utracet-tablet-375mg_31fe267a",
+  "slug": "utracet-tablet-375mg",
+  "identity": {
+    "brandName": "Utracet",
+    "genericName": "Paracetamol + Tramadol Hydrochloride",
+    "activeIngredients": [
+      "Paracetamol",
+      "Tramadol Hydrochloride"
+    ],
+    "strength": "37/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(325mg+37.5mg)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(325mg+37.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:42.752Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "525371ef60acaa55b4052bd029f82f37047e0155c0a13a21728a4f8aa70f1787",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/detail.webp",
+        "checksumSha256": "a1f93945d32582df0a524e829d2e3ab0c4461e699315a90f7d2c29666a4d0abf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/thumbnail.webp",
+        "checksumSha256": "cb0e3840714927b445ae8d2be0cd986a74a61db4ca1dbe6faef58ec865c89586"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "utracet-tablet-325mg-37-5mg.png",
+        "checksumSha256": "31fe267a8224fb0e22e8b6226ab03eff0a68ce32f0d24ad52ec575ecc7be60dd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\utracet-tablet-325mg-37-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19583/utracet-tablet-325mg-37-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:42.752Z",
+    "lastUpdatedAt": "2026-10-28T08:01:42.752Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:42.752Z"
+  }
+}

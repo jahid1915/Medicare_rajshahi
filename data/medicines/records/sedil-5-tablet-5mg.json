@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sedil-5-tablet-5mg_281223a6",
+  "slug": "sedil-5-tablet-5mg",
+  "identity": {
+    "brandName": "Sedil 5",
+    "genericName": "Diazepam",
+    "activeIngredients": [
+      "Diazepam"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 13.2,
+    "listPrice": 14.67,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:53.860Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "19a6d40bca67c958690b19092ad3bf3392a4e239c285089b4b69fc573f712247",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/detail.webp",
+        "checksumSha256": "8fd419a9578a6e93ca3ef0dd0b8b22a8af66967a8cac25a0e936d13bffd9bebf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/thumbnail.webp",
+        "checksumSha256": "5499ee6b08cc3e677da8e13d64f6eacddaf680d0557ea7d9cd5d6a8a396ea00f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sedil-5-tablet-5mg.png",
+        "checksumSha256": "281223a6703049f1279b6ea7e8d623d6db46a0da6f47d464b9b23b9c0aac6bdd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\sedil-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17188/sedil-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:53.860Z",
+    "lastUpdatedAt": "2026-10-28T07:59:53.860Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:53.860Z"
+  }
+}

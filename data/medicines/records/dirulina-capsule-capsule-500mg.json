@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dirulina-capsule-capsule-500mg_82122527",
+  "slug": "dirulina-capsule-capsule-500mg",
+  "identity": {
+    "brandName": "Dirulina Capsule",
+    "genericName": "Spirulina",
+    "activeIngredients": [
+      "Spirulina"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(500mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 526.66,
+    "listPrice": 585.18,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:38.453Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "ea0d21956da9b33e5cd90a71dce7606a47b4519d2a57ab5783e36e4078bc428d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/detail.webp",
+        "checksumSha256": "a7508510d74c0a4c72a5285784190e57e36f8ebd01fd3dc7f07771986018124f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/thumbnail.webp",
+        "checksumSha256": "250a4c80f73dae49573ee04b40b88441bb9dd0913472e57c1e99958240106650"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dirulina-capsule-500mg.png",
+        "checksumSha256": "821225273f64c3ac79d4f08532e21f94726c6e171ea2ecd771473bef6fcddea7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\dirulina-capsule-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31205/dirulina-capsule-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:38.453Z",
+    "lastUpdatedAt": "2026-10-28T07:55:38.453Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:38.453Z"
+  }
+}

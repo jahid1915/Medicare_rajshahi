@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_biotab-tablet-5000mcg_c6fb76a7",
+  "slug": "biotab-tablet-5000mcg",
+  "identity": {
+    "brandName": "Biotab",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "5000mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(5000meg)",
+    "manufacturer": "2) The ibn sina Pharmaceutical ind. Lta. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(5000meg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:55:28.318Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "099597ec93badd09d363df8839493f302e9b0a54593563b52da87f0214b431df",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/detail.webp",
+        "checksumSha256": "5f46009615b38f2c53590a00d2e91829e3909aba52e0c10c5fccf66cd943076a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/thumbnail.webp",
+        "checksumSha256": "ecbd2860e55f273f87a7dfbb8a626f275ce8c3990c1043e54c8163318ddbd5f4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "biotab-tablet-5000mcg.png",
+        "checksumSha256": "c6fb76a7ce266649cd9afa89ede64b5f4adcf0e9e861daab1c2ac1852d5d448a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\biotab-tablet-5000mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/40426/biotab-tablet-5000mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:28.318Z",
+    "lastUpdatedAt": "2026-10-28T07:55:28.318Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:28.318Z"
+  }
+}

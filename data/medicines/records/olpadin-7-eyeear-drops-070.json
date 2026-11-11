@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_olpadin-7-eyeear-drops-070_13674fe4",
+  "slug": "olpadin-7-eyeear-drops-070",
+  "identity": {
+    "brandName": "Olpadin 7",
+    "genericName": "Olopatadine",
+    "activeIngredients": [
+      "Olopatadine"
+    ],
+    "strength": "0.70%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.70%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.7,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(0.70%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:31.613Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/original.webp",
+      "width": 483,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "09896882b884a4d71c3fbfaca1ffc13cf11fff803498fdcac453ad64c06288dd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/detail.webp",
+        "checksumSha256": "1fa33bbbe697b4fee3785e227d1da86633e8663ace67ff6f2ef2b24c4f31100a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/thumbnail.webp",
+        "checksumSha256": "d848b429fed95fd1219e57223dacdef62328d955e4f70293eb19a00e4f5e5098"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/olpadin-7-eyeear-drops-070/09896882b884/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "such as eye pain or irritation, dry eyes, abnormal sensation in the eyes, headache may occur after",
+      "using Olpadin 7. These are usually mild and may not be with everyone.",
+      "It may cause short term blurring of vision when first used. Use caution before driving or using machines.",
+      "Any of the side effects other than mentioned above if occur, do consult the treating physician.",
+      "Make sure to use within 4 weeks of opening the bottle.",
+      "] Brief Description",
+      "lication",
+      "ergic conjunctivitis",
+      "ult Dose",
+      "ults: One drop in each affected eye once a day."
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "olpadin-7-eye-drop-0-70.png",
+        "checksumSha256": "13674fe411659496bb46d11b1e3633bd1fb95e95a2d178978b583841832d5fde",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\olpadin-7-eye-drop-0-70.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31672/olpadin-7-eye-drop-0-70"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:01:31.613Z",
+    "lastUpdatedAt": "2026-10-28T06:01:31.613Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:31.613Z"
+  }
+}

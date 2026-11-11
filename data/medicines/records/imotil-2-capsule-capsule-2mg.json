@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_imotil-2-capsule-capsule-2mg_fde56fe0",
+  "slug": "imotil-2-capsule-capsule-2mg",
+  "identity": {
+    "brandName": "Imotil 2 Capsule",
+    "genericName": "Loperamide",
+    "activeIngredients": [
+      "Loperamide"
+    ],
+    "strength": "2mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(2mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(2mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:52.987Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "75599b264e02f1dc00831789869875b75fb4569cacaf10cbeb139d7c4e5350aa",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/detail.webp",
+        "checksumSha256": "d7ac10efa04b0b428dfa401287852b81d9f091ab2c6994a68ece74cbe536d51f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/thumbnail.webp",
+        "checksumSha256": "fdf3881e7502bfa7a1e37ac12cf06365ecca5a72aafa7c8ade43d1f1851655c5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "imotil-2-capsule-2mg.png",
+        "checksumSha256": "fde56fe02831596fe251471fbc48401da6e319423c4dc42a393be2c84ef11a86",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\imotil-2-capsule-2mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9358/imotil-2-capsule-2mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:52.987Z",
+    "lastUpdatedAt": "2026-10-28T08:02:52.987Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:52.987Z"
+  }
+}

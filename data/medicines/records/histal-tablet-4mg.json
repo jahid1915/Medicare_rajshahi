@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_histal-tablet-4mg_4c1881bd",
+  "slug": "histal-tablet-4mg",
+  "identity": {
+    "brandName": "Histal",
+    "genericName": "Chiorpheniramine Maleate",
+    "activeIngredients": [
+      "Chiorpheniramine Maleate"
+    ],
+    "strength": "4mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(4mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 57.56,
+    "listPrice": 63.96,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(4mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:03:34.544Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "968799c482079ed7d192abe8b03ecc08ab73fec6547b31575bc5e82c822ad536",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/detail.webp",
+        "checksumSha256": "aeabc57090dde4f89255fbaeb07266ffa70b1217833e39dd5b133c0689e5818e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/thumbnail.webp",
+        "checksumSha256": "1266d7ebc0ecca768514eb3abb70017a835b9d3d26d497de6c69fa76d1b28a1d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "histal-tablet-4mg.png",
+        "checksumSha256": "4c1881bd4b8ae66595233ed199862146113dd125e822b7e1b0a8f803f580c3dd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\histal-tablet-4mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9137/histal-tablet-4mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:34.544Z",
+    "lastUpdatedAt": "2026-10-28T08:03:34.544Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:34.544Z"
+  }
+}

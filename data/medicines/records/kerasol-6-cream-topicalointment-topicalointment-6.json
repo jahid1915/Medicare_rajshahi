@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_kerasol-6-cream-topicalointment-topicalointment-6_854c7a5e",
+  "slug": "kerasol-6-cream-topicalointment-topicalointment-6",
+  "identity": {
+    "brandName": "Kerasol 6% Cream Topical/Ointment",
+    "genericName": "Salicylic Acid 6% & 12% Topical",
+    "activeIngredients": [
+      "Salicylic Acid 6% & 12% Topical"
+    ],
+    "strength": "6%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 558.5,
+    "listPrice": 620.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:02.392Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "f3d99cb3d33cd6f263d8f10812cd1a2ddb4b1f9206fc7b688981b6a2658a803e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/detail.webp",
+        "checksumSha256": "9f3d9263e675f6b92de202a427c56698e8771bac8c10a9aaf46b92172cab182e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/thumbnail.webp",
+        "checksumSha256": "83076a8a8b3c52aca9182fd6437a58e19468a3edfbacdbcd2adfdde8252ed222"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "kerasol-6-cream-6.png",
+        "checksumSha256": "854c7a5e5c69236d41af68221ca966039b2b691fc90dcfc547d371842704c82c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\kerasol-6-cream-6.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22346/kerasol-6-cream-6"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:02.392Z",
+    "lastUpdatedAt": "2026-10-28T08:01:02.392Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:02.392Z"
+  }
+}

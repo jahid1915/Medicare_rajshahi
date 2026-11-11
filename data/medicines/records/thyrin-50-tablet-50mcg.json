@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_thyrin-50-tablet-50mcg_30336c66",
+  "slug": "thyrin-50-tablet-50mcg",
+  "identity": {
+    "brandName": "Thyrin 50",
+    "genericName": "Levothyroxine Sodium",
+    "activeIngredients": [
+      "Levothyroxine Sodium"
+    ],
+    "strength": "50mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50meg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 530.38,
+    "listPrice": 589.31,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:40.716Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "7a96582ac33425d384fd277ac103be68d9102aa687b4c74df23b3c73e7da245b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/detail.webp",
+        "checksumSha256": "173a86ad0ed03cde2d366fba3d0997e4f2989ec04a8b1fc2ec52dfe7f0bd1ecf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/thumbnail.webp",
+        "checksumSha256": "a851c9003bad6fb30d41c70db9ab136066aa9a2ac632567d3cd5fed5b341aab7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "thyrin-50-tablet-50mcg.png",
+        "checksumSha256": "30336c66808c56bde5baf6c66f8b60498ac2f54a38bebcb9ab82908137ebe8ca",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\thyrin-50-tablet-50mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18645/thyrin-50-tablet-50mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:40.716Z",
+    "lastUpdatedAt": "2026-10-28T08:00:40.716Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:40.716Z"
+  }
+}

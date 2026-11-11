@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_delfex-120-tablet-120mg_73c17ccd",
+  "slug": "delfex-120-tablet-120mg",
+  "identity": {
+    "brandName": "Delfex 120",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "120mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(120mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(120mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:24.721Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "d8ba6e9609440059d20e32e67887a787e085debc7879499dc9d953987f6c6594",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/detail.webp",
+        "checksumSha256": "9c1c482a75a003e9bcc7514b9fffa26d302193a32f86ac305d38c89bf64dcd32"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/thumbnail.webp",
+        "checksumSha256": "ad2d45b6e19b6dfa35ab9cf7e0e0057749c29654b71d13bc9255b258b339a32e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "delfex-120-tablet-120mg.png",
+        "checksumSha256": "73c17ccda95b8ef558e83abe2ef776555e802e04273b1323b07d56c24384e856",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\delfex-120-tablet-120mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25280/delfex-120-tablet-120mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:24.721Z",
+    "lastUpdatedAt": "2026-10-28T08:03:24.721Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:24.721Z"
+  }
+}

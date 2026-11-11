@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_drylief-sud-drop-eyeear-drops-eyeear-drops-1_e9a17b28",
+  "slug": "drylief-sud-drop-eyeear-drops-eyeear-drops-1",
+  "identity": {
+    "brandName": "Drylief SUD Drop Eye/Ear Drops",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:04.212Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "da240bdfa36ffc3fb0ac9533f5075d0b888adda49b9840660d5d850026ea3bcd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/detail.webp",
+        "checksumSha256": "3639701cd763b0eadc917bf4a68185cdd239743b103c699d79c48504608bb00d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/thumbnail.webp",
+        "checksumSha256": "f776800e3a6c91a84bf5c845f9e9cf44bfd0e04f431b2fbd2f61ff7fd7c75fc8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-drop-eyeear-drops-eyeear-drops-1/da240bdfa36f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "drylief-sud-eye-drop-1.png",
+        "checksumSha256": "e9a17b2881d35d450eced9797dd4869808104e979160a349108226b009a09358",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\drylief-sud-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/60613/drylief-sud-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:04.212Z",
+    "lastUpdatedAt": "2026-10-28T07:57:04.212Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:04.212Z"
+  }
+}

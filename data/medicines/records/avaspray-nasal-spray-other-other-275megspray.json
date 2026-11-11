@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_avaspray-nasal-spray-other-other-275megspray_dddc940a",
+  "slug": "avaspray-nasal-spray-other-other-275megspray",
+  "identity": {
+    "brandName": "Avaspray Nasal Spray Other",
+    "genericName": "Fluticasone Furoate Nasal prep",
+    "activeIngredients": [
+      "Fluticasone Furoate Nasal prep"
+    ],
+    "strength": "27.5meg/Spray",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:37.851Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "f953084bd02556f2df945499c33fb18bdd5c2dfa5edcf2b569f661980d7ac096",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/detail.webp",
+        "checksumSha256": "5342cf90ce55c4cf2bd7d1f11a0dfc1c8d8c7d243930b6ef9e35e4eb1fd141ca"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/thumbnail.webp",
+        "checksumSha256": "163e78df04aead38ef63d4eb6e56c7b7e91a768acfa7ae12afc933b55a985d95"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "avaspray-nasal-spray-nasal-spray-27-5mcg-spray.png",
+        "checksumSha256": "dddc940a64746f8f3edd5384f02513190d57d6f05b58d15b5ecf4b6bbcadd237",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\avaspray-nasal-spray-nasal-spray-27-5mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1861/avaspray-nasal-spray-nasal-spray-27-5mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:37.851Z",
+    "lastUpdatedAt": "2026-10-28T07:57:37.851Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:37.851Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_apetiz-suspension-suspension-200mg5ml_906b2e4f",
+  "slug": "apetiz-suspension-suspension-200mg5ml",
+  "identity": {
+    "brandName": "Apetiz Suspension",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "200mg/5ml",
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": "Oral Suspension-(200mg/5mi)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Oral Suspension-(200mg/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:15.609Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "e1c83a31e6a0beff91a0ee63e70346015589fe21d74b818b2bfe7a028fcfa389",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/detail.webp",
+        "checksumSha256": "0452fa0c04495948939f20c5ee00b704ec42b74b434503f1aad4456e904224f4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/thumbnail.webp",
+        "checksumSha256": "1b558bcb9fba4c8489435d33140abafc01a05f26c2ddd74296618d58eeed8e4f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "apetiz-oral-suspension-200mg-5ml.png",
+        "checksumSha256": "906b2e4f3b4371d7c7462862deea9860af4d0f3325313242406dc7095bf83f7b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\apetiz-oral-suspension-200mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30384/apetiz-oral-suspension-200mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:15.609Z",
+    "lastUpdatedAt": "2026-10-28T07:58:15.609Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:15.609Z"
+  }
+}

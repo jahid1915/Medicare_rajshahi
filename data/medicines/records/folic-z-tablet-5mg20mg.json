@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_folic-z-tablet-5mg20mg_3f374c26",
+  "slug": "folic-z-tablet-5mg20mg",
+  "identity": {
+    "brandName": "Folic Z",
+    "genericName": "Folic Acid + Zinc",
+    "activeIngredients": [
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": "5mg/20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(Smg+20mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 22.5,
+    "listPrice": 25,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(Smg+20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:07.184Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "b18f60c23ce6b61377b13e87acf261ccad15114d9b2ab4b0f9213468a5474308",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/detail.webp",
+        "checksumSha256": "709e7feb1055a876f5f62a7161bdf7bd8efa907b0be96880245b91f694443bb9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/thumbnail.webp",
+        "checksumSha256": "2b81b6cc2bf4c3040b86374d56e03360cf767fe4f5ff1be4e2d95bee8bbe7343"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "folic-z-tablet-5mg-20mg.png",
+        "checksumSha256": "3f374c26eb0c7f6e134a2e3b0858bc833e88ae9cfbb9b94fee9efbe35636fe87",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\folic-z-tablet-5mg-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8121/folic-z-tablet-5mg-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:07.184Z",
+    "lastUpdatedAt": "2026-10-28T08:02:07.184Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:07.184Z"
+  }
+}

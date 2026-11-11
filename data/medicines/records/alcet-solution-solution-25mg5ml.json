@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alcet-solution-solution-25mg5ml_6ae52439",
+  "slug": "alcet-solution-solution-25mg5ml",
+  "identity": {
+    "brandName": "Alcet Solution",
+    "genericName": "Levocetrizine Dihydrochloride 0.1%",
+    "activeIngredients": [
+      "Levocetrizine Dihydrochloride 0.1%"
+    ],
+    "strength": "2/5mg/5ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ke} Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:03:14.346Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "1271807379ae77b46825d7697f037f8b904dd8784389ee3386322abfe9a562b1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/detail.webp",
+        "checksumSha256": "3c6f014a3286314cf8d0d31aa65e053e4825df974581ff5c9ddcbdb74bbd5089"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/thumbnail.webp",
+        "checksumSha256": "9c5c3a85cfc6c5d4ce804bea7a4276a527122504a51031c33e647446d009c4e9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alcet-oral-solution-2-5mg-5ml.png",
+        "checksumSha256": "6ae52439c75f41d501e23f4f2629d438966a87fb363b61314a41f1b43b657d85",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\alcet-oral-solution-2-5mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24184/alcet-oral-solution-2-5mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:14.346Z",
+    "lastUpdatedAt": "2026-10-28T08:03:14.346Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:14.346Z"
+  }
+}

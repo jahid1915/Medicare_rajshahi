@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tuspel-syrup-syrup-15mg5ml_12913ffd",
+  "slug": "tuspel-syrup-syrup-15mg5ml",
+  "identity": {
+    "brandName": "Tuspel Syrup",
+    "genericName": "Guaifenesin+Dextromethorphan+Menthol",
+    "activeIngredients": [
+      "Guaifenesin",
+      "Dextromethorphan",
+      "Menthol"
+    ],
+    "strength": "15mg/5ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(200mg+15mg+15ma/Smi)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 76.5,
+    "listPrice": 85,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(200mg+15mg+15ma/Smi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:14.297Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "888a159e241a157bcaa186bd302fdd20ea871e160790e028f40767cc4feeb062",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/detail.webp",
+        "checksumSha256": "09b0c4754be5e105a5cfe8b943a4be79e61bffefc48af1e8b6f13800caeca868"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/thumbnail.webp",
+        "checksumSha256": "b518a3c5926edc0b3f4ce48def81e171a9d85a0d0693ad703686c4ff4001f617"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tuspel-syrup-200mg-15mg-5ml.png",
+        "checksumSha256": "12913ffdbe632a2cebf5a95023f7ab1b3c5262e21a7ebfcb6fcb07cc4664884c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\tuspel-syrup-200mg-15mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22230/tuspel-syrup-200mg-15mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:14.297Z",
+    "lastUpdatedAt": "2026-10-28T08:04:14.297Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:14.297Z"
+  }
+}

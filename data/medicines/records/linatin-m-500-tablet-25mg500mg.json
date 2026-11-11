@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_linatin-m-500-tablet-25mg500mg_d88dc029",
+  "slug": "linatin-m-500-tablet-25mg500mg",
+  "identity": {
+    "brandName": "Linatin M 500",
+    "genericName": "Linagliptin + Metformin Hydrochloride",
+    "activeIngredients": [
+      "Linagliptin",
+      "Metformin Hydrochloride"
+    ],
+    "strength": "2/5mg/500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2.5mg+500mg)",
+    "manufacturer": "Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2.5mg+500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:26.099Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "9876b6c2b8dedc55db0d9e381bfe14fd25e93bb4708d22e609ec38898eef9bf3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/detail.webp",
+        "checksumSha256": "202cf33b09aa5768ec7d575c9a0d2b3ef4ec0c5a16778aae7ae061c5adb96d75"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/thumbnail.webp",
+        "checksumSha256": "6c0aef6c21b75233c8ac075e25ab1abd59157630a621aeefd2694b66048c18eb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "linatin-m-500-tablet-2-5mg-500mg.png",
+        "checksumSha256": "d88dc029b9f917c30f55b14eb7058cb27a8dd778f25831494d80cccad239c8a3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\linatin-m-500-tablet-2-5mg-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25649/linatin-m-500-tablet-2-5mg-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:26.099Z",
+    "lastUpdatedAt": "2026-10-28T08:00:26.099Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:26.099Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_abetis-40-tablet-40mg_17400a05",
+  "slug": "abetis-40-tablet-40mg",
+  "identity": {
+    "brandName": "Abetis 40",
+    "genericName": "Olmesartan Medoxomil",
+    "activeIngredients": [
+      "Olmesartan Medoxomil"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5226.8,
+    "listPrice": 5807.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:37.372Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/original.webp",
+      "width": 480,
+      "height": 320,
+      "mimeType": "image/webp",
+      "checksumSha256": "52513671d8c838b3b37b992af3e2b0c7ff132240569f5ad07ab2ffc1182ca48a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/detail.webp",
+        "checksumSha256": "1e8c03fd90c728daa33f81d9673f8d9d3c3d14f1dfe9f61166ccee4051e8720a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/thumbnail.webp",
+        "checksumSha256": "850a3fb5fb36ee5f660e318c64acfb95c6b35d2654bb0041ba82ed6298d351e6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "abetis-40-tablet-40mg.png",
+        "checksumSha256": "17400a0574d5401c42d97a3046b71318fbf4960d66f7a796da32775752b60fe7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\abetis-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23731/abetis-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:37.372Z",
+    "lastUpdatedAt": "2026-10-28T07:54:37.372Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:37.372Z"
+  }
+}

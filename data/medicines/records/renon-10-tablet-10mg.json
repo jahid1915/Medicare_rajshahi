@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_renon-10-tablet-10mg_595b147b",
+  "slug": "renon-10-tablet-10mg",
+  "identity": {
+    "brandName": "Renon 10",
+    "genericName": "Finerenone.",
+    "activeIngredients": [
+      "Finerenone."
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(10mg)",
+    "manufacturer": "2 Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:49.749Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "745725e86c5db737b640050ed792d57610f37e42a3e1e0936af54cfb88dd9e5c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/detail.webp",
+        "checksumSha256": "4cae1e2793ad00d41802296579fe3bd5abf72d470b79d7c905f1dd282e5d5896"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/thumbnail.webp",
+        "checksumSha256": "72225c669de0d9e9609e5b499bedb06f2c83a9ea7b6e39ce96e47d55465866c7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "renon-10-tablet-10mg.png",
+        "checksumSha256": "595b147b5a11e1d37f47700d90302ec70b238e8608d161d117b2f36aa1649b90",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\renon-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/64803/renon-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:49.749Z",
+    "lastUpdatedAt": "2026-10-28T07:58:49.749Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:49.749Z"
+  }
+}

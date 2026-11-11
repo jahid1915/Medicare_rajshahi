@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_viodin-10-15ml-solution-solution-10_f2f68bf1",
+  "slug": "viodin-10-15ml-solution-solution-10",
+  "identity": {
+    "brandName": "Viodin 10% 15ml Solution",
+    "genericName": "Povidone lodine 10% Topical",
+    "activeIngredients": [
+      "Povidone lodine 10% Topical"
+    ],
+    "strength": "10%",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:16.592Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "313153ed6556f20ec90300a03017e1a36b7cf2ad6a3f1ee662ce13a265270c59",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/detail.webp",
+        "checksumSha256": "2e2b8c8ea265a4c362faf11c2a7393db0bc38f83e372cf26e68e06da5fc4c139"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/thumbnail.webp",
+        "checksumSha256": "2fa09ec63870303f8f2b81103b877979adc9361b28018e857a5919dd962f91cc"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "viodin-10-15ml-topical-solution-10.png",
+        "checksumSha256": "f2f68bf10695ea1f8e1267492fa216b8a58533bdf533571acfd075faf61af9e1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\viodin-10-15ml-topical-solution-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24095/viodin-10-15ml-topical-solution-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:16.592Z",
+    "lastUpdatedAt": "2026-10-28T08:01:16.592Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:16.592Z"
+  }
+}

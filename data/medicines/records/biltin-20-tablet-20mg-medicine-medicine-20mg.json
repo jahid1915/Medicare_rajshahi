@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_biltin-20-tablet-20mg-medicine-medicine-20mg_f5d09cf3",
+  "slug": "biltin-20-tablet-20mg-medicine-medicine-20mg",
+  "identity": {
+    "brandName": "biltin 20 tablet 20mg Medicine",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:23.523Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "bf90a71f327dd06b9e116e13643f71dd034678293ff775c164775f8a33b9f4ad",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/detail.webp",
+        "checksumSha256": "260eb19e55084118e1cf55227cca1362b0a45e1fcca36b4ef2484326ddc44be6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/thumbnail.webp",
+        "checksumSha256": "2904db136a8dffc17b8b6c372a9d5cb7857593a9bc7110b8eb54f496b3b05ab0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "biltin-20-tablet-20mg.png",
+        "checksumSha256": "f5d09cf3c5667fe5c287f404301275716ec2e350e968adfb6ed040c8e210867c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\biltin-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2584/biltin-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:23.523Z",
+    "lastUpdatedAt": "2026-10-28T08:03:23.523Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:23.523Z"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_zif-a-other-other_cba1ec31",
+  "slug": "zif-a-other-other",
+  "identity": {
+    "brandName": "Zif-A Other",
+    "genericName": "Ferrous Ascorbate + Folic Acid + Zinc",
+    "activeIngredients": [
+      "Ferrous Ascorbate",
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:51.039Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "2902de6ea8b05bdc9ce9213896af09b82fe310d363ef84e450c2379f8e0ec7d3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/detail.webp",
+        "checksumSha256": "5372c9a27bca10196a336e0c9c45a6b458db98057d4bbd0504060a9566f4c15e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/thumbnail.webp",
+        "checksumSha256": "8f53629ce6b004d91b2541b23f16df04b6c6179a99a4a5f9270acfb95de5c9d9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "zif-a.png",
+        "checksumSha256": "cba1ec31a98cc054a0379710dde705e90299d097ed46231f750fca61cdfb7424",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\zif-a.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/46592/zif-a"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:51.039Z",
+    "lastUpdatedAt": "2026-10-28T07:56:51.039Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:51.039Z"
+  }
+}

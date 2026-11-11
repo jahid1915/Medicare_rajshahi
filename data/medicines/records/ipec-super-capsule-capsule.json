@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ipec-super-capsule-capsule_094d2d19",
+  "slug": "ipec-super-capsule-capsule",
+  "identity": {
+    "brandName": "Ipec SUPER Capsule",
+    "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+    "activeIngredients": [
+      "Elemental Iron (ron Polymaltose Complex)",
+      "Folic Acid",
+      "Zin"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "6 Capsules (15trip) =",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 532.4,
+    "listPrice": 591.56,
+    "discountPercent": 10,
+    "priceUnit": "6 Capsules (15trip) =",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:28.788Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "87026f398c2d727914dd3922b9282a4bcb2ae2abbf6d3acca6b58d20c1172e2d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/detail.webp",
+        "checksumSha256": "31ec6676887d90df68c50a4e92cf197661c5602672016a12c52b86ad546631db"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/thumbnail.webp",
+        "checksumSha256": "c2fcf80d5a5d10621293fd2d5d4df87b888d50e5b796cb8a748efb2e33852362"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ipec-super-capsule.png",
+        "checksumSha256": "094d2d191d562f07068ba59e1ff689ad5e9a5e556302eee59f82ecea771a3d16",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\ipec-super-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9612/ipec-super-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:28.788Z",
+    "lastUpdatedAt": "2026-10-28T07:56:28.788Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:28.788Z"
+  }
+}

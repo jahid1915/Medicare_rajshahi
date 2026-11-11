@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_atoz-premium-tablet_462b9561",
+  "slug": "atoz-premium-tablet",
+  "identity": {
+    "brandName": "ATOZ Premium",
+    "genericName": "Multivitamin and Multimineral A-Z Gold preparations",
+    "activeIngredients": [
+      "Multivitamin",
+      "Multimineral A-Z Gold preparations"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "9 Tablets (1Strip)",
+    "manufacturer": "wows Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 105.3,
+    "listPrice": 117,
+    "discountPercent": 10,
+    "priceUnit": "9 Tablets (1Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:47.406Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/original.webp",
+      "width": 480,
+      "height": 348,
+      "mimeType": "image/webp",
+      "checksumSha256": "2343f23bbbb4632bfb696e122194945a064b8f02dccac4c57bd004b5b800c8cc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/detail.webp",
+        "checksumSha256": "ddf96cad1bd61426251c0218a61366ac1ada459adf9c6e1a3110eebed7e078d8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/thumbnail.webp",
+        "checksumSha256": "63071a15a89cdc8ce92d77a9d4a093d6bb2e49598a3a03851f76f4d33726ae0d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "atoz-premium-tablet.png",
+        "checksumSha256": "462b9561c68bbc392092936a45ec573f84a1f4f6357153e48bf145df81305bc1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\atoz-premium-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1806/atoz-premium-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:47.406Z",
+    "lastUpdatedAt": "2026-10-28T08:01:47.406Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:47.406Z"
+  }
+}

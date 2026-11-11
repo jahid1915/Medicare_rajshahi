@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cellcept-500-tablet-500mg_d129aef7",
+  "slug": "cellcept-500-tablet-500mg",
+  "identity": {
+    "brandName": "Cellcept 500",
+    "genericName": "Mycophenolate Mofetil",
+    "activeIngredients": [
+      "Mycophenolate Mofetil"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:20.737Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "25530ea16912c4fe507e99a13c6b135fbcdb606b9a15d50070f9ddfd616113c7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/detail.webp",
+        "checksumSha256": "8ec763390859ba2bf5131953d46eb4dc548a3c8f1b68c77f1ac0b6c3d97ca630"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/thumbnail.webp",
+        "checksumSha256": "be177217dc42b8d818d5f0d7cce70f3d62863cd606cd0917d78fee758dc37cc9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cellcept-500-tablet-500mg.png",
+        "checksumSha256": "d129aef7cfe2d6741dc9e9851ef9c0ac0ab6d63a6f368d3de617b4ef6f09f5a6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\cellcept-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/3735/cellcept-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:20.737Z",
+    "lastUpdatedAt": "2026-10-28T07:58:20.737Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:20.737Z"
+  }
+}

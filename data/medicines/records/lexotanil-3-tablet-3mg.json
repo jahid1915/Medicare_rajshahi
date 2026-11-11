@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lexotanil-3-tablet-3mg_5024959d",
+  "slug": "lexotanil-3-tablet-3mg",
+  "identity": {
+    "brandName": "Lexotanil 3",
+    "genericName": "Bromazepam",
+    "activeIngredients": [
+      "Bromazepam"
+    ],
+    "strength": "3mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(3mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(3mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:42.023Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "177067e6310deb4941d680354676f739102280d7e65f6894fd82f491f077ab93",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/detail.webp",
+        "checksumSha256": "41579c6377497af7b36c3b093f5916f90edb274c0bfad0aeb0695cd40c7bf51d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/thumbnail.webp",
+        "checksumSha256": "1702ba2060f88950248c559cecdb97a0c6dfd92293b398afeb91d75af9303f13"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/lexotanil-3-tablet-3mg/177067e6310d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lexotanil-3-tablet-3mg.png",
+        "checksumSha256": "5024959d008161f6a90fb9af34f75e6a5ec2ef9dfd7950a089a16d20852bd83b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\lexotanil-3-tablet-3mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10462/lexotanil-3-tablet-3mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:42.023Z",
+    "lastUpdatedAt": "2026-10-28T07:59:42.023Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:42.023Z"
+  }
+}

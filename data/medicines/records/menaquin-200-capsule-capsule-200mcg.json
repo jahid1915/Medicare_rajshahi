@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_menaquin-200-capsule-capsule-200mcg_6cf1db83",
+  "slug": "menaquin-200-capsule-capsule-200mcg",
+  "identity": {
+    "brandName": "Menaquin 200 Capsule",
+    "genericName": "Menaquinone-7",
+    "activeIngredients": [
+      "Menaquinone-7"
+    ],
+    "strength": "200mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(200meg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(200meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:50.473Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "c1f7c51f15df7621ee0510e84137b2110baad943e93f2a8e54dabc600e6dc22f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/detail.webp",
+        "checksumSha256": "1a5df1acd192c25795332bb63d93023e9c85a7db2b26fa8c55b5758c50e7bc2a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/thumbnail.webp",
+        "checksumSha256": "6e00629f37cbc846167da282c5d54b00ff0ff8ec30267a5f0d5ccba501103c2d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "menaquin-200-capsule-200mcg.png",
+        "checksumSha256": "6cf1db8367b422aabd0190e626fe66481826b94061749f96a453fc628d587ddd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\menaquin-200-capsule-200mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/39893/menaquin-200-capsule-200mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:50.473Z",
+    "lastUpdatedAt": "2026-10-28T07:55:50.473Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:50.473Z"
+  }
+}

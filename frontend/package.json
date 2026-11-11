@@ -4,23 +4,28 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "test:medicines": "playwright test --config playwright.medicine.config.js",
+    "test:admin": "playwright test test/admin",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:portal": "playwright test test/portal/workspaces.spec.js",
+    "test:portal:e2e": "playwright test --config playwright.portal.config.js"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.117.2",
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
     "lucide-react": "^0.475.0",
     "medicare-rajshahi": "file:..",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.4",
     "recharts": "^3.10.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",

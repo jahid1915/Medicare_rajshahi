@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_diamicron-mr-30-tablet-30mg_36cc8327",
+  "slug": "diamicron-mr-30-tablet-30mg",
+  "identity": {
+    "brandName": "Diamicron MR 30",
+    "genericName": "Gliclazide",
+    "activeIngredients": [
+      "Gliclazide"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "§ tablet-(30mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "§ tablet-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:11.303Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "8e17da1dec3e0d9ea61a284c0dbe705cbd19a4b20c5a4e3eb327b2bd83ac34d6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/detail.webp",
+        "checksumSha256": "3885ca40a47fe16fae63a08f1d10097546cbb6893cd7bee9eb0d0d14390c5a08"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/thumbnail.webp",
+        "checksumSha256": "faf9d3120cb44bf56b0a134c3832b2b7786dfc8c455cfab514ec68d35af3adf4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "diamicron-mr-30-tablet-30mg.png",
+        "checksumSha256": "36cc8327ec8364d5b95dfc19f30d2a1c4455b3e25a199cae8af9dc0c975a2ae0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\diamicron-mr-30-tablet-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5465/diamicron-mr-30-tablet-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:11.303Z",
+    "lastUpdatedAt": "2026-10-28T08:00:11.303Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:11.303Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_comprid-xr-60-tablet-60mg_0cb936c6",
+  "slug": "comprid-xr-60-tablet-60mg",
+  "identity": {
+    "brandName": "Comprid XR 60",
+    "genericName": "Gliclazide",
+    "activeIngredients": [
+      "Gliclazide"
+    ],
+    "strength": "60mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(60mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(60mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:09.618Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "57396d10bcfb0e39724961c0b8867bfa130b62f12a7c341701307a9c47f29a86",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/detail.webp",
+        "checksumSha256": "48e319e4713818f1dcbddf051d0d96fceb9e236439cb13dedbde0f0d36b2eeda"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/thumbnail.webp",
+        "checksumSha256": "46f5935b6053ce01856d04c734295eadadd0b02415611538737f911cea90c6de"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "comprid-xr-60-tablet-60mg.png",
+        "checksumSha256": "0cb936c6965215a15ba6dcbcf393bf70e15db23e0f2776380f896665189870b1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\comprid-xr-60-tablet-60mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4562/comprid-xr-60-tablet-60mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:09.618Z",
+    "lastUpdatedAt": "2026-10-28T08:00:09.618Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:09.618Z"
+  }
+}

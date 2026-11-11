@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_olmetab-20-tablet-20mg_bcca63f0",
+  "slug": "olmetab-20-tablet-20mg",
+  "identity": {
+    "brandName": "Olmetab 20",
+    "genericName": "Olmesartan Medoxomil",
+    "activeIngredients": [
+      "Olmesartan Medoxomil"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 540.5,
+    "listPrice": 600.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:02.606Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "f9d8bcf6a64775d89d68a0de4ba661acd6424609bbc40bb2c329f9232003f2d3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/detail.webp",
+        "checksumSha256": "7eb921b518b8e95f85a873e1e71ddb67990348d2fb3af8b0d9c90307dad19664"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/thumbnail.webp",
+        "checksumSha256": "cfac610e53206314a290541a48245f72762bd51d0a75148a3074d5fad019d5e8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "olmetab-20-tablet-20mg.png",
+        "checksumSha256": "bcca63f016c8e6952c5022c2863b011d698785335bc2726758590453123fd1a7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\olmetab-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/34464/olmetab-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:02.606Z",
+    "lastUpdatedAt": "2026-10-28T07:55:02.606Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:02.606Z"
+  }
+}

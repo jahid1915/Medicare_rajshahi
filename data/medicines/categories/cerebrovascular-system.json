@@ -1,0 +1,325 @@
+{
+  "name": "Cerebrovascular System",
+  "slug": "cerebrovascular-system",
+  "folder": "01_cerebrovascular_system",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "abetis-10-tablet-10mg",
+      "brandName": "Abetis 10",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 88.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "abetis-20-tablet-20mg",
+      "brandName": "Abetis 20",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 138.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "abetis-40-tablet-40mg",
+      "brandName": "Abetis 40",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 5226.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "anclog-75-tablet-75mg",
+      "brandName": "Anclog 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "angilock-25-tablet-25mg",
+      "brandName": "Angilock 25",
+      "genericName": "Losartan Potassium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "angilock-50-tablet-50mg",
+      "brandName": "Angilock 50",
+      "genericName": "Losartan Potassium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "anin-50-tablet-50mg",
+      "brandName": "Anin 50",
+      "genericName": "Losartan Potassium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "arnis-50-tablet-24mg26mg",
+      "brandName": "Arnis 50",
+      "genericName": "Sacubitril + Valsartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "carva-75-tablet-75mg",
+      "brandName": "Carva 75",
+      "genericName": "Aspirin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "clas-7575-tablet-75mg",
+      "brandName": "Clas 75/75",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "clocard-75-tablet-75mg",
+      "brandName": "Clocard 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "clopid-75-tablet-75mg",
+      "brandName": "Clopid 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "clopid-as-tablet-75mg",
+      "brandName": "Clopid-AS",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 5108.36,
+      "imageVerified": true
+    },
+    {
+      "slug": "ecosprin-75-tablet-75mg",
+      "brandName": "Ecosprin 75",
+      "genericName": "Aspirin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ecosprin-81-tablet-81mg",
+      "brandName": "Ecosprin 81",
+      "genericName": "Aspirin",
+      "price": 6.12,
+      "imageVerified": true
+    },
+    {
+      "slug": "ecosprin-plus-tablet-75mg",
+      "brandName": "Ecosprin Plus",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "entresto-50-tablet-24mg26mg",
+      "brandName": "Entresto 50",
+      "genericName": "Sacubitril + Valsartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lopirel-75-tablet-75mg",
+      "brandName": "Lopirel 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lopirel-plus-tablet-75mg",
+      "brandName": "Lopirel Plus",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "losardil-50-tablet-50mg",
+      "brandName": "Losardil 50",
+      "genericName": "Losartan Potassium",
+      "price": 5101.43,
+      "imageVerified": true
+    },
+    {
+      "slug": "noclog-75-tablet-75mg",
+      "brandName": "Noclog 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "odrel-75-tablet-75mg",
+      "brandName": "Odrel 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "odrel-plus-tablet-75mg",
+      "brandName": "Odrel Plus",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "olmecar-20-tablet-20mg",
+      "brandName": "Olmecar 20",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "olmesan-10-tablet-10mg",
+      "brandName": "Olmesan 10",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "olmesan-20-tablet-20mg",
+      "brandName": "Olmesan 20",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "olmesan-40-tablet-40mg",
+      "brandName": "Olmesan 40",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "olmetab-20-tablet-20mg",
+      "brandName": "Olmetab 20",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 540.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "olmezest-20-tablet-20mg",
+      "brandName": "Olmezest 20",
+      "genericName": "Olmesartan Medoxomil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "osartil-25-tablet-25mg",
+      "brandName": "Osartil 25",
+      "genericName": "Losartan Potassium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "osartil-50-tablet-50mg",
+      "brandName": "Osartil 50",
+      "genericName": "Losartan Potassium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "pladex-75-tablet-75mg",
+      "brandName": "Pladex 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "pladex-a-tablet-75mg",
+      "brandName": "Pladex A",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 5112.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "plagrin-75-tablet-75mg",
+      "brandName": "Plagrin 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "prasurel-10-tablet-10mg",
+      "brandName": "Prasurel 10",
+      "genericName": "Prasugrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "replet-75-tablet-75mg",
+      "brandName": "Replet 75",
+      "genericName": "Clopidogrel",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "replet-plus-other-other",
+      "brandName": "Replet Plus Other",
+      "genericName": "Aspirin + Clopidogrel",
+      "price": 564.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sabitar-50-tablet-50mg",
+      "brandName": "Sabitar 50",
+      "genericName": "Sacubitril + Valsartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "savatril-50-tablet-24mg26mg",
+      "brandName": "Savatril 50",
+      "genericName": "Sacubitril + Valsartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "telma-40-tablet-40mg",
+      "brandName": "Telma 40",
+      "genericName": "Telmisartan",
+      "price": 5112.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "telma-80-tablet-80mg",
+      "brandName": "Telma 80",
+      "genericName": "Telmisartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "telmicard-40-tablet-40mg",
+      "brandName": "Telmicard 40",
+      "genericName": "Telmisartan",
+      "price": 100.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "telmipres-20-tablet-20mg",
+      "brandName": "Telmipres 20",
+      "genericName": "Telmisartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "telmipres-40-tablet-40mg",
+      "brandName": "Telmipres 40",
+      "genericName": "Telmisartan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "telmipres-80-tablet-80mg",
+      "brandName": "Telmipres 80",
+      "genericName": "Telmisartan",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_docopa-200-tablet-200mg_bdba2299",
+  "slug": "docopa-200-tablet-200mg",
+  "identity": {
+    "brandName": "Docopa 200",
+    "genericName": "Doxophyliine",
+    "activeIngredients": [
+      "Doxophyliine"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:49.590Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "2521ef8812a2b1d56dc5bdc4dc2d67681009bd211852023a13c7b87391ecf20b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/detail.webp",
+        "checksumSha256": "775009bcc42d8ada029408582b389c719cb66395fcb5d20629a0630d6ae65a73"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/thumbnail.webp",
+        "checksumSha256": "e9d87b50cc07c6178e90127b2bad89145c58c618847b142d6705ae64ed29d758"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "docopa-200-tablet-200mg.png",
+        "checksumSha256": "bdba2299e29ecbc5c22df6bd32f1c246627636553611a1217c4f5365ba60fb9c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\docopa-200-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5784/docopa-200-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:49.590Z",
+    "lastUpdatedAt": "2026-10-28T08:03:49.590Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:49.590Z"
+  }
+}

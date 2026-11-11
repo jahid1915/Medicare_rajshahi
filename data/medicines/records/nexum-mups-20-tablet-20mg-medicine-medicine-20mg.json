@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nexum-mups-20-tablet-20mg-medicine-medicine-20mg_e62f20a3",
+  "slug": "nexum-mups-20-tablet-20mg-medicine-medicine-20mg",
+  "identity": {
+    "brandName": "nexum mups 20 tablet 20mg Medicine",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 90.4,
+    "listPrice": 100.44,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:21.982Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "7682dbdbad69ca91670d6b80f776104a89aac49fe449b0c6ea7bb85c38c9841a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/detail.webp",
+        "checksumSha256": "68623d0a97c85e56b75a936d2bdfcea523446f4c529352a4b8d44ca02e18b156"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/thumbnail.webp",
+        "checksumSha256": "9a98ba619477e0d7efd20a30d7de4d6f4d51a7281d6197740bd24e7da8c5df88"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nexum-mups-20-tablet-20mg.png",
+        "checksumSha256": "e62f20a374f6348dd0054c6164ebfd69cf6971f85bb57f17f4c12009f3e0db8d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\nexum-mups-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12930/nexum-mups-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:21.982Z",
+    "lastUpdatedAt": "2026-10-28T07:59:21.982Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:21.982Z"
+  }
+}

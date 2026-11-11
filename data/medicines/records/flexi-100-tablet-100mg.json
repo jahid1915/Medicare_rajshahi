@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flexi-100-tablet-100mg_c84338df",
+  "slug": "flexi-100-tablet-100mg",
+  "identity": {
+    "brandName": "Flexi 100",
+    "genericName": "Aceclofenac",
+    "activeIngredients": [
+      "Aceclofenac"
+    ],
+    "strength": "100mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(100mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(100mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:05.635Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "fbb71dd511249c03d489230645ce52c19b98a3ac6454a353bf6bef13a7ac5852",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/detail.webp",
+        "checksumSha256": "14d0d1713de792de6b4776b155a687d0753359cd1a6d318af0d94be60b96960a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/thumbnail.webp",
+        "checksumSha256": "f7c2ffb21366d483452a483164028fd06dce72d0af1a99af1b10ace38eeb063b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flexi-100-tablet-100mg.png",
+        "checksumSha256": "c84338df8ab2c13e5ebe455828289837dc34fb98eee48b8f1e3624bba869e515",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\flexi-100-tablet-100mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7772/flexi-100-tablet-100mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:05.635Z",
+    "lastUpdatedAt": "2026-10-28T07:59:05.635Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:05.635Z"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "name": "Central Nervous System",
+  "slug": "central-nervous-system",
+  "folder": "08_central_nervous_system",
+  "processedCount": 30,
+  "insertedCount": 30,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "amilin-10-tablet-10mg",
+      "brandName": "Amilin 10",
+      "genericName": "Amitriptyline Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "co-dopa-110-tablet-10mg100mg",
+      "brandName": "Co-Dopa 110",
+      "genericName": "Carbidopa + Levodopa",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dementa-5-tablet-5mg",
+      "brandName": "Dementa 5",
+      "genericName": "Memantine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "disopan-05-tablet-05mg",
+      "brandName": "Disopan 0.5",
+      "genericName": "Clonazepam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "disopan-2-tablet-2mg",
+      "brandName": "Disopan 2",
+      "genericName": "Clonazepam",
+      "price": 112.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "emistat-8-tablet-8mg",
+      "brandName": "Emistat 8",
+      "genericName": "Ondansetron",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "frenxit-tablet-500mcg10mg",
+      "brandName": "Frenxit",
+      "genericName": "Flupenthixol + Melitracen",
+      "price": 67.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "hexinor-2-tablet-2mg",
+      "brandName": "Hexinor 2",
+      "genericName": "Trihexyphenidyl Hydrochloride",
+      "price": 549.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "indever-10-tablet-10mg",
+      "brandName": "Indever 10",
+      "genericName": "Propranolol Hydrochloride",
+      "price": 9.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "indever-20-tablet-20mg",
+      "brandName": "Indever 20",
+      "genericName": "Propranolol Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "indever-40-tablet-40mg",
+      "brandName": "Indever 40",
+      "genericName": "Propranolol Hydrochloride",
+      "price": 13.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "lexotanil-3-tablet-3mg",
+      "brandName": "Lexotanil 3",
+      "genericName": "Bromazepam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "milam-75-tablet-75mg",
+      "brandName": "Milam 7.5",
+      "genericName": "Midazolam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nebita-25-tablet-25mg",
+      "brandName": "Nebita 2.5",
+      "genericName": "Nebivolol",
+      "price": 63.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "norium-10-tablet-10mg",
+      "brandName": "Norium 10",
+      "genericName": "Flunarizine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "pase-05-tablet-05mg",
+      "brandName": "Pase 0.5",
+      "genericName": "Clonazepam",
+      "price": 87.75,
+      "imageVerified": true
+    },
+    {
+      "slug": "perkinil-5-tablet-5mg",
+      "brandName": "Perkinil 5",
+      "genericName": "Procyclidine Hydrochloride",
+      "price": 22.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "quiet-25-tablet-25mg",
+      "brandName": "Quiet 25",
+      "genericName": "Quetiapine",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "reelife-tablet-125mg",
+      "brandName": "Reelife",
+      "genericName": "Amitriptyline + Chlordiazepoxide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "renxit-tablet-500mcg10mg",
+      "brandName": "Renxit",
+      "genericName": "Flupenthixol + Melitracen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rivotril-05-tablet-05mg",
+      "brandName": "Rivotril 0.5",
+      "genericName": "Clonazepam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rivotril-1-tablet-1mg",
+      "brandName": "Rivotril 1",
+      "genericName": "Clonazepam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rivotril-2-tablet-2mg",
+      "brandName": "Rivotril 2",
+      "genericName": "Clonazepam",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sedil-5-tablet-5mg",
+      "brandName": "Sedil 5",
+      "genericName": "Diazepam",
+      "price": 13.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "syndopa-110-tablet-10mg100mg",
+      "brandName": "Syndopa 110",
+      "genericName": "Carbidopa + Levodopa",
+      "price": 63.18,
+      "imageVerified": true
+    },
+    {
+      "slug": "timex-25-tablet-25mg",
+      "brandName": "Timex 25",
+      "genericName": "Clomipramine Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tryptin-10-tablet-10mg",
+      "brandName": "Tryptin 10",
+      "genericName": "Amitriptyline Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "tryptin-25-tablet-25mg",
+      "brandName": "Tryptin 25",
+      "genericName": "Amitriptyline Hydrochloride",
+      "price": 515.84,
+      "imageVerified": true
+    },
+    {
+      "slug": "tufnil-tablet-200mg",
+      "brandName": "Tufnil",
+      "genericName": "Tolfenamic Acid",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "zolium-05-tablet-05mg",
+      "brandName": "Zolium 0.5",
+      "genericName": "Alprazolam",
+      "price": 30.6,
+      "imageVerified": true
+    }
+  ]
+}

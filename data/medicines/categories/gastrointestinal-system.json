@@ -1,0 +1,325 @@
+{
+  "name": "Gastrointestinal System",
+  "slug": "gastrointestinal-system",
+  "folder": "13_gastrointestinal_system",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "acifix-20-tablet-20mg",
+      "brandName": "Acifix 20",
+      "genericName": "Rabeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "algin-50-tablet-50mg",
+      "brandName": "Algin 50",
+      "genericName": "Tiemonium Methylsulphate",
+      "price": 76.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "amodis-400-tablet-400mg",
+      "brandName": "Amodis 400",
+      "genericName": "Metronidazole",
+      "price": 15.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "avolac-200ml-syrup-syrup-200ml",
+      "brandName": "Avolac 200ml Syrup",
+      "genericName": "Lactulose",
+      "price": 3.35,
+      "imageVerified": true
+    },
+    {
+      "slug": "ddr-30-capsule-capsule-30mg",
+      "brandName": "DDR 30 Capsule",
+      "genericName": "Dexlansoprazole",
+      "price": 5103.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "deflux-10-tablet-10mg",
+      "brandName": "Deflux 10",
+      "genericName": "Domperidone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dexalax-30-capsule-capsule-30mg",
+      "brandName": "Dexalax 30 Capsule",
+      "genericName": "Dexlansoprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dexilend-30-capsule-capsule-30mg",
+      "brandName": "Dexilend 30 Capsule",
+      "genericName": "Dexlansoprazole",
+      "price": 90.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "dexlan-30-capsule-capsule-30mg",
+      "brandName": "Dexlan 30 Capsule",
+      "genericName": "Dexlansoprazole",
+      "price": 90.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "dextac-30-capsule-capsule-30mg",
+      "brandName": "Dextac 30 Capsule",
+      "genericName": "Dexlansoprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "domin-10-tablet-10mg",
+      "brandName": "Domin 10",
+      "genericName": "Domperidone",
+      "price": 547.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "don-a-10-tablet-10mg",
+      "brandName": "Don-A 10",
+      "genericName": "Domperidone",
+      "price": 86.94,
+      "imageVerified": true
+    },
+    {
+      "slug": "duralax-tablet-5mg",
+      "brandName": "Duralax",
+      "genericName": "Bisacodyl",
+      "price": 512.78,
+      "imageVerified": true
+    },
+    {
+      "slug": "efodio-10-tablet-10mg",
+      "brandName": "Efodio 10",
+      "genericName": "Domperidone",
+      "price": 540.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "entacyd-plus-200ml-suspension-suspension-200ml",
+      "brandName": "Entacyd Plus 200ml Suspension",
+      "genericName": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicon",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ezylife-10-tablet-10mg",
+      "brandName": "Ezylife 10",
+      "genericName": "Sodium picosulfate",
+      "price": 564.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "famotack-20-tablet-20mg",
+      "brandName": "Famotack 20",
+      "genericName": "Famotidine",
+      "price": 540.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "famotack-syrup-syrup-40mg5ml",
+      "brandName": "Famotack Syrup",
+      "genericName": "Famotidine",
+      "price": 549.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "famotid-20-tablet-20mg",
+      "brandName": "Famotid 20",
+      "genericName": "Famotidine",
+      "price": 537.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "filmet-400-tablet-400mg",
+      "brandName": "Filmet 400",
+      "genericName": "Metronidazole",
+      "price": 15.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "finix-10-capsule-capsule-10mg",
+      "brandName": "Finix 10 Capsule",
+      "genericName": "Rabeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "finix-20-tablet-tablet-20mg",
+      "brandName": "Finix 20 Tablet",
+      "genericName": "Rabeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml",
+      "brandName": "Flacol Pediatric Drop Pediatric Drops Eye/Ear Drops",
+      "genericName": "Simethicone",
+      "price": 85.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "flagyl-400-tablet-400mg",
+      "brandName": "Flagyl 400",
+      "genericName": "Metronidazole",
+      "price": 515.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "gavisol-suspension-suspension-160mg10ml",
+      "brandName": "Gavisol Suspension",
+      "genericName": "Sodium Alginate + Sodium Bicarbonate + Calcium Carbonate",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "imotil-2-capsule-capsule-2mg",
+      "brandName": "Imotil 2 Capsule",
+      "genericName": "Loperamide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "itokine-50-tablet-50mg",
+      "brandName": "Itokine 50",
+      "genericName": "Itopride Hydrochloride",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "lanso-d-30-capsule-capsule-30mg",
+      "brandName": "Lanso D 30 Capsule",
+      "genericName": "Dexlansoprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "losectil-20-capsule-capsule-20mg",
+      "brandName": "Losectil 20 Capsule",
+      "genericName": "Omeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "mm-kit-tablet-200mcg",
+      "brandName": "MM-Kit",
+      "genericName": "Mifepristone + Misoprostol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "motigut-10-tablet-10mg",
+      "brandName": "Motigut 10",
+      "genericName": "Domperidone",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "omidon-10-tablet-10mg",
+      "brandName": "Omidon 10",
+      "genericName": "Domperidone",
+      "price": 547.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "omidon-60ml-syrup-syrup-60ml",
+      "brandName": "Omidon 60ml Syrup",
+      "genericName": "Domperidone",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "pantobex-20-tablet-20mg",
+      "brandName": "Pantobex 20",
+      "genericName": "Pantoprazole Sodium Sesquihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "pantonix-20-tablet-20mg",
+      "brandName": "Pantonix 20",
+      "genericName": "Pantoprazole Sodium Sesquihydrate",
+      "price": 88.62,
+      "imageVerified": true
+    },
+    {
+      "slug": "pantonix-40-tablet-40mg",
+      "brandName": "Pantonix 40",
+      "genericName": "Pantoprazole Sodium Sesquihydrate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "peritop-50-tablet-50mg",
+      "brandName": "Peritop 50",
+      "genericName": "Itopride Hydrochloride",
+      "price": 67.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "rabe-20-tablet-20mg",
+      "brandName": "Rabe 20",
+      "genericName": "Rabeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "salazine-500-tablet-500mg",
+      "brandName": "Salazine 500",
+      "genericName": "Sulfasalazine",
+      "price": 547.07,
+      "imageVerified": true
+    },
+    {
+      "slug": "sanbur-30-tablet-30mg",
+      "brandName": "Sanbur 30",
+      "genericName": "Dexlansoprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "seclo-20-capsule-capsule-20mg",
+      "brandName": "Seclo 20 Capsule",
+      "genericName": "Omeprazole",
+      "price": 54.2,
+      "imageVerified": true
+    },
+    {
+      "slug": "ursocol-300-tablet-300mg",
+      "brandName": "Ursocol 300",
+      "genericName": "Ursodeoxycholic Acid",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "vonomax-20-tablet-20mg",
+      "brandName": "Vonomax 20",
+      "genericName": "Vonoprazan",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xorel-20-capsule-capsule-20mg",
+      "brandName": "Xorel 20 Capsule",
+      "genericName": "Rabeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "xorel-20-tablet-20mg",
+      "brandName": "Xorel 20",
+      "genericName": "Rabeprazole",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

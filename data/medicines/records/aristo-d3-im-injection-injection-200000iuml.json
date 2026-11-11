@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aristo-d3-im-injection-injection-200000iuml_4a1086ba",
+  "slug": "aristo-d3-im-injection-injection-200000iuml",
+  "identity": {
+    "brandName": "Aristo D3 IM Injection",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "200000iu/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:17.420Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "8d9ef81c2c029503727654eef8e8eadbda7b3dd2f06b390bab57eb4e3acf3c25",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/detail.webp",
+        "checksumSha256": "a40a5ec4e3a3f8cdb831ac74d586f853f1d5435edadf825e7a01ac79a24414b2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/thumbnail.webp",
+        "checksumSha256": "1b9eae2bf0d29ac7a52e331b68befd37d50ef1740a1e28d4a453eded4cc9070f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aristo-d3-im-injection-200000iu-ml.png",
+        "checksumSha256": "4a1086baa1767e65b7a465dd039f32086448fe905544c5defa95926a9c681a70",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\aristo-d3-im-injection-200000iu-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1477/aristo-d3-im-injection-200000iu-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:17.420Z",
+    "lastUpdatedAt": "2026-10-28T08:04:17.420Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:17.420Z"
+  }
+}

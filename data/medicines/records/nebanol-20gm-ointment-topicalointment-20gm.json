@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nebanol-20gm-ointment-topicalointment-20gm_cafcf3ff",
+  "slug": "nebanol-20gm-ointment-topicalointment-20gm",
+  "identity": {
+    "brandName": "Nebanol 20gm Ointment",
+    "genericName": "Bacitracin Zinc + Neomycin Sulphate Topical",
+    "activeIngredients": [
+      "Bacitracin Zinc",
+      "Neomycin Sulphate Topical"
+    ],
+    "strength": "20gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 539.78,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:14.765Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "5a0345772b57e11c40c3812c1d37bc02a52fba1354ab9974709c13a9204294e5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/detail.webp",
+        "checksumSha256": "dfe59b3b4233f3a1555ba78e28a42f30cad43658cdb72814db54e9b1e51680de"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/thumbnail.webp",
+        "checksumSha256": "38e05744c78d38977bd8a9ae5db39e6dc3a5e8f479448a8ec2bc0c8a7cc53466"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-20gm/5a0345772b57/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nebanol-20gm-ointment-500iu-5mg-gm.png",
+        "checksumSha256": "cafcf3ff42f7adc938ed2dff1776bf33590b587db83bad4107c9bc4c095dbacf",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\nebanol-20gm-ointment-500iu-5mg-gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23357/nebanol-20gm-ointment-500iu-5mg-gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:01:14.765Z",
+    "lastUpdatedAt": "2026-10-28T06:01:14.765Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:14.765Z"
+  }
+}

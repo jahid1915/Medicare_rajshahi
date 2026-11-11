@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fenadin-50ml-suspension-suspension-50ml_72da99eb",
+  "slug": "fenadin-50ml-suspension-suspension-50ml",
+  "identity": {
+    "brandName": "Fenadin 50ml Suspension",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "50ml",
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": "Suspension-(30mg/5mi)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 549.5,
+    "listPrice": 610.56,
+    "discountPercent": 10,
+    "priceUnit": "Suspension-(30mg/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:30.507Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/original.webp",
+      "width": 480,
+      "height": 348,
+      "mimeType": "image/webp",
+      "checksumSha256": "1a980d6b7bb7f2d8f04936a8b66e278e16d47c8f470fa27412574bca4ae6fdd2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/detail.webp",
+        "checksumSha256": "68653701af417c856a385367be195df476c48d440be272740fe132ab3b452530"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/thumbnail.webp",
+        "checksumSha256": "c8c5b5e047173b384d550adca245caa73cd260bc40712395456bcb6ade32f2a2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fenadin-50ml-suspension-30mg-5ml.png",
+        "checksumSha256": "72da99eb3976eb9b65ded7decc4f0dd042ccafd4361e674f08ab5a705785f363",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\fenadin-50ml-suspension-30mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7391/fenadin-50ml-suspension-30mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:30.507Z",
+    "lastUpdatedAt": "2026-10-28T08:03:30.507Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:30.507Z"
+  }
+}

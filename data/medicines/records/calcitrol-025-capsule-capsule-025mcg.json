@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_calcitrol-025-capsule-capsule-025mcg_428b8185",
+  "slug": "calcitrol-025-capsule-capsule-025mcg",
+  "identity": {
+    "brandName": "Calcitrol 0.25 Capsule",
+    "genericName": "Calcitriol",
+    "activeIngredients": [
+      "Calcitriol"
+    ],
+    "strength": "0/25mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (1 Strip)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.25,
+    "listPrice": 0.28,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:20.331Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "519581da4df17bfc7dbe0e7a2f5c06c816fb538ca7df81a6a926d182a3728813",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/detail.webp",
+        "checksumSha256": "bfd39f7bcc3eaa2c45df2e421ac2c9a481db28a9a749c45bf3ace28b6a8b078b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/thumbnail.webp",
+        "checksumSha256": "2b1201cdcb04d3005a7bf0c164e320450a9b3e26680c48db25842a5cb29ce270"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "calcitrol-0-25-capsule-0-25mcg.png",
+        "checksumSha256": "428b8185590cc8eb3f976d2510a41a5ddf3fcf201f6adaaa880bdcb054cfe5c8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\calcitrol-0-25-capsule-0-25mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/3056/calcitrol-0-25-capsule-0-25mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:20.331Z",
+    "lastUpdatedAt": "2026-10-28T08:04:20.331Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:20.331Z"
+  }
+}

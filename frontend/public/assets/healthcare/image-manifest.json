@@ -1,0 +1,146 @@
+[
+  {
+    "filename": "hero-doctor-consultation-1.jpg",
+    "category": "doctor_consultation",
+    "source": "User reference upload (Modern clinical consultation office)",
+    "license": "User supplied reference asset for Niramoy project",
+    "description": "Female doctor in glasses consulting male patient in bright modern clinic with medicine bottles on desk",
+    "usage": "Hero primary slideshow slide 1 & main focal photography"
+  },
+  {
+    "filename": "hero-doctor-consultation-2.jpg",
+    "category": "doctor_consultation",
+    "source": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Doctor consulting with patient in modern clinic",
+    "usage": "Hero slideshow slide 2 & consultation features"
+  },
+  {
+    "filename": "hero-doctor-consultation-3.jpg",
+    "category": "doctor_consultation",
+    "source": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Senior compassionate physician consulting with patient",
+    "usage": "Hero slideshow slide 3 & patient care section"
+  },
+  {
+    "filename": "hero-doctor-consultation-4.jpg",
+    "category": "doctor_consultation",
+    "source": "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Doctor explaining health diagnosis with digital tablet",
+    "usage": "Hero slideshow slide 4 & digital health highlights"
+  },
+  {
+    "filename": "doctor-portrait-male-1.jpg",
+    "category": "doctor_portraits",
+    "source": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Warm professional male physician in clinic",
+    "usage": "Doctor showcase gallery & floating card badge"
+  },
+  {
+    "filename": "doctor-portrait-female-1.jpg",
+    "category": "doctor_portraits",
+    "source": "https://images.unsplash.com/photo-1594824813579-247b9933256d?auto=format&fit=crop&w=800&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Caring female physician portrait in clinical setting",
+    "usage": "Doctor showcase gallery"
+  },
+  {
+    "filename": "doctor-portrait-southasian-1.jpg",
+    "category": "doctor_portraits",
+    "source": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "South Asian healthcare professional portrait",
+    "usage": "Doctor showcase gallery"
+  },
+  {
+    "filename": "doctor-portrait-female-2.jpg",
+    "category": "doctor_portraits",
+    "source": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Specialist physician with stethoscope and chart",
+    "usage": "Doctor showcase gallery"
+  },
+  {
+    "filename": "facility-modern-hospital-1.jpg",
+    "category": "hospital_facilities",
+    "source": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Modern hospital interior and patient care wing",
+    "usage": "Hospital service card & facility overview"
+  },
+  {
+    "filename": "facility-hospital-exterior-1.jpg",
+    "category": "hospital_facilities",
+    "source": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Modern hospital building facade in daylight",
+    "usage": "Hospital resources & emergency services section"
+  },
+  {
+    "filename": "diagnostic-laboratory-1.jpg",
+    "category": "diagnostics_lab",
+    "source": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Accredited medical diagnostic laboratory with microscope",
+    "usage": "Diagnostic services card & test booking feature"
+  },
+  {
+    "filename": "diagnostic-laboratory-2.jpg",
+    "category": "diagnostics_lab",
+    "source": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Scientist analyzing medical laboratory samples",
+    "usage": "Diagnostics and clinical test section"
+  },
+  {
+    "filename": "pharmacy-medicines-1.jpg",
+    "category": "pharmacy",
+    "source": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Clean organized pharmacy shelves with medications",
+    "usage": "Pharmacy services card & medicine search highlight"
+  },
+  {
+    "filename": "pharmacy-pharmacist-1.jpg",
+    "category": "pharmacy",
+    "source": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Pharmacist checking verified medicines and prescriptions",
+    "usage": "Online pharmacy and medicine delivery section"
+  },
+  {
+    "filename": "digital-health-telemedicine-1.jpg",
+    "category": "digital_health",
+    "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Physician using tablet for digital medical records",
+    "usage": "Modern connected care & AI assistant section"
+  },
+  {
+    "filename": "digital-health-consult-1.jpg",
+    "category": "digital_health",
+    "source": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Doctor reviewing telemetry and patient health metrics",
+    "usage": "Teleconsultation and digital health section"
+  },
+  {
+    "filename": "emergency-ambulance-1.jpg",
+    "category": "emergency_ambulance",
+    "source": "https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Emergency response ambulance vehicle ready for dispatch",
+    "usage": "Ambulance service card & 24/7 hotline banner"
+  },
+  {
+    "filename": "patient-care-compassion-1.jpg",
+    "category": "patient_care",
+    "source": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80",
+    "license": "Unsplash License (Free for commercial and personal use, no attribution required)",
+    "description": "Reassuring healthcare worker holding patient hand with empathy",
+    "usage": "Trust, compassion, and human-centered care section"
+  }
+]

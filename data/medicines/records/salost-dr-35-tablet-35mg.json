@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_salost-dr-35-tablet-35mg_13480b4d",
+  "slug": "salost-dr-35-tablet-35mg",
+  "identity": {
+    "brandName": "Salost DR 35",
+    "genericName": "Risedronate Sodium (Risedronic acid)",
+    "activeIngredients": [
+      "Risedronate Sodium (Risedronic acid)"
+    ],
+    "strength": "35mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(35mg)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(35mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:55.556Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "3659f3e4af8c0d8390d0ceb528bf171b8edac0a0519feff94d54faf794429b34",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/detail.webp",
+        "checksumSha256": "f8934c01c03d9ffb336775bca11243bd22cb956336a3b2a86b53697fabd01aa6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/thumbnail.webp",
+        "checksumSha256": "88ae1d95aac03d7aa34b83acc23a8a301dbea02b4006adab605d2813bc7a3048"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "salost-dr-35-tablet-35mg.png",
+        "checksumSha256": "13480b4d027bc6c4c118d1ede80bd3f8b06073e45a40783f16f53cdebc928fda",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\salost-dr-35-tablet-35mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16986/salost-dr-35-tablet-35mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:55.556Z",
+    "lastUpdatedAt": "2026-10-28T08:04:55.556Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:55.556Z"
+  }
+}

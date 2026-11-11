@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search, Star, MapPin, Award, UserCheck, Filter, X,
@@ -6,10 +6,37 @@ import {
   Building2, Stethoscope, CheckCircle2, SlidersHorizontal, Calendar
 } from 'lucide-react';
 import AppointmentBookingModal from './AppointmentBookingModal';
-import { BASE_URL } from '../../services/api';
-import { DOCTORS } from '../../data/doctors';
+import HeroImageCrossfade from '../Common/HeroImageCrossfade';
+import { BASE_URL, doctorsAPI } from '../../services/api';
 import { SPECIALTIES } from '../../data/specialties';
 import { useLanguage } from '../../i18n';
+
+const DOCTOR_CAROUSEL_IMAGES = [
+  {
+    src: '/assets/healthcare/hero-doctor-consultation-4.jpg',
+    alt: 'Specialist physician in consultation with patient',
+    badge: 'Specialist Doctor Consultation',
+    subtext: '369+ Doctors'
+  },
+  {
+    src: '/assets/healthcare/hero-doctor-consultation-1.jpg',
+    alt: 'Specialist physician consulting with patient in Rajshahi clinic',
+    badge: 'BMDC Verified Specialist Consultation',
+    subtext: 'Rajshahi Chambers'
+  },
+  {
+    src: '/assets/healthcare/hero-doctor-consultation-3.jpg',
+    alt: 'Compassionate medical doctor examining diagnostics and report',
+    badge: 'Clinical Diagnosis & Treatment Plan',
+    subtext: 'Expert Care'
+  },
+  {
+    src: '/assets/healthcare/doctor-portrait-male-1.jpg',
+    alt: 'Board certified specialist physician in Rajshahi',
+    badge: 'Verified Chamber Visiting Schedules',
+    subtext: 'Transparent Fees'
+  }
+];
 
 const API = BASE_URL;
 const LIMIT = 12;
@@ -111,7 +138,7 @@ function SkeletonCard() {
 
 // ─── Doctor Card (Matches Reference Screenshot media_1790915620206.png) ─────
 function DoctorCard({ doctor, onBook }) {
-  const { t, isBangla } = useLanguage();
+  const { t, isBangla, translateSpecialty, formatNumber } = useLanguage();
   const primaryChamber = doctor.chambers?.[0];
   const chamberCount = doctor.chambers?.length || 0;
   const primaryPhone = primaryChamber?.appointment_numbers?.[0] || primaryChamber?.appointment;
@@ -188,7 +215,7 @@ function DoctorCard({ doctor, onBook }) {
             lineHeight: 1.25,
             marginTop: '1px'
           }}>
-            {doctor.specialty}
+            {translateSpecialty(doctor.specialty)}
           </div>
 
           {/* Line 3: Qualifications */}
@@ -233,7 +260,7 @@ function DoctorCard({ doctor, onBook }) {
               {primaryChamber.name}
               {chamberCount > 1 && (
                 <span style={{ fontWeight: 500, color: '#64748b', marginLeft: '4px', fontSize: '0.7rem' }}>
-                  +{chamberCount - 1} {isBangla ? 'আরও' : 'more'}
+                  +{formatNumber(chamberCount - 1)} {isBangla ? 'আরও' : 'more'}
                 </span>
               )}
             </div>
@@ -242,8 +269,8 @@ function DoctorCard({ doctor, onBook }) {
           {/* Line 6: Rating Stars */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '3px' }}>
             <span style={{ color: '#f59e0b', fontSize: '0.75rem', letterSpacing: '1px' }}>★★★★★</span>
-            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#b45309' }}>{ratingVal}</span>
-            <span style={{ fontSize: '0.68rem', color: '#64748b' }}>({reviewCount})</span>
+            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#b45309' }}>{formatNumber(ratingVal)}</span>
+            <span style={{ fontSize: '0.68rem', color: '#64748b' }}>({formatNumber(reviewCount)})</span>
           </div>
         </div>
       </div>
@@ -288,7 +315,7 @@ function DoctorCard({ doctor, onBook }) {
 
 // ─── Pagination ───────────────────────────────────────────────────────────
 function Pagination({ page, totalPages, onPageChange }) {
-  const { isBangla } = useLanguage();
+  const { isBangla, formatNumber } = useLanguage();
   if (totalPages <= 1) return null;
   const pages = [];
   const start = Math.max(1, page - 2);
@@ -311,7 +338,7 @@ function Pagination({ page, totalPages, onPageChange }) {
             fontSize: '0.8rem', fontWeight: 700, fontFamily: 'var(--font-sans)',
             transition: 'all var(--transition-fast)'
           }}
-        >{p}</button>
+        >{isBangla ? formatNumber(p) : p}</button>
       ))}
       {end < totalPages && <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>...</span>}
       <button
@@ -324,7 +351,7 @@ function Pagination({ page, totalPages, onPageChange }) {
 
 // ─── Main Component ───────────────────────────────────────────────────────
 export default function DoctorDiscovery() {
-  const { t, isBangla } = useLanguage();
+  const { t, isBangla, translateSpecialty, formatNumber } = useLanguage();
   const [doctors, setDoctors]           = useState([]);
   const [loading, setLoading]           = useState(true);
   const [error, setError]               = useState(null);
@@ -380,29 +407,22 @@ export default function DoctorDiscovery() {
 
   const debounceRef = useRef(null);
 
-  // ─── Fetch Meta ─────────────────────────────────────────────────────
+  // ─── Fetch Meta (Consolidated Single Cached Request) ─────────────────
   useEffect(() => {
     async function fetchMeta() {
       try {
-        const [sRes, wRes, cRes, stRes] = await Promise.all([
-          fetch(`${API}/doctors/meta/specialties`),
-          fetch(`${API}/doctors/meta/workplaces`),
-          fetch(`${API}/doctors/meta/chambers`),
-          fetch(`${API}/doctors/meta/stats`)
-        ]);
-        const [sData, wData, cData, stData] = await Promise.all([
-          sRes.json(), wRes.json(), cRes.json(), stRes.json()
-        ]);
-        if (sData.success && sData.data?.length) setSpecialties(sData.data);
+        const res = await doctorsAPI.getMeta();
+        const data = res?.data || res;
+        if (data?.specialties?.length) setSpecialties(data.specialties);
         else setSpecialties(SPECIALTIES.map(s => ({ specialty: s.name, count: 10 })));
 
-        if (wData.success && wData.data?.length) setWorkplaces(wData.data);
+        if (data?.workplaces?.length) setWorkplaces(data.workplaces);
         else setWorkplaces(['Rajshahi Medical College Hospital', 'Popular Diagnostic Center', 'Labaid Hospital Rajshahi']);
 
-        if (cData.success && cData.data?.length) setChambers(cData.data);
+        if (data?.chambers?.length) setChambers(data.chambers);
         else setChambers(['Popular Diagnostic Center, Laxmipur', 'Labaid Diagnostic, Rajshahi']);
 
-        if (stData.success) setStats(stData.data);
+        if (data?.stats) setStats(data.stats);
         else setStats({ total: 371, specialties: 31, workplaces: 85, chambers: 140 });
       } catch (_) {
         setSpecialties(SPECIALTIES.map(s => ({ specialty: s.name, count: 10 })));
@@ -413,6 +433,25 @@ export default function DoctorDiscovery() {
     }
     fetchMeta();
   }, []);
+
+  // ─── Deduplicate & Canonicalize Specialty Pills ───────────────────────
+  const dedupedSpecialties = useMemo(() => {
+    const map = new Map();
+    for (const s of specialties) {
+      const rawName = typeof s === 'string' ? s : s.specialty;
+      if (!rawName || rawName.toLowerCase().includes('skip to content')) continue;
+      const translated = translateSpecialty(rawName);
+      if (!translated) continue;
+      const count = typeof s === 'object' && typeof s.count === 'number' ? s.count : 0;
+      if (!map.has(translated)) {
+        map.set(translated, { specialty: rawName, displayName: translated, count });
+      } else {
+        const item = map.get(translated);
+        item.count += count;
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  }, [specialties, translateSpecialty]);
 
   // ─── Fetch Doctors ───────────────────────────────────────────────────
   const fetchDoctors = useCallback(async (pg = 1) => {
@@ -430,53 +469,32 @@ export default function DoctorDiscovery() {
       if (!res.ok) throw new Error('Failed to load doctors');
       const json = await res.json();
       if (!json.success || !json.data || json.data.length === 0) throw new Error(json.message || 'Error');
-      setDoctors(json.data);
-      setTotal(json.pagination?.total || json.data.length);
+      
+      // Safeguard against any duplicate doctor cards
+      const uniqueDocs = [];
+      const seenIds = new Set();
+      const seenNames = new Set();
+      for (const d of json.data) {
+        const idKey = String(d._id || d.slug);
+        const nameKey = (d.name || '').toLowerCase().replace(/^(dr\.|prof\.|dr|prof)\s*/i, '').replace(/[^a-z0-9]/gi, '');
+        if (seenIds.has(idKey) || (nameKey && seenNames.has(nameKey))) {
+          continue;
+        }
+        seenIds.add(idKey);
+        if (nameKey) seenNames.add(nameKey);
+        uniqueDocs.push(d);
+      }
+
+      setDoctors(uniqueDocs);
+      setTotal(json.pagination?.total || uniqueDocs.length);
       setTotalPages(json.pagination?.totalPages || 1);
       setPage(pg);
-    } catch (_) {
-      // Fail-safe verified dataset fallback for standalone frontend deployment
-      const filtered = DOCTORS.filter(d => {
-        if (search.trim() && !d.name.toLowerCase().includes(search.toLowerCase()) && !(d.specialty || '').toLowerCase().includes(search.toLowerCase())) return false;
-        if (specialty !== 'all') {
-          const sLower = specialty.toLowerCase().trim();
-          const docSpec = (d.specialty || d.specialtyName || '').toLowerCase().trim();
-          const isMatch = docSpec === sLower ||
-            (sLower === 'medicine' && (docSpec.includes('medicine') || docSpec.includes('general practice'))) ||
-            (sLower === 'general surgery' && (docSpec.includes('surgery') && !docSpec.includes('cardio') && !docSpec.includes('pediatric') && !docSpec.includes('neuro'))) ||
-            (sLower.includes('dermatology') && docSpec.includes('dermatology')) ||
-            (sLower.includes('endocrinology') && docSpec.includes('endocrinology')) ||
-            (sLower.includes('gastroenterology') && docSpec.includes('gastroenterology')) ||
-            (sLower.includes('pulmonology') && docSpec.includes('pulmonology')) ||
-            (sLower.includes('psychiatry') && docSpec.includes('psychiatry')) ||
-            (sLower.includes('anaesthesiology') && (docSpec.includes('anesthesiology') || docSpec.includes('anaesthesiology')));
-          if (!isMatch) return false;
-        }
-        return true;
-      });
-
-      const fallbackList = filtered.map((d, idx) => ({
-        _id: d.id || `doc-${idx}`,
-        name: d.name,
-        degrees: d.degrees,
-        specialty: d.specialtyName,
-        rating: d.rating || 4.8,
-        reviewCount: d.reviewCount || 120,
-        verified: true,
-        avatar: d.avatar,
-        chambers: [{
-          name: d.hospital || 'Rajshahi Medical Center',
-          address: 'Medical Mor, Laxmipur, Rajshahi',
-          appointment_numbers: ['01711223344'],
-          visiting_hours: '05:00 PM - 09:00 PM'
-        }],
-        medical_focus: [d.title || d.specialtyName, 'General Consultation']
-      }));
-
-      setDoctors(fallbackList);
-      setTotal(fallbackList.length);
+    } catch (err) {
+      console.error("Failed to query doctors from MongoDB Atlas:", err);
+      setError(isBangla ? 'ডাক্তারদের তথ্য লোড করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Unable to connect to live doctor directory. Please retry.');
+      setDoctors([]);
+      setTotal(0);
       setTotalPages(1);
-      setError(null);
     } finally {
       setLoading(false);
     }
@@ -504,88 +522,197 @@ export default function DoctorDiscovery() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
 
-      {/* ── Hero Section ── */}
+      {/* ── Luminous Modern Hero Section ── */}
       <div style={{
-        background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)',
-        borderRadius: 'var(--radius-xl)', padding: 'var(--space-8)',
-        color: '#fff', position: 'relative', overflow: 'hidden',
-        boxShadow: 'var(--shadow-primary)'
+        background: 'linear-gradient(135deg, #FFFFFF 0%, #F5FBFB 60%, #E6F5F7 100%)',
+        borderRadius: '24px',
+        padding: '36px 36px',
+        border: '1.5px solid rgba(8, 127, 140, 0.18)',
+        boxShadow: '0 12px 36px -8px rgba(8, 127, 140, 0.10), 0 4px 16px rgba(15, 42, 66, 0.04)',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '32px',
+        flexWrap: 'wrap'
       }}>
-        {/* Decorative circle */}
+        {/* Subtle decorative background circles */}
         <div style={{
-          position: 'absolute', top: -40, right: -40, width: 200, height: 200,
-          borderRadius: '50%', background: 'rgba(255,255,255,0.06)'
+          position: 'absolute', top: -50, right: -50, width: 220, height: 220,
+          borderRadius: '50%', background: 'radial-gradient(circle, rgba(8, 127, 140, 0.08) 0%, transparent 70%)',
+          pointerEvents: 'none'
         }} />
         <div style={{
-          position: 'absolute', bottom: -30, right: 80, width: 120, height: 120,
-          borderRadius: '50%', background: 'rgba(255,255,255,0.04)'
+          position: 'absolute', bottom: -40, right: 120, width: 160, height: 160,
+          borderRadius: '50%', background: 'radial-gradient(circle, rgba(22, 119, 200, 0.06) 0%, transparent 70%)',
+          pointerEvents: 'none'
         }} />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-          <Stethoscope style={{ width: 20, height: 20, opacity: 0.8 }} />
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, opacity: 0.8, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            {isBangla ? 'রাজশাহী ডক্টরস ডিরেক্টরি' : 'Rajshahi Doctor Directory'}
-          </span>
-        </div>
-        <h1 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, fontFamily: 'var(--font-heading)', marginBottom: 8, letterSpacing: '-0.02em' }}>
-          {t('doctors.directoryTitle', 'Find the Right Doctor')}
-          <br /><span style={{ opacity: 0.85 }}>{isBangla ? 'রাজশাহীতে' : 'in Rajshahi'}</span>
-        </h1>
-        <p style={{ fontSize: '0.8rem', opacity: 0.8, maxWidth: 480, lineHeight: 1.6, marginBottom: 'var(--space-6)' }}>
-          {t('doctors.directorySubtitle', 'Explore verified doctor profiles, specialties, chambers, visiting hours and appointment information in Rajshahi.')}
-        </p>
+        {/* Left Column: Heading, Subtitle & Search */}
+        <div style={{ flex: '1 1 500px', maxWidth: '620px' }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '5px 14px',
+            borderRadius: '9999px',
+            background: '#FFFFFF',
+            border: '1px solid rgba(8, 127, 140, 0.22)',
+            color: '#087F8C',
+            fontSize: '0.74rem',
+            fontWeight: 800,
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            boxShadow: '0 2px 8px rgba(8, 127, 140, 0.06)',
+            marginBottom: 12
+          }}>
+            <Stethoscope style={{ width: 14, height: 14, color: '#087F8C' }} />
+            <span>
+              {isBangla ? 'রাজশাহী স্পেশালিস্ট ডক্টরস ডিরেক্টরি' : 'Rajshahi Doctor Directory'}
+            </span>
+          </div>
 
-        {/* Search Bar */}
-        <div style={{ position: 'relative', maxWidth: 600 }}>
-          <Search style={{ width: 16, height: 16, color: 'rgba(255,255,255,0.5)', position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)' }} />
-          <input
-            type="text" value={search}
-            onChange={e => setSearch(e.target.value)}
-            placeholder={t('doctors.searchPlaceholder', 'Search by name, specialty, hospital, chamber...')}
-            style={{
-              width: '100%', padding: '14px 14px 14px 42px',
-              borderRadius: 'var(--radius-md)', border: 'none',
-              background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(12px)',
-              color: '#fff', fontSize: '0.875rem',
-              outline: 'none', fontFamily: 'var(--font-sans)',
-            }}
-          />
-          {search && (
-            <button onClick={() => setSearch('')} style={{
-              position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
-              background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: 4
+          <h1 style={{
+            fontSize: 'clamp(1.8rem, 3.2vw, 2.4rem)',
+            fontWeight: 900,
+            fontFamily: 'var(--font-heading, "Plus Jakarta Sans", sans-serif)',
+            color: '#0F2A42',
+            lineHeight: 1.2,
+            letterSpacing: '-0.03em',
+            margin: '0 0 10px'
+          }}>
+            {t('doctors.directoryTitle', 'Find the Right Doctor')}
+            <span style={{
+              background: 'linear-gradient(90deg, #087F8C 0%, #1677C8 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              marginLeft: '8px'
             }}>
-              <X style={{ width: 15, height: 15 }} />
-            </button>
+              {isBangla ? 'রাজশাহীতে' : 'in Rajshahi'}
+            </span>
+          </h1>
+
+          <p style={{
+            fontSize: '0.92rem',
+            color: '#486581',
+            lineHeight: 1.6,
+            margin: '0 0 20px',
+            fontWeight: 500
+          }}>
+            {t('doctors.directorySubtitle', 'Explore verified doctor profiles, specialties, chambers, visiting hours and appointment information in Rajshahi.')}
+          </p>
+
+          {/* High-Contrast Search Bar */}
+          <div style={{ position: 'relative', width: '100%' }}>
+            <Search style={{ width: 18, height: 18, color: '#087F8C', position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+            <input
+              type="text"
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder={t('doctors.searchPlaceholder', 'Search by doctor name, specialty, hospital, or chamber...')}
+              style={{
+                width: '100%',
+                padding: '14px 44px 14px 46px',
+                borderRadius: '14px',
+                border: '1.5px solid rgba(8, 127, 140, 0.22)',
+                background: '#FFFFFF',
+                boxShadow: '0 6px 20px -4px rgba(8, 127, 140, 0.10)',
+                color: '#0F2A42',
+                fontSize: '0.92rem',
+                outline: 'none',
+                fontFamily: 'inherit',
+                transition: 'border-color 0.2s, box-shadow 0.2s',
+                boxSizing: 'border-box'
+              }}
+              onFocus={e => {
+                e.target.style.borderColor = '#087F8C';
+                e.target.style.boxShadow = '0 0 0 3px rgba(8, 127, 140, 0.15), 0 8px 24px rgba(8, 127, 140, 0.12)';
+              }}
+              onBlur={e => {
+                e.target.style.borderColor = 'rgba(8, 127, 140, 0.22)';
+                e.target.style.boxShadow = '0 6px 20px -4px rgba(8, 127, 140, 0.10)';
+              }}
+            />
+            {search && (
+              <button
+                onClick={() => setSearch('')}
+                style={{
+                  position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)',
+                  background: 'none', border: 'none', cursor: 'pointer', color: '#627D98', padding: 4
+                }}
+              >
+                <X style={{ width: 16, height: 16 }} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Right Column: HeroImageCrossfade (4 unique doctor images, 1s smooth transition) + Luminous Stat Badges */}
+        <div style={{
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+          alignItems: 'center',
+          flex: '1 1 380px',
+          maxWidth: '480px',
+          width: '100%'
+        }}>
+          <div style={{ width: '100%' }}>
+            <HeroImageCrossfade
+              images={DOCTOR_CAROUSEL_IMAGES}
+              aspectRatio="16 / 10"
+              interval={4500}
+              duration={1000}
+              badgeIcon={Stethoscope}
+            />
+          </div>
+
+          {stats && (
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+              gap: '8px',
+              width: '100%'
+            }}>
+              {[
+                { label: isBangla ? 'ডাক্তার' : 'Doctors', val: (isBangla ? formatNumber(stats.total) : stats.total) + '+', color: '#087F8C' },
+                { label: isBangla ? 'স্পেশালিটি' : 'Specialties', val: isBangla ? formatNumber(stats.specialties || 31) : (stats.specialties || '31'), color: '#1677C8' },
+                { label: isBangla ? 'চেম্বার' : 'Chambers', val: (isBangla ? formatNumber(stats.chambers) : stats.chambers) + '+', color: '#0d7c6e' },
+                { label: isBangla ? 'ভেরিফাইড' : 'Verified', val: (isBangla ? formatNumber(stats.verified || stats.total) : (stats.verified || stats.total)) + '+', color: '#7C3AED' }
+              ].map(s => (
+                <div
+                  key={s.label}
+                  style={{
+                    background: '#ffffff',
+                    borderRadius: '12px',
+                    padding: '8px 10px',
+                    border: '1px solid rgba(8, 127, 140, 0.12)',
+                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)',
+                    textAlign: 'center'
+                  }}
+                >
+                  <div style={{ fontSize: '1.05rem', fontWeight: 900, color: s.color, lineHeight: 1.1 }}>{s.val}</div>
+                  <div style={{ fontSize: '0.66rem', color: '#64748b', fontWeight: 700, marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
         </div>
-
-        {/* Stats Row */}
-        {stats && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-5)', marginTop: 'var(--space-6)' }}>
-            {[
-              { value: stats.total + '+', label: t('stats.doctorsCount', 'Doctors') },
-              { value: stats.specialties || '31', label: t('stats.specialtiesCount', 'Specialties') },
-              { value: stats.chambers + '+', label: t('stats.chambersCount', 'Chambers') },
-              { value: (stats.verified || stats.total) + '+', label: t('common.verified', 'Verified') }
-            ].map(s => (
-              <div key={s.label}>
-                <div style={{ fontSize: '1.4rem', fontWeight: 900, fontFamily: 'var(--font-heading)' }}>{s.value}</div>
-                <div style={{ fontSize: '0.65rem', opacity: 0.7, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
-      {/* ── Specialty Quick Pills ── */}
-      {specialties.length > 0 && (
+      {/* ── Specialty Quick Pills (100% Unique Guaranteed) ── */}
+      {dedupedSpecialties.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
             <p style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>
-              {t('doctors.popularSpecialties', 'Popular Specialties')} ({specialties.length})
+              {t('doctors.popularSpecialties', 'Popular Specialties')} ({isBangla ? formatNumber(dedupedSpecialties.length) : dedupedSpecialties.length})
             </p>
-            {specialties.length > 14 && (
+            {dedupedSpecialties.length > 14 && (
               <button
                 onClick={() => setShowAllSpecialties(v => !v)}
                 style={{
@@ -593,7 +720,7 @@ export default function DoctorDiscovery() {
                   fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', padding: 0
                 }}
               >
-                {showAllSpecialties ? t('specialties.showFewer', 'Show Fewer') : (isBangla ? `সকল ${specialties.length}টি দেখুন` : `View All ${specialties.length}`)}
+                {showAllSpecialties ? t('specialties.showFewer', 'Show Fewer') : (isBangla ? `সকল ${formatNumber(dedupedSpecialties.length)}টি দেখুন` : `View All ${dedupedSpecialties.length}`)}
               </button>
             )}
           </div>
@@ -601,17 +728,19 @@ export default function DoctorDiscovery() {
             <button
               onClick={() => handleSpecialtySelect('all')}
               className={`specialty-pill ${specialty === 'all' ? 'active' : ''}`}
-            >{t('common.all', 'All')} ({total || '...'})
+            >{t('common.all', 'All')} ({isBangla ? formatNumber(total) : (total || '...')})
             </button>
-            {(showAllSpecialties ? specialties : specialties.slice(0, 14)).map(s => {
-              const specName = typeof s === 'string' ? s : s.specialty;
-              const count = typeof s === 'object' ? s.count : null;
+            {(showAllSpecialties ? dedupedSpecialties : dedupedSpecialties.slice(0, 14)).map(s => {
+              const specName = s.specialty;
+              const count = s.count;
+              const isActive = specialty.toLowerCase() === specName.toLowerCase() ||
+                (s.displayName && specialty.toLowerCase() === s.displayName.toLowerCase());
               return (
-                <button key={specName}
+                <button key={s.displayName}
                   onClick={() => handleSpecialtySelect(specName)}
-                  className={`specialty-pill ${specialty.toLowerCase() === specName.toLowerCase() ? 'active' : ''}`}
+                  className={`specialty-pill ${isActive ? 'active' : ''}`}
                 >
-                  {specName} {count !== null && <span style={{ opacity: 0.6, fontSize: '0.6em' }}>({count})</span>}
+                  {s.displayName} {count > 0 && <span style={{ opacity: 0.6, fontSize: '0.6em' }}>({isBangla ? formatNumber(count) : count})</span>}
                 </button>
               );
             })}
@@ -632,7 +761,7 @@ export default function DoctorDiscovery() {
           }}
         >
           <SlidersHorizontal style={{ width: 14, height: 14 }} />
-          {t('common.filters', 'Filters')} {activeFilterCount > 0 && `(${activeFilterCount})`}
+          {t('common.filters', 'Filters')} {activeFilterCount > 0 && `(${isBangla ? formatNumber(activeFilterCount) : activeFilterCount})`}
           <ChevronDown style={{ width: 12, height: 12, transform: filtersOpen ? 'rotate(180deg)' : 'none', transition: 'transform var(--transition-fast)' }} />
         </button>
 
@@ -658,7 +787,7 @@ export default function DoctorDiscovery() {
             borderRadius: '999px', padding: '6px 12px', fontSize: '0.75rem', fontWeight: 700,
             color: 'var(--primary, #0d7c6e)'
           }}>
-            <span>{t('doctorProfile.specialty', 'Specialty')}: {specialty}</span>
+            <span>{t('doctorProfile.specialty', 'Specialty')}: {translateSpecialty(specialty)}</span>
             <button
               onClick={() => handleSpecialtySelect('all')}
               style={{
@@ -674,7 +803,7 @@ export default function DoctorDiscovery() {
 
         {/* Results count */}
         <span style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginLeft: 'auto' }}>
-          {loading ? '...' : (isBangla ? `${total} ${t('doctors.doctorsFound', 'জন ডাক্তার পাওয়া গেছে')}` : `${total} ${t('doctors.doctorsFound', 'doctor(s) found')}`)}
+          {loading ? '...' : (isBangla ? `${formatNumber(total)} ${t('doctors.doctorsFound', 'জন ডাক্তার পাওয়া গেছে')}` : `${total} ${t('doctors.doctorsFound', 'doctor(s) found')}`)}
         </span>
 
         {activeFilterCount > 0 && (

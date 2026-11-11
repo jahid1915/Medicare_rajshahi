@@ -4,10 +4,51 @@ const Doctor = require("../models/Doctor");
 const DoctorBranch = require("../models/DoctorBranch");
 const Payment = require("../models/Payment");
 const User = require("../models/User");
-const { supabaseAdmin, isSupabaseConfigured } = require("../config/supabase");
+const OtpVerification = require("../models/OtpVerification");
 const { generateAppointmentPdf } = require("../services/pdfService");
 const { sendOtpEmail, sendAppointmentConfirmationEmail } = require("../services/emailService");
 const { successResponse, errorResponse, paginatedResponse } = require("../utils/responseHelper");
+
+const hashAccessToken = (token) => crypto.createHash("sha256").update(String(token || "")).digest("hex");
+const createPdfAccessToken = () => {
+  const token = crypto.randomBytes(32).toString("base64url");
+  return {
+    token,
+    hash: hashAccessToken(token),
+    expiresAt: new Date(Date.now() + 30 * 60 * 1000)
+  };
+};
+
+const hasValidPdfAccessToken = (req, appointment) => {
+  const supplied = req.get("x-appointment-access-token");
+  if (!supplied || !appointment.pdfAccessTokenHash || !appointment.pdfAccessTokenExpiresAt) return false;
+  if (new Date() > new Date(appointment.pdfAccessTokenExpiresAt)) return false;
+  const actual = Buffer.from(hashAccessToken(supplied), "hex");
+  const expected = Buffer.from(appointment.pdfAccessTokenHash, "hex");
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+};
+
+const getCurrentDoctorProfileIds = async (user) => {
+  if (!["doctor", "specialist_doctor"].includes(user.role)) return [];
+  const filters = [{ user_id: user._id || user.id }];
+  if (user.doctor_id) filters.push({ _id: user.doctor_id });
+  const profiles = await Doctor.find({ $or: filters }).select("_id").lean();
+  return profiles.map((profile) => profile._id.toString());
+};
+
+const isAssignedDoctor = async (appointment, user) => {
+  const doctorIds = await getCurrentDoctorProfileIds(user);
+  const assigned = appointment.doctorId?._id || appointment.doctorId || appointment.doctor_id?._id || appointment.doctor_id;
+  return !!assigned && doctorIds.includes(assigned.toString());
+};
+
+const isHospitalAdminForAppointment = async (appointment, user) => {
+  if (user.role !== "hospital_admin" || !user.hospital_id) return false;
+  const assigned = appointment.doctorId?._id || appointment.doctorId || appointment.doctor_id?._id || appointment.doctor_id;
+  if (!assigned) return false;
+  const doctor = await Doctor.findById(assigned).select("hospital_id").lean();
+  return !!doctor?.hospital_id && doctor.hospital_id.toString() === user.hospital_id.toString();
+};
 
 /**
  * POST /api/appointments
@@ -43,6 +84,22 @@ exports.createAppointment = async (req, res, next) => {
     const brId = branchId || branch_id;
     const dateStr = appointmentDate || appointment_date;
     const slot = timeSlot || time_slot || req.body.startTime || req.body.time;
+
+    const clientRequestKey = req.get("Idempotency-Key") || req.body.clientRequestKey || req.body.client_request_key || req.body.request_key;
+    if (clientRequestKey) {
+      const existing = await Appointment.findOne({ patientId: req.user.id, clientRequestKey })
+        .populate("doctorId", "name specialty qualifications imageUrl designation")
+        .populate("branchId", "name address phone consultationFee");
+      if (existing) {
+        return successResponse(res, {
+          appointment: existing,
+          holdExpiresAt: existing.holdExpiresAt,
+          fee: existing.consultationFee,
+          currency: existing.currency || "BDT",
+          message: "Idempotent appointment retrieved"
+        }, "Appointment already exists", 200);
+      }
+    }
 
     if (!docId || !dateStr || !slot) {
       return errorResponse(res, "Doctor, appointment date, and time slot are required", 422);
@@ -125,35 +182,63 @@ exports.createAppointment = async (req, res, next) => {
     // Temporary payment hold: 15 minutes
     const holdExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
 
-    const appointment = await Appointment.create({
-      patientId: req.user.id,
-      patient_id: req.user.id,
-      doctorId: doctor._id,
-      doctor_id: doctor._id,
-      branchId: branch ? branch._id : undefined,
-      branch_id: branch ? branch._id : undefined,
-      appointmentDate: new Date(dateStr),
-      appointment_date: new Date(dateStr),
-      time_slot: slot.trim(),
-      startTime: slot.trim(),
-      appointmentType: req.body.appointmentType || consultationType || consultation_type || "Online Consultation",
-      consultationFee: fee,
-      consultation_fee: fee,
-      currency: "BDT",
-      status: "PENDING_PAYMENT",
-      paymentStatus: "PENDING",
-      holdExpiresAt,
-      patientName: patientName || patientDetails?.fullName || patientDetails?.name || req.user.name,
-      patientPhone: patientPhone || patientDetails?.phone || req.user.phone,
-      patientEmail: patientEmail || patientDetails?.email || req.user.email,
-      gender: gender || patientDetails?.gender || req.user.gender,
-      age: age || patientDetails?.age || "",
-      address: address || patientDetails?.address || req.user.address,
-      emergencyContact: emergencyContact || patientDetails?.emergencyContact || req.user.emergency_contact,
-      bloodGroup: bloodGroup || patientDetails?.bloodGroup || req.user.blood_group,
-      consultationReason: consultationReason || symptoms || "",
-      emailDeliveryStatus: "PENDING"
-    });
+    let appointment;
+    try {
+      appointment = await Appointment.create({
+        clientRequestKey: clientRequestKey || undefined,
+        patientId: req.user.id,
+        patient_id: req.user.id,
+        doctorId: doctor._id,
+        doctor_id: doctor._id,
+        branchId: branch ? branch._id : undefined,
+        branch_id: branch ? branch._id : undefined,
+        appointmentDate: new Date(dateStr),
+        appointment_date: new Date(dateStr),
+        time_slot: slot.trim(),
+        startTime: slot.trim(),
+        appointmentType: req.body.appointmentType || consultationType || consultation_type || "Online Consultation",
+        consultationFee: fee,
+        consultation_fee: fee,
+        currency: "BDT",
+        status: "PENDING_PAYMENT",
+        paymentStatus: "PENDING",
+        holdExpiresAt,
+        patientName: patientName || patientDetails?.fullName || patientDetails?.name || req.user.name,
+        patientPhone: patientPhone || patientDetails?.phone || req.user.phone,
+        patientEmail: patientEmail || patientDetails?.email || req.user.email,
+        gender: gender || patientDetails?.gender || req.user.gender,
+        age: age || patientDetails?.age || "",
+        address: address || patientDetails?.address || req.user.address,
+        emergencyContact: emergencyContact || patientDetails?.emergencyContact || req.user.emergency_contact,
+        bloodGroup: bloodGroup || patientDetails?.bloodGroup || req.user.blood_group,
+        consultationReason: consultationReason || symptoms || "",
+        emailDeliveryStatus: "PENDING"
+      });
+    } catch (createErr) {
+      if (createErr.code === 11000) {
+        if (clientRequestKey) {
+          const existing = await Appointment.findOne({ patientId: req.user.id, clientRequestKey })
+            .populate("doctorId", "name specialty qualifications imageUrl designation")
+            .populate("branchId", "name address phone consultationFee");
+          if (existing) {
+            return successResponse(res, {
+              appointment: existing,
+              holdExpiresAt: existing.holdExpiresAt,
+              fee: existing.consultationFee,
+              currency: existing.currency || "BDT",
+              message: "Idempotent appointment retrieved"
+            }, "Appointment already exists", 200);
+          }
+        }
+        return errorResponse(
+          res,
+          "The selected time slot has already been reserved or booked. Please choose another time slot.",
+          409,
+          "SLOT_UNAVAILABLE"
+        );
+      }
+      throw createErr;
+    }
 
     const populated = await Appointment.findById(appointment._id)
       .populate("doctorId", "name specialty qualifications imageUrl designation")
@@ -181,97 +266,6 @@ exports.getMyAppointments = async (req, res, next) => {
     const pageNum = parseInt(page, 10) || 1;
     const limitNum = parseInt(limit, 10) || 20;
 
-    // 1. SUPABASE POSTGRESQL (AUTHORITATIVE SOURCE OF TRUTH)
-    if (isSupabaseConfigured()) {
-      try {
-        let sbQuery = supabaseAdmin
-          .from("appointments")
-          .select("*, doctors(name, specialty, qualifications, image_url, workplace), doctor_branches(name, address, city, room_number)", { count: "exact" });
-
-        const isDoctor = ["doctor", "specialist_doctor"].includes(req.user.role);
-        const isAdmin = ["super_admin", "hospital_admin"].includes(req.user.role);
-
-        if (isDoctor) {
-          const docId = req.user.doctor_id || req.user.id || req.user._id;
-          sbQuery = sbQuery.eq("doctor_id", docId);
-        } else if (isAdmin && doctorId) {
-          sbQuery = sbQuery.eq("doctor_id", doctorId);
-        } else {
-          // Patient query: match by patient_id or email
-          const userEmail = (req.user.email || "").trim().toLowerCase();
-          const userId = req.user.id || req.user._id;
-          if (userEmail && userId) {
-            sbQuery = sbQuery.or(`patient_id.eq.${userId},patient_email.ilike.${userEmail}`);
-          } else if (userEmail) {
-            sbQuery = sbQuery.ilike("patient_email", userEmail);
-          } else if (userId) {
-            sbQuery = sbQuery.eq("patient_id", userId);
-          }
-        }
-
-        if (status && status !== "all") {
-          sbQuery = sbQuery.eq("status", status.toUpperCase());
-        }
-
-        if (date) {
-          sbQuery = sbQuery.eq("appointment_date", date);
-        } else if (upcoming === "true") {
-          const todayStr = new Date().toISOString().split("T")[0];
-          sbQuery = sbQuery.gte("appointment_date", todayStr);
-        }
-
-        const offset = (pageNum - 1) * limitNum;
-        sbQuery = sbQuery
-          .order("appointment_date", { ascending: false })
-          .order("created_at", { ascending: false })
-          .range(offset, offset + limitNum - 1);
-
-        const { data: sbAppts, error: sbError, count } = await sbQuery;
-
-        if (!sbError && sbAppts && sbAppts.length > 0) {
-          const formatted = sbAppts.map(a => ({
-            _id: a.id,
-            id: a.id,
-            appointmentId: a.appointment_id,
-            serialNumber: a.serial_number,
-            appointmentDate: a.appointment_date,
-            appointmentTime: a.time_slot || a.start_time,
-            status: a.status,
-            paymentStatus: a.payment_status,
-            consultationFee: a.consultation_fee,
-            patientName: a.patient_name,
-            patientPhone: a.patient_phone,
-            patientEmail: a.patient_email,
-            emailDeliveryStatus: a.email_delivery_status,
-            pdfUrl: `/api/appointments/${a.id}/pdf`,
-            createdAt: a.created_at,
-            doctorId: a.doctors ? {
-              _id: a.doctor_id,
-              id: a.doctor_id,
-              name: a.doctors.name,
-              specialty: a.doctors.specialty,
-              qualifications: a.doctors.qualifications,
-              imageUrl: a.doctors.image_url,
-              workplace: a.doctors.workplace
-            } : null,
-            branchId: a.doctor_branches ? {
-              _id: a.branch_id,
-              id: a.branch_id,
-              name: a.doctor_branches.name,
-              address: a.doctor_branches.address,
-              city: a.doctor_branches.city,
-              roomNumber: a.doctor_branches.room_number
-            } : null
-          }));
-
-          return paginatedResponse(res, formatted, count || formatted.length, pageNum, limitNum, "Appointments retrieved from Supabase (Source of Truth)");
-        }
-      } catch (sbErr) {
-        console.warn("⚠️ [Supabase] Error querying appointments, falling back to legacy MongoDB:", sbErr.message);
-      }
-    }
-
-    // 2. Fallback to MongoDB for legacy records
     let filter = {};
     const isDoctor = ["doctor", "specialist_doctor"].includes(req.user.role);
     const isAdmin = ["super_admin", "hospital_admin"].includes(req.user.role);
@@ -280,9 +274,6 @@ exports.getMyAppointments = async (req, res, next) => {
       const Doctor = require("../models/Doctor");
       const docQuery = [{ user_id: req.user._id || req.user.id }];
       if (req.user.doctor_id) docQuery.push({ _id: req.user.doctor_id });
-      if (req.user.name && req.user.name.trim()) {
-        docQuery.push({ name: new RegExp("^" + req.user.name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") });
-      }
       const docProfiles = await Doctor.find({ $or: docQuery }).select("_id");
 
       const doctorIds = [req.user._id || req.user.id, ...docProfiles.map(d => d._id)];
@@ -297,6 +288,12 @@ exports.getMyAppointments = async (req, res, next) => {
         ]
       };
     } else if (isAdmin && doctorId) {
+      if (req.user.role === "hospital_admin") {
+        const belongsToHospital = await Doctor.exists({ _id: doctorId, hospital_id: req.user.hospital_id });
+        if (!belongsToHospital) {
+          return errorResponse(res, "You can only view appointments for doctors in your hospital.", 403, "WRONG_HOSPITAL");
+        }
+      }
       filter = {
         $or: [
           { doctorId: doctorId },
@@ -358,78 +355,16 @@ exports.getAppointment = async (req, res, next) => {
   try {
     const paramId = req.params.id;
 
-    // 1. SUPABASE POSTGRESQL (AUTHORITATIVE SOURCE OF TRUTH)
-    if (isSupabaseConfigured()) {
-      try {
-        const isUuid = paramId && paramId.match(/^[0-9a-fA-F-]{36}$/);
-        let query = supabaseAdmin
-          .from("appointments")
-          .select("*, doctors(name, specialty, qualifications, image_url, workplace, bmdc_registration), doctor_branches(name, address, city, room_number)");
-
-        if (isUuid) {
-          query = query.eq("id", paramId);
-        } else {
-          query = query.or(`appointment_id.eq.${paramId},legacy_mongodb_id.eq.${paramId}`);
-        }
-
-        const { data: sbAppt, error: sbError } = await query.maybeSingle();
-
-        if (!sbError && sbAppt) {
-          const isPatient = (sbAppt.patient_id === req.user.id) ||
-                            (sbAppt.patient_email && req.user.email && sbAppt.patient_email.toLowerCase() === req.user.email.toLowerCase());
-
-          const isAuthorizedDoctor = ["doctor", "specialist_doctor"].includes(req.user.role) &&
-                                     (sbAppt.doctor_id === req.user.doctor_id || sbAppt.doctor_id === req.user.id);
-
-          const isAdmin = ["super_admin", "hospital_admin"].includes(req.user.role);
-
-          if (!isPatient && !isAuthorizedDoctor && !isAdmin) {
-            return errorResponse(res, "Access denied. You are not authorized to view this appointment.", 403, "FORBIDDEN");
-          }
-
-          const formatted = {
-            _id: sbAppt.id,
-            id: sbAppt.id,
-            appointmentId: sbAppt.appointment_id,
-            serialNumber: sbAppt.serial_number,
-            appointmentDate: sbAppt.appointment_date,
-            appointmentTime: sbAppt.time_slot || sbAppt.start_time,
-            status: sbAppt.status,
-            paymentStatus: sbAppt.payment_status,
-            consultationFee: sbAppt.consultation_fee,
-            patientName: sbAppt.patient_name,
-            patientPhone: sbAppt.patient_phone,
-            patientEmail: sbAppt.patient_email,
-            emailDeliveryStatus: sbAppt.email_delivery_status,
-            pdfUrl: `/api/appointments/${sbAppt.id}/pdf`,
-            createdAt: sbAppt.created_at,
-            doctorId: sbAppt.doctors ? {
-              _id: sbAppt.doctor_id,
-              name: sbAppt.doctors.name,
-              specialty: sbAppt.doctors.specialty,
-              qualifications: sbAppt.doctors.qualifications,
-              imageUrl: sbAppt.doctors.image_url,
-              workplace: sbAppt.doctors.workplace,
-              bmdcRegistration: sbAppt.doctors.bmdc_registration
-            } : null,
-            branchId: sbAppt.doctor_branches ? {
-              _id: sbAppt.branch_id,
-              name: sbAppt.doctor_branches.name,
-              address: sbAppt.doctor_branches.address,
-              city: sbAppt.doctor_branches.city,
-              roomNumber: sbAppt.doctor_branches.room_number
-            } : null
-          };
-
-          return successResponse(res, formatted, "Appointment details fetched from Supabase");
-        }
-      } catch (sbErr) {
-        console.warn("⚠️ [Supabase] Error fetching single appointment:", sbErr.message);
-      }
+    let apptQuery = null;
+    if (paramId && paramId.match(/^[0-9a-fA-F]{24}$/)) {
+      apptQuery = Appointment.findById(paramId);
+    } else {
+      apptQuery = Appointment.findOne({
+        $or: [{ appointmentId: paramId }, { serialNumber: paramId }]
+      });
     }
 
-    // 2. Fallback to MongoDB
-    const appt = await Appointment.findById(paramId)
+    const appt = await apptQuery
       .populate("doctorId", "name specialty qualifications imageUrl designation workplace bmdcRegistration")
       .populate("doctor_id", "name specialty qualifications imageUrl designation workplace bmdcRegistration")
       .populate("branchId", "name address city phone roomNumber")
@@ -448,9 +383,6 @@ exports.getAppointment = async (req, res, next) => {
       const Doctor = require("../models/Doctor");
       const docQuery = [{ user_id: req.user._id || req.user.id }];
       if (req.user.doctor_id) docQuery.push({ _id: req.user.doctor_id });
-      if (req.user.name && req.user.name.trim()) {
-        docQuery.push({ name: new RegExp("^" + req.user.name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") });
-      }
       const docProfiles = await Doctor.find({ $or: docQuery }).select("_id");
       const validDocIds = [req.user.id.toString(), ...docProfiles.map(d => d._id.toString())];
       const apptDocId = (appt.doctorId?._id || appt.doctorId || appt.doctor_id?._id || appt.doctor_id)?.toString();
@@ -459,7 +391,7 @@ exports.getAppointment = async (req, res, next) => {
       }
     }
 
-    const isAdmin = ["super_admin", "hospital_admin"].includes(req.user.role);
+    const isAdmin = req.user.role === "super_admin" || await isHospitalAdminForAppointment(appt, req.user);
 
     if (!isPatient && !isAuthorizedDoctor && !isAdmin) {
       return errorResponse(res, "Access denied. You are not authorized to view this appointment.", 403, "FORBIDDEN");
@@ -474,75 +406,62 @@ exports.getAppointment = async (req, res, next) => {
 /**
  * GET /api/appointments/:id/pdf
  * Stream or download the official appointment confirmation voucher PDF
- * Prioritizes Supabase PostgreSQL as authoritative source of truth.
+ * Authoritative record from MongoDB Atlas.
  */
 exports.getAppointmentPdf = async (req, res, next) => {
   try {
     const paramId = req.params.id;
+
     let appt = null;
-    let doctor = null;
-    let branch = null;
-    let patient = null;
-    let payment = null;
-
-    // 1. Check Supabase PostgreSQL first (AUTHORITATIVE SOURCE OF TRUTH)
-    if (isSupabaseConfigured()) {
-      const isUuid = paramId && paramId.match(/^[0-9a-fA-F-]{36}$/);
-      let query = supabaseAdmin.from("appointments").select("*");
-      if (isUuid) {
-        query = query.eq("id", paramId);
-      } else {
-        query = query.or(`appointment_id.eq.${paramId},legacy_mongodb_id.eq.${paramId}`);
-      }
-      const { data: supaAppts } = await query.limit(1);
-      if (supaAppts && supaAppts.length > 0) {
-        const sAppt = supaAppts[0];
-        appt = {
-          ...sAppt,
-          serialNumber: sAppt.serial_number,
-          appointmentId: sAppt.appointment_id,
-          appointmentDate: sAppt.appointment_date,
-          time_slot: sAppt.time_slot,
-          consultationFee: sAppt.consultation_fee,
-          consultationType: sAppt.consultation_type,
-          patientName: sAppt.patient_name,
-          patientEmail: sAppt.patient_email,
-          patientPhone: sAppt.patient_phone,
-          address: sAppt.address,
-          emergencyContact: sAppt.emergency_contact
-        };
-        patient = {
-          name: sAppt.patient_name,
-          email: sAppt.patient_email,
-          phone: sAppt.patient_phone
-        };
-
-        if (sAppt.doctor_id) {
-          const { data: dData } = await supabaseAdmin.from("doctors").select("*").eq("id", sAppt.doctor_id).limit(1);
-          if (dData && dData.length > 0) doctor = dData[0];
-        }
-        if (sAppt.branch_id) {
-          const { data: bData } = await supabaseAdmin.from("doctor_branches").select("*").eq("id", sAppt.branch_id).limit(1);
-          if (bData && bData.length > 0) branch = bData[0];
-        }
-      }
+    if (paramId && paramId.match(/^[0-9a-fA-F]{24}$/)) {
+      appt = await Appointment.findById(paramId).select("+pdfAccessTokenHash +pdfAccessTokenExpiresAt");
+    } else {
+      appt = await Appointment.findOne({
+        $or: [{ appointmentId: paramId }, { serialNumber: paramId }]
+      }).select("+pdfAccessTokenHash +pdfAccessTokenExpiresAt");
     }
 
-    // 2. Fallback to MongoDB Legacy backup
-    if (!appt) {
-      const mongoAppt = await Appointment.findById(paramId)
-        .populate("doctorId")
-        .populate("doctor_id")
-        .populate("branchId")
-        .populate("branch_id")
-        .populate("paymentId")
-        .populate("patientId");
-      if (!mongoAppt) return errorResponse(res, "Appointment not found", 404);
-      appt = mongoAppt;
-      doctor = appt.doctorId || appt.doctor_id;
-      branch = appt.branchId || appt.branch_id;
-      patient = appt.patientId || { name: appt.patientName, email: appt.patientEmail, phone: appt.patientPhone };
-      payment = appt.paymentId;
+    if (!appt) return errorResponse(res, "Appointment not found", 404);
+
+    await appt.populate("doctorId");
+    await appt.populate("doctor_id");
+    await appt.populate("branchId");
+    await appt.populate("branch_id");
+    await appt.populate("paymentId");
+    await appt.populate("patientId");
+
+    const doctor = appt.doctorId || appt.doctor_id;
+    const branch = appt.branchId || appt.branch_id;
+    const patient = appt.patientId || { name: appt.patientName, email: appt.patientEmail, phone: appt.patientPhone };
+    const payment = appt.paymentId;
+
+    // Authorization Check: owning patient, assigned doctor/admin, or the short-lived
+    // scoped token returned by the just-completed guest booking flow.
+    let authorized = hasValidPdfAccessToken(req, appt);
+    if (req.user) {
+      const isPatient = (appt.patientId && (appt.patientId._id || appt.patientId).toString() === req.user.id) ||
+                        (appt.patient_id && appt.patient_id.toString() === req.user.id) ||
+                        (appt.patientEmail && req.user.email && appt.patientEmail.toLowerCase() === req.user.email.toLowerCase());
+
+      let isAuthorizedDoctor = false;
+      if (["doctor", "specialist_doctor"].includes(req.user.role)) {
+        const Doctor = require("../models/Doctor");
+        const docQuery = [{ user_id: req.user._id || req.user.id }];
+        if (req.user.doctor_id) docQuery.push({ _id: req.user.doctor_id });
+        const docProfiles = await Doctor.find({ $or: docQuery }).select("_id");
+        const validDocIds = [req.user.id.toString(), ...docProfiles.map(d => d._id.toString())];
+        const apptDocId = (appt.doctorId?._id || appt.doctorId || appt.doctor_id?._id || appt.doctor_id)?.toString();
+        if (apptDocId && validDocIds.includes(apptDocId)) {
+          isAuthorizedDoctor = true;
+        }
+      }
+
+      const isAdmin = req.user.role === "super_admin" || await isHospitalAdminForAppointment(appt, req.user);
+
+      authorized = authorized || isPatient || isAuthorizedDoctor || isAdmin;
+    }
+    if (!authorized) {
+      return errorResponse(res, "Access denied. You are not authorized to download this appointment voucher.", 403, "FORBIDDEN");
     }
 
     const pdfBuffer = await generateAppointmentPdf({
@@ -581,7 +500,9 @@ exports.resendConfirmationEmail = async (req, res, next) => {
 
     const isPatient = (appt.patientId && appt.patientId._id.toString() === req.user.id) ||
                       (appt.patient_id && appt.patient_id.toString() === req.user.id);
-    const isStaff = ["doctor", "super_admin"].includes(req.user.role);
+    const isStaff = req.user.role === "super_admin" ||
+      await isAssignedDoctor(appt, req.user) ||
+      await isHospitalAdminForAppointment(appt, req.user);
 
     if (!isPatient && !isStaff) {
       return errorResponse(res, "Access denied", 403);
@@ -631,9 +552,17 @@ exports.cancelAppointment = async (req, res, next) => {
 
     const isPatient = (appt.patientId && appt.patientId.toString() === req.user.id) ||
                       (appt.patient_id && appt.patient_id.toString() === req.user.id);
-    const isStaff = ["doctor", "super_admin"].includes(req.user.role);
+    const isStaff = req.user.role === "super_admin" ||
+      await isAssignedDoctor(appt, req.user) ||
+      await isHospitalAdminForAppointment(appt, req.user);
 
     if (!isPatient && !isStaff) return errorResponse(res, "Access denied", 403);
+    if (["PAID", "paid"].includes(appt.paymentStatus)) {
+      return errorResponse(res, "Paid appointments require the refund workflow before cancellation.", 409, "REFUND_REQUIRED");
+    }
+    if (["COMPLETED", "completed", "CANCELLED", "cancelled"].includes(appt.status)) {
+      return errorResponse(res, `Cannot cancel an appointment that is already ${appt.status}.`, 409, "INVALID_STATUS_TRANSITION");
+    }
 
     appt.status = "CANCELLED";
     appt.cancelled_at = new Date();
@@ -656,14 +585,21 @@ exports.updateAppointmentStatus = async (req, res, next) => {
     const appt = await Appointment.findById(req.params.id);
     if (!appt) return errorResponse(res, "Appointment not found", 404);
 
-    const isDoctor = ["doctor", "specialist_doctor"].includes(req.user.role);
-    const isAdmin = ["super_admin", "hospital_admin"].includes(req.user.role);
+    const isDoctor = await isAssignedDoctor(appt, req.user);
+    const isAdmin = req.user.role === "super_admin" || await isHospitalAdminForAppointment(appt, req.user);
 
     if (!isDoctor && !isAdmin) {
       return errorResponse(res, "Access denied. Only attending physicians or administrators can update appointment clinical state.", 403);
     }
 
     if (status) {
+      const allowedStatuses = ["WAITING", "IN_PROGRESS", "COMPLETED", "NO_SHOW", "CANCELLED"];
+      if (!allowedStatuses.includes(status)) {
+        return errorResponse(res, "Invalid appointment status transition", 422, "INVALID_STATUS");
+      }
+      if (appt.paymentStatus === "PAID" && status === "CANCELLED") {
+        return errorResponse(res, "Paid appointments require the refund workflow before cancellation.", 409, "REFUND_REQUIRED");
+      }
       appt.status = status;
       if (status === "COMPLETED") {
         appt.completed_at = new Date();
@@ -675,24 +611,6 @@ exports.updateAppointmentStatus = async (req, res, next) => {
 
     await appt.save();
 
-    // Persist status update to Supabase PostgreSQL (authoritative source of truth)
-    if (isSupabaseConfigured()) {
-      try {
-        const sbUpdates = {};
-        if (status) {
-          sbUpdates.status = status;
-          if (status === "COMPLETED") sbUpdates.completed_at = new Date().toISOString();
-        }
-        if (doctor_notes !== undefined) sbUpdates.doctor_notes = doctor_notes;
-        await supabaseAdmin
-          .from("appointments")
-          .update(sbUpdates)
-          .or(`id.eq.${req.params.id},legacy_mongodb_id.eq.${req.params.id},appointment_id.eq.${appt.appointmentId || appt._id}`);
-      } catch (sbErr) {
-        console.warn("⚠️ [Supabase] Status update error:", sbErr.message);
-      }
-    }
-
     return successResponse(res, appt, "Appointment status and clinical record updated successfully");
   } catch (err) {
     next(err);
@@ -701,13 +619,15 @@ exports.updateAppointmentStatus = async (req, res, next) => {
 
 /**
  * POST /api/appointments/request-email-otp
- * Dispatches 6-digit cryptographic Email OTP stored in Supabase otp_verifications
+ * Dispatches 6-digit cryptographic Email OTP stored in MongoDB OtpVerification collection
  * Enforces 10-minute expiry, 60s resend cooldown, and rate limiting
  */
 exports.requestBookingEmailOtp = async (req, res, next) => {
   try {
     const {
       email,
+      patientEmail,
+      patient_email,
       doctorId,
       doctor_id,
       branchId,
@@ -716,81 +636,74 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
       appointment_date,
       timeSlot,
       time_slot,
-      patientName
+      patientName,
+      patient_name
     } = req.body;
 
-    if (!email || !email.includes("@")) {
+    const rawEmail = (email || patientEmail || patient_email || "").trim().toLowerCase();
+    const effectivePatientName = patientName || patient_name || "Patient";
+
+    if (!rawEmail || !rawEmail.includes("@")) {
       return errorResponse(res, "A valid email address is required to receive your verification code.", 422);
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanEmail = rawEmail;
     const docId = doctorId || doctor_id;
     const brId = branchId || branch_id;
     const dateStr = appointmentDate || appointment_date;
     const slot = timeSlot || time_slot;
 
-    // Check rate limit: 60-second resend cooldown in Supabase (Rule 5)
-    if (isSupabaseConfigured()) {
-      const { data: recentOtps } = await supabaseAdmin
-        .from("otp_verifications")
-        .select("created_at, last_resend_at")
-        .eq("email", cleanEmail)
-        .eq("purpose", "APPOINTMENT_BOOKING")
-        .order("created_at", { ascending: false })
-        .limit(1);
+    // Check rate limit: 60-second resend cooldown in MongoDB
+    const recentOtp = await OtpVerification.findOne({
+      email: cleanEmail,
+      purpose: "APPOINTMENT_BOOKING"
+    }).sort({ createdAt: -1 });
 
-      if (recentOtps && recentOtps.length > 0) {
-        const lastSent = new Date(recentOtps[0].last_resend_at || recentOtps[0].created_at).getTime();
-        const diffSeconds = Math.floor((Date.now() - lastSent) / 1000);
-        if (diffSeconds < 60) {
-          const waitSec = 60 - diffSeconds;
-          return errorResponse(
-            res,
-            `Please wait ${waitSec} second${waitSec === 1 ? "" : "s"} before requesting a new verification code.`,
-            429,
-            "RATE_LIMITED"
-          );
-        }
+    if (recentOtp) {
+      const lastSent = new Date(recentOtp.last_resend_at || recentOtp.createdAt).getTime();
+      const diffSeconds = Math.floor((Date.now() - lastSent) / 1000);
+      if (diffSeconds < 60) {
+        const waitSec = 60 - diffSeconds;
+        return errorResponse(
+          res,
+          `Please wait ${waitSec} second${waitSec === 1 ? "" : "s"} before requesting a new verification code.`,
+          429,
+          "RATE_LIMITED"
+        );
       }
-
-      // Invalidate existing unused appointment OTPs for this email to prevent replay
-      await supabaseAdmin
-        .from("otp_verifications")
-        .update({ verified: true, updated_at: new Date().toISOString() })
-        .eq("email", cleanEmail)
-        .eq("purpose", "APPOINTMENT_BOOKING")
-        .eq("verified", false);
     }
+
+    // Invalidate existing unused appointment OTPs for this email to prevent replay
+    await OtpVerification.updateMany(
+      { email: cleanEmail, purpose: "APPOINTMENT_BOOKING", verified: false },
+      { verified: true }
+    );
 
     // Generate secure 6-digit cryptographic OTP (100000 - 999999)
     const otp = crypto.randomInt(100000, 999999).toString();
     const otp_hash = crypto.createHash("sha256").update(otp).digest("hex");
     const expires_at = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes TTL
 
-    // Store in Supabase PostgreSQL (AUTHORITATIVE SOURCE OF TRUTH - Rule 1 & 5)
-    if (isSupabaseConfigured()) {
-      await supabaseAdmin.from("otp_verifications").insert({
-        email: cleanEmail,
-        otp_hash,
-        purpose: "APPOINTMENT_BOOKING",
-        expires_at: expires_at.toISOString(),
-        attempt_count: 0,
-        resend_count: 0,
-        last_resend_at: new Date().toISOString(),
-        verified: false,
-        metadata: {
-          doctorId: docId,
-          branchId: brId,
-          appointmentDate: dateStr,
-          timeSlot: slot,
-          patientName: patientName || "Patient"
-        },
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
-      });
-    }
+    // Store in MongoDB
+    await OtpVerification.create({
+      email: cleanEmail,
+      otp_hash,
+      purpose: "APPOINTMENT_BOOKING",
+      expires_at,
+      attempt_count: 0,
+      resend_count: 0,
+      last_resend_at: new Date(),
+      verified: false,
+      metadata: {
+        doctorId: docId,
+        branchId: brId,
+        appointmentDate: dateStr,
+        timeSlot: slot,
+        patientName: patientName || "Patient"
+      }
+    });
 
-    // Dispatch OTP strictly via Email (Rule 4)
+    // Dispatch OTP strictly via Email
     const emailResult = await sendOtpEmail({
       email: cleanEmail,
       otp,
@@ -817,17 +730,19 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
 /**
  * POST /api/appointments/confirm-with-email-otp
  * Strict Server-Side Verification:
- * 1. Validates 6-digit OTP against Supabase otp_verifications
+ * 1. Validates 6-digit OTP against MongoDB OtpVerification
  * 2. Idempotency check: returns existing record if already confirmed for this client request
- * 3. Atomic Slot Availability check in Supabase appointments
- * 4. Inserts CONFIRMED appointment into Supabase PostgreSQL (Authoritative Source of Truth)
+ * 3. Atomic Slot Availability check in MongoDB
+ * 4. Inserts CONFIRMED appointment into MongoDB Atlas
  * 5. Generates official PDF voucher strictly from the confirmed record
- * 6. Dispatches confirmation email with PDF attachment & records delivery state in Supabase
+ * 6. Dispatches confirmation email with PDF attachment
  */
 exports.confirmBookingWithEmailOtp = async (req, res, next) => {
   try {
     const {
       email,
+      patientEmail,
+      patient_email,
       otp,
       doctorId,
       doctor_id,
@@ -840,24 +755,27 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       consultationType,
       consultation_type,
       patientName,
+      patient_name,
       patientPhone,
+      patient_phone,
       gender,
       age,
       address,
       emergencyContact,
       bloodGroup,
       consultationReason,
-      symptoms,
-      booking_request_id,
-      idempotency_key
+      symptoms
     } = req.body;
 
-    const cleanEmail = (email || "").trim().toLowerCase();
+    const rawEmail = (email || patientEmail || patient_email || "").trim().toLowerCase();
+    const cleanEmail = rawEmail;
     const cleanOtp = String(otp || "").trim();
     const docId = doctorId || doctor_id;
     const brId = branchId || branch_id;
     const dateStr = appointmentDate || appointment_date;
     const slot = (timeSlot || time_slot || "").trim();
+    const effectivePatientName = (patientName || patient_name || "Patient").trim();
+    const effectivePatientPhone = (patientPhone || patient_phone || "").trim();
 
     if (!cleanEmail || !cleanEmail.includes("@")) {
       return errorResponse(res, "A valid email address is required.", 422);
@@ -868,30 +786,19 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
     if (!docId || !dateStr || !slot) {
       return errorResponse(res, "Doctor, appointment date, and time slot are required.", 422);
     }
-    if (!patientName || !patientName.trim()) {
+    if (!effectivePatientName) {
       return errorResponse(res, "Patient name is required.", 422);
     }
 
-    // ── 1. VERIFY OTP AGAINST SUPABASE POSTGRESQL ────────────────────────
-    let otpRecord = null;
-    if (isSupabaseConfigured()) {
-      const { data: records, error: otpErr } = await supabaseAdmin
-        .from("otp_verifications")
-        .select("*")
-        .eq("email", cleanEmail)
-        .eq("purpose", "APPOINTMENT_BOOKING")
-        .eq("verified", false)
-        .order("created_at", { ascending: false })
-        .limit(1);
-
-      if (otpErr || !records || records.length === 0) {
-        return errorResponse(res, "No active verification code found for this email. Please request a new code.", 400, "NO_ACTIVE_OTP");
-      }
-      otpRecord = records[0];
-    }
+    // ── 1. VERIFY OTP AGAINST MONGODB ────────────────────────────────────
+    const otpRecord = await OtpVerification.findOne({
+      email: cleanEmail,
+      purpose: "APPOINTMENT_BOOKING",
+      verified: false
+    }).sort({ createdAt: -1 });
 
     if (!otpRecord) {
-      return errorResponse(res, "Verification server unavailable.", 503);
+      return errorResponse(res, "No active verification code found for this email. Please request a new code.", 400, "NO_ACTIVE_OTP");
     }
 
     // Check expiration (10 minutes)
@@ -904,16 +811,24 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       return errorResponse(res, "Maximum verification attempts exceeded. Please request a fresh code.", 429, "MAX_ATTEMPTS_EXCEEDED");
     }
 
+    const challenge = otpRecord.metadata || {};
+    const sameBooking = String(challenge.doctorId || "") === String(docId) &&
+      String(challenge.branchId || "") === String(brId || "") &&
+      String(challenge.appointmentDate || "") === String(dateStr) &&
+      String(challenge.timeSlot || "").trim() === slot;
+    if (!sameBooking) {
+      return errorResponse(res, "Verification code does not match this booking request.", 400, "OTP_SCOPE_MISMATCH");
+    }
+
     // Validate SHA-256 hash server-side
     const inputHash = crypto.createHash("sha256").update(cleanOtp).digest("hex");
     if (inputHash !== otpRecord.otp_hash) {
-      const newAttempts = (otpRecord.attempt_count || 0) + 1;
-      await supabaseAdmin
-        .from("otp_verifications")
-        .update({ attempt_count: newAttempts, updated_at: new Date().toISOString() })
-        .eq("id", otpRecord.id);
-
-      const remaining = 5 - newAttempts;
+      const updated = await OtpVerification.findOneAndUpdate(
+        { _id: otpRecord._id, verified: false, attempt_count: { $lt: 5 } },
+        { $inc: { attempt_count: 1 } },
+        { new: true }
+      );
+      const remaining = Math.max(0, 5 - (updated?.attempt_count || 5));
       return errorResponse(
         res,
         `Incorrect verification code. ${remaining > 0 ? remaining : 0} attempt${remaining === 1 ? "" : "s"} remaining.`,
@@ -922,100 +837,63 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       );
     }
 
-    // Mark OTP as verified
-    await supabaseAdmin
-      .from("otp_verifications")
-      .update({ verified: true, updated_at: new Date().toISOString() })
-      .eq("id", otpRecord.id);
-
-    // ── 2. RESOLVE DOCTOR & BRANCH IN SUPABASE ─────────────────────────
-    let supabaseDoctor = null;
-    let resolvedDocUUID = null;
-
-    const isDocUuid = docId && /^[0-9a-fA-F-]{36}$/.test(docId);
-    let docQuery = supabaseAdmin.from("doctors").select("*");
-    if (isDocUuid) {
-      docQuery = docQuery.eq("id", docId);
-    } else {
-      docQuery = docQuery.or(`legacy_mongodb_id.eq.${docId},slug.eq.${docId.toLowerCase()}`);
-    }
-    const { data: docData } = await docQuery.limit(1);
-
-    if (docData && docData.length > 0) {
-      supabaseDoctor = docData[0];
-      resolvedDocUUID = supabaseDoctor.id;
-    } else {
-      // Fallback: check Mongo to resolve legacy ID
-      const mongoDoc = await Doctor.findOne({ $or: [{ _id: docId.match(/^[0-9a-fA-F]{24}$/) ? docId : null }, { slug: docId.toLowerCase() }].filter(Boolean) });
-      if (mongoDoc) {
-        const { data: docByLegacy } = await supabaseAdmin
-          .from("doctors")
-          .select("*")
-          .eq("legacy_mongodb_id", mongoDoc._id.toString())
-          .limit(1);
-        if (docByLegacy && docByLegacy.length > 0) {
-          supabaseDoctor = docByLegacy[0];
-          resolvedDocUUID = supabaseDoctor.id;
-        }
-      }
+    const consumedOtp = await OtpVerification.findOneAndUpdate(
+      { _id: otpRecord._id, verified: false, expires_at: { $gt: new Date() }, attempt_count: { $lt: 5 } },
+      { $set: { verified: true } },
+      { new: true }
+    );
+    if (!consumedOtp) {
+      return errorResponse(res, "Verification code has already been used or expired.", 409, "OTP_ALREADY_USED");
     }
 
-    if (!supabaseDoctor) {
-      return errorResponse(res, "Doctor not found in authoritative database", 404);
+    // ── 2. RESOLVE DOCTOR & BRANCH IN MONGODB ────────────────────────────
+    let doctor = null;
+    if (docId && docId.match(/^[0-9a-fA-F]{24}$/)) {
+      doctor = await Doctor.findById(docId);
+    }
+    if (!doctor && docId) {
+      doctor = await Doctor.findOne({ slug: docId.toLowerCase() });
+    }
+    if (!doctor) {
+      return errorResponse(res, "Doctor not found in database", 404);
     }
 
-    // Resolve Branch in Supabase
-    let supabaseBranch = null;
-    let resolvedBranchUUID = null;
-    if (brId) {
-      const isBrUuid = /^[0-9a-fA-F-]{36}$/.test(brId);
-      let brQuery = supabaseAdmin.from("doctor_branches").select("*");
-      if (isBrUuid) {
-        brQuery = brQuery.eq("id", brId);
-      } else {
-        brQuery = brQuery.eq("legacy_mongodb_id", brId);
-      }
-      const { data: brData } = await brQuery.limit(1);
-      if (brData && brData.length > 0) {
-        supabaseBranch = brData[0];
-        resolvedBranchUUID = supabaseBranch.id;
-      }
+    let branch = null;
+    if (brId && brId.match(/^[0-9a-fA-F]{24}$/)) {
+      branch = await DoctorBranch.findById(brId);
+    }
+    if (!branch) {
+      branch = await DoctorBranch.findOne({ doctorId: doctor._id, active: true });
     }
 
-    if (!supabaseBranch) {
-      const { data: brList } = await supabaseAdmin
-        .from("doctor_branches")
-        .select("*")
-        .eq("doctor_id", resolvedDocUUID)
-        .eq("active", true)
-        .limit(1);
-      if (brList && brList.length > 0) {
-        supabaseBranch = brList[0];
-        resolvedBranchUUID = supabaseBranch.id;
-      }
-    }
+    // ── 3. IDEMPOTENCY CHECK ─────────────────────────────────────────────
+    const apptDateObj = new Date(dateStr);
+    const startOfDay = new Date(dateStr);
+    startOfDay.setUTCHours(0, 0, 0, 0);
+    const endOfDay = new Date(dateStr);
+    endOfDay.setUTCHours(23, 59, 59, 999);
 
-    // ── 3. IDEMPOTENCY CHECK (Rule 11) ─────────────────────────────────
-    const { data: existingAppts } = await supabaseAdmin
-      .from("appointments")
-      .select("*")
-      .eq("doctor_id", resolvedDocUUID)
-      .eq("appointment_date", dateStr)
-      .eq("patient_email", cleanEmail)
-      .in("status", ["CONFIRMED", "confirmed"])
-      .order("created_at", { ascending: false })
-      .limit(1);
+    const existingAppt = await Appointment.findOne({
+      doctorId: doctor._id,
+      appointmentDate: { $gte: startOfDay, $lte: endOfDay },
+      patientEmail: cleanEmail,
+      status: { $in: ["CONFIRMED", "confirmed"] }
+    }).sort({ createdAt: -1 });
 
-    if (existingAppts && existingAppts.length > 0) {
-      const existing = existingAppts[0];
-      const timeDiffMinutes = (Date.now() - new Date(existing.created_at).getTime()) / (1000 * 60);
+    if (existingAppt) {
+      const timeDiffMinutes = (Date.now() - new Date(existingAppt.createdAt).getTime()) / (1000 * 60);
       if (timeDiffMinutes < 10) {
+        const pdfAccess = createPdfAccessToken();
+        existingAppt.pdfAccessTokenHash = pdfAccess.hash;
+        existingAppt.pdfAccessTokenExpiresAt = pdfAccess.expiresAt;
+        await existingAppt.save();
         return successResponse(
           res,
           {
-            appointment: existing,
-            serialNumber: existing.serial_number,
-            pdfDownloadUrl: `/api/appointments/${existing.id}/pdf`,
+            appointment: existingAppt,
+            serialNumber: existingAppt.serialNumber,
+            pdfDownloadUrl: `/api/appointments/${existingAppt._id}/pdf`,
+            pdfAccessToken: pdfAccess.token,
             status: "CONFIRMED",
             idempotentReplay: true
           },
@@ -1024,16 +902,15 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       }
     }
 
-    // ── 4. ATOMIC SLOT AVAILABILITY CHECK IN SUPABASE (Rule 6) ───────────
-    const { data: slotConflict } = await supabaseAdmin
-      .from("appointments")
-      .select("id, serial_number, status")
-      .eq("doctor_id", resolvedDocUUID)
-      .eq("appointment_date", dateStr)
-      .or(`time_slot.eq.${slot},start_time.eq.${slot}`)
-      .in("status", ["CONFIRMED", "confirmed", "PENDING_PAYMENT", "awaiting_payment"]);
+    // ── 4. ATOMIC SLOT AVAILABILITY CHECK IN MONGODB ──────────────────────
+    const slotConflict = await Appointment.findOne({
+      doctorId: doctor._id,
+      appointmentDate: { $gte: startOfDay, $lte: endOfDay },
+      $or: [{ time_slot: slot }, { startTime: slot }],
+      status: { $in: ["CONFIRMED", "confirmed", "PENDING_PAYMENT", "awaiting_payment"] }
+    });
 
-    if (slotConflict && slotConflict.length > 0) {
+    if (slotConflict) {
       return errorResponse(
         res,
         "This appointment slot was just booked by another patient.\n\nPlease select another available time.",
@@ -1042,87 +919,63 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       );
     }
 
-    // ── 5. RESOLVE PATIENT PROFILE IN SUPABASE (profiles table) ─────────
-    let patientProfileId = req.user?.id && /^[0-9a-fA-F-]{36}$/.test(req.user.id) ? req.user.id : null;
-    if (!patientProfileId) {
-      const { data: existingProf } = await supabaseAdmin
-        .from("profiles")
-        .select("id")
-        .eq("email", cleanEmail)
-        .limit(1);
-
-      if (existingProf && existingProf.length > 0) {
-        patientProfileId = existingProf[0].id;
-      } else {
-        const { data: newProf, error: profErr } = await supabaseAdmin
-          .from("profiles")
-          .insert({
-            name: patientName.trim(),
-            email: cleanEmail,
-            phone: patientPhone ? patientPhone.trim() : null,
-            role: "patient",
-            gender: gender || "male",
-            address: address || "Rajshahi, Bangladesh",
-            emergency_contact: emergencyContact || null,
-            blood_group: bloodGroup || null,
-            is_verified: true,
-            is_email_verified: true,
-            is_active: true
-          })
-          .select("id")
-          .single();
-
-        if (newProf) {
-          patientProfileId = newProf.id;
-        } else if (profErr) {
-          console.warn("[Profile Auto-Create Warning]:", profErr.message);
-        }
+    // ── 5. RESOLVE PATIENT IN MONGODB ────────────────────────────────────
+    let patientId = req.user?._id || req.user?.id;
+    if (!patientId) {
+      let patientUser = await User.findOne({ email: cleanEmail });
+      if (!patientUser) {
+        patientUser = await User.create({
+          name: effectivePatientName,
+          email: cleanEmail,
+          phone: effectivePatientPhone || `017${Math.floor(10000000 + Math.random() * 90000000)}`,
+          role: "patient",
+          gender: gender || "male",
+          blood_group: bloodGroup || "O+",
+          address: address || "Rajshahi, Bangladesh"
+        });
       }
+      patientId = patientUser._id;
     }
 
-    // ── 6. CREATE CONFIRMED APPOINTMENT IN SUPABASE (Rule 1 & Rule 7) ────
+    // ── 6. CREATE CONFIRMED APPOINTMENT IN MONGODB ────────────────────────
     const serialNumber = `NRM-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const appointmentId = `APT-${Date.now()}`;
-    const fee = supabaseBranch?.consultation_fee || supabaseDoctor?.consultation_fee || 800;
+    const fee = branch?.consultationFee || doctor.consultation_fee || 800;
 
-    const newApptRecord = {
-      appointment_id: appointmentId,
-      serial_number: serialNumber,
-      patient_id: patientProfileId,
-      doctor_id: resolvedDocUUID,
-      branch_id: resolvedBranchUUID || null,
-      appointment_date: dateStr,
-      time_slot: slot,
-      start_time: slot,
-      appointment_type: "chamber",
-      consultation_type: consultationType || consultation_type || "In-person Consultation",
-      consultation_fee: fee,
-      currency: "BDT",
-      status: "CONFIRMED",
-      payment_status: "UNPAID",
-      patient_name: patientName.trim(),
-      patient_email: cleanEmail,
-      patient_phone: patientPhone ? patientPhone.trim() : null,
-      gender: gender || "male",
-      age: age ? parseInt(age) : null,
-      address: address || "Rajshahi, Bangladesh",
-      emergency_contact: emergencyContact || null,
-      blood_group: bloodGroup || null,
-      consultation_reason: consultationReason || null,
-      symptoms: symptoms || null,
-      email_delivery_status: "PENDING",
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    };
-
-    const { data: insertedAppt, error: insertErr } = await supabaseAdmin
-      .from("appointments")
-      .insert(newApptRecord)
-      .select("*")
-      .single();
-
-    if (insertErr || !insertedAppt) {
-      if (insertErr && (insertErr.code === "23505" || insertErr.message?.includes("duplicate key") || insertErr.message?.includes("uq_active_appointment_slot"))) {
+    const pdfAccess = createPdfAccessToken();
+    let insertedAppt;
+    try {
+      insertedAppt = await Appointment.create({
+        appointmentId,
+        serialNumber,
+        patientId,
+        doctorId: doctor._id,
+        branchId: branch?._id || null,
+        appointmentDate: apptDateObj,
+        time_slot: slot,
+        startTime: slot,
+        appointmentType: "chamber",
+        consultationType: consultationType || consultation_type || "In-person Consultation",
+        consultationFee: fee,
+        currency: "BDT",
+        status: "CONFIRMED",
+        paymentStatus: "UNPAID",
+        patientName: effectivePatientName,
+        patientEmail: cleanEmail,
+        patientPhone: effectivePatientPhone || null,
+        gender: gender || "male",
+        age: age ? String(age) : null,
+        address: address || "Rajshahi, Bangladesh",
+        emergencyContact: emergencyContact || null,
+        bloodGroup: bloodGroup || null,
+        consultationReason: consultationReason || null,
+        symptoms: symptoms || null,
+        emailDeliveryStatus: "PENDING",
+        pdfAccessTokenHash: pdfAccess.hash,
+        pdfAccessTokenExpiresAt: pdfAccess.expiresAt
+      });
+    } catch (createErr) {
+      if (createErr.code === 11000) {
         return errorResponse(
           res,
           "This appointment slot was just booked by another patient.\n\nPlease select another available time.",
@@ -1130,38 +983,24 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
           "SLOT_ALREADY_BOOKED"
         );
       }
-      console.error("[Appointment Confirmation Error]:", insertErr);
-      return errorResponse(res, "Failed to confirm appointment in authoritative database", 500);
+      throw createErr;
     }
 
-    // ── 6. GENERATE PDF VOUCHER STRICTLY FROM CONFIRMED RECORD (Rule 9) ───
+    // ── 7. GENERATE PDF VOUCHER STRICTLY FROM CONFIRMED RECORD ───────────
     let pdfBuffer = null;
     try {
       pdfBuffer = await generateAppointmentPdf({
-        appointment: {
-          ...insertedAppt,
-          serialNumber: insertedAppt.serial_number,
-          appointmentId: insertedAppt.appointment_id,
-          appointmentDate: insertedAppt.appointment_date,
-          time_slot: insertedAppt.time_slot,
-          consultationFee: insertedAppt.consultation_fee,
-          consultationType: insertedAppt.consultation_type,
-          patientName: insertedAppt.patient_name,
-          patientEmail: insertedAppt.patient_email,
-          patientPhone: insertedAppt.patient_phone,
-          address: insertedAppt.address,
-          emergencyContact: insertedAppt.emergency_contact
-        },
-        doctor: supabaseDoctor,
-        branch: supabaseBranch || {
-          name: supabaseDoctor.workplace || "Rajshahi Medical Chamber",
+        appointment: insertedAppt,
+        doctor,
+        branch: branch || {
+          name: doctor.workplace || "Rajshahi Medical Chamber",
           address: "Laxmipur, Rajshahi",
           phone: "01711223344"
         },
         patient: {
-          name: insertedAppt.patient_name,
-          email: insertedAppt.patient_email,
-          phone: insertedAppt.patient_phone
+          name: insertedAppt.patientName,
+          email: insertedAppt.patientEmail,
+          phone: insertedAppt.patientPhone
         },
         payment: null
       });
@@ -1169,19 +1008,19 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       console.error("[PDF Generation Warning]:", pdfErr.message);
     }
 
-    // ── 7. EMAIL CONFIRMATION WITH PDF ATTACHMENT (Rule 10) ──────────────
+    // ── 8. EMAIL CONFIRMATION WITH PDF ATTACHMENT ────────────────────────
     let emailSuccess = false;
     if (pdfBuffer) {
       try {
         const sendResult = await sendAppointmentConfirmationEmail({
           appointment: {
-            ...insertedAppt,
+            ...insertedAppt.toObject(),
             patientEmail: cleanEmail,
-            serialNumber: serialNumber,
-            appointmentId: appointmentId,
-            doctorName: supabaseDoctor.name,
-            specialty: supabaseDoctor.specialty,
-            branchName: supabaseBranch?.name || supabaseDoctor.workplace || "Chamber",
+            serialNumber,
+            appointmentId,
+            doctorName: doctor.name,
+            specialty: doctor.specialty,
+            branchName: branch?.name || doctor.workplace || "Chamber",
             appointmentDate: dateStr,
             time_slot: slot,
             consultationFee: fee
@@ -1194,31 +1033,32 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         console.error("[Email Dispatch Warning]:", emErr.message);
       }
 
-      // Update email delivery status in Supabase (Rule 10)
-      await supabaseAdmin
-        .from("appointments")
-        .update({
-          email_delivery_status: emailSuccess ? "SENT" : "FAILED",
-          updated_at: new Date().toISOString()
-        })
-        .eq("id", insertedAppt.id);
+      await Appointment.findByIdAndUpdate(insertedAppt._id, {
+        emailDeliveryStatus: emailSuccess ? "SENT" : "FAILED",
+        pdfUrl: `/api/appointments/${insertedAppt._id}/pdf`
+      });
     }
+
+    const publicAppointment = insertedAppt.toObject();
+    delete publicAppointment.pdfAccessTokenHash;
+    delete publicAppointment.pdfAccessTokenExpiresAt;
 
     return successResponse(
       res,
       {
         appointment: {
-          ...insertedAppt,
+          ...publicAppointment,
           doctor: {
-            name: supabaseDoctor.name,
-            specialty: supabaseDoctor.specialty,
-            designation: supabaseDoctor.designation,
-            workplace: supabaseDoctor.workplace
+            name: doctor.name,
+            specialty: doctor.specialty,
+            designation: doctor.designation,
+            workplace: doctor.workplace
           },
-          branch: supabaseBranch
+          branch
         },
         serialNumber,
-        pdfDownloadUrl: `/api/appointments/${insertedAppt.id}/pdf`,
+        pdfDownloadUrl: `/api/appointments/${insertedAppt._id}/pdf`,
+        pdfAccessToken: pdfAccess.token,
         emailDelivered: emailSuccess,
         status: "CONFIRMED"
       },
@@ -1229,4 +1069,3 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
     next(err);
   }
 };
-

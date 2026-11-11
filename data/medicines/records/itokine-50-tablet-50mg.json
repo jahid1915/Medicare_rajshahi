@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_itokine-50-tablet-50mg_551c15a4",
+  "slug": "itokine-50-tablet-50mg",
+  "identity": {
+    "brandName": "Itokine 50",
+    "genericName": "Itopride Hydrochloride",
+    "activeIngredients": [
+      "Itopride Hydrochloride"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "Ess! Everest Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:53.886Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "05d7d3e2de93c07d5f2c76d8c61830fcebe08347531a2d45def99ce3eaa281f8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/detail.webp",
+        "checksumSha256": "152d6cd953e08f9dae73591f7eac5b7bdb2f8b1df7b8dfa7af6f895c89866f47"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/thumbnail.webp",
+        "checksumSha256": "b5993755963c962c0107a6351040e4b3bae803c6cf3d8077776c1d825925a3ab"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "itokine-50-tablet-50mg.png",
+        "checksumSha256": "551c15a436c27739c3c3047ab0c2afeaae7f5a1ad645180c8f0c62ffa9ec0fe4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\itokine-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/54751/itokine-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:53.886Z",
+    "lastUpdatedAt": "2026-10-28T08:02:53.886Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:53.886Z"
+  }
+}

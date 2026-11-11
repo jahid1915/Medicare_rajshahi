@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_maxsulin-3070-injection-injection-100iuml_0bbeb84a",
+  "slug": "maxsulin-3070-injection-injection-100iuml",
+  "identity": {
+    "brandName": "Maxsulin 30/70 Injection",
+    "genericName": "Insulin (Human) Regular + Insulin (Human) Isophane (pre mixec",
+    "activeIngredients": [
+      "Insulin (Human) Regular",
+      "Insulin (Human) Isophane (pre mixec"
+    ],
+    "strength": "100iu/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": "1x 10mi Vial",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5373.5,
+    "listPrice": 5970.56,
+    "discountPercent": 10,
+    "priceUnit": "1x 10mi Vial",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:28.790Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "dfd940e10e80af224c776b66e058b37f2c3967683f6ccfc94d81a8cba48a2dc2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/detail.webp",
+        "checksumSha256": "dd0fdcbfa4c896880cd1fd90327a32644c6cd6301cabec331c98c8766844c6b8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/thumbnail.webp",
+        "checksumSha256": "168abe4fad9295f03e3f453d5760e56658cd6a1820e9568712b05716a56a6e1b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "maxsulin-30-70-injection-100iu-ml.png",
+        "checksumSha256": "0bbeb84a6588952b9eea8dd8e91947fec0ce98fcea46664c1ecc86fd37fdde26",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\maxsulin-30-70-injection-100iu-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11279/maxsulin-30-70-injection-100iu-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:28.790Z",
+    "lastUpdatedAt": "2026-10-28T08:00:28.790Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:28.790Z"
+  }
+}

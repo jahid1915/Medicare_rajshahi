@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lacrigel-osd-eyeear-drops_c35a9569",
+  "slug": "lacrigel-osd-eyeear-drops",
+  "identity": {
+    "brandName": "Lacrigel OSD",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(10mi)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "eye_drop-(10mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:37.575Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "12c4c6cea6face180d7f8f9c250a5f960ed3b0a84b59bfd8959cc2eb9e84e6c9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/detail.webp",
+        "checksumSha256": "f637fd1ef6c4041ce2106323509bd0c6ed833d99bb336f48f6335463db120f33"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/thumbnail.webp",
+        "checksumSha256": "20bdfe9e5e51016026ac505f3234012c42e4daf0248a4df85bd62425ca0a9815"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lacrigel-osd-eyeear-drops/12c4c6cea6fa/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lacrigel-osd-eye-drop-10ml.png",
+        "checksumSha256": "c35a95691069858eb1d3e510a8b3b0e4f7eb03b9a2b4e6153d371ed5c8fe3fc4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lacrigel-osd-eye-drop-10ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/63989/lacrigel-osd-eye-drop-10ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:00:37.575Z",
+    "lastUpdatedAt": "2026-10-28T06:00:37.575Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:37.575Z"
+  }
+}

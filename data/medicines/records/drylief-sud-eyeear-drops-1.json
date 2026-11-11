@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_drylief-sud-eyeear-drops-1_e9a17b28",
+  "slug": "drylief-sud-eyeear-drops-1",
+  "identity": {
+    "brandName": "Drylief SUD",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:17.341Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/original.webp",
+      "width": 485,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "f7949afe8be673878232fe7623ef264987d029e1c404035107695bfaba5ce321",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/detail.webp",
+        "checksumSha256": "20fabd1b89489c2a05ba9c21c5ff989c1f3c04d765253b7de9b0eead99eb1e81"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/thumbnail.webp",
+        "checksumSha256": "71d4c2bca0e188faee1a0becf813a2046f3d5a87b42c847413476919b4ec0d71"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "drylief-sud-eye-drop-1.png",
+        "checksumSha256": "e9a17b2881d35d450eced9797dd4869808104e979160a349108226b009a09358",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\drylief-sud-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/60613/drylief-sud-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:00:17.341Z",
+    "lastUpdatedAt": "2026-10-28T06:00:17.341Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:17.341Z"
+  }
+}

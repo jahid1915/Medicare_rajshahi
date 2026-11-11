@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_beklo-10-tablet-10mg_8d7d930c",
+  "slug": "beklo-10-tablet-10mg",
+  "identity": {
+    "brandName": "Beklo 10",
+    "genericName": "Baclofen",
+    "activeIngredients": [
+      "Baclofen"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:55.655Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "6b3b4af095c527722d4d96e881e0d3c701cd683d9db72d12a441d61bf9756c95",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/detail.webp",
+        "checksumSha256": "6a24c288817eb63cdbdab761a319971981ad6524fb67891051e13238c37eb8a4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/thumbnail.webp",
+        "checksumSha256": "fe519d8b39c16d18557a364c30df848509f63cf1e1e027305d11abce1592eca7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "beklo-10-tablet-10mg.png",
+        "checksumSha256": "8d7d930c4c16515a8972660942bebb766ef5e33478f911f219d93c266eaf7ee1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\beklo-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2332/beklo-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:55.655Z",
+    "lastUpdatedAt": "2026-10-28T07:58:55.655Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:55.655Z"
+  }
+}

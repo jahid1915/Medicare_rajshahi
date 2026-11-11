@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_telmicard-40-tablet-40mg_204d1bdd",
+  "slug": "telmicard-40-tablet-40mg",
+  "identity": {
+    "brandName": "Telmicard 40",
+    "genericName": "Telmisartan",
+    "activeIngredients": [
+      "Telmisartan"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 100.8,
+    "listPrice": 112,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:17.674Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "b957eea51d5dfa4c0aaded3047588b75e865b141d0b5227ec7ed89d78b64136e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/detail.webp",
+        "checksumSha256": "bd362572cbfb96de032b7502a05efe32c56f34d9f243ca453740f572039f1f1c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/thumbnail.webp",
+        "checksumSha256": "3562e1f928c266ef058c926b22c2fa36a2ccd00bc6e1cf8806f700b00f61dec1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "telmicard-40-tablet-40mg.png",
+        "checksumSha256": "204d1bdd2094f8ba4f7d14254330b4caf616ed1960012a56d409f4b6c6d3dc97",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\telmicard-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23953/telmicard-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:17.674Z",
+    "lastUpdatedAt": "2026-10-28T07:55:17.674Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:17.674Z"
+  }
+}

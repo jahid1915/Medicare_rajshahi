@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_floriz-1000-tablet-1000mcg_8f256c44",
+  "slug": "floriz-1000-tablet-1000mcg",
+  "identity": {
+    "brandName": "Floriz 1000",
+    "genericName": "Biotin",
+    "activeIngredients": [
+      "Biotin"
+    ],
+    "strength": "1000mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(1000meg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(1000meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:43.179Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "08e864921bc2d29a90ab2867260d1ec947952fa640f8115ed32b5ca93ecdb8d6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/detail.webp",
+        "checksumSha256": "ccb8aa7e3526595ee8662b09b5578394451d7ed835d8822548d8812d72258d2b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/thumbnail.webp",
+        "checksumSha256": "736af622c7395a060be660c71ec16ea6a4578260aabbde5bf01a6f93e4820e54"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "floriz-1000-tablet-1000mcg.png",
+        "checksumSha256": "8f256c442b17485824f916d833a236cc1d802cd9b89c4135b41f35cd78f54d9f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\floriz-1000-tablet-1000mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22429/floriz-1000-tablet-1000mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:43.179Z",
+    "lastUpdatedAt": "2026-10-28T07:55:43.179Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:43.179Z"
+  }
+}

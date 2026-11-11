@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_odrel-75-tablet-75mg_8771bc7f",
+  "slug": "odrel-75-tablet-75mg",
+  "identity": {
+    "brandName": "Odrel 75",
+    "genericName": "Clopidogrel",
+    "activeIngredients": [
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:55.996Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "d53353893171bbe3e9ccae1c7e5cc742029696989cb5b338d484a5e45ec5ee0d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/detail.webp",
+        "checksumSha256": "9dbdfc2716790f48dd73074b007b3830eea737fa6a35b2f137ec6d6a3e662137"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/thumbnail.webp",
+        "checksumSha256": "0d8d1855babda08f015196fe5fa2897eec777667eacfc58e7cbf92938278a686"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "odrel-75-tablet-75mg.png",
+        "checksumSha256": "8771bc7fe3389b8fb1b68d951c0e6c9f9f752a3c7ace3cddc828661a19a84688",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\odrel-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13498/odrel-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:55.996Z",
+    "lastUpdatedAt": "2026-10-28T07:54:55.996Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:55.996Z"
+  }
+}

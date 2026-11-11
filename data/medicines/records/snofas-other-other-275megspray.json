@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_snofas-other-other-275megspray_566fda6c",
+  "slug": "snofas-other-other-275megspray",
+  "identity": {
+    "brandName": "Snofas Other",
+    "genericName": "Fluticasone Furoate Nasal prep",
+    "activeIngredients": [
+      "Fluticasone Furoate Nasal prep"
+    ],
+    "strength": "27.5meg/Spray",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5247.5,
+    "listPrice": 5830.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:08.928Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "e5891e438dfaa940ac90c4c86c426b14d3dc4a2059d70924d60ea09a44f7bac8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/detail.webp",
+        "checksumSha256": "bdb8fb3a0058cb1f08f357a27739e620864faa11e032febaccfd090aeb020a89"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/thumbnail.webp",
+        "checksumSha256": "692ca68cbb8961e7e26c20aa3d1e79d21336e2862b27c5a87a12397c7a4b26f1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/snofas-other-other-275megspray/e5891e438dfa/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "snofas-nasal-spray-27-5mcg-spray.png",
+        "checksumSha256": "566fda6c6478f3f112c7dcb7e1f71afee65294de35eb0b56280bab5a974f5aa2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\snofas-nasal-spray-27-5mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17709/snofas-nasal-spray-27-5mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:08.928Z",
+    "lastUpdatedAt": "2026-10-28T07:58:08.928Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:08.928Z"
+  }
+}

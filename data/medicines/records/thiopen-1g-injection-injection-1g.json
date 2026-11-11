@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_thiopen-1g-injection-injection-1g_2f8ceb62",
+  "slug": "thiopen-1g-injection-injection-1g",
+  "identity": {
+    "brandName": "Thiopen 1g Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": "1g",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 591.52,
+    "listPrice": 657.24,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:49.523Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "e98bc6fe571bf63a3e215e7f07a473b9cc3353e69df3ce3de72cbd9a34eb2241",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/detail.webp",
+        "checksumSha256": "64370df7b37e56a46d275f7da6e2b42b392aa4e8e18f57e57ee5999fe7cf4256"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/thumbnail.webp",
+        "checksumSha256": "26d22b7e5ceaab2901d110692960df96820c426060438ecc42dc378be30c00af"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "thiopen-1g-injection-1gm.png",
+        "checksumSha256": "2f8ceb6211997c14bd26679c9c79ede8d38c63d9a8978d2d0cff2044a9707c4f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\thiopen-1g-injection-1gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18621/thiopen-1g-injection-1gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:49.523Z",
+    "lastUpdatedAt": "2026-10-28T08:05:49.523Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:49.523Z"
+  }
+}

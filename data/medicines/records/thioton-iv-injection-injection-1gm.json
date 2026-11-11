@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_thioton-iv-injection-injection-1gm_fb63d579",
+  "slug": "thioton-iv-injection-injection-1gm",
+  "identity": {
+    "brandName": "Thioton IV Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": "1gm",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 581.81,
+    "listPrice": 646.46,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:51.369Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "fa536249c1065de6d32be355a84b52e739fe9ea1dc22b681dc107ee5450c4863",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/detail.webp",
+        "checksumSha256": "61d1e5175ec56060acf76268246d09a5d151d5a6d03213c495d741165a625659"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/thumbnail.webp",
+        "checksumSha256": "6ee6e822590bbc744b2319a66239540ce75e83384dc2f2cff5cff83b70c46314"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "thioton-iv-injection-1gm.png",
+        "checksumSha256": "fb63d5799b8f74ad28fc98070fe63e8c6d9973351cb367332a7e96f1caf9e8c3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\thioton-iv-injection-1gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18626/thioton-iv-injection-1gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:51.369Z",
+    "lastUpdatedAt": "2026-10-28T08:05:51.369Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:51.369Z"
+  }
+}

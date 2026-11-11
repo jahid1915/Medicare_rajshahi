@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ovocal-dx-tablet-400iu_387bb42c",
+  "slug": "ovocal-dx-tablet-400iu",
+  "identity": {
+    "brandName": "Ovocal DX",
+    "genericName": "Calcium Carbonate",
+    "activeIngredients": [
+      "Calcium Carbonate"
+    ],
+    "strength": "400iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(800mg+ 4001U)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(800mg+ 4001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:20.751Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "2c4cd120a743982872bca7ce60d279f9a8901926df5efb531679348c0420edc8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/detail.webp",
+        "checksumSha256": "3e9a902eb9ba1f6339b00acdc55e1a3bd26d9eb1f3b29d2468c192f10527ac0d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/thumbnail.webp",
+        "checksumSha256": "67baf5606996ae2200b04ac98cd51c425e8c81025667f5dc96aaf50569620b7c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ovocal-dx-tablet-600mg-400iu.png",
+        "checksumSha256": "387bb42cd62eb7c6e2e809f80243464de741c0d10b49a3db0f0262e52a892472",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\ovocal-dx-tablet-600mg-400iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27211/ovocal-dx-tablet-600mg-400iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:20.751Z",
+    "lastUpdatedAt": "2026-10-28T08:02:20.751Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:20.751Z"
+  }
+}

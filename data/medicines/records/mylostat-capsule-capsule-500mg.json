@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mylostat-capsule-capsule-500mg_df9d2c84",
+  "slug": "mylostat-capsule-capsule-500mg",
+  "identity": {
+    "brandName": "Mylostat Capsule",
+    "genericName": "Hydroxyurea (Hydroxycarbamide)",
+    "activeIngredients": [
+      "Hydroxyurea (Hydroxycarbamide)"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(500mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 94.5,
+    "listPrice": 105,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:47.053Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "db39d230a8ed33f5fbb4a0739242b3ede3f4e623f084a26e9786c34abdedae85",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/detail.webp",
+        "checksumSha256": "b051cb620d6d39c39d7ff961aed344e44788d7957fbcd7fb36cf459f7a16a605"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/thumbnail.webp",
+        "checksumSha256": "2c7311fd4f62cc0211d2d369257d89484554c396f9bda8f1d7d38b2873f15a76"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/mylostat-capsule-capsule-500mg/db39d230a8ed/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mylostat-capsule-500mg.png",
+        "checksumSha256": "df9d2c84067ba4195541bc9a1e2dc676b19842af3b27649a5d10aaa86680415b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\mylostat-capsule-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12353/mylostat-capsule-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:47.053Z",
+    "lastUpdatedAt": "2026-10-28T07:58:47.053Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:47.053Z"
+  }
+}

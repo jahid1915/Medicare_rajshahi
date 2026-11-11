@@ -18,9 +18,9 @@ const { successResponse, errorResponse, paginatedResponse } = require("../utils/
  */
 async function validateAndConfirmTransaction(payload) {
   const { tran_id, val_id, status, amount, bank_tran_id, risk_level } = payload;
-  console.log(`[Payment Engine] Validating TranID: ${tran_id}, ValID: ${val_id}, Status: ${status}`);
+  console.log('[Payment Engine] Validating gateway callback');
 
-  if (!tran_id) return { success: false, reason: "Missing transaction ID" };
+  if (typeof tran_id !== 'string' || !tran_id || tran_id.length > 100 || typeof val_id !== 'string' || !val_id || val_id.length > 200) return { success: false, reason: 'Invalid transaction reference' };
 
   const payment = await Payment.findOne({ transaction_id: tran_id });
   if (!payment) {
@@ -42,51 +42,59 @@ async function validateAndConfirmTransaction(payload) {
     val_id,
     transactionId: tran_id,
     expectedAmount: payment.amount,
-    expectedCurrency: payment.currency || "BDT"
+    expectedCurrency: payment.currency || "BDT",
+    sandboxToken: payload.sandbox_token
   });
 
   if (!validationResult.success || validationResult.status !== "VALID") {
-    console.warn(`[Payment Failure] Validation failed for TranID ${tran_id}: ${validationResult.reason}`);
-    payment.status = "failed";
-    payment.failed_at = new Date();
-    payment.failure_reason = validationResult.reason || "Validation API returned non-valid status";
-    payment.status_history.push({
-      from_status: payment.status,
-      to_status: "failed",
-      changed_at: new Date(),
-      actor_role: "gateway_validation",
-      actor_name: "SSLCOMMERZ Validation API",
-      note: `Validation failed: ${validationResult.reason}`
-    });
-    await payment.save();
-
-    if (appointment) {
-      appointment.paymentStatus = "FAILED";
-      appointment.status = "CANCELLED";
-      await appointment.save();
-    }
-
-    return { success: false, reason: validationResult.reason, payment, appointment };
+    return { success: false, reason: "Gateway verification failed", payment, appointment };
   }
-
-  // Validation succeeded: Mark payment as PAID
-  payment.status = "successful";
-  payment.paid_at = new Date();
-  payment.validation_id = val_id;
-  payment.bank_transaction_id = bank_tran_id || validationResult.bankTranId || `BANK-${Date.now()}`;
-  payment.risk_level = risk_level || validationResult.riskLevel || "0";
-  payment.raw_gateway_reference = validationResult.raw;
-  payment.status_history.push({
-    from_status: "pending",
-    to_status: "successful",
-    changed_at: new Date(),
-    actor_role: "gateway_validation",
-    actor_name: "SSLCOMMERZ Validation API",
-    note: `Transaction validated successfully via Order Validation API (ValID: ${val_id})`,
-    gateway_ref: val_id
-  });
-  await payment.save();
-
+  const session = await Payment.startSession();
+  let won = false;
+  try {
+    await session.withTransaction(async () => {
+      won = false;
+      const current = await Payment.findById(payment._id).session(session);
+      if (!current || current.verified_at || ["successful", "PAID", "refunded", "partially_refunded"].includes(current.status)) return;
+      current.status = "successful";
+      current.paid_at = new Date();
+      current.verified_at = current.paid_at;
+      current.validation_id = val_id;
+      current.bank_transaction_id = validationResult.bankTranId || null;
+      current.risk_level = validationResult.riskLevel || '0';
+      current.raw_gateway_reference = validationResult.raw;
+      current.status_history.push({ from_status: payment.status, to_status: "successful", changed_at: current.paid_at, actor_role: "gateway_validation", note: "Verified by gateway validation API" });
+      await current.save({ session });
+      await require("../services/financeService").recordReceipt(current, session);
+      if (appointment) await Appointment.updateOne({ _id: appointment._id }, { $set: { paymentStatus: "PAID", status: "CONFIRMED", paymentId: current._id } }, { session });
+      if (payment.order_id) {
+        const PharmacyOrder = require("../models/PharmacyOrder");
+        await PharmacyOrder.updateOne(
+          { _id: payment.order_id },
+          {
+            $set: { payment_status: "paid", status: "confirmed" },
+            $push: {
+              timeline: {
+                status: "confirmed",
+                timestamp: current.paid_at,
+                note: `Online payment received via SSLCommerz (TranID: ${tran_id})`
+              }
+            }
+          },
+          { session }
+        );
+      }
+      payment.status = current.status;
+      payment.paid_at = current.paid_at;
+      won = true;
+    });
+  } finally { await session.endSession(); }
+  let pharmacyOrder = null;
+  if (payment.order_id) {
+    const PharmacyOrder = require("../models/PharmacyOrder");
+    pharmacyOrder = await PharmacyOrder.findById(payment.order_id);
+  }
+  if (!won) return { success: true, payment, appointment, pharmacyOrder, alreadyProcessed: true };
   if (appointment) {
     appointment.paymentStatus = "PAID";
     appointment.status = "CONFIRMED";
@@ -149,18 +157,107 @@ async function validateAndConfirmTransaction(payload) {
     });
   }
 
-  return { success: true, payment, appointment };
+  return { success: true, payment, appointment, pharmacyOrder };
 }
 
 /**
  * POST /api/payments/sslcommerz/initiate
- * Secure payment session initiation: verifies appointment, slot hold, computes fee from DB, returns GatewayPageURL
+ * Secure payment session initiation: verifies appointment or pharmacy order, computes fee from DB, returns GatewayPageURL
  */
 exports.initiateSslCommerzPayment = async (req, res, next) => {
   try {
-    const { appointmentId } = req.body;
-    if (!appointmentId) return errorResponse(res, "Appointment ID is required", 422);
+    const { appointmentId, pharmacyOrderId, orderId } = req.body;
+    const targetOrderId = pharmacyOrderId || orderId;
 
+    if (!appointmentId && !targetOrderId) {
+      return errorResponse(res, "Appointment ID or Pharmacy Order ID is required", 422);
+    }
+
+    // ─── Case 1: Pharmacy Order Online Payment ───
+    if (targetOrderId && !appointmentId) {
+      const PharmacyOrder = require("../models/PharmacyOrder");
+      const pharmacyOrder = await PharmacyOrder.findById(targetOrderId).populate("pharmacy_id");
+      if (!pharmacyOrder) return errorResponse(res, "Pharmacy order not found", 404);
+
+      if (String(pharmacyOrder.patient_id) !== String(req.user.id) && req.user.role !== "super_admin") {
+        return errorResponse(res, "Access denied. This order does not belong to your account.", 403);
+      }
+
+      if (pharmacyOrder.payment_status === "paid") {
+        return errorResponse(res, "This order has already been paid.", 400, "ALREADY_PAID");
+      }
+
+      const totalAmount = Number(pharmacyOrder.total_amount);
+      if (!Number.isFinite(totalAmount) || totalAmount <= 0) {
+        return errorResponse(res, "Pharmacy order has invalid total amount", 422);
+      }
+
+      const datePrefix = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      const randPart = crypto.randomBytes(4).toString("hex").toUpperCase();
+      const transactionId = `NRM_RX_${datePrefix}_${randPart}`;
+
+      const payment = await Payment.create({
+        order_id: pharmacyOrder._id,
+        patient_id: req.user.id,
+        patientId: req.user.id,
+        amount: totalAmount,
+        currency: "BDT",
+        gateway: "sslcommerz",
+        transaction_id: transactionId,
+        customer_name: req.user.name || pharmacyOrder.delivery_address?.recipient_name || "Patient",
+        customer_phone: req.user.phone || pharmacyOrder.delivery_address?.phone || "",
+        customer_email: req.user.email || "",
+        service_type: "pharmacy_order",
+        provider_id: pharmacyOrder.pharmacy_id?._id || null,
+        payment_environment: sslcommerzService.isLive ? 'live' : 'sandbox',
+        status: "pending",
+        status_history: [{
+          from_status: null,
+          to_status: "pending",
+          changed_at: new Date(),
+          changed_by: req.user.id,
+          actor_role: "patient",
+          actor_name: req.user.name || "Patient",
+          note: `SSLCOMMERZ checkout initiated for pharmacy order ${pharmacyOrder.order_number}`,
+          gateway_ref: transactionId
+        }]
+      });
+
+      const sessionResult = await sslcommerzService.initSession({
+        transactionId,
+        amount: totalAmount,
+        currency: "BDT",
+        customer: {
+          id: req.user.id,
+          name: req.user.name || pharmacyOrder.delivery_address?.recipient_name || "Patient",
+          email: req.user.email || "patient@niramoy.com",
+          phone: req.user.phone || pharmacyOrder.delivery_address?.phone || "01700000000",
+          address: pharmacyOrder.delivery_address?.street || "Rajshahi, Bangladesh"
+        },
+        appointment: null,
+        doctor: null,
+        branch: null
+      });
+
+      if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
+        return errorResponse(res, "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
+      }
+
+      payment.session_key = sessionResult.sessionKey;
+      await payment.save();
+
+      return successResponse(res, {
+        gatewayPageUrl: sessionResult.gatewayPageUrl,
+        paymentUrl: sessionResult.gatewayPageUrl,
+        transactionId,
+        orderId: pharmacyOrder._id,
+        amount: totalAmount,
+        currency: "BDT",
+        isSandbox: sessionResult.isSandboxSimulated || false
+      }, "Payment session initiated successfully");
+    }
+
+    // ─── Case 2: Appointment Booking Payment ───
     const appointment = await Appointment.findById(appointmentId)
       .populate("doctorId")
       .populate("doctor_id")
@@ -191,7 +288,8 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
     // Determine amount from DB (Never trust frontend amount)
     const doctor = appointment.doctorId || appointment.doctor_id;
     const branch = appointment.branchId || appointment.branch_id;
-    const fee = (branch && branch.consultationFee) || (doctor && doctor.consultation_fee) || appointment.consultationFee || 800;
+    const fee = Number(appointment.consultationFee ?? appointment.consultation_fee ?? branch?.consultationFee ?? doctor?.consultation_fee);
+    if (!Number.isFinite(fee) || fee <= 0) return errorResponse(res, 'Appointment has no valid server-priced consultation fee', 422);
 
     // Generate unique SSLCOMMERZ Transaction ID
     const datePrefix = new Date().toISOString().slice(0, 10).replace(/-/g, "");
@@ -211,6 +309,8 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
       customer_phone: req.user.phone || appointment.patientPhone,
       customer_email: req.user.email || appointment.patientEmail,
       service_type: "doctor_appointment",
+      provider_id: doctor?._id || null,
+      payment_environment: sslcommerzService.isLive ? 'live' : 'sandbox',
       status: "pending",
       status_history: [{
         from_status: null,
@@ -273,7 +373,7 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
 exports.handleSslCommerzIpn = async (req, res, next) => {
   try {
     const payload = req.body;
-    console.log("[SSLCOMMERZ IPN Received]:", payload);
+    console.log(`[SSLCOMMERZ IPN] TranID=${payload.tran_id || "missing"} Status=${payload.status || "missing"}`);
 
     const result = await validateAndConfirmTransaction(payload);
     return res.status(200).json({
@@ -294,7 +394,7 @@ exports.handleSslCommerzIpn = async (req, res, next) => {
 exports.handleSslCommerzSuccess = async (req, res, next) => {
   try {
     const payload = req.body;
-    console.log("[SSLCOMMERZ Success Return]:", payload);
+    console.log(`[SSLCOMMERZ Return] TranID=${payload.tran_id || "missing"} Status=${payload.status || "missing"}`);
 
     const result = await validateAndConfirmTransaction(payload);
     const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
@@ -304,7 +404,14 @@ exports.handleSslCommerzSuccess = async (req, res, next) => {
       const tranId = payload.tran_id || "";
       const apptId = result.appointment._id.toString();
       return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=success&tran_id=${tranId}&serial=${serial}&appointmentId=${apptId}`);
+    } else if (result.success && result.pharmacyOrder) {
+      const tranId = payload.tran_id || "";
+      const orderId = result.pharmacyOrder._id.toString();
+      return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=success&tran_id=${tranId}&orderId=${orderId}`);
     } else {
+      if (result.payment?.order_id || result.payment?.service_type === "pharmacy_order") {
+        return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=failed&tran_id=${payload.tran_id || ""}&reason=${encodeURIComponent(result.reason || "Validation failed")}`);
+      }
       return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=failed&tran_id=${payload.tran_id || ""}&reason=${encodeURIComponent(result.reason || "Validation failed")}`);
     }
   } catch (err) {
@@ -320,11 +427,16 @@ exports.handleSslCommerzSuccess = async (req, res, next) => {
 exports.handleSslCommerzFail = async (req, res, next) => {
   try {
     const { tran_id, error } = req.body;
-    console.log("[SSLCOMMERZ Payment Failed Callback]:", req.body);
+    console.log(`[SSLCOMMERZ Failed Return] TranID=${tran_id || "missing"}`);
 
+    let isPharmacy = false;
     if (tran_id) {
       const payment = await Payment.findOne({ transaction_id: tran_id });
-      if (payment) {
+      if (payment?.order_id || payment?.service_type === "pharmacy_order") {
+        isPharmacy = true;
+      }
+      const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
+      if (sandboxAuthorized && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
         payment.status = "failed";
         payment.failed_at = new Date();
         payment.failure_reason = error || "Payment failed at SSLCOMMERZ Gateway";
@@ -340,6 +452,9 @@ exports.handleSslCommerzFail = async (req, res, next) => {
     }
 
     const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    if (isPharmacy) {
+      return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=failed&tran_id=${tran_id || ""}`);
+    }
     return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=failed&tran_id=${tran_id || ""}`);
   } catch (err) {
     next(err);
@@ -352,11 +467,16 @@ exports.handleSslCommerzFail = async (req, res, next) => {
 exports.handleSslCommerzCancel = async (req, res, next) => {
   try {
     const { tran_id } = req.body;
-    console.log("[SSLCOMMERZ Payment Cancelled Callback]:", req.body);
+    console.log(`[SSLCOMMERZ Cancel Return] TranID=${tran_id || "missing"}`);
 
+    let isPharmacy = false;
     if (tran_id) {
       const payment = await Payment.findOne({ transaction_id: tran_id });
-      if (payment) {
+      if (payment?.order_id || payment?.service_type === "pharmacy_order") {
+        isPharmacy = true;
+      }
+      const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
+      if (sandboxAuthorized && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
         payment.status = "cancelled";
         await payment.save();
 
@@ -370,6 +490,9 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
     }
 
     const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    if (isPharmacy) {
+      return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=cancelled&tran_id=${tran_id || ""}`);
+    }
     return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=cancelled&tran_id=${tran_id || ""}`);
   } catch (err) {
     next(err);
@@ -381,8 +504,21 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
  * Realistic Sandbox Gateway Testing UI (renders for sandbox checkouts)
  */
 exports.renderSandboxCheckout = (req, res) => {
-  const { tran_id, amount, appt_id } = req.query;
+  const { tran_id, amount, appt_id, sandbox_token } = req.query;
+  if (!sslcommerzService.verifySandboxToken(tran_id, amount, sandbox_token)) {
+    return res.status(404).json({ success: false, message: "Sandbox checkout is unavailable", code: "NOT_FOUND" });
+  }
   const backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
+  const escapeHtml = (value) => String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+  const safeTranId = escapeHtml(tran_id);
+  const safeAmount = escapeHtml(amount);
+  const safeToken = escapeHtml(sandbox_token);
+  const safeBackendUrl = escapeHtml(backendUrl.replace(/\/+$/, ""));
 
   const html = `
     <!DOCTYPE html>
@@ -425,30 +561,32 @@ exports.renderSandboxCheckout = (req, res) => {
           </div>
           <div class="row">
             <span class="label">Transaction ID</span>
-            <span class="val" style="font-family:monospace; color:#38bdf8;">${tran_id}</span>
+            <span class="val" style="font-family:monospace; color:#38bdf8;">${safeTranId}</span>
           </div>
           <div class="row">
             <span class="label">Amount Payable</span>
-            <span class="val" style="color:#34d399; font-size:16px;">৳${amount} BDT</span>
+            <span class="val" style="color:#34d399; font-size:16px;">৳${safeAmount} BDT</span>
           </div>
         </div>
 
         <!-- Form 1: Simulate Payment Success -->
-        <form method="POST" action="${backendUrl}/api/payments/sslcommerz/success">
-          <input type="hidden" name="tran_id" value="${tran_id}" />
-          <input type="hidden" name="val_id" value="SIM_VAL_${tran_id}" />
+        <form method="POST" action="${safeBackendUrl}/api/payments/sslcommerz/success">
+          <input type="hidden" name="tran_id" value="${safeTranId}" />
+          <input type="hidden" name="val_id" value="SIM_VAL_${safeTranId}" />
           <input type="hidden" name="status" value="VALID" />
-          <input type="hidden" name="amount" value="${amount}" />
+          <input type="hidden" name="amount" value="${safeAmount}" />
+          <input type="hidden" name="sandbox_token" value="${safeToken}" />
           <input type="hidden" name="currency" value="BDT" />
           <input type="hidden" name="bank_tran_id" value="SANDBOX-BANK-${Date.now()}" />
           <button type="submit" class="btn btn-success">
-            💳 Complete Payment (৳${amount} BDT - Success)
+            💳 Complete Payment (৳${safeAmount} BDT - Success)
           </button>
         </form>
 
         <!-- Form 2: Simulate Payment Failure -->
-        <form method="POST" action="${backendUrl}/api/payments/sslcommerz/fail">
-          <input type="hidden" name="tran_id" value="${tran_id}" />
+        <form method="POST" action="${safeBackendUrl}/api/payments/sslcommerz/fail">
+          <input type="hidden" name="tran_id" value="${safeTranId}" />
+          <input type="hidden" name="sandbox_token" value="${safeToken}" />
           <input type="hidden" name="status" value="FAILED" />
           <button type="submit" class="btn btn-fail">
             ❌ Simulate Payment Failure
@@ -456,8 +594,9 @@ exports.renderSandboxCheckout = (req, res) => {
         </form>
 
         <!-- Form 3: Simulate Payment Cancellation -->
-        <form method="POST" action="${backendUrl}/api/payments/sslcommerz/cancel">
-          <input type="hidden" name="tran_id" value="${tran_id}" />
+        <form method="POST" action="${safeBackendUrl}/api/payments/sslcommerz/cancel">
+          <input type="hidden" name="tran_id" value="${safeTranId}" />
+          <input type="hidden" name="sandbox_token" value="${safeToken}" />
           <input type="hidden" name="status" value="CANCELLED" />
           <button type="submit" class="btn btn-cancel">
             ↩ Cancel & Return to Niramoy
@@ -482,13 +621,20 @@ exports.renderSandboxCheckout = (req, res) => {
 exports.createPayment = async (req, res, next) => {
   try {
     const { order_id, gateway, method, idempotency_key, service_type, amount, hospital_id, pharmacy_id } = req.body;
-    let payAmount = amount;
+    let payAmount;
+    if (!order_id) return errorResponse(res, 'A server-priced order is required', 422);
     let targetOrder = null;
 
     if (order_id) {
       targetOrder = await Order.findById(order_id);
       if (!targetOrder) return errorResponse(res, "Order not found", 404);
+      if (String(targetOrder.patient_id || targetOrder.user_id || "") !== String(req.user.id) && req.user.role !== "super_admin") {
+        return errorResponse(res, "Access denied. This order does not belong to your account.", 403, "FORBIDDEN");
+      }
       payAmount = targetOrder.amount_remaining || targetOrder.total_amount;
+    }
+    if (!Number.isFinite(Number(payAmount)) || Number(payAmount) <= 0) {
+      return errorResponse(res, "A valid positive payment amount is required", 422, "INVALID_AMOUNT");
     }
 
     const payment = await Payment.create({
@@ -498,7 +644,8 @@ exports.createPayment = async (req, res, next) => {
       currency: "BDT",
       gateway: gateway || "sslcommerz",
       method: method || null,
-      service_type: service_type || "doctor_appointment",
+      service_type: ({ doctor_appointment: 'doctor_appointment', teleconsultation: 'doctor_appointment', pharmacy: 'pharmacy_order', hospital_booking: 'hospital_admission', diagnostic: 'diagnostic_test' })[targetOrder.order_type] || 'general',
+      provider_id: targetOrder.provider_id || null,
       customer_name: req.user.name,
       customer_phone: req.user.phone,
       customer_email: req.user.email,
@@ -544,6 +691,10 @@ exports.getPayment = async (req, res, next) => {
       .populate("patient_id", "name email phone")
       .populate("appointment_id");
     if (!payment) return errorResponse(res, "Payment not found", 404);
+    const ownerId = payment.patient_id?._id || payment.patient_id || payment.patientId;
+    if (String(ownerId || "") !== String(req.user.id) && !["super_admin", "compliance_auditor"].includes(req.user.role)) {
+      return errorResponse(res, "Access denied. This payment does not belong to your account.", 403, "FORBIDDEN");
+    }
     return successResponse(res, payment, "Payment details fetched");
   } catch (err) {
     next(err);
@@ -553,10 +704,18 @@ exports.getPayment = async (req, res, next) => {
 exports.transitionPaymentStatus = async (req, res, next) => {
   try {
     const { to_status, note } = req.body;
+    const allowedManualStatuses = ["cancelled"];
+    if (!allowedManualStatuses.includes(to_status)) {
+      return errorResponse(res, "Payment success can only be established by verified gateway confirmation.", 422, "INVALID_STATUS_TRANSITION");
+    }
     const payment = await Payment.findById(req.params.id);
     if (!payment) return errorResponse(res, "Payment not found", 404);
+    if (payment.verified_at || ['successful', 'PAID', 'refunded', 'partially_refunded'].includes(payment.status)) {
+      return errorResponse(res, 'Verified financial events require a provider-confirmed refund and explicit reversal workflow', 409);
+    }
     payment.status = to_status;
     await payment.save();
+    await AuditLog.create({ actor_id: req.user._id, actor_role: req.user.role, action: 'ADMIN_PENDING_PAYMENT_CANCELLED', resource_type: 'Payment', resource_id: payment._id, detail: req.body.reason });
     return successResponse(res, payment, `Status transitioned to ${to_status}`);
   } catch (err) {
     next(err);

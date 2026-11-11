@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_galvus-met-850-tablet-850mg50mg_5593eb32",
+  "slug": "galvus-met-850-tablet-850mg50mg",
+  "identity": {
+    "brandName": "Galvus-Met 850",
+    "genericName": "Metformin Hydrochloride + Vildagliptin",
+    "activeIngredients": [
+      "Metformin Hydrochloride",
+      "Vildagliptin"
+    ],
+    "strength": "850mg/50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(850mg+50mg)",
+    "manufacturer": "vee Nevian Lifescience PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(850mg+50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:18.218Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "53d5b47b878d08fa9e8de24be20bec9239a25c4666d2f7d2a4a3209b0985ac26",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/detail.webp",
+        "checksumSha256": "f36dc8a9fc596f7607e40e8e5995cc66b033d6fce22527adcb83abd28a9244ff"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/thumbnail.webp",
+        "checksumSha256": "659b73b6a94b8bbdbea379c2e6222b730d93c91cb5d9a77e3dac502c51f5affb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "galvus-met-850-tablet-850mg-50mg.png",
+        "checksumSha256": "5593eb32d6105664d569cf4b3e4dafacad37b9e9715652e9ae181e2f25f370d3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\galvus-met-850-tablet-850mg-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8550/galvus-met-850-tablet-850mg-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:18.218Z",
+    "lastUpdatedAt": "2026-10-28T08:00:18.218Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:18.218Z"
+  }
+}

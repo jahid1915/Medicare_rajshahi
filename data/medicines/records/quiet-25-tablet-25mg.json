@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_quiet-25-tablet-25mg_5e499dc5",
+  "slug": "quiet-25-tablet-25mg",
+  "identity": {
+    "brandName": "Quiet 25",
+    "genericName": "Quetiapine",
+    "activeIngredients": [
+      "Quetiapine"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:48.089Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "c04744eee5438587d35411bc6383e973e5a04700fe1f7036e1e1e5c59b4525a2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/detail.webp",
+        "checksumSha256": "18e0048148f7fdf5df6d113040a5c0ce5b5e27777b2bcff2e6daba2fb49b2328"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/thumbnail.webp",
+        "checksumSha256": "2835805bcab4d85ade70a0b37258ae697534f9219db818ce0090b806003f1210"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "quiet-25-tablet-25mg.png",
+        "checksumSha256": "5e499dc5e1c85055d0eb187d5ecff2df663b2a1a6c1960cf5320fa0c7372aba7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\quiet-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15783/quiet-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:48.089Z",
+    "lastUpdatedAt": "2026-10-28T07:59:48.089Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:48.089Z"
+  }
+}

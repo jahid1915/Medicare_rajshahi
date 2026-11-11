@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://niramoy.health/schemas/medicine.schema.json",
+  "title": "NiramoyMedicineRecord",
+  "description": "Canonical schema for medicine records in the Niramoy healthcare platform",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "slug",
+    "identity",
+    "classification",
+    "commerce",
+    "images",
+    "content",
+    "provenance",
+    "publication"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "enum": ["1.0.0"]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "identity": {
+      "type": "object",
+      "required": ["brandName"],
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1 },
+        "genericName": { "type": ["string", "null"] },
+        "activeIngredients": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "strength": { "type": ["string", "null"] },
+        "dosageForm": { "type": ["string", "null"] },
+        "variant": { "type": ["string", "null"] },
+        "packageSize": { "type": ["string", "null"] },
+        "manufacturer": { "type": ["string", "null"] },
+        "countryOfOrigin": { "type": ["string", "null"] },
+        "sku": { "type": ["string", "null"] },
+        "barcode": { "type": ["string", "null"] }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": ["string", "null"] },
+        "categoryName": { "type": ["string", "null"] },
+        "categorySlug": { "type": ["string", "null"] },
+        "subcategoryId": { "type": ["string", "null"] },
+        "subcategoryName": { "type": ["string", "null"] },
+        "therapeuticClass": { "type": ["string", "null"] },
+        "routeOfAdministration": { "type": ["string", "null"] },
+        "prescriptionStatus": {
+          "type": "string",
+          "enum": ["prescription_required", "otc", "unknown"]
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "commerce": {
+      "type": "object",
+      "required": ["currency", "availability"],
+      "properties": {
+        "currency": { "type": "string", "default": "BDT" },
+        "sellingPrice": { "type": ["number", "null"], "minimum": 0 },
+        "listPrice": { "type": ["number", "null"], "minimum": 0 },
+        "discountPercent": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "priceUnit": { "type": ["string", "null"] },
+        "availability": {
+          "type": "string",
+          "enum": ["available", "out_of_stock", "unknown"]
+        },
+        "lastVerifiedAt": { "type": ["string", "null"] }
+      }
+    },
+    "images": {
+      "type": "object",
+      "required": ["primary", "gallery"],
+      "properties": {
+        "primary": {
+          "type": ["object", "null"],
+          "properties": {
+            "storageKey": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] },
+            "width": { "type": ["integer", "null"] },
+            "height": { "type": ["integer", "null"] },
+            "mimeType": { "type": ["string", "null"] },
+            "checksumSha256": { "type": ["string", "null"] },
+            "verificationStatus": {
+              "type": "string",
+              "enum": ["verified", "pending", "failed", "unverified"]
+            }
+          }
+        },
+        "gallery": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": { "type": "string" },
+              "storageKey": { "type": "string" },
+              "url": { "type": "string" },
+              "checksumSha256": { "type": "string" }
+            }
+          }
+        },
+        "thumbnailUrl": { "type": ["string", "null"] },
+        "detailUrl": { "type": ["string", "null"] }
+      }
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": ["string", "null"] },
+        "introduction": { "type": ["string", "null"] },
+        "indications": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mechanismOfAction": { "type": ["string", "null"] },
+        "pharmacology": { "type": ["string", "null"] },
+        "dosageAndAdministration": { "type": ["string", "null"] },
+        "adultDose": { "type": ["string", "null"] },
+        "pediatricDose": { "type": ["string", "null"] },
+        "contraindications": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "precautions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sideEffects": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "seriousAdverseEffects": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "drugInteractions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pregnancyAndBreastfeeding": { "type": ["string", "null"] },
+        "overdose": { "type": ["string", "null"] },
+        "storageInstructions": { "type": ["string", "null"] },
+        "patientCounselling": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "safetyAdvice": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "topic": { "type": "string" },
+              "status": { "type": ["string", "null"] },
+              "advice": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" }
+            }
+          }
+        },
+        "relatedMedicineIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["sourceScreenshots", "extractedAt", "verificationStatus"],
+      "properties": {
+        "sourceScreenshots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "filename": { "type": "string" },
+              "checksumSha256": { "type": "string" },
+              "path": { "type": "string" }
+            }
+          }
+        },
+        "sourcePages": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "fieldSources": { "type": "object" },
+        "extractedAt": { "type": "string" },
+        "lastUpdatedAt": { "type": ["string", "null"] },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["verified", "needs_review", "unverified"]
+        },
+        "reviewNotes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft", "needs_review", "archived"]
+        },
+        "publishedAt": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
+

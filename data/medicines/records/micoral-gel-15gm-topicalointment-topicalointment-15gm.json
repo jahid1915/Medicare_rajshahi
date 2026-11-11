@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_micoral-gel-15gm-topicalointment-topicalointment-15gm_f9adef65",
+  "slug": "micoral-gel-15gm-topicalointment-topicalointment-15gm",
+  "identity": {
+    "brandName": "Micoral Gel 15gm Topical/Ointment",
+    "genericName": "Miconazole 2% Oral Gel",
+    "activeIngredients": [
+      "Miconazole 2% Oral Gel"
+    ],
+    "strength": "15gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "j oa ACI Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:53.976Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/original.webp",
+      "width": 480,
+      "height": 322,
+      "mimeType": "image/webp",
+      "checksumSha256": "4e6c70bb54885b45746c94b1bac9fffb25823c6f46e7e3a095dfb33e8092effe",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/detail.webp",
+        "checksumSha256": "7615273ef4bd7bab0a9b4d9c5872353ee95bf02bdbdff0ab6fbefebdf07c444a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/thumbnail.webp",
+        "checksumSha256": "f6a73050013062cbec9815c894c66017c416d4f7fa84376ef06bb303fa10b3ef"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "micoral-gel-15gm-oral-gel-2.png",
+        "checksumSha256": "f9adef65354f149ff4da8a377668bcef0516ffe08d6135935d85ffde022c8f74",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\micoral-gel-15gm-oral-gel-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25564/micoral-gel-15gm-oral-gel-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:53.977Z",
+    "lastUpdatedAt": "2026-10-28T07:57:53.977Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:53.977Z"
+  }
+}

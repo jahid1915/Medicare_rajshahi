@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bestfresh-eyeear-drops_71c29648",
+  "slug": "bestfresh-eyeear-drops",
+  "identity": {
+    "brandName": "Bestfresh",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(1%)",
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 292.5,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "eye_drop-(1%)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T05:59:50.929Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/original.webp",
+      "width": 483,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "8b80c3294bb73edb31f55220bbcc1d86b224ca8e05d414c82dc080794d657d3d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/detail.webp",
+        "checksumSha256": "617cdbdb30d000627eb9de5ba732c301edd3c231ca0a3f1103ffc495d3759644"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/thumbnail.webp",
+        "checksumSha256": "6517e0194d601477c881f517243e7940e6070237cda3abf1a01acab570c24c41"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/bestfresh-eyeear-drops/8b80c3294bb7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bestfresh-eye-drop-1.png",
+        "checksumSha256": "71c29648283a15dc2401b70aa628871de11bfe47e32efd15ea177ad726d8ee71",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\bestfresh-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66696/bestfresh-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T05:59:50.929Z",
+    "lastUpdatedAt": "2026-10-28T05:59:50.929Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T05:59:50.929Z"
+  }
+}

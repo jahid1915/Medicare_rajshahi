@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_coralcal-d-tablet-200iu_130dc762",
+  "slug": "coralcal-d-tablet-200iu",
+  "identity": {
+    "brandName": "Coralcal-D",
+    "genericName": "Calcium + Vitamin D3",
+    "activeIngredients": [
+      "Calcium",
+      "Vitamin D3"
+    ],
+    "strength": "200iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg +2001)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg +2001)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:58.805Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "545c0dde887fa34ed32e572d893cfc90d03eed8830fae519639f6682d47c72ce",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/detail.webp",
+        "checksumSha256": "96659356a1da3d81e322c569edee54f1ef07ba2d160047ae7e810ae1cfc7694b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/thumbnail.webp",
+        "checksumSha256": "c001b8d8a50d99aecd178d213321c2fc7d37e3c0bab60786465ffe58e3e7e65b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "coralcal-d-tablet-500mg-200iu.png",
+        "checksumSha256": "130dc762347fd661cc57bbbe7bef806aab23af165969e3c01d3584df45434b1e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\coralcal-d-tablet-500mg-200iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4627/coralcal-d-tablet-500mg-200iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:58.805Z",
+    "lastUpdatedAt": "2026-10-28T08:01:58.805Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:58.805Z"
+  }
+}

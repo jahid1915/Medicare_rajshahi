@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ShoppingCart,
@@ -27,9 +27,9 @@ import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../i18n";
 import { pharmacyOrdersAPI } from "../../services/api";
-import { addAuditLog, getStoredState, saveStoredState } from "../../data/mockUserStore";
+import { portalRequest } from '../../services/portalApi';
 
-export default function MedicineCart() {
+export default function MedicineCart({ isDrawer = false, onCloseDrawer = null }) {
   const navigate = useNavigate();
   const { user, sendOtp, verifyPatientCheckout } = useAuth();
   const { language, t } = useLanguage();
@@ -46,6 +46,7 @@ export default function MedicineCart() {
   const [placingOrderMap, setPlacingOrderMap] = useState({});
   const [completedOrders, setCompletedOrders] = useState([]);
   const [errorMap, setErrorMap] = useState({});
+  const requestKeys = useRef({});
 
   // Guest Patient Registration & OTP state
   const [guestGroup, setGuestGroup] = useState(null);
@@ -100,7 +101,16 @@ export default function MedicineCart() {
     setErrorMap((prev) => ({ ...prev, [pId]: null }));
 
     try {
+      requestKeys.current[pId] ||= crypto.randomUUID();
+      let prescriptionId=form.prescription_id||null;
+      if(form.prescription_file&&!prescriptionId){
+        const upload=new FormData();upload.append('file',form.prescription_file);upload.append('title','Order prescription');upload.append('kind','prescription');
+        const record=await portalRequest('/health/records',{method:'POST',body:upload});
+        const rx=await portalRequest('/prescriptions',{method:'POST',body:{health_record_public_id:record.publicId,medicines:[]}});prescriptionId=rx._id;
+        updateFormState(pId,{prescription_id:prescriptionId});
+      }
       const orderPayload = {
+        request_key: requestKeys.current[pId],
         pharmacy_id: pId,
         items: pharmacyGroup.items.map((i) => ({
           medicine_id: i.medicineId,
@@ -116,59 +126,11 @@ export default function MedicineCart() {
         },
         delivery_type: form.delivery_type,
         payment_method: form.payment_method,
-        prescription_image: form.prescription_name
-          ? `https://niramoy.health/uploads/rx-${Date.now()}.png`
-          : null
+        prescription_id: prescriptionId
       };
 
-      let orderRes;
-      try {
-        orderRes = await pharmacyOrdersAPI.create(orderPayload);
-      } catch (err) {
-        console.warn("Backend order creation fallback:", err.message);
-        orderRes = {
-          data: {
-            order_number: "ORD-RX-" + Date.now().toString(36).toUpperCase(),
-            pharmacy_name: pharmacyGroup.pharmacyName,
-            total_amount:
-              pharmacyGroup.subtotal +
-              (form.delivery_type === "pickup" ? 0 : pharmacyGroup.deliveryFee),
-            status: "pending",
-            delivery_address: orderPayload.delivery_address
-          }
-        };
-      }
+      const orderRes = await pharmacyOrdersAPI.create(orderPayload);
 
-      // Save order into patient dashboard store
-      const currentState = getStoredState();
-      const newSavedOrder = {
-        id: orderRes.data?.order_number || `ord-${Date.now()}`,
-        pharmacyName: pharmacyGroup.pharmacyName,
-        date: new Date().toISOString().split("T")[0],
-        items: pharmacyGroup.items.map((i) => `${i.name} (${i.quantity} pcs)`),
-        totalAmount:
-          pharmacyGroup.subtotal +
-          (form.delivery_type === "pickup" ? 0 : pharmacyGroup.deliveryFee),
-        currency: "৳",
-        status: "Pending Dispatch",
-        deliveryAddress: `${form.street}, ${form.area}, Rajshahi`
-      };
-      currentState.pharmacyOrders = [newSavedOrder, ...(currentState.pharmacyOrders || [])];
-      currentState.timeline = [
-        {
-          id: `tl-${Date.now()}`,
-          date: new Date().toISOString().split("T")[0],
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          type: 'PHARMACY_ORDER',
-          title: `Medicine Order Placed with ${pharmacyGroup.pharmacyName}`,
-          description: `Order #${newSavedOrder.id}. Items: ${newSavedOrder.items.join(', ')}. Total: ৳${newSavedOrder.totalAmount}`,
-          badgeColor: 'primary'
-        },
-        ...(currentState.timeline || [])
-      ];
-      saveStoredState(currentState);
-
-      addAuditLog("PHARMACY_ENGINE", "MEDICINE_ORDER_PLACED", `Order #${newSavedOrder.id} placed for ${form.recipient_name}`);
 
       setCompletedOrders((prev) => [...prev, orderRes.data]);
       clearCart(pId);
@@ -308,34 +270,45 @@ export default function MedicineCart() {
   const pharmacyKeys = Object.keys(groupedByPharmacy);
 
   return (
-    <div style={{ padding: "2rem 1.5rem", maxWidth: "1100px", margin: "0 auto" }}>
-      {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
-        <div>
-          <Link
-            to="/medicines"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              color: "var(--color-primary, #0d7c6e)",
-              textDecoration: "none",
-              fontSize: "0.9rem",
-              fontWeight: 700,
-              marginBottom: "0.5rem"
-            }}
-          >
-            <ArrowLeft size={16} /> {language === 'bn' ? 'ওষুধ নির্বাচন চালিয়ে যান' : 'Continue Shopping'}
-          </Link>
-          <h1 style={{ fontSize: "2rem", fontWeight: 800, margin: 0, color: "var(--color-text, #142422)", letterSpacing: "-0.02em" }}>
-            {language === 'bn' ? 'ওষুধের কার্ট ও চেকআউট' : 'Medicine Cart & Checkout'}
-          </h1>
-        </div>
+    <div style={{ padding: isDrawer ? "0.75rem 0.25rem" : "2rem 1.5rem", maxWidth: "1100px", margin: "0 auto" }}>
+      {/* Header - shown only on full page view */}
+      {!isDrawer ? (
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
+          <div>
+            <Link
+              to="/medicines"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                color: "var(--color-primary, #0d7c6e)",
+                textDecoration: "none",
+                fontSize: "0.9rem",
+                fontWeight: 700,
+                marginBottom: "0.5rem"
+              }}
+            >
+              <ArrowLeft size={16} /> {language === 'bn' ? 'ওষুধ নির্বাচন চালিয়ে যান' : 'Continue Shopping'}
+            </Link>
+            <h1 style={{ fontSize: "2rem", fontWeight: 800, margin: 0, color: "var(--color-text, #142422)", letterSpacing: "-0.02em" }}>
+              {language === 'bn' ? 'ওষুধের কার্ট ও চেকআউট' : 'Medicine Cart & Checkout'}
+            </h1>
+          </div>
 
-        <span style={{ fontSize: "1rem", color: "var(--color-text-secondary, #2f4847)", fontWeight: 700, background: "var(--color-surface-2, #f0f5f4)", padding: "0.35rem 0.85rem", borderRadius: "999px", border: "1px solid var(--color-border, #e2eceb)" }}>
-          {totalItemsCount} {language === 'bn' ? 'টি পণ্য' : (totalItemsCount !== 1 ? "items" : "item")}
-        </span>
-      </div>
+          <span style={{ fontSize: "1rem", color: "var(--color-text-secondary, #2f4847)", fontWeight: 700, background: "var(--color-surface-2, #f0f5f4)", padding: "0.35rem 0.85rem", borderRadius: "999px", border: "1px solid var(--color-border, #e2eceb)" }}>
+            {totalItemsCount} {language === 'bn' ? 'টি পণ্য' : (totalItemsCount !== 1 ? "items" : "item")}
+          </span>
+        </div>
+      ) : (
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", paddingBottom: "0.75rem", borderBottom: "1px solid #e2e8f0" }}>
+          <span style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--color-text, #142422)" }}>
+            {language === 'bn' ? 'অর্ডারের বিবরণ' : 'Order Items Summary'}
+          </span>
+          <span style={{ fontSize: "0.82rem", color: "var(--color-text-secondary, #2f4847)", fontWeight: 700, background: "var(--color-surface-2, #f0f5f4)", padding: "0.2rem 0.65rem", borderRadius: "999px", border: "1px solid var(--color-border, #e2eceb)" }}>
+            {totalItemsCount} {language === 'bn' ? 'টি পণ্য' : (totalItemsCount !== 1 ? "items" : "item")}
+          </span>
+        </div>
+      )}
 
       {/* Success Order Modal / Card */}
       {completedOrders.length > 0 && (
@@ -385,26 +358,28 @@ export default function MedicineCart() {
 
       {/* Empty State */}
       {pharmacyKeys.length === 0 && completedOrders.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "5rem 2rem", background: "#ffffff", borderRadius: "16px", border: "1px solid var(--color-border, #e2eceb)", boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>
-          <ShoppingCart size={48} style={{ color: "var(--color-text-muted, #47615f)", margin: "0 auto 1rem" }} />
-          <h2 style={{ color: "var(--color-text, #142422)", margin: "0 0 0.5rem" }}>
+        <div style={{ textAlign: "center", padding: isDrawer ? "2.5rem 1rem" : "5rem 2rem", background: "#ffffff", borderRadius: "16px", border: "1px solid var(--color-border, #e2eceb)", boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>
+          <ShoppingCart size={40} style={{ color: "var(--color-text-muted, #47615f)", margin: "0 auto 1rem" }} />
+          <h2 style={{ color: "var(--color-text, #142422)", margin: "0 0 0.5rem", fontSize: isDrawer ? "1.25rem" : "1.6rem" }}>
             {t('pharmacy.cartEmpty', 'Your cart is empty')}
           </h2>
-          <p style={{ color: "var(--color-text-secondary, #2f4847)", margin: "0 0 1.5rem", fontSize: "0.95rem" }}>
+          <p style={{ color: "var(--color-text-secondary, #2f4847)", margin: "0 0 1.5rem", fontSize: "0.9rem" }}>
             {language === 'bn'
               ? 'রাজশাহীর ফার্মেসি ব্রাউজ করুন অথবা ওষুধ অনুসন্ধান করে কার্টে যোগ করুন।'
               : 'Browse Rajshahi pharmacies or search medicines to add items to your cart.'}
           </p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
+          <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
             <Link
               to="/medicines"
+              onClick={() => onCloseDrawer && onCloseDrawer()}
               style={{
-                padding: "0.75rem 1.5rem",
+                padding: "0.65rem 1.25rem",
                 borderRadius: "10px",
                 background: "var(--color-primary, #0d7c6e)",
                 color: "#fff",
                 textDecoration: "none",
                 fontWeight: 700,
+                fontSize: "0.88rem",
                 boxShadow: "0 4px 12px rgba(13, 124, 110, 0.25)"
               }}
             >
@@ -412,13 +387,15 @@ export default function MedicineCart() {
             </Link>
             <Link
               to="/pharmacies"
+              onClick={() => onCloseDrawer && onCloseDrawer()}
               style={{
-                padding: "0.75rem 1.5rem",
+                padding: "0.65rem 1.25rem",
                 borderRadius: "10px",
                 background: "var(--color-surface-2, #f0f5f4)",
                 border: "1.5px solid var(--color-border, #e2eceb)",
                 color: "var(--color-text, #142422)",
                 textDecoration: "none",
+                fontSize: "0.88rem",
                 fontWeight: 700
               }}
             >

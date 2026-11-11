@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tearon-fresh-eyeear-drops-1_05a244d6",
+  "slug": "tearon-fresh-eyeear-drops-1",
+  "identity": {
+    "brandName": "Tearon Fresh",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5247.5,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:59.440Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "d8d1ca7e8461ac74b9747bc0d3c579f9a0b7ed8072d995f61590bdd4c019655b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/detail.webp",
+        "checksumSha256": "1bea083d4219f3460c06d513efcf1af2fc3a02fec565679ceac2a5237e6929e4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/thumbnail.webp",
+        "checksumSha256": "e0d376c1bd04ded1738a6ffb17f18eab8456676b2609e8d78021cbb6cddc9cee"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/tearon-fresh-eyeear-drops-1/d8d1ca7e8461/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tearon-fresh-eye-drop-1.png",
+        "checksumSha256": "05a244d6bdfa095c9fcf735a72a84515e70905457e5e92606eaf492e84edc2db",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\tearon-fresh-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25568/tearon-fresh-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:01:59.440Z",
+    "lastUpdatedAt": "2026-10-28T06:01:59.440Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:59.440Z"
+  }
+}

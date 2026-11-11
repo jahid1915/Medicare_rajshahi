@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_phenocept-tablet-500mg_80bdc3dd",
+  "slug": "phenocept-tablet-500mg",
+  "identity": {
+    "brandName": "Phenocept",
+    "genericName": "Mycophenolate Mofetil",
+    "activeIngredients": [
+      "Mycophenolate Mofetil"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:48.862Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/original.webp",
+      "width": 480,
+      "height": 317,
+      "mimeType": "image/webp",
+      "checksumSha256": "b75f4420f4901ba8239ba9d60655b93e4e0fb14bc2d07fe50b547ab5216792e5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/detail.webp",
+        "checksumSha256": "1da7873a872b390ed2912e734ce01490e8e6d50bcf9aef86b3c54b28646bbb86"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/thumbnail.webp",
+        "checksumSha256": "dc65ad8898ee992aea14aaa4e3f394f9c671496e4434c4b845a7885dc182bf6e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/phenocept-tablet-500mg/b75f4420f490/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "phenocept-tablet-500mg.png",
+        "checksumSha256": "80bdc3ddc9492ff00780106664ddb4fb9c6a94106725d25af4a4d6ae8254d52f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\phenocept-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24525/phenocept-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:48.862Z",
+    "lastUpdatedAt": "2026-10-28T07:58:48.862Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:48.862Z"
+  }
+}

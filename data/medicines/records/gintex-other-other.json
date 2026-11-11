@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_gintex-other-other_d5354ba0",
+  "slug": "gintex-other-other",
+  "identity": {
+    "brandName": "Gintex Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "5 Capsules (1 Strip) o",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 4.89,
+    "listPrice": 5.43,
+    "discountPercent": 10,
+    "priceUnit": "5 Capsules (1 Strip) o",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:47.048Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f003e5cf0bb5b5935dfeaa86410e7248586039f6e5b69376490a1c3ef0550310",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/detail.webp",
+        "checksumSha256": "c7a7f15fe624ecb738c80b64363a6d2c1fb6020ab018a3d746b8bef52268d838"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/thumbnail.webp",
+        "checksumSha256": "f0c8e2d7e8504937706e9abb3657f39e6670dd45e1232c5cc028288210a3c701"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "gintex.png",
+        "checksumSha256": "d5354ba0871d7d00986eaa346fb8a03f22a321fd7dca7100b3324724b50f3f0f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\gintex.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26812/gintex"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:47.048Z",
+    "lastUpdatedAt": "2026-10-28T07:55:47.048Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:47.048Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff_b5a7f81c",
+  "slug": "bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff",
+  "identity": {
+    "brandName": "Bexitrol F 25/250 HFA Inhaler",
+    "genericName": "Salmeterol + Fluticasone",
+    "activeIngredients": [
+      "Salmeterol",
+      "Fluticasone"
+    ],
+    "strength": "250mcg/puff",
+    "dosageForm": "Inhaler",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Inhaler"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 715.5,
+    "listPrice": 795,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:46.767Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "a21da7d48d4edfe50426c0b1f65b386635b787ec2310bda3db1cf2f96e54ed8e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/detail.webp",
+        "checksumSha256": "6021d720d54491f278de43c72ca8ad03c84daa282b3318ffe2cd4a74d87082cb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/thumbnail.webp",
+        "checksumSha256": "f50631475ad01f32b390e8467ab63d38cce633a1f0ced7308e01d5f102c335d2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bexitrol-f-25-250-hfa-inhaler-25mcg-250mcg-puff.png",
+        "checksumSha256": "b5a7f81c37b1bff66d15679550a653e92b40737f48d2d60419e1a24dde4d558e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\bexitrol-f-25-250-hfa-inhaler-25mcg-250mcg-puff.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2552/bexitrol-f-25-250-hfa-inhaler-25mcg-250mcg-puff"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:46.767Z",
+    "lastUpdatedAt": "2026-10-28T08:03:46.767Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:46.767Z"
+  }
+}

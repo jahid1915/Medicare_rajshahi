@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nosomist-drop-eyeear-drops-eyeear-drops-09_a9ba7008",
+  "slug": "nosomist-drop-eyeear-drops-eyeear-drops-09",
+  "identity": {
+    "brandName": "Nosomist Drop Eye/Ear Drops",
+    "genericName": "Sodium Chloride 0.9%",
+    "activeIngredients": [
+      "Sodium Chloride 0.9%"
+    ],
+    "strength": "0.9%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Nasal Drop-(0.9%)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 22.5,
+    "listPrice": 25,
+    "discountPercent": 10,
+    "priceUnit": "Nasal Drop-(0.9%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:59.388Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "dd0fbe97be57fa7eaa0550b9d7592eae43db0ff4ae01fbbf34b3ab90adf35f72",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/detail.webp",
+        "checksumSha256": "3fe46f4021940eb7d5b8ae46e92a52f22d76ae33947759310480dabc18e1ec6b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/thumbnail.webp",
+        "checksumSha256": "4848333e54b64d388424b3ef71919ea7eb398d7d97defc1bd3e7d729eb45d54a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nosomist-drop-nasal-drop-0-9.png",
+        "checksumSha256": "a9ba70089b28b0d1a26571e368f29fbfb817b279973ec57077208631ed67ba24",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\nosomist-drop-nasal-drop-0-9.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/36065/nosomist-drop-nasal-drop-0-9"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:59.388Z",
+    "lastUpdatedAt": "2026-10-28T07:57:59.388Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:59.388Z"
+  }
+}

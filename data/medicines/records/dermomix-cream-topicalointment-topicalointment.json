@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dermomix-cream-topicalointment-topicalointment_7461ed2a",
+  "slug": "dermomix-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Dermomix Cream Topical/Ointment",
+    "genericName": "Clobetasol Propionates Terbinafine",
+    "activeIngredients": [
+      "Clobetasol Propionates Terbinafine"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.05,
+    "listPrice": 0.75,
+    "discountPercent": 93,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:50.632Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "ea17b106500619144df5c3da67777ae4c8bb39df3c697150e89702bdcdfe2730",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/detail.webp",
+        "checksumSha256": "9add98bd0b288cee8edac1f651c2e3bc1089fa219670ba5807ba3bab9c1079b5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/thumbnail.webp",
+        "checksumSha256": "4f49b9d4d99134927fa687ed83d813bfd74cef7c933e396b61bf864c1701cbad"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dermomix-cream-0-05-0-75-2-1.png",
+        "checksumSha256": "7461ed2ab3d5cdeb9ba12d0ae6b7e0b41ae03661ff3585b663fd7bd5b3853643",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\dermomix-cream-0-05-0-75-2-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30480/dermomix-cream-0-05-0-75-2-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:50.632Z",
+    "lastUpdatedAt": "2026-10-28T08:00:50.632Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:50.632Z"
+  }
+}

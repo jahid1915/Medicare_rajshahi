@@ -50,6 +50,7 @@ const prescriptionSchema = new mongoose.Schema({
   advice: { type: String, default: "" },
   follow_up_date: { type: Date, default: null },
   file_url: { type: String, default: null },
+  health_record_public_id: { type: String, default: null },
   source_type: {
     type: String,
     enum: ["teleconsultation", "in_person", "patient_upload"],

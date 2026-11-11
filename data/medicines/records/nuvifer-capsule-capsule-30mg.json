@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nuvifer-capsule-capsule-30mg_1f881603",
+  "slug": "nuvifer-capsule-capsule-30mg",
+  "identity": {
+    "brandName": "Nuvifer Capsule",
+    "genericName": "Ferric Maltol",
+    "activeIngredients": [
+      "Ferric Maltol"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(30mg)",
+    "manufacturer": "fuss Nuvista Pharma Ltd >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:39.534Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "e11c04073d155f460534d13eeeff7c8c5831afe8b11e412d2c4890232a1b31e1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/detail.webp",
+        "checksumSha256": "f3b7d8970b09827fd993c8753d822e17f0f3e80df54b096ba36fef3657215bbb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/thumbnail.webp",
+        "checksumSha256": "f942693e0f562bc41d2a363a06e23f99fa8a142278a699edccc4263c7807a975"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nuvifer-capsule-30mg.png",
+        "checksumSha256": "1f881603b51047f8a45ab3e19d62d5b3b1374f21ea39519d41d5e982aa665767",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\nuvifer-capsule-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/61260/nuvifer-capsule-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:39.534Z",
+    "lastUpdatedAt": "2026-10-28T07:56:39.534Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:39.534Z"
+  }
+}

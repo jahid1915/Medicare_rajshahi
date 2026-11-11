@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sanbur-30-tablet-30mg_e1a9caf4",
+  "slug": "sanbur-30-tablet-30mg",
+  "identity": {
+    "brandName": "Sanbur 30",
+    "genericName": "Dexlansoprazole",
+    "activeIngredients": [
+      "Dexlansoprazole"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(30mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:06.085Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "42972a9f36fe2e499976faf2a37e8f93c9960266d75314610cac46826c37918c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/detail.webp",
+        "checksumSha256": "abddc03a1d7a7546ccb0e1f94d7129460b222840d369f342e86f4c926e3cd8e2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/thumbnail.webp",
+        "checksumSha256": "255bca9f6c18c987485a34ff23271f87a2610aced00fc05842534d043f08b9bc"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sanbur-30-tablet-30mg.png",
+        "checksumSha256": "e1a9caf42dceabf3b1a88ce7df9f9de99787b7bd71e74f3105ce09d4dc058f90",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\sanbur-30-tablet-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/53932/sanbur-30-tablet-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:06.085Z",
+    "lastUpdatedAt": "2026-10-28T08:03:06.085Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:06.085Z"
+  }
+}

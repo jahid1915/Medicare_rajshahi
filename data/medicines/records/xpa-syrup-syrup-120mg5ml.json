@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xpa-syrup-syrup-120mg5ml_11c8b294",
+  "slug": "xpa-syrup-syrup-120mg5ml",
+  "identity": {
+    "brandName": "Xpa Syrup",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "120mg/5ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(120mg/smi)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.5,
+    "listPrice": 35,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(120mg/smi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:45.307Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "8c461e9fc3ee9d2209334525f266cf97b96f9ca22787cd593cc2141d2b748428",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/detail.webp",
+        "checksumSha256": "df715aae53083f2fcf7e82df7309fc22a01dd16df7cff13550e50428e1137bff"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/thumbnail.webp",
+        "checksumSha256": "b4d8e4a4b1a4d8dc43c79dfa5c759ed088d911e11610df21826f84e0332c8a2d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xpa-syrup-120mg-5ml.png",
+        "checksumSha256": "11c8b294d824d86df2879b040a37387377933a0ba85fb46516110d55293b4cb0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\xpa-syrup-120mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20594/xpa-syrup-120mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:45.307Z",
+    "lastUpdatedAt": "2026-10-28T08:01:45.307Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:45.307Z"
+  }
+}

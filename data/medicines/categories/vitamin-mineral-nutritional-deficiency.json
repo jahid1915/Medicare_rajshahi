@@ -1,0 +1,325 @@
+{
+  "name": "Vitamin Mineral Nutritional Deficiency",
+  "slug": "vitamin-mineral-nutritional-deficiency",
+  "folder": "12_vitamin_mineral_nutritional_deficiency",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "aristovit-b-tablet",
+      "brandName": "Aristovit B",
+      "genericName": "Vitamin B complex",
+      "price": 533.48,
+      "imageVerified": true
+    },
+    {
+      "slug": "atoz-premium-tablet",
+      "brandName": "ATOZ Premium",
+      "genericName": "Multivitamin and Multimineral A-Z Gold preparations",
+      "price": 105.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "b126-tablet",
+      "brandName": "B126",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bextram-gold-30-tablet-30",
+      "brandName": "Bextram GOLD (30)",
+      "genericName": "Multivitamin and Multimineral A-Z Gold preparations",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bicozin-tablet",
+      "brandName": "Bicozin",
+      "genericName": "Vitamin B-complex + Zinc",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "biofol-5-tablet-5mg",
+      "brandName": "Biofol 5",
+      "genericName": "Folinic Acid (Calcium folinate)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "calbo-500-tablet-500mg",
+      "brandName": "Calbo 500",
+      "genericName": "Calcium Carbonate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "calbo-d-tablet-200iu",
+      "brandName": "Calbo D",
+      "genericName": "Calcium + Vitamin D3",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "calboral-d-tablet-200iu",
+      "brandName": "Calboral D",
+      "genericName": "Calcium + Vitamin D3",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "calboral-dx-tablet",
+      "brandName": "Calboral-DX",
+      "genericName": "Calcium + Vitamin D3",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "cavic-c-plus-tablet",
+      "brandName": "Cavic-C Plus",
+      "genericName": "Calcium Carbonate + Calcium Lactate Gluconate + Vitamin-C +",
+      "price": 175.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ceevit-ds-tablet-500mg",
+      "brandName": "Ceevit DS",
+      "genericName": "Vitamin C (Ascorbic Acid)",
+      "price": 20.1,
+      "imageVerified": true
+    },
+    {
+      "slug": "codliver-oil-capsule-capsule-85iu",
+      "brandName": "CodLiver Oil Capsule",
+      "genericName": "Cod Liver Oil (Vitamin A + D)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "coralcal-d-tablet-200iu",
+      "brandName": "Coralcal-D",
+      "genericName": "Calcium + Vitamin D3",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "coralcal-dx-tablet-400iu",
+      "brandName": "Coralcal-DX",
+      "genericName": "Calcium 600 mg + Vitamin D 400 IU",
+      "price": 153.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dicaltrol-plus-tablet-025mcg252mg",
+      "brandName": "Dicaltrol Plus",
+      "genericName": "Calcitriol + Calcium",
+      "price": 0.25,
+      "imageVerified": true
+    },
+    {
+      "slug": "e-cap-200-capsule-capsule-200mg",
+      "brandName": "E-Cap 200 Capsule",
+      "genericName": "Vitamin E (Alpha-tocopherol)",
+      "price": 567.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "e-cap-400-capsule-capsule-400mg",
+      "brandName": "E-Cap 400 Capsule",
+      "genericName": "Vitamin E (Alpha-tocopherol)",
+      "price": 94.95,
+      "imageVerified": true
+    },
+    {
+      "slug": "e-cap-600-capsule-capsule-600mg",
+      "brandName": "E-Cap 600 Capsule",
+      "genericName": "Vitamin E (Alpha-tocopherol)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "e-cap-plus-capsule-capsule-250mg200mg",
+      "brandName": "E-Cap Plus Capsule",
+      "genericName": "Vitamin C + Vitamin E",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "e-gel-ds-400-capsule-capsule-400mg",
+      "brandName": "E-Gel Ds 400 Capsule",
+      "genericName": "Vitamin E (Alpha-tocopherol)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "filfresh-3-tablet-3mg",
+      "brandName": "Filfresh 3",
+      "genericName": "Melatonin",
+      "price": 27.09,
+      "imageVerified": true
+    },
+    {
+      "slug": "folic-z-tablet-5mg20mg",
+      "brandName": "Folic Z",
+      "genericName": "Folic Acid + Zinc",
+      "price": 22.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "folix-5-tablet-5mg",
+      "brandName": "Folix 5",
+      "genericName": "Folinic Acid (Calcium folinate)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "hypophos-tablet-667mg",
+      "brandName": "Hypophos",
+      "genericName": "Calcium Acetate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "magnox-365-tablet-365mg",
+      "brandName": "Magnox 365",
+      "genericName": "Magnesium Oxide",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "momvit-tablet",
+      "brandName": "Momvit",
+      "genericName": "Multivitamin & Multimineral prep for Nursing mother",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "neobion-tablet",
+      "brandName": "Neobion",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "neucos-b-tablet",
+      "brandName": "Neucos B",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "neuralgin-tablet",
+      "brandName": "Neuralgin",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "neurobest-tablet-200mcg",
+      "brandName": "Neurobest",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "neurocare-tablet",
+      "brandName": "Neurocare",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nutrivit-c-250-tablet-250mg",
+      "brandName": "Nutrivit C 250",
+      "genericName": "Vitamin C (Ascorbic Acid)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "orsaline-smc-other-other-105gm",
+      "brandName": "Orsaline (SMC) Other",
+      "genericName": "Glucose (Dextrose) Anhydrous + Potassium Chloride + Tri-sodit",
+      "price": 55.42,
+      "imageVerified": true
+    },
+    {
+      "slug": "ostocal-d-tablet",
+      "brandName": "Ostocal D",
+      "genericName": "Calcium + Vitamin D3",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ostocal-gx-10-tablet-400iu",
+      "brandName": "Ostocal GX (10)",
+      "genericName": "Calcium 600 mg + Vitamin D 400 IU",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "ovocal-dx-tablet-400iu",
+      "brandName": "Ovocal DX",
+      "genericName": "Calcium Carbonate",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "rex-tablet-200mg50mg",
+      "brandName": "Rex",
+      "genericName": "Betacarotene + Vitamin C + Vitamin",
+      "price": 94.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "sodicarb-600-tablet-600mg",
+      "brandName": "Sodicarb 600",
+      "genericName": "Sodium Bicarbonate",
+      "price": 94.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "vasco-250-tablet-250mg",
+      "brandName": "Vasco 250",
+      "genericName": "Vitamin C (Ascorbic Acid)",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "vitabion-tablet",
+      "brandName": "Vitabion",
+      "genericName": "Vitamin B1 + Vitamin B6 + Vitamin B12",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "vitamin-c-250-tablet-250mg",
+      "brandName": "Vitamin C 250",
+      "genericName": "Vitamin C (Ascorbic Acid)",
+      "price": 14.85,
+      "imageVerified": true
+    },
+    {
+      "slug": "xinc-20-tablet-20mg",
+      "brandName": "Xinc 20",
+      "genericName": "Zinc Sulphate Monohydrate",
+      "price": 31.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "xinc-b-tablet-tablet",
+      "brandName": "Xinc B Tablet",
+      "genericName": "Vitamin B-complex + Zinc",
+      "price": 94.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "zinc-r-20-tablet-20mg",
+      "brandName": "Zinc R 20",
+      "genericName": "Zinc Sulphate Monohydrate",
+      "price": 524.75,
+      "imageVerified": true
+    }
+  ]
+}

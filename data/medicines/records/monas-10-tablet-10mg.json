@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monas-10-tablet-10mg_dd209ca4",
+  "slug": "monas-10-tablet-10mg",
+  "identity": {
+    "brandName": "Monas 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:53.747Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "40c235037cb28c3f2be817f59a208c518f9c77c0be45ae870d9522dd8e062194",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/detail.webp",
+        "checksumSha256": "a228683c0e4ee44c4435a98cc2a2972351429e1b2f01bd27e90ee3f72374c02c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/thumbnail.webp",
+        "checksumSha256": "710b2a773e09ffb621a6b731801923a4554f0d15dc0355e23145b54365a4b9eb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monas-10-tablet-10mg.png",
+        "checksumSha256": "dd209ca4f72313919063c4e48451e8973d6826e0ea5f7b13abb3e2231a87eac5",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\monas-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12014/monas-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:53.747Z",
+    "lastUpdatedAt": "2026-10-28T08:03:53.747Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:53.747Z"
+  }
+}

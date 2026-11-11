@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bilfast-20-tablet-20mg_1be35f5e",
+  "slug": "bilfast-20-tablet-20mg",
+  "identity": {
+    "brandName": "Bilfast 20",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "NIPRO JMI Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:21.527Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "156f691e91fe194be038f2dc124ce4ef2f0dcbaf92f66d8735a3140ef7a50abe",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/detail.webp",
+        "checksumSha256": "3011a07d10327e924a556ef3ad89828df7bd9dc3c6c5e7ff2c5e7a7a98d8f0ed"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/thumbnail.webp",
+        "checksumSha256": "a860cc1d62334fd661261380947db6d45379be3d440671a77b599792b5d15667"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bilfast-20-tablet-20mg.png",
+        "checksumSha256": "1be35f5e43f1dcd46646fb38fa82a3c4c0b5a448eda9cb1bcaa64a844735a353",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\bilfast-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28659/bilfast-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:21.527Z",
+    "lastUpdatedAt": "2026-10-28T08:03:21.527Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:21.527Z"
+  }
+}

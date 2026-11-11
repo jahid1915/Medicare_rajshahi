@@ -1,0 +1,325 @@
+{
+  "name": "Miscellaneous",
+  "slug": "miscellaneous",
+  "folder": "02_miscellaneous",
+  "processedCount": 45,
+  "insertedCount": 45,
+  "updatedCount": 0,
+  "records": [
+    {
+      "slug": "adovas-100ml-syrup-syrup-100ml",
+      "brandName": "Adovas 100ml Syrup",
+      "genericName": "Vasakarista",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "adovas-200ml-syrup-syrup-200ml",
+      "brandName": "Adovas 200ml Syrup",
+      "genericName": "Vasakarista",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "afrodic-tablet",
+      "brandName": "Afrodic",
+      "genericName": "Ambar Momiyaee",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "alkuli-450ml-other-other-450ml",
+      "brandName": "Alkuli 450ml Other",
+      "genericName": "Sharbat Buzuri",
+      "price": 5166.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "amla-herbal-hair-oil-200ml-other-other-200ml",
+      "brandName": "Amla Herbal Hair Oil 200ml Other",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bioprem-1-capsule-capsule-1mg",
+      "brandName": "Bioprem 1 Capsule",
+      "genericName": "Biotin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "biotab-tablet-5000mcg",
+      "brandName": "Biotab",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm",
+      "brandName": "Bobcare (Rowghan Zeenat) 20gm Cream Topical/Ointment",
+      "genericName": "Rowghan Zeenat",
+      "price": 5266.64,
+      "imageVerified": true
+    },
+    {
+      "slug": "chiro-cyst-capsule-capsule-500mg",
+      "brandName": "Chiro Cyst Capsule",
+      "genericName": "D-chiro-inositol",
+      "price": 1076.74,
+      "imageVerified": true
+    },
+    {
+      "slug": "cinkara-450ml-syrup-syrup-450ml",
+      "brandName": "Cinkara 450ml Syrup",
+      "genericName": "Herbal Multivitamin",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "cozen-capsule-capsule-600mg",
+      "brandName": "Cozen Capsule",
+      "genericName": "Marine Collagen",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "cranbiotic-capsule-capsule-400mg",
+      "brandName": "Cranbiotic Capsule",
+      "genericName": "Cranberry [Vaccinium macrocarpon]",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "d-sefa-500-capsule-capsule-500mg",
+      "brandName": "D-Sefa 500 Capsule",
+      "genericName": "Nigella Sativa [Black Seed Oil]",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dibedex-500-60-capsule-capsule-500mg",
+      "brandName": "Dibedex 500 (60) Capsule",
+      "genericName": "Syzygium",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm",
+      "brandName": "DICTAMNI Antibacterial Chinese Herbal Hemorrhoids Cream 20gm Topical/Ointment",
+      "genericName": null,
+      "price": 58.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "dirulina-capsule-capsule-500mg",
+      "brandName": "Dirulina Capsule",
+      "genericName": "Spirulina",
+      "price": 526.66,
+      "imageVerified": true
+    },
+    {
+      "slug": "dk-30-pot-capsule-capsule-30mcg",
+      "brandName": "DK (30) Pot Capsule",
+      "genericName": "Vitamin D3 + Vitamin K1 + Vitamin K2",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "enactor-capsule-capsule",
+      "brandName": "Enactor Capsule",
+      "genericName": "Habb-E Nishat",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "fitvit-capsule-capsule",
+      "brandName": "Fitvit Capsule",
+      "genericName": "Apple Vinegar + Garcinia cambogia + Ginger Root + Cayenne",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "floriz-1000-tablet-1000mcg",
+      "brandName": "Floriz 1000",
+      "genericName": "Biotin",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "floriz-5000-tablet-5000mcg",
+      "brandName": "Floriz 5000",
+      "genericName": "Biotin",
+      "price": 371.98,
+      "imageVerified": true
+    },
+    {
+      "slug": "frodex-tablet",
+      "brandName": "Frodex",
+      "genericName": "Ambar Momiyaee",
+      "price": 545.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "giloba-60-other-other",
+      "brandName": "Giloba 60 Other",
+      "genericName": "Ginkgo Biloba",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "gintex-other-other",
+      "brandName": "Gintex Other",
+      "genericName": null,
+      "price": 4.89,
+      "imageVerified": true
+    },
+    {
+      "slug": "ginton-30capsules-capsule",
+      "brandName": "Ginton 30capsules",
+      "genericName": null,
+      "price": 586.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "insperm-tablet",
+      "brandName": "Insperm",
+      "genericName": "Espand",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "maximilk-capsule-capsule",
+      "brandName": "Maximilk Capsule",
+      "genericName": "Fennel Fenugreek Cumin Aniseed Cumin & Dill Powder",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "menaquin-200-capsule-capsule-200mcg",
+      "brandName": "Menaquin 200 Capsule",
+      "genericName": "Menaquinone-7",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "monanix-multivitamin-450ml-syrup-syrup-450ml",
+      "brandName": "Monanix Multivitamin 450ml Syrup",
+      "genericName": "Multivitamins",
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "monera-100ml-other-other-100ml",
+      "brandName": "Monera 100ml Other",
+      "genericName": "Bacopa extract [Natural memory enhancer]",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "nephrodyl-other-other",
+      "brandName": "Nephrodyl Other",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "orthogen-tablet-075mg",
+      "brandName": "Orthogen",
+      "genericName": "Undenatured TypellCollagen+ Glucosamine suffate+Boswelia",
+      "price": 0.75,
+      "imageVerified": true
+    },
+    {
+      "slug": "ovario-tablet-150mg550mg",
+      "brandName": "Ovario",
+      "genericName": "D-chiro-inositol",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "panaseng-30-capsules-capsule",
+      "brandName": "Panaseng 30 capsules",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "qfol-400-capsule-capsule-400mcg",
+      "brandName": "Qfol 400 Capsule",
+      "genericName": "65-5-Methyltetrahydrofolate",
+      "price": 271.4,
+      "imageVerified": true
+    },
+    {
+      "slug": "r-apelon-450ml-syrup-syrup-450ml",
+      "brandName": "R-Apelon 450ml Syrup",
+      "genericName": null,
+      "price": 49.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "r-renivit-capsule-capsule",
+      "brandName": "R-Renivit Capsule",
+      "genericName": "Habb-E Helteet",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "recoseng-500mg-other-other-500mg",
+      "brandName": "Recoseng 500mg Other",
+      "genericName": null,
+      "price": 5381.78,
+      "imageVerified": true
+    },
+    {
+      "slug": "safi-450ml-other-other-450ml",
+      "brandName": "Safi 450ml Other",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "safi-capsule-capsule",
+      "brandName": "Safi Capsule",
+      "genericName": null,
+      "price": 545.63,
+      "imageVerified": true
+    },
+    {
+      "slug": "shilaj-other-other",
+      "brandName": "Shilaj Other",
+      "genericName": null,
+      "price": 31.82,
+      "imageVerified": true
+    },
+    {
+      "slug": "sinaslim-tablet",
+      "brandName": "Sinaslim",
+      "genericName": "Qurs Muhazzil",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "spermatin-kusta-qalyee-other-other",
+      "brandName": "Spermatin (KUSTA QALYEE) Other",
+      "genericName": null,
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "sustocap-500-capsule-capsule-500mg",
+      "brandName": "Sustocap 500 Capsule",
+      "genericName": "Ambar Momiyaee",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "toco-soft-capsule-capsule-135mg",
+      "brandName": "Toco Soft Capsule",
+      "genericName": "Tocotrienol + Tocopherol",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

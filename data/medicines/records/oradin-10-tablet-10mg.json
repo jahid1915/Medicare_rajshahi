@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_oradin-10-tablet-10mg_9ea90839",
+  "slug": "oradin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Oradin 10",
+    "genericName": "Loratadine",
+    "activeIngredients": [
+      "Loratadine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:37.232Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f94a49badceb6556360b41d5968705af95c6f0bf890b1f88a05cdac47f56a7ce",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/detail.webp",
+        "checksumSha256": "0478a77f12d31a5bee23e3266ab5fea6812c003fcf9787b7b8334e6a2f84319c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/thumbnail.webp",
+        "checksumSha256": "d096235c5a861183584b6621a8f0c305f9b402280ab7b136003645b8b1ff75ce"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "oradin-10-tablet-10mg.png",
+        "checksumSha256": "9ea9083940e461d4018b6e23b02799991a91970c54b3c78697c16d2d770404c8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\oradin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13906/oradin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:37.232Z",
+    "lastUpdatedAt": "2026-10-28T08:03:37.232Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:37.232Z"
+  }
+}

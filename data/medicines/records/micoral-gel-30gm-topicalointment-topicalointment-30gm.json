@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_micoral-gel-30gm-topicalointment-topicalointment-30gm_4b8dee9e",
+  "slug": "micoral-gel-30gm-topicalointment-topicalointment-30gm",
+  "identity": {
+    "brandName": "Micoral Gel 30gm Topical/Ointment",
+    "genericName": "Miconazole 2% Oral Gel",
+    "activeIngredients": [
+      "Miconazole 2% Oral Gel"
+    ],
+    "strength": "30gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 90.27,
+    "listPrice": 100.3,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:54.775Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "b9a9da4646b0083a2467210005c3448aa30ecc58e4d4594416f9e5becdf55440",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/detail.webp",
+        "checksumSha256": "1c38cafd8fed148950015ba22e37842e92dbcae29d6146b90d6a377e482dba63"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/thumbnail.webp",
+        "checksumSha256": "13c5edfebceabf86e2917bdcb4a3b1aa97c61cc333e968cb31670b85ea4db6d8"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "micoral-gel-30gm-oral-gel-2.png",
+        "checksumSha256": "4b8dee9edfbc761270a831de60b4ece232458b4d51e7e3d13b5d923ec0fa819e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\micoral-gel-30gm-oral-gel-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/47893/micoral-gel-30gm-oral-gel-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:54.775Z",
+    "lastUpdatedAt": "2026-10-28T07:57:54.775Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:54.775Z"
+  }
+}

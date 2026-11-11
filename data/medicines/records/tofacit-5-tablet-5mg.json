@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tofacit-5-tablet-5mg_b7e2425c",
+  "slug": "tofacit-5-tablet-5mg",
+  "identity": {
+    "brandName": "Tofacit 5",
+    "genericName": "Tofacitinib.",
+    "activeIngredients": [
+      "Tofacitinib."
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:41.526Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "6b82a46eec977ac11903d62a074305d887c7e80ca5b0abcb77b83b692cf6bca4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/detail.webp",
+        "checksumSha256": "ffef94e985ad3528341cd3832d76abacda443f019fa7eee7b861eda09211e196"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/thumbnail.webp",
+        "checksumSha256": "7835ceb8eafa53f47e80e521af65c36ab207584ee63fd276cb928e55a680e2e7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tofacit-5-tablet-5mg.png",
+        "checksumSha256": "b7e2425c5094f5707ab95ea94de2da814350cca4d005ce6850cd454b4b7809f0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\tofacit-5-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25686/tofacit-5-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:41.526Z",
+    "lastUpdatedAt": "2026-10-28T08:03:41.526Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:41.526Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_diprivan-1-injection-injection-1_5534a295",
+  "slug": "diprivan-1-injection-injection-1",
+  "identity": {
+    "brandName": "Diprivan 1% Injection",
+    "genericName": "Propofol",
+    "activeIngredients": [
+      "Propofol"
+    ],
+    "strength": "1%",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:31.703Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "2d7d694d793d0becf24446efbf04d7a206c10664149f48c5c3a03832eb0e0540",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/detail.webp",
+        "checksumSha256": "b942d8f2312bd276d38ad366158d00f191727d032f988627246a7439e4ac08cd"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/thumbnail.webp",
+        "checksumSha256": "edc456a6f9bd73009d4c577804ee990e3ec683b6345e7bd353d3a5bae0b9f0b1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "diprivan-1-injection-10mg-ml.png",
+        "checksumSha256": "5534a29518d078e4e439a56e851f6e4ad21018385174c47d2d105c24974aad6a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\diprivan-1-injection-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5711/diprivan-1-injection-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:31.703Z",
+    "lastUpdatedAt": "2026-10-28T08:05:31.703Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:31.703Z"
+  }
+}

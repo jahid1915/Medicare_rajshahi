@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_r-renivit-capsule-capsule_87fb55f4",
+  "slug": "r-renivit-capsule-capsule",
+  "identity": {
+    "brandName": "R-Renivit Capsule",
+    "genericName": "Habb-E Helteet",
+    "activeIngredients": [
+      "Habb-E Helteet"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "60 Capsules (1Box)",
+    "manufacturer": "Renix Laboratories (Unani) Lid >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "60 Capsules (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:59.179Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "6b47434ef42e8e0ab8ea341bbcd3f6ab28a192884aa90f2b21a3f9a583f9e095",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/detail.webp",
+        "checksumSha256": "6489792ec847d77022830bdf21f7ee9142bc76381fc47823aa3c5a2043b002b6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/thumbnail.webp",
+        "checksumSha256": "7acf0b95ad48367882e475022bd0800ef2dddccc83f2a97e578de5c245946b72"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "r-renivit-capsule.png",
+        "checksumSha256": "87fb55f402b0e96464c0ceb794b78bc150235e651435d4f78776d6b0f6cdfb61",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\r-renivit-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/58259/r-renivit-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:59.179Z",
+    "lastUpdatedAt": "2026-10-28T07:55:59.179Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:59.179Z"
+  }
+}

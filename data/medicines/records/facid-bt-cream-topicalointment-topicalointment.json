@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_facid-bt-cream-topicalointment-topicalointment_2372e416",
+  "slug": "facid-bt-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Facid BT Cream Topical/Ointment",
+    "genericName": "Fusidic acid + Betamethasone",
+    "activeIngredients": [
+      "Fusidic acid",
+      "Betamethasone"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:54.654Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "822fd2c4a5a33cdc13ed8edb2e47f35dda7a2f8ce761d108d31dc73c885f8fa1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/detail.webp",
+        "checksumSha256": "bab86c113896c0a3b87f8daf884a822ae3a750aea61c7fa325014f5361efb04c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/thumbnail.webp",
+        "checksumSha256": "d05e106a5b989279e0b9817507709467c5ec9269ec982b3d9e729a9a04a3528b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/facid-bt-cream-topicalointment-topicalointment/822fd2c4a5a3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "facid-bt-cream-0-1-2.png",
+        "checksumSha256": "2372e41623a8a64a5ec58d0644327199f63ec66bbe7009ab854cabd906c8a32f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\facid-bt-cream-0-1-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24249/facid-bt-cream-0-1-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:54.654Z",
+    "lastUpdatedAt": "2026-10-28T08:00:54.654Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:54.654Z"
+  }
+}

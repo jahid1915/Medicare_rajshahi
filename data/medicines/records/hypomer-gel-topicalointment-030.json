@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hypomer-gel-topicalointment-030_1396ae64",
+  "slug": "hypomer-gel-topicalointment-030",
+  "identity": {
+    "brandName": "Hypomer Gel",
+    "genericName": "Hypromellose 0.3% + Carbomer 0.22% Eye prep",
+    "activeIngredients": [
+      "Hypromellose 0.3%",
+      "Carbomer 0.22% Eye prep"
+    ],
+    "strength": "0.30%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:25.092Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "4947433d2b3db7c23d470423fcac48f8b50a373674c3a25c443f2c7e2114140d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/detail.webp",
+        "checksumSha256": "894ea983fc5afe83dec286f598b6913452583199ae9c66bcef4ee8907673bd92"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/thumbnail.webp",
+        "checksumSha256": "6f5716ed5e9de8b99da27c3249a908dbf029f3e2a25f385fc376b261c7bbd8f9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/hypomer-gel-topicalointment-030/4947433d2b3d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hypomer-gel-eye-gel-0-30.png",
+        "checksumSha256": "1396ae6403e3c1d3e7c3fb5c6bf26c6602a68e676b180055d865291d0d19af38",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\hypomer-gel-eye-gel-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24968/hypomer-gel-eye-gel-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:00:25.092Z",
+    "lastUpdatedAt": "2026-10-28T06:00:25.092Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:25.092Z"
+  }
+}

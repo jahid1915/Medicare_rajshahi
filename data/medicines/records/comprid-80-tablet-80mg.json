@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_comprid-80-tablet-80mg_a04c32ba",
+  "slug": "comprid-80-tablet-80mg",
+  "identity": {
+    "brandName": "Comprid 80",
+    "genericName": "Gliclazide",
+    "activeIngredients": [
+      "Gliclazide"
+    ],
+    "strength": "80mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(80mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(80mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:07.631Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "114e609bba44aec86af04274ed33c0c1474ed3bbc5ab8350d6f4138ea58fe110",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/detail.webp",
+        "checksumSha256": "437ff88ac7c2129dc77014d57c3006f7e2a51d03455ded1f1ba923ffaf7b02af"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/thumbnail.webp",
+        "checksumSha256": "d928de4cbfb4f829d25408406e97059ed675c8d99c339e4b63be957712cd8101"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "comprid-80-tablet-80mg.png",
+        "checksumSha256": "a04c32baf65520024310f47427322e5864557c82da8ae21ab6e2e05ade995b90",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\comprid-80-tablet-80mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4560/comprid-80-tablet-80mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:07.631Z",
+    "lastUpdatedAt": "2026-10-28T08:00:07.631Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:07.631Z"
+  }
+}

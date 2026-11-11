@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { 
   doctorsAPI, appointmentsAPI, prescriptionsAPI 
 } from '../../services/api';
@@ -17,6 +18,7 @@ import TeleconsultationRoom from './TeleconsultationRoom';
 
 export default function DoctorPortal({ initialTab = 'dashboard' }) {
   const { user, logout } = useAuth();
+  const { t, lang, formatNumber, formatCurrency, translateSpecialty, translateStatus, translateGender } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -352,7 +354,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
       const res = await doctorsAPI.updateMe(payload);
       const updated = res.data?.data || res.data || payload;
       setDoctorProfile(prev => ({ ...prev, ...updated }));
-      setProfileFeedback({ type: 'success', text: 'Doctor profile and credentials updated successfully across Niramoy & Supabase.' });
+      setProfileFeedback({ type: 'success', text: 'Doctor profile and credentials updated successfully in Niramoy.' });
 
       setTimeout(() => {
         setProfileEditOpen(false);
@@ -456,15 +458,18 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--color-border, #e2e8f0)', paddingBottom: '12px', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-primary, #0d7c6e)' }}>Digital Prescription Pad</h3>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-primary, #0d7c6e)' }}>
+                  {lang === 'bn' ? 'ডিজিটাল প্রেসক্রিপশন প্যাড' : 'Digital Prescription Pad'}
+                </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)' }}>
-                  Patient: <strong>{prescriptionModalAppt.patientName || prescriptionModalAppt.patientId?.name}</strong> • 
-                  Serial: {prescriptionModalAppt.serialNumber || 'N/A'}
+                  {lang === 'bn' ? 'রোগী: ' : 'Patient: '}<strong>{prescriptionModalAppt.patientName || prescriptionModalAppt.patientId?.name}</strong> • 
+                  {lang === 'bn' ? ' সিরিয়াল: ' : ' Serial: '}{formatNumber(prescriptionModalAppt.serialNumber || 'N/A')}
                 </p>
               </div>
               <button 
                 onClick={() => setPrescriptionModalAppt(null)}
                 style={{ background: 'none', border: 'none', color: 'var(--color-text-muted, #64748b)', cursor: 'pointer', fontSize: '1.2rem', padding: '4px 8px' }}
+                aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
               >
                 ✕
               </button>
@@ -486,12 +491,12 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             <form onSubmit={handleSubmitPrescription} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px' }}>
-                  Clinical Diagnosis *
+                  {lang === 'bn' ? 'ক্লিনিকাল ডায়াগনসিস *' : 'Clinical Diagnosis *'}
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Acute Pharyngitis, Type 2 Diabetes, Hypertension"
+                  placeholder={lang === 'bn' ? 'যেমন: তীব্র ফ্যারিঞ্জাইটিস, টাইপ ২ ডায়াবেটিস, উচ্চ রক্তচাপ' : 'e.g. Acute Pharyngitis, Type 2 Diabetes, Hypertension'}
                   value={rxDiagnosis}
                   onChange={(e) => setRxDiagnosis(e.target.value)}
                   style={{
@@ -505,7 +510,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)', marginBottom: '3px' }}>
-                    Blood Pressure
+                    {lang === 'bn' ? 'রক্তচাপ (BP)' : 'Blood Pressure'}
                   </label>
                   <input
                     type="text"
@@ -516,7 +521,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)', marginBottom: '3px' }}>
-                    Pulse Rate
+                    {lang === 'bn' ? 'পালস রেট (/মিনিট)' : 'Pulse Rate (/min)'}
                   </label>
                   <input
                     type="text"
@@ -530,7 +535,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               {/* Prescribed Medicines */}
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <label style={{ fontSize: '0.78rem', fontWeight: 700 }}>Prescribed Medicines *</label>
+                  <label style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                    {lang === 'bn' ? 'প্রেসক্রাইবকৃত ওষুধ *' : 'Prescribed Medicines *'}
+                  </label>
                   <button
                     type="button"
                     onClick={handleAddMedicineRow}
@@ -539,7 +546,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4
                     }}
                   >
-                    <Plus style={{ width: 14, height: 14 }} /> Add Medicine
+                    <Plus style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'ওষুধ যোগ করুন' : 'Add Medicine'}
                   </button>
                 </div>
 
@@ -551,7 +558,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     }}>
                       <input
                         type="text"
-                        placeholder="Medicine name (e.g. Paracetamol 500mg)"
+                        placeholder={lang === 'bn' ? 'ওষুধের নাম (যেমন: Paracetamol 500mg)' : 'Medicine name (e.g. Paracetamol 500mg)'}
                         value={med.name}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -561,7 +568,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       />
                       <input
                         type="text"
-                        placeholder="Dosage (e.g. 1 tablet)"
+                        placeholder={lang === 'bn' ? 'ডোজ (যেমন: ১টি ট্যাবলেট)' : 'Dosage (e.g. 1 tablet)'}
                         value={med.dosage}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -571,7 +578,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       />
                       <input
                         type="text"
-                        placeholder="Frequency (e.g. 3 times daily)"
+                        placeholder={lang === 'bn' ? 'সেবনের নিয়ম (যেমন: দিনে ৩ বার খাবারের পর)' : 'Frequency (e.g. 3 times daily)'}
                         value={med.frequency}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -584,7 +591,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                           type="button"
                           onClick={() => handleRemoveMedicineRow(idx)}
                           style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '4px' }}
-                          aria-label="Remove medicine"
+                          aria-label={lang === 'bn' ? 'ওষুধ মুছুন' : 'Remove medicine'}
                         >
                           <Trash2 style={{ width: 15, height: 15 }} />
                         </button>
@@ -597,11 +604,11 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               {/* Tests */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px' }}>
-                  Advised Diagnostic Tests (Optional, comma-separated)
+                  {lang === 'bn' ? 'পরামর্শকৃত ডায়াগনস্টিক টেস্ট (ঐচ্ছিক, কমা দিয়ে লিখুন)' : 'Advised Diagnostic Tests (Optional, comma-separated)'}
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. CBC with ESR, Serum Creatinine, Chest X-Ray"
+                  placeholder={lang === 'bn' ? 'যেমন: CBC with ESR, Serum Creatinine, Chest X-Ray' : 'e.g. CBC with ESR, Serum Creatinine, Chest X-Ray'}
                   value={rxTests}
                   onChange={(e) => setRxTests(e.target.value)}
                   style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid var(--color-border, #cbd5e1)', fontSize: '0.8rem' }}
@@ -611,7 +618,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               {/* Advice */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '4px' }}>
-                  Doctor's Instructions & Lifestyle Advice
+                  {lang === 'bn' ? 'ডাক্তারের পরামর্শ ও জীবনধারা নির্দেশিকা' : "Doctor's Instructions & Lifestyle Advice"}
                 </label>
                 <textarea
                   rows={3}
@@ -628,7 +635,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   className="btn btn-secondary"
                   style={{ fontSize: '0.8rem', minHeight: 44 }}
                 >
-                  Cancel
+                  {lang === 'bn' ? 'বাতিল' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
@@ -637,7 +644,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   style={{ fontSize: '0.8rem', minHeight: 44, display: 'flex', alignItems: 'center', gap: 6 }}
                 >
                   {isSubmittingRx && <Loader2 style={{ width: 14, height: 14 }} className="animate-spin" />}
-                  {isSubmittingRx ? 'Registering...' : 'Sign & Issue Prescription'}
+                  {isSubmittingRx 
+                    ? (lang === 'bn' ? 'সংরক্ষণ করা হচ্ছে...' : 'Registering...') 
+                    : (lang === 'bn' ? 'স্বাক্ষর ও প্রেসক্রিপশন প্রদান' : 'Sign & Issue Prescription')}
                 </button>
               </div>
             </form>
@@ -661,7 +670,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--color-border, #e2e8f0)', paddingBottom: '12px', marginBottom: '14px' }}>
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800 }}>Patient Clinical Record</h3>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 800 }}>
+                  {lang === 'bn' ? 'রোগীর ক্লিনিকাল রেকর্ড' : 'Patient Clinical Record'}
+                </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)' }}>
                   ID: {selectedPatientDetail.patientId || selectedPatientDetail.id || 'Niramoy Patient'}
                 </p>
@@ -669,6 +680,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <button 
                 onClick={() => setSelectedPatientDetail(null)}
                 style={{ background: 'none', border: 'none', color: 'var(--color-text-muted, #64748b)', cursor: 'pointer', fontSize: '1.2rem', padding: '4px' }}
+                aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
               >
                 ✕
               </button>
@@ -679,12 +691,18 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <div style={{ background: 'var(--color-bg-muted, #f8fafc)', padding: '14px', borderRadius: '12px', border: '1px solid var(--color-border, #e2e8f0)' }}>
                 <div style={{ fontSize: '1rem', fontWeight: 800 }}>{selectedPatientDetail.name}</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted, #64748b)', marginTop: 2 }}>
-                  {selectedPatientDetail.phone} • {selectedPatientDetail.email || 'No email registered'}
+                  {selectedPatientDetail.phone} • {selectedPatientDetail.email || (lang === 'bn' ? 'ইমেইল নিবন্ধিত নেই' : 'No email registered')}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                  <span className="badge badge-info" style={{ fontSize: '0.7rem' }}>Blood: {selectedPatientDetail.bloodGroup}</span>
-                  <span className="badge badge-secondary" style={{ fontSize: '0.7rem' }}>Gender: {selectedPatientDetail.gender}</span>
-                  <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>Total Visits: {selectedPatientDetail.totalAppointments || 1}</span>
+                  <span className="badge badge-info" style={{ fontSize: '0.7rem' }}>
+                    {lang === 'bn' ? 'রক্তের গ্রুপ: ' : 'Blood: '}{selectedPatientDetail.bloodGroup}
+                  </span>
+                  <span className="badge badge-secondary" style={{ fontSize: '0.7rem' }}>
+                    {lang === 'bn' ? 'লিঙ্গ: ' : 'Gender: '}{translateGender(selectedPatientDetail.gender)}
+                  </span>
+                  <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
+                    {lang === 'bn' ? 'মোট সাক্ষাৎ: ' : 'Total Visits: '}{formatNumber(selectedPatientDetail.totalAppointments || 1)}
+                  </span>
                 </div>
               </div>
 
@@ -692,13 +710,13 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <div style={{ padding: '12px', borderRadius: '10px', background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.25)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', fontWeight: 700, color: '#d97706' }}>
                   <AlertTriangle style={{ width: 15, height: 15 }} />
-                  <span>Documented Clinical Contraindications</span>
+                  <span>{lang === 'bn' ? 'নথিবদ্ধ ক্লিনিকাল সতর্কতা ও কন্ট্রাইন্ডিকেশন' : 'Documented Clinical Contraindications'}</span>
                 </div>
                 <div style={{ fontSize: '0.75rem', marginTop: 4 }}>
-                  <strong>Known Allergies:</strong> {selectedPatientDetail.allergies || 'None documented'}
+                  <strong>{lang === 'bn' ? 'পরিচিত অ্যালার্জি: ' : 'Known Allergies: '}</strong>{selectedPatientDetail.allergies || (lang === 'bn' ? 'নথিবদ্ধ নেই' : 'None documented')}
                 </div>
                 <div style={{ fontSize: '0.75rem', marginTop: 2 }}>
-                  <strong>Existing Chronic Conditions:</strong> {selectedPatientDetail.existingConditions || 'None documented'}
+                  <strong>{lang === 'bn' ? 'বিদ্যমান দীর্ঘস্থায়ী রোগ: ' : 'Existing Chronic Conditions: '}</strong>{selectedPatientDetail.existingConditions || (lang === 'bn' ? 'নথিবদ্ধ নেই' : 'None documented')}
                 </div>
               </div>
 
@@ -714,7 +732,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   className="btn btn-primary"
                   style={{ fontSize: '0.8rem', minHeight: 44, flex: '1 1 180px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
                 >
-                  <Sparkles style={{ width: 15, height: 15 }} /> Generate Clinical Summary Note
+                  <Sparkles style={{ width: 15, height: 15 }} /> {lang === 'bn' ? 'ক্লিনিকাল সারসংক্ষেপ নোট তৈরি করুন' : 'Generate Clinical Summary Note'}
                 </button>
                 <button
                   onClick={() => {
@@ -726,7 +744,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   className="btn btn-secondary"
                   style={{ fontSize: '0.8rem', minHeight: 44, flex: '1 1 140px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
                 >
-                  <MessageSquare style={{ width: 15, height: 15 }} /> Send Message
+                  <MessageSquare style={{ width: 15, height: 15 }} /> {lang === 'bn' ? 'বার্তা পাঠান' : 'Send Message'}
                 </button>
               </div>
             </div>
@@ -750,14 +768,17 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--color-border, #e2e8f0)', paddingBottom: '12px', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-primary, #0d7c6e)' }}>Edit Doctor Credentials</h3>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-primary, #0d7c6e)' }}>
+                  {lang === 'bn' ? 'চিকিৎসকের প্রোফাইল তথ্য সম্পাদনা' : 'Edit Doctor Credentials'}
+                </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)' }}>
-                  Updates will synchronize to Niramoy Healthcare & Supabase database.
+                  {lang === 'bn' ? 'পরিবর্তনসমূহ নিরাময় স্বাস্থ্যসেবা ডাটাবেসে সিঙ্ক হবে।' : 'Updates will synchronize to Niramoy Healthcare database.'}
                 </p>
               </div>
               <button 
                 onClick={() => setProfileEditOpen(false)}
                 style={{ background: 'none', border: 'none', color: 'var(--color-text-muted, #64748b)', cursor: 'pointer', fontSize: '1.2rem', padding: '4px' }}
+                aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
               >
                 ✕
               </button>
@@ -778,7 +799,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
 
             <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Doctor Full Name</label>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                  {lang === 'bn' ? 'চিকিৎসকের পূর্ণ নাম' : 'Doctor Full Name'}
+                </label>
                 <input
                   type="text"
                   required
@@ -790,7 +813,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Specialty</label>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                    {lang === 'bn' ? 'বিশেষত্ব / বিভাগ' : 'Specialty'}
+                  </label>
                   <input
                     type="text"
                     required
@@ -800,7 +825,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>BMDC Registration Number</label>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                    {lang === 'bn' ? 'বিএমডিসি নিবন্ধন নম্বর' : 'BMDC Registration Number'}
+                  </label>
                   <input
                     type="text"
                     value={editBmdc}
@@ -812,7 +839,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Designation / Title</label>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                    {lang === 'bn' ? 'পদবী / পদ' : 'Designation / Title'}
+                  </label>
                   <input
                     type="text"
                     value={editDesignation}
@@ -821,7 +850,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Consultation Fee (BDT)</label>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                    {lang === 'bn' ? 'পরামর্শ ফি (টাকা)' : 'Consultation Fee (BDT)'}
+                  </label>
                   <input
                     type="number"
                     value={editFee}
@@ -832,7 +863,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Hospital / Workplace</label>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                  {lang === 'bn' ? 'হাসপাতাল / কর্মস্থল' : 'Hospital / Workplace'}
+                </label>
                 <input
                   type="text"
                   value={editWorkplace}
@@ -842,7 +875,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Medical Qualifications & Degrees</label>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                  {lang === 'bn' ? 'চিকিৎসা শিক্ষাগত ডিগ্রি ও যোগ্যতা' : 'Medical Qualifications & Degrees'}
+                </label>
                 <input
                   type="text"
                   value={editQualifications}
@@ -852,7 +887,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>Professional Biography</label>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '3px' }}>
+                  {lang === 'bn' ? 'পেশাদার পরিচিতি / বায়ো' : 'Professional Biography'}
+                </label>
                 <textarea
                   rows={3}
                   value={editBio}
@@ -868,7 +905,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   className="btn btn-secondary"
                   style={{ fontSize: '0.8rem', minHeight: 44 }}
                 >
-                  Cancel
+                  {lang === 'bn' ? 'বাতিল' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
@@ -877,7 +914,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   style={{ fontSize: '0.8rem', minHeight: 44, display: 'flex', alignItems: 'center', gap: 6 }}
                 >
                   {isSavingProfile && <Loader2 style={{ width: 14, height: 14 }} className="animate-spin" />}
-                  {isSavingProfile ? 'Saving...' : 'Save & Persist Updates'}
+                  {isSavingProfile 
+                    ? (lang === 'bn' ? 'সংরক্ষণ করা হচ্ছে...' : 'Saving...') 
+                    : (lang === 'bn' ? 'সংরক্ষণ করুন' : 'Save & Persist Updates')}
                 </button>
               </div>
             </form>
@@ -893,25 +932,27 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
       }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
-            <span className="badge badge-primary" style={{ fontSize: '0.72rem' }}>👨‍⚕️ Physician Portal</span>
+            <span className="badge badge-primary" style={{ fontSize: '0.72rem' }}>
+              👨‍⚕️ {lang === 'bn' ? 'চিকিৎসক পোর্টাল' : 'Physician Portal'}
+            </span>
             <span className="badge badge-success" style={{ fontSize: '0.72rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }} /> Live Supabase Synced
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }} /> {lang === 'bn' ? 'লাইভ সিঙ্কড' : 'Live Synced'}
             </span>
           </div>
           <h1 style={{ fontSize: '1.45rem', fontWeight: 900, letterSpacing: '-0.02em', margin: 0 }}>
-            {activeTab === 'dashboard' && `Good Day, ${doctorProfile?.name || user?.name || 'Doctor'}`}
-            {activeTab === 'appointments' && "Patient Appointments & Live Queue"}
-            {activeTab === 'patients' && "Patient Longitudinal Records"}
-            {activeTab === 'messages' && "Patient Consultation Messages"}
-            {activeTab === 'schedule' && "Chamber & Availability Schedule"}
-            {activeTab === 'consultations' && "Teleconsultation Clinic"}
-            {activeTab === 'prescriptions' && "Issued Prescriptions Vault"}
-            {activeTab === 'profile' && "Doctor Credentials & Profile"}
-            {activeTab === 'settings' && "Practice Portal Settings"}
-            {activeTab === 'tools' && "Clinical Decision Support"}
+            {activeTab === 'dashboard' && (lang === 'bn' ? `শুভ দিন, ${doctorProfile?.name || user?.name || 'ডাক্তার'}` : `Good Day, ${doctorProfile?.name || user?.name || 'Doctor'}`)}
+            {activeTab === 'appointments' && (lang === 'bn' ? "রোগীর অ্যাপয়েন্টমেন্ট ও লাইভ সিরিয়াল" : "Patient Appointments & Live Queue")}
+            {activeTab === 'patients' && (lang === 'bn' ? "রোগী তালিকা ও স্বাস্থ্য রেকর্ড" : "Patient Longitudinal Records")}
+            {activeTab === 'messages' && (lang === 'bn' ? "পরামর্শ সংক্রান্ত বার্তা ও যোগাযোগ" : "Patient Consultation Messages")}
+            {activeTab === 'schedule' && (lang === 'bn' ? "চেম্বার ও সময়সূচি ব্যবস্থাপনা" : "Chamber & Availability Schedule")}
+            {activeTab === 'consultations' && (lang === 'bn' ? "টেলিকনসালটেশন ক্লিনিক" : "Teleconsultation Clinic")}
+            {activeTab === 'prescriptions' && (lang === 'bn' ? "প্রদত্ত প্রেসক্রিপশন ভল্ট" : "Issued Prescriptions Vault")}
+            {activeTab === 'profile' && (lang === 'bn' ? "চিকিৎসক প্রোফাইল ও তথ্যাবলী" : "Doctor Credentials & Profile")}
+            {activeTab === 'settings' && (lang === 'bn' ? "প্র্যাকটিস পোর্টাল সেটিংস" : "Practice Portal Settings")}
+            {activeTab === 'tools' && (lang === 'bn' ? "ক্লিনিক্যাল ডিসিশন সাপোর্ট এআই" : "Clinical Decision Support")}
           </h1>
           <p style={{ color: 'var(--color-text-muted, #64748b)', fontSize: '0.8rem', margin: '3px 0 0 0' }}>
-            {doctorProfile?.specialty || 'General Practice'} • {doctorProfile?.workplace || 'Rajshahi, Bangladesh'}
+            {translateSpecialty(doctorProfile?.specialty || 'General Practice')} • {doctorProfile?.workplace || (lang === 'bn' ? 'রাজশাহী, বাংলাদেশ' : 'Rajshahi, Bangladesh')}
           </p>
         </div>
 
@@ -923,7 +964,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', minHeight: 40 }}
           >
             <RefreshCw style={{ width: 13, height: 13 }} className={syncing ? "animate-spin" : ""} />
-            <span>{syncing ? 'Syncing...' : 'Sync Live'}</span>
+            <span>{syncing ? (lang === 'bn' ? 'সিঙ্ক হচ্ছে...' : 'Syncing...') : (lang === 'bn' ? 'লাইভ সিঙ্ক' : 'Sync Live')}</span>
           </button>
         </div>
       </div>
@@ -934,14 +975,14 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
         marginBottom: 16, scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch'
       }}>
         {[
-          { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
-          { id: 'appointments', label: `Appointments (${appointments.length})`, icon: CalendarDays },
-          { id: 'patients', label: `Patients (${patients.length || appointments.length})`, icon: Users },
-          { id: 'messages', label: 'Chat', icon: MessageSquare },
-          { id: 'schedule', label: 'Schedule', icon: Clock },
-          { id: 'prescriptions', label: `Prescriptions (${prescriptions.length})`, icon: ClipboardList },
-          { id: 'profile', label: 'My Profile', icon: UserCheck },
-          { id: 'tools', label: 'AI Copilot', icon: Sparkles }
+          { id: 'dashboard', label: lang === 'bn' ? 'ওভারভিউ' : 'Overview', icon: LayoutDashboard },
+          { id: 'appointments', label: lang === 'bn' ? `অ্যাপয়েন্টমেন্ট (${formatNumber(appointments.length)})` : `Appointments (${appointments.length})`, icon: CalendarDays },
+          { id: 'patients', label: lang === 'bn' ? `রোগী তালিকা (${formatNumber(patients.length || appointments.length)})` : `Patients (${patients.length || appointments.length})`, icon: Users },
+          { id: 'messages', label: lang === 'bn' ? 'চ্যাট' : 'Chat', icon: MessageSquare },
+          { id: 'schedule', label: lang === 'bn' ? 'সময়সূচি' : 'Schedule', icon: Clock },
+          { id: 'prescriptions', label: lang === 'bn' ? `প্রেসক্রিপশন (${formatNumber(prescriptions.length)})` : `Prescriptions (${prescriptions.length})`, icon: ClipboardList },
+          { id: 'profile', label: lang === 'bn' ? 'আমার প্রোফাইল' : 'My Profile', icon: UserCheck },
+          { id: 'tools', label: lang === 'bn' ? 'এআই কোপাইলট' : 'AI Copilot', icon: Sparkles }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -973,7 +1014,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
       {activeTab === 'dashboard' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           
-          {/* Today's Overview Cards (1-col on mobile, 2 on tablet, 4 on desktop) */}
+          {/* Today's Overview Cards */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
@@ -987,14 +1028,18 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>Today's Appointments</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>
+                  {lang === 'bn' ? 'আজকের অ্যাপয়েন্টমেন্ট' : "Today's Appointments"}
+                </span>
                 <Clock style={{ width: 16, height: 16, color: 'var(--color-primary, #0d7c6e)' }} />
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, marginTop: 4, color: 'var(--color-primary, #0d7c6e)' }}>
-                {todayAppointments.length}
+                {formatNumber(todayAppointments.length)}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted, #64748b)', marginTop: 2 }}>
-                {todayAppointments.length === 0 ? "0 in queue today" : `${todayAppointments.length} patient slots booked today`}
+                {todayAppointments.length === 0 
+                  ? (lang === 'bn' ? 'আজ কোনো কিউ নেই' : '0 in queue today') 
+                  : (lang === 'bn' ? `আজ ${formatNumber(todayAppointments.length)} জন রোগীর স্লট বুকড` : `${todayAppointments.length} patient slots booked today`)}
               </div>
             </div>
 
@@ -1006,14 +1051,18 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>Pending Requests</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>
+                  {lang === 'bn' ? 'পেন্ডিং অনুরোধ' : 'Pending Requests'}
+                </span>
                 <CalendarDays style={{ width: 16, height: 16, color: '#3b82f6' }} />
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, marginTop: 4, color: '#3b82f6' }}>
-                {pendingRequests.length}
+                {formatNumber(pendingRequests.length)}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted, #64748b)', marginTop: 2 }}>
-                {pendingRequests.length === 0 ? "All requests processed" : "Awaiting physician action"}
+                {pendingRequests.length === 0 
+                  ? (lang === 'bn' ? 'সব অনুরোধ প্রক্রিয়াকৃত' : 'All requests processed') 
+                  : (lang === 'bn' ? 'চিকিৎসকের পদক্ষেপের অপেক্ষায়' : 'Awaiting physician action')}
               </div>
             </div>
 
@@ -1025,14 +1074,16 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>Teleconsultations</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>
+                  {lang === 'bn' ? 'টেলিকনসালটেশন' : 'Teleconsultations'}
+                </span>
                 <Video style={{ width: 16, height: 16, color: '#8b5cf6' }} />
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, marginTop: 4, color: '#8b5cf6' }}>
-                {telemedicineAppts.length}
+                {formatNumber(telemedicineAppts.length)}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted, #64748b)', marginTop: 2 }}>
-                Video consultation sessions
+                {lang === 'bn' ? 'অনলাইন ভিডিও পরামর্শ সেশন' : 'Video consultation sessions'}
               </div>
             </div>
 
@@ -1044,14 +1095,16 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>Prescriptions Issued</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted, #64748b)' }}>
+                  {lang === 'bn' ? 'প্রদত্ত প্রেসক্রিপশন' : 'Prescriptions Issued'}
+                </span>
                 <ClipboardList style={{ width: 16, height: 16, color: '#10b981' }} />
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, marginTop: 4, color: '#10b981' }}>
-                {prescriptions.length}
+                {formatNumber(prescriptions.length)}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted, #64748b)', marginTop: 2 }}>
-                Recorded in database vault
+                {lang === 'bn' ? 'ডাটাবেসে সংরক্ষিত প্রেসক্রিপশন' : 'Prescriptions logged in vault'}
               </div>
             </div>
           </div>
@@ -1067,24 +1120,24 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span className="live-pulse bg-emerald-500/20 text-emerald-600 text-xs px-2.5 py-0.5 rounded-full font-bold">
-                    <span className="live-pulse-dot"></span> Next Scheduled Patient
+                    <span className="live-pulse-dot"></span> {lang === 'bn' ? 'পরবর্তী নির্ধারিত রোগী' : 'Next Scheduled Patient'}
                   </span>
                 </div>
                 <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)', fontFamily: 'var(--font-mono)' }}>
-                  Serial: {nextPatient.serialNumber || nextPatient.appointmentId || '01'}
+                  {lang === 'bn' ? 'সিরিয়াল: ' : 'Serial: '}{formatNumber(nextPatient.serialNumber || nextPatient.appointmentId || '01')}
                 </span>
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                 <div>
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0 }}>
-                    {nextPatient.patientName || nextPatient.patientId?.name || 'Registered Patient'}
+                    {nextPatient.patientName || nextPatient.patientId?.name || (lang === 'bn' ? 'নিবন্ধিত রোগী' : 'Registered Patient')}
                   </h3>
                   <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted, #64748b)', margin: '2px 0 0 0' }}>
-                    {nextPatient.appointmentTime || nextPatient.time_slot || '10:30 AM'} • {nextPatient.appointmentType?.toLowerCase().includes('online') ? '📹 Telemedicine Video' : '🏥 In-Person Chamber'}
+                    {nextPatient.appointmentTime || nextPatient.time_slot || '10:30 AM'} • {nextPatient.appointmentType?.toLowerCase().includes('online') ? (lang === 'bn' ? '📹 টেলিমেডিসিন ভিডিও' : '📹 Telemedicine Video') : (lang === 'bn' ? '🏥 চেম্বারে সরাসরি সাক্ষাৎ' : '🏥 In-Person Chamber')}
                   </p>
                   <p style={{ fontSize: '0.75rem', color: 'var(--color-text, #1e293b)', margin: '4px 0 0 0', fontWeight: 500 }}>
-                    Reason: <em>{nextPatient.consultationReason || nextPatient.symptoms || 'Regular health consultation'}</em>
+                    {lang === 'bn' ? 'কারণ / লক্ষণ: ' : 'Reason: '}<em>{nextPatient.consultationReason || nextPatient.symptoms || (lang === 'bn' ? 'নিয়মিত স্বাস্থ্য পরামর্শ' : 'Regular health consultation')}</em>
                   </p>
                 </div>
 
@@ -1095,7 +1148,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       className="btn btn-primary"
                       style={{ fontSize: '0.8rem', minHeight: 44, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 6 }}
                     >
-                      <Video style={{ width: 15, height: 15 }} /> Start Video Call
+                      <Video style={{ width: 15, height: 15 }} /> {lang === 'bn' ? 'ভিডিও কল শুরু করুন' : 'Start Video Call'}
                     </button>
                   )}
                   <button
@@ -1103,7 +1156,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     className="btn btn-secondary"
                     style={{ fontSize: '0.8rem', minHeight: 44, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 6 }}
                   >
-                    <FileText style={{ width: 15, height: 15 }} /> Issue Rx Pad
+                    <FileText style={{ width: 15, height: 15 }} /> {lang === 'bn' ? 'প্রেসক্রিপশন প্রদান' : 'Issue Rx Pad'}
                   </button>
                 </div>
               </div>
@@ -1114,44 +1167,50 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               borderRadius: '16px', padding: '24px', textAlign: 'center'
             }}>
               <CheckCircle2 style={{ width: 32, height: 32, color: 'var(--color-primary, #0d7c6e)', margin: '0 auto 8px' }} />
-              <h4 style={{ fontSize: '1rem', fontWeight: 800 }}>Queue is all clear right now</h4>
+              <h4 style={{ fontSize: '1rem', fontWeight: 800 }}>
+                {lang === 'bn' ? 'বর্তমানে কোনো রোগী অপেক্ষমাণ নেই' : 'Queue is all clear right now'}
+              </h4>
               <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted, #64748b)', margin: '4px 0 0 0' }}>
-                As patients book upcoming chamber slots or online consultations, they will appear immediately.
+                {lang === 'bn' 
+                  ? 'রোগীরা চেম্বার স্লট বা অনলাইন পরামর্শ বুক করলে তাৎক্ষণিকভাবে এখানে দৃশ্যমান হবে।' 
+                  : 'As patients book upcoming chamber slots or online consultations, they will appear immediately.'}
               </p>
             </div>
           )}
 
           {/* Quick Doctor Actions Pill Bar */}
           <div>
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8, color: 'var(--color-text-muted, #64748b)' }}>Quick Doctor Actions</h4>
+            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8, color: 'var(--color-text-muted, #64748b)' }}>
+              {lang === 'bn' ? 'দ্রুত অ্যাকশন' : 'Quick Doctor Actions'}
+            </h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8 }}>
               <button
                 onClick={() => { setActiveTab('schedule'); navigate('/doctor-portal/schedule'); }}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.78rem', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
               >
-                <Clock style={{ width: 14, height: 14 }} /> Manage Schedule
+                <Clock style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'সময়সূচি পরিচালনা' : 'Manage Schedule'}
               </button>
               <button
                 onClick={() => { setActiveTab('patients'); navigate('/doctor-portal/patients'); }}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.78rem', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
               >
-                <Users style={{ width: 14, height: 14 }} /> Patient Records
+                <Users style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'রোগীর রেকর্ড' : 'Patient Records'}
               </button>
               <button
                 onClick={() => { setActiveTab('messages'); navigate('/doctor-portal/messages'); }}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.78rem', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
               >
-                <MessageSquare style={{ width: 14, height: 14 }} /> Open Messages
+                <MessageSquare style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'বার্তা খুলুন' : 'Open Messages'}
               </button>
               <button
                 onClick={() => setProfileEditOpen(true)}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.78rem', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
               >
-                <Edit3 style={{ width: 14, height: 14 }} /> Edit Profile
+                <Edit3 style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'প্রোফাইল সম্পাদনা' : 'Edit Profile'}
               </button>
             </div>
           </div>
@@ -1162,7 +1221,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             borderRadius: '16px', padding: '18px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 800 }}>Today's Chamber Timeline</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 800 }}>
+                {lang === 'bn' ? 'আজকের চেম্বার সময়রেখা' : "Today's Chamber Timeline"}
+              </h3>
               <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
                 {doctorProfile?.chambers?.[0]?.name || 'Rajshahi Central Chamber'}
               </span>
@@ -1214,11 +1275,11 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
             <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 4, width: '100%', maxWidth: '600px' }}>
               {[
-                { id: 'all', label: `All (${appointments.length})` },
-                { id: 'today', label: `Today's Queue (${todayAppointments.length})` },
-                { id: 'telemedicine', label: `Telemedicine (${telemedicineAppts.length})` },
-                { id: 'chamber', label: 'Chamber' },
-                { id: 'completed', label: `Completed (${completedAppointments.length})` }
+                { id: 'all', label: lang === 'bn' ? `সব (${formatNumber(appointments.length)})` : `All (${appointments.length})` },
+                { id: 'today', label: lang === 'bn' ? `আজকের কিউ (${formatNumber(todayAppointments.length)})` : `Today's Queue (${todayAppointments.length})` },
+                { id: 'telemedicine', label: lang === 'bn' ? `টেলিকনসালটেশন (${formatNumber(telemedicineAppts.length)})` : `Telemedicine (${telemedicineAppts.length})` },
+                { id: 'chamber', label: lang === 'bn' ? 'চেম্বার' : 'Chamber' },
+                { id: 'completed', label: lang === 'bn' ? `সম্পন্ন (${formatNumber(completedAppointments.length)})` : `Completed (${completedAppointments.length})` }
               ].map(f => (
                 <button
                   key={f.id}
@@ -1241,7 +1302,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <Search style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', width: 14, height: 14, color: 'var(--color-text-muted, #64748b)' }} />
               <input
                 type="text"
-                placeholder="Search patient, phone, serial..."
+                placeholder={lang === 'bn' ? 'রোগী, ফোন নম্বর, সিরিয়াল দিয়ে খুঁজুন...' : 'Search patient, phone, serial...'}
                 value={apptSearch}
                 onChange={(e) => setApptSearch(e.target.value)}
                 style={{
@@ -1259,23 +1320,27 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               borderRadius: '16px', padding: '36px 20px', textAlign: 'center'
             }}>
               <CalendarDays style={{ width: 36, height: 36, color: 'var(--color-text-muted, #64748b)', margin: '0 auto 10px' }} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 800 }}>No appointments match filter</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 800 }}>
+                {lang === 'bn' ? 'ফিল্টারের সাথে কোনো অ্যাপয়েন্টমেন্ট মেলেনি' : 'No appointments match filter'}
+              </h3>
               <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted, #64748b)', maxWidth: '400px', margin: '4px auto 14px' }}>
-                There are no patient bookings matching your active criteria. Switch to "All" or check live database sync.
+                {lang === 'bn' 
+                  ? 'আপনার নির্বাচিত শর্তে কোনো বুকিং পাওয়া যায়নি। "সব" ফিল্টারে পরিবর্তন করুন বা লাইভ ডাটাবেস চেক করুন।' 
+                  : 'There are no patient bookings matching your active criteria. Switch to "All" or check live database sync.'}
               </p>
               <button onClick={() => { setApptFilter('all'); setApptSearch(''); }} className="btn btn-secondary" style={{ fontSize: '0.75rem', minHeight: 40 }}>
-                Reset Filters
+                {lang === 'bn' ? 'ফিল্টার রিসেট করুন' : 'Reset Filters'}
               </button>
             </div>
           ) : (
             /* Mobile-First Stacked Appointment Cards */
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 12 }}>
               {filteredAppointments.map((appt) => {
-                const patientName = appt.patientName || appt.patientId?.name || 'Registered Patient';
+                const patientName = appt.patientName || appt.patientId?.name || (lang === 'bn' ? 'নিবন্ধিত রোগী' : 'Registered Patient');
                 const phone = appt.patientPhone || appt.patientId?.phone || 'N/A';
-                const serial = appt.serialNumber || appt.appointmentId || 'Walk-in';
+                const serial = appt.serialNumber || appt.appointmentId || (lang === 'bn' ? 'ওয়াক-ইন' : 'Walk-in');
                 const isOnline = appt.appointmentType?.toLowerCase().includes('online') || appt.consultation_type?.toLowerCase().includes('online');
-                const dateFormatted = appt.appointmentDate ? new Date(appt.appointmentDate).toLocaleDateString('en-GB') : 'Scheduled';
+                const dateFormatted = appt.appointmentDate ? formatDate(appt.appointmentDate) : (lang === 'bn' ? 'নির্ধারিত' : 'Scheduled');
                 const isApptCompleted = appt.status === 'COMPLETED' || appt.status === 'completed';
 
                 return (
@@ -1296,7 +1361,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                           {patientName}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)', marginTop: 1 }}>
-                          {phone} • {appt.patientId?.gender || appt.gender || 'Patient'}
+                          {phone} • {translateGender(appt.patientId?.gender || appt.gender)}
                         </div>
                       </div>
 
@@ -1306,7 +1371,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                         appt.status === 'CANCELLED' || appt.status === 'cancelled' ? 'badge-danger' : 'badge-info'
                       }`} style={{ fontSize: '0.68rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                         {isApptCompleted && <CheckCircle2 style={{ width: 11, height: 11 }} />}
-                        {appt.status || 'CONFIRMED'}
+                        {translateStatus(appt.status || 'CONFIRMED')}
                       </span>
                     </div>
 
@@ -1317,21 +1382,21 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       display: 'flex', flexDirection: 'column', gap: 4
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                        <span style={{ color: 'var(--color-text-muted, #64748b)' }}>Schedule:</span>
+                        <span style={{ color: 'var(--color-text-muted, #64748b)' }}>{lang === 'bn' ? 'সময়সূচি:' : 'Schedule:'}</span>
                         <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: 'var(--color-primary, #0d7c6e)' }}>
                           {dateFormatted} • {appt.time_slot || appt.startTime || '10:30 AM'}
                         </span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                        <span style={{ color: 'var(--color-text-muted, #64748b)' }}>Channel:</span>
+                        <span style={{ color: 'var(--color-text-muted, #64748b)' }}>{lang === 'bn' ? 'মাধ্যম:' : 'Channel:'}</span>
                         <span style={{ fontWeight: 700, color: isOnline ? '#8b5cf6' : '#0d7c6e' }}>
-                          {isOnline ? '📹 Telemedicine Video' : '🏥 In-Person Chamber'}
+                          {isOnline ? (lang === 'bn' ? '📹 টেলিমেডিসিন ভিডিও' : '📹 Telemedicine Video') : (lang === 'bn' ? '🏥 চেম্বারে সরাসরি সাক্ষাৎ' : '🏥 In-Person Chamber')}
                         </span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem' }}>
-                        <span style={{ color: 'var(--color-text-muted, #64748b)' }}>Serial / Fee:</span>
+                        <span style={{ color: 'var(--color-text-muted, #64748b)' }}>{lang === 'bn' ? 'সিরিয়াল / ফি:' : 'Serial / Fee:'}</span>
                         <span style={{ fontWeight: 600 }}>
-                          #{serial} • {appt.consultationFee || 800} BDT ({appt.paymentStatus || 'UNPAID'})
+                          #{formatNumber(serial)} • {formatCurrency(appt.consultationFee || 800)} ({translateStatus(appt.paymentStatus || 'UNPAID')})
                         </span>
                       </div>
                       {appt.consultationReason && (
@@ -1349,7 +1414,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                           className="btn btn-primary"
                           style={{ fontSize: '0.75rem', flex: '1 1 120px', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}
                         >
-                          <Video style={{ width: 14, height: 14 }} /> Join Call
+                          <Video style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'ভিডিও কল' : 'Join Call'}
                         </button>
                       )}
 
@@ -1358,14 +1423,14 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                         className="btn btn-secondary"
                         style={{ fontSize: '0.75rem', flex: '1 1 110px', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}
                       >
-                        <FileText style={{ width: 14, height: 14 }} /> Prescribe
+                        <FileText style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'প্রেসক্রিপশন দিন' : 'Prescribe'}
                       </button>
 
                       {!isApptCompleted && (
                         <button
                           onClick={() => handleUpdateStatus(appt._id, 'COMPLETED')}
                           className="btn btn-secondary"
-                          title="Mark Completed"
+                          title={lang === 'bn' ? 'সম্পন্ন চিহ্নিত করুন' : 'Mark Completed'}
                           style={{ fontSize: '0.75rem', minHeight: 44, padding: '0 12px', color: '#10b981' }}
                         >
                           <CheckCircle2 style={{ width: 15, height: 15 }} />
@@ -1375,7 +1440,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       <button
                         onClick={() => setSelectedPatientDetail(appt)}
                         className="btn btn-secondary"
-                        title="View Patient Record"
+                        title={lang === 'bn' ? 'রোগীর রেকর্ড দেখুন' : 'View Patient Record'}
                         style={{ fontSize: '0.75rem', minHeight: 44, padding: '0 12px' }}
                       >
                         <Eye style={{ width: 15, height: 15 }} />
@@ -1395,16 +1460,20 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           {/* Search Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>Registered Patient Directory</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>
+                {lang === 'bn' ? 'নিবন্ধিত রোগী ডিরেক্টরি' : 'Registered Patient Directory'}
+              </h3>
               <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', margin: 0 }}>
-                {filteredPatients.length} active patient profiles in your practice archive
+                {lang === 'bn' 
+                  ? `আপনার প্র্যাকটিসে ${formatNumber(filteredPatients.length)} টি সক্রিয় রোগীর প্রোফাইল` 
+                  : `${filteredPatients.length} active patient profiles in your practice archive`}
               </p>
             </div>
             <div style={{ position: 'relative', width: '100%', maxWidth: '320px' }}>
               <Search style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', width: 14, height: 14, color: 'var(--color-text-muted, #64748b)' }} />
               <input
                 type="text"
-                placeholder="Search by patient name, phone..."
+                placeholder={lang === 'bn' ? 'রোগীর নাম, ফোন নম্বর দিয়ে খুঁজুন...' : 'Search by patient name, phone...'}
                 value={patientSearch}
                 onChange={(e) => setPatientSearch(e.target.value)}
                 style={{
@@ -1432,12 +1501,12 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     <div>
                       <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{p.name}</div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)' }}>
-                        {p.phone} • {p.gender}
+                        {p.phone} • {translateGender(p.gender)}
                       </div>
                     </div>
                     {p.bloodGroup && (
                       <span className="badge badge-info" style={{ fontSize: '0.68rem' }}>
-                        Blood: {p.bloodGroup}
+                        {lang === 'bn' ? 'রক্তের গ্রুপ: ' : 'Blood: '}{p.bloodGroup}
                       </span>
                     )}
                   </div>
@@ -1447,11 +1516,17 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     background: 'var(--color-bg-muted, #f8fafc)', fontSize: '0.74rem',
                     display: 'flex', flexDirection: 'column', gap: 3
                   }}>
-                    <div><strong>Last Visit:</strong> {p.lastAppointmentDate ? new Date(p.lastAppointmentDate).toLocaleDateString() : 'Recent'}</div>
-                    <div><strong>Total Consultations:</strong> {p.totalAppointments || 1}</div>
+                    <div>
+                      <strong>{lang === 'bn' ? 'শেষ সাক্ষাৎকার: ' : 'Last Visit: '}</strong>
+                      {p.lastAppointmentDate ? formatDate(p.lastAppointmentDate) : (lang === 'bn' ? 'সাম্প্রতিক' : 'Recent')}
+                    </div>
+                    <div>
+                      <strong>{lang === 'bn' ? 'মোট পরামর্শ: ' : 'Total Consultations: '}</strong>
+                      {formatNumber(p.totalAppointments || 1)}
+                    </div>
                     {p.allergies && p.allergies !== 'None' && (
                       <div style={{ color: '#d97706', display: 'flex', alignItems: 'center', gap: 4 }}>
-                        <AlertTriangle style={{ width: 12, height: 12 }} /> Allergy: {p.allergies}
+                        <AlertTriangle style={{ width: 12, height: 12 }} /> {lang === 'bn' ? 'অ্যালার্জি: ' : 'Allergy: '}{p.allergies}
                       </div>
                     )}
                   </div>
@@ -1463,7 +1538,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     className="btn btn-secondary"
                     style={{ flex: 1, fontSize: '0.75rem', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}
                   >
-                    <Eye style={{ width: 14, height: 14 }} /> View Details
+                    <Eye style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'বিস্তারিত দেখুন' : 'View Details'}
                   </button>
                   <button
                     onClick={() => {
@@ -1474,7 +1549,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     className="btn btn-primary"
                     style={{ flex: 1, fontSize: '0.75rem', minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}
                   >
-                    <MessageSquare style={{ width: 14, height: 14 }} /> Message
+                    <MessageSquare style={{ width: 14, height: 14 }} /> {lang === 'bn' ? 'বার্তা পাঠান' : 'Message'}
                   </button>
                 </div>
               </div>
@@ -1494,13 +1569,15 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)',
             borderRadius: '14px', padding: '14px', display: 'flex', flexDirection: 'column', gap: 10
           }}>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 800 }}>Recent Patient Inquiries</h3>
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 800 }}>
+              {lang === 'bn' ? 'রোগীদের সাম্প্রতিক বার্তা ও প্রশ্ন' : 'Recent Patient Inquiries'}
+            </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {[
-                { name: 'Rahim Ahmed', time: '10:15 AM', preview: 'Dr. Rahman, I am having mild cough...', unread: 2 },
-                { name: 'Nasima Begum', time: 'Yesterday', preview: 'Can I take the prescribed tablet after dinner?', unread: 0 },
-                { name: 'Kamal Hossain', time: 'Oct 01', preview: 'Blood pressure reading: 125/82 mmHg today.', unread: 0 },
-                { name: 'Farzana Parvin', time: 'Sep 29', preview: 'Diagnostic test reports attached for review.', unread: 0 }
+                { name: 'Rahim Ahmed', time: '10:15 AM', preview: lang === 'bn' ? 'ডা. রহমান, আমার সামান্য কাশি হচ্ছে...' : 'Dr. Rahman, I am having mild cough...', unread: 2 },
+                { name: 'Nasima Begum', time: lang === 'bn' ? 'গতকাল' : 'Yesterday', preview: lang === 'bn' ? 'প্রেসক্রাইবকৃত ওষুধটি কি রাতের খাবারের পর খাব?' : 'Can I take the prescribed tablet after dinner?', unread: 0 },
+                { name: 'Kamal Hossain', time: 'Oct 01', preview: lang === 'bn' ? 'আজকের রক্তচাপ পরিমাপ: ১২৫/৮২ মিমি পারদ।' : 'Blood pressure reading: 125/82 mmHg today.', unread: 0 },
+                { name: 'Farzana Parvin', time: 'Sep 29', preview: lang === 'bn' ? 'ডায়াগনস্টিক টেস্ট রিপোর্ট মূল্যায়নের জন্য সংযুক্ত।' : 'Diagnostic test reports attached for review.', unread: 0 }
               ].map((c, idx) => (
                 <div
                   key={idx}
@@ -1525,7 +1602,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                         background: 'var(--color-primary, #0d7c6e)', color: '#fff', fontSize: '0.62rem',
                         fontWeight: 800, padding: '2px 6px', borderRadius: '10px', display: 'inline-block', marginTop: 2
                       }}>
-                        {c.unread}
+                        {formatNumber(c.unread)}
                       </span>
                     )}
                   </div>
@@ -1549,13 +1626,15 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   {activeChatPatient?.name || 'Rahim Ahmed'}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }} /> Online Consultation Chat
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981' }} /> 
+                  {lang === 'bn' ? 'অনলাইন কনসালটেশন চ্যাট' : 'Online Consultation Chat'}
                 </div>
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
                 <button
-                  onClick={() => alert('Initiating voice teleconsultation...')}
+                  onClick={() => alert(lang === 'bn' ? 'টেলিকনসালটেশন ভয়েস কল শুরু করা হচ্ছে...' : 'Initiating voice teleconsultation...')}
                   className="btn btn-secondary"
+                  title={lang === 'bn' ? 'ভয়েস কল' : 'Voice Call'}
                   style={{ minHeight: 38, padding: '0 10px', fontSize: '0.72rem' }}
                 >
                   <Phone style={{ width: 14, height: 14 }} />
@@ -1597,11 +1676,15 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
 
             {/* Quick Template Chips */}
             <div style={{ padding: '6px 12px', display: 'flex', gap: 6, overflowX: 'auto', borderTop: '1px solid var(--color-border, #f1f5f9)', background: 'var(--color-surface, #ffffff)' }}>
-              {[
+              {(lang === 'bn' ? [
+                "পর্যাপ্ত বিশ্রাম নিন ও কুসুম গরম তরল খাবার গ্রহণ করুন।",
+                "রিপোর্ট যাচাই করা হয়েছে। জটিল কোনো ঝুঁকি নেই।",
+                "নির্দেশনা অনুযায়ী নিয়মিত ওষুধ সেবন চালিয়ে যান।"
+              ] : [
                 "Take warm fluids and rest adequately.",
                 "Reports verified. No acute escalation noted.",
                 "Please follow the medicine dosage as prescribed."
-              ].map((tpl, i) => (
+              ]).map((tpl, i) => (
                 <button
                   key={i}
                   type="button"
@@ -1624,7 +1707,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             }}>
               <input
                 type="text"
-                placeholder="Type clinical advice..."
+                placeholder={lang === 'bn' ? 'পরামর্শ বা উত্তর লিখুন...' : 'Type clinical advice...'}
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 style={{
@@ -1637,7 +1720,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                 type="submit"
                 className="btn btn-primary"
                 style={{ minHeight: 44, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 4 }}
-                aria-label="Send message"
+                aria-label={lang === 'bn' ? 'বার্তা পাঠান' : 'Send message'}
               >
                 <Send style={{ width: 15, height: 15 }} />
               </button>
@@ -1653,9 +1736,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <div style={{ display: 'flex', gap: 6 }}>
               {[
-                { id: 'today', label: 'Today (Live)' },
-                { id: 'tomorrow', label: 'Tomorrow' },
-                { id: 'week', label: 'This Week' }
+                { id: 'today', label: lang === 'bn' ? 'আজ (লাইভ)' : 'Today (Live)' },
+                { id: 'tomorrow', label: lang === 'bn' ? 'আগামীকাল' : 'Tomorrow' },
+                { id: 'week', label: lang === 'bn' ? 'এই সপ্তাহ' : 'This Week' }
               ].map(d => (
                 <button
                   key={d.id}
@@ -1674,7 +1757,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             </div>
 
             <span className="badge badge-success" style={{ fontSize: '0.72rem' }}>
-              Database Slot Engine Active
+              {lang === 'bn' ? 'ডাটাবেস স্লট ইঞ্জিন সক্রিয়' : 'Database Slot Engine Active'}
             </span>
           </div>
 
@@ -1687,22 +1770,22 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Building2 style={{ width: 16, height: 16, color: 'var(--color-primary, #0d7c6e)' }} />
                 <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>
-                  {doctorProfile?.chambers?.[activeChamberIdx]?.name || 'Rajshahi Central Chamber'}
+                  {doctorProfile?.chambers?.[activeChamberIdx]?.name || (lang === 'bn' ? 'রাজশাহী সেন্ট্রাল চেম্বার' : 'Rajshahi Central Chamber')}
                 </h3>
               </div>
               <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', margin: '3px 0 0 0' }}>
-                Address: {doctorProfile?.chambers?.[activeChamberIdx]?.address || 'Laxmipur, Rajshahi'} • 
-                Hours: {doctorProfile?.chambers?.[activeChamberIdx]?.visiting_hours || '05:00 PM - 09:00 PM'}
+                {lang === 'bn' ? 'ঠিকানা: ' : 'Address: '}{doctorProfile?.chambers?.[activeChamberIdx]?.address || (lang === 'bn' ? 'লক্ষ্মীপুর, রাজশাহী' : 'Laxmipur, Rajshahi')} • 
+                {lang === 'bn' ? ' সময়: ' : ' Hours: '}{doctorProfile?.chambers?.[activeChamberIdx]?.visiting_hours || '05:00 PM - 09:00 PM'}
               </p>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button
-                onClick={() => alert('Chamber slot capacity is currently synchronized.')}
+                onClick={() => alert(lang === 'bn' ? 'চেম্বার স্লট ক্যাপাসিটি বর্তমানে সিঙ্ক রয়েছে।' : 'Chamber slot capacity is currently synchronized.')}
                 className="btn btn-secondary"
                 style={{ fontSize: '0.75rem', minHeight: 40 }}
               >
-                Chamber Settings
+                {lang === 'bn' ? 'চেম্বার সেটিংস' : 'Chamber Settings'}
               </button>
             </div>
           </div>
@@ -1710,23 +1793,23 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           {/* Real Slot Availability Grid */}
           <div>
             <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8, color: 'var(--color-text-muted, #64748b)' }}>
-              Slot Status & Direct Overrides (Tap to toggle Availability)
+              {lang === 'bn' ? 'স্লটের অবস্থা ও সরাসরি নিয়ন্ত্রণ (ক্লিক করে প্রাপ্যতা পরিবর্তন করুন)' : 'Slot Status & Direct Overrides (Tap to toggle Availability)'}
             </h4>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
               {[
-                { time: '05:00 PM', status: 'BOOKED', patient: 'Rahim Ahmed (#01)', available: false },
-                { time: '05:20 PM', status: 'BOOKED', patient: 'Nasima Begum (#02)', available: false },
-                { time: '05:40 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
-                { time: '06:00 PM', status: 'BOOKED', patient: 'Kamal Hossain (#03)', available: false },
-                { time: '06:20 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
-                { time: '06:40 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
-                { time: '07:00 PM', status: 'HELD', patient: 'Checkout Pending', available: false },
-                { time: '07:20 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
-                { time: '07:40 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
-                { time: '08:00 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
-                { time: '08:20 PM', status: 'BLOCKED', patient: 'Blocked by Doctor', available: false },
-                { time: '08:40 PM', status: 'AVAILABLE', patient: 'Available for Patient', available: true },
+                { time: '05:00 PM', status: 'BOOKED', patient: lang === 'bn' ? 'রহিম আহমেদ (#০১)' : 'Rahim Ahmed (#01)', available: false },
+                { time: '05:20 PM', status: 'BOOKED', patient: lang === 'bn' ? 'নাসিমা বেগম (#০২)' : 'Nasima Begum (#02)', available: false },
+                { time: '05:40 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
+                { time: '06:00 PM', status: 'BOOKED', patient: lang === 'bn' ? 'কামাল হোসেন (#০৩)' : 'Kamal Hossain (#03)', available: false },
+                { time: '06:20 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
+                { time: '06:40 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
+                { time: '07:00 PM', status: 'HELD', patient: lang === 'bn' ? 'পেমেন্ট চেকআউট বাকি' : 'Checkout Pending', available: false },
+                { time: '07:20 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
+                { time: '07:40 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
+                { time: '08:00 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
+                { time: '08:20 PM', status: 'BLOCKED', patient: lang === 'bn' ? 'চিকিৎসক কর্তৃক বন্ধ' : 'Blocked by Doctor', available: false },
+                { time: '08:40 PM', status: 'AVAILABLE', patient: lang === 'bn' ? 'রোগীর বুকিংয়ের জন্য উন্মুক্ত' : 'Available for Patient', available: true },
               ].map((s, idx) => (
                 <div
                   key={idx}
@@ -1748,7 +1831,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       s.status === 'HELD' ? 'badge-warning' : 
                       s.status === 'AVAILABLE' ? 'badge-success' : 'badge-secondary'
                     }`} style={{ fontSize: '0.62rem' }}>
-                      {s.status}
+                      {translateStatus(s.status)}
                     </span>
                   </div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)' }}>
@@ -1766,9 +1849,13 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>Digital Prescriptions Archive</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>
+                {lang === 'bn' ? 'ডিজিটাল প্রেসক্রিপশন আর্কাইভ' : 'Digital Prescriptions Archive'}
+              </h3>
               <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', margin: 0 }}>
-                {prescriptions.length} prescriptions registered with Pharmacy Ecosystem
+                {lang === 'bn' 
+                  ? `ফার্মেসি ইকোসিস্টেমে ${formatNumber(prescriptions.length)} টি প্রেসক্রিপশন নিবন্ধিত` 
+                  : `${prescriptions.length} prescriptions registered with Pharmacy Ecosystem`}
               </p>
             </div>
           </div>
@@ -1779,9 +1866,13 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               borderRadius: '16px', padding: '36px 20px', textAlign: 'center'
             }}>
               <ClipboardList style={{ width: 36, height: 36, color: 'var(--color-text-muted, #64748b)', margin: '0 auto 10px' }} />
-              <h4 style={{ fontSize: '1rem', fontWeight: 800 }}>No prescriptions issued yet</h4>
+              <h4 style={{ fontSize: '1rem', fontWeight: 800 }}>
+                {lang === 'bn' ? 'এখনও কোনো প্রেসক্রিপশন প্রদান করা হয়নি' : 'No prescriptions issued yet'}
+              </h4>
               <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted, #64748b)', maxWidth: '400px', margin: '4px auto 0' }}>
-                When you issue digital prescriptions during patient consultations, they are permanently archived here and synced with local pharmacies.
+                {lang === 'bn' 
+                  ? 'রোগী পরামর্শের সময় ডিজিটাল প্রেসক্রিপশন প্রদান করলে তা এখানে স্থায়ীভাবে সংরক্ষিত থাকবে এবং স্থানীয় ফার্মেসির সাথে সিঙ্ক হবে।' 
+                  : 'When you issue digital prescriptions during patient consultations, they are permanently archived here and synced with local pharmacies.'}
               </p>
             </div>
           ) : (
@@ -1799,15 +1890,15 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                         {rx.prescription_number}
                       </span>
                       <span className="badge badge-success" style={{ fontSize: '0.62rem' }}>
-                        Verified Sign
+                        {lang === 'bn' ? 'যাচাইকৃত স্বাক্ষর' : 'Verified Sign'}
                       </span>
                     </div>
 
                     <div style={{ fontWeight: 800, fontSize: '0.88rem', marginTop: 4 }}>
-                      Patient: {rx.patient_id?.name || 'Registered Patient'}
+                      {lang === 'bn' ? 'রোগী: ' : 'Patient: '}{rx.patient_id?.name || (lang === 'bn' ? 'নিবন্ধিত রোগী' : 'Registered Patient')}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)' }}>
-                      Date: {new Date(rx.createdAt).toLocaleDateString()} • {rx.diagnosis || 'Clinical Consultation'}
+                      {lang === 'bn' ? 'তারিখ: ' : 'Date: '}{formatDate(rx.createdAt)} • {rx.diagnosis || (lang === 'bn' ? 'ক্লিনিকাল কনসালটেশন' : 'Clinical Consultation')}
                     </div>
 
                     {/* Medicines Summary */}
@@ -1816,7 +1907,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                       borderRadius: '8px', border: '1px solid var(--color-border, #f1f5f9)', marginTop: 8
                     }}>
                       <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-text-muted, #64748b)', marginBottom: 4 }}>
-                        Medications ({rx.medicines?.length || 0}):
+                        {lang === 'bn' ? `ওষুধসমূহ (${formatNumber(rx.medicines?.length || 0)}):` : `Medications (${rx.medicines?.length || 0}):`}
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                         {rx.medicines?.slice(0, 3).map((m, i) => (
@@ -1830,8 +1921,20 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6, borderTop: '1px solid var(--color-border, #e2e8f0)', fontSize: '0.7rem' }}>
-                    <span style={{ color: 'var(--color-text-muted, #64748b)' }}>Serial #{rx.appointment_number || 'Queue'}</span>
-                    <span style={{ color: 'var(--color-primary, #0d7c6e)', fontWeight: 700 }}>Pharmacy Linked</span>
+                    <span style={{ color: 'var(--color-text-muted, #64748b)' }}>
+                      {lang === 'bn' ? 'সিরিয়াল #' : 'Serial #'}{formatNumber(rx.appointment_number || 'Queue')}
+                    </span>
+                    <a
+                      href={prescriptionsAPI.getPdfUrl(rx._id)}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        color: 'var(--color-primary, #0d7c6e)', fontWeight: 700,
+                        display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none'
+                      }}
+                    >
+                      <Download style={{ width: 13, height: 13 }} /> {lang === 'bn' ? 'পিডিএফ ডাউনলোড' : 'Download PDF'}
+                    </a>
                   </div>
                 </div>
               ))}
@@ -1860,15 +1963,16 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 900, margin: 0 }}>
-                    {doctorProfile?.name || user?.name || 'Dr. Attending Physician'}
+                    {doctorProfile?.name || user?.name || (lang === 'bn' ? 'ডা. দায়িত্বপ্রাপ্ত চিকিৎসক' : 'Dr. Attending Physician')}
                   </h2>
                   <ShieldCheck style={{ width: 18, height: 18, color: 'var(--color-primary, #0d7c6e)' }} />
                 </div>
                 <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)', marginTop: 2 }}>
-                  {doctorProfile?.specialty || 'General Medicine'} • {doctorProfile?.designation || 'Consultant Specialist'}
+                  {translateSpecialty(doctorProfile?.specialty || 'General Medicine')} • {doctorProfile?.designation || (lang === 'bn' ? 'কনসালট্যান্ট স্পেশালিস্ট' : 'Consultant Specialist')}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', marginTop: 2 }}>
-                  BMDC Registration: <strong>{doctorProfile?.bmdcRegistration || 'A-89421'}</strong> (Verified Authority)
+                  {lang === 'bn' ? 'বিএমডিসি নিবন্ধন: ' : 'BMDC Registration: '}
+                  <strong>{doctorProfile?.bmdcRegistration || 'A-89421'}</strong> ({lang === 'bn' ? 'যাচাইকৃত কর্তৃপক্ষ' : 'Verified Authority'})
                 </div>
               </div>
             </div>
@@ -1878,41 +1982,49 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
               className="btn btn-primary"
               style={{ fontSize: '0.8rem', minHeight: 44, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 6 }}
             >
-              <Edit3 style={{ width: 15, height: 15 }} /> Edit Profile
+              <Edit3 style={{ width: 15, height: 15 }} /> {lang === 'bn' ? 'প্রোফাইল সম্পাদনা' : 'Edit Profile'}
             </button>
           </div>
 
           {/* Qualifications & Workplaces Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12 }}>
             <div style={{ background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)', borderRadius: '14px', padding: '16px' }}>
-              <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>Degrees & Qualifications</h4>
+              <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>
+                {lang === 'bn' ? 'ডিগ্রি ও শিক্ষাগত যোগ্যতা' : 'Degrees & Qualifications'}
+              </h4>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text, #1e293b)', lineHeight: 1.5 }}>
                 {doctorProfile?.qualifications || 'MBBS, FCPS, MD (Clinical Medicine)'}
               </p>
             </div>
 
             <div style={{ background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)', borderRadius: '14px', padding: '16px' }}>
-              <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>Hospital Workplaces</h4>
+              <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>
+                {lang === 'bn' ? 'হাসপাতাল ও কর্মস্থল' : 'Hospital Workplaces'}
+              </h4>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text, #1e293b)', lineHeight: 1.5 }}>
-                {doctorProfile?.workplace || 'Rajshahi Medical College Hospital (RMCH), Rajshahi'}
+                {doctorProfile?.workplace || (lang === 'bn' ? 'রাজশাহী মেডিকেল কলেজ হাসপাতাল (RMCH), রাজশাহী' : 'Rajshahi Medical College Hospital (RMCH), Rajshahi')}
               </p>
             </div>
 
             <div style={{ background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)', borderRadius: '14px', padding: '16px' }}>
-              <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>Consultation Charges</h4>
+              <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>
+                {lang === 'bn' ? 'পরামর্শ ফি' : 'Consultation Charges'}
+              </h4>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text, #1e293b)', lineHeight: 1.5 }}>
-                New Consultation: <strong>{doctorProfile?.consultation_fee || 800} BDT</strong><br />
-                Follow-up (within 30 days): <strong>500 BDT</strong>
+                {lang === 'bn' ? 'নতুন রোগী: ' : 'New Consultation: '}<strong>{formatCurrency(doctorProfile?.consultation_fee || 800)}</strong><br />
+                {lang === 'bn' ? 'ফলো-আপ (৩০ দিনের মধ্যে): ' : 'Follow-up (within 30 days): '}<strong>{formatCurrency(500)}</strong>
               </p>
             </div>
           </div>
 
           {/* Chamber Locations */}
           <div style={{ background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)', borderRadius: '14px', padding: '16px' }}>
-            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>Practicing Chambers in Rajshahi</h4>
+            <h4 style={{ fontSize: '0.85rem', fontWeight: 800, marginBottom: 8 }}>
+              {lang === 'bn' ? 'রাজশাহীতে প্র্যাকটিসিং চেম্বারসমূহ' : 'Practicing Chambers in Rajshahi'}
+            </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {(doctorProfile?.chambers?.length > 0 ? doctorProfile.chambers : [
-                { name: 'Rajshahi Central Chamber', address: 'Laxmipur, Rajshahi', visiting_hours: '05:00 PM - 09:00 PM', closed_day: 'Friday' }
+                { name: lang === 'bn' ? 'রাজশাহী সেন্ট্রাল চেম্বার' : 'Rajshahi Central Chamber', address: lang === 'bn' ? 'লক্ষ্মীপুর, রাজশাহী' : 'Laxmipur, Rajshahi', visiting_hours: '05:00 PM - 09:00 PM', closed_day: lang === 'bn' ? 'শুক্রবার' : 'Friday' }
               ]).map((ch, idx) => (
                 <div key={idx} style={{
                   padding: '12px', borderRadius: '10px', background: 'var(--color-bg-muted, #f8fafc)',
@@ -1921,10 +2033,12 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   <div>
                     <div style={{ fontWeight: 800, fontSize: '0.85rem' }}>{ch.name}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)' }}>
-                      {ch.address} • Visiting: {ch.visiting_hours} (Closed: {ch.closed_day || 'Friday'})
+                      {ch.address} • {lang === 'bn' ? 'সাক্ষাতের সময়: ' : 'Visiting: '}{ch.visiting_hours} ({lang === 'bn' ? 'বন্ধ: ' : 'Closed: '}{ch.closed_day || (lang === 'bn' ? 'শুক্রবার' : 'Friday')})
                     </div>
                   </div>
-                  <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>Verified Chamber</span>
+                  <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>
+                    {lang === 'bn' ? 'যাচাইকৃত চেম্বার' : 'Verified Chamber'}
+                  </span>
                 </div>
               ))}
             </div>
@@ -1939,14 +2053,32 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)',
             borderRadius: '14px', padding: '16px'
           }}>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 800, marginBottom: 12 }}>Practice & Telemedicine Settings</h3>
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 800, marginBottom: 12 }}>
+              {lang === 'bn' ? 'প্র্যাকটিস ও টেলিমেডিসিন সেটিংস' : 'Practice & Telemedicine Settings'}
+            </h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                { label: 'Telemedicine Appointments Active', desc: 'Allow online patients in Bangladesh to book video consultations', active: true },
-                { label: 'SMS Alerts on New Bookings', desc: 'Send direct confirmation SMS with patient contact to your mobile', active: true },
-                { label: 'Instant Pharmacy Rx Dispatch', desc: 'Automatically make verified digital prescriptions visible to Niramoy pharmacies', active: true },
-                { label: 'Two-Factor Authentication for Doctor Pad', desc: 'Secure digital signing with phone OTP on every prescription issuance', active: true },
+                { 
+                  label: lang === 'bn' ? 'টেলিমেডিসিন অ্যাপয়েন্টমেন্ট সক্রিয়' : 'Telemedicine Appointments Active', 
+                  desc: lang === 'bn' ? 'অনলাইনে ভিডিও পরামর্শ গ্রহণের সুবিধা চালু রাখুন' : 'Allow online patients in Bangladesh to book video consultations', 
+                  active: true 
+                },
+                { 
+                  label: lang === 'bn' ? 'নতুন বুকিংয়ে এসএমএস অ্যালার্ট' : 'SMS Alerts on New Bookings', 
+                  desc: lang === 'bn' ? 'রোগী বুক করলে আপনার মোবাইলে সরাসরি কনফার্মেশন এসএমএস পান' : 'Send direct confirmation SMS with patient contact to your mobile', 
+                  active: true 
+                },
+                { 
+                  label: lang === 'bn' ? 'তাত্ক্ষণিক ফার্মেসি প্রেসক্রিপশন প্রেরণ' : 'Instant Pharmacy Rx Dispatch', 
+                  desc: lang === 'bn' ? 'স্বাক্ষরিত ডিজিটাল প্রেসক্রিপশন নিরাময় পার্টনার ফার্মেসিতে সরাসরি দৃশ্যমান হবে' : 'Automatically make verified digital prescriptions visible to Niramoy pharmacies', 
+                  active: true 
+                },
+                { 
+                  label: lang === 'bn' ? 'প্রেসক্রিপশন প্যাডের জন্য টু-ফ্যাক্টর নিরাপত্তা' : 'Two-Factor Authentication for Doctor Pad', 
+                  desc: lang === 'bn' ? 'প্রতিটি প্রেসক্রিপশন স্বাক্ষরে ফোন ওটিপি নিরাপত্তা নিশ্চিত করুন' : 'Secure digital signing with phone OTP on every prescription issuance', 
+                  active: true 
+                },
               ].map((s, i) => (
                 <div key={i} style={{
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -1957,7 +2089,9 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                     <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>{s.label}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)' }}>{s.desc}</div>
                   </div>
-                  <span className="badge badge-success" style={{ fontSize: '0.68rem' }}>Enabled</span>
+                  <span className="badge badge-success" style={{ fontSize: '0.68rem' }}>
+                    {lang === 'bn' ? 'সক্রিয়' : 'Enabled'}
+                  </span>
                 </div>
               ))}
             </div>
@@ -1967,9 +2101,13 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)',
             borderRadius: '14px', padding: '16px'
           }}>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 800, marginBottom: 8, color: '#dc2626' }}>Doctor Session Security</h3>
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 800, marginBottom: 8, color: '#dc2626' }}>
+              {lang === 'bn' ? 'চিকিৎসক সেশন নিরাপত্তা' : 'Doctor Session Security'}
+            </h3>
             <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', marginBottom: 12 }}>
-              Securely sign out of this browser or device. All consultation records remain preserved in Supabase.
+              {lang === 'bn' 
+                ? 'এই ব্রাউজার বা ডিভাইস থেকে নিরাপদে সাইন আউট করুন। আপনার সমস্ত রেকর্ড সুরক্ষিত থাকবে।' 
+                : 'Securely sign out of this browser or device. All consultation records remain preserved securely.'}
             </p>
             <button
               onClick={() => { logout(); navigate('/'); }}
@@ -1979,7 +2117,7 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                 fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', minHeight: 44
               }}
             >
-              Sign Out of Doctor Session
+              {lang === 'bn' ? 'চিকিৎসক সেশন থেকে সাইন আউট' : 'Sign Out of Doctor Session'}
             </button>
           </div>
         </div>
@@ -1995,15 +2133,19 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <Sparkles style={{ width: 18, height: 18, color: 'var(--color-primary, #0d7c6e)' }} />
-              <h3 style={{ fontSize: '0.95rem', fontWeight: 800, margin: 0 }}>AI Clinical Note Assistant</h3>
+              <h3 style={{ fontSize: '0.95rem', fontWeight: 800, margin: 0 }}>
+                {lang === 'bn' ? 'এআই ক্লিনিকাল নোট সহকারী' : 'AI Clinical Note Assistant'}
+              </h3>
             </div>
             <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', margin: 0 }}>
-              Grounded, objective SOAP assessment draft based on real patient records.
+              {lang === 'bn' 
+                ? 'রোগীর বিদ্যমান স্বাস্থ্য রেকর্ডের ভিত্তিতে অবজেক্টিভ SOAP অ্যাসেসমেন্ট খসড়া।' 
+                : 'Grounded, objective SOAP assessment draft based on real patient records.'}
             </p>
 
             <div>
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: 4 }}>
-                Select Patient From Today's Queue:
+                {lang === 'bn' ? "আজকের কিউ থেকে রোগী নির্বাচন করুন:" : "Select Patient From Today's Queue:"}
               </label>
               <select
                 value={selectedPatientForNote?._id || ''}
@@ -2014,10 +2156,10 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                 }}
                 style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid var(--color-border, #cbd5e1)', fontSize: '0.8rem' }}
               >
-                <option value="">-- Choose patient --</option>
+                <option value="">{lang === 'bn' ? '-- রোগী নির্বাচন করুন --' : '-- Choose patient --'}</option>
                 {appointments.map(a => (
                   <option key={a._id} value={a._id}>
-                    {a.patientName || a.patientId?.name || 'Patient'} ({a.serialNumber || 'Queue'})
+                    {a.patientName || a.patientId?.name || (lang === 'bn' ? 'রোগী' : 'Patient')} ({formatNumber(a.serialNumber || 'Queue')})
                   </option>
                 ))}
               </select>
@@ -2036,14 +2178,18 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
                   }}
                 />
                 <div style={{ fontSize: '0.68rem', color: '#d97706', marginTop: 4, fontWeight: 600 }}>
-                  ⚠️ Clinical Decision Support Disclaimer: Attending physician review and signature required before entering permanent record.
+                  {lang === 'bn' 
+                    ? '⚠️ ক্লিনিক্যাল ডিসিশন সাপোর্ট সতর্কতা: স্থায়ী রেকর্ডে যুক্ত করার পূর্বে দায়িত্বপ্রাপ্ত চিকিৎসকের পর্যালোচনা ও অনুমোদন আবশ্যক।' 
+                    : '⚠️ Clinical Decision Support Disclaimer: Attending physician review and signature required before entering permanent record.'}
                 </div>
               </div>
             ) : (
               <div style={{ padding: '24px', textAlign: 'center', background: 'var(--color-bg-muted, #f8fafc)', borderRadius: '10px', border: '1px dashed var(--color-border, #e2e8f0)' }}>
                 <FileText style={{ width: 28, height: 28, color: 'var(--color-text-muted, #64748b)', margin: '0 auto 6px' }} />
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', margin: 0 }}>
-                  Select any patient from your queue above to auto-generate a structured clinical note.
+                  {lang === 'bn' 
+                    ? 'স্বয়ংক্রিয়ভাবে একটি কাঠামোগত ক্লিনিকাল নোট তৈরি করতে উপরের কিউ থেকে যেকোনো রোগী নির্বাচন করুন।' 
+                    : 'Select any patient from your queue above to auto-generate a structured clinical note.'}
                 </p>
               </div>
             )}
@@ -2054,30 +2200,46 @@ export default function DoctorPortal({ initialTab = 'dashboard' }) {
             background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2e8f0)',
             borderRadius: '14px', padding: '16px', display: 'flex', flexDirection: 'column', gap: 10
           }}>
-            <h3 style={{ fontSize: '0.95rem', fontWeight: 800 }}>Standardized Clinical Protocols</h3>
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 800 }}>
+              {lang === 'bn' ? 'স্ট্যান্ডার্ডাইজড ক্লিনিকাল প্রোটোকল' : 'Standardized Clinical Protocols'}
+            </h3>
             <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #64748b)', margin: 0 }}>
-              Evidence-based outpatient triage and contraindication screening tools.
+              {lang === 'bn' 
+                ? 'প্রমাণ-ভিত্তিক আউটপেশেন্ট ট্রায়াজ ও কন্ট্রাইন্ডিকেশন স্ক্রিনিং টুলস।' 
+                : 'Evidence-based outpatient triage and contraindication screening tools.'}
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ padding: '10px', borderRadius: '8px', background: 'var(--color-bg-muted, #f8fafc)', border: '1px solid var(--color-border, #e2e8f0)' }}>
-                <div style={{ fontWeight: 800, fontSize: '0.8rem' }}>📋 Outpatient Red-Flag Screening</div>
+                <div style={{ fontWeight: 800, fontSize: '0.8rem' }}>
+                  {lang === 'bn' ? '📋 আউটপেশেন্ট রেড-ফ্ল্যাগ স্ক্রিনিং' : '📋 Outpatient Red-Flag Screening'}
+                </div>
                 <p style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)', margin: '2px 0 0 0' }}>
-                  Criteria for acute coronary syndrome, stroke mimics, and respiratory distress.
+                  {lang === 'bn' 
+                    ? 'তীব্র করোনারি সিন্ড্রোম, স্ট্রোকের লক্ষণ ও শ্বাসকষ্টের ঝুঁকি যাচাই।' 
+                    : 'Criteria for acute coronary syndrome, stroke mimics, and respiratory distress.'}
                 </p>
               </div>
 
               <div style={{ padding: '10px', borderRadius: '8px', background: 'var(--color-bg-muted, #f8fafc)', border: '1px solid var(--color-border, #e2e8f0)' }}>
-                <div style={{ fontWeight: 800, fontSize: '0.8rem' }}>🧪 Essential Baseline Lab Orders</div>
+                <div style={{ fontWeight: 800, fontSize: '0.8rem' }}>
+                  {lang === 'bn' ? '🧪 প্রাথমিক জরুরি ল্যাব টেস্টসমূহ' : '🧪 Essential Baseline Lab Orders'}
+                </div>
                 <p style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)', margin: '2px 0 0 0' }}>
-                  CBC with ESR, Serum Creatinine, Liver Function Tests, HbA1c, and Lipid Profile.
+                  {lang === 'bn' 
+                    ? 'সিবিসি সাথে ইএসআর, সিরাম ক্রিয়েটিনিন, এলএফটি, এইচবিএ১সি এবং লিপিড প্রোফাইল।' 
+                    : 'CBC with ESR, Serum Creatinine, Liver Function Tests, HbA1c, and Lipid Profile.'}
                 </p>
               </div>
 
               <div style={{ padding: '10px', borderRadius: '8px', background: 'var(--color-bg-muted, #f8fafc)', border: '1px solid var(--color-border, #e2e8f0)' }}>
-                <div style={{ fontWeight: 800, fontSize: '0.8rem' }}>💊 Allergy & Interaction Guard</div>
+                <div style={{ fontWeight: 800, fontSize: '0.8rem' }}>
+                  {lang === 'bn' ? '💊 অ্যালার্জি ও ড্রাগ মিথস্ক্রিয়া গার্ড' : '💊 Allergy & Interaction Guard'}
+                </div>
                 <p style={{ fontSize: '0.72rem', color: 'var(--color-text-muted, #64748b)', margin: '2px 0 0 0' }}>
-                  Automated checks against patient documented allergies and active pharmacy regimens.
+                  {lang === 'bn' 
+                    ? 'রোগীর নথিবদ্ধ অ্যালার্জি ও বর্তমান ওষুধ তালিকার সাথে স্বয়ংক্রিয় যাচাইকরণ।' 
+                    : 'Automated checks against patient documented allergies and active pharmacy regimens.'}
                 </p>
               </div>
             </div>

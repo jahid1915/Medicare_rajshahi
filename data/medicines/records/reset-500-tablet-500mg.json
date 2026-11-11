@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_reset-500-tablet-500mg_e5d11bd1",
+  "slug": "reset-500-tablet-500mg",
+  "identity": {
+    "brandName": "Reset 500",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 510.8,
+    "listPrice": 567.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:40.504Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "dd665009671cb9487f13797190357b69bc393e0449266151f187809377211d9e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/detail.webp",
+        "checksumSha256": "e982495e11b9cc0da6db17563d2a0e9bceb77700b177e97ed845acd74d96ab01"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/thumbnail.webp",
+        "checksumSha256": "abe10897e0b4d9956703f65a11d74f0900024751322a9e2052a9249018a885f0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "reset-500-tablet-500mg.png",
+        "checksumSha256": "e5d11bd1366bcb2080551c1781871d397c5cf954fc91dc60810ffe91ab5e5e2a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\reset-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16296/reset-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:40.504Z",
+    "lastUpdatedAt": "2026-10-28T08:01:40.504Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:40.504Z"
+  }
+}

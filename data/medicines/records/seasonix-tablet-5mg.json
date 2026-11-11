@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_seasonix-tablet-5mg_43450726",
+  "slug": "seasonix-tablet-5mg",
+  "identity": {
+    "brandName": "Seasonix",
+    "genericName": "Levocetirizine Hydrochloride",
+    "activeIngredients": [
+      "Levocetirizine Hydrochloride"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 540.5,
+    "listPrice": 600.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:40.167Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "a3433f7792cdeefabf1470214eff6f673679223ba3bf1b70f849e43a4af3187d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/detail.webp",
+        "checksumSha256": "be0f7e5651a8b0ce5ecb6668c24a26105f4e2a5012967a4fd9f5f2ebf3f1a3e8"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/thumbnail.webp",
+        "checksumSha256": "4b2688ddbc5375a0f70189a256b9a30558b546f67e141a54f08e91d0b9dc5bb2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "seasonix-tablet-5mg.png",
+        "checksumSha256": "43450726cd4e1dab1a039a720dcc6d18917e288b284611103e98fb9c765b9969",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\seasonix-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17156/seasonix-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:40.167Z",
+    "lastUpdatedAt": "2026-10-28T08:03:40.167Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:40.167Z"
+  }
+}

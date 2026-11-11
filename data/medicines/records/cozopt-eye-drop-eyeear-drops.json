@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cozopt-eye-drop-eyeear-drops_c4bbff86",
+  "slug": "cozopt-eye-drop-eyeear-drops",
+  "identity": {
+    "brandName": "Cozopt Eye Drop",
+    "genericName": "Dorzolamide 2% + Timolol 0.5% Eye prep",
+    "activeIngredients": [
+      "Dorzolamide 2%",
+      "Timolol 0.5% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(2%+0.5%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(2%+0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:00:09.913Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/original.webp",
+      "width": 492,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "db57e50a3f8baef6bef38aa68cb8a3d22c5d5fba17dee880247204c49872783e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/detail.webp",
+        "checksumSha256": "16b217a321b2da58073c91b7883fa82e7840e929bcec60c812ea04345e0ae842"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/thumbnail.webp",
+        "checksumSha256": "c6d693a18b15374869a4a92e83829f08ae3f466187a6a85dfa0551049349e605"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/cozopt-eye-drop-eyeear-drops/db57e50a3f8b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "of Cozopt Eye Drop are blurred vision and bitter taste in your mouth.",
+      "metimes people experience more general effects such as headache, nausea, tiredness or eye iritation. If your",
+      "ion is blurred or you have other changes in sight for a time, do not drive until your vision is clear. Do not use this",
+      "dicine if you have severe kidney problems or are allergic to medicines called sulphonamides. Talk to your doctor",
+      "fore taking it if you have liver problems, dry eyes or cornea problems. Do not use other eye medications unless",
+      "ur doctor tells you to.",
+      "es of Cozopt Eye Drop.",
+      "ucoma",
+      "te effects of Cozopt Eye Drop",
+      "mmon"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cozopt-eye-drop-eye-drop-2-0-5.png",
+        "checksumSha256": "c4bbff86a6874aa7192b4912e8a600e3c217c0b3962299bfbb2558b953dbc22e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\cozopt-eye-drop-eye-drop-2-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4755/cozopt-eye-drop-eye-drop-2-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:00:09.913Z",
+    "lastUpdatedAt": "2026-10-28T06:00:09.913Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:09.913Z"
+  }
+}

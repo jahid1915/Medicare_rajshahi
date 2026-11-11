@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fexo-60-tablet-60mg_ff805948",
+  "slug": "fexo-60-tablet-60mg",
+  "identity": {
+    "brandName": "Fexo 60",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "60mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(60mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(60mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:32.724Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "218eabcab4c13e85e7da60b79feceecb787569ac814f245ac6a388a1f69ad4cd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/detail.webp",
+        "checksumSha256": "02ea0367ea68abda14d4636b5c3dbdb70ab523418c19c846dae93fc13f1d1e9a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/thumbnail.webp",
+        "checksumSha256": "b7ec3b090457c15733071741cb549457f904e39538942d3fe7754c58e61acab4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fexo-60-tablet-60mg.png",
+        "checksumSha256": "ff805948995b21f10f971638b88b78333d030e5691acd00e7bac842891b16efc",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\fexo-60-tablet-60mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7548/fexo-60-tablet-60mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:32.724Z",
+    "lastUpdatedAt": "2026-10-28T08:03:32.724Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:32.724Z"
+  }
+}

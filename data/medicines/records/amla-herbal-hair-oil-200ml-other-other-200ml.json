@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_amla-herbal-hair-oil-200ml-other-other-200ml_09bb3e10",
+  "slug": "amla-herbal-hair-oil-200ml-other-other-200ml",
+  "identity": {
+    "brandName": "Amla Herbal Hair Oil 200ml Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "200ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "2) The ibn sina Pharmaceutical ind. Lta. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:26.352Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "5223610fd6144f5d023db63d7b8dc7c483dfb4b3a0062ea7ad54596ee71a0bf7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/detail.webp",
+        "checksumSha256": "4482955371abdec7e7d90bd4fd4771c3366dc42bcdcc83f00e26fbd41ff9c6bf"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/thumbnail.webp",
+        "checksumSha256": "24b65d1158f71341b19e73a13f6f294a75674bbc020b1c6708e36dbf749f06ed"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "amla-herbal-hair-oil-200ml-oil-200ml.png",
+        "checksumSha256": "09bb3e108d46fa368cc5888ec589a6c45afbe07ddbb0361c65f370b0088d02e0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\amla-herbal-hair-oil-200ml-oil-200ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/35391/amla-herbal-hair-oil-200ml-oil-200ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:26.352Z",
+    "lastUpdatedAt": "2026-10-28T07:55:26.352Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:26.352Z"
+  }
+}

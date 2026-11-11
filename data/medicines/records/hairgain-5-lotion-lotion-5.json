@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hairgain-5-lotion-lotion-5_840fe1cb",
+  "slug": "hairgain-5-lotion-lotion-5",
+  "identity": {
+    "brandName": "Hairgain 5% Lotion",
+    "genericName": "Minoxidil Topical",
+    "activeIngredients": [
+      "Minoxidil Topical"
+    ],
+    "strength": "5%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:57.931Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "00c779d3c168a5f2f9d7596ea3b889fcf0dd5546c70a2fdb1a6befabcf0874bb",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/detail.webp",
+        "checksumSha256": "1bd19865a6a727478425b5c7408b72805334ddc9987dc6445f237e5459d7d089"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/thumbnail.webp",
+        "checksumSha256": "60bf2506c2f6c8bd8414310af73bcfbdc82379b42325d9a1fb7844ddadae26df"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hairgain-5-scalp-lotion-5.png",
+        "checksumSha256": "840fe1cb5882d41ea67be9ae44f233b0a0f05fb4a014505dd733737ae95a206f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\hairgain-5-scalp-lotion-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/39141/hairgain-5-scalp-lotion-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:57.931Z",
+    "lastUpdatedAt": "2026-10-28T08:00:57.931Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:57.931Z"
+  }
+}

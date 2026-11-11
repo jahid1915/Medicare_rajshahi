@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_megestol-suspension-suspension-200mg5ml_ce0292fd",
+  "slug": "megestol-suspension-suspension-200mg5ml",
+  "identity": {
+    "brandName": "Megestol Suspension",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "200mg/5ml",
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": "Suspension-(200mg/5mi)",
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Suspension-(200mg/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:41.109Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "5d2577c575bb60e35ec46d15884455257172817a36cfefb2918ae9516a70ac99",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/detail.webp",
+        "checksumSha256": "90b6e31f7e67ed12e87fb79ec3df535fee7b4a7a4a46c48d31396090eab72475"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/thumbnail.webp",
+        "checksumSha256": "f460c78ac0d0bcd96082eb2311a7ac487f7f1dae6617ffa6724c684b78624069"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/megestol-suspension-suspension-200mg5ml/5d2577c575bb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "megestol-suspension-200mg-5ml.png",
+        "checksumSha256": "ce0292fddc0750fe075aca876ee0b1abfa236d49a0c625bc060566b4a522b6a7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\megestol-suspension-200mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11438/megestol-suspension-200mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:41.109Z",
+    "lastUpdatedAt": "2026-10-28T07:58:41.109Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:41.109Z"
+  }
+}

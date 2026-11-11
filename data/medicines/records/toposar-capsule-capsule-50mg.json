@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_toposar-capsule-capsule-50mg_dab06c5b",
+  "slug": "toposar-capsule-capsule-50mg",
+  "identity": {
+    "brandName": "Toposar Capsule",
+    "genericName": "Etoposide",
+    "activeIngredients": [
+      "Etoposide"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(50mg)",
+    "manufacturer": "S) Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5472.5,
+    "listPrice": 6080.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:53.799Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "ec6e08b8d599532bca418e487bf081b34572659b8bc7935db760b2fbbf6b9bfa",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/detail.webp",
+        "checksumSha256": "c966be737e83125d40c97773d3ca6595d4f2d1eaa8cf0b61442e912c70c6840f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/thumbnail.webp",
+        "checksumSha256": "efa2f58750f68d957ec993573272dfc1da9caf406844e8f1e66b9a056b426460"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/toposar-capsule-capsule-50mg/ec6e08b8d599/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "toposar-capsule-50mg.png",
+        "checksumSha256": "dab06c5b3de987ab10a82d04a08bec6dbaedd34d57258557fa43de01c76be448",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\toposar-capsule-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27759/toposar-capsule-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:53.799Z",
+    "lastUpdatedAt": "2026-10-28T07:58:53.799Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:53.799Z"
+  }
+}

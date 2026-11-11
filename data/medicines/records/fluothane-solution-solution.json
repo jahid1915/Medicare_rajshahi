@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fluothane-solution-solution_2bff6145",
+  "slug": "fluothane-solution-solution",
+  "identity": {
+    "brandName": "Fluothane Solution",
+    "genericName": "Halothane",
+    "activeIngredients": [
+      "Halothane"
+    ],
+    "strength": null,
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:32.463Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "216b706cd05d8c7572771aa551d50149b3ea5d2384990095346c3998ceb7e040",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/detail.webp",
+        "checksumSha256": "737357fb7208f9eca6a48172317117206e7407441d72971a0bf9525fcd882ced"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/thumbnail.webp",
+        "checksumSha256": "1af2c26bebcbf19bea1ac9c04dae2a8b0b1b40a7a7cd1f6faa6f2ec02b6e5039"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fluothane-solution.png",
+        "checksumSha256": "2bff6145b71b146ac1614ebab4b727607034ac5122a9c3e3c116c33e92a7b11d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\fluothane-solution.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8010/fluothane-solution"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:32.463Z",
+    "lastUpdatedAt": "2026-10-28T08:05:32.463Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:32.463Z"
+  }
+}

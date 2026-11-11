@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_cosmotrin-cream-topicalointment-topicalointment-025_9f0f87aa",
+  "slug": "cosmotrin-cream-topicalointment-topicalointment-025",
+  "identity": {
+    "brandName": "Cosmotrin Cream Topical/Ointment",
+    "genericName": "Tretinoin Topical",
+    "activeIngredients": [
+      "Tretinoin Topical"
+    ],
+    "strength": "0.25%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.25,
+    "listPrice": 0.28,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:47.465Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/original.webp",
+      "width": 480,
+      "height": 311,
+      "mimeType": "image/webp",
+      "checksumSha256": "2693345af73168432fe2e449859269384285c28a81a70ba886b6a08a237e7cf5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/detail.webp",
+        "checksumSha256": "7cd34ca1e65e5e56f781b43ab16b1072dc19300c4d732d671bb374753ae0050c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/thumbnail.webp",
+        "checksumSha256": "901817e41e2aa14782c41408f459bc0e01e1a45728fc6232bb62c42d5c5a2d0d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/cosmotrin-cream-topicalointment-topicalointment-025/2693345af731/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "cosmotrin-cream-0-25.png",
+        "checksumSha256": "9f0f87aa6cfe0e7378bf67fe2f5f0361716e06deb450ea56ac7ac6cb5244540a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\cosmotrin-cream-0-25.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23963/cosmotrin-cream-0-25"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:47.465Z",
+    "lastUpdatedAt": "2026-10-28T08:00:47.465Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:47.465Z"
+  }
+}

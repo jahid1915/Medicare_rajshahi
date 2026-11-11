@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_finmax-10-tablet-10mg_26afeb91",
+  "slug": "finmax-10-tablet-10mg",
+  "identity": {
+    "brandName": "Finmax 10",
+    "genericName": "Finerenone.",
+    "activeIngredients": [
+      "Finerenone."
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(10mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:24.531Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "0c22bff0c50845015fe9e2b041ef84881288c1f4f680a4c6b8cf3d9da646998a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/detail.webp",
+        "checksumSha256": "c9f0a64692d331e21c958c3f9e03e70e9e345c6853718be85c5d8bcadc98d877"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/thumbnail.webp",
+        "checksumSha256": "49a7be133ca3fcd708222020f2a65af62be0a2e91206044c17b0299090431d1e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "finmax-10-tablet-10mg.png",
+        "checksumSha256": "26afeb91d4997dd373257fc862e501563b41344a3f9338380e413cafdbeb9399",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\finmax-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/85949/finmax-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:24.531Z",
+    "lastUpdatedAt": "2026-10-28T07:58:24.531Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:24.531Z"
+  }
+}

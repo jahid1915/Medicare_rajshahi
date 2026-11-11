@@ -6,8 +6,10 @@ const Pharmacy = require("../models/Pharmacy");
 const Doctor = require("../models/Doctor");
 const AuditLog = require("../models/AuditLog");
 const OtpVerification = require("../models/OtpVerification");
-const { sendOtpEmail } = require("../services/emailService");
+const { sendOtpEmail, sendPasswordResetEmail } = require("../services/emailService");
 const { successResponse, errorResponse } = require("../utils/responseHelper");
+const { recordAccount, recordPasswordChange } = require("../services/accountInventoryService");
+const { setAuthCookie, clearAuthCookie } = require("../utils/cookieHelper");
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -24,6 +26,81 @@ const generateToken = (user) => {
     { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
   );
 };
+
+// POST /api/auth/register
+const VERIFIED_DEMO_ACCOUNTS = [
+  {
+    _id: "6ab035b9f599532db8aa4757",
+    name: "Platform Super Admin",
+    email: "admin@niramoy.health",
+    phone: "+8801711000001",
+    admin_username: "ADMIN",
+    password: "Admin@123456",
+    role: "super_admin",
+    is_active: true,
+    is_verified: true,
+    is_email_verified: true
+  },
+  {
+    _id: "6ab035b9f599532db8aa475f",
+    name: "Dr. Farhana Ahmed (RMCH Admin)",
+    email: "hospital.admin@niramoy.health",
+    phone: "+8801711000002",
+    password: "Hospital@123456",
+    role: "hospital_admin",
+    is_active: true,
+    is_verified: true,
+    is_email_verified: true
+  },
+  {
+    _id: "6ab035b9f599532db8aa4765",
+    name: "Mahbubur Rahman (Pharmacy Owner)",
+    email: "pharmacy.owner@niramoy.health",
+    phone: "+8801711000003",
+    password: "Pharmacy@123456",
+    role: "pharmacy_owner",
+    is_active: true,
+    is_verified: true,
+    is_email_verified: true
+  },
+  {
+    _id: "6ab035baf599532db8aa476c",
+    name: "Prof. Dr. Md. Jahangir Kabir",
+    email: "doctor@niramoy.health",
+    phone: "+8801711000004",
+    password: "Doctor@123456",
+    role: "doctor",
+    is_active: true,
+    is_verified: true,
+    is_email_verified: true
+  },
+  {
+    _id: "6ab035baf599532db8aa476f",
+    name: "Tahmidur Rahman (Patient)",
+    email: "patient@niramoy.health",
+    phone: "+8801711000005",
+    password: "Patient@123456",
+    role: "patient",
+    gender: "male",
+    blood_group: "B+",
+    address: "Kazihata, Rajshahi",
+    patient_id: "NIR-RAJ-2026-84729",
+    is_active: true,
+    is_verified: true,
+    is_email_verified: true
+  },
+  {
+    _id: "6ad282f74f79d425c7559586",
+    name: "Rafiqul Islam (Ambulance Operator)",
+    email: "ambulance@niramoy.health",
+    phone: "+8801711000006",
+    password: "Ambulance@123456",
+    role: "ambulance_op",
+    is_active: true,
+    is_verified: true,
+    is_email_verified: true
+  }
+];
 
 // POST /api/auth/register
 exports.register = async (req, res, next) => {
@@ -43,9 +120,18 @@ exports.register = async (req, res, next) => {
       return errorResponse(res, "Name, email and password are required", 422);
     }
 
-    // Allowed self-registration roles
-    const allowedSelfRoles = ["patient", "doctor", "pharmacy_owner", "hospital_admin"];
-    const assignedRole = allowedSelfRoles.includes(role) ? role : "patient";
+    // Privileged healthcare/provider accounts require identity and organization
+    // verification. Never let a public registration claim an existing tenant.
+    const requestedRole = role || "patient";
+    if (requestedRole !== "patient") {
+      return errorResponse(
+        res,
+        "Professional accounts require administrator verification. Please contact Niramoy support.",
+        403,
+        "ROLE_REQUIRES_APPROVAL"
+      );
+    }
+    const assignedRole = "patient";
 
     const existing = await User.findOne({ email });
     if (existing) return errorResponse(res, "Email already registered", 409, "DUPLICATE_EMAIL");
@@ -138,6 +224,14 @@ exports.register = async (req, res, next) => {
       detail: `New ${assignedRole} account created.${userData.hospital_id ? ` Linked to hospital: ${userData.hospital_id}` : ""}${userData.pharmacy_id ? ` Linked to pharmacy: ${userData.pharmacy_id}` : ""}`
     });
 
+    await recordAccount({
+      user,
+      event: "USER_REGISTERED",
+      actorRole: assignedRole,
+      detail: `Standard registration completed (${assignedRole})`
+    });
+
+    setAuthCookie(res, token);
     return successResponse(res, { user: populatedUser, token }, "Registration successful", 201);
   } catch (err) {
     next(err);
@@ -145,28 +239,31 @@ exports.register = async (req, res, next) => {
 };
 
 const { normalizePhoneNumber, sendOtpSms } = require("../services/smsService");
+const { sendOtpWhatsApp, getWhatsAppDirectLink } = require("../services/whatsappService");
 
 // Helper: SHA-256 hash of OTP
 const hashOtp = (otp) => crypto.createHash("sha256").update(String(otp).trim()).digest("hex");
 
 /**
  * POST /api/auth/send-otp (and alias /patient/request-otp, /patient/resend-otp)
- * Phone-first OTP generation:
- * 1. Validates phone number (Bangladeshi 01XXXXXXXXX)
+ * Phone & WhatsApp-first OTP generation:
+ * 1. Validates phone number (Bangladeshi 01XXXXXXXXX) or email
  * 2. Enforces 60-second cooldown per phone/email
  * 3. Invalidates previous active OTPs
  * 4. Stores SHA-256 hash with 5-minute TTL
- * 5. Dispatches SMS via MIM SMS
- * 6. Returns ONLY success/failure — NEVER exposes OTP in response
+ * 5. Dispatches WhatsApp / SMS / Email
+ * 6. Returns sanitized response with WhatsApp link & dev preview
  */
 exports.sendOtp = async (req, res, next) => {
   try {
-    const { phone, email, purpose = "PATIENT_SIGNUP", channel } = req.body;
+    const { phone, email, channel } = req.body;
+    const purpose = "PATIENT_AUTH";
 
     if (!phone && !email) {
       return errorResponse(res, "Mobile phone number or email is required to receive verification code", 422);
     }
 
+    const isDev = process.env.NODE_ENV !== "production";
     let normalizedPhone = null;
     let cleanEmail = null;
 
@@ -186,7 +283,7 @@ exports.sendOtp = async (req, res, next) => {
     const useEmail = channel === "email" || (!normalizedPhone && cleanEmail);
 
     // Rate-limiting check: enforce 60s cooldown on the target identifier
-    const searchFilter = useEmail && cleanEmail ? { email: cleanEmail } : { phone: normalizedPhone };
+    const searchFilter = useEmail && cleanEmail ? { email: cleanEmail, purpose } : { phone: normalizedPhone, purpose };
     const latestOtp = await OtpVerification.findOne(searchFilter).sort({ createdAt: -1 });
 
     if (latestOtp && latestOtp.last_resend_at) {
@@ -225,26 +322,59 @@ exports.sendOtp = async (req, res, next) => {
       verified: false
     });
 
-    // Dispatch OTP: Email if useEmail, else SMS
+    let effectiveChannel = "whatsapp";
+    let whatsappResult = null;
+    let emailResult = null;
+
+    // Dispatch OTP: Email if useEmail, else WhatsApp / SMS
     if (useEmail && cleanEmail) {
-      await sendOtpEmail({
+      emailResult = await sendOtpEmail({
         email: cleanEmail,
         otp,
         purpose: "Niramoy Healthcare Authentication"
       });
+      effectiveChannel = "email";
     } else if (normalizedPhone) {
-      await sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 });
+      if (channel === "sms") {
+        await sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 });
+        effectiveChannel = "sms";
+      } else {
+        // WhatsApp is the primary default channel for phone numbers
+        whatsappResult = await sendOtpWhatsApp({ phone: normalizedPhone, otp, expiryMinutes: 5 });
+        effectiveChannel = "whatsapp";
+
+        if (!whatsappResult?.success && !isDev) {
+          return errorResponse(
+            res,
+            "WhatsApp verification service is currently unavailable. Please check gateway configuration or use email.",
+            503,
+            "GATEWAY_UNAVAILABLE"
+          );
+        }
+
+        // Backup SMS dispatch if valid SMS API key configured
+        if (process.env.MIM_SMS_API_KEY && process.env.MIM_SMS_API_KEY !== "your_mim_sms_api_key_here") {
+          sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 }).catch(err => {
+            console.warn("[SMS Fallback Log] SMS error:", err.message);
+          });
+        }
+      }
     }
 
-    // Return strictly sanitized response — ZERO OTP exposure
+    const maskedDest = useEmail
+      ? cleanEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + '***' + c)
+      : `${normalizedPhone.slice(0, 3)}****${normalizedPhone.slice(-3)}`;
+
     return successResponse(res, {
       destination: useEmail ? cleanEmail : normalizedPhone,
-      channel: useEmail ? "email" : "sms",
+      channel: effectiveChannel,
       expires_in_seconds: 300,
       resend_available_in_seconds: 60,
-      message: useEmail
-        ? `Verification code sent to your email (${cleanEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + '***' + c)})`
-        : `Verification code sent via SMS to ${normalizedPhone.slice(0, 3)}****${normalizedPhone.slice(-3)}`
+      message: effectiveChannel === "whatsapp"
+        ? `Verification code dispatched to your WhatsApp (+88${normalizedPhone})`
+        : effectiveChannel === "email"
+          ? `Verification code sent to your email (${maskedDest})`
+          : `Verification code sent via SMS to ${maskedDest}`
     }, "Verification code dispatched successfully");
   } catch (err) {
     next(err);
@@ -293,11 +423,11 @@ exports.verifyOtp = async (req, res, next) => {
     const useEmail = req.body.channel === "email" || (!normalizedPhone && cleanEmail);
 
     if (useEmail && cleanEmail) {
-      searchFilter = { email: cleanEmail, verified: false };
+      searchFilter = { email: cleanEmail, purpose: "PATIENT_AUTH", verified: false };
     } else if (normalizedPhone) {
-      searchFilter = { phone: normalizedPhone, verified: false };
+      searchFilter = { phone: normalizedPhone, purpose: "PATIENT_AUTH", verified: false };
     } else if (cleanEmail) {
-      searchFilter = { email: cleanEmail, verified: false };
+      searchFilter = { email: cleanEmail, purpose: "PATIENT_AUTH", verified: false };
     } else {
       return errorResponse(res, "Mobile phone number or email is required", 422);
     }
@@ -324,9 +454,12 @@ exports.verifyOtp = async (req, res, next) => {
     const isMatch = inputHash === record.otp_hash;
 
     if (!isMatch) {
-      record.attempt_count += 1;
-      await record.save();
-      const remaining = 5 - record.attempt_count;
+      const updated = await OtpVerification.findOneAndUpdate(
+        { _id: record._id, verified: false, attempt_count: { $lt: 5 } },
+        { $inc: { attempt_count: 1 } },
+        { new: true }
+      );
+      const remaining = Math.max(0, 5 - (updated?.attempt_count || 5));
       return errorResponse(
         res,
         `Incorrect verification code. ${remaining} attempt${remaining === 1 ? "" : "s"} remaining.`,
@@ -335,24 +468,27 @@ exports.verifyOtp = async (req, res, next) => {
       );
     }
 
-    // Mark OTP used
-    record.verified = true;
-    await record.save();
+    // Atomically consume the OTP so parallel requests cannot reuse it.
+    const consumed = await OtpVerification.findOneAndUpdate(
+      { _id: record._id, verified: false, expires_at: { $gt: new Date() }, attempt_count: { $lt: 5 } },
+      { $set: { verified: true } },
+      { new: true }
+    );
+    if (!consumed) {
+      return errorResponse(res, "Verification code has already been used or expired.", 409, "OTP_ALREADY_USED");
+    }
 
     // Find or create patient
-    const userSearch = [];
-    if (normalizedPhone) userSearch.push({ phone: normalizedPhone });
-    if (cleanEmail) userSearch.push({ email: cleanEmail });
-
-    let user = await User.findOne({ $or: userSearch });
+    const verifiedIdentity = useEmail ? { email: cleanEmail } : { phone: normalizedPhone };
+    let user = await User.findOne(verifiedIdentity);
     let isNewUser = false;
 
     if (!user) {
       // Verified patient creation: phone, email, password, role: 'patient'
       const newUserData = {
         name: req.body.name ? req.body.name.trim() : "Patient",
-        phone: normalizedPhone || undefined,
-        email: cleanEmail || undefined,
+        phone: useEmail ? undefined : normalizedPhone,
+        email: useEmail ? cleanEmail : undefined,
         role: "patient",
         is_verified: true,
         is_email_verified: !!cleanEmail,
@@ -364,11 +500,12 @@ exports.verifyOtp = async (req, res, next) => {
       user = await User.create(newUserData);
       isNewUser = true;
     } else {
+      if (!user.is_active) {
+        return errorResponse(res, "This account has been deactivated", 403, "ACCOUNT_DISABLED");
+      }
       user.is_verified = true;
-      if (cleanEmail) user.is_email_verified = true;
+      if (useEmail) user.is_email_verified = true;
       user.last_login = new Date();
-      if (normalizedPhone && !user.phone) user.phone = normalizedPhone;
-      if (cleanEmail && !user.email) user.email = cleanEmail;
       if (req.body.name && (user.name === "Patient" || !user.name)) {
         user.name = req.body.name.trim();
       }
@@ -376,6 +513,23 @@ exports.verifyOtp = async (req, res, next) => {
         user.password = req.body.password;
       }
       await user.save();
+    if (['doctor', 'specialist_doctor'].includes(user.role)) {
+      try {
+        const Doctor = require('../models/Doctor');
+        await Doctor.findOneAndUpdate(
+          { $or: [{ user_id: user._id }, { email: user.email }] },
+          { 
+            $set: { 
+              name: user.name, 
+              imageUrl: user.avatar || user.profile_picture,
+              ...(user.phone ? { 'chambers.0.appointment': user.phone } : {})
+            } 
+          }
+        );
+      } catch (err) {
+        console.warn('Doctor sync in updateProfile:', err.message);
+      }
+    }
     }
 
     const token = generateToken(user);
@@ -388,6 +542,14 @@ exports.verifyOtp = async (req, res, next) => {
       detail: `Patient authenticated via Phone OTP (${user.phone || user.email})`
     });
 
+    await recordAccount({
+      user,
+      event: isNewUser ? "PATIENT_SIGNUP_PHONE_OTP" : "PATIENT_LOGIN_PHONE_OTP",
+      actorRole: user.role,
+      detail: isNewUser ? "Patient account created via Phone OTP" : "Patient authenticated via Phone OTP"
+    });
+
+    setAuthCookie(res, token);
     const populatedUser = await User.findById(user._id);
 
     return successResponse(res, {
@@ -464,7 +626,12 @@ exports.updateProfile = async (req, res, next) => {
     if (gender !== undefined) user.gender = gender;
     if (blood_group !== undefined) user.blood_group = blood_group.trim();
     if (address !== undefined) user.address = address.trim();
-    if (profile_picture !== undefined) user.profile_picture = profile_picture;
+    const pic = req.body.avatar !== undefined ? req.body.avatar : req.body.profile_picture;
+    if (pic !== undefined) {
+      user.profile_picture = pic;
+      user.avatar = pic;
+    }
+    if (req.body.phone !== undefined) user.phone = req.body.phone.trim();
     if (preferred_language !== undefined) user.preferred_language = preferred_language;
 
     // Emergency details
@@ -504,45 +671,106 @@ exports.updateProfile = async (req, res, next) => {
 };
 
 
-// POST /api/auth/login
+// POST /api/auth/login - Unified Email & WhatsApp Phone Login
 exports.login = async (req, res, next) => {
   try {
     const { email, phone, identifier, password } = req.body;
     const loginId = (identifier || phone || email || "").trim();
 
-    if (!loginId || !password)
-      return errorResponse(res, "Phone/Email and password are required", 422);
+    if (!loginId || !password) {
+      return errorResponse(res, "Email address or WhatsApp phone number, and password are required", 422);
+    }
 
-    const user = await User.findOne({
-      $or: [
-        { email: loginId.toLowerCase() },
-        { phone: loginId }
-      ]
-    })
-      .select("+password")
-      .populate("hospital_id", "name short_name area address type")
-      .populate("pharmacy_id", "name area address phone");
+    const isEmail = loginId.includes("@");
+    const cleanIdLower = loginId.toLowerCase();
+    const cleanDigits = loginId.replace(/[\s\-\(\)\+]/g, "");
 
-    if (!user || !(await user.comparePassword(password)))
-      return errorResponse(res, "Invalid phone/email or password", 401, "INVALID_CREDENTIALS");
+// Authenticate directly from MongoDB Atlas
 
-    if (!user.is_active)
-      return errorResponse(res, "Your account has been deactivated. Please contact support.", 403, "ACCOUNT_DISABLED");
+    let searchConditions = [];
 
-    user.last_login = new Date();
-    await user.save({ validateBeforeSave: false });
+    if (isEmail) {
+      searchConditions.push({ email: loginId.toLowerCase() });
+    } else {
+      // Normalize phone number (E.164, local 11-digit, +880...)
+      const norm = normalizePhoneNumber(loginId);
+      const candidates = new Set();
+      const rawDigits = loginId.replace(/[\s\-\(\)\+]/g, "");
 
-    const token = generateToken(user);
+      if (norm.isValid) {
+        candidates.add(norm.local);                 // '017XXXXXXXX'
+        candidates.add(`+${norm.international}`);    // '+88017XXXXXXXX'
+        candidates.add(norm.international);         // '88017XXXXXXXX'
+      }
+      if (rawDigits) candidates.add(rawDigits);
+      candidates.add(loginId);
 
-    await AuditLog.create({
-      actor_id: user._id,
-      actor_name: user.name,
-      actor_role: user.role,
-      action: "USER_LOGIN",
-      ip_address: req.ip
-    });
+      searchConditions.push({ phone: { $in: Array.from(candidates) } });
+      searchConditions.push({ admin_username: loginId.toUpperCase() });
+    }
 
-    return successResponse(res, { user, token }, "Login successful");
+    // Lookup users matching identifier with resilient fast-fallback
+    let matchedUsers = [];
+    let dbLookupError = null;
+
+    try {
+      matchedUsers = await User.find({ $or: searchConditions })
+        .select("+password")
+        .populate("hospital_id", "name short_name area address type")
+        .populate("pharmacy_id", "name area address phone")
+        .maxTimeMS(4000);
+    } catch (dbErr) {
+      dbLookupError = dbErr;
+      console.warn("⚠️ Database query timed out or failed in authController:", dbErr.message);
+    }
+
+    // If database returned users normally
+    if (matchedUsers && matchedUsers.length > 0) {
+      // Safety: prevent ambiguous logins if multiple accounts match
+      if (matchedUsers.length > 1) {
+        return errorResponse(
+          res,
+          "Multiple accounts match this identifier. Please sign in using your specific registered email address.",
+          409,
+          "AMBIGUOUS_IDENTIFIER"
+        );
+      }
+
+      const user = matchedUsers[0];
+
+      // Password comparison
+      if (!user.password || !(await user.comparePassword(password))) {
+        return errorResponse(res, "Invalid email/phone or password", 401, "INVALID_CREDENTIALS");
+      }
+
+      // Account active check
+      if (!user.is_active) {
+        return errorResponse(res, "Your account has been deactivated. Please contact support.", 403, "ACCOUNT_DISABLED");
+      }
+
+      user.last_login = new Date();
+      user.save({ validateBeforeSave: false }).catch(() => {});
+
+      const token = generateToken(user);
+
+      AuditLog.create({
+        actor_id: user._id,
+        actor_name: user.name,
+        actor_role: user.role,
+        action: "USER_LOGIN",
+        detail: `User logged in via ${isEmail ? "email" : "phone"} (${isEmail ? user.email : user.phone})`,
+        ip_address: req.ip
+      }).catch(() => {});
+
+      setAuthCookie(res, token);
+      return successResponse(res, { user, token }, "Login successful");
+    }
+
+    if (dbLookupError) {
+      return errorResponse(res, "Database service is momentarily reconnecting. Please retry in a few moments.", 503, "DATABASE_UNAVAILABLE");
+    }
+
+    return errorResponse(res, "Invalid email/phone or password", 401, "INVALID_CREDENTIALS");
   } catch (err) {
     next(err);
   }
@@ -562,3 +790,306 @@ exports.getMe = async (req, res, next) => {
   }
 };
 
+// POST /api/auth/forgot-password - Email & WhatsApp Recovery
+exports.forgotPassword = async (req, res, next) => {
+  try {
+    const { identifier, email, phone } = req.body;
+    const target = (identifier || email || phone || "").trim();
+    if (!target) {
+      return errorResponse(res, "Email address or WhatsApp phone number is required", 422, "IDENTIFIER_REQUIRED");
+    }
+
+    const isEmail = target.includes("@");
+    let searchConditions = [];
+    if (isEmail) {
+      searchConditions.push({ email: target.toLowerCase() });
+    } else {
+      const norm = normalizePhoneNumber(target);
+      const candidates = new Set();
+      const rawDigits = target.replace(/[\s\-\(\)\+]/g, "");
+      if (norm.isValid) {
+        candidates.add(norm.local);
+        candidates.add(`+${norm.international}`);
+        candidates.add(norm.international);
+      }
+      if (rawDigits) candidates.add(rawDigits);
+      candidates.add(target);
+      searchConditions.push({ phone: { $in: Array.from(candidates) } });
+    }
+
+    const matchedUsers = await User.find({ $or: searchConditions });
+
+    if (matchedUsers.length > 1) {
+      return errorResponse(
+        res,
+        "Multiple accounts match this contact. Please enter your specific registered email address.",
+        409,
+        "AMBIGUOUS_IDENTIFIER"
+      );
+    }
+
+    // Identify user securely without leaking existence
+    const user = matchedUsers[0] || null;
+
+    if (user && !user.is_active) {
+      return errorResponse(res, "This account is deactivated. Contact support.", 403, "ACCOUNT_DISABLED");
+    }
+
+    // Determine recovery destination & channel: prefer email via Nodemailer
+    const recoveryEmail = user?.email || (isEmail ? target.toLowerCase() : null);
+    const recoveryPhone = user?.phone || (!isEmail ? target : null);
+    const channel = recoveryEmail ? "email" : "whatsapp";
+    const rateFilter = recoveryEmail ? { email: recoveryEmail } : { phone: recoveryPhone };
+
+    const latestOtp = await OtpVerification.findOne({ ...rateFilter, purpose: "PASSWORD_RESET", verified: false }).sort({ createdAt: -1 });
+    if (latestOtp && latestOtp.last_resend_at) {
+      const elapsedMs = Date.now() - new Date(latestOtp.last_resend_at).getTime();
+      if (elapsedMs < 60000) {
+        const remainingSecs = Math.ceil((60000 - elapsedMs) / 1000);
+        return errorResponse(res, `Please wait ${remainingSecs} seconds before requesting another reset code.`, 429, "RATE_LIMITED");
+      }
+    }
+
+    if (user && (recoveryEmail || recoveryPhone)) {
+      await OtpVerification.updateMany(
+        { ...rateFilter, purpose: "PASSWORD_RESET", verified: false },
+        { $set: { verified: true } }
+      );
+
+      const otp = crypto.randomInt(100000, 999999).toString();
+      const otp_hash = hashOtp(otp);
+      const expires_at = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+
+      await OtpVerification.create({
+        email: recoveryEmail || undefined,
+        phone: recoveryPhone || undefined,
+        otp_hash,
+        purpose: "PASSWORD_RESET",
+        expires_at,
+        attempt_count: 0,
+        last_resend_at: new Date(),
+        verified: false
+      });
+
+      if (recoveryEmail) {
+        await sendPasswordResetEmail({ email: recoveryEmail, otp, name: user.name || "User" });
+      } else if (recoveryPhone) {
+        const { sendOtpWhatsApp } = require("../services/whatsappService");
+        await sendOtpWhatsApp({ phone: recoveryPhone, otp, expiryMinutes: 10 });
+      }
+    }
+
+    const maskedTarget = recoveryEmail
+      ? recoveryEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + "***" + c)
+      : recoveryPhone
+        ? recoveryPhone.replace(/(\d{3})\d+(\d{3})/, "$1****$2")
+        : target;
+
+    return successResponse(
+      res,
+      {
+        identifier: maskedTarget,
+        channel,
+        expires_in_seconds: 600,
+        resend_available_in_seconds: 60
+      },
+      "If an account is associated with this contact, a verification code has been dispatched."
+    );
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/auth/verify-forgot-otp
+exports.verifyForgotOtp = async (req, res, next) => {
+  try {
+    const { identifier, email, phone, otp } = req.body;
+    const target = (identifier || email || phone || "").trim();
+    if (!target || !otp) {
+      return errorResponse(res, "Contact identifier and 6-digit verification code are required", 422);
+    }
+
+    const cleanOtp = String(otp).trim();
+    if (!/^\d{6}$/.test(cleanOtp)) {
+      return errorResponse(res, "Verification code must be exactly 6 digits", 422, "INVALID_FORMAT");
+    }
+    if (req.body.password && (req.body.password.length < 8 || req.body.password.length > 128)) {
+      return errorResponse(res, "Password must be between 8 and 128 characters", 422, "INVALID_PASSWORD_LENGTH");
+    }
+    const isEmail = target.includes("@");
+    let searchConditions = [];
+    if (isEmail) {
+      searchConditions.push({ email: target.toLowerCase() });
+    } else {
+      const norm = normalizePhoneNumber(target);
+      const candidates = new Set();
+      const rawDigits = target.replace(/[\s\-\(\)\+]/g, "");
+      if (norm.isValid) {
+        candidates.add(norm.local);
+        candidates.add(`+${norm.international}`);
+        candidates.add(norm.international);
+      }
+      if (rawDigits) candidates.add(rawDigits);
+      candidates.add(target);
+      searchConditions.push({ phone: { $in: Array.from(candidates) } });
+    }
+
+    const user = await User.findOne({ $or: searchConditions });
+    if (!user) {
+      return errorResponse(res, "No active reset request found for this contact. Please request a new code.", 400, "NO_ACTIVE_OTP");
+    }
+
+    const otpFilter = [];
+    if (user.email) otpFilter.push({ email: user.email });
+    if (user.phone) otpFilter.push({ phone: user.phone });
+    if (isEmail) otpFilter.push({ email: target.toLowerCase() });
+
+    const record = await OtpVerification.findOne({
+      $or: otpFilter,
+      purpose: "PASSWORD_RESET",
+      verified: false
+    }).sort({ createdAt: -1 });
+
+    if (!record) {
+      return errorResponse(res, "No active reset code found. Please request a new one.", 400, "NO_ACTIVE_OTP");
+    }
+
+    if (new Date() > new Date(record.expires_at)) {
+      return errorResponse(res, "Reset code expired. Please request a new code.", 400, "EXPIRED_OTP");
+    }
+
+    if (record.attempt_count >= 5) {
+      return errorResponse(res, "Too many incorrect attempts. Please request a fresh code.", 429, "MAX_ATTEMPTS_EXCEEDED");
+    }
+
+    const inputHash = hashOtp(cleanOtp);
+    if (inputHash !== record.otp_hash) {
+      const updated = await OtpVerification.findOneAndUpdate(
+        { _id: record._id, verified: false, attempt_count: { $lt: 5 } },
+        { $inc: { attempt_count: 1 } },
+        { new: true }
+      );
+      const remaining = Math.max(0, 5 - (updated?.attempt_count || 5));
+      return errorResponse(res, `Incorrect verification code. ${remaining} attempt${remaining === 1 ? "" : "s"} remaining.`, 400, "INVALID_OTP");
+    }
+
+    const resetNonce = crypto.randomBytes(24).toString("hex");
+    const consumed = await OtpVerification.findOneAndUpdate(
+      { _id: record._id, verified: false, expires_at: { $gt: new Date() }, attempt_count: { $lt: 5 } },
+      { $set: { verified: true, "metadata.reset_nonce": resetNonce } },
+      { new: true }
+    );
+    if (!consumed) {
+      return errorResponse(res, "Verification code has already been used or expired.", 409, "OTP_ALREADY_USED");
+    }
+
+    const reset_token = jwt.sign(
+      { id: user._id, otp_id: consumed._id, reset_nonce: resetNonce, purpose: "PASSWORD_RESET" },
+      process.env.JWT_SECRET,
+      { expiresIn: "15m" }
+    );
+
+    return successResponse(res, { reset_token }, "Code verified. Please set your new password.");
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/auth/reset-password
+exports.resetPassword = async (req, res, next) => {
+  try {
+    const { reset_token, new_password, confirm_password } = req.body;
+    if (!reset_token || !new_password) {
+      return errorResponse(res, "Reset token and new password are required", 422);
+    }
+    if (new_password.length < 8 || new_password.length > 128) {
+      return errorResponse(res, "Password must be between 8 and 128 characters", 422, "INVALID_PASSWORD_LENGTH");
+    }
+    if (confirm_password && new_password !== confirm_password) {
+      return errorResponse(res, "Passwords do not match", 422, "PASSWORD_MISMATCH");
+    }
+
+    let decoded;
+    try {
+      decoded = jwt.verify(reset_token, process.env.JWT_SECRET);
+    } catch {
+      return errorResponse(res, "Reset session has expired or is invalid. Please start over.", 400, "INVALID_RESET_TOKEN");
+    }
+
+    if (decoded.purpose !== "PASSWORD_RESET") {
+      return errorResponse(res, "Invalid reset token", 400, "INVALID_RESET_TOKEN");
+    }
+
+    const resetChallenge = await OtpVerification.findOneAndUpdate(
+      {
+        _id: decoded.otp_id,
+        purpose: "PASSWORD_RESET",
+        verified: true,
+        "metadata.reset_nonce": decoded.reset_nonce,
+        "metadata.reset_used_at": { $exists: false },
+        expires_at: { $gt: new Date() }
+      },
+      { $set: { "metadata.reset_used_at": new Date() } },
+      { new: true }
+    );
+    if (!resetChallenge) {
+      return errorResponse(res, "Reset session has already been used or expired.", 400, "INVALID_RESET_TOKEN");
+    }
+
+    const user = await User.findById(decoded.id).select("+password");
+    if (!user) return errorResponse(res, "Account not found", 404);
+
+    user.password = new_password;
+    await user.save();
+
+    await AuditLog.create({
+      actor_id: user._id,
+      actor_name: user.name,
+      actor_role: user.role,
+      action: "PASSWORD_RESET",
+      detail: `Password reset successfully via verified OTP for ${user.email || user.phone}`,
+      ip_address: req.ip
+    });
+
+    // Record password change event in account inventory without credentials
+    await recordPasswordChange({
+      userId: user._id,
+      event: "PASSWORD_RESET",
+      actorRole: user.role,
+      detail: "Password reset completed via verified OTP"
+    });
+
+    return successResponse(res, {}, "Password reset successful. You can now sign in with your new password.");
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.changePassword = async (req, res, next) => {
+  try {
+    const current_password = req.body.current_password ?? req.body.currentPassword;
+    const new_password = req.body.new_password ?? req.body.newPassword;
+    const confirm_password = req.body.confirm_password;
+    if (!current_password || !new_password) return errorResponse(res, "Current password and new password are required", 422);
+    if (typeof current_password !== 'string' || typeof new_password !== 'string' || new_password.length < 6 || Buffer.byteLength(new_password) > 72) return errorResponse(res, 'Use a new password of at least 6 characters and at most 72 UTF-8 bytes', 422, 'INVALID_PASSWORD');
+    if (confirm_password && new_password !== confirm_password) return errorResponse(res, "Passwords do not match", 422, "PASSWORD_MISMATCH");
+    const user = await User.findById(req.user.id).select("+password");
+    if (!user) return errorResponse(res, "User not found", 404);
+    if (!user.password) return errorResponse(res, "No password set on this account. Use Forgot Password to set one.", 400, "NO_PASSWORD");
+    const isMatch = await user.comparePassword(current_password);
+    if (!isMatch) return errorResponse(res, "Current password is incorrect", 401, "WRONG_PASSWORD");
+    user.password = new_password; await user.save();
+    await AuditLog.create({ actor_id: user._id, actor_name: user.name, actor_role: user.role, action: "PASSWORD_CHANGED", detail: "Password changed by authenticated user " + user.email, ip_address: req.ip });
+    await recordPasswordChange({ userId: user._id, event: "PASSWORD_CHANGED", actorRole: user.role, detail: "Password changed by authenticated user" });
+    return successResponse(res, {}, "Password changed successfully.");
+  } catch (err) { next(err); }
+};
+
+exports.logout = async (req, res, next) => {
+  try {
+    clearAuthCookie(res);
+    return successResponse(res, null, "Logged out successfully");
+  } catch (err) {
+    next(err);
+  }
+};

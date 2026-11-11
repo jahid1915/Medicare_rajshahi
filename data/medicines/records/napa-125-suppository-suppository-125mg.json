@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_napa-125-suppository-suppository-125mg_bcc02ee1",
+  "slug": "napa-125-suppository-suppository-125mg",
+  "identity": {
+    "brandName": "Napa 125 Suppository",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "125mg",
+    "dosageForm": "Suppository",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Suppository"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:28.868Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "44e31be2853ea5bcd1d49b6c9cb623f3d8ffd154cefc3c3d3647231d6ce533ab",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/detail.webp",
+        "checksumSha256": "c8f42009b85c673633b6898b0dc59b838ca1b523893b1a45074efcedcc95fa3e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/thumbnail.webp",
+        "checksumSha256": "75b952e0e22fe0e9e8bb246bdf82e7498cecfcb2be00b3b8ecffe51158299616"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/napa-125-suppository-suppository-125mg/44e31be2853e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "napa-125-suppository-125mg.png",
+        "checksumSha256": "bcc02ee14504cc6bb7c05006c0e083abc9936b2f5cb244f40a9567eab8a4ca6d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\napa-125-suppository-125mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12465/napa-125-suppository-125mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:28.868Z",
+    "lastUpdatedAt": "2026-10-28T08:01:28.868Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:28.868Z"
+  }
+}

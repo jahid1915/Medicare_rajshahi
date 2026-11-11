@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_safi-450ml-other-other-450ml_a8793f50",
+  "slug": "safi-450ml-other-other-450ml",
+  "identity": {
+    "brandName": "Safi 450ml Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "450ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "2) Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:01.136Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "04283e780617b1e0c73c589f365354c727052f1596fb2524dc7569e021e6cd61",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/detail.webp",
+        "checksumSha256": "2238cd25837e84f288f298dd3bb90c79557e285eed2245e34d99303e61d2954c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/thumbnail.webp",
+        "checksumSha256": "c81e7d828966af43b5d209fdb15b2828b811aea083422b89482c516d40ccb902"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "safi-450ml.png",
+        "checksumSha256": "a8793f50e9c665b01c322847b512812b3e55e5c7f6e27b5c32c672d4f998527a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\safi-450ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28214/safi-450ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:01.136Z",
+    "lastUpdatedAt": "2026-10-28T07:56:01.136Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:01.136Z"
+  }
+}

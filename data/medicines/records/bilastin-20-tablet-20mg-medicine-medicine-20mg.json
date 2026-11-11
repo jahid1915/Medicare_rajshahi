@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bilastin-20-tablet-20mg-medicine-medicine-20mg_dae64293",
+  "slug": "bilastin-20-tablet-20mg-medicine-medicine-20mg",
+  "identity": {
+    "brandName": "bilastin 20 tablet 20mg Medicine",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:21.052Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "c140da729bf15dd301b7ab564281c92440060c2a192c8a58fdb67f8e95c3fe99",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/detail.webp",
+        "checksumSha256": "773ff0346c84e55ad25df708b13b822c29793bdd0d2cde5ee7224e45c9934d61"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/thumbnail.webp",
+        "checksumSha256": "7d65dabdc6d3ed56da1f73be28a9ceec1c83b97247bc1b7e8681e23cbdf93e2f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bilastin-20-tablet-20mg.png",
+        "checksumSha256": "dae64293d3a5e3e90f28dfb3ceefeadb7b2abe5cfb5dea9656125aa24e4770e1",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\bilastin-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2579/bilastin-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:21.052Z",
+    "lastUpdatedAt": "2026-10-28T08:03:21.052Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:21.052Z"
+  }
+}

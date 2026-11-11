@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_feviz-plus-capsule-capsule_e9f8895b",
+  "slug": "feviz-plus-capsule-capsule",
+  "identity": {
+    "brandName": "Feviz PLUS Capsule",
+    "genericName": "Elemental Iron (ron Polymaltose Complex) + Folic Acid + Zin +",
+    "activeIngredients": [
+      "Elemental Iron (ron Polymaltose Complex)",
+      "Folic Acid",
+      "Zin"
+    ],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (1 Strip) =",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 554.18,
+    "listPrice": 615.76,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1 Strip) =",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:24.267Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "38441679e325547efaa18ecfae70a6e38c4a44d9fef87504a7757dd150a082cf",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/detail.webp",
+        "checksumSha256": "b8dfe6c933343da1608c35d9c41e7d1091daec15f6b231db472c106fee20c228"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/thumbnail.webp",
+        "checksumSha256": "97fe27a9c23b825997f92f222d252567522758325c4b441edb6221da83116b3c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "feviz-plus-capsule.png",
+        "checksumSha256": "e9f8895b7edc3141c10f04aadeacb62ee8614f627c2837b0f4b5d66d2cdbb043",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\feviz-plus-capsule.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7536/feviz-plus-capsule"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:24.267Z",
+    "lastUpdatedAt": "2026-10-28T07:56:24.267Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:24.267Z"
+  }
+}

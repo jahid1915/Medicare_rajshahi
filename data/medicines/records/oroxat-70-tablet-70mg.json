@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_oroxat-70-tablet-70mg_c4f4172d",
+  "slug": "oroxat-70-tablet-70mg",
+  "identity": {
+    "brandName": "Oroxat 70",
+    "genericName": "Roxadustat",
+    "activeIngredients": [
+      "Roxadustat"
+    ],
+    "strength": "70mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(70mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(70mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:41.755Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "bc95e5b111036d9993ebd99a0503a03d038401684a6ee5e4a859274eb6217b90",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/detail.webp",
+        "checksumSha256": "61b6c2d51b9d96b073dce021683bebeee45a78d99f84483d437786d181acd91e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/thumbnail.webp",
+        "checksumSha256": "fa492776efaa60a4f7b4b420fe829d9817c704d4fab45abc4adb56cdd62cf3d2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "oroxat-70-tablet-70mg.png",
+        "checksumSha256": "c4f4172d7a4ce0613931072a75f9c1260c8b286ebe8040ff1b5cbcb6bb875dca",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\oroxat-70-tablet-70mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/52770/oroxat-70-tablet-70mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:41.755Z",
+    "lastUpdatedAt": "2026-10-28T07:56:41.755Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:41.755Z"
+  }
+}

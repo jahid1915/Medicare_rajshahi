@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_filofer-30-capsule-capsule-30mg_e1c20379",
+  "slug": "filofer-30-capsule-capsule-30mg",
+  "identity": {
+    "brandName": "Filofer 30 Capsule",
+    "genericName": "Ferric Maltol",
+    "activeIngredients": [
+      "Ferric Maltol"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(30mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:25.173Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "3cc94a9ececbc42850c22929809e78c9deb73be0520850c0ec87f9324e134beb",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/detail.webp",
+        "checksumSha256": "d686618d978afed1b535f71fe86961447b1e78edfb59b5623453724dd1ae9350"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/thumbnail.webp",
+        "checksumSha256": "63204f7235e0757d5c3fe24f5a9481e5602a9bc240b5dce48ef5708e896bd85d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "filofer-30-capsule-30mg.png",
+        "checksumSha256": "e1c203792af4e6195f4500dee987274e652ed08db62ba4d6dc0d0e4106f62112",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\filofer-30-capsule-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/49233/filofer-30-capsule-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:25.173Z",
+    "lastUpdatedAt": "2026-10-28T07:56:25.173Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:25.173Z"
+  }
+}

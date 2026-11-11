@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_oasis-eye-gel-topicalointment_311a6256",
+  "slug": "oasis-eye-gel-topicalointment",
+  "identity": {
+    "brandName": "Oasis Eye Gel",
+    "genericName": "Hypromellose 0.3 % Eye prep",
+    "activeIngredients": [
+      "Hypromellose 0.3 % Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:23.553Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "2ca1d48bc789d287e95b53e57b158f66d16b9b36ef4e4d77ac0635444639b1b5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/detail.webp",
+        "checksumSha256": "5b427493323d68edb9b3f72029a1fb688a580db06c44ce262678240673b07b34"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/thumbnail.webp",
+        "checksumSha256": "e575117b697869f95d8372972fa31bad832674f1c3c904115c94ce0e20a3e35e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/oasis-eye-gel-topicalointment/2ca1d48bc789/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "oasis-eye-gel-eye-gel-0-30.png",
+        "checksumSha256": "311a62567e62fbeeccc747122d475b2a5c3fde8b66ec832e78e5e323845346da",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\oasis-eye-gel-eye-gel-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/72998/oasis-eye-gel-eye-gel-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:01:23.554Z",
+    "lastUpdatedAt": "2026-10-28T06:01:23.554Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:23.554Z"
+  }
+}

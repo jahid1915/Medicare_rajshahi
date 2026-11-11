@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_vita-d3-40000-capsule-capsule-40000iu_9cdb0f7c",
+  "slug": "vita-d3-40000-capsule-capsule-40000iu",
+  "identity": {
+    "brandName": "Vita D3 40000 Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "40000iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(400001U)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5157.5,
+    "listPrice": 5730.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(400001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:58.521Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "063c19607a9edf9173523b9845f64eec70fd1d20dedb2a87ffb06c54b5bd20a0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/detail.webp",
+        "checksumSha256": "ba778fe76653ae4c7fb8786e1a04979e16bf8428fe2432c24d6ad872907764d2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/thumbnail.webp",
+        "checksumSha256": "d28f3cc222d2d25747374a0df81820c7a588db148b231b1836b672e8233fc3ca"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "vita-d3-40000-capsule-40000iu.png",
+        "checksumSha256": "9cdb0f7c851a7d1ad2646c9e0a02df8c44ee22e39eb600360be58b436c06de8d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\vita-d3-40000-capsule-40000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23210/vita-d3-40000-capsule-40000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:58.521Z",
+    "lastUpdatedAt": "2026-10-28T08:04:58.521Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:58.521Z"
+  }
+}

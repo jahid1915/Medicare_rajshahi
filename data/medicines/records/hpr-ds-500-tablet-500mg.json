@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hpr-ds-500-tablet-500mg_cf12c104",
+  "slug": "hpr-ds-500-tablet-500mg",
+  "identity": {
+    "brandName": "HPR DS 500",
+    "genericName": "Mefenamic Acid",
+    "activeIngredients": [
+      "Mefenamic Acid"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "5 pacific Pharmaceuticals Lia. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:07.754Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "ba4da0a83a7f53bf0611e8ed1780effab4015e28c952681d31b9e4f4426f7d83",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/detail.webp",
+        "checksumSha256": "54761695b563fba908f5fd0bc10041f7b28c154da152a702123da84e370a7680"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/thumbnail.webp",
+        "checksumSha256": "10c69f871f60937b75180f4762d1319d6528a878d927ca9289d7b69b4758b1a1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/hpr-ds-500-tablet-500mg/ba4da0a83a7f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hpr-ds-500-tablet-500mg.png",
+        "checksumSha256": "cf12c1042f97db91d430dbc2a68a9f88382780645aa784a08736d59312942bf3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\hpr-ds-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9182/hpr-ds-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:07.754Z",
+    "lastUpdatedAt": "2026-10-28T07:59:07.754Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:07.754Z"
+  }
+}

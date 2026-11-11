@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_orsaline-smc-other-other-105gm_1b4e976d",
+  "slug": "orsaline-smc-other-other-105gm",
+  "identity": {
+    "brandName": "Orsaline (SMC) Other",
+    "genericName": "Glucose (Dextrose) Anhydrous + Potassium Chloride + Tri-sodit",
+    "activeIngredients": [
+      "Glucose (Dextrose) Anhydrous",
+      "Potassium Chloride",
+      "Tri-sodit"
+    ],
+    "strength": "10/5gm",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "WM smcenterprise Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 55.42,
+    "listPrice": 61.58,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:18.013Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "c119b5ff7bf09e1816e10a0f156b7c2904e0924a64178a6c90e6db311476e419",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/detail.webp",
+        "checksumSha256": "19b63123713253312f53669276fd991350b54cfdce31238a9a76c25bd3995d32"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/thumbnail.webp",
+        "checksumSha256": "0525db882304153e7fcbf8b729967a3dc9422f8adbff52a7660fb8a06b6ecd1c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "orsaline-smc-powder-10-5gm.png",
+        "checksumSha256": "1b4e976d0e7a99f0ccdf5d87514ae75ffcd646adeb6766b018b4c2c9bcb06a66",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\orsaline-smc-powder-10-5gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27204/orsaline-smc-powder-10-5gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:18.013Z",
+    "lastUpdatedAt": "2026-10-28T08:02:18.013Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:18.013Z"
+  }
+}

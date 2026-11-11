@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bioprem-1-capsule-capsule-1mg_ff044815",
+  "slug": "bioprem-1-capsule-capsule-1mg",
+  "identity": {
+    "brandName": "Bioprem 1 Capsule",
+    "genericName": "Biotin",
+    "activeIngredients": [
+      "Biotin"
+    ],
+    "strength": "1mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(1mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(1mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:27.328Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "c49f583d4215cad6d070957feaae1a2852cdc61461d193a4f69d1c3bd944630a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/detail.webp",
+        "checksumSha256": "c2031dc8da738ad8459e913522f315eef52b31c55b1249008f1d60428e4074d7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/thumbnail.webp",
+        "checksumSha256": "1328de5b4a09bba9353680e86d8a5c2b5688706e0f6c86f8359cf1c2ea4285d1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bioprem-1-capsule-1mg.png",
+        "checksumSha256": "ff0448154375c0e532a6326ffae5b7e1fd4ba5c4b9985e3300ddea935ea2dbd0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\bioprem-1-capsule-1mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/40178/bioprem-1-capsule-1mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:27.328Z",
+    "lastUpdatedAt": "2026-10-28T07:55:27.328Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:27.328Z"
+  }
+}

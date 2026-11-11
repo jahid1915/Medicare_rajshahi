@@ -1,6 +1,8 @@
 const mongoose = require("mongoose");
 
 const appointmentSchema = new mongoose.Schema({
+  agentRequestKey: { type: String },
+  clientRequestKey: { type: String },
   // Identifiers
   appointmentId: {
     type: String,
@@ -43,7 +45,10 @@ const appointmentSchema = new mongoose.Schema({
       "ONLINE",
       "IN_PERSON",
       "ONLINE_CONSULTATION",
-      "IN_PERSON_CONSULTATION"
+      "IN_PERSON_CONSULTATION",
+      "chamber",
+      "CHAMBER",
+      "offline"
     ],
     default: "Online Consultation"
   },
@@ -120,6 +125,8 @@ const appointmentSchema = new mongoose.Schema({
     default: "PENDING"
   },
   pdfUrl: { type: String, default: null },
+  pdfAccessTokenHash: { type: String, select: false, default: null },
+  pdfAccessTokenExpiresAt: { type: Date, select: false, default: null },
 
   // Patient Snapshot
   patientName: { type: String },
@@ -183,6 +190,17 @@ appointmentSchema.pre("save", function(next) {
 });
 
 // Indexes for high performance and fast slot availability checks
+appointmentSchema.index({ doctorId: 1, appointmentDate: -1 });
+appointmentSchema.index({ patientEmail: 1, appointmentDate: -1 });
+appointmentSchema.index(
+  { doctorId: 1, appointmentDate: 1, time_slot: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      status: { $in: ["CONFIRMED", "confirmed", "PENDING_PAYMENT", "awaiting_payment"] }
+    }
+  }
+);
 appointmentSchema.index(
   { doctorId: 1, branchId: 1, appointmentDate: 1, time_slot: 1 },
   {
@@ -195,6 +213,7 @@ appointmentSchema.index(
 appointmentSchema.index({ doctorId: 1, branchId: 1, appointmentDate: 1, time_slot: 1, status: 1 });
 appointmentSchema.index({ patientId: 1, appointmentDate: -1 });
 appointmentSchema.index({ status: 1, holdExpiresAt: 1 });
+appointmentSchema.index({ patientId: 1, agentRequestKey: 1 }, { unique: true, partialFilterExpression: { agentRequestKey: { $type: 'string' } } });
+appointmentSchema.index({ patientId: 1, clientRequestKey: 1 }, { unique: true, partialFilterExpression: { clientRequestKey: { $type: 'string' } } });
 
 module.exports = mongoose.model("Appointment", appointmentSchema);
-

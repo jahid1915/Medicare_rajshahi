@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_co-dopa-110-tablet-10mg100mg_f111c02f",
+  "slug": "co-dopa-110-tablet-10mg100mg",
+  "identity": {
+    "brandName": "Co-Dopa 110",
+    "genericName": "Carbidopa + Levodopa",
+    "activeIngredients": [
+      "Carbidopa",
+      "Levodopa"
+    ],
+    "strength": "10mg/100mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": ": Tablet-(10mg+100mg)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": ": Tablet-(10mg+100mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:32.427Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "a8c3e3cfc12090acaba9d4f2d63438c6f3f72ed573fdc95e783321137151e26f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/detail.webp",
+        "checksumSha256": "0e7cdc1dc24934255fef631c8cf174a45025a59f69c8b483a22eea0278cfc3fd"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/thumbnail.webp",
+        "checksumSha256": "51ba94397dbd9a5940394649c031001509328b60fc20361b53a16debc1b510b2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "co-dopa-110-tablet-10mg-100mg.png",
+        "checksumSha256": "f111c02f4d723308d01720b5087e14ffe4d07aee2da8c2bbde1950dad07ae88c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\co-dopa-110-tablet-10mg-100mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4454/co-dopa-110-tablet-10mg-100mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:32.427Z",
+    "lastUpdatedAt": "2026-10-28T07:59:32.427Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:32.427Z"
+  }
+}

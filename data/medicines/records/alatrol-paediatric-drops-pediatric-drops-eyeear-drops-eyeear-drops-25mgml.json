@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml_a918c420",
+  "slug": "alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml",
+  "identity": {
+    "brandName": "Alatrol Paediatric Drops Pediatric Drops Eye/Ear Drops",
+    "genericName": "Cetirizine Dihydrochloride",
+    "activeIngredients": [
+      "Cetirizine Dihydrochloride"
+    ],
+    "strength": "2/5mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(2.5mg/mi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 25.2,
+    "listPrice": 28,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(2.5mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:13.278Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "84c342f111ba7713af60be6beaa85e69b30a2af13e61e5fe2e7bbe70f496467c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/detail.webp",
+        "checksumSha256": "9e2e11579a0345aa2af40dc0458126adc149a043c49730f8834d2d64e9e64288"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/thumbnail.webp",
+        "checksumSha256": "c52117e1bfe6f18934da41b8b146d26885907c241e60c3ba96dec95d42ac83f0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alatrol-paediatric-drops-pediatric-drops-2-5mg-ml.png",
+        "checksumSha256": "a918c420823bd7ed9c570af82d51402926455d47f49af05925d2892eabc5501c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\alatrol-paediatric-drops-pediatric-drops-2-5mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23000/alatrol-paediatric-drops-pediatric-drops-2-5mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:13.278Z",
+    "lastUpdatedAt": "2026-10-28T08:03:13.278Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:13.278Z"
+  }
+}

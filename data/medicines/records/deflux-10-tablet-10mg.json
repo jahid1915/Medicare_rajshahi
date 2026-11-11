@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_deflux-10-tablet-10mg_157ba2ff",
+  "slug": "deflux-10-tablet-10mg",
+  "identity": {
+    "brandName": "Deflux 10",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:34.028Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "2b43396030f1291d8cc635c24139c3b04ecf489d5c714c7142b1528cf4ce2cf7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/detail.webp",
+        "checksumSha256": "fcbbfdd5e7a4cc92f92f8dfcaa7ccdfd6e84f56c61efdb1bd7628bf83ef04f57"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/thumbnail.webp",
+        "checksumSha256": "851aa570b46fa6403bfc06b7288c3c743c162a663a7dbe59b0a4bc142b648a51"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "deflux-10-tablet-10mg.png",
+        "checksumSha256": "157ba2ff88a92db2ee3f58e26aac77417a267905322cd52393534d05f803be80",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\deflux-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5076/deflux-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:34.028Z",
+    "lastUpdatedAt": "2026-10-28T08:02:34.028Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:34.028Z"
+  }
+}

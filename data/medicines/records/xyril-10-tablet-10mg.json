@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xyril-10-tablet-10mg_ff7369db",
+  "slug": "xyril-10-tablet-10mg",
+  "identity": {
+    "brandName": "Xyril 10",
+    "genericName": "Hydroxyzine Hydrochloride",
+    "activeIngredients": [
+      "Hydroxyzine Hydrochloride"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:42.201Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "574522b841c435bd7ebf54f7413d5d452ac3546537c5d790d847ecfcc94336a1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/detail.webp",
+        "checksumSha256": "6bd87eeccd6b0e67efc82f447472eb3ca144a391f1318a61802090f22d01f296"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/thumbnail.webp",
+        "checksumSha256": "05a4c02ff3e094e1dbdb4d2144f9d547dc14aecf3c6610276343d8e1ab9fb797"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xyril-10-tablet-10mg.png",
+        "checksumSha256": "ff7369db07b4cfa7fd1ea4887898ff7c1a2487f9b7a47a5f0655b76c99239260",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\xyril-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20656/xyril-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:42.201Z",
+    "lastUpdatedAt": "2026-10-28T08:03:42.201Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:42.201Z"
+  }
+}

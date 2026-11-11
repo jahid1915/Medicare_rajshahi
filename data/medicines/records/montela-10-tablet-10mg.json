@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_montela-10-tablet-10mg_90292f43",
+  "slug": "montela-10-tablet-10mg",
+  "identity": {
+    "brandName": "Montela 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:59.793Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "dbd218e1d5b03ad84044a025066119defdd4ece92d12c4c3df52d429be30407a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/detail.webp",
+        "checksumSha256": "b7c07ef9dfb8d39a883315ea6cb791bab8649e59816c0ed180d51b18de37d727"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/thumbnail.webp",
+        "checksumSha256": "76f36f2d7476924c59e767b11aecffcc663ab4609eb04f5589d038d111ad1fd5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "montela-10-tablet-10mg.png",
+        "checksumSha256": "90292f43e2b17b4cc2acc657156776366265a51a6ce5747adb19fab83007d8ea",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\montela-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26083/montela-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:59.793Z",
+    "lastUpdatedAt": "2026-10-28T08:03:59.793Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:59.793Z"
+  }
+}

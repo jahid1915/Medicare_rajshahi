@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_giloba-60-other-other_a2585855",
+  "slug": "giloba-60-other-other",
+  "identity": {
+    "brandName": "Giloba 60 Other",
+    "genericName": "Ginkgo Biloba",
+    "activeIngredients": [
+      "Ginkgo Biloba"
+    ],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "6 Capsules (15trip)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "6 Capsules (15trip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:46.028Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/giloba-60-other-other/ad255d454655/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/giloba-60-other-other/ad255d454655/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "ad255d454655965794bb97843848d8f37f4f8e310ceed2cf8963c73a0a728cc3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/giloba-60-other-other/ad255d454655/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/giloba-60-other-other/ad255d454655/detail.webp",
+        "checksumSha256": "9a67a4b9fed432c69f02ffe751ba25c3eaf914318683b1218d0472d4f38413cd"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/giloba-60-other-other/ad255d454655/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/giloba-60-other-other/ad255d454655/thumbnail.webp",
+        "checksumSha256": "ba3139ac3d2c3f5f1ad14ac7311d95029904d66791800508f7ed34340e498814"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/giloba-60-other-other/ad255d454655/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/giloba-60-other-other/ad255d454655/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "giloba-60.png",
+        "checksumSha256": "a258585549d92dca22f70f4a2627df8179f0a80f663af113c3e0643596d9e69d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\giloba-60.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27970/giloba-60"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:46.028Z",
+    "lastUpdatedAt": "2026-10-28T07:55:46.028Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:46.028Z"
+  }
+}

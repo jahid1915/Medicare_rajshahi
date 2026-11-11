@@ -79,11 +79,11 @@ export function AuthProvider({ children }) {
     return data.data;
   }, [saveSession]);
 
-  const sendOtp = useCallback(async ({ phone, email, purpose }) => {
+  const sendOtp = useCallback(async ({ phone, email, purpose, channel }) => {
     const res = await fetch(`${API_BASE}/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, email, purpose })
+      body: JSON.stringify({ phone, email, purpose, channel })
     });
     const data = await res.json();
     if (!res.ok) {
@@ -114,6 +114,84 @@ export function AuthProvider({ children }) {
   const resendPatientOtp = sendOtp;
   const verifyPatientOtp = verifyOtp;
   const verifyPatientCheckout = verifyOtp;
+
+  // ── Password Reset Flow ────────────────────────────────────────────────────
+
+  /** Step 1: Request a password reset OTP sent to email or WhatsApp */
+  const forgotPassword = useCallback(async (target) => {
+    const payload = typeof target === 'string' 
+      ? (target.includes('@') ? { email: target } : { identifier: target, phone: target })
+      : target;
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const err = new Error(data.message || 'Failed to send reset code');
+      err.code = data.code;
+      throw err;
+    }
+    return data.data;
+  }, []);
+
+  /** Step 2: Verify the 6-digit OTP — returns { reset_token } */
+  const verifyForgotOtp = useCallback(async (target, otp) => {
+    const payload = typeof target === 'string'
+      ? (target.includes('@') ? { email: target, otp } : { identifier: target, phone: target, otp })
+      : { ...target, otp };
+    const res = await fetch(`${API_BASE}/auth/verify-forgot-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const err = new Error(data.message || 'Invalid verification code');
+      err.code = data.code;
+      throw err;
+    }
+    return data.data;
+  }, []);
+
+  /** Step 3: Reset password using the JWT reset token */
+  const resetPassword = useCallback(async (reset_token, new_password, confirm_password) => {
+    const res = await fetch(`${API_BASE}/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reset_token, new_password, confirm_password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const err = new Error(data.message || 'Failed to reset password');
+      err.code = data.code;
+      throw err;
+    }
+    return data.data;
+  }, []);
+
+  /** Authenticated: change password (requires current password) */
+  const changePassword = useCallback(async ({ current_password, new_password, confirm_password }) => {
+    const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');
+    const res = await fetch(`${API_BASE}/auth/change-password`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${currentToken}`
+      },
+      body: JSON.stringify({ current_password, new_password, confirm_password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const err = new Error(data.message || 'Failed to change password');
+      err.code = data.code;
+      throw err;
+    }
+    return data.data;
+  }, [token]);
+
+  // ── Profile ────────────────────────────────────────────────────────────────
 
   const updateProfile = useCallback(async (profileData) => {
     const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');
@@ -176,6 +254,10 @@ export function AuthProvider({ children }) {
     verifyPatientOtp,
     resendPatientOtp,
     verifyPatientCheckout,
+    forgotPassword,
+    verifyForgotOtp,
+    resetPassword,
+    changePassword,
     updateProfile,
     fetchProfile,
     logout,
@@ -197,3 +279,4 @@ export function useAuth() {
 }
 
 export default AuthContext;
+

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_maxpro-mups-20-tablet-20mg_d8d10b7f",
+  "slug": "maxpro-mups-20-tablet-20mg",
+  "identity": {
+    "brandName": "Maxpro Mups 20",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 127.4,
+    "listPrice": 141.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:16.189Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "d3b8ca4ea81b56f06f97e9d98c2e35da66ab09c60fdafb0b48f66d3fcb780c24",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/detail.webp",
+        "checksumSha256": "c01a8a6b37b3a9a3bfff507e3e5e408ee27257243a9876905a9bc81ad1345756"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/thumbnail.webp",
+        "checksumSha256": "12edba4141eb4541d348dc0254f3194e0969b7ba44fd683199646bf1b1547fbe"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "maxpro-mups-20-tablet-20mg.png",
+        "checksumSha256": "d8d10b7ff9442e52956d00f5a67cb13e7f4c40373b16134dc579b771a9b546be",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\maxpro-mups-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28294/maxpro-mups-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:16.189Z",
+    "lastUpdatedAt": "2026-10-28T07:59:16.189Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:16.189Z"
+  }
+}

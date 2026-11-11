@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_famotack-syrup-syrup-40mg5ml_2a8f1159",
+  "slug": "famotack-syrup-syrup-40mg5ml",
+  "identity": {
+    "brandName": "Famotack Syrup",
+    "genericName": "Famotidine",
+    "activeIngredients": [
+      "Famotidine"
+    ],
+    "strength": "40mg/5ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(40mg/Smi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 549.5,
+    "listPrice": 610.56,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(40mg/Smi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:44.995Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "df2e0259fc4a3d8e72fbab10d180b67ff3c9a2560d03e0d20c1215bc764c12cb",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/detail.webp",
+        "checksumSha256": "4475217da151495cfa9f683ba59ff99c8a29e84e5174080fe2bcb23dc4df9541"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/thumbnail.webp",
+        "checksumSha256": "430091939bc39b72dd2c45185dd9dd550866eb0de273302af31ebc0e0a61e001"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "famotack-syrup-40mg-5ml.png",
+        "checksumSha256": "2a8f1159702b465396710d1234b624e62e58ed28b4a158eb0dc8c074ec9b9f7a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\famotack-syrup-40mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/59808/famotack-syrup-40mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:44.995Z",
+    "lastUpdatedAt": "2026-10-28T08:02:44.995Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:44.995Z"
+  }
+}

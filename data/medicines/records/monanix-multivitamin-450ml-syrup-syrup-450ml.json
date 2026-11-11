@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monanix-multivitamin-450ml-syrup-syrup-450ml_cd0562b8",
+  "slug": "monanix-multivitamin-450ml-syrup-syrup-450ml",
+  "identity": {
+    "brandName": "Monanix Multivitamin 450ml Syrup",
+    "genericName": "Multivitamins",
+    "activeIngredients": [
+      "Multivitamins"
+    ],
+    "strength": "450ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "syrup-(450mi)",
+    "manufacturer": "Renix Laboratories (Unani) Lid >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "syrup-(450mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:51.591Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "b8183b1e94903ab9bdcfa0275c454f7b83c19bd0e0aa0c13572c7271212b0b7c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/detail.webp",
+        "checksumSha256": "5ad6b074dae008124e992a75869b94d14ca788c0366ab7db99500d2f8d3a6316"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/thumbnail.webp",
+        "checksumSha256": "d7fb586693bf2b7982f513f9204e871f4932819054978df3279923c948583194"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monanix-multivitamin-450ml-syrup-450ml.png",
+        "checksumSha256": "cd0562b87f61ba3bbbf1527a4c1bf5bb3ccd8760b1912fb2608605b87b7a4f7d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\monanix-multivitamin-450ml-syrup-450ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/64071/monanix-multivitamin-450ml-syrup-450ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:51.592Z",
+    "lastUpdatedAt": "2026-10-28T07:55:51.592Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:51.592Z"
+  }
+}

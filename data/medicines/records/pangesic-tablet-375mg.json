@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pangesic-tablet-375mg_188acf10",
+  "slug": "pangesic-tablet-375mg",
+  "identity": {
+    "brandName": "Pangesic",
+    "genericName": "Paracetamol + Tramadol Hydrochloride",
+    "activeIngredients": [
+      "Paracetamol",
+      "Tramadol Hydrochloride"
+    ],
+    "strength": "37/5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(325mg+37.5mg)",
+    "manufacturer": "2. RenataLimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 543.2,
+    "listPrice": 603.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(325mg+37.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:35.784Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "e85a49e9bece3d9a70434cdaca9c22bc0a33403b9d87df19a01386a62c83b885",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/detail.webp",
+        "checksumSha256": "91d61e73a8f711fc624b953212adb8182c81c5b119450d3a75c350a79a2f5408"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/thumbnail.webp",
+        "checksumSha256": "d219e9d174f86d0ef438bfea387d11ad72d790eb848ffe0d61ced72940d1c58a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pangesic-tablet-325mg-37-5mg.png",
+        "checksumSha256": "188acf10c9822c58ce02c665b158515a021d71c0ae16996dec93a496695c0a75",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\pangesic-tablet-325mg-37-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/33208/pangesic-tablet-325mg-37-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:35.784Z",
+    "lastUpdatedAt": "2026-10-28T08:01:35.784Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:35.784Z"
+  }
+}

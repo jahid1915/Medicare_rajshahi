@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flexibac-10-tablet-10mg_55cfed55",
+  "slug": "flexibac-10-tablet-10mg",
+  "identity": {
+    "brandName": "Flexibac 10",
+    "genericName": "Baclofen",
+    "activeIngredients": [
+      "Baclofen"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5148.5,
+    "listPrice": 5720.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:06.576Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "2bb0ed022b0e93e210a4ebbde942f940140549bf26cf6c6b701078cc0d2951e4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/detail.webp",
+        "checksumSha256": "a6af6d8ad4b75dd139cfd1c36e60d81ccea91871e9790aa3b6e44be1a98b78e1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/thumbnail.webp",
+        "checksumSha256": "49a326e9ee3577565c36b5239c8dd85df65873c32de685a5ed975d59618473ae"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flexibac-10-tablet-10mg.png",
+        "checksumSha256": "55cfed55e6e94b30c33d4b2ff521352a772c36ae653096004d8aac62452ceef9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\flexibac-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7774/flexibac-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:06.576Z",
+    "lastUpdatedAt": "2026-10-28T07:59:06.576Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:06.576Z"
+  }
+}

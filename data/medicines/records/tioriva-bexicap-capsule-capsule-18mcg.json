@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tioriva-bexicap-capsule-capsule-18mcg_9e7f377f",
+  "slug": "tioriva-bexicap-capsule-capsule-18mcg",
+  "identity": {
+    "brandName": "Tioriva Bexicap Capsule",
+    "genericName": "Tiotropium",
+    "activeIngredients": [
+      "Tiotropium"
+    ],
+    "strength": "18mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(18meg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(18meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:11.535Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "9c56bf72586ba865b7456b1fc6c31b959214f6dd877f9f1a49cedadca3c7f837",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/detail.webp",
+        "checksumSha256": "72089874405dc9ecf55887fae842fbebfd130171e6fce40a956d537e9cd6bc43"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/thumbnail.webp",
+        "checksumSha256": "8108623fd2231adae3910434a3762eb04374746354bfd7d5ea460401c6dcb0e3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tioriva-bexicap-capsule-18mcg.png",
+        "checksumSha256": "9e7f377f5fa96c142c115f6e1422e7fdcaa51806647ebff65db91d7ee51b4458",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\tioriva-bexicap-capsule-18mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18775/tioriva-bexicap-capsule-18mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:11.535Z",
+    "lastUpdatedAt": "2026-10-28T08:04:11.535Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:11.535Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_arth-a-ts-tablet-600mg750mg_f0818948",
+  "slug": "arth-a-ts-tablet-600mg750mg",
+  "identity": {
+    "brandName": "Arth-A TS",
+    "genericName": "Chondroitin + Glucosamine",
+    "activeIngredients": [
+      "Chondroitin",
+      "Glucosamine"
+    ],
+    "strength": "600mg/750mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+750mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+750mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:18.116Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "579f2bdf948e09f6144442a8f63234bf8c9140411084734f71332bc6fcf0a47d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/detail.webp",
+        "checksumSha256": "14abd1fa5314f7c46df6234f53196ff75b6be95be9c6624ef091ad5507ad838f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/thumbnail.webp",
+        "checksumSha256": "ab4b84707c4bc5382338dfaae3c6e8fa7a1e523c7aa0aa03876d5f874a54fa90"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/arth-a-ts-tablet-600mg750mg/579f2bdf948e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "arth-a-ts-tablet-600mg-750mg.png",
+        "checksumSha256": "f081894823f18afa54502dcf2dab962d1b1bdd2d870a26ad5b1fcf053450af39",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\arth-a-ts-tablet-600mg-750mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26821/arth-a-ts-tablet-600mg-750mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:18.116Z",
+    "lastUpdatedAt": "2026-10-28T08:04:18.116Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:18.116Z"
+  }
+}

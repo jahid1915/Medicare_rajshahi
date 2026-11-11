@@ -10,7 +10,8 @@ class PharmacyExcelService {
    * Returns: { validRows, invalidRows, summary }
    */
   async parseAndValidate(buffer, originalname = "upload.xlsx") {
-    const workbook = XLSX.read(buffer, { type: "buffer", cellDates: true });
+    if (!/\.(csv|xlsx)$/i.test(originalname) || buffer.length > 10*1024*1024) throw Object.assign(new Error('Upload a CSV or XLSX file up to 10 MB'), { statusCode: 422 });
+    const workbook = XLSX.read(buffer, { type: 'buffer', cellDates: true, sheetRows: 2002, cellHTML: false, cellFormula: false, bookVBA: false });
     const firstSheetName = workbook.SheetNames[0];
     if (!firstSheetName) {
       throw new Error("Uploaded workbook contains no sheets");
@@ -51,10 +52,10 @@ class PharmacyExcelService {
 
       const brandName = getCol(["Brand Name", "Medicine Name", "Brand", "Name"]);
       const genericName = getCol(["Generic Name", "Generic", "Molecule"]);
-      const manufacturer = getCol(["Manufacturer", "Company", "Brand Manufacturer"]) || "Healthcare Pharmaceuticals";
-      const category = getCol(["Category", "Therapeutic Class"]) || "Analgesic & Antipyretic";
-      const strength = getCol(["Strength", "Dose"]) || "500mg";
-      const dosageForm = getCol(["Dosage Form", "Form", "Type"]) || "Tablet";
+      const manufacturer = getCol(["Manufacturer", "Company", "Brand Manufacturer"]);
+      const category = getCol(["Category", "Therapeutic Class"]);
+      const strength = getCol(["Strength", "Dose"]);
+      const dosageForm = getCol(["Dosage Form", "Form", "Type"]);
       const rawQty = getCol(["Quantity", "Stock", "Qty", "Stock Quantity"]);
       const rawPrice = getCol(["Price", "Unit Price", "Selling Price", "Rate"]);
       const batchNumber = getCol(["Batch Number", "Batch", "Batch No"]) || `B-${Date.now().toString(36).toUpperCase()}`;
@@ -68,16 +69,16 @@ class PharmacyExcelService {
       }
 
       // 2. Validate Quantity
-      const quantity = parseInt(rawQty, 10);
-      if (rawQty === "" || isNaN(quantity)) {
+      const quantity = Number(rawQty);
+      if (rawQty === "" || !Number.isSafeInteger(quantity) || quantity > 1000000) {
         errors.push("Quantity must be a valid whole number.");
       } else if (quantity < 0) {
         errors.push("Quantity cannot be negative.");
       }
 
       // 3. Validate Price
-      const price = parseFloat(rawPrice);
-      if (rawPrice === "" || isNaN(price)) {
+      const price = Number(rawPrice);
+      if (rawPrice === "" || !Number.isFinite(price) || price > 1000000000 || Math.abs(price*100-Math.round(price*100)) > 0.00001) {
         errors.push("Unit Price must be a valid number.");
       } else if (price <= 0) {
         errors.push("Unit Price must be greater than zero.");
@@ -107,6 +108,9 @@ class PharmacyExcelService {
 
       const reorderLevel = Math.max(0, parseInt(rawReorder, 10) || 20);
       const requiresPrescription = ["yes", "true", "1", "required"].includes((rawRx || "").toLowerCase());
+      if (!genericName || !manufacturer || !strength || !dosageForm || !category) errors.push('Generic, manufacturer, strength, dosage form and category are required; missing clinical facts are never guessed.');
+      if (!Medicine.schema.path('category').enumValues.includes(category) || !Medicine.schema.path('dosage_form').enumValues.includes(dosageForm)) errors.push('Category or dosage form is not supported.');
+      if (!['yes','no','true','false','1','0','required','not required'].includes(rawRx.toLowerCase())) errors.push('Prescription-required status must be explicit.');
 
       const parsedRow = {
         rowNumber: rowNum,

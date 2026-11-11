@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lorix-plus-lotion-lotion-10_7eb3a5c6",
+  "slug": "lorix-plus-lotion-lotion-10",
+  "identity": {
+    "brandName": "Lorix Plus Lotion",
+    "genericName": "Crotamiton 10% topical",
+    "activeIngredients": [
+      "Crotamiton 10% topical"
+    ],
+    "strength": "10%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": "1x 70m Bottle",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "1x 70m Bottle",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:04.631Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "66b8dc4d0cf3bac6ee69f32bbb7caf0d67ba904ef16f41bfae589e8594eb2c46",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/detail.webp",
+        "checksumSha256": "9752d69b34cd8db9e9a1267bbc2e4fac15b54afdd26ffed2e261a573df9c12b0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/thumbnail.webp",
+        "checksumSha256": "a07277fcec8cc984a1596175cb5ad74df240cf1eb3cca8a3e6fdf0463980429b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lorix-plus-lotion-10.png",
+        "checksumSha256": "7eb3a5c6c29e12210d923ced45286993fc97777699ed94dd7e35e030432990f6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\lorix-plus-lotion-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24510/lorix-plus-lotion-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:04.631Z",
+    "lastUpdatedAt": "2026-10-28T08:01:04.631Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:04.631Z"
+  }
+}

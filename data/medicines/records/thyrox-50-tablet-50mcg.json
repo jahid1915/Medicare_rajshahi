@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_thyrox-50-tablet-50mcg_5b66799f",
+  "slug": "thyrox-50-tablet-50mcg",
+  "identity": {
+    "brandName": "Thyrox 50",
+    "genericName": "Levothyroxine Sodium",
+    "activeIngredients": [
+      "Levothyroxine Sodium"
+    ],
+    "strength": "50mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50meg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:42.844Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "d44d70391f87d8a5eb32ab6d37bb4e3bece98bce78cc8011b239e077d8fefdab",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/detail.webp",
+        "checksumSha256": "70eab10038ed7851a9b137e0099c6d253c2c1794d39b796aa47366165a4ec0cc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/thumbnail.webp",
+        "checksumSha256": "bb0bdbab6eb5932288a87cd82b828a092ade5bfbc08d677f690f8bc4c24002e5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "thyrox-50-tablet-50mcg.png",
+        "checksumSha256": "5b66799fcbea38dcdf56e8d2d4b8a0e5c3563452d5500c8f4ae2f541833741b8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\thyrox-50-tablet-50mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18654/thyrox-50-tablet-50mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:42.844Z",
+    "lastUpdatedAt": "2026-10-28T08:00:42.844Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:42.844Z"
+  }
+}

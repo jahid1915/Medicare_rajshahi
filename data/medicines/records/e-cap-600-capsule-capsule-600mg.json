@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_e-cap-600-capsule-capsule-600mg_6f1ade6a",
+  "slug": "e-cap-600-capsule-capsule-600mg",
+  "identity": {
+    "brandName": "E-Cap 600 Capsule",
+    "genericName": "Vitamin E (Alpha-tocopherol)",
+    "activeIngredients": [
+      "Vitamin E (Alpha-tocopherol)"
+    ],
+    "strength": "600mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(600mg)",
+    "manufacturer": "3) Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(600mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:03.596Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "11b87a6fafe6f792d07c735e05c7d3a51ad1fa20bb78db05dc324273e0a38518",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/detail.webp",
+        "checksumSha256": "3a6d6596b0ce21090c2a7b6a315e32081516509c0feaafba7b7f0d8a86b71fa2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/thumbnail.webp",
+        "checksumSha256": "e046a0aae41586e265db0e250588887df8b4dc8b524b6f9f245104c1c3de29d1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "e-cap-600-capsule-600mg.png",
+        "checksumSha256": "6f1ade6a0d338fcf6960ffc02398e737bf5fdfd368f7fb89b6830c836f8863b6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\e-cap-600-capsule-600mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30455/e-cap-600-capsule-600mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:03.596Z",
+    "lastUpdatedAt": "2026-10-28T08:02:03.596Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:03.596Z"
+  }
+}

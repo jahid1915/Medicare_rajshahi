@@ -75,7 +75,7 @@ async function runDoctorPortalTest() {
     assert(meRes.data?.data?.name === "Dr. Audit Specialist", `Doctor name resolved correctly (${meRes.data?.data?.name})`);
 
     // 2. PUT /doctors/me
-    console.log("\n2. Testing PUT /api/doctors/me (Profile update & Supabase sync)...");
+    console.log("\n2. Testing PUT /api/doctors/me (Profile update)...");
     const updateRes = await makeRequest("/doctors/me", "PUT", {
       designation: "Associate Professor of Cardiology",
       consultation_fee: 1000,

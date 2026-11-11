@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_abetis-20-tablet-20mg_28fb9ec4",
+  "slug": "abetis-20-tablet-20mg",
+  "identity": {
+    "brandName": "Abetis 20",
+    "genericName": "Olmesartan Medoxomil",
+    "activeIngredients": [
+      "Olmesartan Medoxomil"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 138.6,
+    "listPrice": 154,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:35.977Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "caf3bdb4c36abc57c8fbf9e14c3854695da7b14d0995f31070c95d466013c3d6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/detail.webp",
+        "checksumSha256": "5e18794b0fd788eb854e0a4d895cdf67a8e7442fabaaba896ed4e885b2539e19"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/thumbnail.webp",
+        "checksumSha256": "81460a3b41f34a7d6da4ad5016549bb00390681796b3b2bf1e91f7d8254c94b9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "abetis-20-tablet-20mg.png",
+        "checksumSha256": "28fb9ec4f429e78a54f4db94403b4de5442ecf53c6e7100e40fa61c7df225469",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\abetis-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23712/abetis-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:35.977Z",
+    "lastUpdatedAt": "2026-10-28T07:54:35.977Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:35.977Z"
+  }
+}

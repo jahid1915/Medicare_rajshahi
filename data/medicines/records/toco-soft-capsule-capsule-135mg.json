@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_toco-soft-capsule-capsule-135mg_e67f7fc0",
+  "slug": "toco-soft-capsule-capsule-135mg",
+  "identity": {
+    "brandName": "Toco Soft Capsule",
+    "genericName": "Tocotrienol + Tocopherol",
+    "activeIngredients": [
+      "Tocotrienol",
+      "Tocopherol"
+    ],
+    "strength": "13/5mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(50mg+13.5mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(50mg+13.5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:06.748Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "01f8c90da5f8a3333db29d7554e3896ab7c9d487ca7504e374bcb0d6d61dc9ad",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/detail.webp",
+        "checksumSha256": "855ce4a2029d121b4ae641a1f45854edaa4a955c2bd1a0d3ea4bd51f0c9add96"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/thumbnail.webp",
+        "checksumSha256": "a5e447b54eb4cc19348a20d6dda1ba3706b66068d157e0c5ecc568d663dfb481"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "toco-soft-capsule-50mg-13-5mg.png",
+        "checksumSha256": "e67f7fc02dc0b9f1e403c2aaa2230972f9057a97122b322bbf829e9315b1ac7e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\toco-soft-capsule-50mg-13-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32434/toco-soft-capsule-50mg-13-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:06.748Z",
+    "lastUpdatedAt": "2026-10-28T07:56:06.748Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:06.748Z"
+  }
+}

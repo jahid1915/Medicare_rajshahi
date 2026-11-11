@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_comet-850-tablet-850mg_1f7befd6",
+  "slug": "comet-850-tablet-850mg",
+  "identity": {
+    "brandName": "Comet 850",
+    "genericName": "Metformin Hydrochloride",
+    "activeIngredients": [
+      "Metformin Hydrochloride"
+    ],
+    "strength": "850mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(850mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 554.18,
+    "listPrice": 615.76,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(850mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:05.859Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "2d401152a9e21086d36ec7dd8b267833d4fbecfc0a5fb11372780828d32f615e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/detail.webp",
+        "checksumSha256": "e96a761524f4c9c0b32217124dd154922277f3db9e9c5fde0d8860d6c90f47f7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/thumbnail.webp",
+        "checksumSha256": "6e550b03f6041cb1438b996e21b9ce102a081dca711e088f1874ae89ff75aacc"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "comet-850-tablet-850mg.png",
+        "checksumSha256": "1f7befd652353ed0bb4bad1f32f33c45e2199c0fba3d5984ebffd01e8189d732",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\comet-850-tablet-850mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4541/comet-850-tablet-850mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:05.859Z",
+    "lastUpdatedAt": "2026-10-28T08:00:05.859Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:05.859Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/bicalon-tablet-50mg/9324b8e9e130/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "091d85024bd110c306cd6ea6dbb52ff0b30a07f2a7dc8111848cfbc7647c7d0c",
+  "size": 5850,
+  "uploadedAt": "2026-10-28T07:58:18.900Z",
+  "medicineSlug": "bicalon-tablet-50mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

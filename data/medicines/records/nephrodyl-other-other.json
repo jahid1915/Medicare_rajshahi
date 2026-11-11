@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nephrodyl-other-other_1c805c15",
+  "slug": "nephrodyl-other-other",
+  "identity": {
+    "brandName": "Nephrodyl Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "30 Capsules (1Box) o",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "30 Capsules (1Box) o",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:54.043Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "80552ae2a042e76a1c833f049a9b7698dd27eba54e329e63ef93bc3db9b0bde4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/detail.webp",
+        "checksumSha256": "6a0a4ba36c33c1a8ed533aadeb91089396fcd7374c02e26ab617ce59a0d52a95"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/thumbnail.webp",
+        "checksumSha256": "f754c9017708eb20ee783d3697435b4e005b56ec996342ef75190dfd6f847c1f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nephrodyl.png",
+        "checksumSha256": "1c805c15d6d4ff0dc3f9093ffbb5fc3d06d1b02f8e3a9e3f34bb15c0fe2363a6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\nephrodyl.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/33681/nephrodyl"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:54.043Z",
+    "lastUpdatedAt": "2026-10-28T07:55:54.043Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:54.043Z"
+  }
+}

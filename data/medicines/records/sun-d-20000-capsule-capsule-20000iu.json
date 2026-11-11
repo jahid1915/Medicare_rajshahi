@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sun-d-20000-capsule-capsule-20000iu_658e6342",
+  "slug": "sun-d-20000-capsule-capsule-20000iu",
+  "identity": {
+    "brandName": "Sun D 20000 Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "20000iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(200001U)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(200001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:56.577Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "8bf13fa6383a73278e30beebb56c84be83eea7e288ce4abf52a27b8bef48f21d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/detail.webp",
+        "checksumSha256": "0a882c55e1d46b2629441b8dee5fbece7f9b9ef0bb2e9788f960401844d0364c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/thumbnail.webp",
+        "checksumSha256": "3a27cffb223fbcdca798b17cf12ee7dffa3666fc2957628193834f07b3705e3c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/sun-d-20000-capsule-capsule-20000iu/8bf13fa6383a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sun-d-20000-capsule-20000iu.png",
+        "checksumSha256": "658e6342674005b3a537c08b336aea935948e6bb49dbb2f5d18fd2b99164720d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\sun-d-20000-capsule-20000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26382/sun-d-20000-capsule-20000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:56.577Z",
+    "lastUpdatedAt": "2026-10-28T08:04:56.577Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:56.577Z"
+  }
+}

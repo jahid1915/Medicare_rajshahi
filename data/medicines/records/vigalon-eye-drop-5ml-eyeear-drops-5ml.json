@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_vigalon-eye-drop-5ml-eyeear-drops-5ml_47887f23",
+  "slug": "vigalon-eye-drop-5ml-eyeear-drops-5ml",
+  "identity": {
+    "brandName": "Vigalon Eye Drop 5ml",
+    "genericName": "Moxifloxacin 0.5% Eye prep",
+    "activeIngredients": [
+      "Moxifloxacin 0.5% Eye prep"
+    ],
+    "strength": "5ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "> Ophthalmic Antibacterial > Vigalon Eye Drop 5ml",
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.5,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "> Ophthalmic Antibacterial > Vigalon Eye Drop 5ml",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:02:03.754Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/original.webp",
+      "width": 495,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "c6b6d25d07e2bf10bd570e75201b2a5eb39d32bf6b35c584bc7028971ce75998",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/detail.webp",
+        "checksumSha256": "6fbf0dfa623a530fd38ee3a51327890cafe49643c1239b5fbf37f6c39b42f028"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/thumbnail.webp",
+        "checksumSha256": "14a3cfacd7dc48acd668d55b9695c7774edc904ff302badd2a021c1306c1b171"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-5ml/c6b6d25d07e2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "are temporary",
+      "d usually subside on their own. Inform your doctor if they persist for a longer duration. It may cause short term",
+      "rring of vision when first used. Use caution before driving or using machines. Do not wear contact lenses while",
+      "ng it.",
+      "es of Vigalon Eye Drop 5mi",
+      "cterial eye infections",
+      "te effects of Vigalon Eye Drop mi",
+      "mmon",
+      "e discomfort",
+      "y eye"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "vigalon-eye-drop-5ml-eye-drop-0-50.png",
+        "checksumSha256": "47887f23feb7ed7c75cbf49811aad4a4dd63f523718cbbc5a3fa097ae32ec222",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\vigalon-eye-drop-5ml-eye-drop-0-50.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66694/vigalon-eye-drop-5ml-eye-drop-0-50"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T06:02:03.754Z",
+    "lastUpdatedAt": "2026-10-28T06:02:03.754Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:02:03.754Z"
+  }
+}

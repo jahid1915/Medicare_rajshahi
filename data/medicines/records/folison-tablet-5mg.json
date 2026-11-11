@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_folison-tablet-5mg_91d2be9d",
+  "slug": "folison-tablet-5mg",
+  "identity": {
+    "brandName": "Folison",
+    "genericName": "Folic Acid",
+    "activeIngredients": [
+      "Folic Acid"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Jayson Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 53.46,
+    "listPrice": 59.4,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:25.931Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "0eeb5fa8ae5790123009e4994f17d66b3a97d7145a8bb586cd609d75aa8be20e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/detail.webp",
+        "checksumSha256": "1f31e179bebaab242f4bc8104d1fa718a9f92c1415aaa1f45f04793829f4b3b3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/thumbnail.webp",
+        "checksumSha256": "ea177a05efb7d82cf97e1fb689c1b54fe003e7cb9585ecb9d9f0dc3e3e43fac1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/folison-tablet-5mg/0eeb5fa8ae57/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "folison-tablet-5mg.png",
+        "checksumSha256": "91d2be9d615dfe344267a4106f7c9b38ee3dffbe7a472141423ca7a38f730182",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\folison-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8132/folison-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:25.931Z",
+    "lastUpdatedAt": "2026-10-28T07:56:25.931Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:25.931Z"
+  }
+}

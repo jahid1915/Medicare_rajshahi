@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monas-4-tablet-4mg_7a198dfa",
+  "slug": "monas-4-tablet-4mg",
+  "identity": {
+    "brandName": "Monas 4",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "4mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(4mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 94.5,
+    "listPrice": 105,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(4mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:54.405Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "6569c44818be5d98302dc88cd7045bec0e0e2ec10582e6c16f188ca2bea69430",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/detail.webp",
+        "checksumSha256": "9ac58d2b3fad930de4b3eb13cbbd2030bbbc1eb6ea47783cf9ab509a33660c5a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/thumbnail.webp",
+        "checksumSha256": "aa30238d61e716dc01919b6a9045d834b1f5c654d6872d5e37e44b0edae3ed03"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-4-tablet-4mg/6569c44818be/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monas-4-tablet-4mg.png",
+        "checksumSha256": "7a198dfafca36394fc035b366ce7f61ae63def48eb378b624e9878ddf3861f58",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\monas-4-tablet-4mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12015/monas-4-tablet-4mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:54.405Z",
+    "lastUpdatedAt": "2026-10-28T08:03:54.405Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:54.405Z"
+  }
+}

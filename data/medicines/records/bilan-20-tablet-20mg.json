@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bilan-20-tablet-20mg_6cde8958",
+  "slug": "bilan-20-tablet-20mg",
+  "identity": {
+    "brandName": "Bilan 20",
+    "genericName": "Bilastine",
+    "activeIngredients": [
+      "Bilastine"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:20.363Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "0e0143bd077fecd8837e3bca61c9cf4582622b62c2cb55947adce3bf029b70b6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/detail.webp",
+        "checksumSha256": "67e22f727f5444706b0159a68a6dcb3a3d7f91be86c45c958d091c4bd49f6228"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/thumbnail.webp",
+        "checksumSha256": "1aba9db2e8f3f05a7106527925c1ad2739c37af39dd4e8a60ca837503d515b61"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bilan-20-tablet-20mg.png",
+        "checksumSha256": "6cde8958faa63ef0451b0e5b099cf133bbb6a1e238c85b7cbf527e13c8f363ee",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\bilan-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32802/bilan-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:20.363Z",
+    "lastUpdatedAt": "2026-10-28T08:03:20.363Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:20.363Z"
+  }
+}

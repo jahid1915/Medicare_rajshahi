@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_max-d-1000-tablet-1000iu_e2cdee4f",
+  "slug": "max-d-1000-tablet-1000iu",
+  "identity": {
+    "brandName": "Max D 1000",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "1000iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10001U)",
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:51.210Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "6baf1764f48fb22c9bd710c3f0a74854d980999f2af8de4f13eb7287e4a24030",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/detail.webp",
+        "checksumSha256": "2228f21f303d07ebbe58680c724dc90d6241a23d80563ceb1ecc1b20782fa398"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/thumbnail.webp",
+        "checksumSha256": "794e86080b3fc54d5fe8660afb0f6c80cb1fd8f0032c4830df2bfdcc7aec2eef"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "max-d-1000-tablet-1000iu.png",
+        "checksumSha256": "e2cdee4fa05673714ebc6806c0ce309f20f0fb62fb46d97e2b77c447f5f04343",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\max-d-1000-tablet-1000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25438/max-d-1000-tablet-1000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:51.210Z",
+    "lastUpdatedAt": "2026-10-28T08:04:51.210Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:51.210Z"
+  }
+}

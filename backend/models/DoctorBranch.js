@@ -35,6 +35,18 @@ const doctorBranchSchema = new mongoose.Schema({
     type: Number,
     default: 800
   },
+  latitude: {
+    type: Number,
+    default: null,
+    min: -90,
+    max: 90
+  },
+  longitude: {
+    type: Number,
+    default: null,
+    min: -180,
+    max: 180
+  },
   active: {
     type: Boolean,
     default: true

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_roxyzin-25-tablet-25mg_ef1f75a2",
+  "slug": "roxyzin-25-tablet-25mg",
+  "identity": {
+    "brandName": "Roxyzin 25",
+    "genericName": "Hydroxyzine Hydrochloride",
+    "activeIngredients": [
+      "Hydroxyzine Hydrochloride"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:37.983Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "0d56907482a9b560c8e031dcdec9e38adc8556d2d3d6c3fe8154ee51565dd634",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/detail.webp",
+        "checksumSha256": "161178489363b7666a379b8a7a610d7c728ffef0693cd2c3b60ee1352ae79576"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/thumbnail.webp",
+        "checksumSha256": "fb58cc53a97d3322bba434e888f29ac5d4abfe16e61254a38a11b9cfecd94696"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "roxyzin-25-tablet-25mg.png",
+        "checksumSha256": "ef1f75a238c90b6ce178e88df58eadd92064f7eade129a588ca8f6eaf0d90bf6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\roxyzin-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16809/roxyzin-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:37.983Z",
+    "lastUpdatedAt": "2026-10-28T08:03:37.983Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:37.983Z"
+  }
+}

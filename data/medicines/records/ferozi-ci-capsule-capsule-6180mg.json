@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ferozi-ci-capsule-capsule-6180mg_d450e143",
+  "slug": "ferozi-ci-capsule-capsule-6180mg",
+  "identity": {
+    "brandName": "Ferozi-CI Capsule",
+    "genericName": "Carbonyl Iron + Folic Acid + Zinc",
+    "activeIngredients": [
+      "Carbonyl Iron",
+      "Folic Acid",
+      "Zinc"
+    ],
+    "strength": "61/80mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(50mg/0.50mg/61.80mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.5,
+    "listPrice": 61.8,
+    "discountPercent": 99,
+    "priceUnit": "Capsule-(50mg/0.50mg/61.80mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:21.175Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "9c58d5fb911694cb18404286335a91479285e28530fdba6e76d03f5bb040028a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/detail.webp",
+        "checksumSha256": "7e6d6d058e754d087140181d7227e18a242bff10eed37d369cc624b6dd7f33f6"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/thumbnail.webp",
+        "checksumSha256": "62278f64cd676b7b49dbbfb257847481ca1d9fc6900ec1e1951c375f1a80873f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ferozi-ci-capsule-50mg-0-50mg-61-80mg.png",
+        "checksumSha256": "d450e1433db07e655d01f3d5fbaf7344bacf5598aacd40d66fd8bf3878f3bc6d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\ferozi-ci-capsule-50mg-0-50mg-61-80mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25989/ferozi-ci-capsule-50mg-0-50mg-61-80mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:21.175Z",
+    "lastUpdatedAt": "2026-10-28T07:56:21.175Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:21.175Z"
+  }
+}

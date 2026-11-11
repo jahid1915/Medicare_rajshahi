@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nevan-ts-drop-eyeear-drops-eyeear-drops-030_58c4de89",
+  "slug": "nevan-ts-drop-eyeear-drops-eyeear-drops-030",
+  "identity": {
+    "brandName": "Nevan TS Drop Eye/Ear Drops",
+    "genericName": "Nepafenac Eye prep",
+    "activeIngredients": [
+      "Nepafenac Eye prep"
+    ],
+    "strength": "0.30%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.30%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.3,
+    "listPrice": 0.33,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.30%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:18.836Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "7b3791bf4ae88e6b6512894c5e1b1374efb66d1bcc12438cdf9271b00bd85295",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/detail.webp",
+        "checksumSha256": "04a89ceb70d5142906916d4a4420e66a7b47859fa8aefdc4313528a5ef7af8aa"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/thumbnail.webp",
+        "checksumSha256": "7636faf1df34fcc5c761d3cfc77e8b3e85a2c9e2154facd260de9b94706ecf04"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/nevan-ts-drop-eyeear-drops-eyeear-drops-030/7b3791bf4ae8/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nevan-ts-eye-drop-0-30.png",
+        "checksumSha256": "58c4de89745b950cbd2e29d8498548df9003622c19a60ff66d999a9f06e7eb30",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\nevan-ts-eye-drop-0-30.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/51635/nevan-ts-eye-drop-0-30"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:18.836Z",
+    "lastUpdatedAt": "2026-10-28T07:57:18.836Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:18.836Z"
+  }
+}

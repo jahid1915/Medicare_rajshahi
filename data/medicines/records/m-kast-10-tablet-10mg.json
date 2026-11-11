@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_m-kast-10-tablet-10mg_7cbe357a",
+  "slug": "m-kast-10-tablet-10mg",
+  "identity": {
+    "brandName": "M-Kast 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet- (10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 201.6,
+    "listPrice": 224,
+    "discountPercent": 10,
+    "priceUnit": "Tablet- (10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:52.310Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "2c131c9e05fca0c22d0d85e30232eabb27868956c6b83b1dc283e37985a489ef",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/detail.webp",
+        "checksumSha256": "f9aec9f6f93bb3bd5030b588d6f638141e042479d5082559fdb70d2484dc035a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/thumbnail.webp",
+        "checksumSha256": "15d6552deef1cb9cea0c3597295eb6eca1ff95803f9812aa8c631abb2f54cb22"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "m-kast-10-tablet-10mg.png",
+        "checksumSha256": "7cbe357a9d85a68fe8807039481d86a565179b99d1904f1d050b729f869efb47",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\m-kast-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11071/m-kast-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:52.310Z",
+    "lastUpdatedAt": "2026-10-28T08:03:52.310Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:52.310Z"
+  }
+}

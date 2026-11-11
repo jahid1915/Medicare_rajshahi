@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ddr-30-capsule-capsule-30mg_19bf0ee8",
+  "slug": "ddr-30-capsule-capsule-30mg",
+  "identity": {
+    "brandName": "DDR 30 Capsule",
+    "genericName": "Dexlansoprazole",
+    "activeIngredients": [
+      "Dexlansoprazole"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(30mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5103.5,
+    "listPrice": 5670.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(30mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:02:32.994Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/original.webp",
+      "width": 480,
+      "height": 330,
+      "mimeType": "image/webp",
+      "checksumSha256": "c22c391734d58951d609e3ca21d39b2a00166fc95cde63eb4be4a866a191d868",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/detail.webp",
+        "checksumSha256": "79deebcd0fc68af3eef103fe6cc639da009ee70cd238eecacbfc4f34b90a9e8e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/thumbnail.webp",
+        "checksumSha256": "988ba419261e4102238d57a3ea17539d7bc656310e1bd71952f59671c3c9fe56"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ddr-30-capsule-30mg.png",
+        "checksumSha256": "19bf0ee8ec0b4d0a4206b9584cbae1bf91e24713e96427b9f25daaba127929b0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\ddr-30-capsule-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30705/ddr-30-capsule-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:32.994Z",
+    "lastUpdatedAt": "2026-10-28T08:02:32.994Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:32.994Z"
+  }
+}

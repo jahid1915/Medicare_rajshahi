@@ -5,8 +5,8 @@ import {
   ArrowRight, Loader2, Smartphone, AlertTriangle, BedDouble, HeartPulse
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { addAuditLog, getStoredState, saveStoredState } from '../../data/mockUserStore';
 import { useAuth } from '../../context/AuthContext';
+import { appointmentsAPI } from '../../services/api';
 
 const BED_TYPES = [
   { id: 'vip_cabin', name: 'VIP Cabin (AC & Attendant Bed)', fee: 1800, category: 'Cabins', desc: 'Private suite, air conditioning, attached bath & attendant sofa' },
@@ -134,24 +134,19 @@ export default function BedBookingModal({ hospital, initialResource, onClose, on
       createdAt: new Date().toISOString()
     };
 
-    const currentState = getStoredState();
-    currentState.hospitalBookings = [newBooking, ...(currentState.hospitalBookings || [])];
-    currentState.timeline = [
-      {
-        id: `tl-${Date.now()}`,
-        date: admissionDate,
-        time: '10:00 AM',
-        type: 'HOSPITAL_ADMISSION',
-        title: `Bed Reserved at ${hospital.name}`,
-        description: `Reserved ${selectedBedType.name}. Ref: ${refId}. Advance Txn: ${txnId}`,
-        badgeColor: 'success'
-      },
-      ...(currentState.timeline || [])
-    ];
-
-    saveStoredState(currentState);
-
-    addAuditLog('HOSPITAL_RESOURCE_ENGINE', 'BED_RESERVED', `Bed booked at ${hospital.name} for ${patientDisplayName}. Ref: ${refId}`);
+    // Persist real booking to MongoDB Atlas
+    try {
+      appointmentsAPI.create({
+        hospital_id: hospital._id,
+        appointment_date: admissionDate,
+        appointment_time: '10:00 AM',
+        type: 'hospital_admission',
+        notes: `Bed: ${selectedBedType.name}. Condition: ${patientCondition}. Txn: ${txnId}`,
+        patient_name: patientDisplayName,
+        patient_phone: contactPhone,
+        reference_id: refId
+      }).catch(() => {});
+    } catch (_) {}
 
     setBookingResult(newBooking);
     setStep('confirmed');

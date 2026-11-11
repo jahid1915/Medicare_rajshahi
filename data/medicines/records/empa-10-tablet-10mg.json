@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_empa-10-tablet-10mg_35a705d8",
+  "slug": "empa-10-tablet-10mg",
+  "identity": {
+    "brandName": "Empa 10",
+    "genericName": "Empaglifiozin",
+    "activeIngredients": [
+      "Empaglifiozin"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "_ NIPRO JMI Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:14.277Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "b12f7971fa08f33d7824df1e737863eb6230b3c82da8887fb4836130d32660a8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/detail.webp",
+        "checksumSha256": "2968c746c4e2fe8a4f3e475a28f96e41083910ccf6cd979486d45f7d54bada06"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/thumbnail.webp",
+        "checksumSha256": "8dafebd973ee2f797202ba1a35546db66d38ec00fe0cabd2a3d285afeca6d578"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "empa-10-tablet-10mg.png",
+        "checksumSha256": "35a705d8e1e3697671993698db71ab64ca928e7a2a20d9c56b8659ed954aeec4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\empa-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6472/empa-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:14.277Z",
+    "lastUpdatedAt": "2026-10-28T08:00:14.277Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:14.277Z"
+  }
+}

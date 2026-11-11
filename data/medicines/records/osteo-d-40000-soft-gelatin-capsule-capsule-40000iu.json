@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_osteo-d-40000-soft-gelatin-capsule-capsule-40000iu_9623bc6a",
+  "slug": "osteo-d-40000-soft-gelatin-capsule-capsule-40000iu",
+  "identity": {
+    "brandName": "Osteo-D 40000 Soft Gelatin Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "40000iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "> Vitamin In Bone Formation, Vitamin-D Preparations > Osteo-D 40000 Soft Gelatin Capsule",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "> Vitamin In Bone Formation, Vitamin-D Preparations > Osteo-D 40000 Soft Gelatin Capsule",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:52.985Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "94555ab0bc7cd4c1c06511b17e4a55f90eda79f590eb352f6bfce89aab6afdd9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/detail.webp",
+        "checksumSha256": "6a9946ebaaacfff439abe4735e71b1609ab3f15e15b87f9ba6dd11970179e04f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/thumbnail.webp",
+        "checksumSha256": "e2d2927572e563d60c3ae2a5c797c26228ffd3aceaddb2685faf95e0f5da1d3d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "osteo-d-40000-soft-gelatin-capsule-40000iu.png",
+        "checksumSha256": "9623bc6a860f4470494f608b01fa43b4c503f98e690bc80f05d24f5ed0032ede",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\osteo-d-40000-soft-gelatin-capsule-40000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14153/osteo-d-40000-soft-gelatin-capsule-40000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:52.985Z",
+    "lastUpdatedAt": "2026-10-28T08:04:52.985Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:52.985Z"
+  }
+}

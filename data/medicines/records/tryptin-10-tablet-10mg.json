@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tryptin-10-tablet-10mg_439ef983",
+  "slug": "tryptin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Tryptin 10",
+    "genericName": "Amitriptyline Hydrochloride",
+    "activeIngredients": [
+      "Amitriptyline Hydrochloride"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:56.708Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "47f69ea837ef38d4012f732e8e221f8f09377a024c346d5ce1011e8ec19feb66",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/detail.webp",
+        "checksumSha256": "5a28f51160a5a751689e7aa95bb6cd27918a64dff9e125e1ce848c6a443a070b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/thumbnail.webp",
+        "checksumSha256": "817e479711c5d9fc8f7679ed06e781ee5b298cf493b7f571a41e8d15a9e36545"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tryptin-10-tablet-10mg.png",
+        "checksumSha256": "439ef9836e3bd5d73b807a73349fcd06b91251d1c891bda54c0b7c17756ae01a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\tryptin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19284/tryptin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:56.708Z",
+    "lastUpdatedAt": "2026-10-28T07:59:56.708Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:56.708Z"
+  }
+}

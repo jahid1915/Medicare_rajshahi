@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_orthogen-tablet-075mg_74c875f2",
+  "slug": "orthogen-tablet-075mg",
+  "identity": {
+    "brandName": "Orthogen",
+    "genericName": "Undenatured TypellCollagen+ Glucosamine suffate+Boswelia",
+    "activeIngredients": [
+      "Undenatured TypellCollagen",
+      "Glucosamine suffate",
+      "Boswelia"
+    ],
+    "strength": "0/75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg+750mg+ 50mg +0.75mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.75,
+    "listPrice": 0.83,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg+750mg+ 50mg +0.75mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:55:54.850Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "6f62d61d347af7cb1bfa649587308235c86aefb555a6a6b1ce0237d0381c4c59",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/detail.webp",
+        "checksumSha256": "7cbf124e488729ef37a50d44480fd54622720eb41ac867372039fc5bbdaea3c2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/thumbnail.webp",
+        "checksumSha256": "3a996f61aa4790efb7ddb11661a510878acce97dc5a426604933b3d3278f843c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "orthogen-tablet-20mg-750mg-50mg-0-75mg.png",
+        "checksumSha256": "74c875f2cb1c84bf78400b68696479e53812a96c962cc48f2d4a06de17cdaa68",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\orthogen-tablet-20mg-750mg-50mg-0-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/36253/orthogen-tablet-20mg-750mg-50mg-0-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:54.850Z",
+    "lastUpdatedAt": "2026-10-28T07:55:54.850Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:54.850Z"
+  }
+}

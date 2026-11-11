@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flonasin-nasal-spray-other-other_66621201",
+  "slug": "flonasin-nasal-spray-other-other",
+  "identity": {
+    "brandName": "Flonasin Nasal Spray Other",
+    "genericName": "Azelastine + Fluticasone Propionate Nasal prep",
+    "activeIngredients": [
+      "Azelastine",
+      "Fluticasone Propionate Nasal prep"
+    ],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:47.409Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "e0731ced489061b2a550011ed3ebb57d2b345ba75c72048123f2ed3dd16d1e13",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/detail.webp",
+        "checksumSha256": "d6eb999aa0f86d1680239f4311fc2b435223ca341aff851fe0aae849e1ba3a5a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/thumbnail.webp",
+        "checksumSha256": "df17b40f437ce3cf1802d967890902edc6025c4816491b01001a746a86a15461"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flonasin-nasal-spray-nasal-spray-137mcg-50mcg-spray.png",
+        "checksumSha256": "666212013dfd501c52ae77c8cda76779a2fa3258d7c513adbb2409b7bec71aab",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\flonasin-nasal-spray-nasal-spray-137mcg-50mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7804/flonasin-nasal-spray-nasal-spray-137mcg-50mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:47.409Z",
+    "lastUpdatedAt": "2026-10-28T07:57:47.409Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:47.409Z"
+  }
+}

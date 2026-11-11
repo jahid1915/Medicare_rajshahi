@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_spermatin-kusta-qalyee-other-other_e50590c7",
+  "slug": "spermatin-kusta-qalyee-other-other",
+  "identity": {
+    "brandName": "Spermatin (KUSTA QALYEE) Other",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": "Q 189 18 Tablets (1 Strip)",
+    "manufacturer": "Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Q 189 18 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:04.870Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "333485c8230b2e4c98494b370224220d1ca8ef8d34b1e0924b53aab51dd2de7b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/detail.webp",
+        "checksumSha256": "8823f9e328fe04cc3580f1ebe7b10cb580e1197edb226d260d2d76f0693d2b0e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/thumbnail.webp",
+        "checksumSha256": "dd46b459acbb0ba0ba6e7d8827d29503835773cbb8683cd93f8d5cc337312690"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "spermatin-kusta-qalyee.png",
+        "checksumSha256": "e50590c74cc4b259821e8674591805a5eca4dd5aaf0510eb47bcb2c16014dc50",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\spermatin-kusta-qalyee.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31230/spermatin-kusta-qalyee"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:04.870Z",
+    "lastUpdatedAt": "2026-10-28T07:56:04.870Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:04.870Z"
+  }
+}

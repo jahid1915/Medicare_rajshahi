@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_aquafresh-15ml-eyeear-drops-15ml_9ffea05a",
+  "slug": "aquafresh-15ml-eyeear-drops-15ml",
+  "identity": {
+    "brandName": "Aquafresh 15ml",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "15ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(1%)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drop-(1%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:03:58.835Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "7e01e724d45793e870b64325f9fdcfef7b3246a8138dbde4c2c5cb560b6590f8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/detail.webp",
+        "checksumSha256": "4166d1d6d6212a888b80de765e6edf3499901cdcdf9bb7e36ee9d1369438e26d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/thumbnail.webp",
+        "checksumSha256": "509b8697e072e706303b0c7903b981e4aeb6b8578a551f3537e0ab5e773374c5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "aquafresh-15ml-eye-drop-1.png",
+        "checksumSha256": "9ffea05a9c60ab441d5738df1afb325d406b2dbcea89a4e066a555ee0d48fcae",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\aquafresh-15ml-eye-drop-1.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/48383/aquafresh-15ml-eye-drop-1"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:03:58.835Z",
+    "lastUpdatedAt": "2026-10-28T06:03:58.835Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:03:58.835Z"
+  }
+}

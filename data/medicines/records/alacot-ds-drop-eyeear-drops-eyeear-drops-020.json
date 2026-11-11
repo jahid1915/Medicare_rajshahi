@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alacot-ds-drop-eyeear-drops-eyeear-drops-020_d6d360c5",
+  "slug": "alacot-ds-drop-eyeear-drops-eyeear-drops-020",
+  "identity": {
+    "brandName": "Alacot DS Drop Eye/Ear Drops",
+    "genericName": "Olopatadine 0.2% Eye prep",
+    "activeIngredients": [
+      "Olopatadine 0.2% Eye prep"
+    ],
+    "strength": "0.20%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.20%)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.2,
+    "listPrice": 0.22,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.20%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T19:13:27.362Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "862541fae63497144ca2540f69854ad980ef9e6a353596c15567a2d7a474e6b8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/detail.webp",
+        "checksumSha256": "0fcefc7e1b120eae9ec431b250f6a1351829cec8c731e24b16008cf0bc40e2b2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/thumbnail.webp",
+        "checksumSha256": "b1a79560a334e7ab8ef3f9b9a3a70e73313228e8dfc80e7051cc9eb5d30d090a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alacot-ds-eye-drop-0-20.png",
+        "checksumSha256": "d6d360c51d19a35660ecfda74fbfad6acf26ca5ab79748e969bb99c07ffc8490",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\alacot-ds-eye-drop-0-20.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25703/alacot-ds-eye-drop-0-20"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T19:13:27.362Z",
+    "lastUpdatedAt": "2026-10-28T19:13:27.362Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T19:13:27.362Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_defrol-1000-tablet-1000iu_ba0202a6",
+  "slug": "defrol-1000-tablet-1000iu",
+  "identity": {
+    "brandName": "Defrol 1000",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "1000iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10001U)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:42.667Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "e8f7ecd121508f7506392da40321ca9d1ac6e2d8723a7ad97e6795dff931ee41",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/detail.webp",
+        "checksumSha256": "0f2d0d0d7b464df48a1ef46caa1618577df445dcce0fa631ec8341f151ac304c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/thumbnail.webp",
+        "checksumSha256": "6c12f12de74cc266bf931a3f76b5f2fd64ae7f9a79f90512b3c4c6a29951ba5b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "defrol-1000-tablet-1000iu.png",
+        "checksumSha256": "ba0202a6a9455fd990a6a577a3fd2fd2c7c746a1eee5245e26174794d5e69c7d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\defrol-1000-tablet-1000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5080/defrol-1000-tablet-1000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:42.667Z",
+    "lastUpdatedAt": "2026-10-28T08:04:42.667Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:42.667Z"
+  }
+}

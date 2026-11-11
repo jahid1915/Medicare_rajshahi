@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_anin-50-tablet-50mg_4eccb743",
+  "slug": "anin-50-tablet-50mg",
+  "identity": {
+    "brandName": "Anin 50",
+    "genericName": "Losartan Potassium",
+    "activeIngredients": [
+      "Losartan Potassium"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "8) Delta Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:41.129Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "0e0a48cb987edebda390ab863999e329dbdd88ec5a08d07ae85ce62d8f330d8a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/detail.webp",
+        "checksumSha256": "5f26b7b5fbdb18499bc6392c4ba2c930127d55a76eb3f2aaa3a13a66b90b8ab5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/thumbnail.webp",
+        "checksumSha256": "0e7d2053521837e4a5c50d42be15f9fd272d0b222edec20a37a77125b8f740bd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "anin-50-tablet-50mg.png",
+        "checksumSha256": "4eccb7435096c7c8c3e63e8cfdfb121a3b24b87572ffb576902cf5bf54e0b7d4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\anin-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1187/anin-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:41.129Z",
+    "lastUpdatedAt": "2026-10-28T07:54:41.129Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:41.129Z"
+  }
+}

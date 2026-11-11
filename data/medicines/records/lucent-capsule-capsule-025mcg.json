@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lucent-capsule-capsule-025mcg_d15b5054",
+  "slug": "lucent-capsule-capsule-025mcg",
+  "identity": {
+    "brandName": "Lucent Capsule",
+    "genericName": "Calcitriol",
+    "activeIngredients": [
+      "Calcitriol"
+    ],
+    "strength": "0/25mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "10 Capsules (1 Strip)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.25,
+    "listPrice": 0.28,
+    "discountPercent": 10,
+    "priceUnit": "10 Capsules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:50.313Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "ee7a01f2bdec652a9b7ef2d63e81cb235df93912feef04c96b13c72ea0424e63",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/detail.webp",
+        "checksumSha256": "fbebd5dcefc5b728641dc6fef03edbb12bb1595220b3dea6cbb4210f618f1a20"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/thumbnail.webp",
+        "checksumSha256": "93407d67fcfc28fc28857b38b9b117bbb0cf4a6a27d391e2154ba6162ccc52eb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lucent-capsule-0-25mcg.png",
+        "checksumSha256": "d15b50541f68facc5214b4b7094a5ada923ac67e903ececc57337f345b6e3079",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\lucent-capsule-0-25mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22500/lucent-capsule-0-25mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:50.313Z",
+    "lastUpdatedAt": "2026-10-28T08:04:50.313Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:50.313Z"
+  }
+}

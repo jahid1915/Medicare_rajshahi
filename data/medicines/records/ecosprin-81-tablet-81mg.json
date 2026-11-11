@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ecosprin-81-tablet-81mg_24db0eb8",
+  "slug": "ecosprin-81-tablet-81mg",
+  "identity": {
+    "brandName": "Ecosprin 81",
+    "genericName": "Aspirin",
+    "activeIngredients": [
+      "Aspirin"
+    ],
+    "strength": "81mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(81mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 6.12,
+    "listPrice": 6.8,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(81mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:48.965Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "29125365169798911ca30d567bad7a3ff79a12a24339dc35e4d6df2d269b4fab",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/detail.webp",
+        "checksumSha256": "44189a8ba0515bb026556511a6ee62e0b5230f64e7f80c5ba18a1e5b528e16d3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/thumbnail.webp",
+        "checksumSha256": "dbd7b81942e38ece4af0cf1d111ed66c8ccae877c578be96783b8d3b3c985b4d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ecosprin-81-tablet-81mg.png",
+        "checksumSha256": "24db0eb83f4d577553edf265aa9c628aace8a9d35e0380969731733429524a59",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\ecosprin-81-tablet-81mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/56520/ecosprin-81-tablet-81mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:48.965Z",
+    "lastUpdatedAt": "2026-10-28T07:54:48.965Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:48.965Z"
+  }
+}

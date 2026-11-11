@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_gelora-gel-topicalointment-topicalointment-2_86a485cf",
+  "slug": "gelora-gel-topicalointment-topicalointment-2",
+  "identity": {
+    "brandName": "Gelora Gel Topical/Ointment",
+    "genericName": "Miconazole 2% Oral Gel",
+    "activeIngredients": [
+      "Miconazole 2% Oral Gel"
+    ],
+    "strength": "2%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:51.260Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/original.webp",
+      "width": 480,
+      "height": 310,
+      "mimeType": "image/webp",
+      "checksumSha256": "0fd507ed3e827e5b5278fcf5c93c239fc2f853b7ab962c14013ca4485f9fd840",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/detail.webp",
+        "checksumSha256": "f29c0ddf65c780c26c534c768a746bd61b863f67247c2fdc9eca1794515fb370"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/thumbnail.webp",
+        "checksumSha256": "7037327114722017d699f2253a95ae5d93f492c7f6ae329ca56c3235f5b54d4f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "gelora-gel-oral-gel-2.png",
+        "checksumSha256": "86a485cf3f96e039d44becc18b305abdce6b1ac5c05f8518d0241b97c5c1b903",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\gelora-gel-oral-gel-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25752/gelora-gel-oral-gel-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:51.260Z",
+    "lastUpdatedAt": "2026-10-28T07:57:51.260Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:51.260Z"
+  }
+}

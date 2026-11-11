@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fungidal-hc-cream-topicalointment-topicalointment_369731b6",
+  "slug": "fungidal-hc-cream-topicalointment-topicalointment",
+  "identity": {
+    "brandName": "Fungidal HC Cream Topical/Ointment",
+    "genericName": "Hydrocortisone 1% + Miconazole Nitrate 2% Topical",
+    "activeIngredients": [
+      "Hydrocortisone 1%",
+      "Miconazole Nitrate 2% Topical"
+    ],
+    "strength": null,
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 549.5,
+    "listPrice": 610.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:56.421Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "8b94e47e7754bf48bdb92e597a956159777edbf861e9adec52e8e84b7137fbf3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/detail.webp",
+        "checksumSha256": "deafa7ba4535b79e441d0b4a95ae75ed21eec2a4c0b200bb49dbf68b35abf51c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/thumbnail.webp",
+        "checksumSha256": "d25ff5ec8857ca75c7013ca5b2bc5f9867d7308e01c6e6460b808ddc7d587841"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fungidal-hc-cream-1-2.png",
+        "checksumSha256": "369731b6693e3bae9922eeca62ed5a56931766e4f225aa2c776203c55b471dfe",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\fungidal-hc-cream-1-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32050/fungidal-hc-cream-1-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:56.421Z",
+    "lastUpdatedAt": "2026-10-28T08:00:56.421Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:56.421Z"
+  }
+}

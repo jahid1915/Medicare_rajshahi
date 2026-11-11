@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_antazol-01-drops-eyeear-drops-eyeear-drops-01_aea1cb9f",
+  "slug": "antazol-01-drops-eyeear-drops-eyeear-drops-01",
+  "identity": {
+    "brandName": "Antazol 0.1% Drops Eye/Ear Drops",
+    "genericName": "Xylometazoline Hydrochloride 0.1% Nasal prep",
+    "activeIngredients": [
+      "Xylometazoline Hydrochloride 0.1% Nasal prep"
+    ],
+    "strength": "0.1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Drops-(010%)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Drops-(010%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:35.950Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "4ddc7950d083fec75f973e723a1037b617f1567ae4a181ee124fc967112509cd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/detail.webp",
+        "checksumSha256": "8e24e8fe61ddaf2ffd56f0c30db0ebdad8a1c24f0df9571420fa57174abbde89"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/thumbnail.webp",
+        "checksumSha256": "5e870996868c2127810674ebbf96ad84676d6338d9b3f224b091d93b5f419c10"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "antazol-0-1-drops-0-10.png",
+        "checksumSha256": "aea1cb9f2151e6019a0151303841eb686ffde5a10f620f6605b6fa8ae61c06bb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\antazol-0-1-drops-0-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23195/antazol-0-1-drops-0-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:35.950Z",
+    "lastUpdatedAt": "2026-10-28T07:57:35.950Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:35.950Z"
+  }
+}

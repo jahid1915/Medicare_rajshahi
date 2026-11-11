@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_replet-75-tablet-75mg_73886cd9",
+  "slug": "replet-75-tablet-75mg",
+  "identity": {
+    "brandName": "Replet 75",
+    "genericName": "Clopidogrel",
+    "activeIngredients": [
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "2 Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:55:11.170Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "d6b621d2c8d73cd45b139c10c2544584064af0f5da1b7e0f35dc14c6de635f77",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/detail.webp",
+        "checksumSha256": "1c465b3f520a188651a51170940c757501d9f86e6f643bbe1f9bc7ec4b473e01"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/thumbnail.webp",
+        "checksumSha256": "8156592daba572a604a0be0c233f0b58b5d52f9f09f3697d698cee5f037041fe"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "replet-75-tablet-75mg.png",
+        "checksumSha256": "73886cd9366b7d420c78e0d0344e549171fce783c2a5f6fc14c73181a0115dcc",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\replet-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/16267/replet-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:11.170Z",
+    "lastUpdatedAt": "2026-10-28T07:55:11.170Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:11.170Z"
+  }
+}

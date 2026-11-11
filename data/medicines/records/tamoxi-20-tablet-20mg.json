@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tamoxi-20-tablet-20mg_9c0c7784",
+  "slug": "tamoxi-20-tablet-20mg",
+  "identity": {
+    "brandName": "Tamoxi 20",
+    "genericName": "Tamoxifen",
+    "activeIngredients": [
+      "Tamoxifen"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:58:53.097Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "ce206bb1db18025e28568c60ee1c3e3bbdfcbb992a701e44998a11bae4a90ba3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/detail.webp",
+        "checksumSha256": "daf7f2772b66e0d82c5e257c856d0ca876a6ae7cd664d27a2d80bbcc3d856372"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/thumbnail.webp",
+        "checksumSha256": "c9c795972eb153d3125d06071887d59c950f387205011c0458a1b1dd069467a3"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tamoxi-20-tablet-20mg.png",
+        "checksumSha256": "9c0c7784e1c5c7375c01128a026cd0ba835f4a080b0899249ee85a3d420d3f04",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\tamoxi-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/40719/tamoxi-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:53.097Z",
+    "lastUpdatedAt": "2026-10-28T07:58:53.097Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:53.097Z"
+  }
+}

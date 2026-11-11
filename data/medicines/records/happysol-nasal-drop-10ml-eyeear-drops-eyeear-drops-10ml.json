@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml_1c3dee01",
+  "slug": "happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml",
+  "identity": {
+    "brandName": "Happysol Nasal Drop 10ml Eye/Ear Drops",
+    "genericName": "Sodium Chloride 0.9%",
+    "activeIngredients": [
+      "Sodium Chloride 0.9%"
+    ],
+    "strength": "10ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "sal Decongestants & Other Nasal Preparations > Happysol Nasal Drop 10ml",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.9,
+    "listPrice": 1,
+    "discountPercent": 10,
+    "priceUnit": "sal Decongestants & Other Nasal Preparations > Happysol Nasal Drop 10ml",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T07:57:52.128Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "a81f6a6d079427cf94ed404532599c941ec0118a0cc4a12e820f9203eae056ae",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/detail.webp",
+        "checksumSha256": "92f8b4e79e71a9baa910ca4396b446bd654dd1209c5478437b97bbbcd84ad01b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/thumbnail.webp",
+        "checksumSha256": "c97993d0fce1dfaf3c760bb0ae2866b6d20e47003e197feef0a4bdfdfec7df0a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "happysol-nasal-drop-10ml-nasal-drop-0-90.png",
+        "checksumSha256": "1c3dee0163607155ed52b244c793d5d4a1e836ec25327dd8629478e1bccb982b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\happysol-nasal-drop-10ml-nasal-drop-0-90.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25723/happysol-nasal-drop-10ml-nasal-drop-0-90"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:52.128Z",
+    "lastUpdatedAt": "2026-10-28T07:57:52.128Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:52.128Z"
+  }
+}

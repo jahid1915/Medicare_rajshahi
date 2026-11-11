@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_meget-160-tablet-160mg_41f39d66",
+  "slug": "meget-160-tablet-160mg",
+  "identity": {
+    "brandName": "Meget 160",
+    "genericName": "Megestrol Acetate",
+    "activeIngredients": [
+      "Megestrol Acetate"
+    ],
+    "strength": "160mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(160mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(160mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:43.239Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "3dea4e55af786a5bd27a8d0e8d3ef0d8fd87675171c08e8dc47beed84b54e6c9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/detail.webp",
+        "checksumSha256": "fc25d5438dd073209ac6e45632fc6c69d2a067ef21aaba7f04f135fc8d848572"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/thumbnail.webp",
+        "checksumSha256": "cd046d3ebfb7c8755dd2c6ebeb112b84f6996de734117b96b2f0b039c2bd14fe"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "meget-160-tablet-160mg.png",
+        "checksumSha256": "41f39d665cfeefb0045feede279e5972949713fde2145dd20e54c14eaea1d3b2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\meget-160-tablet-160mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/46619/meget-160-tablet-160mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:43.239Z",
+    "lastUpdatedAt": "2026-10-28T07:58:43.239Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:43.239Z"
+  }
+}

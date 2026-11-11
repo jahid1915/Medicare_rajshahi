@@ -6,17 +6,17 @@ import { useLanguage } from '../../i18n';
 import NiramoyLogo from '../Common/NiramoyLogo';
 import LanguageToggle from '../Common/LanguageToggle';
 import {
-  LayoutDashboard, LogOut, X, Menu, ShoppingCart
+  LayoutDashboard, LogOut, X, Menu, ShoppingCart,
+  Stethoscope, Building2, Activity, Pill, ShieldCheck, Ambulance, MapPin, Droplets
 } from 'lucide-react';
 
 const MAIN_NAV_ITEMS = [
-  { id: 'home', key: 'nav.home', defaultLabel: 'Home', href: '/' },
-  { id: 'doctors', key: 'nav.doctors', defaultLabel: 'Doctors', href: '/doctors' },
-  { id: 'hospitals', key: 'nav.hospitals', defaultLabel: 'Hospitals', href: '/hospitals' },
-  { id: 'diagnostics', key: 'nav.diagnostics', defaultLabel: 'Diagnostics', href: '/diagnostics' },
-  { id: 'pharmacy', key: 'nav.pharmacy', defaultLabel: 'Pharmacy', href: '/pharmacies' },
-  { id: 'medicine', key: 'nav.medicine', defaultLabel: 'Medicine', href: '/medicines' },
-  { id: 'ai', key: 'nav.ai', defaultLabel: 'AI', href: '/ai' },
+  { id: 'doctors', key: 'nav.doctors', defaultLabel: 'Doctors', href: '/doctors', icon: Stethoscope },
+  { id: 'hospitals', key: 'nav.hospitals', defaultLabel: 'Hospitals', href: '/hospitals', icon: Building2 },
+  { id: 'diagnostics', key: 'nav.diagnostics', defaultLabel: 'Diagnostics', href: '/diagnostics', icon: Activity },
+  { id: 'blood-bank', key: 'nav.bloodBank', defaultLabel: 'Blood Bank', href: '/blood-bank', icon: Droplets },
+  { id: 'medicine', key: 'nav.medicine', defaultLabel: 'Medicine', href: '/pharmacy', icon: Pill },
+  { id: 'ambulance', key: 'nav.ambulance', defaultLabel: 'Ambulance', href: '/ambulance', icon: Ambulance },
 ];
 
 function getDashboard(role) {
@@ -127,7 +127,7 @@ export default function NiramoyNavbar() {
 
           {/* Brand Logo on the left */}
           <Link to="/" className="navbar__logo-link" aria-label="Niramoy Healthcare" title="Niramoy Healthcare Home">
-            <NiramoyLogo size="md" variant="light" tagline="Rajshahi Digital Health" />
+            <NiramoyLogo size="md" variant="default" tagline="Rajshahi Digital Health" />
           </Link>
 
           {/* Desktop Navigation Menu — strictly Home through AI */}
@@ -145,7 +145,8 @@ export default function NiramoyNavbar() {
                   onMouseEnter={() => prefetchRoute(link.href)}
                   onFocus={() => prefetchRoute(link.href)}
                 >
-                  {label}
+                  {link.icon && <link.icon size={15} className="navbar__link-icon" />}
+                  <span className="navbar__link-label">{label}</span>
                 </Link>
               );
             })}
@@ -171,7 +172,17 @@ export default function NiramoyNavbar() {
                   aria-expanded={userDropdownOpen}
                   aria-haspopup="true"
                 >
-                  <div className="navbar__avatar">{initials}</div>
+                  <div className="navbar__avatar" style={{ overflow: 'hidden' }}>
+                    {(user.avatar || user.profile_picture || user.imageUrl) ? (
+                      <img
+                        src={user.avatar || user.profile_picture || user.imageUrl}
+                        alt={user.name}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    ) : (
+                      initials
+                    )}
+                  </div>
                   <span style={{ maxWidth: 90, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {user.name?.split(' ')[0]}
                   </span>
@@ -190,6 +201,13 @@ export default function NiramoyNavbar() {
                     >
                       <LayoutDashboard size={15} /> {t('nav.dashboard', 'Dashboard')}
                     </Link>
+                    <Link
+                      to="/passport"
+                      className="navbar__user-menu-item"
+                      onClick={() => setUserDropdownOpen(false)}
+                    >
+                      <ShieldCheck size={15} /> {t('nav.healthPassport', 'Health Passport')}
+                    </Link>
                     <button
                       className="navbar__user-menu-item danger"
                       onClick={() => { logout(); navigate('/'); setUserDropdownOpen(false); }}
@@ -205,8 +223,8 @@ export default function NiramoyNavbar() {
                   {t('nav.signIn', 'Sign in')}
                 </Link>
                 <Link to="/register" className="navbar__cta">
-                  <span className="navbar__cta-full">{t('nav.registerFull', 'Join Niramoy')}</span>
-                  <span className="navbar__cta-short">{t('nav.registerShort', 'Join')}</span>
+                  <span className="navbar__cta-full">{t('nav.registerFull', 'Become a member')}</span>
+                  <span className="navbar__cta-short">{t('nav.registerShort', 'Member')}</span>
                 </Link>
               </>
             )}
@@ -260,6 +278,7 @@ export default function NiramoyNavbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`navbar__mobile-link ${isActive ? 'active' : ''}`}
                     >
+                      {link.icon && <link.icon size={18} className="navbar__mobile-link-icon" />}
                       <span>{label}</span>
                     </Link>
                   );
@@ -271,7 +290,17 @@ export default function NiramoyNavbar() {
               {user ? (
                 <>
                   <div className="navbar__mobile-user-card">
-                    <div className="navbar__avatar">{initials}</div>
+                    <div className="navbar__avatar" style={{ overflow: 'hidden' }}>
+                      {(user.avatar || user.profile_picture || user.imageUrl) ? (
+                        <img
+                          src={user.avatar || user.profile_picture || user.imageUrl}
+                          alt={user.name}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                      ) : (
+                        initials
+                      )}
+                    </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
                       <div style={{ fontSize: '0.72rem', color: '#5eead4' }}>{user.role?.replace(/_/g, ' ')}</div>

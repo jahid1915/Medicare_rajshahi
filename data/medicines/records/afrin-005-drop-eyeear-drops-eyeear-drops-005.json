@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_afrin-005-drop-eyeear-drops-eyeear-drops-005_05bb6ba3",
+  "slug": "afrin-005-drop-eyeear-drops-eyeear-drops-005",
+  "identity": {
+    "brandName": "Afrin 0.05% Drop Eye/Ear Drops",
+    "genericName": "Oxymetazoline Hydrochloride .05 % Nasal prep",
+    "activeIngredients": [
+      "Oxymetazoline Hydrochloride .05 % Nasal prep"
+    ],
+    "strength": "0.05%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Nasal Drop-(0.05%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.05,
+    "listPrice": 0.06,
+    "discountPercent": 10,
+    "priceUnit": "Nasal Drop-(0.05%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:33.356Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "583dea678a36ed55ca665e06d9e790fd13ffeb0fcb4dbb199b75c8dd5edb5857",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/detail.webp",
+        "checksumSha256": "14ba56946ccef411563b7eba5b1a5239aab1da2ee6bcebfddf23753b75e75378"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/thumbnail.webp",
+        "checksumSha256": "e16237a63c7166992fb1343546d0bbf4f8f02d525ad789894ce534b46dc40851"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/afrin-005-drop-eyeear-drops-eyeear-drops-005/583dea678a36/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "afrin-0-05-nasal-drop-0-05.png",
+        "checksumSha256": "05bb6ba319a7cea20dd3fc665881f32751b35691a80aa71de9033432dccf3cde",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\afrin-0-05-nasal-drop-0-05.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/437/afrin-0-05-nasal-drop-0-05"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:33.356Z",
+    "lastUpdatedAt": "2026-10-28T07:57:33.356Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:33.356Z"
+  }
+}

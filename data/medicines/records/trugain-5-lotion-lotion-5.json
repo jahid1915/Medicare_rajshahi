@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_trugain-5-lotion-lotion-5_9f083fe0",
+  "slug": "trugain-5-lotion-lotion-5",
+  "identity": {
+    "brandName": "Trugain 5% Lotion",
+    "genericName": "Minoxidil Topical",
+    "activeIngredients": [
+      "Minoxidil Topical"
+    ],
+    "strength": "5%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": "1x 60mi Bottle",
+    "manufacturer": "8 ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "1x 60mi Bottle",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:13.829Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "9ce738b13066e7a3a1edfdf78c31e4e98fba66adabc6e01debcf6568d9841850",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/detail.webp",
+        "checksumSha256": "fdc498e8e8085df42b0d6cbf103623682e3a044c6a756a8f5dd0cb679382cd77"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/thumbnail.webp",
+        "checksumSha256": "eba90d44367ad487ca1a9e982f11970e250974bbe9845fb7e20dea3ad76d8b20"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "trugain-5-scalp-lotion-5.png",
+        "checksumSha256": "9f083fe0210f22b90ac0435bb7452cb755cfabb126918d8c32841ab0f627e686",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\trugain-5-scalp-lotion-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19259/trugain-5-scalp-lotion-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:13.829Z",
+    "lastUpdatedAt": "2026-10-28T08:01:13.829Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:13.829Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_azmasol-200-bexicap-capsule-capsule-200mcg_23c137e2",
+  "slug": "azmasol-200-bexicap-capsule-capsule-200mcg",
+  "identity": {
+    "brandName": "Azmasol 200 Bexicap Capsule",
+    "genericName": "Salbutamol",
+    "activeIngredients": [
+      "Salbutamol"
+    ],
+    "strength": "200mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(200meg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 522.5,
+    "listPrice": 580.56,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(200meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:44.554Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f6e5feb4a80268ff3c36fb5e684393fe932ad1c178671f3b1427ae6f59381d8e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/detail.webp",
+        "checksumSha256": "fa2eb810cef396991f76fd5223edd8660b07fbb32a9bba99319cf81ad28684fa"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/thumbnail.webp",
+        "checksumSha256": "ba6c7d108e6f9e5ff7dd046b09c71ef9b7a89f8ecd275fe1be16501ac5dc8f90"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "azmasol-200-bexicap-capsule-200mcg.png",
+        "checksumSha256": "23c137e2629602e63dd5daae89cb4ae5566f1cfc1ece3fbffad336c834e33db0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\azmasol-200-bexicap-capsule-200mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2126/azmasol-200-bexicap-capsule-200mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:44.554Z",
+    "lastUpdatedAt": "2026-10-28T08:03:44.554Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:44.554Z"
+  }
+}

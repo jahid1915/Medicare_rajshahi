@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_waxsol-drop-eyeear-drops-eyeear-drops-05_251bf3dd",
+  "slug": "waxsol-drop-eyeear-drops-eyeear-drops-05",
+  "identity": {
+    "brandName": "Waxsol Drop Eye/Ear Drops",
+    "genericName": "Docusate Sodium",
+    "activeIngredients": [
+      "Docusate Sodium"
+    ],
+    "strength": "0.5%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Drop-(0.5%)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Drop-(0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:10.588Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "72c52f2e1c00e355124d65a9b3397c173dae337469e622f62971a12805d1a252",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/detail.webp",
+        "checksumSha256": "6a3592d9f2914319580a846ab8354fe21d181f6b231e27b5ba42ab06bc744fbd"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/thumbnail.webp",
+        "checksumSha256": "86c7bc3b9553307b5dcd501ce340b389d38d06cb86447b4115ad6b8490c44ca4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "waxsol-drop-0-5.png",
+        "checksumSha256": "251bf3dd51cd56f4b749aa1410d5a80b6e563eba7944466f0b30f577c9988192",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\waxsol-drop-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/35838/waxsol-drop-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:10.588Z",
+    "lastUpdatedAt": "2026-10-28T07:58:10.588Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:10.588Z"
+  }
+}

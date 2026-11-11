@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_naprosyn-500-tablet-500mg_5412427a",
+  "slug": "naprosyn-500-tablet-500mg",
+  "identity": {
+    "brandName": "Naprosyn 500",
+    "genericName": "Naproxen",
+    "activeIngredients": [
+      "Naproxen"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:19.658Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "96329b109776640455d194d0787d4953d74fe26ebeb9b111808c4a712fcabca1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/detail.webp",
+        "checksumSha256": "edb8cf545be22d322ef7642a7e727d61e6718b00c410af46daa8695ff2239ef0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/thumbnail.webp",
+        "checksumSha256": "64e3317d04646523f61fd012dfd23ffe8405626099d23afdeb5a1ef755adcc6d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "naprosyn-500-tablet-500mg.png",
+        "checksumSha256": "5412427acd328741713ee16a07a7c737a45e04b0d71ab94d659b52a1025d4ee2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\naprosyn-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12525/naprosyn-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:19.658Z",
+    "lastUpdatedAt": "2026-10-28T07:59:19.658Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:19.658Z"
+  }
+}

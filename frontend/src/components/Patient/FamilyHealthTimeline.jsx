@@ -1,20 +1,40 @@
 import React, { useState } from 'react';
 import { Users, Clock, Sparkles, UserCheck, ShoppingBag, Activity } from 'lucide-react';
-import { getStoredState, saveStoredState } from '../../data/mockUserStore';
+import { useAuth } from '../../context/AuthContext';
 
 export default function FamilyHealthTimeline({ onSelectFamilyMember }) {
-  const state = getStoredState();
-  const [activeMember, setActiveMember] = useState(state.activeFamilyMember || state.familyMembers[0]);
-  const filteredTimeline = state.timeline.filter(t => !t.familyMemberId || t.familyMemberId === activeMember.id);
+  const { user } = useAuth();
+
+  const familyMembers = (user && user.family_members && user.family_members.length > 0)
+    ? user.family_members
+    : [
+        { id: user?._id || 'user-me', name: user?.name || 'Self', relation: 'Self', age: 32, bloodGroup: user?.blood_group || 'O+' }
+      ];
+
+  const [activeMember, setActiveMember] = useState(familyMembers[0]);
+
+  const timeline = (user && user.timeline) ? user.timeline : [];
+  const filteredTimeline = activeMember
+    ? timeline.filter(t => !t.familyMemberId || t.familyMemberId === activeMember.id)
+    : [];
 
   const handleSwitch = (m) => {
     setActiveMember(m);
-    const s = getStoredState(); s.activeFamilyMember = m; saveStoredState(s);
     if (onSelectFamilyMember) onSelectFamilyMember(m);
   };
 
   const typeIcons = { 'AI_CONSULTATION': Sparkles, 'DOCTOR_VISIT': UserCheck, 'LAB_REPORT': Activity, 'PHARMACY_ORDER': ShoppingBag };
   const typeColors = { 'AI_CONSULTATION': 'var(--primary)', 'DOCTOR_VISIT': 'var(--info)', 'LAB_REPORT': 'var(--success)', 'PHARMACY_ORDER': 'var(--accent)' };
+
+  if (!activeMember) {
+    return (
+      <div className="glass-card" role="status" style={{ maxWidth: '880px', margin: '0 auto', padding: 'var(--space-8)', textAlign: 'center' }}>
+        <Users style={{ width: 28, height: 28, color: 'var(--primary)', marginBottom: 'var(--space-3)' }} />
+        <h2 style={{ marginBottom: 'var(--space-2)' }}>No family profiles yet</h2>
+        <p style={{ color: 'var(--text-muted)', margin: 0 }}>Add an authorized family member before viewing a shared health timeline.</p>
+      </div>
+    );
+  }
 
   return (
     <div style={{ maxWidth: '880px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
@@ -28,7 +48,7 @@ export default function FamilyHealthTimeline({ onSelectFamilyMember }) {
 
         {/* Family Switcher */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 'var(--space-3)' }}>
-          {state.familyMembers.map(m => (
+          {familyMembers.map(m => (
             <button key={m.id} onClick={() => handleSwitch(m)} className="glass-card" style={{
               padding: 'var(--space-3) var(--space-4)', cursor: 'pointer', textAlign: 'left',
               borderColor: activeMember.id === m.id ? 'var(--primary)' : 'var(--border-subtle)',
@@ -37,7 +57,7 @@ export default function FamilyHealthTimeline({ onSelectFamilyMember }) {
               transition: 'all 200ms',
             }}>
               <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: activeMember.id === m.id ? 'var(--primary)' : 'var(--text-primary)' }}>{m.name}</div>
-              <div style={{ fontSize: '0.625rem', color: 'var(--text-muted)' }}>{m.relation} • {m.age}y ({m.bloodGroup})</div>
+              <div style={{ fontSize: '0.625rem', color: 'var(--text-muted)' }}>{m.relation} {m.age ? `• ${m.age}y` : ''} {m.bloodGroup ? `(${m.bloodGroup})` : ''}</div>
             </button>
           ))}
         </div>
@@ -54,7 +74,7 @@ export default function FamilyHealthTimeline({ onSelectFamilyMember }) {
 
         {filteredTimeline.length === 0 ? (
           <div style={{ padding: 'var(--space-12)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.8125rem' }}>
-            No records for {activeMember.name} yet.
+            No records for {activeMember.name} yet. Consultations and appointments booked on Niramoy appear here automatically.
           </div>
         ) : (
           <div style={{ position: 'relative', paddingLeft: 'var(--space-8)', borderLeft: '2px solid var(--border-default)', marginLeft: 'var(--space-2)' }}>
@@ -62,7 +82,7 @@ export default function FamilyHealthTimeline({ onSelectFamilyMember }) {
               const Icon = typeIcons[item.type] || Activity;
               const color = typeColors[item.type] || 'var(--text-muted)';
               return (
-                <div key={item.id} style={{
+                <div key={item.id || i} style={{
                   position: 'relative', marginBottom: 'var(--space-6)',
                   animation: `fadeIn 0.3s var(--ease-out) ${i * 0.05}s both`,
                 }}>

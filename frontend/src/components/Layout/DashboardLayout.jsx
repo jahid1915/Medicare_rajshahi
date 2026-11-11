@@ -4,15 +4,84 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n';
 import NiramoyLogo from '../Common/NiramoyLogo';
 import LanguageToggle from '../Common/LanguageToggle';
-import MobileBottomNav from './MobileBottomNav';
 import {
   LayoutDashboard, Sparkles, UserCheck, ShoppingBag,
-  FileText, Activity, Users, Lock, LogOut, Sun, Moon,
+  FileText, Activity, Users, Lock, LogOut,
   Building2, Sliders, AlertOctagon, BarChart2, Radio, Stethoscope,
   Pill, ClipboardList, Ambulance, CreditCard, CalendarDays,
   Heart, FolderOpen, Settings, Home, ChevronRight, Menu, X,
   Bell, Clock, MessageSquare
 } from 'lucide-react';
+
+const NAV_LABELS_BN = {
+  // Patient Nav
+  'Health Overview': 'স্বাস্থ্য বিবরণী',
+  'AI Assistant': 'এআই সহকারী',
+  'Appointments': 'অ্যাপয়েন্টমেন্ট',
+  'Prescriptions': 'প্রেসক্রিপশন',
+  'Medical Memory': 'মেডিকেল মেমোরি',
+  'Find Doctors': 'ডাক্তার খুঁজুন',
+  'Pharmacies': 'ফার্মেসি সমূহ',
+  'Search Medicines': 'ওষুধ খুঁজুন',
+  'Medicine Cart': 'ওষুধের কার্ট',
+  'Hospitals & Beds': 'হাসপাতাল ও বেড',
+  'Diagnostics': 'ডায়াগনস্টিক',
+  'Payments': 'পেমেন্ট',
+  'Family Health': 'পারিবারিক স্বাস্থ্য',
+  'Documents': 'ডকুমেন্টস',
+  'Privacy & Consent': 'প্রাইভেসি ও সম্মতি',
+  // Doctor Nav
+  'Dashboard': 'ড্যাশবোর্ড',
+  'Appointments Queue': 'অ্যাপয়েন্টমেন্ট তালিকা',
+  'Patient Directory': 'রোগী ডিরেক্টরি',
+  'Messages & Chat': 'বার্তা ও যোগাযোগ',
+  'Chamber & Schedule': 'চেম্বার ও সময়সূচি',
+  'Teleconsultation': 'টেলিকনসালটেশন',
+  'Prescriptions Vault': 'প্রেসক্রিপশন ভল্ট',
+  'Doctor Profile': 'ডাক্তার প্রোফাইল',
+  'Practice Settings': 'প্র্যাকটিস সেটিংস',
+  // Pharmacy Nav
+  'Orders': 'অর্ডার সমূহ',
+  'Inventory': 'ইনভেন্টরি',
+  'Analytics': 'অ্যানালিটিক্স',
+  // Hospital Nav
+  'Command Center': 'কমান্ড সেন্টার',
+  'Bed Management': 'বেড ব্যবস্থাপনা',
+  'Admissions': 'ভর্তি',
+  'Emergency': 'জরুরি বিভাগ',
+  'Ambulances': 'অ্যাম্বুলেন্স',
+  'Resources': 'রিসোর্স',
+  'Forecasting': 'পূর্বাভাস',
+  'What-If Simulator': 'হোয়াট-ইফ সিমুলেটর',
+  'IoT Telemetry': 'আইওটি টেলিমেট্রি',
+  // Admin Nav
+  'Platform Overview': 'প্ল্যাটফর্ম পরিদর্শন',
+  'Users': 'ব্যবহারকারী',
+  'Hospitals': 'হাসপাতাল',
+  'Doctors': 'ডাক্তার',
+  'AI Models': 'এআই মডেল',
+  'Research': 'গবেষণা',
+  'Audit Logs': 'অডিট লগ',
+  'Settings': 'সেটিংস'
+};
+
+const ROLE_LABELS_BN = {
+  patient: 'রোগীর পোর্টাল',
+  doctor: 'চিকিৎসক পোর্টাল',
+  specialist_doctor: 'বিশেষজ্ঞ পোর্টাল',
+  pharmacy_owner: 'ফার্মেসি মালিক',
+  pharmacist: 'ফার্মাসিস্ট পোর্টাল',
+  hospital_admin: 'হাসপাতাল অ্যাডমিন',
+  hospital_management: 'হাসপাতাল স্টাফ',
+  nurse: 'নার্সিং পোর্টাল',
+  lab_tech: 'ল্যাব পোর্টাল',
+  radiology_tech: 'রেডিওলজি পোর্টাল',
+  receptionist: 'ফ্রন্ট ডেস্ক',
+  ambulance_op: 'অ্যাম্বুলেন্স অপারেটর',
+  researcher: 'গবেষণা পোর্টাল',
+  compliance_auditor: 'অডিট পোর্টাল',
+  super_admin: 'সুপার অ্যাডমিন'
+};
 
 const PATIENT_NAV = [
   { path: '/dashboard', label: 'Health Overview', icon: LayoutDashboard },
@@ -84,7 +153,10 @@ function getNavForRole(role) {
   return PATIENT_NAV;
 }
 
-function getRoleLabel(role) {
+function getRoleLabel(role, lang = 'en') {
+  if (lang === 'bn') {
+    return ROLE_LABELS_BN[role] || 'ড্যাশবোর্ড';
+  }
   const labels = {
     patient: 'Patient Portal', doctor: 'Physician Portal', specialist_doctor: 'Specialist Portal',
     pharmacy_owner: 'Pharmacy Owner', pharmacist: 'Pharmacist Portal',
@@ -98,7 +170,7 @@ function getRoleLabel(role) {
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -163,7 +235,7 @@ export default function DashboardLayout() {
                 minWidth: 0, overflow: 'hidden'
               }}
             >
-              <NiramoyLogo size="sm" tagline={getRoleLabel(user?.role)} />
+              <NiramoyLogo size="sm" tagline={getRoleLabel(user?.role, lang)} />
             </Link>
 
             {mobileOpen && (
@@ -189,13 +261,15 @@ export default function DashboardLayout() {
             marginBottom: 'var(--sp-6)', minWidth: 0
           }}>
             <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {user?.name || 'User'}
+              {user?.name || (lang === 'bn' ? 'ব্যবহারকারী' : 'User')}
             </div>
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {user?.email}
             </div>
             <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid rgba(13, 124, 110, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>Language:</span>
+              <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>
+                {lang === 'bn' ? 'ভাষা:' : 'Language:'}
+              </span>
               <LanguageToggle variant="default" />
             </div>
           </div>
@@ -205,6 +279,7 @@ export default function DashboardLayout() {
             {navItems.map(item => {
               const isActive = location.pathname === item.path ||
                 (item.path !== '/dashboard' && item.path !== '/doctor-portal' && item.path !== '/pharmacy-portal' && item.path !== '/hospital-portal' && item.path !== '/admin' && location.pathname.startsWith(item.path));
+              const displayLabel = lang === 'bn' ? (NAV_LABELS_BN[item.label] || item.label) : item.label;
               return (
                 <button
                   key={item.path}
@@ -221,7 +296,7 @@ export default function DashboardLayout() {
                   }}
                 >
                   <item.icon style={{ width: 17, height: 17, flexShrink: 0, color: isActive ? 'white' : 'currentColor' }} />
-                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayLabel}</span>
                   {isActive && <ChevronRight style={{ width: 14, height: 14, opacity: 0.8, flexShrink: 0 }} />}
                 </button>
               );
@@ -311,26 +386,38 @@ export default function DashboardLayout() {
               onClick={() => navigate(location.pathname.startsWith('/doctor-portal') ? '/doctor-portal/profile' : '/dashboard')}
               style={{
                 background: 'var(--color-primary-50, #f0fdfa)', border: '1px solid rgba(13, 124, 110, 0.2)',
-                cursor: 'pointer', color: 'var(--color-primary, #0d7c6e)', minWidth: 44, height: 44,
-                borderRadius: 'var(--radius-md, 8px)', display: 'flex', padding: '0 8px',
-                alignItems: 'center', justifyContent: 'center', gap: 6, fontWeight: 700, fontSize: '0.8rem'
+                cursor: 'pointer', color: 'var(--color-primary, #0d7c6e)', width: 44, height: 44,
+                borderRadius: 'var(--radius-md, 8px)', display: 'flex', padding: 0,
+                alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative'
               }}
               aria-label="Profile"
             >
-              <UserCheck style={{ width: 18, height: 18 }} />
-              <span style={{
-                width: 8, height: 8, borderRadius: '50%', background: '#10b981',
-                boxShadow: '0 0 0 2px white'
-              }} />
+              {(user?.avatar || user?.profile_picture || user?.imageUrl) ? (
+                <img
+                  src={user.avatar || user.profile_picture || user.imageUrl}
+                  alt={user.name || 'User'}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              ) : (
+                <>
+                  <UserCheck style={{ width: 18, height: 18 }} />
+                  <span style={{
+                    position: 'absolute', bottom: 4, right: 4,
+                    width: 8, height: 8, borderRadius: '50%', background: '#10b981',
+                    boxShadow: '0 0 0 2px white'
+                  }} />
+                </>
+              )}
             </button>
           </div>
         </header>
 
         {/* Router Outlet */}
         <main style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: 'var(--sp-6)' }}>
-          <Outlet />
+          <div key={location.pathname} className="niramoy-page-transition">
+            <Outlet />
+          </div>
         </main>
-        <MobileBottomNav />
       </div>
     </div>
   );

@@ -1,0 +1,234 @@
+{
+  "name": "General Anesthesia",
+  "slug": "general-anesthesia",
+  "folder": "17_general_anesthesia",
+  "processedCount": 32,
+  "insertedCount": 0,
+  "updatedCount": 32,
+  "records": [
+    {
+      "slug": "anestho-iv-05gm-injection-injection-05gm",
+      "brandName": "Anestho IV 0.5gm Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 63.26,
+      "imageVerified": true
+    },
+    {
+      "slug": "anestho-iv-1gm-injection-injection-1gm",
+      "brandName": "Anestho IV 1gm Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 90.9,
+      "imageVerified": true
+    },
+    {
+      "slug": "calypsol-injection-injection-500mg",
+      "brandName": "Calypsol Injection",
+      "genericName": "Ketamine",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "diprivan-1-injection-injection-1",
+      "brandName": "Diprivan 1% Injection",
+      "genericName": "Propofol",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "fluothane-solution-solution",
+      "brandName": "Fluothane Solution",
+      "genericName": "Halothane",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "flurane-inhalation-solution-solution-100ml",
+      "brandName": "Flurane Inhalation Solution",
+      "genericName": "Isoflurane",
+      "price": 10.8,
+      "imageVerified": true
+    },
+    {
+      "slug": "forane-solution-solution-100ml",
+      "brandName": "Forane Solution",
+      "genericName": "Isoflurane",
+      "price": 3332.39,
+      "imageVerified": true
+    },
+    {
+      "slug": "fresofol-1-injection-injection-1",
+      "brandName": "Fresofol 1% Injection",
+      "genericName": "Propofol",
+      "price": 5319.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "fresofol-1-injection-injection-1",
+      "brandName": "Fresofol 1% Injection",
+      "genericName": "Propofol",
+      "price": 5661.75,
+      "imageVerified": true
+    },
+    {
+      "slug": "g-thiopentone-iv-injection-injection-1gm",
+      "brandName": "G Thiopentone IV Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 91.24,
+      "imageVerified": true
+    },
+    {
+      "slug": "g-thiopentone-iv-injection-injection-500mg",
+      "brandName": "G Thiopentone IV Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 554.75,
+      "imageVerified": true
+    },
+    {
+      "slug": "halosin-solution-solution-187gmi",
+      "brandName": "Halosin Solution",
+      "genericName": "Halothane",
+      "price": 1.87,
+      "imageVerified": true
+    },
+    {
+      "slug": "halosin-solution-solution-187gmi",
+      "brandName": "Halosin Solution",
+      "genericName": "Halothane",
+      "price": 1367.14,
+      "imageVerified": true
+    },
+    {
+      "slug": "isoflow-100ml-solution-solution-100ml",
+      "brandName": "Isoflow 100ml Solution",
+      "genericName": "Isoflurane",
+      "price": 3090.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "kain-injection-injection-50mgml",
+      "brandName": "Kain Injection",
+      "genericName": "Ketamine",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "ketalar-injection-injection-50mgml",
+      "brandName": "Ketalar Injection",
+      "genericName": "Ketamine",
+      "price": 103.89,
+      "imageVerified": true
+    },
+    {
+      "slug": "ketaride-injection-injection-500mgml",
+      "brandName": "Ketaride Injection",
+      "genericName": "Ketamine",
+      "price": 103.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "ketmine-injection-injection-50mgml",
+      "brandName": "Ketmine Injection",
+      "genericName": "Ketamine",
+      "price": 5363.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "pentothal-sodium-injection-injection",
+      "brandName": "Pentothal Sodium Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 144,
+      "imageVerified": true
+    },
+    {
+      "slug": "pofol-iv-injection-injection-10mgml",
+      "brandName": "Pofol IV Injection",
+      "genericName": "Propofol",
+      "price": 5247.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "propofol-lipuro-injection-injection-10mgml",
+      "brandName": "Propofol Lipuro Injection",
+      "genericName": "Propofol",
+      "price": 5299.95,
+      "imageVerified": true
+    },
+    {
+      "slug": "terrell-solution-solution-100ml",
+      "brandName": "Terrell Solution",
+      "genericName": "Isoflurane",
+      "price": 2878.5,
+      "imageVerified": true
+    },
+    {
+      "slug": "thiopen-1g-injection-injection-1g",
+      "brandName": "Thiopen 1g Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 591.52,
+      "imageVerified": true
+    },
+    {
+      "slug": "thiopen-500-injection-injection-500mg",
+      "brandName": "Thiopen 500 Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 563.68,
+      "imageVerified": true
+    },
+    {
+      "slug": "thioton-injection-injection-500mg",
+      "brandName": "Thioton Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 560.3,
+      "imageVerified": true
+    },
+    {
+      "slug": "thioton-iv-injection-injection-1gm",
+      "brandName": "Thioton IV Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 581.81,
+      "imageVerified": true
+    },
+    {
+      "slug": "thioton-iv-injection-injection-500gm",
+      "brandName": "Thioton IV Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 60.9,
+      "imageVerified": true
+    },
+    {
+      "slug": "tps-iv-injection-injection-1gm",
+      "brandName": "TPS IV Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 90.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "tps-iv-injection-injection-500mg",
+      "brandName": "TPS IV Injection",
+      "genericName": "Thiopental Sodium",
+      "price": 63.05,
+      "imageVerified": true
+    },
+    {
+      "slug": "ufol-injection-injection-10mgml",
+      "brandName": "Ufol Injection",
+      "genericName": "Propofol",
+      "price": 272.7,
+      "imageVerified": true
+    },
+    {
+      "slug": "uforane-100ml-solution-solution-100ml",
+      "brandName": "Uforane 100ml Solution",
+      "genericName": "Isoflurane",
+      "price": 3090.6,
+      "imageVerified": true
+    },
+    {
+      "slug": "uforane-250ml-solution-solution-250ml",
+      "brandName": "Uforane 250ml Solution",
+      "genericName": "Isoflurane",
+      "price": 10.8,
+      "imageVerified": true
+    }
+  ]
+}

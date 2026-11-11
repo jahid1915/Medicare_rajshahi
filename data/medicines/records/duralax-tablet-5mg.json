@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_duralax-tablet-5mg_b1d157a2",
+  "slug": "duralax-tablet-5mg",
+  "identity": {
+    "brandName": "Duralax",
+    "genericName": "Bisacodyl",
+    "activeIngredients": [
+      "Bisacodyl"
+    ],
+    "strength": "5mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(5mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 512.78,
+    "listPrice": 569.76,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(5mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:40.588Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "eccbba2909f6becd2a04b9d40eaba286b70fbce4dd7a0498403e62f02aea698d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/detail.webp",
+        "checksumSha256": "d6252dcc65680e331c36cc2b4647a0c7edb5dfd4a883a025c6ea16a1b35b629f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/thumbnail.webp",
+        "checksumSha256": "cc31fca3eef6622a4bed365afafbf5d8755c6fed9be1dadc69a3cb8548328d3c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/duralax-tablet-5mg/eccbba2909f6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "duralax-tablet-5mg.png",
+        "checksumSha256": "b1d157a263dabce7eb79361c3b555a3ed4b2b3e6def81e2cc6771f9c20233c30",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\duralax-tablet-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6061/duralax-tablet-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:40.588Z",
+    "lastUpdatedAt": "2026-10-28T08:02:40.588Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:40.588Z"
+  }
+}

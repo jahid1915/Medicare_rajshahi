@@ -15,7 +15,8 @@ import {
   AlertTriangle,
   ArrowLeft,
   ShieldAlert,
-  Filter
+  Filter,
+  Navigation
 } from "lucide-react";
 import { pharmaciesAPI } from "../../services/api";
 import { useCart } from "../../context/CartContext";
@@ -32,131 +33,6 @@ const CATEGORIES = [
   "Antidiabetic"
 ];
 
-// Fallback medicines for pharmacy detail if API backend is starting
-const DEFAULT_INVENTORY = [
-  {
-    _id: "inv-1",
-    medicine_id: {
-      _id: "med-1",
-      brand_name: "Napa Extra",
-      generic_name: "Paracetamol + Caffeine",
-      category: "Analgesic & Antipyretic",
-      dosage_form: "Tablet",
-      strength: "500mg + 65mg",
-      unit: "strip of 10",
-      requires_prescription: false
-    },
-    unit_price: 30,
-    stock_quantity: 250,
-    in_stock: true,
-    demand_trend: "Surging"
-  },
-  {
-    _id: "inv-2",
-    medicine_id: {
-      _id: "med-2",
-      brand_name: "Seclo 20",
-      generic_name: "Omeprazole",
-      category: "Gastrointestinal",
-      dosage_form: "Capsule",
-      strength: "20mg",
-      unit: "strip of 10",
-      requires_prescription: false
-    },
-    unit_price: 70,
-    stock_quantity: 180,
-    in_stock: true,
-    demand_trend: "Stable"
-  },
-  {
-    _id: "inv-3",
-    medicine_id: {
-      _id: "med-3",
-      brand_name: "Maxpro 20",
-      generic_name: "Esomeprazole",
-      category: "Gastrointestinal",
-      dosage_form: "Tablet",
-      strength: "20mg",
-      unit: "strip of 10",
-      requires_prescription: false
-    },
-    unit_price: 80,
-    stock_quantity: 120,
-    in_stock: true,
-    demand_trend: "Stable"
-  },
-  {
-    _id: "inv-4",
-    medicine_id: {
-      _id: "med-4",
-      brand_name: "Fexo 120",
-      generic_name: "Fexofenadine HCl",
-      category: "Antihistamine",
-      dosage_form: "Tablet",
-      strength: "120mg",
-      unit: "strip of 10",
-      requires_prescription: false
-    },
-    unit_price: 90,
-    stock_quantity: 95,
-    in_stock: true,
-    demand_trend: "Stable"
-  },
-  {
-    _id: "inv-5",
-    medicine_id: {
-      _id: "med-5",
-      brand_name: "Ceevit",
-      generic_name: "Vitamin C (Ascorbic Acid)",
-      category: "Vitamin & Mineral",
-      dosage_form: "Tablet",
-      strength: "250mg",
-      unit: "strip of 10",
-      requires_prescription: false
-    },
-    unit_price: 25,
-    stock_quantity: 340,
-    in_stock: true,
-    demand_trend: "Surging"
-  },
-  {
-    _id: "inv-6",
-    medicine_id: {
-      _id: "med-6",
-      brand_name: "Zithrin 500",
-      generic_name: "Azithromycin",
-      category: "Antibiotic",
-      dosage_form: "Tablet",
-      strength: "500mg",
-      unit: "strip of 3",
-      requires_prescription: true
-    },
-    unit_price: 120,
-    stock_quantity: 45,
-    in_stock: true,
-    demand_trend: "High Demand"
-  },
-  {
-    _id: "inv-7",
-    medicine_id: {
-      _id: "med-7",
-      brand_name: "ORSaline-N",
-      generic_name: "Oral Rehydration Salts",
-      category: "Emergency & Critical",
-      dosage_form: "Sachet",
-      strength: "Standard WHO",
-      unit: "sachet",
-      unit_price: 6,
-      stock_quantity: 500,
-      in_stock: true,
-      demand_trend: "Surging"
-    },
-    unit_price: 6,
-    stock_quantity: 500,
-    in_stock: true,
-    demand_trend: "Surging"
-  }
-];
 
 export default function PharmacyDetail() {
   const { id } = useParams();
@@ -165,6 +41,7 @@ export default function PharmacyDetail() {
   const [pharmacy, setPharmacy] = useState(null);
   const [inventory, setInventory] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [addedItemMap, setAddedItemMap] = useState({});
@@ -181,33 +58,15 @@ export default function PharmacyDetail() {
         setPharmacy(res.data.pharmacy);
         setInventory(res.data.inventory || []);
       } else {
-        useFallbackData();
+        setPharmacy(null);
       }
-    } catch {
-      useFallbackData();
+    } catch (error) {
+      setPharmacy(null);setInventory([]);setError(error.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const useFallbackData = () => {
-    setPharmacy({
-      _id: id,
-      name: "Niramoy Model Pharmacy - Laxmipur",
-      area: "Laxmipur",
-      address: "Holding 142, Medical College Main Gate Road, Laxmipur, Rajshahi",
-      phone: "+880 1711-445566",
-      rating: 4.9,
-      review_count: 142,
-      is_24_7: true,
-      delivery_available: true,
-      delivery_fee: 30,
-      delivery_eta_mins: 20,
-      free_delivery_above: 400,
-      opening_hours: { open: "12:00 AM", close: "11:59 PM" }
-    });
-    setInventory(DEFAULT_INVENTORY);
-  };
 
   const handleAddToCart = (item) => {
     const med = {
@@ -216,7 +75,7 @@ export default function PharmacyDetail() {
       generic_name: item.medicine_id.generic_name,
       dosage_form: item.medicine_id.dosage_form,
       strength: item.medicine_id.strength,
-      unit_price: item.unit_price,
+      unit_price: item.discounted_price ?? item.unit_price,
       requires_prescription: item.medicine_id.requires_prescription
     };
 
@@ -256,6 +115,8 @@ export default function PharmacyDetail() {
     return (
       <div style={{ padding: "3rem", textAlign: "center" }}>
         <h2>Pharmacy Not Found</h2>
+        {error && <p role="alert">{error}</p>}
+        <button onClick={fetchPharmacyData}>Try again</button>
         <Link to="/pharmacies" className="btn btn-secondary">
           Back to Directory
         </Link>
@@ -314,24 +175,56 @@ export default function PharmacyDetail() {
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "1.5rem" }}>
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
+          <div style={{ flex: "1 1 500px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.75rem", flexWrap: "wrap" }}>
               <span
                 style={{
-                  background: "rgba(13, 124, 110, 0.1)",
-                  color: "var(--color-primary, #0d7c6e)",
-                  fontSize: "0.75rem",
+                  background: "rgba(8, 127, 131, 0.1)",
+                  color: "var(--color-primary, #087f83)",
+                  fontSize: "0.78rem",
                   fontWeight: 700,
-                  padding: "0.2rem 0.6rem",
+                  padding: "0.25rem 0.65rem",
                   borderRadius: "6px",
-                  border: "1px solid rgba(13, 124, 110, 0.2)"
+                  border: "1px solid rgba(8, 127, 131, 0.2)"
                 }}
               >
                 {pharmacy.area}, Rajshahi
               </span>
-              {pharmacy.is_24_7 && (
-                <span style={{ background: "rgba(201, 28, 28, 0.1)", color: "#c91c1c", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.6rem", borderRadius: "6px", border: "1px solid rgba(201, 28, 28, 0.25)" }}>
-                  ⚡ 24/7 Dispensing
+
+              {/* Category Pill */}
+              {pharmacy.category && (
+                <span
+                  style={{
+                    background: "#f1f5f9",
+                    color: "#475569",
+                    fontSize: "0.78rem",
+                    fontWeight: 600,
+                    padding: "0.25rem 0.65rem",
+                    borderRadius: "6px"
+                  }}
+                >
+                  {pharmacy.category}
+                </span>
+              )}
+
+              {/* Live Open / Closed Badge */}
+              {pharmacy.liveStatus && (
+                <span
+                  style={{
+                    fontSize: "0.78rem",
+                    fontWeight: 700,
+                    padding: "0.25rem 0.65rem",
+                    borderRadius: "6px",
+                    background: pharmacy.liveStatus.status === 'open_now' ? "#dcfce7" : (pharmacy.liveStatus.status === 'open_24_7' ? "#e6f4f4" : (pharmacy.liveStatus.status === 'closed_now' ? "#fee2e2" : "#f1f5f9")),
+                    color: pharmacy.liveStatus.color || "#64748b",
+                    border: `1px solid ${pharmacy.liveStatus.color ? pharmacy.liveStatus.color + '40' : '#cbd5e1'}`,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.3rem"
+                  }}
+                >
+                  <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: pharmacy.liveStatus.color || "#64748b" }} />
+                  {pharmacy.liveStatus.badgeTextEn}
                 </span>
               )}
             </div>
@@ -340,28 +233,92 @@ export default function PharmacyDetail() {
               {pharmacy.name}
             </h1>
 
-            <p style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--color-text-secondary, #2f4847)", margin: "0 0 0.75rem 0" }}>
-              <MapPin size={16} color="var(--color-primary, #0d7c6e)" /> {pharmacy.address}
+            <p style={{ display: "flex", alignItems: "flex-start", gap: "0.4rem", color: "var(--color-text-secondary, #2f4847)", margin: "0 0 0.85rem 0", fontSize: "0.95rem" }}>
+              <MapPin size={18} color="var(--color-primary, #087f83)" style={{ flexShrink: 0, marginTop: "2px" }} /> {pharmacy.address}
             </p>
 
-            <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", fontSize: "0.88rem", color: "var(--color-text-secondary, #2f4847)" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
-                <Clock size={15} color="var(--color-primary, #0d7c6e)" /> {pharmacy.is_24_7 ? "Open 24 Hours" : `${pharmacy.opening_hours?.open} - ${pharmacy.opening_hours?.close}`}
+            <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", fontSize: "0.88rem", color: "var(--color-text-secondary, #2f4847)", marginBottom: "1.25rem" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <Clock size={15} color="var(--color-primary, #087f83)" />
+                {pharmacy.is_24_7
+                  ? "Open 24 Hours"
+                  : (pharmacy.liveStatus?.scheduleText || (pharmacy.opening_hours?.open ? `${pharmacy.opening_hours.open} – ${pharmacy.opening_hours.close}` : (pharmacy.raw_opening_hours || "Hours not verified")))}
               </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
-                <Phone size={15} color="var(--color-primary, #0d7c6e)" /> <a href={`tel:${pharmacy.phone}`} style={{ color: "inherit", textDecoration: "none" }}>{pharmacy.phone}</a>
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
-                <Truck size={15} color="var(--color-primary, #0d7c6e)" /> Delivery: ৳{pharmacy.delivery_fee || 35} (Free above ৳{pharmacy.free_delivery_above || 500})
-              </span>
+
+              {pharmacy.phone && (
+                <span style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                  <Phone size={15} color="var(--color-primary, #087f83)" />
+                  <a href={`tel:${pharmacy.phone}`} style={{ color: "#087f83", textDecoration: "none", fontWeight: 600 }}>
+                    {pharmacy.phone}
+                  </a>
+                </span>
+              )}
+
+              {pharmacy.delivery_available && (
+                <span style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                  <Truck size={15} color="var(--color-primary, #087f83)" /> Delivery: ৳{pharmacy.delivery_fee || 35} (Free above ৳{pharmacy.free_delivery_above || 500})
+                </span>
+              )}
+            </div>
+
+            {/* Directions & Call Action Row */}
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <a
+                href={
+                  pharmacy.hasVerifiedCoordinates && pharmacy.latitude && pharmacy.longitude
+                    ? `https://www.google.com/maps/dir/?api=1&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving`
+                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pharmacy.name + ", " + pharmacy.area + ", Rajshahi, Bangladesh")}`
+                }
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  padding: "0.65rem 1.25rem",
+                  borderRadius: "8px",
+                  background: pharmacy.hasVerifiedCoordinates ? "#16a34a" : "#ca8a04",
+                  color: "#ffffff",
+                  textDecoration: "none",
+                  fontWeight: 700,
+                  fontSize: "0.9rem",
+                  boxShadow: "0 2px 6px rgba(0,0,0,0.1)"
+                }}
+              >
+                <Navigation size={16} />
+                <span>
+                  {pharmacy.hasVerifiedCoordinates ? "🧭 Get Directions on Google Maps" : "🔍 Search Location on Google Maps"}
+                </span>
+              </a>
+
+              {pharmacy.phone && (
+                <a
+                  href={`tel:${pharmacy.phone}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    padding: "0.65rem 1.25rem",
+                    borderRadius: "8px",
+                    background: "#f8fafc",
+                    border: "1.5px solid #cbd5e1",
+                    color: "#1e293b",
+                    textDecoration: "none",
+                    fontWeight: 700,
+                    fontSize: "0.9rem"
+                  }}
+                >
+                  <Phone size={16} /> Call Pharmacy
+                </a>
+              )}
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", justifyContent: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", justifyContent: "flex-start" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", background: "rgba(194, 94, 0, 0.1)", padding: "0.5rem 1rem", borderRadius: "10px", color: "#c25e00", fontWeight: 800, fontSize: "1.1rem", border: "1px solid rgba(194, 94, 0, 0.25)" }}>
               <Star size={18} fill="#c25e00" /> {pharmacy.rating || 4.8} / 5.0
             </div>
-            <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted, #47615f)", marginTop: "0.25rem" }}>
+            <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted, #47615f)", marginTop: "0.35rem" }}>
               {pharmacy.review_count || 120}+ patient reviews
             </span>
           </div>
@@ -471,8 +428,16 @@ export default function PharmacyDetail() {
                     )}
                   </div>
 
-                  <h3 style={{ fontSize: "1.1rem", fontWeight: 800, margin: "0 0 0.25rem 0", color: "var(--color-text, #142422)" }}>
-                    {med.brand_name}
+                  <h3 style={{ fontSize: "1.1rem", fontWeight: 800, margin: "0 0 0.25rem 0" }}>
+                    <Link
+                      to={`/medicines/${med._id || med.id}`}
+                      style={{ color: "var(--color-text, #142422)", textDecoration: "none", transition: "color 0.15s ease" }}
+                      onMouseEnter={(e) => e.currentTarget.style.color = "var(--color-primary, #0d7c6e)"}
+                      onMouseLeave={(e) => e.currentTarget.style.color = "var(--color-text, #142422)"}
+                      title={`View full details of ${med.brand_name}`}
+                    >
+                      {med.brand_name}
+                    </Link>
                   </h3>
 
                   <p style={{ fontSize: "0.82rem", color: "var(--color-text-secondary, #2f4847)", margin: "0 0 0.5rem 0" }}>
@@ -487,13 +452,13 @@ export default function PharmacyDetail() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "0.75rem", borderTop: "1px solid var(--color-border, #e2eceb)" }}>
                   <div>
                     <div style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--color-primary, #0d7c6e)" }}>
-                      ৳{item.unit_price}
+                      ৳{item.discounted_price ?? item.unit_price}
                     </div>
                   </div>
 
                   <button
                     onClick={() => handleAddToCart(item)}
-                    disabled={!item.in_stock || item.stock_quantity <= 0}
+                    disabled={!item.in_stock || item.stock_quantity - (item.reserved_quantity || 0) <= 0 || (item.expiry_date && new Date(item.expiry_date) <= new Date())}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",

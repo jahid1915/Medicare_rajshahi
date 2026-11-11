@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml_c4aad1d4",
+  "slug": "padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml",
+  "identity": {
+    "brandName": "Padi-D 400 Pediatric Drops Eye/Ear Drops",
+    "genericName": "Vitamin D3",
+    "activeIngredients": [
+      "Vitamin D3"
+    ],
+    "strength": "400iu/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "pediatric_drops-(4001U/mi)",
+    "manufacturer": "3) Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5112.5,
+    "listPrice": 5680.56,
+    "discountPercent": 10,
+    "priceUnit": "pediatric_drops-(4001U/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:53.774Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "a8a1c59e9754dcba3b7cb44bafd04021ac850f497024f95b7847b3d695290707",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/detail.webp",
+        "checksumSha256": "86abd380c0fc04e0890289612e17d968777b1e90f90bdf557e7f7087b61c2f6b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/thumbnail.webp",
+        "checksumSha256": "ed07c961db078c847d7f06de5cc3147ac59fb76b3345239f429f284660ccc238"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "padi-d-400-pediatric-drops-400iu-ml.png",
+        "checksumSha256": "c4aad1d4cad20fdac6b6c11233d3c8eb915971f9337b98c1bece6ef9e56589cc",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\padi-d-400-pediatric-drops-400iu-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/65344/padi-d-400-pediatric-drops-400iu-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:53.774Z",
+    "lastUpdatedAt": "2026-10-28T08:04:53.774Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:53.774Z"
+  }
+}

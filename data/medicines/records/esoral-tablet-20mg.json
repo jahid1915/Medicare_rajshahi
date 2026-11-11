@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_esoral-tablet-20mg_5e1316ce",
+  "slug": "esoral-tablet-20mg",
+  "identity": {
+    "brandName": "Esoral",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 575.6,
+    "listPrice": 639.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:59.224Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "c95ed1114b0bb38b2c8ceceb87df89829c1d5d2594982131bd83bc9c1beae3a8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/detail.webp",
+        "checksumSha256": "4fa75b3561d01adb5618fbe21d7b5725689e1092a63e96df7db7a01510489457"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/thumbnail.webp",
+        "checksumSha256": "925553b7fa957816099fdfcc1092c91109aa8538d7e036b1ce703b872d9551fd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "esoral-tablet-20mg.png",
+        "checksumSha256": "5e1316cefb8720ef644c12a4f6f60b2a81152cf138372e772940508e3ce1c0fa",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\esoral-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6890/esoral-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:59.224Z",
+    "lastUpdatedAt": "2026-10-28T07:58:59.224Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:59.224Z"
+  }
+}

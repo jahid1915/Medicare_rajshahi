@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dicaltrol-025-capsule-capsule-025mcg_1f0e4f23",
+  "slug": "dicaltrol-025-capsule-capsule-025mcg",
+  "identity": {
+    "brandName": "Dicaltrol 0.25 Capsule",
+    "genericName": "Calcitriol",
+    "activeIngredients": [
+      "Calcitriol"
+    ],
+    "strength": "0/25mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "15 Capsules (15trip)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.25,
+    "listPrice": 0.28,
+    "discountPercent": 10,
+    "priceUnit": "15 Capsules (15trip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:43.793Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "12ed0f5c784123b816562876ac54c5796440c0975425454cc0742aaf0a23f6a6",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/detail.webp",
+        "checksumSha256": "df1236bba3b0d0f01ad71e258d41f4d4d899af5670282699bf0740d69035189e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/thumbnail.webp",
+        "checksumSha256": "4f69c2a3e61d3297d240e6d73f1d60b87650abb7095366315b4c006cd60cfa21"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dicaltrol-0-25-capsule-0-25mcg.png",
+        "checksumSha256": "1f0e4f23d7e5fa89de55c1ee7a46e03c03f12674af4a35c2d1175503cc6d5ccd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\dicaltrol-0-25-capsule-0-25mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22362/dicaltrol-0-25-capsule-0-25mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:43.793Z",
+    "lastUpdatedAt": "2026-10-28T08:04:43.793Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:43.793Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_carticel-ts-tablet-600mg750mg_2a2d583f",
+  "slug": "carticel-ts-tablet-600mg750mg",
+  "identity": {
+    "brandName": "Carticel TS",
+    "genericName": "Chondroitin + Glucosamine",
+    "activeIngredients": [
+      "Chondroitin",
+      "Glucosamine"
+    ],
+    "strength": "600mg/750mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+750mg)",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 586.4,
+    "listPrice": 651.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+750mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:23.211Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "f1a964dc9dc0d07b2d67b2433853f5f38b5316d379f15ab921f3de9320491f4d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/detail.webp",
+        "checksumSha256": "c19e853727165bd1b2eda858b31e44585981444b3238cd05cfa64bd7fdcc09ca"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/thumbnail.webp",
+        "checksumSha256": "30eca752b4cb5ee6ca98b19e713f43e2b14b37e54c83d438f182d3889f6e210a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "carticel-ts-tablet-600mg-750mg.png",
+        "checksumSha256": "2a2d583f855ecd486d288261016c5e4c9f70a3722cb0339c002e227c4f37a6c7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\carticel-ts-tablet-600mg-750mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22172/carticel-ts-tablet-600mg-750mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:23.211Z",
+    "lastUpdatedAt": "2026-10-28T08:04:23.211Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:23.211Z"
+  }
+}

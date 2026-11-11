@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_betson-n-15gm-cream-topicalointment-topicalointment-15gm_8e0829b4",
+  "slug": "betson-n-15gm-cream-topicalointment-topicalointment-15gm",
+  "identity": {
+    "brandName": "Betson N 15gm Cream Topical/Ointment",
+    "genericName": "Betamethasone 0.1% + Neomycin Sulphate 0.5% Topical",
+    "activeIngredients": [
+      "Betamethasone 0.1%",
+      "Neomycin Sulphate 0.5% Topical"
+    ],
+    "strength": "15gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.5,
+    "listPrice": 35,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:43.078Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/original.webp",
+      "width": 480,
+      "height": 311,
+      "mimeType": "image/webp",
+      "checksumSha256": "243e145fecc3d140c27dadc982398e5012d772489c50145d777358f3036133e7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/detail.webp",
+        "checksumSha256": "9413850290c59058f03cd07a8d22353ab964f611bdb8f0a1f42f7d3b48646be2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/thumbnail.webp",
+        "checksumSha256": "0cc91ff8c756661929c0ef5dcf67ec0ba451fc5a67bec0e0339804aa50b37e5c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "betson-n-15gm-cream-0-1-0-5.png",
+        "checksumSha256": "8e0829b43f0a4e6e7d13e8de98000ddee69efcf8b448e8d995a84af021c66c20",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\betson-n-15gm-cream-0-1-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/30597/betson-n-15gm-cream-0-1-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:43.078Z",
+    "lastUpdatedAt": "2026-10-28T07:57:43.078Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:43.078Z"
+  }
+}

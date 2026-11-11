@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lotenol-t-drop-eyeear-drops-eyeear-drops_d5ab4c91",
+  "slug": "lotenol-t-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Lotenol T Drop Eye/Ear Drops",
+    "genericName": "Loteprednol Etabonate 0.5% + Tobramycin 0.3% Eye prep",
+    "activeIngredients": [
+      "Loteprednol Etabonate 0.5%",
+      "Tobramycin 0.3% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.5%+0.3%)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5180.68,
+    "listPrice": 5756.31,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.5%+0.3%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:10.201Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "fd4bf45af672984532817f34a719932d5e629337faa3b5c07d55e3a9ed4ad1ae",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/detail.webp",
+        "checksumSha256": "6635a73fc6bf6f36deff3cdbf35ad9be6d52a342338a17b60993424b2759b36a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/thumbnail.webp",
+        "checksumSha256": "15b85f01be7277ebb3cfcc6927e8293b4ad300e7c07d60ca3bb0890ee89a67be"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lotenol-t-drop-eyeear-drops-eyeear-drops/fd4bf45af672/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lotenol-t-eye-drop-0-5-0-3.png",
+        "checksumSha256": "d5ab4c91166702c28935daa20db68021c3e9dbfc4e610bb731f79465ff24447c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lotenol-t-eye-drop-0-5-0-3.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/26334/lotenol-t-eye-drop-0-5-0-3"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:10.201Z",
+    "lastUpdatedAt": "2026-10-28T07:57:10.201Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:10.201Z"
+  }
+}

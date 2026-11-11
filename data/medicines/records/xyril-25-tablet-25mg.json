@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xyril-25-tablet-25mg_59e0d03c",
+  "slug": "xyril-25-tablet-25mg",
+  "identity": {
+    "brandName": "Xyril 25",
+    "genericName": "Hydroxyzine Hydrochloride",
+    "activeIngredients": [
+      "Hydroxyzine Hydrochloride"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25mg)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:42.876Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "c26f8a31c84fed5c981706cac9130882b8894ae929e068a8f7fc45c24360e996",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/detail.webp",
+        "checksumSha256": "df44a9257483b3a5fff69e1a7b9d4de6d39a387ecee53ac9e43a88801f2088f3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/thumbnail.webp",
+        "checksumSha256": "80f9a1c5b3e8e328329f297b72061b2e69f6c8b44aecd33210dad034d1c97671"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xyril-25-tablet-25mg.png",
+        "checksumSha256": "59e0d03ce55d43177012103e6692d5cd24157a73f0dfa2f1f3a8876210fae21d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\xyril-25-tablet-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20657/xyril-25-tablet-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:42.876Z",
+    "lastUpdatedAt": "2026-10-28T08:03:42.876Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:42.876Z"
+  }
+}

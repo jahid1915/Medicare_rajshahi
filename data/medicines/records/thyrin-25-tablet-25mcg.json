@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_thyrin-25-tablet-25mcg_d3fb700d",
+  "slug": "thyrin-25-tablet-25mcg",
+  "identity": {
+    "brandName": "Thyrin 25",
+    "genericName": "Levothyroxine Sodium",
+    "activeIngredients": [
+      "Levothyroxine Sodium"
+    ],
+    "strength": "25mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(25meg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(25meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:39.901Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "a3e7722c5060f3118e3fa1a906a54a51ff31feec5f5466ee52033a481d8a6eea",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/detail.webp",
+        "checksumSha256": "f15c62b2a56f528e107227fd16a3948552421d474c86bce0faeab6335fc66649"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/thumbnail.webp",
+        "checksumSha256": "0ee7a73a07a6fe940b9b11e4fc72af144c33bc4f65855de7c85443702d40740d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "thyrin-25-tablet-25mcg.png",
+        "checksumSha256": "d3fb700d92b3f2eacaf9116f544c078fa280a02f3a629c24e9e4b1b5f6949e6d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\thyrin-25-tablet-25mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18644/thyrin-25-tablet-25mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:39.901Z",
+    "lastUpdatedAt": "2026-10-28T08:00:39.901Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:39.901Z"
+  }
+}

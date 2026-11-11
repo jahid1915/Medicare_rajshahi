@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_plagrin-75-tablet-75mg_ec847323",
+  "slug": "plagrin-75-tablet-75mg",
+  "identity": {
+    "brandName": "Plagrin 75",
+    "genericName": "Clopidogrel",
+    "activeIngredients": [
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg)",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:08.980Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "26745905124ec8ea6ccb7454d3e210afd6bfe3e954186e6db223b2ae52be91b9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/detail.webp",
+        "checksumSha256": "91b68257d1efe244f6d9790af9a75ade85f910549a5af70d2d9e1863385b508a"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/thumbnail.webp",
+        "checksumSha256": "489f867cd380f88b3d1b7e43efd3bea6ac87bfad548aa7c1078ce76cbc82f917"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "plagrin-75-tablet-75mg.png",
+        "checksumSha256": "ec8473231e16cf7d276ecff3d0469713e43d96a2ada16640815740e6764d9f68",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\plagrin-75-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15044/plagrin-75-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:08.980Z",
+    "lastUpdatedAt": "2026-10-28T07:55:08.980Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:08.980Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sinaslim-tablet_372da105",
+  "slug": "sinaslim-tablet",
+  "identity": {
+    "brandName": "Sinaslim",
+    "genericName": "Qurs Muhazzil",
+    "activeIngredients": [
+      "Qurs Muhazzil"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip)",
+    "manufacturer": "42 The Ibn Sina Pharmaceutical Ind. Lto. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:04.049Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "a884e5dc1f694514bb72035c5949adedbbf8c38c443b53f00ec90e457b3b9653",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/detail.webp",
+        "checksumSha256": "30b26ab63ef230f151c9d6a40491bbe5e1c4c0f0ffa6686c4d182184fd3c2ceb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/thumbnail.webp",
+        "checksumSha256": "39e1e2c018dc99906da6f3c64ce4fb03a85cabd96d049a330e873ec072d15479"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sinaslim-tablet.png",
+        "checksumSha256": "372da105f05e8adbedafaa9fea91a8089630e98f0708c0138a777b9178bc1d92",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\sinaslim-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/34845/sinaslim-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:04.049Z",
+    "lastUpdatedAt": "2026-10-28T07:56:04.049Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:04.049Z"
+  }
+}

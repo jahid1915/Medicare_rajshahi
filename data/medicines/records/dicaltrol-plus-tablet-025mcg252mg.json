@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dicaltrol-plus-tablet-025mcg252mg_1a9e3002",
+  "slug": "dicaltrol-plus-tablet-025mcg252mg",
+  "identity": {
+    "brandName": "Dicaltrol Plus",
+    "genericName": "Calcitriol + Calcium",
+    "activeIngredients": [
+      "Calcitriol",
+      "Calcium"
+    ],
+    "strength": "0/25mcg/252mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(0.25meg+252mg)",
+    "manufacturer": "S) Drug International Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.25,
+    "listPrice": 0.28,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(0.25meg+252mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:00.829Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "3c3b797924f5820954a82e2131de858085e95454988797dc7c7b70982d7bd24e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/detail.webp",
+        "checksumSha256": "628d368a5b38adbc3003a7934522fef1700e6baceda0e7d534b5f87501744be9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/thumbnail.webp",
+        "checksumSha256": "412ae800df8a1a0877a98ad5d97a20c77e88ddfb6005357a4eefc9799b632aa4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dicaltrol-plus-tablet-0-25mcg-252mg.png",
+        "checksumSha256": "1a9e300259c7c6af71c3e9de0c06c901ab51163ab9086f849ed31da9d20e2ecb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\dicaltrol-plus-tablet-0-25mcg-252mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/33040/dicaltrol-plus-tablet-0-25mcg-252mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:00.829Z",
+    "lastUpdatedAt": "2026-10-28T08:02:00.829Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:00.829Z"
+  }
+}

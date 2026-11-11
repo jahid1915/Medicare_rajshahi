@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lorix-cream-topicalointment-topicalointment-5_e1beccc7",
+  "slug": "lorix-cream-topicalointment-topicalointment-5",
+  "identity": {
+    "brandName": "Lorix Cream Topical/Ointment",
+    "genericName": "Permethrin 5% Topical",
+    "activeIngredients": [
+      "Permethrin 5% Topical"
+    ],
+    "strength": "5%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:03.967Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "cb57e096d4200eb0369ce213d40a114019bc72003b8f8cc1f3451165f1fa981a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/detail.webp",
+        "checksumSha256": "1c3106f5f2515f4d847c10ac8dd66f981b8ae0c48fa67249c7ac758fcdb2333e"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/thumbnail.webp",
+        "checksumSha256": "11479708f18902b05c1e512650fad9c1cfd69777c9f029ffa809a7a4e4dd212f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lorix-cream-5.png",
+        "checksumSha256": "e1beccc709cc90e33134f65394aac2d0f674866cf60c845ad3a33b500b664351",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\lorix-cream-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24485/lorix-cream-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:03.967Z",
+    "lastUpdatedAt": "2026-10-28T08:01:03.967Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:03.967Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-tablet-160mg/5902915ed771/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "8809c8891c4880e395836ae5361b382929d78bcb2bd13aa9fae9751a4ff9d049",
+  "size": 4450,
+  "uploadedAt": "2026-10-28T07:58:16.523Z",
+  "medicineSlug": "apetiz-tablet-160mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

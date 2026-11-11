@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-rise-im-injection-injection-200000iuml_50f0b7ca",
+  "slug": "d-rise-im-injection-injection-200000iuml",
+  "identity": {
+    "brandName": "D-Rise IM Injection",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "200000iu/ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:38.529Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "d123c990ce2645717d7ef2650ca886a45297c27941ed42e1940429d16136f4dd",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/detail.webp",
+        "checksumSha256": "d65dc996d13ed5ac41086610254839aebc4862e8bc72ba5fae35559b037cddf7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/thumbnail.webp",
+        "checksumSha256": "7032f88e3b1a028f1253e0790072cd7a622203122bb6dd238823149942024f3a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-rise-im-injection-200000iu-ml.png",
+        "checksumSha256": "50f0b7cac25139a3f1f6804d67d38e44c3f8c35a92d86d347005b6cf3e5b2470",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-rise-im-injection-200000iu-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/32606/d-rise-im-injection-200000iu-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:38.529Z",
+    "lastUpdatedAt": "2026-10-28T08:04:38.529Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:38.529Z"
+  }
+}

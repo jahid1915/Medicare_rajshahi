@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_calboral-d-tablet-200iu_68651cb7",
+  "slug": "calboral-d-tablet-200iu",
+  "identity": {
+    "brandName": "Calboral D",
+    "genericName": "Calcium + Vitamin D3",
+    "activeIngredients": [
+      "Calcium",
+      "Vitamin D3"
+    ],
+    "strength": "200iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg+2001U)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg+2001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:53.692Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "defb7390533c38b5a4b8bd475050d040e7cadacea53f57a563ee51b4dc79f247",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/detail.webp",
+        "checksumSha256": "a94bbdccc29657b2c254391bff9dcfdbe120b34dc4649b84987d367f0c9b0f0d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/thumbnail.webp",
+        "checksumSha256": "6f31890afa95a3fdf42a8d5a1a3b5e7e9d2d2a52ff0b3cecadacb79e089c96fb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "calboral-d-tablet-500mg-200iu.png",
+        "checksumSha256": "68651cb7a5a56c57f1fee602e390634df7b92cc42b48d6ff29cc908ade93d1fd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\calboral-d-tablet-500mg-200iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/37392/calboral-d-tablet-500mg-200iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:53.692Z",
+    "lastUpdatedAt": "2026-10-28T08:01:53.692Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:53.692Z"
+  }
+}

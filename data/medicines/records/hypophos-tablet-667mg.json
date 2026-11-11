@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_hypophos-tablet-667mg_5d51828a",
+  "slug": "hypophos-tablet-667mg",
+  "identity": {
+    "brandName": "Hypophos",
+    "genericName": "Calcium Acetate",
+    "activeIngredients": [
+      "Calcium Acetate"
+    ],
+    "strength": "667mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(667mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(667mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:09.255Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "f4d2277fc1715c20c5ceaa9aa62bec9ef221a5de10e0c1f6a11f0bbdc213945b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/detail.webp",
+        "checksumSha256": "6647370c4fce428de89333f609c5c5791461b79d0236524034d7ed2a8bcd1f59"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/thumbnail.webp",
+        "checksumSha256": "361ed1131ca655ec648a8cacc281918d48286ac85c149438f8538ed766b3129c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "hypophos-tablet-667mg.png",
+        "checksumSha256": "5d51828a1b946034ef95dbc0914fe59ae3d30f1a37741f9ce69d125800281b71",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\hypophos-tablet-667mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9232/hypophos-tablet-667mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:09.255Z",
+    "lastUpdatedAt": "2026-10-28T08:02:09.255Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:09.255Z"
+  }
+}

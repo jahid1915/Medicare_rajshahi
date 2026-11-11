@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_eucera-50gm-cream-topicalointment-topicalointment-50gm_4cd8363e",
+  "slug": "eucera-50gm-cream-topicalointment-topicalointment-50gm",
+  "identity": {
+    "brandName": "Eucera 50gm Cream Topical/Ointment",
+    "genericName": "Urea Topical",
+    "activeIngredients": [
+      "Urea Topical"
+    ],
+    "strength": "50gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5112.5,
+    "listPrice": 5680.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:53.742Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "acaadd99d84412e6de57a8ff604d3f99a375e578f066d006ab99615776cd842c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/detail.webp",
+        "checksumSha256": "365a2294f6ddd5c888e265a2fd53d525aa7aaad8b1cf7f070f0cdc642b091ede"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/thumbnail.webp",
+        "checksumSha256": "c6b6df15c98e51075ad811bc3e490fdd800a07b6df22d8f5f41a42e075e94e83"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "eucera-50gm-cream-10.png",
+        "checksumSha256": "4cd8363e7927fb931b3efe474ad20c24efb921d3947e96f7456350379f1e516a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\eucera-50gm-cream-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/46103/eucera-50gm-cream-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:53.742Z",
+    "lastUpdatedAt": "2026-10-28T08:00:53.742Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:53.742Z"
+  }
+}

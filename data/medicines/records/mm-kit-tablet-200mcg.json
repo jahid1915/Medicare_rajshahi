@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mm-kit-tablet-200mcg_fec09a7b",
+  "slug": "mm-kit-tablet-200mcg",
+  "identity": {
+    "brandName": "MM-Kit",
+    "genericName": "Mifepristone + Misoprostol",
+    "activeIngredients": [
+      "Mifepristone",
+      "Misoprostol"
+    ],
+    "strength": "200mcg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg+200meg)",
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg+200meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:56.614Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "a72a54efab9a8a938cfa77af933454f12cfe5790d8b9e2ea4ceed370be0b68e7",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/detail.webp",
+        "checksumSha256": "08945b86e7ae85db4ef07203b2eab007437bb7c434f3ef7eb820fec9a8e83efc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/thumbnail.webp",
+        "checksumSha256": "f36853306b1240554c28b746cf4e2a18d32c98f03ff9404133075f8b4fcfadc9"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mm-kit-tablet-200mg-200mcg.png",
+        "checksumSha256": "fec09a7b52ac49149e69f16b07b42e81d40745edbac867ded2dc361eb280c48e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\mm-kit-tablet-200mg-200mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11960/mm-kit-tablet-200mg-200mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:56.614Z",
+    "lastUpdatedAt": "2026-10-28T08:02:56.614Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:56.614Z"
+  }
+}

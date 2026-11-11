@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_esoprol-20-capsule-capsule-20mg_f05e63b5",
+  "slug": "esoprol-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Esoprol 20 Capsule",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20mg)",
+    "manufacturer": "Ziska Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:57.466Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "b7bd4bed38a03e6b783c922aaf079819882b2e881502fc0252ba2d5d06ca7b12",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/detail.webp",
+        "checksumSha256": "3267b7cf8ff7ef4eefa67fce89d3555d2deb70ad1e5d13e24e731543aa4308fc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/thumbnail.webp",
+        "checksumSha256": "438a0858c7cd952749820e1fb1c9aa74b357b38346390f798b20d09d64a53812"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "esoprol-20-capsule-20mg.png",
+        "checksumSha256": "f05e63b50ff4d45138ae45b4b3ae3f9c3b22178702bb480c92071dc1bf638182",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\esoprol-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6883/esoprol-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:57.466Z",
+    "lastUpdatedAt": "2026-10-28T07:58:57.466Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:57.466Z"
+  }
+}

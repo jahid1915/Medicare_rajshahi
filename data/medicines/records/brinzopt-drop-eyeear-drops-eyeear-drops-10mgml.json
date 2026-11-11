@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_brinzopt-drop-eyeear-drops-eyeear-drops-10mgml_9cd968dc",
+  "slug": "brinzopt-drop-eyeear-drops-eyeear-drops-10mgml",
+  "identity": {
+    "brandName": "Brinzopt Drop Eye/Ear Drops",
+    "genericName": "Brinzolamide 1% Eye prep",
+    "activeIngredients": [
+      "Brinzolamide 1% Eye prep"
+    ],
+    "strength": "10mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(10mg/mi)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(10mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:00.614Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "93f08c0e91c091feb774cfa44326f67971d85c69ef1e87159a24ef7fb1f9bdcc",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/detail.webp",
+        "checksumSha256": "52a8f20b558a0fb8b5cf2b26ae6706df7d7e1a475c97032172501b9dba920375"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/thumbnail.webp",
+        "checksumSha256": "98998a1c087fc903f33aa37a8cfbb27c18c9a911b3e4a97860220d83e4a6e73f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/brinzopt-drop-eyeear-drops-eyeear-drops-10mgml/93f08c0e91c0/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "brinzopt-eye-drop-10mg-ml.png",
+        "checksumSha256": "9cd968dcb9bc0a3b3cd5a82d154881d21da1abf4e65222da5a9f150d1c41bcdb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\brinzopt-eye-drop-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25515/brinzopt-eye-drop-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:00.614Z",
+    "lastUpdatedAt": "2026-10-28T07:57:00.614Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:00.614Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "storageKey": "medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/thumbnail.webp",
+  "mimeType": "image/webp",
+  "checksumSha256": "ab888549ae48bc1eeb0a97b6b03a852e2ea44fe795430519825bccb728c401d5",
+  "size": 3384,
+  "uploadedAt": "2026-10-28T07:58:18.118Z",
+  "medicineSlug": "bical-50-tablet-50mg",
+  "categorySlug": "chemotherapy-immunosuppressants",
+  "role": "thumbnail",
+  "width": 300,
+  "height": 300
+}

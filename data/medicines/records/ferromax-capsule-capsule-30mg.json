@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ferromax-capsule-capsule-30mg_de38d0b6",
+  "slug": "ferromax-capsule-capsule-30mg",
+  "identity": {
+    "brandName": "Ferromax Capsule",
+    "genericName": "Ferric Maltol",
+    "activeIngredients": [
+      "Ferric Maltol"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(30mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 579.2,
+    "listPrice": 643.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:22.013Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "786564637957664c5d0bb86b18764b3fa5c911555b1c171bee4ce1c9f94aec7f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/detail.webp",
+        "checksumSha256": "425c7c1bc721bee5e8d6b5865a060c720d2fdb5da90c0b5016b842be0d608cc0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/thumbnail.webp",
+        "checksumSha256": "ece74ff599b6130d3fb11f1ac3677d8c3e3f751e21433ffbc4448d7ef0e65d48"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ferromax-capsule-30mg.png",
+        "checksumSha256": "de38d0b690b71ac2cf3bf960c604223442d02adbb50417b0eae41acdddec2b1a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\ferromax-capsule-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/50697/ferromax-capsule-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:22.013Z",
+    "lastUpdatedAt": "2026-10-28T07:56:22.013Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:22.013Z"
+  }
+}

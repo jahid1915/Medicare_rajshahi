@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_frodex-tablet_81195ef6",
+  "slug": "frodex-tablet",
+  "identity": {
+    "brandName": "Frodex",
+    "genericName": "Ambar Momiyaee",
+    "activeIngredients": [
+      "Ambar Momiyaee"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1 Strip) o",
+    "manufacturer": "2) Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 545.4,
+    "listPrice": 606,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1 Strip) o",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:45.174Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f4ecb9b2d5c945a692fb4d494caaa2900998c6d1d64e4234218c5e8bcf57f604",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/detail.webp",
+        "checksumSha256": "002d27e52fd997710e74fb84d956c11a589f2039c04d3a875d55750630d244dc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/thumbnail.webp",
+        "checksumSha256": "d07799aedbad724baf6ff7cff9e43f30656ad44b23acda0f3927f4eaade231e4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "frodex-tablet.png",
+        "checksumSha256": "81195ef69cc824e93152582dabfcfc8bfc47931864d4bbc01fe557ba8c94b91a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\frodex-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27428/frodex-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:45.174Z",
+    "lastUpdatedAt": "2026-10-28T07:55:45.174Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:45.174Z"
+  }
+}

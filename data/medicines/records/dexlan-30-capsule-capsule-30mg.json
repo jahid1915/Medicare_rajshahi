@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dexlan-30-capsule-capsule-30mg_efcf0fd5",
+  "slug": "dexlan-30-capsule-capsule-30mg",
+  "identity": {
+    "brandName": "Dexlan 30 Capsule",
+    "genericName": "Dexlansoprazole",
+    "activeIngredients": [
+      "Dexlansoprazole"
+    ],
+    "strength": "30mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(30mg)",
+    "manufacturer": "2) The ibn sina Pharmaceutical ind. Lta. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 90.4,
+    "listPrice": 100.44,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(30mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:36.958Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "e258bb520ad64947f64f6d82140b74e4b3a55222fd6f3d6c6030ab19b568e665",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/detail.webp",
+        "checksumSha256": "238f013c174ee26e3aa5a72c24a41857f6b02fd81cbdf9402c8d6d1e45d5e2cb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/thumbnail.webp",
+        "checksumSha256": "9edef904c0ca80dd58b148b96efd3a3df18930363999c2583dccba8b471276ca"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dexlan-30-capsule-30mg.png",
+        "checksumSha256": "efcf0fd57905fdcb3a2c2e37b9ca16110b47a91dd9da0c45cfa7f53372b9d845",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\dexlan-30-capsule-30mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5362/dexlan-30-capsule-30mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:36.958Z",
+    "lastUpdatedAt": "2026-10-28T08:02:36.958Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:36.958Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_nebanol-10gm-powder-other-10gm_7a62ccc9",
+  "slug": "nebanol-10gm-powder-other-10gm",
+  "identity": {
+    "brandName": "Nebanol 10gm Powder",
+    "genericName": "Bacitracin Zinc + Neomycin Sulphate Topical",
+    "activeIngredients": [
+      "Bacitracin Zinc",
+      "Neomycin Sulphate Topical"
+    ],
+    "strength": "10gm",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:09.770Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "b381db2d296abf705c17801f80da7700072898e0ac5632cf68477ad297d7cf51",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/detail.webp",
+        "checksumSha256": "758cc12df93865e08e5003a2acf349cbd4a9d020f9285d6902de4707c5e9665d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/thumbnail.webp",
+        "checksumSha256": "e3d20b6cad84012a4e02864adfda72d38eb7fd799b8b043b79e8bb88e884a704"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/nebanol-10gm-powder-other-10gm/b381db2d296a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "nebanol-10gm-powder-250iu-5mg-gm.png",
+        "checksumSha256": "7a62ccc9b968c8abb1d08c4a249d23cb92bee27b8c771c1c3ab3241370e80613",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\nebanol-10gm-powder-250iu-5mg-gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12637/nebanol-10gm-powder-250iu-5mg-gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:01:09.770Z",
+    "lastUpdatedAt": "2026-10-28T06:01:09.770Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:09.770Z"
+  }
+}

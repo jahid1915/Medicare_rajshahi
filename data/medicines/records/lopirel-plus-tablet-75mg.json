@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lopirel-plus-tablet-75mg_4083b1cc",
+  "slug": "lopirel-plus-tablet-75mg",
+  "identity": {
+    "brandName": "Lopirel Plus",
+    "genericName": "Aspirin + Clopidogrel",
+    "activeIngredients": [
+      "Aspirin",
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "tablet-(75mg+ 75mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "tablet-(75mg+ 75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:53.298Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "7c6b6588af1dcc191553396bde58db8f814968779be139faa363b99da7d5d828",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/detail.webp",
+        "checksumSha256": "29edcda0f16bbf5659649277a63eac0f4d2a73d3f56e1e68b92853b7ca8ca080"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/thumbnail.webp",
+        "checksumSha256": "3b29976dd4054209e722996317ec4be610c04184bf965231d5b6aa47a2929126"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lopirel-plus-tablet-75mg.png",
+        "checksumSha256": "4083b1ccee908cc5ea580e6fb5ad92bdd206646a054a118f233f7c3ede1d45ff",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\lopirel-plus-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10796/lopirel-plus-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:53.298Z",
+    "lastUpdatedAt": "2026-10-28T07:54:53.298Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:53.298Z"
+  }
+}

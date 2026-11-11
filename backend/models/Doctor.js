@@ -64,6 +64,10 @@ const doctorSchema = new mongoose.Schema({
   city: { type: String, default: "Rajshahi" },
   country: { type: String, default: "Bangladesh" },
 
+  // Unified RAG fields for n8n Vector Search / Context
+  summary: { type: String, trim: true },
+  search_text: { type: String, trim: true },
+
   // Admin fields (for future use)
   is_active: { type: Boolean, default: true },
   isOutdated: { type: Boolean, default: false },
@@ -79,6 +83,12 @@ const doctorSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // ─── Indexes ──────────────────────────────────────────────────────────────
+doctorSchema.index({ is_active: 1, verified: -1, rating: -1, reviewCount: -1 });
+doctorSchema.index({ is_active: 1, specialty: 1, verified: -1 });
+doctorSchema.index({ is_active: 1, workplace: 1 });
+doctorSchema.index({ user_id: 1 });
+doctorSchema.index({ is_active: 1, "chambers.name": 1 });
+doctorSchema.index({ slug: 1, is_active: 1 });
 doctorSchema.index({ specialty: 1 });
 doctorSchema.index({ specialties: 1 });
 doctorSchema.index({ workplace: 1 });

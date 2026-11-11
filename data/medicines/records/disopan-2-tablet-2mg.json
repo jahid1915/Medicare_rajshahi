@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_disopan-2-tablet-2mg_5800f751",
+  "slug": "disopan-2-tablet-2mg",
+  "identity": {
+    "brandName": "Disopan 2",
+    "genericName": "Clonazepam",
+    "activeIngredients": [
+      "Clonazepam"
+    ],
+    "strength": "2mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(2mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 112.5,
+    "listPrice": 125,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(2mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:35.296Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "d17be02f4d1ab3ab035ac2bea78f8d52572b6c59009bb5bdaf1233506e5cd2d3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/detail.webp",
+        "checksumSha256": "129807d04f2ee16a2be5fbe3c03318b9d319f7a12607c1a26b84a708fa64176c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/thumbnail.webp",
+        "checksumSha256": "7c2b1e1fc848068647f1ff18635c69ebf564dfeccf54c763c82aaf6a1c3b5fce"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "disopan-2-tablet-2mg.png",
+        "checksumSha256": "5800f7513cfb9ace515448a95e186b79dbbf92cbe58e14c4959c8e0de5fabdb8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\disopan-2-tablet-2mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5742/disopan-2-tablet-2mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:35.296Z",
+    "lastUpdatedAt": "2026-10-28T07:59:35.296Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:35.296Z"
+  }
+}

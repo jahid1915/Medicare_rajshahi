@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_uforane-250ml-solution-solution-250ml_df316467",
+  "slug": "uforane-250ml-solution-solution-250ml",
+  "identity": {
+    "brandName": "Uforane 250ml Solution",
+    "genericName": "Isoflurane",
+    "activeIngredients": [
+      "Isoflurane"
+    ],
+    "strength": "250ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "1x 200ml Bottle ”",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "1x 200ml Bottle ”",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:56.590Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "03cd69ee6f82a11afca59dd1b8f3605e98878685b36d907754e6b7078cd3fd3c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/detail.webp",
+        "checksumSha256": "1ff4b709cf751f2b7a9fc81fe16c62a50e6cd865ce88b9c44fb87b7b6df99660"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/thumbnail.webp",
+        "checksumSha256": "da71419df387c6367697bd34fa21c62fede0759728691ef97ed25517144ecf9a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "uforane-250ml-solution-100.png",
+        "checksumSha256": "df3164675fd49aef7ecef6f76e0bd7181bc88880b5e55636183c9115a61a6643",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\uforane-250ml-solution-100.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/58849/uforane-250ml-solution-100"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:56.590Z",
+    "lastUpdatedAt": "2026-10-28T08:05:56.590Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:56.590Z"
+  }
+}

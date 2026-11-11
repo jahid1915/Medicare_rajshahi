@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml_e6b0219a",
+  "slug": "compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml",
+  "identity": {
+    "brandName": "Compiron Drops Pediatric Drops Eye/Ear Drops",
+    "genericName": "Iron Hydroxide Polymaltose",
+    "activeIngredients": [
+      "Iron Hydroxide Polymaltose"
+    ],
+    "strength": "50mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(50mg/mi)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(50mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:13.310Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/original.webp",
+      "width": 480,
+      "height": 328,
+      "mimeType": "image/webp",
+      "checksumSha256": "e6390c82097a3f184ba44f39cee3bc092984f3debc083c87ab617024a7bd96ff",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/detail.webp",
+        "checksumSha256": "a163afee72763fd44e6e43707e68627d2c50edceaed2f6e10fcd1e32c6ccd876"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/thumbnail.webp",
+        "checksumSha256": "500272db6ab3b923c09d1bfbf50ab6d6cca12c56a7ebd44baa27086b085e115b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "compiron-drops-pediatric-drops-50mg-ml.png",
+        "checksumSha256": "e6b0219a19bd3a63876281c399532e8c668e4ba3a501f01fe7c1ab87045dd1c9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\compiron-drops-pediatric-drops-50mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4557/compiron-drops-pediatric-drops-50mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:13.310Z",
+    "lastUpdatedAt": "2026-10-28T07:56:13.310Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:13.310Z"
+  }
+}

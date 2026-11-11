@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sodicarb-600-tablet-600mg_dc09d793",
+  "slug": "sodicarb-600-tablet-600mg",
+  "identity": {
+    "brandName": "Sodicarb 600",
+    "genericName": "Sodium Bicarbonate",
+    "activeIngredients": [
+      "Sodium Bicarbonate"
+    ],
+    "strength": "600mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 94.5,
+    "listPrice": 105,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:22.633Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "2836c2bb631d4d0e7b70776fbe3eb50bd896d26af2cbf3af999db70bc45ddf88",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/detail.webp",
+        "checksumSha256": "a81916b5f3e46cc4ac001fd830141f64816af17e02133b524daed93d04a5400c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/thumbnail.webp",
+        "checksumSha256": "75f13c714e151cd6695f8a554315d268d12d732f6db6a26341525d8c94c76ba7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sodicarb-600-tablet-600mg.png",
+        "checksumSha256": "dc09d793cd99a18c0cd38d05902fa97884eec0175e7717c7ca62fa99148852eb",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\sodicarb-600-tablet-600mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17714/sodicarb-600-tablet-600mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:22.633Z",
+    "lastUpdatedAt": "2026-10-28T08:02:22.633Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:22.633Z"
+  }
+}

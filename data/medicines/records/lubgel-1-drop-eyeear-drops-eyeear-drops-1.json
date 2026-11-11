@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lubgel-1-drop-eyeear-drops-eyeear-drops-1_a2f8d1ee",
+  "slug": "lubgel-1-drop-eyeear-drops-eyeear-drops-1",
+  "identity": {
+    "brandName": "Lubgel 1% Drop Eye/Ear Drops",
+    "genericName": "Carboxymethylcellulose Sodium",
+    "activeIngredients": [
+      "Carboxymethylcellulose Sodium"
+    ],
+    "strength": "1%",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(10mg/mi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 271.47,
+    "listPrice": 301.63,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(10mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:11.935Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/original.webp",
+      "width": 480,
+      "height": 335,
+      "mimeType": "image/webp",
+      "checksumSha256": "5a80166d27300bc17053b44f3569389c3072d9d68b7ecda3d6035ea08f786b90",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/detail.webp",
+        "checksumSha256": "e9bd05c534e8cfcb17616887610d5d8487a709c6fdac8a1142c91b07de46dca3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/thumbnail.webp",
+        "checksumSha256": "54233e33c3dcd00d3df136167867d874f0654669f07cc2f19961cc0533f0806b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lubgel-1-eye-drop-10mg-ml.png",
+        "checksumSha256": "a2f8d1eeab22010e19a244df9c396f5da06305a0452e6f0a2d3c0c6794b4f19b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\lubgel-1-eye-drop-10mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10977/lubgel-1-eye-drop-10mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:11.935Z",
+    "lastUpdatedAt": "2026-10-28T07:57:11.935Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:11.935Z"
+  }
+}

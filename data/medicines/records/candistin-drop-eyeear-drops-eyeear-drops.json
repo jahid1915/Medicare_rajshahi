@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_candistin-drop-eyeear-drops-eyeear-drops_2883871e",
+  "slug": "candistin-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Candistin Drop Eye/Ear Drops",
+    "genericName": "Ofloxacin + Clotrimazole + Beclomethasone + Lidocaine",
+    "activeIngredients": [
+      "Ofloxacin",
+      "Clotrimazole",
+      "Beclomethasone",
+      "Lidocaine"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Drop-(0.3%+1%+0.025% +2%)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.02,
+    "listPrice": 0.02,
+    "discountPercent": 10,
+    "priceUnit": "Drop-(0.3%+1%+0.025% +2%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:45.732Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "907aa7e9ea9ebb6dbdd8c9f3439fc25819903d408a6a44e6d62baa320c848c23",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/detail.webp",
+        "checksumSha256": "41aed7b01bf313e498de04c95451affd4256ca8065a0c7dd968385a49b9b86f4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/thumbnail.webp",
+        "checksumSha256": "69f8a083a96d89a894fb368ecade32eb90b2d6d38c5629b87c6f36542cd1325d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "candistin-drop-0-3-1-0-025-2.png",
+        "checksumSha256": "2883871efbc00860ff0c4eeba9d56d6210810448cd5a33e6d29909fd231e5396",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\candistin-drop-0-3-1-0-025-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28465/candistin-drop-0-3-1-0-025-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:45.732Z",
+    "lastUpdatedAt": "2026-10-28T07:57:45.732Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:45.732Z"
+  }
+}

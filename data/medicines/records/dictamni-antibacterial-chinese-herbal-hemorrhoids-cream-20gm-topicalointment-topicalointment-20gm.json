@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm_2822d09b",
+  "slug": "dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm",
+  "identity": {
+    "brandName": "DICTAMNI Antibacterial Chinese Herbal Hemorrhoids Cream 20gm Topical/Ointment",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "20gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:37.062Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/original.webp",
+      "width": 480,
+      "height": 327,
+      "mimeType": "image/webp",
+      "checksumSha256": "d6dec4774afc8389373562da1ad936f34975679c8d5932684f464a70cc3fa1af",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/detail.webp",
+        "checksumSha256": "75c2656bc3ae0e8c0bc9ae1d65b671c8d1a9bb74e506fe0eeca84f05de72d506"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/thumbnail.webp",
+        "checksumSha256": "1474204232e6393ebfece715ad4a9d5eb0b25ef9443682939fb6aa97e1045776"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-cream-20gm.png",
+        "checksumSha256": "2822d09b81accd7cd8873f1a49f1f26aa59253bbb89810ce0c02c5a05febb7ca",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-cream-20gm.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2512/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-cream-20gm"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:37.062Z",
+    "lastUpdatedAt": "2026-10-28T07:55:37.062Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:37.062Z"
+  }
+}

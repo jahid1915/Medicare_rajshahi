@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_pantonix-40-tablet-40mg_1722bdee",
+  "slug": "pantonix-40-tablet-40mg",
+  "identity": {
+    "brandName": "Pantonix 40",
+    "genericName": "Pantoprazole Sodium Sesquihydrate",
+    "activeIngredients": [
+      "Pantoprazole Sodium Sesquihydrate"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:02.674Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f99bb0152d89ed04f005ef2794a20297811519f2a9b828f91aad2962b2eea51b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/detail.webp",
+        "checksumSha256": "dc47fc6f2a8af6de3f7802c5ef633252f5465297ef02e259cc6f73bcd5fe81e4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/thumbnail.webp",
+        "checksumSha256": "5d3b0b10c92bf549af97c20220b82a11cfdf1f9f11248b13010cfb3e4a44441c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "pantonix-40-tablet-40mg.png",
+        "checksumSha256": "1722bdeeda873b4e8e50acc7045e00a69f7021c71e46810502825252ff041932",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\pantonix-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/14500/pantonix-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:02.674Z",
+    "lastUpdatedAt": "2026-10-28T08:03:02.674Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:02.674Z"
+  }
+}

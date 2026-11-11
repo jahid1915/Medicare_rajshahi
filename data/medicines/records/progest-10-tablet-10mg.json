@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_progest-10-tablet-10mg_3ae8289c",
+  "slug": "progest-10-tablet-10mg",
+  "identity": {
+    "brandName": "Progest 10",
+    "genericName": "Dydrogesterone",
+    "activeIngredients": [
+      "Dydrogesterone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:33.619Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "9cc65101990055144fa04dbccb81da279cb5a5b4de126edcac12a7a9ea7543d8",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/detail.webp",
+        "checksumSha256": "1521dfc93b7c37143c4507d68c35763f387f1a0923ef3cde9aa4430dbe6b8186"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/thumbnail.webp",
+        "checksumSha256": "fb0ec77ca41f540b55219824d55a9ac0559cb459f1fd719ace6048dcd2fc2eb4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "progest-10-tablet-10mg.png",
+        "checksumSha256": "3ae8289cc885d2a47f5b6b571e25f36472bc167ed147db6b7748864d54e80400",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\progest-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28809/progest-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:33.619Z",
+    "lastUpdatedAt": "2026-10-28T08:00:33.619Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:33.619Z"
+  }
+}

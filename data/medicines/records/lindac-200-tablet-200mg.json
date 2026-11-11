@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_lindac-200-tablet-200mg_b08f49de",
+  "slug": "lindac-200-tablet-200mg",
+  "identity": {
+    "brandName": "Lindac 200",
+    "genericName": "Sulindac",
+    "activeIngredients": [
+      "Sulindac"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:49.499Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "9a3d9ad390096a5f886a00c485831329fe69b0ccf61a88464b03b0cac443788d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/detail.webp",
+        "checksumSha256": "68839ea1fc5948a8fb2a3ff61f977bfc98c14fa5fd7374643e312a99425f491b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/thumbnail.webp",
+        "checksumSha256": "8e083a9b3fc0395e548b5e13911c3da412e6b8f5ea8273f1e2e1ccf577d2040e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "lindac-200-tablet-200mg.png",
+        "checksumSha256": "b08f49deb40d4cd06cd356fce9411c46a507c381dad50b947d9fe9473912f4fd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\lindac-200-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10578/lindac-200-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:49.499Z",
+    "lastUpdatedAt": "2026-10-28T08:04:49.499Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:49.499Z"
+  }
+}

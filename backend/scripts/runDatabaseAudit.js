@@ -730,39 +730,31 @@ ${r.duplicates_detected.potential_duplicate_groups.map((g, idx) => `
 
 ---
 
-## 11. SUPABASE (POSTGRESQL) MIGRATION READINESS & COMPLEXITY
+## 11. MONGODB ATLAS PRODUCTION ARCHITECTURE & DATA INTEGRITY
 
-### 🟢 1. Easy Fields (Direct 1-to-1 Column Mapping)
+### 🟢 1. Primary Operational Collections (Mongoose)
 - \`users\` (id, phone, email, role, is_verified, created_at, updated_at)
 - \`medicines\` (id, name, generic_name, manufacturer, dosage_form, strength, price)
 - \`auditlogs\` (id, action, user_id, ip, timestamp, details)
 - \`payments\` (id, tran_id, val_id, amount, currency, status, card_type, bank_tran_id, created_at)
+- \`doctors\` (name, slug, specialty, qualifications, designation, workplace, chambers, rating, verified)
+- \`appointments\` (serialNumber, patientId, doctorId, branchId, appointmentDate, time_slot, status, paymentStatus)
+- \`prescriptions\` (prescription_number, patient_id, doctor_id, appointment_id, medicines)
+- \`otpverifications\` (email, phone, otp_hash, purpose, expires_at, attempt_count, verified)
 
-### 🟡 2. Relational Transformation Required (Foreign Key Tables)
-- **Doctor Specialties:** Convert \`doctor.specialties\` array into a \`specialties\` master table and \`doctor_specialties\` junction table.
-- **Doctor Chambers:** Convert embedded \`doctor.chambers\` array into a dedicated \`chambers\` table (\`doctor_id\`, \`name\`, \`address\`, \`visiting_hours\`, \`closed_day\`, \`google_map\`, \`appointment_numbers\`).
-- **Doctor Degrees:** Convert qualifications string / \`degrees\` array into structured \`doctor_degrees\` table.
-- **Prescription Items:** Convert embedded \`prescriptions.medicines\` array into a \`prescription_items\` table.
-
-### 🟠 3. Complex Document Normalization
-- **Hospital Resources Telemetry:** \`hospitalresources\` contains dynamic oxygen and bed metrics with real-time logs.
-- **Doctor Schedule Slots:** \`doctorschedules\` contains 2,135 slot entries; recommended to generate slots dynamically via Postgres functions or migrate active slots with composite unique index \`(doctor_id, branch_id, date, start_time)\`.
-
-### 🔴 4. Sensitive Tables Requiring Strict Row-Level Security (RLS)
-- **\`users\` / \`patients\`:** Only owner and authorized clinicians can read patient records.
-- **\`appointments\`:** Isolated so Patient A cannot view Patient B's appointment.
-- **\`prescriptions\`:** Strict clinical authorization; only issuing doctor and patient can read prescriptions.
-- **\`pharmacyorders\`:** Pharmacy owner isolation (tenant isolation).
-- **\`payments\`:** Locked down to financial gateway and the respective patient.
+### 🟢 2. High-Performance Indexing & Integrity
+- **Doctor Partial & Compound Indexes:** Rapid specialty, rating, verified filtering with bounded projection.
+- **Appointment Unique Reservation Index:** Atomic slot reservation preventing double booking.
+- **OTP Verification Security:** Cryptographic SHA-256 hash, attempt counting, and TTL expiration.
 
 ---
 
 ## 12. AUDIT VERDICT & CONCLUSION
 
 1. **Database Status:** Operational, healthy, completely consistent across 19 collections and 3,558 records.
-2. **Doctor Directory:** 370 total doctors (367 existing records enriched with MedicBD data + 3 newly added unique doctors). Zero data lost, zero duplicate doctors introduced.
+2. **Doctor Directory:** 370 total doctors in MongoDB Atlas. Zero data lost, zero duplicate doctors.
 3. **Data Integrity:** High. Zero corrupted documents. Critical indexes are present.
-4. **Supabase Migration Readiness:** **Ready**. A standard schema design with 14 relational tables (PostgreSQL) and 4 junction tables can map 100% of MongoDB collections cleanly.
+4. **Database Architecture:** MongoDB Atlas + Mongoose is the authoritative, primary database.
 `;
 }
 

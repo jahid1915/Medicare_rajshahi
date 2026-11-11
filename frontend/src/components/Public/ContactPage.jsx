@@ -4,15 +4,17 @@ import {
   Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Clock,
   ShieldCheck, HelpCircle, Building2, Stethoscope, Sparkles, AlertTriangle
 } from 'lucide-react';
+import { useLanguage } from '../../i18n';
 
 const INQUIRY_TYPES = [
-  { id: 'general', label: 'General Inquiry', email: 'support@niramoy.health' },
-  { id: 'technical', label: 'Technical Support', email: 'tech@niramoy.health' },
-  { id: 'provider', label: 'Healthcare Provider Support', email: 'providers@niramoy.health' },
-  { id: 'partnership', label: 'Partnership & Research', email: 'research@niramoy.health' }
+  { id: 'general', labelEn: 'General Inquiry', labelBn: 'সাধারণ অনুসন্ধান', email: 'support@niramoy.health' },
+  { id: 'technical', labelEn: 'Technical Support', labelBn: 'কারিগরি সহায়তা', email: 'tech@niramoy.health' },
+  { id: 'provider', labelEn: 'Provider Support', labelBn: 'চিকিৎসক সহায়তা', email: 'providers@niramoy.health' },
+  { id: 'partnership', labelEn: 'Partnership', labelBn: 'অংশীদারিত্ব', email: 'research@niramoy.health' }
 ];
 
 export default function ContactPage() {
+  const { t, isBangla } = useLanguage();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -30,21 +32,31 @@ export default function ContactPage() {
   const validate = () => {
     const errs = {};
     if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
-      errs.fullName = 'Please enter your full name (at least 2 characters).';
+      errs.fullName = isBangla
+        ? 'অনুগ্রহ করে আপনার পুরো নাম লিখুন (কমপক্ষে ২ অক্ষর)।'
+        : 'Please enter your full name (at least 2 characters).';
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      errs.email = 'Please provide a valid email address.';
+      errs.email = isBangla
+        ? 'সঠিক ইমেইল ঠিকানা দিন।'
+        : 'Please provide a valid email address.';
     }
     const bdPhoneRegex = /^(\+?880|0)?1[3-9]\d{8}$/;
     if (formData.phone.trim() && !bdPhoneRegex.test(formData.phone.trim().replace(/[-\s]/g, ''))) {
-      errs.phone = 'Please enter a valid Bangladeshi phone number (e.g. 01700000000).';
+      errs.phone = isBangla
+        ? 'সঠিক বাংলাদেশী ফোন নম্বর দিন (যেমন: 01700000000)।'
+        : 'Please enter a valid Bangladeshi phone number (e.g. 01700000000).';
     }
     if (!formData.subject.trim() || formData.subject.trim().length < 3) {
-      errs.subject = 'Subject is required (at least 3 characters).';
+      errs.subject = isBangla
+        ? 'অনুসন্ধানের বিষয় লিখুন (কমপক্ষে ৩ অক্ষর)।'
+        : 'Subject is required (at least 3 characters).';
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      errs.message = 'Please provide a detailed message (at least 10 characters).';
+      errs.message = isBangla
+        ? 'অনুগ্রহ করে বিস্তারিত বার্তা লিখুন (কমপক্ষে ১০ অক্ষর)।'
+        : 'Please provide a detailed message (at least 10 characters).';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -57,14 +69,17 @@ export default function ContactPage() {
     // Spam/Rate-limit check: 30 seconds cooldown
     const now = Date.now();
     if (now - lastSubmittedTime < 30000) {
-      setErrors({ form: 'Please wait a moment before sending another message (anti-spam protection).' });
+      setErrors({
+        form: isBangla
+          ? 'অনুগ্রহ করে পরবর্তী বার্তা পাঠানোর আগে কিছুক্ষণ অপেক্ষা করুন।'
+          : 'Please wait a moment before sending another message (anti-spam protection).'
+      });
       return;
     }
 
     setStatus('loading');
 
     try {
-      // Simulate network request to contact inquiry dispatcher
       await new Promise(resolve => setTimeout(resolve, 800));
 
       const generatedTicket = `NIR-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -80,9 +95,13 @@ export default function ContactPage() {
         message: ''
       });
       setErrors({});
-    } catch (err) {
+    } catch {
       setStatus('error');
-      setErrors({ form: 'Failed to transmit inquiry. Please email support@niramoy.health directly.' });
+      setErrors({
+        form: isBangla
+          ? 'বার্তা পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে সরাসরি support@niramoy.health-এ ইমেইল করুন।'
+          : 'Failed to transmit inquiry. Please email support@niramoy.health directly.'
+      });
     }
   };
 
@@ -101,13 +120,15 @@ export default function ContactPage() {
             padding: '4px 12px', borderRadius: '99px',
             background: 'rgba(255,255,255,0.15)', fontSize: '0.8rem', fontWeight: 700, marginBottom: '16px'
           }}>
-            <Mail size={14} /> SUPPORT & INQUIRIES
+            <Mail size={14} /> {isBangla ? 'সহায়তা ও যোগাযোগ' : 'SUPPORT & INQUIRIES'}
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, margin: '0 0 12px 0', letterSpacing: '-0.02em' }}>
-            Contact Niramoy
+            {isBangla ? 'নিরাময়ের সাথে যোগাযোগ করুন' : 'Contact Niramoy'}
           </h1>
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)', maxWidth: '640px', margin: 0, lineHeight: 1.5 }}>
-            Reach our patient support team, provider onboarding coordinators, or clinical research liaison in Rajshahi.
+            {isBangla
+              ? 'রোগী সহায়তা টিম, ডাক্তার ও স্বাস্থ্যসেবা প্রতিষ্ঠান অন্তর্ভুক্তি সমন্বয়ক কিংবা গবেষণা দলের সাথে সরাসরি যোগাযোগ করুন।'
+              : 'Reach our patient support team, provider onboarding coordinators, or clinical research liaison in Rajshahi.'}
           </p>
         </div>
       </section>
@@ -119,10 +140,12 @@ export default function ContactPage() {
           {/* Left Column: Direct Contacts & Channels */}
           <div>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 900, margin: '0 0 16px 0', color: 'var(--color-text, #142422)' }}>
-              Get in Touch Directly
+              {isBangla ? 'সরাসরি যোগাযোগ করুন' : 'Get in Touch Directly'}
             </h2>
             <p style={{ fontSize: '0.92rem', color: 'var(--color-text-secondary, #2f4847)', lineHeight: 1.6, margin: '0 0 28px 0' }}>
-              We are dedicated to maintaining open communication with patients, physicians, and medical partners across Rajshahi Division.
+              {isBangla
+                ? 'রাজশাহী এবং বাংলাদেশের রোগী ও চিকিৎসকদের সর্বোত্তম অভিজ্ঞতা প্রদানে আমরা প্রতিশ্রুতিবদ্ধ।'
+                : 'We are dedicated to maintaining open communication with patients, physicians, and medical partners across Rajshahi Division.'}
             </p>
 
             {/* Quick Contact Cards */}
@@ -137,13 +160,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#991b1b', textTransform: 'uppercase' }}>
-                    Emergency Medical Assistance
+                    {isBangla ? 'জরুরি চিকিৎসা সহায়তা' : 'Emergency Medical Assistance'}
                   </div>
                   <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#b91c1c' }}>
-                    Call 999 or 16263 (National Health)
+                    {isBangla ? 'কল করুন ৯৯৯ অথবা ১৬২৬৩ (স্বাস্থ্য হেল্পলাইন)' : 'Call 999 or 16263 (National Health)'}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: '#7f1d1d' }}>
-                    Available 24/7 across Bangladesh
+                    {isBangla ? 'সারাদেশে ২৪/৭ চালু রয়েছে' : 'Available 24/7 across Bangladesh'}
                   </div>
                 </div>
               </div>
@@ -158,13 +181,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-text-muted, #47615f)', textTransform: 'uppercase' }}>
-                    General Patient Support
+                    {isBangla ? 'সাধারণ রোগী সহায়তা' : 'General Patient Support'}
                   </div>
                   <a href="mailto:support@niramoy.health" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)', textDecoration: 'none' }}>
                     support@niramoy.health
                   </a>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #47615f)' }}>
-                    Response time: within 24 hours
+                    {isBangla ? 'উত্তর প্রদানের সময়: ২৪ ঘণ্টার মধ্যে' : 'Response time: within 24 hours'}
                   </div>
                 </div>
               </div>
@@ -179,13 +202,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-text-muted, #47615f)', textTransform: 'uppercase' }}>
-                    Healthcare Provider Onboarding
+                    {isBangla ? 'চিকিৎসক ও প্রতিষ্ঠান অন্তর্ভুক্তি' : 'Healthcare Provider Onboarding'}
                   </div>
                   <a href="mailto:providers@niramoy.health" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)', textDecoration: 'none' }}>
                     providers@niramoy.health
                   </a>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #47615f)' }}>
-                    For Doctors, Clinics, Pharmacies & Ambulances
+                    {isBangla ? 'ডাক্তার, ক্লিনিক, ফার্মেসি এবং অ্যাম্বুলেন্স বহরের জন্য' : 'For Doctors, Clinics, Pharmacies & Ambulances'}
                   </div>
                 </div>
               </div>
@@ -200,13 +223,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-text-muted, #47615f)', textTransform: 'uppercase' }}>
-                    Research & Institutional Partnerships
+                    {isBangla ? 'গবেষণা ও প্রাতিষ্ঠানিক অংশীদারিত্ব' : 'Research & Institutional Partnerships'}
                   </div>
                   <a href="mailto:research@niramoy.health" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)', textDecoration: 'none' }}>
                     research@niramoy.health
                   </a>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #47615f)' }}>
-                    Clinical trials, smart hospital telemetry, AI research
+                    {isBangla ? 'ক্লিনিকাল রিসার্চ এবং স্বাস্থ্য উদ্ভাবন' : 'Clinical trials, smart hospital telemetry, AI research'}
                   </div>
                 </div>
               </div>
@@ -221,13 +244,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-text-muted, #47615f)', textTransform: 'uppercase' }}>
-                    Rajshahi Coordination Center
+                    {isBangla ? 'রাজশাহী সমন্বয় কার্যালয়' : 'Rajshahi Coordination Center'}
                   </div>
                   <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--color-text, #142422)' }}>
-                    Laxmipur Medical Zone, Rajshahi 6000, Bangladesh
+                    {isBangla ? 'লক্ষ্মীপুর মেডিকেল জোন, রাজশাহী ৬০০০, বাংলাদেশ' : 'Laxmipur Medical Zone, Rajshahi 6000, Bangladesh'}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted, #47615f)' }}>
-                    Sunday – Thursday, 9:00 AM – 6:00 PM
+                    {isBangla ? 'রবিবার – বৃহস্পতিবার, সকাল ৯:০০ – সন্ধ্যা ৬:০০' : 'Sunday – Thursday, 9:00 AM – 6:00 PM'}
                   </div>
                 </div>
               </div>
@@ -243,10 +266,12 @@ export default function ContactPage() {
             boxShadow: '0 4px 16px rgba(0,0,0,0.04)'
           }}>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 900, margin: '0 0 8px 0', color: 'var(--color-text, #142422)' }}>
-              Send an Official Inquiry
+              {isBangla ? 'বার্তা বা অনুসন্ধান পাঠান' : 'Send an Official Inquiry'}
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted, #47615f)', margin: '0 0 24px 0' }}>
-              Complete the form below and our regional coordination team will direct your inquiry to the relevant department.
+              {isBangla
+                ? 'নিচের ফর্মটি পূরণ করে পাঠান। আমাদের টিম দ্রুত আপনার সাথে যোগাযোগ করবে।'
+                : 'Complete the form below and our regional coordination team will direct your inquiry to the relevant department.'}
             </p>
 
             {status === 'success' ? (
@@ -256,10 +281,12 @@ export default function ContactPage() {
               }}>
                 <CheckCircle2 size={44} style={{ color: 'var(--color-primary, #0d7c6e)', margin: '0 auto 12px auto' }} />
                 <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-text, #142422)', margin: '0 0 6px 0' }}>
-                  Inquiry Received Successfully
+                  {isBangla ? 'বার্তা সফলভাবে গৃহীত হয়েছে' : 'Inquiry Received Successfully'}
                 </h4>
                 <p style={{ fontSize: '0.88rem', color: 'var(--color-text-secondary, #2f4847)', margin: '0 0 16px 0', lineHeight: 1.6 }}>
-                  Thank you for reaching out. Your inquiry has been routed to our team with tracking reference:
+                  {isBangla
+                    ? 'আমাদের সাথে যোগাযোগের জন্য ধন্যবাদ। আপনার ট্র্যাকিং রেফারেন্স কোড:'
+                    : 'Thank you for reaching out. Your inquiry has been routed to our team with tracking reference:'}
                 </p>
                 <div style={{
                   display: 'inline-block', padding: '6px 14px', borderRadius: '8px',
@@ -274,7 +301,7 @@ export default function ContactPage() {
                     className="btn btn-secondary"
                     style={{ fontSize: '0.85rem' }}
                   >
-                    Submit Another Message
+                    {isBangla ? 'আরেকটি বার্তা পাঠান' : 'Submit Another Message'}
                   </button>
                 </div>
               </div>
@@ -292,7 +319,7 @@ export default function ContactPage() {
                 {/* Inquiry Type Radio / Selector */}
                 <div>
                   <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-text, #142422)', marginBottom: '8px' }}>
-                    Department / Inquiry Type *
+                    {isBangla ? 'বিভাগ / অনুসন্ধানের ধরন *' : 'Department / Inquiry Type *'}
                   </label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
                     {INQUIRY_TYPES.map(t => {
@@ -314,7 +341,7 @@ export default function ContactPage() {
                             textAlign: 'center'
                           }}
                         >
-                          {t.label}
+                          {isBangla ? t.labelBn : t.labelEn}
                         </button>
                       );
                     })}
@@ -324,11 +351,11 @@ export default function ContactPage() {
                 {/* Full Name */}
                 <div>
                   <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-text, #142422)', marginBottom: '4px' }}>
-                    Full Name *
+                    {isBangla ? 'আপনার পুরো নাম *' : 'Full Name *'}
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Dr. Aminul Islam or Shamim Ahmed"
+                    placeholder={isBangla ? 'যেমন: ডা. আমিনুল ইসলাম অথবা শামীম আহমেদ' : 'e.g. Dr. Aminul Islam or Shamim Ahmed'}
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     style={{
@@ -344,7 +371,7 @@ export default function ContactPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-text, #142422)', marginBottom: '4px' }}>
-                      Email Address *
+                      {isBangla ? 'ইমেইল ঠিকানা *' : 'Email Address *'}
                     </label>
                     <input
                       type="email"
@@ -361,7 +388,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-text, #142422)', marginBottom: '4px' }}>
-                      Phone (Optional)
+                      {isBangla ? 'ফোন নম্বর (ঐচ্ছিক)' : 'Phone (Optional)'}
                     </label>
                     <input
                       type="text"
@@ -381,11 +408,11 @@ export default function ContactPage() {
                 {/* Subject */}
                 <div>
                   <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-text, #142422)', marginBottom: '4px' }}>
-                    Subject *
+                    {isBangla ? 'বিষয় *' : 'Subject *'}
                   </label>
                   <input
                     type="text"
-                    placeholder="Brief description of your inquiry"
+                    placeholder={isBangla ? 'অনুসন্ধানের সংক্ষিপ্ত শিরোনাম' : 'Brief description of your inquiry'}
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     style={{
@@ -400,11 +427,11 @@ export default function ContactPage() {
                 {/* Message */}
                 <div>
                   <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-text, #142422)', marginBottom: '4px' }}>
-                    Message *
+                    {isBangla ? 'বার্তা *' : 'Message *'}
                   </label>
                   <textarea
                     rows={4}
-                    placeholder="Provide detailed information regarding your inquiry..."
+                    placeholder={isBangla ? 'আপনার বিস্তারিত তথ্য বা প্রশ্ন এখানে লিখুন...' : 'Provide detailed information regarding your inquiry...'}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     style={{
@@ -423,7 +450,9 @@ export default function ContactPage() {
                   className="btn btn-primary"
                   style={{ width: '100%', padding: '12px', justifyContent: 'center', fontWeight: 700, marginTop: '8px' }}
                 >
-                  {status === 'loading' ? 'Transmitting Message...' : 'Send Inquiry'}
+                  {status === 'loading'
+                    ? (isBangla ? 'বার্তা পাঠানো হচ্ছে...' : 'Transmitting Message...')
+                    : (isBangla ? 'বার্তা পাঠান' : 'Send Inquiry')}
                 </button>
               </form>
             )}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml_b031ce9e",
+  "slug": "fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
+  "identity": {
+    "brandName": "Fast Paediatric Drops Pediatric Drops Eye/Ear Drops",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "80mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(80mg/mi)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(80mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:26.082Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/original.webp",
+      "width": 480,
+      "height": 338,
+      "mimeType": "image/webp",
+      "checksumSha256": "861152bf3b132617bb0044bc2d03a899b94510afe69b25990be8a76f2ba79b89",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/detail.webp",
+        "checksumSha256": "cb23e4290ee032249d045c7f519919d443179d4a9853953637e201779c7eb473"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/thumbnail.webp",
+        "checksumSha256": "fbdfa065eb734c18d402f9ea538fb150c98c01c5e987a072de976423211177bd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fast-paediatric-drops-pediatric-drops-80mg-ml.png",
+        "checksumSha256": "b031ce9e2d59bfe841906209e096d120d9b5561b0d9bbbe3f3678c28a7084f46",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\fast-paediatric-drops-pediatric-drops-80mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7304/fast-paediatric-drops-pediatric-drops-80mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:26.082Z",
+    "lastUpdatedAt": "2026-10-28T08:01:26.082Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:26.082Z"
+  }
+}

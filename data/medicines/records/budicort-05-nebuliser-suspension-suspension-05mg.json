@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_budicort-05-nebuliser-suspension-suspension-05mg_4ba932a7",
+  "slug": "budicort-05-nebuliser-suspension-suspension-05mg",
+  "identity": {
+    "brandName": "Budicort 0.5 Nebuliser Suspension",
+    "genericName": "Budesonide",
+    "activeIngredients": [
+      "Budesonide"
+    ],
+    "strength": "0/5mg",
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": "Budicort 0.5 Nebuliser Suspension",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Budicort 0.5 Nebuliser Suspension",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:44.825Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "82097840c337a6fdc033e5f5f3460b693080f0e8729ecac959a9960a144c5757",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/detail.webp",
+        "checksumSha256": "dd11dd4d769a935f225c2cd0368a3a0e70385d2dd019670b61784dfbdd44d7df"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/thumbnail.webp",
+        "checksumSha256": "67c83f4eed355a14c0a72e0e1f16b1835efdc6cb67e22a842756b414d6c97a2c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "budicort-0-5-nebuliser-suspension-0-5mg.png",
+        "checksumSha256": "4ba932a7a329c1c4b03ba1a2b6a372d914d02aa9ea98b52b73e7f2ae18d8621a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\budicort-0-5-nebuliser-suspension-0-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2885/budicort-0-5-nebuliser-suspension-0-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:44.825Z",
+    "lastUpdatedAt": "2026-10-28T07:57:44.825Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:44.825Z"
+  }
+}

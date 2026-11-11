@@ -5,6 +5,19 @@
 const errorHandler = (err, req, res, next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message || "Internal Server Error";
+  if (err.name === 'MulterError') return res.status(422).json({ success: false, message: 'Upload exceeds allowed file or field limits', code: 'INVALID_UPLOAD' });
+
+  // Database connection / timeout errors
+  if (
+    err.name === "MongoServerSelectionError" ||
+    err.name === "MongoNetworkError" ||
+    err.name === "MongoTimeoutError" ||
+    /connect ETIMEDOUT|ECONNREFUSED|ENOTFOUND|27017/i.test(err.message)
+  ) {
+    statusCode = 503;
+    message = "Database service is temporarily reconnecting. Please retry in a few moments.";
+    return res.status(statusCode).json({ success: false, message, code: "DATABASE_UNAVAILABLE" });
+  }
 
   // Mongoose validation error
   if (err.name === "ValidationError") {
@@ -47,7 +60,7 @@ const errorHandler = (err, req, res, next) => {
 
   return res.status(statusCode).json({
     success: false,
-    message: process.env.NODE_ENV === "production" ? "Internal Server Error" : message,
+    message: process.env.NODE_ENV === "production" && statusCode >= 500 ? "Internal Server Error" : message,
     code: err.code || "SERVER_ERROR"
   });
 };

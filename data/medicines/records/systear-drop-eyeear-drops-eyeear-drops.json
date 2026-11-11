@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_systear-drop-eyeear-drops-eyeear-drops_fa496ece",
+  "slug": "systear-drop-eyeear-drops-eyeear-drops",
+  "identity": {
+    "brandName": "Systear Drop Eye/Ear Drops",
+    "genericName": "Polyethylene Glycol 400 0.4% + Propylene Glycol 0.3% Eye pr",
+    "activeIngredients": [
+      "Polyethylene Glycol 400 0.4%",
+      "Propylene Glycol 0.3% Eye pr"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drop-(0.4%+0.3%)",
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Eye Drop-(0.4%+0.3%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:26.936Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "22f0e1056a651f23187d838df265ca89127baa5bd8e6ebe81e3f9a9b5d290600",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/detail.webp",
+        "checksumSha256": "e6a9b5fa84a80206c21d61159e0d0f5802790090b6e0c9791d36fbe6bfb70a1b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/thumbnail.webp",
+        "checksumSha256": "9501f2c9ad4b6ed555e654faee19f09a3ea5d699c0449130b09a34246db5507a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "systear-eye-drop-0-4-0-3.png",
+        "checksumSha256": "fa496ece3566a1979b01464221129ca5a361d2b0ea44770b507c7b4a01c9fa86",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\systear-eye-drop-0-4-0-3.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23609/systear-eye-drop-0-4-0-3"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:26.936Z",
+    "lastUpdatedAt": "2026-10-28T07:57:26.936Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:26.936Z"
+  }
+}

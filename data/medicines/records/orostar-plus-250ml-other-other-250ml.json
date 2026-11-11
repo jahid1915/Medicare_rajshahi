@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_orostar-plus-250ml-other-other-250ml_df3fd56c",
+  "slug": "orostar-plus-250ml-other-other-250ml",
+  "identity": {
+    "brandName": "Orostar Plus 250ml Other",
+    "genericName": "Eucalyptol + Menthol + Methyl Salicylate + Thymol + Sodium",
+    "activeIngredients": [
+      "Eucalyptol",
+      "Menthol",
+      "Methyl Salicylate",
+      "Thymol",
+      "Sodium"
+    ],
+    "strength": "250ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 135.41,
+    "listPrice": 150.46,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:01.177Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "0706310387a7249fe51871a690a438fed04171fbd49b07d5ae1e7edba4ee7ce2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/detail.webp",
+        "checksumSha256": "c9c698a561b53a6b5a93d0d3419bb3b300a1cd71d52db60df2ab3ef0465cd0b3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/thumbnail.webp",
+        "checksumSha256": "9aa774aff3e35cf9ee76b8ab28184dd93d7234e40b4e7bb6bb967c8c3ee83252"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "orostar-plus-250ml-mouthwash-250ml.png",
+        "checksumSha256": "df3fd56cba7b5f4e0e35e3967fa59d0c6054080c1200d2b9516f3260441aff79",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\orostar-plus-250ml-mouthwash-250ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23563/orostar-plus-250ml-mouthwash-250ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:01.177Z",
+    "lastUpdatedAt": "2026-10-28T07:58:01.177Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:01.177Z"
+  }
+}

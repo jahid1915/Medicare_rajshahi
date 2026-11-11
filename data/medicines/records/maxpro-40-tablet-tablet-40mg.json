@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_maxpro-40-tablet-tablet-40mg_1a5f21bf",
+  "slug": "maxpro-40-tablet-tablet-40mg",
+  "identity": {
+    "brandName": "Maxpro 40 Tablet",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "& Anti-Rheumatic > Osteoarthritis, Rheumatoid Arthritis, NSAIDs > Maxpro 40 Tablet",
+    "manufacturer": "2. Renata Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "& Anti-Rheumatic > Osteoarthritis, Rheumatoid Arthritis, NSAIDs > Maxpro 40 Tablet",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:13.811Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "896923c97da713969bfabbf449d58a25b9fa229ee7924a838e9261b3fda7d4e9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/detail.webp",
+        "checksumSha256": "8cd7f32ae3201a597a54f00b7f5e2ea0eabcb47122494b3268af42df666bf37c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/thumbnail.webp",
+        "checksumSha256": "05d7e35faf099f04c6f87ba04d8aa41332c144d8754eacbb9d2b16a4110f8469"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "maxpro-40-tablet-40mg.png",
+        "checksumSha256": "1a5f21bf34c31b88396dfe646e7c47e25fe05b2fedef76f8771867edc5a29e44",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\maxpro-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11271/maxpro-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:13.811Z",
+    "lastUpdatedAt": "2026-10-28T07:59:13.811Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:13.811Z"
+  }
+}

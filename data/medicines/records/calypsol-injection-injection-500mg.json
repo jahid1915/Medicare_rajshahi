@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_calypsol-injection-injection-500mg_879f2f93",
+  "slug": "calypsol-injection-injection-500mg",
+  "identity": {
+    "brandName": "Calypsol Injection",
+    "genericName": "Ketamine",
+    "activeIngredients": [
+      "Ketamine"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:30.907Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "1c98105d6f5dacbdefce476777123c173ba1a38bfb2a38b024a63ce44a743703",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/detail.webp",
+        "checksumSha256": "d3750cca9f584ece17439ae4fbb9fcab6ba7fb41ae688fb9c76181c6f569d120"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/thumbnail.webp",
+        "checksumSha256": "6d9f7d6f9128cc4047c94dba6b9244553eb383fa7a398e3dec811d0f7b50a542"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "calypsol-injection-500mg.png",
+        "checksumSha256": "879f2f93a103f6028479242a0c1d77fde707c743ba9d3d8a8480856a58fe9173",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\calypsol-injection-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23946/calypsol-injection-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:30.907Z",
+    "lastUpdatedAt": "2026-10-28T08:05:30.907Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:30.907Z"
+  }
+}

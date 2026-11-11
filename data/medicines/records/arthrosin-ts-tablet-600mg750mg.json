@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_arthrosin-ts-tablet-600mg750mg_2435525e",
+  "slug": "arthrosin-ts-tablet-600mg750mg",
+  "identity": {
+    "brandName": "Arthrosin TS",
+    "genericName": "Chondroitin + Glucosamine",
+    "activeIngredients": [
+      "Chondroitin",
+      "Glucosamine"
+    ],
+    "strength": "600mg/750mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+750mg)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+750mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:18.849Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "6477cfafb2a41acf4826ab618ad8cc61df92d0d99c8eff3139a7bc329fde71d3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/detail.webp",
+        "checksumSha256": "975a6c7aef6b125f6f2fdb8bb64d712ccbcf6151e5361888be14858e8ebaadc1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/thumbnail.webp",
+        "checksumSha256": "adcd3cf26c4d22040f39cc86a8cd52b823a24ec80f63d8f1e7b64a71c7d99881"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "arthrosin-ts-tablet-600mg-750mg.png",
+        "checksumSha256": "2435525ee77c6ef787e003e0ea6ca5eb4b56991df9523a8a21863ca0155231c2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\arthrosin-ts-tablet-600mg-750mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23187/arthrosin-ts-tablet-600mg-750mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:18.849Z",
+    "lastUpdatedAt": "2026-10-28T08:04:18.849Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:18.849Z"
+  }
+}

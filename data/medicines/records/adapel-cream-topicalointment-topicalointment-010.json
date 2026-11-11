@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_adapel-cream-topicalointment-topicalointment-010_78fe0029",
+  "slug": "adapel-cream-topicalointment-topicalointment-010",
+  "identity": {
+    "brandName": "Adapel Cream Topical/Ointment",
+    "genericName": "Adapalene 0.1% Topical",
+    "activeIngredients": [
+      "Adapalene 0.1% Topical"
+    ],
+    "strength": "010%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "2 Healthcare Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:00:44.575Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/original.webp",
+      "width": 480,
+      "height": 309,
+      "mimeType": "image/webp",
+      "checksumSha256": "1c34ba53e739642132efc36524ebc565bea483cd8298109535c28bf80f840940",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/detail.webp",
+        "checksumSha256": "43ba0391d547526180d1e10c67c996935095d7a3b85e15b81344639e97ade971"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/thumbnail.webp",
+        "checksumSha256": "f868aabe0269fe93d75bbdf46a2aeac74f4cb5e5e0c19d8c9bf8017b19e23edc"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "adapel-cream-0-10.png",
+        "checksumSha256": "78fe00291c0b9ad084f168e90fbaecc430b82dfd328dcdc7b6d3c3735ecc096f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\adapel-cream-0-10.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/319/adapel-cream-0-10"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:44.575Z",
+    "lastUpdatedAt": "2026-10-28T08:00:44.575Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:44.575Z"
+  }
+}

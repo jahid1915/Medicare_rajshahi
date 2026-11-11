@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ocof-100ml-syrup-syrup-100ml_18326010",
+  "slug": "ocof-100ml-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "Ocof 100ml Syrup",
+    "genericName": "Dextromethorphan HBr + Phenylephrine HCI + Triprolidine HCI",
+    "activeIngredients": [
+      "Dextromethorphan HBr",
+      "Phenylephrine HCI",
+      "Triprolidine HCI"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "ned Cough Suppressants > Ocof 100ml Syrup",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "ned Cough Suppressants > Ocof 100ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:03.480Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/original.webp",
+      "width": 480,
+      "height": 342,
+      "mimeType": "image/webp",
+      "checksumSha256": "b9cf1d38f0856156f45d32c0a536d94016b3dfdd4e985a9ba45a85cd9cb11a8d",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/detail.webp",
+        "checksumSha256": "0efc08e0b33d2c78b86c4e84e422de65a4edc77748955c26b52cca49f4d1d9c0"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/thumbnail.webp",
+        "checksumSha256": "ec4fdcaf2466e412e0cb16d41a51eb35f5a3a76a914e797ef70b30991f1adba4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ocof-100ml-syrup-20mg-10mg-2-5mg.png",
+        "checksumSha256": "18326010d98549b9da3c9a9f68e2a6080f7a57d7f0666cd478237222059c74a6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\ocof-100ml-syrup-20mg-10mg-2-5mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/24099/ocof-100ml-syrup-20mg-10mg-2-5mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:03.480Z",
+    "lastUpdatedAt": "2026-10-28T08:04:03.480Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:03.480Z"
+  }
+}

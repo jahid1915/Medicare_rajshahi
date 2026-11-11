@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_calboral-dx-tablet_d4db31d8",
+  "slug": "calboral-dx-tablet",
+  "identity": {
+    "brandName": "Calboral-DX",
+    "genericName": "Calcium + Vitamin D3",
+    "activeIngredients": [
+      "Calcium",
+      "Vitamin D3"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+ 400 1U)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+ 400 1U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:54.655Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "ee3f4460813d63115269a32a0d6f8c5c49925a54664407ebd1e7a9d1751d3c71",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/detail.webp",
+        "checksumSha256": "f3fcc346097892426a9e132316c709ad379d5431972bd6fc791d3965dfaabfbc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/thumbnail.webp",
+        "checksumSha256": "1c3f4f6f66cbd6e86815eed950c23c085e74052b580543996b0949e1cf962e1a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "calboral-dx-tablet-600mg-400-iu.png",
+        "checksumSha256": "d4db31d80a65b4b2abaccc3c57f82827fd63945d6367cf5de77185c61cfd9b7d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\calboral-dx-tablet-600mg-400-iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/3023/calboral-dx-tablet-600mg-400-iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:54.655Z",
+    "lastUpdatedAt": "2026-10-28T08:01:54.655Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:54.655Z"
+  }
+}

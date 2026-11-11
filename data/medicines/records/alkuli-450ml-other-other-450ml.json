@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_alkuli-450ml-other-other-450ml_6d50b313",
+  "slug": "alkuli-450ml-other-other-450ml",
+  "identity": {
+    "brandName": "Alkuli 450ml Other",
+    "genericName": "Sharbat Buzuri",
+    "activeIngredients": [
+      "Sharbat Buzuri"
+    ],
+    "strength": "450ml",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "2) Hamdard Laboratories (WAQF) Bangladesh >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5166.5,
+    "listPrice": 5740.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:25.183Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "f95f5945125f0c246d8304cd7662429f51cbb96b1479e76a3a037d4fd081c151",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/detail.webp",
+        "checksumSha256": "51aab5b45e648e646a2d7f59f956948f5c28561f11769b17e7d27d9471483726"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/thumbnail.webp",
+        "checksumSha256": "ffbd45fdd071c09c99bd879ec370d4241e502c9c5a15c9846957ce4b54d3a657"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "alkuli-450ml.png",
+        "checksumSha256": "6d50b313a781621d2ede5f9e001542c52f9941a8e7dbacbef571756b7fdf57b7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\alkuli-450ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/28327/alkuli-450ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:25.183Z",
+    "lastUpdatedAt": "2026-10-28T07:55:25.183Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:25.183Z"
+  }
+}

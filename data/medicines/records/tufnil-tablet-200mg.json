@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tufnil-tablet-200mg_6886e0f8",
+  "slug": "tufnil-tablet-200mg",
+  "identity": {
+    "brandName": "Tufnil",
+    "genericName": "Tolfenamic Acid",
+    "activeIngredients": [
+      "Tolfenamic Acid"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:58.909Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "47c5367fc39c4f006b9f913256c7ecb91eb802349ae6115b219d4260858fa46b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/detail.webp",
+        "checksumSha256": "041b65308202a15785a2ff32925d35260b1c573fd4334a904523c141db95b222"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/thumbnail.webp",
+        "checksumSha256": "2c9b315518e560ea7b78737add2aac7d837080528791f85f42540c21f3b48e55"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/tufnil-tablet-200mg/47c5367fc39c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tufnil-tablet-200mg.png",
+        "checksumSha256": "6886e0f87b4d8634ab3467a38e2c8f9aa16b23bd9729b0e3624b0ec799dbcd93",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\tufnil-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/19290/tufnil-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:58.909Z",
+    "lastUpdatedAt": "2026-10-28T07:59:58.909Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:58.909Z"
+  }
+}

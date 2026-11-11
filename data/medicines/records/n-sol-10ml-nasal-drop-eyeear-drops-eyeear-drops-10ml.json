@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml_0c5e7ce5",
+  "slug": "n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml",
+  "identity": {
+    "brandName": "N-Sol 10ml Nasal Drop Eye/Ear Drops",
+    "genericName": "Sodium Chloride 0.9%",
+    "activeIngredients": [
+      "Sodium Chloride 0.9%"
+    ],
+    "strength": "10ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "sal Decongestants & Other Nasal Preparations > N-Sol 10ml Nasal Drop",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.9,
+    "listPrice": 1,
+    "discountPercent": 10,
+    "priceUnit": "sal Decongestants & Other Nasal Preparations > N-Sol 10ml Nasal Drop",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:55.647Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/original.webp",
+      "width": 480,
+      "height": 331,
+      "mimeType": "image/webp",
+      "checksumSha256": "45596ef22b621f81763001056a71b6c650bb0d235b494f1aa9a2ac5a03196e76",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/detail.webp",
+        "checksumSha256": "52ffdcad6fe9aac0fd504f7ce61f20b5e0c71195a8932c2db4e581279d68772b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/thumbnail.webp",
+        "checksumSha256": "66054ade971f16c5b1339b5ad21bbe6a25f8bda7b4ab250d53b0893f2d2f98c5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "n-sol-10ml-nasal-drop-nasal-drop-0-90.png",
+        "checksumSha256": "0c5e7ce595162a6e27849502d765594990832cb5432bcc62c63b225fec78996d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\n-sol-10ml-nasal-drop-nasal-drop-0-90.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/21314/n-sol-10ml-nasal-drop-nasal-drop-0-90"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:55.647Z",
+    "lastUpdatedAt": "2026-10-28T07:57:55.647Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:55.647Z"
+  }
+}

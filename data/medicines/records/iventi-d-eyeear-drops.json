@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_iventi-d-eyeear-drops_af265984",
+  "slug": "iventi-d-eyeear-drops",
+  "identity": {
+    "brandName": "Iventi-D",
+    "genericName": "Dexamethasone + Moxifloxacin eye prep",
+    "activeIngredients": [
+      "Dexamethasone",
+      "Moxifloxacin eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "1x 5m drop. ”",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "1x 5m drop. ”",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T06:00:30.335Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/original.webp",
+      "width": 500,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "8c138e7b2149f37251e47c8462406e8bc15a4da112aaff8057a08e20c93c9a66",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/detail.webp",
+        "checksumSha256": "6666a118fa137c7e998bc8ae1568f885ba9045bad6e1b3173d4a0f6f8d7fe3eb"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/thumbnail.webp",
+        "checksumSha256": "eb6da481d2073af1cd9da1a91d9b33b10b18275597c1fa01f46ac7ac3398423d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/iventi-d-eyeear-drops/8c138e7b2149/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "include discomfort and irritation at the application site. If this side effect persists for a longer =",
+      "ration, inform your doctor. In case by accident, this medicine goes into your ears, nose or mouth, immediately rinse 8 By",
+      "vith water. Inform your doctor if you are pregnant or breastfeeding or are allergic to this medicine or taking any",
+      "\\er medication. It is advised not to drive or operate heavy machinery after use of this medicine as it may cause [<]",
+      "ring of vision and may affect your ability to drive. By",
+      "es of Iventi-D r)",
+      "cterial infections 1 By",
+      "te effects of Iventi-D ®",
+      "mmon [8",
+      "cirrtation BY"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "iventi-d-eye-drop.png",
+        "checksumSha256": "af265984f436676487fdc3e23286ecf6aa9419acb6b2fea1a8e1fd7e6c9c2de3",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\iventi-d-eye-drop.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22679/iventi-d-eye-drop"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:00:30.335Z",
+    "lastUpdatedAt": "2026-10-28T06:00:30.335Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:00:30.335Z"
+  }
+}

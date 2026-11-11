@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_flutica-nasal-spray-other-other-275megspray_8fb20681",
+  "slug": "flutica-nasal-spray-other-other-275megspray",
+  "identity": {
+    "brandName": "Flutica Nasal Spray Other",
+    "genericName": "Fluticasone Furoate Nasal prep",
+    "activeIngredients": [
+      "Fluticasone Furoate Nasal prep"
+    ],
+    "strength": "27.5meg/Spray",
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "ENT Preparations",
+    "categorySlug": "ent-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "ENT Preparations",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5247.5,
+    "listPrice": 5830.56,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:57:49.564Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/original.webp",
+      "url": "/api/medicines/storage/medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "458b3eb1cf792f5099c0ee22adb1c8dfe8f3f96de566a81e074eace2488b1e4e",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/detail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/detail.webp",
+        "checksumSha256": "354666b42c055b44ed4457c0042aea72200bfbbd6a107e65bd866925261f9788"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/thumbnail.webp",
+        "checksumSha256": "7918bad6fd4c864e5ded506ef76b16c27e40591fbd8f2e93ca6ed5841eb6619a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "flutica-nasal-spray-nasal-spray-27-5mcg-spray.png",
+        "checksumSha256": "8fb20681c9a69536d7b197b02731e7f507ff6b5d14a3d58ba954c7adcb4e56cf",
+        "path": "D:\\Medi\\arogga_medicine_categories\\05_ent_preparations\\flutica-nasal-spray-nasal-spray-27-5mcg-spray.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8061/flutica-nasal-spray-nasal-spray-27-5mcg-spray"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:57:49.564Z",
+    "lastUpdatedAt": "2026-10-28T07:57:49.564Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:57:49.564Z"
+  }
+}

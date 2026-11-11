@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_progut-20-capsule-capsule-20mg_43889760",
+  "slug": "progut-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Progut 20 Capsule",
+    "genericName": "Esomeprazole Magnesium Trihydrate",
+    "activeIngredients": [
+      "Esomeprazole Magnesium Trihydrate"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:24.457Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "df62445bcb7d2b7a674054f98ff31ab33372ce89b9a9960d6ff95160e001be41",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/detail.webp",
+        "checksumSha256": "e6f9e26d2130728ad26ca4f13217150593b1fa9637a0448fc275f17f3a850ce5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/thumbnail.webp",
+        "checksumSha256": "c878a9b74f82f143c05278a1cad2e1dce45b923e158b080e99bcd2c98c224e8b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "progut-20-capsule-20mg.png",
+        "checksumSha256": "43889760b740d501fed6f61dc9a5e542a3077bb205873ac97970e34faaebf236",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\progut-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15484/progut-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:24.457Z",
+    "lastUpdatedAt": "2026-10-28T07:59:24.457Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:24.457Z"
+  }
+}

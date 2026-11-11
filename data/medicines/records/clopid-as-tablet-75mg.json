@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_clopid-as-tablet-75mg_ac38e401",
+  "slug": "clopid-as-tablet-75mg",
+  "identity": {
+    "brandName": "Clopid-AS",
+    "genericName": "Aspirin + Clopidogrel",
+    "activeIngredients": [
+      "Aspirin",
+      "Clopidogrel"
+    ],
+    "strength": "75mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(75mg+75mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5108.36,
+    "listPrice": 5675.96,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(75mg+75mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:54:46.432Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "ca4d36635b068253a88962f614d4b2f1cbc6502aec0ce3b91d6513a07cccaef0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/detail.webp",
+        "checksumSha256": "f846d8876ed1ace1e744eb6cd9f9246112cae1dbdffa4b2e38937d1bbc364429"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/thumbnail.webp",
+        "checksumSha256": "272a462e01f6adc96eb0c5441657cecb5d5d08ef01975fad8b34e073735879ee"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "clopid-as-tablet-75mg.png",
+        "checksumSha256": "ac38e401417ed611bbc1c0708dc9fe7fb120b6e10f17c9c01bdd733bde343adc",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\clopid-as-tablet-75mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25139/clopid-as-tablet-75mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:54:46.432Z",
+    "lastUpdatedAt": "2026-10-28T07:54:46.432Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:54:46.432Z"
+  }
+}

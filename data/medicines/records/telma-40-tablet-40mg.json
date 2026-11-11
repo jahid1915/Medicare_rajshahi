@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_telma-40-tablet-40mg_48df08c8",
+  "slug": "telma-40-tablet-40mg",
+  "identity": {
+    "brandName": "Telma 40",
+    "genericName": "Telmisartan",
+    "activeIngredients": [
+      "Telmisartan"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Cerebrovascular System",
+    "categorySlug": "cerebrovascular-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Cerebrovascular System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5112.5,
+    "listPrice": 5680.56,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:15.541Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/original.webp",
+      "url": "/api/medicines/storage/medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "fa59063d4528e8fd5b1ebf8c30899ece13a52171e426c864351a019ccc6b5be4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/detail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/detail.webp",
+        "checksumSha256": "c921fe3da1cbc47884b7727a644fa6062897062559c8a0ad36e807d913df9a22"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/thumbnail.webp",
+        "checksumSha256": "5b842c134fadd65168f5ac371b8130ef8d076bb0e899062437c1ba8abab0d748"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "telma-40-tablet-40mg.png",
+        "checksumSha256": "48df08c8bdf8e12b9f85fe0f0db4e1330086d212cf77072a0959200ec8a47f73",
+        "path": "D:\\Medi\\arogga_medicine_categories\\01_cerebrovascular_system\\telma-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18411/telma-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:15.541Z",
+    "lastUpdatedAt": "2026-10-28T07:55:15.541Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:15.541Z"
+  }
+}

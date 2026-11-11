@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monas-oft-4-tablet-4mg_8d645be7",
+  "slug": "monas-oft-4-tablet-4mg",
+  "identity": {
+    "brandName": "Monas OFT 4",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "4mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(4mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 101.7,
+    "listPrice": 113,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(4mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:55.830Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "5602fd806afbd5f6e3cd4437520e70452d733387ca79bc8e0181e358b9199e83",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/detail.webp",
+        "checksumSha256": "5e2b480ecb6f729128659a68b4cb2793e631a6643c5330e96938d461927847aa"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/thumbnail.webp",
+        "checksumSha256": "887e42d1e89d902281e57a93d0bab57e7c03ea44f1cd947e2e07c273501c0ecd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monas-oft-4-tablet-4mg.png",
+        "checksumSha256": "8d645be761de4f448bdb39f18cc58fb84c118fbb24a8f69e9c5e93d07b9fbb4f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\monas-oft-4-tablet-4mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27568/monas-oft-4-tablet-4mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:55.830Z",
+    "lastUpdatedAt": "2026-10-28T08:03:55.830Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:55.830Z"
+  }
+}

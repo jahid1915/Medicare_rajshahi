@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml_1ea3a843",
+  "slug": "ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml",
+  "identity": {
+    "brandName": "Ambrox Pediatric Drops Eye/Ear Drops",
+    "genericName": "Ambroxol",
+    "activeIngredients": [
+      "Ambroxol"
+    ],
+    "strength": "6mg/ml",
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Pediatric Drops-(6mg/mi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 85.5,
+    "listPrice": 95,
+    "discountPercent": 10,
+    "priceUnit": "Pediatric Drops-(6mg/mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:43.858Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "7695404b84510245d82efaf299da414fb60c0cb983585a96ae7bc50c88789bd0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/detail.webp",
+        "checksumSha256": "42f400257e2bf11280ee0ed24b209f3fd49f5f5f6353801bcd4f367ef20b192f"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/thumbnail.webp",
+        "checksumSha256": "a7042d7f2580512f10c26f48f4cfad75481baa088944c06ef85d27f74d34de4d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ambrox-pediatric-drops-pediatric-drops-6mg-ml.png",
+        "checksumSha256": "1ea3a843ddd2837248bf29dd29376b245be8c3bbca54136feb2a497785152323",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\ambrox-pediatric-drops-pediatric-drops-6mg-ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25787/ambrox-pediatric-drops-pediatric-drops-6mg-ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:43.858Z",
+    "lastUpdatedAt": "2026-10-28T08:03:43.858Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:43.858Z"
+  }
+}

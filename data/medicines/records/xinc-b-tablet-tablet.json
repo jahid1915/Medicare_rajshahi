@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_xinc-b-tablet-tablet_24afc006",
+  "slug": "xinc-b-tablet-tablet",
+  "identity": {
+    "brandName": "Xinc B Tablet",
+    "genericName": "Vitamin B-complex + Zinc",
+    "activeIngredients": [
+      "Vitamin B-complex",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "30 Tablets (1Box)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 94.5,
+    "listPrice": 105,
+    "discountPercent": 10,
+    "priceUnit": "30 Tablets (1Box)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:27.387Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "b73e77fcf8a94bab1428e0a51d553ef5b9ea0a3528acb05c854ebfa1fd9526c3",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/detail.webp",
+        "checksumSha256": "3bfe832e09239fcceeda085965dcb8d75a1485958e8d9215ae7f2333dc7d674c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/thumbnail.webp",
+        "checksumSha256": "ac89d906bc97d20d17ef0409a616b1535efcb4c5fba0648fdac8098eb80cc240"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "xinc-b-tablet.png",
+        "checksumSha256": "24afc00655afa2578baf7cd162a6e62cf0398fbabf769092a6e3c3ec63c6e5e6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\xinc-b-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/20513/xinc-b-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:27.387Z",
+    "lastUpdatedAt": "2026-10-28T08:02:27.387Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:27.387Z"
+  }
+}

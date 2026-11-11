@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_revocit-tablet-210mg_dc652b03",
+  "slug": "revocit-tablet-210mg",
+  "identity": {
+    "brandName": "Revocit",
+    "genericName": "Ferric Citrate",
+    "activeIngredients": [
+      "Ferric Citrate"
+    ],
+    "strength": "210mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(210mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(210mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:46.448Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "69b80d9f8bdae15a62f8b5ab6b1fe14bd1f8437d4b8c4aed0c5fb1b571842538",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/detail.webp",
+        "checksumSha256": "266721e36b9d2ed220711b718ef9674d2b963ddba5f0ba3c300ae5e422b50e00"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/thumbnail.webp",
+        "checksumSha256": "a96a880763ffb2faab538f21d98063b6871af14f6bd1df02df2b7693d2082706"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "revocit-tablet-210mg.png",
+        "checksumSha256": "dc652b030da08ce0efa2b584fc5adae8b84c2c022db08e3e9796764cec205e97",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\revocit-tablet-210mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/63776/revocit-tablet-210mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:46.448Z",
+    "lastUpdatedAt": "2026-10-28T07:56:46.448Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:46.448Z"
+  }
+}

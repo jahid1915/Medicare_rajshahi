@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_voligel-max-50gm-topicalointment-topicalointment-50gm_e7b15397",
+  "slug": "voligel-max-50gm-topicalointment-topicalointment-50gm",
+  "identity": {
+    "brandName": "Voligel Max 50gm Topical/Ointment",
+    "genericName": "Diclofenac Sodium",
+    "activeIngredients": [
+      "Diclofenac Sodium"
+    ],
+    "strength": "50gm",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:59.275Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "b8f58d5ca86fd92a90342b215186f8f30eed3ce8d5c88592d0649b46115f9de5",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/detail.webp",
+        "checksumSha256": "73fca1be8f2cd11c4fb9d16114d9bf85051afa9ff3fc3eb415f1ea8d86abeede"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/thumbnail.webp",
+        "checksumSha256": "2b45f5630d37f10fd19ddefafba8dc98c98ab357acf9d6750430fdf1f49f6fdd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "voligel-max-50gm-gel-2.png",
+        "checksumSha256": "e7b1539769978672617442a7b130aa497e667912a3b27d9ca5ef7a482135ba7b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\voligel-max-50gm-gel-2.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/53747/voligel-max-50gm-gel-2"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:59.275Z",
+    "lastUpdatedAt": "2026-10-28T08:04:59.275Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:59.275Z"
+  }
+}

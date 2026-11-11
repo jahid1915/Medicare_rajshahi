@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_afrodic-tablet_a03c3309",
+  "slug": "afrodic-tablet",
+  "identity": {
+    "brandName": "Afrodic",
+    "genericName": "Ambar Momiyaee",
+    "activeIngredients": [
+      "Ambar Momiyaee"
+    ],
+    "strength": null,
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "10 Tablets (1Box) o",
+    "manufacturer": "2) The ibn sina Pharmaceutical ind. Lta. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "10 Tablets (1Box) o",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:24.111Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/afrodic-tablet/fda35db78265/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/afrodic-tablet/fda35db78265/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "fda35db782651922418c2466f011344f51cdee8ac9ebdbe3681b25e8984f6228",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/afrodic-tablet/fda35db78265/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/afrodic-tablet/fda35db78265/detail.webp",
+        "checksumSha256": "067fec84e5e1cb8d6e16233f1cc470769ccceef1a951dfd9a4b6f6227b6e020d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/afrodic-tablet/fda35db78265/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/afrodic-tablet/fda35db78265/thumbnail.webp",
+        "checksumSha256": "da616223fabf7a034e899b77dd174fca5d4af9686cd1dcf166daf6612fa1312e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/afrodic-tablet/fda35db78265/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/afrodic-tablet/fda35db78265/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "afrodic-tablet.png",
+        "checksumSha256": "a03c33093fe4f827623fe073cf88e07a90ee4b340b81720177eab987a1e16d7a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\afrodic-tablet.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31216/afrodic-tablet"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:24.111Z",
+    "lastUpdatedAt": "2026-10-28T07:55:24.111Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:24.111Z"
+  }
+}

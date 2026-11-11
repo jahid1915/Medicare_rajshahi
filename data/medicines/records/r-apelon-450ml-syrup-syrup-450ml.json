@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_r-apelon-450ml-syrup-syrup-450ml_b398bbfd",
+  "slug": "r-apelon-450ml-syrup-syrup-450ml",
+  "identity": {
+    "brandName": "R-Apelon 450ml Syrup",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": "450ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "syrup-(as0mi)",
+    "manufacturer": "Renix Laboratories (Unani) Lid >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Miscellaneous",
+    "categorySlug": "miscellaneous",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Miscellaneous",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "syrup-(as0mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:55:58.228Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/original.webp",
+      "url": "/api/medicines/storage/medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "f20c4e674160ab8cd44792dda7e16beee1fedd53c0998067aa62f970cb834c39",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/detail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/detail.webp",
+        "checksumSha256": "5f87d4afff2f34a34b39f648e8c5569ff85b8d95b49caf1a2c703a41f06c2fe5"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/thumbnail.webp",
+        "checksumSha256": "2f4b2a034c22c6474d1cce1d9aaac5721e7860d47dd44bfbde52844fa84187ba"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "r-apelon-450ml-syrup-450ml.png",
+        "checksumSha256": "b398bbfdae8f488c68401e45d6d69b6fd19521d12c34185953d654c9a424eba2",
+        "path": "D:\\Medi\\arogga_medicine_categories\\02_miscellaneous\\r-apelon-450ml-syrup-450ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/58186/r-apelon-450ml-syrup-450ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:55:58.228Z",
+    "lastUpdatedAt": "2026-10-28T07:55:58.228Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:55:58.228Z"
+  }
+}

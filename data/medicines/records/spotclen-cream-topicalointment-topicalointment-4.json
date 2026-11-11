@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_spotclen-cream-topicalointment-topicalointment-4_e7a273ae",
+  "slug": "spotclen-cream-topicalointment-topicalointment-4",
+  "identity": {
+    "brandName": "Spotclen Cream Topical/Ointment",
+    "genericName": "Hydroquinone",
+    "activeIngredients": [
+      "Hydroquinone"
+    ],
+    "strength": "4%",
+    "dosageForm": "Topical/Ointment",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Topical/Ointment"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 58.5,
+    "listPrice": 65,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:11.333Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "c7b7faa61c544f4cd949e7e7afa8bb35a4932cec4616476f1d426b7f40c62065",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/detail.webp",
+        "checksumSha256": "8953690e0a41f7d2c6d2aa6058383f03eee09e21d6e3f68b593b7607c371ac80"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/thumbnail.webp",
+        "checksumSha256": "15f931ae5f6b92e67cd1543a3d4b34fea34db51425447ee2dfeb6292bc6a9487"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "spotclen-cream-4.png",
+        "checksumSha256": "e7a273ae8fc6cba1fda4e6be1b154db03054a300146617f6902ea614cc7b68d4",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\spotclen-cream-4.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/17917/spotclen-cream-4"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:11.333Z",
+    "lastUpdatedAt": "2026-10-28T08:01:11.333Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:11.333Z"
+  }
+}

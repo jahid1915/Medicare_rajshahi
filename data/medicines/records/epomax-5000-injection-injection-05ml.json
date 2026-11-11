@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_epomax-5000-injection-injection-05ml_8e59405b",
+  "slug": "epomax-5000-injection-injection-05ml",
+  "identity": {
+    "brandName": "Epomax 5000 Injection",
+    "genericName": "Erythropoietin",
+    "activeIngredients": [
+      "Erythropoietin"
+    ],
+    "strength": "0/5ml",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 144,
+    "listPrice": 160,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:16.680Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/original.webp",
+      "width": 480,
+      "height": 323,
+      "mimeType": "image/webp",
+      "checksumSha256": "53174cdafe2b945925bc602c40049bb633029b7edd232f2920dca2a524cae910",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/detail.webp",
+        "checksumSha256": "2c595fb6f09e29bab9728ae804a20e9219193f662f48f2500530429b3c863b1d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/thumbnail.webp",
+        "checksumSha256": "be5533d0184ee09c03b7ea3ae8d5d7e2476b2d15a9c77b205c6fac0a55b8cd1d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "epomax-5000-injection-5000iu-0-5ml.png",
+        "checksumSha256": "8e59405bc6c8f7bddd5c65bc88b2ed21fa1b11b381a5241abc05619d882bfa6c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\epomax-5000-injection-5000iu-0-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/6622/epomax-5000-injection-5000iu-0-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:16.680Z",
+    "lastUpdatedAt": "2026-10-28T07:56:16.680Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:16.680Z"
+  }
+}

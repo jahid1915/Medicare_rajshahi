@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tetrasol-30ml-solution-solution-30ml_612e278b",
+  "slug": "tetrasol-30ml-solution-solution-30ml",
+  "identity": {
+    "brandName": "Tetrasol 30ml Solution",
+    "genericName": "Monosulfiram 25%",
+    "activeIngredients": [
+      "Monosulfiram 25%"
+    ],
+    "strength": "30ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:13.058Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "d822a87bd75a9b2cd827c1265c8f061256aa05b136c0f4e6c9764cf5613d950f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/detail.webp",
+        "checksumSha256": "250acbca2edaeb84839376bd8f886a9713b3749a81f7d72701cb6014e4e1f806"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/thumbnail.webp",
+        "checksumSha256": "39e14ea37c67942517afb4426708549713a1a32504b51f9eca449839aceda217"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tetrasol-30ml-solution-25.png",
+        "checksumSha256": "612e278b2d45b12769c07446d4b93d58517c41f223ded051d2db2802a609ca39",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\tetrasol-30ml-solution-25.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/21312/tetrasol-30ml-solution-25"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:13.058Z",
+    "lastUpdatedAt": "2026-10-28T08:01:13.058Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:13.058Z"
+  }
+}

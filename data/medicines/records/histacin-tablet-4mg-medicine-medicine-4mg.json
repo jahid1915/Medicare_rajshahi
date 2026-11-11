@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_histacin-tablet-4mg-medicine-medicine-4mg_634551df",
+  "slug": "histacin-tablet-4mg-medicine-medicine-4mg",
+  "identity": {
+    "brandName": "histacin tablet 4mg Medicine",
+    "genericName": "Chiorpheniramine Maleate",
+    "activeIngredients": [
+      "Chiorpheniramine Maleate"
+    ],
+    "strength": "4mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "Tablet-(4mg)",
+    "manufacturer": "Jayson Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(4mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:34.088Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "e02873e5fb3eff22229bf2a92dd283d0917dc79c7a6d64325f36cddfa79f5ded",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/detail.webp",
+        "checksumSha256": "45bc57770243dab012ff00182f4dc5c7d138fd97dbb199fe89588d7e866af835"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/thumbnail.webp",
+        "checksumSha256": "89de8fa3cb6182196b4af6d7c4f4285a8572f922fe583f0f9b258e6955e79945"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "histacin-tablet-4mg.png",
+        "checksumSha256": "634551df8bcc16bc0bb89d15a7de635a9a257c4db8af0e3cfda3022535ce9b25",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\histacin-tablet-4mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9131/histacin-tablet-4mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:34.088Z",
+    "lastUpdatedAt": "2026-10-28T08:03:34.088Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:34.088Z"
+  }
+}

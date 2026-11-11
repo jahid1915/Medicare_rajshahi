@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_doxoven-200-tablet-200mg_974c4b3d",
+  "slug": "doxoven-200-tablet-200mg",
+  "identity": {
+    "brandName": "Doxoven 200",
+    "genericName": "Doxophyliine",
+    "activeIngredients": [
+      "Doxophyliine"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 72.3,
+    "listPrice": 80.33,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:50.947Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "00b423b42f8974591aa45d750a23943955c6da1834600b3b7d0e3eb54afcc183",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/detail.webp",
+        "checksumSha256": "9d9c0cf8fb1153e1edb8fdb0ec33d353953d456e0d5478bbbb15c115f5b738ee"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/thumbnail.webp",
+        "checksumSha256": "49a1752614d14fe3196f83e4c81d973986f22f0700f6b4bf172324eaebb9d6b7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "doxoven-200-tablet-200mg.png",
+        "checksumSha256": "974c4b3d775c24e0788167d9dc62c087d2d3f61d548e9f83856cd4d497863ee6",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\doxoven-200-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5983/doxoven-200-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:50.948Z",
+    "lastUpdatedAt": "2026-10-28T08:03:50.948Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:50.948Z"
+  }
+}

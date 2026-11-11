@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_don-a-10-tablet-10mg_429e1844",
+  "slug": "don-a-10-tablet-10mg",
+  "identity": {
+    "brandName": "Don-A 10",
+    "genericName": "Domperidone",
+    "activeIngredients": [
+      "Domperidone"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "The ACME Laboratories Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 86.94,
+    "listPrice": 96.6,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:39.683Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "687f2285475d4968e8089508c4233ec669ee3dc12935afd2de3a0b0e6701a7fe",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/detail.webp",
+        "checksumSha256": "0f808b61255076bd4113cd8b53ed41b1bafd0dff25202df9552e27e94e57c744"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/thumbnail.webp",
+        "checksumSha256": "941276e6f0691dc7a4c3b9eef57abb7fd005c67e832ff7997576b26d7b3bf056"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "don-a-10-tablet-10mg.png",
+        "checksumSha256": "429e18447603be47ccd7e4bba1e08889ac0c55a4dd1594f03a5b1e64d26ee7c0",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\don-a-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5882/don-a-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:39.683Z",
+    "lastUpdatedAt": "2026-10-28T08:02:39.683Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:39.683Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_g-thiopentone-iv-injection-injection-500mg_7d65faae",
+  "slug": "g-thiopentone-iv-injection-injection-500mg",
+  "identity": {
+    "brandName": "G Thiopentone IV Injection",
+    "genericName": "Thiopental Sodium",
+    "activeIngredients": [
+      "Thiopental Sodium"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Injection",
+    "variant": null,
+    "packageSize": "Y 1x 500mg vial \"",
+    "manufacturer": "_B Gonoshasthaya Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Injection"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 554.75,
+    "listPrice": 616.39,
+    "discountPercent": 10,
+    "priceUnit": "Y 1x 500mg vial \"",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:38.358Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "408d4f3da15f125fbbd6c3978a7566af35c42bb8c88a1e2c6802f7576dc5d308",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/detail.webp",
+        "checksumSha256": "9e7648710be0f9d256aa1c4782c7eae8da7b4d8d07c0630826ec73a34f37d874"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/thumbnail.webp",
+        "checksumSha256": "64d99ad8fca5b7fb38d28f4c7c49352306b5f46e75d0f5567ffedc87dc0645c1"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "g-thiopentone-iv-injection-500mg.png",
+        "checksumSha256": "7d65faae3866a793f1c8b5c5453e3fef27962844cb239b4dd34887ee2ee64ff7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\g-thiopentone-iv-injection-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/8464/g-thiopentone-iv-injection-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:38.358Z",
+    "lastUpdatedAt": "2026-10-28T08:05:38.358Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:38.358Z"
+  }
+}

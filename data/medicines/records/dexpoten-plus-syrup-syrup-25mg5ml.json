@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_dexpoten-plus-syrup-syrup-25mg5ml_d8ee07e9",
+  "slug": "dexpoten-plus-syrup-syrup-25mg5ml",
+  "identity": {
+    "brandName": "Dexpoten Plus Syrup",
+    "genericName": "Dextromethorphan HBr + Phenylephrine HCI + Triprolidine HCI",
+    "activeIngredients": [
+      "Dextromethorphan HBr",
+      "Phenylephrine HCI",
+      "Triprolidine HCI"
+    ],
+    "strength": "2/5mg/5ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-{(20mg+10mg+2.5mg)/5mi)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-{(20mg+10mg+2.5mg)/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:48.905Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "f02299805fe938871d64abce42fc058a6296bd6f0bdcd2ec77529c1e59936863",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/detail.webp",
+        "checksumSha256": "03045f082f5c7c9acf91aeec9a6159ae4329052a3b0672285b3e35160a124d77"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/thumbnail.webp",
+        "checksumSha256": "5d29fa4367ef81d60d3c6edf70a406ecde9015672fdbec5b961876c993ba14fb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "dexpoten-plus-syrup-20mg-10mg-2-5mg-5ml.png",
+        "checksumSha256": "d8ee07e97d5ea7a5949df690de1eff21db13be07c96156b13ebf36d923119155",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\dexpoten-plus-syrup-20mg-10mg-2-5mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5380/dexpoten-plus-syrup-20mg-10mg-2-5mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:48.905Z",
+    "lastUpdatedAt": "2026-10-28T08:03:48.905Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:48.905Z"
+  }
+}

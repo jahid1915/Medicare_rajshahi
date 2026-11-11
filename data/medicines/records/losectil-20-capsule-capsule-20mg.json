@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_losectil-20-capsule-capsule-20mg_ac50a129",
+  "slug": "losectil-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Losectil 20 Capsule",
+    "genericName": "Omeprazole",
+    "activeIngredients": [
+      "Omeprazole"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:55.643Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "d112b412ed26ab0fa69e38ca09975ac7f465f6a15a484e3bdbd512c454687b86",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/detail.webp",
+        "checksumSha256": "b94f2505bc5d7d73a0d214b7e4ff2a42719e4c433d447bea8e21cbffae3740b3"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/thumbnail.webp",
+        "checksumSha256": "933a5d01446e302162b68fdf7ea4db42fc108a74d7d7719bf5dd0b776c1b846a"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "losectil-20-capsule-20mg.png",
+        "checksumSha256": "ac50a129d82eda106c24d18f39d97eb9425a742ec5e3cc9b7e48a3867f3ec799",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\losectil-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10891/losectil-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:55.643Z",
+    "lastUpdatedAt": "2026-10-28T08:02:55.643Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:55.643Z"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_brimopres-eyeear-drops_173754be",
+  "slug": "brimopres-eyeear-drops",
+  "identity": {
+    "brandName": "Brimopres",
+    "genericName": "Brimonidine Tartrate 0.2% + Timolol Maleate 0.5% Eye prep",
+    "activeIngredients": [
+      "Brimonidine Tartrate 0.2%",
+      "Timolol Maleate 0.5% Eye prep"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "Eye Drops-(0.2%+0.5%)",
+    "manufacturer": "Lo Popular Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "Eye Drops-(0.2%+0.5%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T05:59:55.756Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/original.webp",
+      "width": 492,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "d6fcf9f36f47dd3892626aae584a404b9284af3a6cf175a0c1bd679219661dab",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/detail.webp",
+        "checksumSha256": "8aa02c7ae4b0e142f6156c7671defcd9535cbb5d0ae10fa5552b41309ab3a684"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/thumbnail.webp",
+        "checksumSha256": "1bf3777c122e6a7d5d47bbc127a2dc056e7b79308cdbbca4c22f8f4e292d7997"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/brimopres-eyeear-drops/d6fcf9f36f47/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [
+      "lowering of BP.",
+      "caution",
+      "tients wearing soft contact lenses should wait for at least 15 min after instilling brimonidine tartrate before inserting",
+      "t contact lenses. Renal or hepatic impairment. CV disease. Use with caution in patients with depression, cerebral",
+      "coronary insufficiency, Raynaud's phenomenon, orthostatic hypotension or thromboangitis obliterans. Pregnancy,",
+      "tation. Lactation: use caution",
+      "te Effect",
+      "159, Alleraic coniunctivitic Coniunctival folliculosic Coniunctival hyperemia Eve pruritus Ocular burning Stinging 1-"
+    ],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [
+      "include irritation, redness and burning sensation at",
+      "application site. If these side effects persist for a longer duration, inform your doctor. In case by accident, this",
+      "dicine goes into your ears, nose or mouth, immediately rinse it with water. Inform your doctor if you are pregnant",
+      "breastfeeding or are allergic to this medicine or taking any other medication. It is advised not to drive or operate",
+      "avy machinery after use of this medicine as it may cause blurring of vision and may affect your ability to drive.",
+      "es of Brimopres",
+      "ular hypertension",
+      "ucoma",
+      "te effects of Brimopres",
+      "mmon"
+    ],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "brimopres-eye-drops-0-2-0-5.png",
+        "checksumSha256": "173754becfd0b954349e62ef1e7cdc32a42bb2bb5b4c3e0bf0c4cef1150b5b9c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\brimopres-eye-drops-0-2-0-5.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/61507/brimopres-eye-drops-0-2-0-5"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T05:59:55.756Z",
+    "lastUpdatedAt": "2026-10-28T05:59:55.756Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T05:59:55.756Z"
+  }
+}

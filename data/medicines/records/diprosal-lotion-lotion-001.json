@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_diprosal-lotion-lotion-001_9635df7f",
+  "slug": "diprosal-lotion-lotion-001",
+  "identity": {
+    "brandName": "Diprosal Lotion",
+    "genericName": "Betamethasone valerate 0.01% Topical",
+    "activeIngredients": [
+      "Betamethasone valerate 0.01% Topical"
+    ],
+    "strength": "0.01%",
+    "dosageForm": "Lotion",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Ped Avistopharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Lotion"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 0.01,
+    "listPrice": 0.01,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:27.372Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "8c94c719cfd780181f2e60627084922e40c1f62b2319a2243db5faf17bf4340c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/detail.webp",
+        "checksumSha256": "8b50bb60e9a73ba61901aa871e3e8065339549860770792f967fb99c221a15e4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/thumbnail.webp",
+        "checksumSha256": "4fbc3ca3761dd5f3179d47b89f5c3d6deb3033bdefbc6627eae7df2fcef71db6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "diprosal-lotion-0-01.png",
+        "checksumSha256": "9635df7fc1915a01aca9be44ac511c8dff1409da677d774c106e6e8f08107b1f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\diprosal-lotion-0-01.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/22121/diprosal-lotion-0-01"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:27.372Z",
+    "lastUpdatedAt": "2026-10-28T08:03:27.372Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:27.372Z"
+  }
+}

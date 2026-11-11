@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_metfo-500-tablet-500mg_5119e69d",
+  "slug": "metfo-500-tablet-500mg",
+  "identity": {
+    "brandName": "Metfo 500",
+    "genericName": "Metformin Hydrochloride",
+    "activeIngredients": [
+      "Metformin Hydrochloride"
+    ],
+    "strength": "500mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500mg)",
+    "manufacturer": "5 pacific Pharmaceuticals Lia. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:29.561Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "1100873fd44f732054549f3cb4bcb6de5855f94ea80d32acdd1a3e42b084e030",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/detail.webp",
+        "checksumSha256": "c9c48225623f0797d985fc48398439588b838b713594c8228c13222d4518d632"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/thumbnail.webp",
+        "checksumSha256": "8fe3451ea3b3ecd23e8f5890c37d5c409c9637183782dcef7e52b5f7865c5aac"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "metfo-500-tablet-500mg.png",
+        "checksumSha256": "5119e69d9a848ac8c4a958ca364cf92830cb9f894373014669920e7db87ca678",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\metfo-500-tablet-500mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/11607/metfo-500-tablet-500mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:29.561Z",
+    "lastUpdatedAt": "2026-10-28T08:00:29.561Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:29.561Z"
+  }
+}

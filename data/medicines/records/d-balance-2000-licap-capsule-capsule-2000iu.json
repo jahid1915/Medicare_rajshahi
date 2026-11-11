@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-balance-2000-licap-capsule-capsule-2000iu_1c6f1b4b",
+  "slug": "d-balance-2000-licap-capsule-capsule-2000iu",
+  "identity": {
+    "brandName": "D-Balance 2000 Licap Capsule",
+    "genericName": "Cholecalciferol (Vit. D3)",
+    "activeIngredients": [
+      "Cholecalciferol (Vit. D3)"
+    ],
+    "strength": "2000iu",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20001U)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20001U)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:25.343Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "4e035375090e91f951111c5bf2b1d9c0a3dbb60ac36a6ea3bd63e492b25cc64f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/detail.webp",
+        "checksumSha256": "976213469f289aec95ddec511b6109bf0878a258446922aed8cf84bcf6afbfa1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/thumbnail.webp",
+        "checksumSha256": "ed08ba701598c13367f1f60cbf31fbb3e35fb9f61790f88d68b1fef2e89d76cb"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-balance-2000-licap-capsule-2000iu.png",
+        "checksumSha256": "1c6f1b4bc611ecca9f5c9c446ebb11ebfd57aa61cd57cd60c3f4cee51883f596",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-balance-2000-licap-capsule-2000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/4898/d-balance-2000-licap-capsule-2000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:25.343Z",
+    "lastUpdatedAt": "2026-10-28T08:04:25.343Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:25.343Z"
+  }
+}

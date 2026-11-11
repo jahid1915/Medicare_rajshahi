@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tofen-syrup-syrup-1mg5ml_1e45d521",
+  "slug": "tofen-syrup-syrup-1mg5ml",
+  "identity": {
+    "brandName": "Tofen Syrup",
+    "genericName": "Ketotifen",
+    "activeIngredients": [
+      "Ketotifen"
+    ],
+    "strength": "1mg/5ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Syrup-(Img/5mi)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Syrup-(Img/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:12.879Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "4d66b67c9d28bd11c3c787dce4378a3094a4f5be59b6a23f8c77ab0af931d03b",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/detail.webp",
+        "checksumSha256": "ad266e48392ad44862a2170372819837ed274aa5d4eeaa8152d043352e1be1b1"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/thumbnail.webp",
+        "checksumSha256": "c3fd2aacf007afdc571dfea0678ba785b950ced68da20cb6ec851ee7106dcf71"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tofen-syrup-1mg-5ml.png",
+        "checksumSha256": "1e45d521c161b8f55ff75a50f1906b00aa34373e96d8a5959292e51049e0be0f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\tofen-syrup-1mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18842/tofen-syrup-1mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:12.879Z",
+    "lastUpdatedAt": "2026-10-28T08:04:12.879Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:12.879Z"
+  }
+}

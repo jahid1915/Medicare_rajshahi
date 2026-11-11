@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_entacyd-plus-200ml-suspension-suspension-200ml_411d497d",
+  "slug": "entacyd-plus-200ml-suspension-suspension-200ml",
+  "identity": {
+    "brandName": "Entacyd Plus 200ml Suspension",
+    "genericName": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicon",
+    "activeIngredients": [
+      "Aluminium Hydroxide",
+      "Magnesium Hydroxide",
+      "Simethicon"
+    ],
+    "strength": "200ml",
+    "dosageForm": "Suspension",
+    "variant": null,
+    "packageSize": "‘Suspension-(200mI)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Suspension"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "‘Suspension-(200mI)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:42.405Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "a7d0eadb09de388ab58574a84f99f401dcce1deab5763570cd8eca87da8cb385",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/detail.webp",
+        "checksumSha256": "f3417ff9f6387c218033c6f4b13a6bc362a3f2f18d0c1354c9269ff84f4011df"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/thumbnail.webp",
+        "checksumSha256": "945beb2d9e976f993f3f7567cf546d22eca98b62d445a87c5ea85b2113dc44e5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/entacyd-plus-200ml-suspension-suspension-200ml/a7d0eadb09de/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "entacyd-plus-200ml-suspension-200ml.png",
+        "checksumSha256": "411d497d3229861258cd60be73220d2bc3655ceb5c8b9b1a332402057c9ae24b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\entacyd-plus-200ml-suspension-200ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23628/entacyd-plus-200ml-suspension-200ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:42.405Z",
+    "lastUpdatedAt": "2026-10-28T08:02:42.405Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:42.405Z"
+  }
+}

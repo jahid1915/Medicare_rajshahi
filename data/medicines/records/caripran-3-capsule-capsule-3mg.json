@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_caripran-3-capsule-capsule-3mg_b8c35a5e",
+  "slug": "caripran-3-capsule-capsule-3mg",
+  "identity": {
+    "brandName": "Caripran 3 Capsule",
+    "genericName": "Cariprazine",
+    "activeIngredients": [
+      "Cariprazine"
+    ],
+    "strength": "3mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "capsule-(3mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5118.8,
+    "listPrice": 5687.56,
+    "discountPercent": 10,
+    "priceUnit": "capsule-(3mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:25.435Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/original.webp",
+      "width": 480,
+      "height": 348,
+      "mimeType": "image/webp",
+      "checksumSha256": "036e84c7aa0a22b9a5d050e6ea004f6a6c510dbf26e0eab9b19449c7f82df4b0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/detail.webp",
+        "checksumSha256": "62bb049be9a106c63c89feef9a4211181b939ce6f5dde3904d999bda555f0ce7"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/thumbnail.webp",
+        "checksumSha256": "7add2ead927a02987f180730b918e09ab11a5ae6fa0766cbcb3a7d23540329b6"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "caripran-3-capsule-3mg.png",
+        "checksumSha256": "b8c35a5ea8062448433fcf2676164114f2d00396dbc289bea345937d2d94857f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\caripran-3-capsule-3mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/78087/caripran-3-capsule-3mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:25.435Z",
+    "lastUpdatedAt": "2026-10-28T08:01:25.435Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:25.435Z"
+  }
+}

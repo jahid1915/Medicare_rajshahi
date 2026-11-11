@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_androcap-capsule-capsule-40mg_c7f28fa4",
+  "slug": "androcap-capsule-capsule-40mg",
+  "identity": {
+    "brandName": "Androcap Capsule",
+    "genericName": "Testosterone Undecanoate",
+    "activeIngredients": [
+      "Testosterone Undecanoate"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(40mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:02.438Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "4e36485db9d4bf5f4d9f2d843d41feb3f08b4d17359812b28fffa46cadbb6469",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/detail.webp",
+        "checksumSha256": "a82a362fd7e4cf2bf38fd693f20b209127218a90070e852d12a946a1fd014893"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/thumbnail.webp",
+        "checksumSha256": "9ecc9511a1a2035ce0cb8d933637b1fa9274f8fa2d176fc0cec112afbf1f5484"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/androcap-capsule-capsule-40mg/4e36485db9d4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "androcap-capsule-40mg.png",
+        "checksumSha256": "c7f28fa46ab8fe5f9018e06d9146ef1d18dbf33c2862dec588bda4c5750d313d",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\androcap-capsule-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/1131/androcap-capsule-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:02.438Z",
+    "lastUpdatedAt": "2026-10-28T08:00:02.438Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:02.438Z"
+  }
+}

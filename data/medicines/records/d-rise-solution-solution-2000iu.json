@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_d-rise-solution-solution-2000iu_8beed409",
+  "slug": "d-rise-solution-solution-2000iu",
+  "identity": {
+    "brandName": "D-Rise Solution",
+    "genericName": "Cholecalciferol",
+    "activeIngredients": [
+      "Cholecalciferol"
+    ],
+    "strength": "2000iu",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:39.433Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "a61fb810f9788c74b531fe28f77ab7bf0b9976a97adf340c0b31df0188dbc2c4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/detail.webp",
+        "checksumSha256": "3090f3f751346bfb61831206ce50d138c631b85fec8074482459a06483412187"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/thumbnail.webp",
+        "checksumSha256": "db3cc4d60419071a88fa4b8400bf30e0c6a83ea09e831cb322548b2d4ad37489"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "d-rise-oral-solution-2000iu.png",
+        "checksumSha256": "8beed409f2a29f841a4ed9f32036f49010e7993ef4c5b7ef8baaa09121a2f599",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\d-rise-oral-solution-2000iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/46920/d-rise-oral-solution-2000iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:39.433Z",
+    "lastUpdatedAt": "2026-10-28T08:04:39.433Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:39.433Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_mucolyt-100ml-syrup-syrup-100ml_c5ecc313",
+  "slug": "mucolyt-100ml-syrup-syrup-100ml",
+  "identity": {
+    "brandName": "Mucolyt 100ml Syrup",
+    "genericName": "Bromhexine Hydrochloride",
+    "activeIngredients": [
+      "Bromhexine Hydrochloride"
+    ],
+    "strength": "100ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "Expectorants & Mucolytics > Mucolyt 100ml Syrup",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 49.5,
+    "listPrice": 55,
+    "discountPercent": 10,
+    "priceUnit": "Expectorants & Mucolytics > Mucolyt 100ml Syrup",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:02.782Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "bee2729b953eb974ef604d08e8ed9a25c9ea1888de1a5e5798afdb45c29fb907",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/detail.webp",
+        "checksumSha256": "9c50311524efa44d955d949dabd2403f4462dabb51e555aa62717781930a5475"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/thumbnail.webp",
+        "checksumSha256": "4537addb1007f2e14cee7b60d82a7145400457ff02a1e940c11032f6b073afc0"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "mucolyt-100ml-syrup-4mg-5ml.png",
+        "checksumSha256": "c5ecc313ad24b5860671104f251fb260645e3da0f0397bc2a7f3ba393530b11e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\mucolyt-100ml-syrup-4mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/12238/mucolyt-100ml-syrup-4mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:02.782Z",
+    "lastUpdatedAt": "2026-10-28T08:04:02.782Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:02.782Z"
+  }
+}

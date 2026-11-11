@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_bical-50-tablet-50mg_6f55d20e",
+  "slug": "bical-50-tablet-50mg",
+  "identity": {
+    "brandName": "Bical 50",
+    "genericName": "Bicalutamide",
+    "activeIngredients": [
+      "Bicalutamide"
+    ],
+    "strength": "50mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(50mg)",
+    "manufacturer": "wr Beacon Pharmaceuticals PLC >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 770.79,
+    "listPrice": 856.43,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(50mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:18.030Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/original.webp",
+      "width": 480,
+      "height": 339,
+      "mimeType": "image/webp",
+      "checksumSha256": "71a4d71d207e6400fe73f2a64ec117906a366b534bcf9258b648ed4b3d2908e0",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/detail.webp",
+        "checksumSha256": "249a4e4c8028fa0b1a7b0f4afedcd540648899321e26b6af95591a290d84c9ea"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/thumbnail.webp",
+        "checksumSha256": "ab888549ae48bc1eeb0a97b6b03a852e2ea44fe795430519825bccb728c401d5"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/bical-50-tablet-50mg/71a4d71d207e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "bical-50-tablet-50mg.png",
+        "checksumSha256": "6f55d20ef7c0edf864cef31a14332619adf862c3d10e3d5922f5583fa299f978",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\bical-50-tablet-50mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/2566/bical-50-tablet-50mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:18.030Z",
+    "lastUpdatedAt": "2026-10-28T07:58:18.030Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:18.030Z"
+  }
+}

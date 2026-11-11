@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_monimix-other-other_c05e7e08",
+  "slug": "monimix-other-other",
+  "identity": {
+    "brandName": "Monimix Other",
+    "genericName": "Iron + Folic acid + Vitamin B Complex + Vitamin C + Zinc",
+    "activeIngredients": [
+      "Iron",
+      "Folic acid",
+      "Vitamin B Complex",
+      "Vitamin C",
+      "Zinc"
+    ],
+    "strength": null,
+    "dosageForm": "Other",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "WM smcenterprise Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Anemia Other Blood Disorders",
+    "categorySlug": "anemia-other-blood-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Anemia Other Blood Disorders",
+      "Other"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 75.6,
+    "listPrice": 84,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:56:35.336Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/original.webp",
+      "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "9b691cd836858ce9060601040bbadf60c78fa0f5664a5cccb66968fe156a3163",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/detail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/detail.webp",
+        "checksumSha256": "06565971f51565dcb1f0addbefdef3536d47ec53f0abfeadb68d7062a2a5d372"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/thumbnail.webp",
+        "checksumSha256": "85c67fe1eb0ee85d0753b1a1b313bb0a2a64c6a96257309485545321a567ed40"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "monimix-powder.png",
+        "checksumSha256": "c05e7e089ed6720a08ef244e77a83c1b80455de54abbc0f6d82e79ebfce40f35",
+        "path": "D:\\Medi\\arogga_medicine_categories\\03_anemia_other_blood_disorders\\monimix-powder.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/31712/monimix-powder"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:56:35.336Z",
+    "lastUpdatedAt": "2026-10-28T07:56:35.336Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:56:35.336Z"
+  }
+}

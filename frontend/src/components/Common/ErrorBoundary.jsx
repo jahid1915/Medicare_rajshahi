@@ -74,10 +74,29 @@ export default class ErrorBoundary extends React.Component {
               fontSize: '0.92rem',
               color: '#64748b',
               lineHeight: 1.6,
-              marginBottom: '28px'
+              marginBottom: '20px'
             }}>
               Niramoy encountered an unexpected error while rendering this page. You can safely refresh or return to the main healthcare portal.
             </p>
+            {this.state.error && (
+              <div style={{
+                textAlign: 'left',
+                background: '#fef2f2',
+                border: '1px solid #fecaca',
+                borderRadius: '8px',
+                padding: '12px',
+                marginBottom: '20px',
+                maxHeight: '160px',
+                overflow: 'auto',
+                fontSize: '0.78rem',
+                color: '#991b1b',
+                fontFamily: 'monospace',
+                whiteSpace: 'pre-wrap'
+              }}>
+                <strong>Error: </strong>{this.state.error.toString()}
+                {this.state.error.stack && `\n${this.state.error.stack}`}
+              </div>
+            )}
             <div style={{
               display: 'flex',
               gap: '12px',

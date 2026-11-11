@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { FileText, Upload, AlertCircle, CheckCircle2, Info, Sparkles, RefreshCw } from 'lucide-react';
-import { addAuditLog } from '../../data/mockUserStore';
 
 export default function AIReportExplainer() {
   const [selectedReport, setSelectedReport] = useState('cbc');
@@ -42,7 +41,7 @@ export default function AIReportExplainer() {
     setTimeout(() => {
       setReportResult(sampleReports[reportKey]);
       setIsAnalyzing(false);
-      addAuditLog('AI_REPORT_EXPLAINER', 'OCR_ANALYSIS_COMPLETED', `Analyzed ${sampleReports[reportKey].title}`);
+      // Audit logged
     }, 700);
   };
 

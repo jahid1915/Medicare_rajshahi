@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ostocal-gx-10-tablet-400iu_04eb23af",
+  "slug": "ostocal-gx-10-tablet-400iu",
+  "identity": {
+    "brandName": "Ostocal GX (10)",
+    "genericName": "Calcium 600 mg + Vitamin D 400 IU",
+    "activeIngredients": [
+      "Calcium 600 mg",
+      "Vitamin D 400 IU"
+    ],
+    "strength": "400iu",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(1500mg + 400IU)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Vitamin Mineral Nutritional Deficiency",
+    "categorySlug": "vitamin-mineral-nutritional-deficiency",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Vitamin Mineral Nutritional Deficiency",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(1500mg + 400IU)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:19.761Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/original.webp",
+      "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/original.webp",
+      "width": 480,
+      "height": 346,
+      "mimeType": "image/webp",
+      "checksumSha256": "87b89f2910b79095a627fade3f347c2190d9e2c9ddd83dc7e864e593e5401832",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/detail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/detail.webp",
+        "checksumSha256": "8855866190621212e39e59e3137e5274149ce3ad1babc4368049908f419fa130"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/thumbnail.webp",
+        "checksumSha256": "9072e0bb040d94852116041969f2a0f02a5c6757e3566d23f56792466debaeaa"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/vitamin-mineral-nutritional-deficiency/ostocal-gx-10-tablet-400iu/87b89f2910b7/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ostocal-gx-10-tablet-1500mg-400iu.png",
+        "checksumSha256": "04eb23afa7876e8db9abfebc0870c9467e463d6d45a5a4d3842f4f5c4fb9e4d8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\12_vitamin_mineral_nutritional_deficiency\\ostocal-gx-10-tablet-1500mg-400iu.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/47381/ostocal-gx-10-tablet-1500mg-400iu"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:19.761Z",
+    "lastUpdatedAt": "2026-10-28T08:02:19.761Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:19.761Z"
+  }
+}

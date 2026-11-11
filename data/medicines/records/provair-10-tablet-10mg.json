@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_provair-10-tablet-10mg_e476414d",
+  "slug": "provair-10-tablet-10mg",
+  "identity": {
+    "brandName": "Provair 10",
+    "genericName": "Montelukast",
+    "activeIngredients": [
+      "Montelukast"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:06.564Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/original.webp",
+      "width": 480,
+      "height": 319,
+      "mimeType": "image/webp",
+      "checksumSha256": "1a455145f04b8793d20938295d4dce7b2f9d4a204253e840c8062084bab01c76",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/detail.webp",
+        "checksumSha256": "67047e7730e6a815d427251f0815767ce4ab38d723245358b51824a9f8f93e5c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/thumbnail.webp",
+        "checksumSha256": "af02a5c04d7b44aea6618fb63ca27a89a94bcff83946fba0bc627e9e5351795f"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "provair-10-tablet-10mg.png",
+        "checksumSha256": "e476414dc7c7d695c2a3edb5ef732174a8d43d9e4f66c711ed9412254e0d20ef",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\provair-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/15632/provair-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:06.564Z",
+    "lastUpdatedAt": "2026-10-28T08:04:06.564Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:06.564Z"
+  }
+}

@@ -2,7 +2,6 @@ const express = require("express");
 const router = express.Router();
 const Doctor = require("../models/Doctor");
 const { protect, optionalAuth } = require("../middleware/auth");
-const { supabaseAdmin, isSupabaseConfigured } = require("../config/supabase");
 const { successResponse, paginatedResponse, errorResponse } = require("../utils/responseHelper");
 
 const metaCache = {
@@ -11,7 +10,7 @@ const metaCache = {
   workplaces: { data: null, expires: 0 },
   chambers: { data: null, expires: 0 }
 };
-const CACHE_TTL = 3600000; // 1 hour
+const CACHE_TTL = 300000; // 5 minutes
 
 // ─── Meta Endpoints (must come BEFORE /:slug) ────────────────────────────
 
@@ -26,7 +25,7 @@ router.get("/meta/stats", async (req, res, next) => {
     }
     const [total, verified, specialties, chambers] = await Promise.all([
       Doctor.countDocuments({ is_active: true }),
-      Doctor.countDocuments({ is_active: true, verified: true }),
+      Doctor.countDocuments({ is_active: true, $or: [{ verified: true }, { is_verified: true }] }),
       Doctor.distinct("specialty", { is_active: true, specialty: { $nin: [null, "", "Skip to content"] } }),
       Doctor.aggregate([
         { $match: { is_active: true } },
@@ -48,6 +47,60 @@ router.get("/meta/stats", async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// ─── Canonical Specialty Normalizer ──────────────────────────────────────────
+function canonicalSpecialty(raw) {
+  if (!raw) return null;
+  const s = raw.trim();
+  const lower = s.toLowerCase();
+  if (lower === "skip to content" || lower.includes("skip to content")) return null;
+  if (["medicine", "medicine specialist", "internal medicine", "general practice", "general medicine"].includes(lower)) {
+    return "Medicine Specialist";
+  }
+  if (["ent", "ent (ear, nose, throat)", "otorhinolaryngology", "ear nose throat"].includes(lower)) {
+    return "ENT (Ear, Nose, Throat)";
+  }
+  if (["ophthalmology", "ophthalmology (eye)", "eye"].includes(lower)) {
+    return "Ophthalmology (Eye)";
+  }
+  if (["dentistry", "dental", "dental surgery"].includes(lower)) {
+    return "Dentistry";
+  }
+  if (["cardiothoracic", "cardiothoracic surgery", "cardiac surgery"].includes(lower)) {
+    return "Cardiothoracic Surgery";
+  }
+  if (["neurology", "neuro medicine", "neuromedicine"].includes(lower)) {
+    return "Neurology";
+  }
+  if (["gynecology", "gynecology & obstetrics", "obstetrics & gynecology", "gyne & obs"].includes(lower)) {
+    return "Gynecology & Obstetrics";
+  }
+  if (["general surgery", "surgery", "laparoscopic surgery", "colorectal surgery"].includes(lower)) {
+    return "General Surgery";
+  }
+  if (["anesthesiology", "anaesthesiology"].includes(lower)) {
+    return "Anaesthesiology";
+  }
+  if (["dermatology", "dermatology & venereology", "skin & vd"].includes(lower)) {
+    return "Dermatology & Venereology";
+  }
+  if (["endocrinology", "endocrinology & diabetes", "diabetes"].includes(lower)) {
+    return "Endocrinology & Diabetes";
+  }
+  if (["gastroenterology", "hepatology", "gastroenterology & hepatology"].includes(lower)) {
+    return "Gastroenterology & Hepatology";
+  }
+  if (["physical medicine", "physical medicine & rehabilitation"].includes(lower)) {
+    return "Physical Medicine & Rehabilitation";
+  }
+  if (["psychiatry", "psychiatry & mental health"].includes(lower)) {
+    return "Psychiatry & Mental Health";
+  }
+  if (["pulmonology", "pulmonology & respiratory medicine", "respiratory medicine", "chest"].includes(lower)) {
+    return "Pulmonology & Respiratory Medicine";
+  }
+  return s;
+}
+
 /**
  * GET /api/doctors/meta/specialties and /api/doctors/specialties
  * Returns sorted list of 31 canonical specialties with counts
@@ -57,12 +110,20 @@ router.get(["/meta/specialties", "/specialties"], async (req, res, next) => {
     if (metaCache.specialties.data && metaCache.specialties.expires > Date.now()) {
       return successResponse(res, metaCache.specialties.data, "Specialties fetched from cache");
     }
-    const result = await Doctor.aggregate([
+    const rawResult = await Doctor.aggregate([
       { $match: { is_active: true, specialty: { $nin: [null, "", "Skip to content"] } } },
-      { $group: { _id: "$specialty", count: { $sum: 1 } } },
-      { $sort: { count: -1 } },
-      { $project: { _id: 0, specialty: "$_id", count: 1 } }
+      { $group: { _id: { $trim: { input: "$specialty" } }, count: { $sum: 1 } } }
     ]);
+    const specMap = new Map();
+    for (const item of rawResult) {
+      const canonical = canonicalSpecialty(item._id);
+      if (!canonical) continue;
+      specMap.set(canonical, (specMap.get(canonical) || 0) + item.count);
+    }
+    const result = Array.from(specMap.entries())
+      .map(([specialty, count]) => ({ specialty, count }))
+      .sort((a, b) => b.count - a.count);
+
     metaCache.specialties.data = result;
     metaCache.specialties.expires = Date.now() + CACHE_TTL;
     return successResponse(res, result, "Specialties fetched");
@@ -115,6 +176,100 @@ router.get("/meta/chambers", async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+/**
+ * GET /api/doctors/meta
+ * Consolidated meta endpoint returning stats, specialties, workplaces, and chambers in a single request.
+ */
+router.get("/meta", async (req, res, next) => {
+  try {
+    res.set("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+    const now = Date.now();
+    if (
+      metaCache.stats.data && metaCache.stats.expires > now &&
+      metaCache.specialties.data && metaCache.specialties.expires > now &&
+      metaCache.workplaces.data && metaCache.workplaces.expires > now &&
+      metaCache.chambers.data && metaCache.chambers.expires > now
+    ) {
+      return successResponse(res, {
+        stats: metaCache.stats.data,
+        specialties: metaCache.specialties.data,
+        workplaces: metaCache.workplaces.data,
+        chambers: metaCache.chambers.data
+      }, "Doctor metadata fetched from cache");
+    }
+
+    const [stats, specialties, workplaces, chambers] = await Promise.all([
+      (async () => {
+        if (metaCache.stats.data && metaCache.stats.expires > now) return metaCache.stats.data;
+        const [total, verified, specs, chs] = await Promise.all([
+          Doctor.countDocuments({ is_active: true }),
+          Doctor.countDocuments({ is_active: true, verified: true }),
+          Doctor.distinct("specialty", { is_active: true, specialty: { $nin: [null, "", "Skip to content"] } }),
+          Doctor.aggregate([
+            { $match: { is_active: true } },
+            { $unwind: "$chambers" },
+            { $group: { _id: "$chambers.name" } },
+            { $count: "total" }
+          ])
+        ]);
+        const data = { total, verified, specialties: specs.length, chambers: chs[0]?.total || 0, city: "Rajshahi" };
+        metaCache.stats.data = data;
+        metaCache.stats.expires = now + CACHE_TTL;
+        return data;
+      })(),
+      (async () => {
+        if (metaCache.specialties.data && metaCache.specialties.expires > now) return metaCache.specialties.data;
+        const rawResult = await Doctor.aggregate([
+          { $match: { is_active: true, specialty: { $nin: [null, "", "Skip to content"] } } },
+          { $group: { _id: { $trim: { input: "$specialty" } }, count: { $sum: 1 } } }
+        ]);
+        const specMap = new Map();
+        for (const item of rawResult) {
+          const canonical = canonicalSpecialty(item._id);
+          if (!canonical) continue;
+          specMap.set(canonical, (specMap.get(canonical) || 0) + item.count);
+        }
+        const result = Array.from(specMap.entries())
+          .map(([specialty, count]) => ({ specialty, count }))
+          .sort((a, b) => b.count - a.count);
+        metaCache.specialties.data = result;
+        metaCache.specialties.expires = now + CACHE_TTL;
+        return result;
+      })(),
+      (async () => {
+        if (metaCache.workplaces.data && metaCache.workplaces.expires > now) return metaCache.workplaces.data;
+        const result = await Doctor.aggregate([
+          { $match: { is_active: true, workplace: { $nin: [null, ""] } } },
+          { $group: { _id: "$workplace", count: { $sum: 1 } } },
+          { $sort: { count: -1 } },
+          { $limit: 50 },
+          { $project: { _id: 0, workplace: "$_id", count: 1 } }
+        ]);
+        metaCache.workplaces.data = result;
+        metaCache.workplaces.expires = now + CACHE_TTL;
+        return result;
+      })(),
+      (async () => {
+        if (metaCache.chambers.data && metaCache.chambers.expires > now) return metaCache.chambers.data;
+        const result = await Doctor.aggregate([
+          { $match: { is_active: true } },
+          { $unwind: "$chambers" },
+          { $match: { "chambers.name": { $nin: [null, "", "Chamber"] } } },
+          { $group: { _id: "$chambers.name", count: { $sum: 1 } } },
+          { $sort: { count: -1 } },
+          { $limit: 60 },
+          { $project: { _id: 0, chamber: "$_id", count: 1 } }
+        ]);
+        metaCache.chambers.data = result;
+        metaCache.chambers.expires = now + CACHE_TTL;
+        return result;
+      })()
+    ]);
+
+    return successResponse(res, { stats, specialties, workplaces, chambers }, "Doctor metadata fetched");
+  } catch (err) { next(err); }
+});
+
 // ─── Doctor Portal Authenticated Endpoints ─────────────────────────────────
 
 /**
@@ -151,26 +306,7 @@ async function resolveDoctorForUser(user) {
     }
   }
 
-  // 4. Fallback search in Supabase
-  if (isSupabaseConfigured()) {
-    try {
-      const { data: sbDocs } = await supabaseAdmin
-        .from("doctors")
-        .select("*")
-        .or(`email.ilike.${user.email || 'none'},name.ilike.${user.name}`)
-        .limit(1);
-      if (sbDocs && sbDocs.length > 0 && sbDocs[0].legacy_mongodb_id) {
-        doctor = await Doctor.findById(sbDocs[0].legacy_mongodb_id);
-        if (doctor) {
-          doctor.user_id = userId;
-          await doctor.save();
-          return doctor;
-        }
-      }
-    } catch (_) {}
-  }
-
-  // 5. If doctor role and no record exists, synthesize one
+  // 4. If doctor role and no record exists, synthesize one
   if (["doctor", "specialist_doctor"].includes(user.role)) {
     const slug = (user.name || "doctor").toLowerCase().replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-") + "-" + String(userId).slice(-4);
     doctor = await Doctor.create({
@@ -192,20 +328,6 @@ async function resolveDoctorForUser(user) {
         }
       ]
     });
-
-    if (isSupabaseConfigured()) {
-      try {
-        await supabaseAdmin.from("doctors").insert({
-          legacy_mongodb_id: doctor._id.toString(),
-          name: doctor.name,
-          slug: doctor.slug,
-          specialty: doctor.specialty,
-          qualifications: doctor.qualifications,
-          city: "Rajshahi",
-          verified: true
-        });
-      } catch (_) {}
-    }
   }
 
   return doctor;
@@ -227,7 +349,7 @@ router.get("/me", protect, async (req, res, next) => {
 
 /**
  * PUT /api/doctors/me
- * Doctor updates profile, syncing directly to Supabase
+ * Doctor updates profile in MongoDB
  */
 router.put("/me", protect, async (req, res, next) => {
   try {
@@ -255,35 +377,24 @@ router.put("/me", protect, async (req, res, next) => {
     if (chambers !== undefined && Array.isArray(chambers)) doctor.chambers = chambers;
     if (consultation_fee !== undefined) doctor.consultation_fee = Number(consultation_fee);
     if (available_for_telemedicine !== undefined) doctor.available_for_telemedicine = Boolean(available_for_telemedicine);
+    const pic = req.body.avatar !== undefined ? req.body.avatar : (req.body.imageUrl !== undefined ? req.body.imageUrl : req.body.profile_picture);
+    if (pic !== undefined) {
+      doctor.imageUrl = pic;
+    }
 
     await doctor.save();
 
-    // Persist updates to Supabase PostgreSQL (Part 29 requirement)
-    if (isSupabaseConfigured()) {
-      try {
-        const sbDocUpdate = {
-          name: doctor.name,
-          specialty: doctor.specialty,
-          qualifications: doctor.qualifications,
-          designation: doctor.designation,
-          workplace: doctor.workplace,
-          experience: doctor.experience,
-          biography: doctor.biography,
-          bmdc_registration: doctor.bmdcRegistration,
-          consultation_fee: doctor.consultation_fee,
-          available_for_telemedicine: doctor.available_for_telemedicine,
-          updated_at: new Date().toISOString()
-        };
-        await supabaseAdmin
-          .from("doctors")
-          .update(sbDocUpdate)
-          .or(`legacy_mongodb_id.eq.${doctor._id},id.eq.${doctor._id}`);
-      } catch (sbErr) {
-        console.warn("⚠️ [Supabase] Doctor profile sync warning:", sbErr.message);
-      }
+    try {
+      const User = require('../models/User');
+      await User.findByIdAndUpdate(req.user._id || req.user.id, {
+        ...(name !== undefined ? { name: doctor.name } : {}),
+        ...(pic !== undefined ? { profile_picture: pic, avatar: pic } : {})
+      });
+    } catch (uErr) {
+      console.warn("User sync in PUT /doctors/me:", uErr.message);
     }
 
-    return successResponse(res, doctor, "Doctor profile updated and synced successfully");
+    return successResponse(res, doctor, "Doctor profile updated and saved successfully");
   } catch (err) { next(err); }
 });
 
@@ -434,18 +545,6 @@ router.post("/me/schedule/slot-toggle", protect, async (req, res, next) => {
 
     await schedule.save();
 
-    if (isSupabaseConfigured()) {
-      try {
-        await supabaseAdmin
-          .from("doctor_schedules")
-          .update({ active: Boolean(isAvailable), updated_at: new Date().toISOString() })
-          .eq("doctor_id", doctor._id.toString())
-          .eq("day_of_week", Number(dayOfWeek));
-      } catch (sbErr) {
-        console.warn("⚠️ [Supabase] Schedule sync error:", sbErr.message);
-      }
-    }
-
     return successResponse(res, schedule, "Schedule slot status updated");
   } catch (err) { next(err); }
 });
@@ -545,30 +644,44 @@ router.get("/", async (req, res, next) => {
 
     // Filters
     if (specialty && specialty !== "all") {
-      let specSearch = specialty.trim();
-      const specLower = specSearch.toLowerCase();
-      if (['general medicine', 'internal medicine', 'general practice'].includes(specLower)) {
-        specSearch = 'Medicine';
-      } else if (['surgery', 'colorectal surgery', 'plastic surgery', 'laparoscopic surgery'].includes(specLower)) {
-        specSearch = 'General Surgery';
-      } else if (specLower === 'anesthesiology') {
-        specSearch = 'Anaesthesiology';
-      } else if (specLower === 'dermatology') {
-        specSearch = 'Dermatology & Venereology';
-      } else if (specLower === 'endocrinology') {
-        specSearch = 'Endocrinology & Diabetes';
-      } else if (['gastroenterology', 'hepatology'].includes(specLower)) {
-        specSearch = 'Gastroenterology & Hepatology';
-      } else if (specLower === 'physical medicine') {
-        specSearch = 'Physical Medicine & Rehabilitation';
-      } else if (specLower === 'psychiatry') {
-        specSearch = 'Psychiatry & Mental Health';
-      } else if (specLower === 'pulmonology') {
-        specSearch = 'Pulmonology & Respiratory Medicine';
+      const specLower = specialty.trim().toLowerCase();
+      let specPattern;
+      if (['medicine', 'medicine specialist', 'general medicine', 'internal medicine', 'general practice'].includes(specLower)) {
+        specPattern = 'Medicine Specialist|Medicine|Internal Medicine|General Medicine';
+      } else if (['ent', 'ent (ear, nose, throat)', 'otorhinolaryngology', 'ear nose throat'].includes(specLower)) {
+        specPattern = 'ENT \\(Ear, Nose, Throat\\)|ENT|Otorhinolaryngology|Ear Nose Throat';
+      } else if (['ophthalmology', 'ophthalmology (eye)', 'eye'].includes(specLower)) {
+        specPattern = 'Ophthalmology \\(Eye\\)|Ophthalmology|Eye';
+      } else if (['dentistry', 'dental', 'dental surgery'].includes(specLower)) {
+        specPattern = 'Dentistry|Dental|Dental Surgery';
+      } else if (['cardiothoracic', 'cardiothoracic surgery', 'cardiac surgery'].includes(specLower)) {
+        specPattern = 'Cardiothoracic Surgery|Cardiothoracic surgery|Cardiac Surgery';
+      } else if (['neurology', 'neuro medicine', 'neuromedicine'].includes(specLower)) {
+        specPattern = 'Neurology|Neuro Medicine|Neuromedicine';
+      } else if (['gynecology', 'gynecology & obstetrics', 'obstetrics & gynecology', 'gyne & obs'].includes(specLower)) {
+        specPattern = 'Gynecology & Obstetrics|Gynecology|Obstetrics & Gynecology';
+      } else if (['surgery', 'general surgery', 'colorectal surgery', 'plastic surgery', 'laparoscopic surgery'].includes(specLower)) {
+        specPattern = 'General Surgery|Surgery';
+      } else if (['anesthesiology', 'anaesthesiology'].includes(specLower)) {
+        specPattern = 'Anaesthesiology|Anesthesiology';
+      } else if (['dermatology', 'dermatology & venereology', 'skin & vd'].includes(specLower)) {
+        specPattern = 'Dermatology & Venereology|Dermatology';
+      } else if (['endocrinology', 'endocrinology & diabetes', 'diabetes'].includes(specLower)) {
+        specPattern = 'Endocrinology & Diabetes|Endocrinology';
+      } else if (['gastroenterology', 'hepatology', 'gastroenterology & hepatology'].includes(specLower)) {
+        specPattern = 'Gastroenterology & Hepatology|Gastroenterology|Hepatology';
+      } else if (['physical medicine', 'physical medicine & rehabilitation'].includes(specLower)) {
+        specPattern = 'Physical Medicine & Rehabilitation|Physical Medicine';
+      } else if (['psychiatry', 'psychiatry & mental health'].includes(specLower)) {
+        specPattern = 'Psychiatry & Mental Health|Psychiatry';
+      } else if (['pulmonology', 'pulmonology & respiratory medicine', 'respiratory medicine', 'chest'].includes(specLower)) {
+        specPattern = 'Pulmonology & Respiratory Medicine|Pulmonology';
+      } else {
+        const canonical = canonicalSpecialty(specialty.trim()) || specialty.trim();
+        specPattern = canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }
 
-      const escapedSpec = specSearch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const specRegex = new RegExp(`^${escapedSpec}$`, "i");
+      const specRegex = new RegExp(`(${specPattern})`, "i");
       const specFilter = {
         $or: [
           { specialty: specRegex },

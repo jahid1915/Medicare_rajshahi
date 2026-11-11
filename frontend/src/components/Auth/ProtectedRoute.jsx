@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+const AccountVerification=React.lazy(()=>import('../Portal/AccountVerification'));
 
 /**
  * Wraps protected routes — redirects to /signin if not authenticated.
@@ -35,7 +36,7 @@ export default function ProtectedRoute({ children, roles }) {
 
   // Redirect unverified users to OTP verification
   if (user && user.is_verified === false) {
-    return <Navigate to="/register" state={{ from: location.pathname, step: 'verify', email: user.email, phone: user.phone }} replace />;
+    return <AccountVerification/>;
   }
 
   if (roles && roles.length > 0 && !roles.includes(user?.role)) {

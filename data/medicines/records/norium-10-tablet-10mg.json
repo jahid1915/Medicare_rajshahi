@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_norium-10-tablet-10mg_c537f4e7",
+  "slug": "norium-10-tablet-10mg",
+  "identity": {
+    "brandName": "Norium 10",
+    "genericName": "Flunarizine",
+    "activeIngredients": [
+      "Flunarizine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:44.909Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "bea1c140c86adda8acd4e30ef8b8fbf9b106fc4420a325f960ffff145b1c28a1",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/detail.webp",
+        "checksumSha256": "b9e0f44c801cc9875949540112485c97abf487b9ded8630e60201090047b3e8c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/thumbnail.webp",
+        "checksumSha256": "950d08e61707f6e541203cadc6c0e72c5afe715a630c47abb36f5084380ada85"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "norium-10-tablet-10mg.png",
+        "checksumSha256": "c537f4e716988bfd16b584c2b369a5ee318fbe620ce6b4c9fe3991b650eaec5b",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\norium-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/13184/norium-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:44.909Z",
+    "lastUpdatedAt": "2026-10-28T07:59:44.909Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:44.909Z"
+  }
+}

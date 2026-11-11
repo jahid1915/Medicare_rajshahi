@@ -1,11 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search, MapPin, Building2, Stethoscope, Pill, Truck, Activity,
   Filter, Phone, ShieldCheck, ChevronRight, List, Map, ExternalLink,
-  Clock, Navigation
+  Clock, Navigation, RefreshCw
 } from 'lucide-react';
-import { RAJSHAHI_HOSPITALS, RAJSHAHI_AREAS } from '../../data/rajshahiHospitals';
+import { RAJSHAHI_AREAS } from '../../config/rajshahiGeoConfig';
+import { hospitalsAPI, pharmaciesAPI } from '../../services/api';
+import NiramoyInteractiveMap from '../Map/NiramoyInteractiveMap';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Facilities', icon: Building2 },
@@ -16,232 +18,85 @@ const CATEGORIES = [
   { id: 'ambulance', label: 'Ambulance Services', icon: Truck }
 ];
 
-// Unified Rajshahi facilities data aggregating existing verified entities
-const DIRECTORY_DATA = [
-  // Hospitals & Clinics
-  {
-    id: 'fac-hosp-1',
-    name: 'Rajshahi Medical College Hospital (RMCH)',
-    type: 'hospitals',
-    categoryLabel: 'Govt. Referral Hospital',
-    area: 'Laxmipur',
-    address: 'Medical College Road, Laxmipur, Rajshahi',
-    phone: '0721-775094',
-    isVerified: true,
-    services: ['Emergency 24/7', 'ICU/CCU', 'Blood Bank', 'Surgery', 'Pediatrics'],
-    link: '/hospitals',
-    lat: 24.3722,
-    lng: 88.6042
-  },
-  {
-    id: 'fac-hosp-2',
-    name: 'Rajshahi Shishu Hospital',
-    type: 'hospitals',
-    categoryLabel: 'Specialized Govt. Pediatric Hospital',
-    area: 'Boalia',
-    address: 'Shishu Hospital Road, Boalia, Rajshahi',
-    phone: '0721-772100',
-    isVerified: true,
-    services: ['Pediatrics', 'NICU', 'Pediatric Emergency'],
-    link: '/hospitals',
-    lat: 24.3704,
-    lng: 88.6045
-  },
-  {
-    id: 'fac-hosp-3',
-    name: 'Islami Bank Medical College Hospital',
-    type: 'hospitals',
-    categoryLabel: 'Private Medical College Hospital',
-    area: 'Shah Makhdum',
-    address: 'Airport Road, Nawdapara, Rajshahi',
-    phone: '0721-861410',
-    isVerified: true,
-    services: ['General Medicine', 'Cardiology', 'ICU', 'Dialysis'],
-    link: '/hospitals',
-    lat: 24.3980,
-    lng: 88.6120
-  },
-  {
-    id: 'fac-hosp-4',
-    name: 'Barind Medical College Hospital',
-    type: 'hospitals',
-    categoryLabel: 'Private Teaching Hospital',
-    area: 'Rajpara',
-    address: 'Rajpara, Rajshahi',
-    phone: '0721-774400',
-    isVerified: true,
-    services: ['Emergency', 'Surgery', 'Orthopedics', 'ICU'],
-    link: '/hospitals',
-    lat: 24.3750,
-    lng: 88.5800
-  },
-
-  // Diagnostic Centers
-  {
-    id: 'fac-diag-1',
-    name: 'Popular Diagnostic Centre - Rajshahi Branch',
-    type: 'diagnostics',
-    categoryLabel: 'Specialized Diagnostic & Imaging',
-    area: 'Laxmipur',
-    address: 'Medical College Gate, Laxmipur, Rajshahi',
-    phone: '09613-787811',
-    isVerified: true,
-    services: ['MRI 3T', '128-Slice CT Scan', 'Automated Pathology', 'Digital X-Ray'],
-    link: '/diagnostics',
-    lat: 24.3718,
-    lng: 88.6030
-  },
-  {
-    id: 'fac-diag-2',
-    name: 'Ibn Sina Diagnostic & Consultation Centre Rajshahi',
-    type: 'diagnostics',
-    categoryLabel: 'Comprehensive Diagnostics',
-    area: 'Boalia',
-    address: 'Zero Point, Saheb Bazar, Rajshahi',
-    phone: '0721-776655',
-    isVerified: true,
-    services: ['Ultrasonography (4D)', 'Endoscopy', 'Clinical Biochemistry', 'ECG/Echo'],
-    link: '/diagnostics',
-    lat: 24.3680,
-    lng: 88.6010
-  },
-  {
-    id: 'fac-diag-3',
-    name: 'Medinova Medical Services Rajshahi',
-    type: 'diagnostics',
-    categoryLabel: 'Imaging & Clinical Lab',
-    area: 'Laxmipur',
-    address: 'Hospital Road, Laxmipur, Rajshahi',
-    phone: '0721-774211',
-    isVerified: true,
-    services: ['Digital Radiography', 'Hormone Analysis', 'Mammography', 'Microbiology'],
-    link: '/diagnostics',
-    lat: 24.3725,
-    lng: 88.6048
-  },
-
-  // Pharmacies
-  {
-    id: 'fac-pharm-1',
-    name: 'Laxmipur Model Pharmacy 24/7',
-    type: 'pharmacies',
-    categoryLabel: 'Licensed Retail Model Pharmacy',
-    area: 'Laxmipur',
-    address: 'Main Gate Opposite, RMCH, Laxmipur, Rajshahi',
-    phone: '01711-889900',
-    isVerified: true,
-    services: ['24/7 Emergency Counter', 'Insulin Cold-chain', 'Prescription Delivery'],
-    link: '/pharmacies',
-    lat: 24.3720,
-    lng: 88.6040
-  },
-  {
-    id: 'fac-pharm-2',
-    name: 'Saheb Bazar Central Medicine Corner',
-    type: 'pharmacies',
-    categoryLabel: 'Community Pharmacy Partner',
-    area: 'Boalia',
-    address: 'Zero Point Market, Boalia, Rajshahi',
-    phone: '01712-445566',
-    isVerified: true,
-    services: ['Doorstep Delivery', 'Generic Substitutions', 'Chronic Care Refills'],
-    link: '/pharmacies',
-    lat: 24.3675,
-    lng: 88.6005
-  },
-  {
-    id: 'fac-pharm-3',
-    name: 'Nawdapara Care Pharmacy',
-    type: 'pharmacies',
-    categoryLabel: 'Neighborhood Pharmacy',
-    area: 'Shah Makhdum',
-    address: 'Airport Road, Nawdapara, Rajshahi',
-    phone: '01819-112233',
-    isVerified: true,
-    services: ['Retail Medicines', 'Home Delivery in 45 mins'],
-    link: '/pharmacies',
-    lat: 24.3975,
-    lng: 88.6115
-  },
-
-  // Ambulances
-  {
-    id: 'fac-amb-1',
-    name: 'RMCH Emergency Ambulance Dispatch Desk',
-    type: 'ambulance',
-    categoryLabel: 'Hospital Emergency Fleet (ICU/BLS)',
-    area: 'Laxmipur',
-    address: 'RMCH Emergency Compound, Laxmipur, Rajshahi',
-    phone: '0721-775094',
-    isVerified: true,
-    services: ['ICU Ventilator Support', 'Cardiac Monitor', '24/7 Emergency Dispatch'],
-    link: '/ambulance',
-    lat: 24.3724,
-    lng: 88.6041
-  },
-  {
-    id: 'fac-amb-2',
-    name: 'Red Crescent Rajshahi Ambulance Service',
-    type: 'ambulance',
-    categoryLabel: 'Subsidized Humanitarian Transport',
-    area: 'Boalia',
-    address: 'Red Crescent Bhaban, Boalia, Rajshahi',
-    phone: '0721-772412',
-    isVerified: true,
-    services: ['Basic Life Support (BLS)', 'Oxygen Onboard', 'Emergency Transit'],
-    link: '/ambulance',
-    lat: 24.3690,
-    lng: 88.6030
-  },
-
-  // Doctors / Specialty Chambers
-  {
-    id: 'fac-doc-1',
-    name: 'Rajshahi Specialist Doctor Chambers (Laxmipur Hub)',
-    type: 'doctors',
-    categoryLabel: 'Physician Consultation Complex',
-    area: 'Laxmipur',
-    address: 'Laxmipur Main Road (opposite RMCH Gate 1), Rajshahi',
-    phone: '01712-334455',
-    isVerified: true,
-    services: ['Medicine Specialists', 'Cardiologists', 'General Surgeons', 'Gynecologists'],
-    link: '/doctors',
-    lat: 24.3721,
-    lng: 88.6038
-  },
-  {
-    id: 'fac-doc-2',
-    name: 'Padma Medical Chambers & Evening Clinics',
-    type: 'doctors',
-    categoryLabel: 'Multi-Specialty Evening Chambers',
-    area: 'Boalia',
-    address: 'Kumarpara, Boalia, Rajshahi',
-    phone: '01715-667788',
-    isVerified: true,
-    services: ['Pediatricians', 'Orthopedic Specialists', 'Neurologists', 'Dermatology'],
-    link: '/doctors',
-    lat: 24.3685,
-    lng: 88.6025
-  }
-];
-
 export default function FacilityDirectoryPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedArea, setSelectedArea] = useState('All Areas');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('list'); // 'list' | 'map'
+  const [facilities, setFacilities] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+
+    Promise.allSettled([
+      hospitalsAPI.getAll({ facility_type: "all", limit: 300 }),
+      pharmaciesAPI.getAll({ limit: 150 })
+    ]).then(([hospRes, pharmRes]) => {
+      if (!mounted) return;
+      const combined = [];
+
+      if (hospRes.status === "fulfilled" && hospRes.value?.data) {
+        hospRes.value.data.forEach(h => {
+          combined.push({
+            id: h._id,
+            name: h.name,
+            type: h.facility_type === 'diagnostic_center' ? 'diagnostics' : 'hospitals',
+            categoryLabel: h.type === 'government' ? 'Govt. Hospital' : (h.facility_type === 'diagnostic_center' ? 'Diagnostic & Imaging' : 'Private Healthcare Facility'),
+            area: h.area || 'Rajshahi City',
+            address: h.address || `${h.area || 'Rajshahi'}, Bangladesh`,
+            phone: h.phone || h.emergency_phone || '0721-775094',
+            isVerified: Boolean(h.is_verified),
+            services: (Array.isArray(h.services) && h.services.length > 0) ? h.services : ['Clinical Consultation', 'Emergency Triage'],
+            link: h.facility_type === 'diagnostic_center' ? '/diagnostics' : '/hospitals',
+            lat: h.latitude || 24.3722,
+            lng: h.longitude || 88.6042
+          });
+        });
+      }
+
+      if (pharmRes.status === "fulfilled" && pharmRes.value?.data) {
+        pharmRes.value.data.forEach(p => {
+          combined.push({
+            id: p._id,
+            name: p.name,
+            type: 'pharmacies',
+            categoryLabel: p.has_delivery ? 'Verified Pharmacy (Home Delivery)' : 'Licensed Retail Pharmacy',
+            area: p.area || 'Rajshahi City',
+            address: p.address || `${p.area || 'Rajshahi'}, Bangladesh`,
+            phone: p.phone || 'N/A',
+            isVerified: Boolean(p.is_verified),
+            services: ['Genuine Medicines', 'OTC Healthcare', 'Fast Delivery'],
+            link: '/pharmacies',
+            lat: p.latitude || 24.3700,
+            lng: p.longitude || 88.6000
+          });
+        });
+      }
+
+      setFacilities(combined);
+    }).catch(err => {
+      console.error("Failed to load facilities:", err);
+      if (mounted) setFacilities([]);
+    }).finally(() => {
+      if (mounted) setLoading(false);
+    });
+
+    return () => { mounted = false; };
+  }, []);
 
   const filteredFacilities = useMemo(() => {
-    return DIRECTORY_DATA.filter(fac => {
+    return facilities.filter(fac => {
       const matchCat = activeCategory === 'all' || fac.type === activeCategory;
-      const matchArea = selectedArea === 'All Areas' || fac.area.toLowerCase() === selectedArea.toLowerCase();
+      const matchArea = selectedArea === 'All Areas' || (fac.area && fac.area.toLowerCase() === selectedArea.toLowerCase());
       const matchSearch = searchQuery.trim() === '' ||
         fac.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         fac.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        fac.services.some(s => s.toLowerCase().includes(searchQuery.toLowerCase()));
+        (Array.isArray(fac.services) && fac.services.some(s => s.toLowerCase().includes(searchQuery.toLowerCase())));
       return matchCat && matchArea && matchSearch;
     });
-  }, [activeCategory, selectedArea, searchQuery]);
+  }, [facilities, activeCategory, selectedArea, searchQuery]);
 
   return (
     <div className="facilities-directory-page" style={{ color: 'var(--color-text, #142422)', paddingBottom: '80px' }}>
@@ -377,51 +232,46 @@ export default function FacilityDirectoryPage() {
         {viewMode === 'map' ? (
           <div style={{
             background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border, #e2eceb)',
-            borderRadius: '20px', padding: '24px', marginBottom: '40px'
+            borderRadius: '20px', padding: '20px', marginBottom: '40px'
           }}>
-            <div style={{
-              background: '#e6f4f2', borderRadius: '14px', height: '360px',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-              position: 'relative', overflow: 'hidden', border: '1px dashed var(--color-primary, #0d7c6e)'
-            }}>
-              <MapPin size={48} style={{ color: 'var(--color-primary, #0d7c6e)', marginBottom: '12px' }} />
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0 0 6px 0', color: 'var(--color-text, #142422)' }}>
-                Rajshahi Regional Healthcare Map
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: 'var(--color-text-secondary, #2f4847)', maxWidth: '420px', textAlign: 'center', margin: '0 0 16px 0' }}>
-                Centering on Rajshahi Medical Zone (Laxmipur, Boalia, Motihar). Below is the list of localized coordinates.
-              </p>
-              <div style={{
-                display: 'inline-flex', gap: '8px', padding: '6px 14px', borderRadius: '99px',
-                background: '#ffffff', fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)'
-              }}>
-                <Navigation size={14} /> Center: 24.3722° N, 88.6042° E (RMCH Hub)
+            <div style={{ marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--color-text, #142422)' }}>
+                  Interactive Rajshahi Healthcare Map
+                </h3>
+                <p style={{ fontSize: '0.82rem', color: 'var(--color-text-secondary, #2f4847)', margin: 0 }}>
+                  Showing {filteredFacilities.length} facilities. Click any marker for contact details and navigation.
+                </p>
               </div>
+              <Link
+                to="/map"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '6px',
+                  padding: '7px 14px', borderRadius: '8px', background: 'var(--color-primary, #0d7c6e)',
+                  color: '#ffffff', fontSize: '0.8rem', fontWeight: 700, textDecoration: 'none'
+                }}
+              >
+                Full Healthcare Map & GPS ↗
+              </Link>
             </div>
 
-            {/* Quick Map Pins Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px', marginTop: '24px' }}>
-              {filteredFacilities.map(fac => (
-                <div key={fac.id} style={{
-                  padding: '14px', borderRadius: '12px', border: '1px solid var(--color-border, #e2eceb)',
-                  background: 'var(--color-bg-muted, #f8fafc)', display: 'flex', flexDirection: 'column', gap: '6px'
-                }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary, #0d7c6e)' }}>
-                    {fac.area} • Lat: {fac.lat}, Lng: {fac.lng}
-                  </div>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 800 }}>{fac.name}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted, #47615f)' }}>{fac.address}</div>
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${fac.lat},${fac.lng}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ fontSize: '0.78rem', color: 'var(--color-primary, #0d7c6e)', textDecoration: 'none', fontWeight: 700, marginTop: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                  >
-                    Open in Google Maps <ExternalLink size={12} />
-                  </a>
-                </div>
-              ))}
-            </div>
+            <NiramoyInteractiveMap
+              locations={filteredFacilities.map(fac => ({
+                id: fac.id,
+                name: fac.name,
+                category: fac.type === 'pharmacies' ? 'pharmacy' : (fac.type === 'hospitals' ? 'hospital' : (fac.type === 'diagnostics' ? 'diagnostic' : 'branch')),
+                categoryLabel: fac.categoryLabel,
+                latitude: fac.lat,
+                longitude: fac.lng,
+                address: fac.address,
+                area: fac.area,
+                phone: fac.phone,
+                isVerified: fac.isVerified,
+                navigationUrl: `https://www.google.com/maps/dir/?api=1&destination=${fac.lat},${fac.lng}&travelmode=driving`,
+                link: fac.link
+              }))}
+              height="450px"
+            />
           </div>
         ) : (
           /* List Mode */

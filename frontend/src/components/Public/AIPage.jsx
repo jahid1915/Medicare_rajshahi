@@ -47,6 +47,14 @@ export default function AIPage() {
   const [loading, setLoading] = useState(false);
   const [emergencyAlert, setEmergencyAlert] = useState(false);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q && q.trim()) {
+      handleSend(q.trim());
+    }
+  }, []);
+
   const handleSend = async (textToSend) => {
     const text = (textToSend || inputQuery).trim();
     if (!text) return;
@@ -63,7 +71,17 @@ export default function AIPage() {
     setEmergencyAlert(false);
 
     try {
-      const res = await aiAPI.chat(text, language);
+      let userCoords = null;
+      try {
+        const stored = sessionStorage.getItem('niramoy_user_coords');
+        if (stored) userCoords = JSON.parse(stored);
+      } catch (_) {}
+
+      const res = await aiAPI.chat({
+        message: text,
+        language,
+        userCoordinates: userCoords
+      });
       const isEmergency = (res.reply || '').includes('⚠️') || (res.reply || '').includes('EMERGENCY') || (res.reply || '').includes('সতর্কতা');
       if (isEmergency) setEmergencyAlert(true);
 
@@ -126,7 +144,7 @@ export default function AIPage() {
     <div className="ai-page" style={{ color: 'var(--color-text, #142422)', paddingBottom: '80px' }}>
       {/* Hero Section */}
       <section style={{
-        background: 'linear-gradient(135deg, #0d7c6e 0%, #064e44 100%)',
+        background: 'linear-gradient(135deg, #094e46 0%, #0a5c54 30%, #0e4c6a 70%, #1e3a68 100%)',
         color: '#ffffff',
         padding: '54px 20px',
         position: 'relative'

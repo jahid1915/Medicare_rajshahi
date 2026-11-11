@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_loratin-10-tablet-10mg_079db6e7",
+  "slug": "loratin-10-tablet-10mg",
+  "identity": {
+    "brandName": "Loratin 10",
+    "genericName": "Loratadine",
+    "activeIngredients": [
+      "Loratadine"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(10mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 27.09,
+    "listPrice": 30.1,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:35.219Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/original.webp",
+      "width": 480,
+      "height": 350,
+      "mimeType": "image/webp",
+      "checksumSha256": "805fa91ae23c0d0aace171f288c9c78ec571212e1c4afcdc64a03f2e3a239e81",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/detail.webp",
+        "checksumSha256": "c92304a62a4cc209c0fca5012bef586821d837ddd769b7df31dfec3e71e3df14"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/thumbnail.webp",
+        "checksumSha256": "f08663198604a0472fb9bc8689e223b3381c19a022d6a9d3b981c5b31042494d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "loratin-10-tablet-10mg.png",
+        "checksumSha256": "079db6e7a89dd36d66723ac1ecb2bea29cfb7b3a11bfd39b490846a203c12b6c",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\loratin-10-tablet-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/10829/loratin-10-tablet-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:35.219Z",
+    "lastUpdatedAt": "2026-10-28T08:03:35.219Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:35.219Z"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sperm-care-capsule-30s-capsule_722b3117",
+  "slug": "sperm-care-capsule-30s-capsule",
+  "identity": {
+    "brandName": "Sperm Care Capsule 30's",
+    "genericName": null,
+    "activeIngredients": [],
+    "strength": null,
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Pituitary Hormones & Anti-Oestrogens > Infertility > Sperm Care Capsule 30'S",
+    "manufacturer": "4 A AienPharma >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Endocrine Metabolic System",
+    "categorySlug": "endocrine-metabolic-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Endocrine Metabolic System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Pituitary Hormones & Anti-Oestrogens > Infertility > Sperm Care Capsule 30'S",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:00:38.597Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/original.webp",
+      "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "a2ae37dd61d29adb9ff7234d666f50352628f074cd14e1bc78fccbe12abdc996",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/detail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/detail.webp",
+        "checksumSha256": "4a475e40219fa48b8d6b2f02411f97162f276066767a88ac37687f99adc25741"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/thumbnail.webp",
+        "checksumSha256": "88226c822bab6a0fd24eb3316e47751240c83a9565280f1b184c0571986434db"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sperm-care-capsule-30-s.png",
+        "checksumSha256": "722b3117bb849f0be433250b732d18e45d16d0d94b0ab6aaff7dfc6fcb336dbd",
+        "path": "D:\\Medi\\arogga_medicine_categories\\09_endocrine_metabolic_system\\sperm-care-capsule-30-s.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/34320/sperm-care-capsule-30-s"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": null,
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:00:38.597Z",
+    "lastUpdatedAt": "2026-10-28T08:00:38.597Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:00:38.597Z"
+  }
+}

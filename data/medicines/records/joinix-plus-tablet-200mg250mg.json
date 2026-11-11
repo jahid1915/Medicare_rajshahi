@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_joinix-plus-tablet-200mg250mg_fad798b9",
+  "slug": "joinix-plus-tablet-200mg250mg",
+  "identity": {
+    "brandName": "Joinix Plus",
+    "genericName": "Chondroitin + Glucosamine",
+    "activeIngredients": [
+      "Chondroitin",
+      "Glucosamine"
+    ],
+    "strength": "200mg/250mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg+250mg)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg+250mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:45.704Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/original.webp",
+      "width": 480,
+      "height": 332,
+      "mimeType": "image/webp",
+      "checksumSha256": "507735592659583bde96f758e17ea27fffaaa93432e79f2deff540ddb8cbe4af",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/detail.webp",
+        "checksumSha256": "298df5eb106b6654968c5295ea9eabd52ffb4abd48f424df6679c7db32517e60"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/thumbnail.webp",
+        "checksumSha256": "70420306c71c33ca94ba92feb7a5d5a1292735b9185847e5bc6483b8562d5197"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "joinix-plus-tablet-200mg-250mg.png",
+        "checksumSha256": "fad798b9920c6cbb1959228513e115dc771e5daebb068c6b0e0ee881bf0234ff",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\joinix-plus-tablet-200mg-250mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9768/joinix-plus-tablet-200mg-250mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:45.704Z",
+    "lastUpdatedAt": "2026-10-28T08:04:45.704Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:45.704Z"
+  }
+}

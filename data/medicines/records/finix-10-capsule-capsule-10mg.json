@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_finix-10-capsule-capsule-10mg_8671625f",
+  "slug": "finix-10-capsule-capsule-10mg",
+  "identity": {
+    "brandName": "Finix 10 Capsule",
+    "genericName": "Rabeprazole",
+    "activeIngredients": [
+      "Rabeprazole"
+    ],
+    "strength": "10mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "drome > PPI > Finix 10 Capsule",
+    "manufacturer": "Opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Gastrointestinal System",
+    "categorySlug": "gastrointestinal-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Gastrointestinal System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "drome > PPI > Finix 10 Capsule",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:02:47.872Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/original.webp",
+      "url": "/api/medicines/storage/medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/original.webp",
+      "width": 480,
+      "height": 319,
+      "mimeType": "image/webp",
+      "checksumSha256": "e725f4c1ed24780b08992f8aa3a32751d83b7b1526f2538fe02ed5a5604a2c6f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/detail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/detail.webp",
+        "checksumSha256": "96cd8b515fb81c1adda9e52652737bec5890e8697b205b7379a5ade19f5941fc"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/thumbnail.webp",
+        "checksumSha256": "a6f1725795caa61e2b57cce54ae9de36bf3e920f3a29bc21ad2e7eb205f9c59d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "finix-10-capsule-10mg.png",
+        "checksumSha256": "8671625f2f68ea253a5751daf5c9afef3248ab061ae566141d5955ac69a85704",
+        "path": "D:\\Medi\\arogga_medicine_categories\\13_gastrointestinal_system\\finix-10-capsule-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/27672/finix-10-capsule-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:02:47.872Z",
+    "lastUpdatedAt": "2026-10-28T08:02:47.872Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:02:47.872Z"
+  }
+}

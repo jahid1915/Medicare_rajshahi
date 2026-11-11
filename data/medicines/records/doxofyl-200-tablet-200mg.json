@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_doxofyl-200-tablet-200mg_5192cb03",
+  "slug": "doxofyl-200-tablet-200mg",
+  "identity": {
+    "brandName": "Doxofyl 200",
+    "genericName": "Doxophyliine",
+    "activeIngredients": [
+      "Doxophyliine"
+    ],
+    "strength": "200mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(200mg)",
+    "manufacturer": "Poputar Pharmaceuticals Ld. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(200mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:50.265Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "38a986267dab4d85da33167a2460858f7b29351c8d553f16dc126461c6fe1c0a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/detail.webp",
+        "checksumSha256": "ac9797755441f22e93330f71596405f23adfe8a748cb4045fab5167ce1116526"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/thumbnail.webp",
+        "checksumSha256": "de77a6d63f0cfe99da463eb15c1446be1502b1a9b879a7869de149b0db80cf3e"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "doxofyl-200-tablet-200mg.png",
+        "checksumSha256": "5192cb03d08421bb019fc02613db04e5d8ff2b7826ba7ba183c5e1271500d07a",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\doxofyl-200-tablet-200mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/5963/doxofyl-200-tablet-200mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:50.265Z",
+    "lastUpdatedAt": "2026-10-28T08:03:50.265Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:50.265Z"
+  }
+}

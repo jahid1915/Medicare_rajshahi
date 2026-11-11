@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_windel-plus-nebuliser-solution-solution-25mg3ml_b4dd0c3c",
+  "slug": "windel-plus-nebuliser-solution-solution-25mg3ml",
+  "identity": {
+    "brandName": "Windel Plus Nebuliser Solution",
+    "genericName": "Ipratropium Bromide + Salbutamol",
+    "activeIngredients": [
+      "Ipratropium Bromide",
+      "Salbutamol"
+    ],
+    "strength": "2/5mg/3ml",
+    "dosageForm": "Solution",
+    "variant": null,
+    "packageSize": "6 x Ampoules (1 Strip)",
+    "manufacturer": "Incepta Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Solution"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "6 x Ampoules (1 Strip)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:15.137Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/original.webp",
+      "width": 480,
+      "height": 341,
+      "mimeType": "image/webp",
+      "checksumSha256": "ac9b72be80213a44406124c451eee7532454181d28de7a01693d049f29a45613",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/detail.webp",
+        "checksumSha256": "2ff0b8aaf702ff035a0911ffee49d705d0b9abea2f31cc7e08899292312a05d4"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/thumbnail.webp",
+        "checksumSha256": "ead5f2f04d615aadcd9e4311079b6e2c9aa57eca633fa4af3d758169e6c09cc7"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "windel-plus-nebuliser-solution-nebuliser-solution-500mcg-2-5mg-3ml.png",
+        "checksumSha256": "b4dd0c3ca565cbda406cb02c786b1c942010f6eeb2a01d411225a6cec1e093d8",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\windel-plus-nebuliser-solution-nebuliser-solution-500mcg-2-5mg-3ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/71286/windel-plus-nebuliser-solution-nebuliser-solution-500mcg-2-5mg-3ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:15.137Z",
+    "lastUpdatedAt": "2026-10-28T08:04:15.137Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:15.137Z"
+  }
+}

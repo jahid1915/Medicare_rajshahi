@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_polytear-eyeear-drops_d133766b",
+  "slug": "polytear-eyeear-drops",
+  "identity": {
+    "brandName": "PolyTear",
+    "genericName": "Polyethylene Glycol 400 0.4% + Propylene Glycol 0.3% Eye pr",
+    "activeIngredients": [
+      "Polyethylene Glycol 400 0.4%",
+      "Propylene Glycol 0.3% Eye pr"
+    ],
+    "strength": null,
+    "dosageForm": "Eye/Ear Drops",
+    "variant": null,
+    "packageSize": "eye_drop-(0.4%+0.3%)",
+    "manufacturer": "a= UNIDO Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Eye Preparations",
+    "categorySlug": "eye-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Eye Preparations",
+      "Eye/Ear Drops"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": null,
+    "listPrice": null,
+    "discountPercent": null,
+    "priceUnit": "eye_drop-(0.4%+0.3%)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T06:01:39.097Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/original.webp",
+      "url": "/api/medicines/storage/medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/original.webp",
+      "width": 469,
+      "height": 469,
+      "mimeType": "image/webp",
+      "checksumSha256": "c7247fd0e708ec7c568fdb40dc190f42fcab22827b569eed45d1269ddee9759f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/detail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/detail.webp",
+        "checksumSha256": "36f9b9178d70f5485ff873454761a44859ef6fccdbb923f6184c259cfb031bd2"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/thumbnail.webp",
+        "checksumSha256": "4be35cf339649be8ce6eb9cde0c8953783281526016af680b06101ed48db9930"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/eye-preparations/polytear-eyeear-drops/c7247fd0e708/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "polytear-eye-drop-0-4-0-3.png",
+        "checksumSha256": "d133766bd8116c5fdc0f0214a4289aac9001a0acf92eb9337db402fda107a88f",
+        "path": "D:\\Medi\\arogga_medicine_categories\\04_eye_preparations\\polytear-eye-drop-0-4-0-3.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/66598/polytear-eye-drop-0-4-0-3"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": null
+    },
+    "extractedAt": "2026-10-28T06:01:39.097Z",
+    "lastUpdatedAt": "2026-10-28T06:01:39.097Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T06:01:39.097Z"
+  }
+}

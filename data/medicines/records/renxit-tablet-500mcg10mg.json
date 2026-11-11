@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_renxit-tablet-500mcg10mg_8ba791ce",
+  "slug": "renxit-tablet-500mcg10mg",
+  "identity": {
+    "brandName": "Renxit",
+    "genericName": "Flupenthixol + Melitracen",
+    "activeIngredients": [
+      "Flupenthixol",
+      "Melitracen"
+    ],
+    "strength": "500mcg/10mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(500meg+10mg)",
+    "manufacturer": "8. Renatalimited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(500meg+10mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:50.380Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/original.webp",
+      "width": 480,
+      "height": 334,
+      "mimeType": "image/webp",
+      "checksumSha256": "f0cef524ebc5f135b87cd2c1eb9c7a13b830e946728f65f7dc1f5441efb12db2",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/detail.webp",
+        "checksumSha256": "b2eba584908d06cb6d1c2be75b339b28efd59145013c0b507c5540bf69ddbaed"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/thumbnail.webp",
+        "checksumSha256": "c5f377d213538a8483d025f952f1c6cf6956f3747890aae17aabc0550267d54c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "renxit-tablet-500mcg-10mg.png",
+        "checksumSha256": "8ba791ce7c97f57428549cca87e9a1efe85bd7f72991092991d63fc2abfcab4e",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\renxit-tablet-500mcg-10mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23991/renxit-tablet-500mcg-10mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:50.380Z",
+    "lastUpdatedAt": "2026-10-28T07:59:50.380Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:50.380Z"
+  }
+}

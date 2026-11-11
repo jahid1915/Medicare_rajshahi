@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_symbion-6200-bexicap-capsule-capsule-6mcg_684a171a",
+  "slug": "symbion-6200-bexicap-capsule-capsule-6mcg",
+  "identity": {
+    "brandName": "Symbion 6/200 Bexicap Capsule",
+    "genericName": "Budesonide + Formoterol Fumarate",
+    "activeIngredients": [
+      "Budesonide",
+      "Formoterol Fumarate"
+    ],
+    "strength": "6mcg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(200mcg+6meg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Respiratory System",
+    "categorySlug": "respiratory-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Respiratory System",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(200mcg+6meg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:09.422Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/original.webp",
+      "url": "/api/medicines/storage/medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/original.webp",
+      "width": 480,
+      "height": 345,
+      "mimeType": "image/webp",
+      "checksumSha256": "2a19d291fbdcc9922a43962f339a0b0a3fea9d200ce462f8be2064f4b7b6d416",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/detail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/detail.webp",
+        "checksumSha256": "122ca36e7c42ca9fb53b03e89a13595883625be213fa0ef8720f5b22e8fd628b"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/thumbnail.webp",
+        "checksumSha256": "53aeeb47bfd680a265d594d134bdcc7ab444584ab8da3f67bc943fb3f68a5ebf"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "symbion-6-200-bexicap-capsule-200mcg-6mcg.png",
+        "checksumSha256": "684a171a5987058bc4db34ee9dcfa2b0eba18f3d8785c50e69f4f1cd9e44c1db",
+        "path": "D:\\Medi\\arogga_medicine_categories\\15_respiratory_system\\symbion-6-200-bexicap-capsule-200mcg-6mcg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/23052/symbion-6-200-bexicap-capsule-200mcg-6mcg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:09.422Z",
+    "lastUpdatedAt": "2026-10-28T08:04:09.422Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:09.422Z"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_tamona-20-tablet-20mg_1b064d66",
+  "slug": "tamona-20-tablet-20mg",
+  "identity": {
+    "brandName": "Tamona 20",
+    "genericName": "Tamoxifen",
+    "activeIngredients": [
+      "Tamoxifen"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(20mg)",
+    "manufacturer": "EE Beximco Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Chemotherapy Immunosuppressants",
+    "categorySlug": "chemotherapy-immunosuppressants",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Chemotherapy Immunosuppressants",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5144.63,
+    "listPrice": 5716.26,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:58:52.255Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/original.webp",
+      "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/original.webp",
+      "width": 480,
+      "height": 336,
+      "mimeType": "image/webp",
+      "checksumSha256": "e0aebd77d81f4b86ccc4d333037cfc18ccb685c6b4fe51a0532850d2f18fd402",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/detail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/detail.webp",
+        "checksumSha256": "ac96136bdc1e2398979a040a259277a7307b929c8adb54637334e784e8f7edb9"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/thumbnail.webp",
+        "checksumSha256": "b09104b0aff57784b51dbe16a74ef8f818aa8fe5ec5f7686cbd7d511d2d6e65c"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "tamona-20-tablet-20mg.png",
+        "checksumSha256": "1b064d66d83b1ed5b98b0f43f89310ce01f479d663601fb397137e43e0892edf",
+        "path": "D:\\Medi\\arogga_medicine_categories\\06_chemotherapy_immunosuppressants\\tamona-20-tablet-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/18281/tamona-20-tablet-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:58:52.255Z",
+    "lastUpdatedAt": "2026-10-28T07:58:52.255Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:58:52.255Z"
+  }
+}

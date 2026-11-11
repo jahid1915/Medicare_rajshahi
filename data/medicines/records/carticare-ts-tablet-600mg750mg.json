@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_carticare-ts-tablet-600mg750mg_82b2aa02",
+  "slug": "carticare-ts-tablet-600mg750mg",
+  "identity": {
+    "brandName": "Carticare TS",
+    "genericName": "Chondroitin + Glucosamine",
+    "activeIngredients": [
+      "Chondroitin",
+      "Glucosamine"
+    ],
+    "strength": "600mg/750mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(600mg+750mg)",
+    "manufacturer": "wer Radiant Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Bone Formation Disorders",
+    "categorySlug": "bone-formation-disorders",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Bone Formation Disorders",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(600mg+750mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:04:21.951Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/original.webp",
+      "url": "/api/medicines/storage/medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/original.webp",
+      "width": 480,
+      "height": 333,
+      "mimeType": "image/webp",
+      "checksumSha256": "f8e01001e4ad0a186e45bcb886b1d146da28ea573e8c2d78a4dafdf65581cdb4",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/detail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/detail.webp",
+        "checksumSha256": "3e1eeff367c16ac412a506631cc748ac4bd543d9da7fad65f13b9883d91cfe43"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/thumbnail.webp",
+        "checksumSha256": "998d8e17ebb98eb6d5ed1cc06dadbe97b8fbe3105f170e959da50caa56c3c106"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "carticare-ts-tablet-600mg-750mg.png",
+        "checksumSha256": "82b2aa02274fb8a82b6ab42951ee7be0c037759319fc99ff48934c5dda6dbbf9",
+        "path": "D:\\Medi\\arogga_medicine_categories\\16_bone_formation_disorders\\carticare-ts-tablet-600mg-750mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/36383/carticare-ts-tablet-600mg-750mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:04:21.951Z",
+    "lastUpdatedAt": "2026-10-28T08:04:21.951Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:04:21.951Z"
+  }
+}

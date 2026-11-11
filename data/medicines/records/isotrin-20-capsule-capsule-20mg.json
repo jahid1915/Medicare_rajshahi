@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_isotrin-20-capsule-capsule-20mg_e9bf76ce",
+  "slug": "isotrin-20-capsule-capsule-20mg",
+  "identity": {
+    "brandName": "Isotrin 20 Capsule",
+    "genericName": "Isotretinoin",
+    "activeIngredients": [
+      "Isotretinoin"
+    ],
+    "strength": "20mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(20mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Dermatological Preparations",
+    "categorySlug": "dermatological-preparations",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Dermatological Preparations",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 5678.6,
+    "listPrice": 6309.56,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(20mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:01.592Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/original.webp",
+      "url": "/api/medicines/storage/medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "80f618a0d200d90dc352781c86ad50acc2e8b7aaa224b84acae810cce9bd460f",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/detail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/detail.webp",
+        "checksumSha256": "ac9d538f48a95ef2104d3238099c6a9baf66d72e2ce3da7b6b472bea7579c8ec"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/thumbnail.webp",
+        "checksumSha256": "4009895b03b5bdb905d67eb6f97f28e6fbe16edaf2c36b5af91d2b42723d9bd4"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "isotrin-20-capsule-20mg.png",
+        "checksumSha256": "e9bf76ce5e299b8ac7503aa7bb190815e2c4270400e99bc708a13c8075d77506",
+        "path": "D:\\Medi\\arogga_medicine_categories\\10_dermatological_preparations\\isotrin-20-capsule-20mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/122/isotrin-20-capsule-20mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:01.592Z",
+    "lastUpdatedAt": "2026-10-28T08:01:01.592Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:01.592Z"
+  }
+}

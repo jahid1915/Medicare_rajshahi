@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_indomet-25-capsule-capsule-25mg_ad0efbe3",
+  "slug": "indomet-25-capsule-capsule-25mg",
+  "identity": {
+    "brandName": "Indomet 25 Capsule",
+    "genericName": "Indomethacin",
+    "activeIngredients": [
+      "Indomethacin"
+    ],
+    "strength": "25mg",
+    "dosageForm": "Capsule",
+    "variant": null,
+    "packageSize": "Capsule-(25mg)",
+    "manufacturer": "opsonin Pharma Limited >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Musculoskeletal Systems",
+    "categorySlug": "musculoskeletal-systems",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Musculoskeletal Systems",
+      "Capsule"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Capsule-(25mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:09.845Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/original.webp",
+      "url": "/api/medicines/storage/medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/original.webp",
+      "width": 480,
+      "height": 340,
+      "mimeType": "image/webp",
+      "checksumSha256": "cf7326971b9b9a1bd4a8630f5626fa83fce22cf4038153ef01cc67cf579a551c",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/detail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/detail.webp",
+        "checksumSha256": "f10532085f849445d9531abd229bf52bd14fd5728bb462e64cdf40ac44f10171"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/thumbnail.webp",
+        "checksumSha256": "1e31d27da73af4b9583bf26c8e2c2ee160a2ce69d5ae9a6236ab87d78c8ab5cd"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "indomet-25-capsule-25mg.png",
+        "checksumSha256": "ad0efbe311b9287813cc7a0afe91bd72b209df2f3dd78efed24061bff3616bfe",
+        "path": "D:\\Medi\\arogga_medicine_categories\\07_musculoskeletal_systems\\indomet-25-capsule-25mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9415/indomet-25-capsule-25mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:09.845Z",
+    "lastUpdatedAt": "2026-10-28T07:59:09.845Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:09.845Z"
+  }
+}

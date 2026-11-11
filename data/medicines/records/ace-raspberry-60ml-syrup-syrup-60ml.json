@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_ace-raspberry-60ml-syrup-syrup-60ml_838b8db7",
+  "slug": "ace-raspberry-60ml-syrup-syrup-60ml",
+  "identity": {
+    "brandName": "Ace Raspberry 60ml Syrup",
+    "genericName": "Paracetamol",
+    "activeIngredients": [
+      "Paracetamol"
+    ],
+    "strength": "60ml",
+    "dosageForm": "Syrup",
+    "variant": null,
+    "packageSize": "syrup-(120mg/5mi)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Analgesic Antipyretic",
+    "categorySlug": "analgesic-antipyretic",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Analgesic Antipyretic",
+      "Syrup"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 31.5,
+    "listPrice": 35,
+    "discountPercent": 10,
+    "priceUnit": "syrup-(120mg/5mi)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:01:23.418Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/original.webp",
+      "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/original.webp",
+      "width": 480,
+      "height": 337,
+      "mimeType": "image/webp",
+      "checksumSha256": "61904abb3ee589bb3d6f0bdc772121c7837061348dd56ed7991b33e9d7012d35",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/detail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/detail.webp",
+        "checksumSha256": "53fd5f13223e46ea6ac644e48fd1ba2c53c386bfdcf867bc04dc26394a138271"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/thumbnail.webp",
+        "checksumSha256": "69c97aba416d2e1c4ec8765163412a56c2ae9c616237c9c575c2a092e6751dd2"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "ace-raspberry-60ml-syrup-120mg-5ml.png",
+        "checksumSha256": "838b8db7e7f76b3b8c6dcde5215e781a3b10bba30a44401a931b2ef38237b2d7",
+        "path": "D:\\Medi\\arogga_medicine_categories\\11_analgesic_antipyretic\\ace-raspberry-60ml-syrup-120mg-5ml.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/79796/ace-raspberry-60ml-syrup-120mg-5ml"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:01:23.418Z",
+    "lastUpdatedAt": "2026-10-28T08:01:23.418Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:01:23.418Z"
+  }
+}

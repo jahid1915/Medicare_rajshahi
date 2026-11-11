@@ -7,6 +7,7 @@ import {
   Calendar, ShieldCheck, HeartPulse, Info
 } from 'lucide-react';
 import AppointmentBookingModal from './AppointmentBookingModal';
+import { useLanguage } from '../../i18n';
 import { BASE_URL } from '../../services/api';
 
 const API = BASE_URL;
@@ -66,7 +67,7 @@ function DoctorAvatar({ src, name, size = 110 }) {
 }
 
 // ─── Chamber Sub-Card ─────────────────────────────────────────────────────
-function ChamberCard({ chamber, index }) {
+function ChamberCard({ chamber, index, isBangla, t }) {
   const mapUrl = chamber.google_map || (chamber.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(chamber.address + ', Rajshahi, Bangladesh')}`
     : null);
@@ -104,14 +105,14 @@ function ChamberCard({ chamber, index }) {
           </div>
           <div>
             <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 2 }}>
-              {chamber.name || `Chamber ${index + 1}`}
+              {chamber.name || (isBangla ? `চেম্বার ${index + 1}` : `Chamber ${index + 1}`)}
             </h4>
             {index === 0 && (
               <span style={{
                 fontSize: '0.625rem', fontWeight: 800, color: 'var(--color-primary)',
                 background: 'rgba(13, 124, 110, 0.1)', borderRadius: '99px', padding: '2px 8px',
                 textTransform: 'uppercase', letterSpacing: '0.04em'
-              }}>Primary Chamber</span>
+              }}>{isBangla ? 'প্রধান চেম্বার' : 'Primary Chamber'}</span>
             )}
           </div>
         </div>
@@ -130,7 +131,7 @@ function ChamberCard({ chamber, index }) {
               boxShadow: 'var(--shadow-xs)'
             }}
           >
-            <MapPin style={{ width: 12, height: 12 }} /> View on Map
+            <MapPin style={{ width: 12, height: 12 }} /> {isBangla ? 'ম্যাপে দেখুন' : 'View on Map'}
             <ExternalLink style={{ width: 11, height: 11, opacity: 0.7 }} />
           </a>
         )}
@@ -143,7 +144,9 @@ function ChamberCard({ chamber, index }) {
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
             <MapPin style={{ width: 15, height: 15, color: 'var(--color-text-muted)', marginTop: 2, flexShrink: 0 }} />
             <div>
-              <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>Chamber Location</div>
+              <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
+                {isBangla ? 'চেম্বারের অবস্থান ও ঠিকানা' : 'Chamber Location'}
+              </div>
               <div style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, marginTop: 2 }}>
                 {chamber.address}
               </div>
@@ -163,7 +166,9 @@ function ChamberCard({ chamber, index }) {
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                 <Clock style={{ width: 16, height: 16, color: 'var(--color-primary)', marginTop: 2, flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Visiting Hours & Schedule</div>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    {isBangla ? 'ভিজিটিং সময় ও শিডিউল' : 'Visiting Hours & Schedule'}
+                  </div>
                   <div style={{ fontSize: '0.88rem', color: 'var(--color-text)', fontWeight: 700, marginTop: 2 }}>
                     {visitingHours}
                   </div>
@@ -179,7 +184,7 @@ function ChamberCard({ chamber, index }) {
                 color: '#b91c1c', fontSize: '0.72rem', fontWeight: 700, alignSelf: 'flex-start'
               }}>
                 <Clock style={{ width: 12, height: 12 }} />
-                <span>Closed: {chamber.closed_day}</span>
+                <span>{isBangla ? `ছুটির দিন: ${chamber.closed_day}` : `Closed: ${chamber.closed_day}`}</span>
               </div>
             )}
           </div>
@@ -189,7 +194,7 @@ function ChamberCard({ chamber, index }) {
         {phoneNumbers.length > 0 && (
           <div>
             <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--color-text-muted)', textTransform: 'uppercase', marginBottom: 8 }}>
-              Call for Appointment Serial (সিরিয়ালের জন্য কল করুন)
+              {isBangla ? 'সিরিয়ালের জন্য সরাসরি কল করুন' : 'Call for Appointment Serial'}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {phoneNumbers.map((num, j) => (
@@ -205,7 +210,7 @@ function ChamberCard({ chamber, index }) {
                   }}
                 >
                   <Phone style={{ width: 14, height: 14, color: '#16a34a' }} />
-                  <span>Call {num}</span>
+                  <span>{isBangla ? `কল করুন ${num}` : `Call ${num}`}</span>
                 </a>
               ))}
             </div>
@@ -219,6 +224,9 @@ function ChamberCard({ chamber, index }) {
 // ─── Main DoctorProfile Component ──────────────────────────────────────────
 export default function DoctorProfile() {
   const { slug } = useParams();
+  const { lang, t, formatCurrency, formatNumber, translateSpecialty, formatDate } = useLanguage();
+  const isBangla = lang === 'bn';
+
   const [doctor, setDoctor] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -275,12 +283,15 @@ export default function DoctorProfile() {
         <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--color-error-bg)', color: 'var(--color-error)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
           <AlertCircle style={{ width: 32, height: 32 }} />
         </div>
-        <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 8 }}>Doctor Profile Not Found</h2>
+        <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 8 }}>
+          {isBangla ? 'চিকিৎসকের প্রোফাইল পাওয়া যায়নি' : 'Doctor Profile Not Found'}
+        </h2>
         <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', marginBottom: 24 }}>
-          {error || "We couldn't retrieve the requested doctor profile. It may have been moved or removed."}
+          {error || (isBangla ? 'অনুরোধকৃত চিকিৎসকের প্রোফাইলটি খুঁজে পাওয়া যায়নি। এটি সরানো হয়ে থাকতে পারে।' : "We couldn't retrieve the requested doctor profile. It may have been moved or removed.")}
         </p>
         <Link to="/doctors" className="btn btn-primary">
-          <ArrowLeft style={{ width: 16, height: 16 }} /> Back to Doctors Directory
+          <ArrowLeft style={{ width: 16, height: 16 }} />
+          <span>{isBangla ? 'সব চিকিৎসকের তালিকায় ফিরুন' : 'Back to Doctors Directory'}</span>
         </Link>
       </div>
     );
@@ -310,7 +321,7 @@ export default function DoctorProfile() {
     ? biographyText.slice(0, 280) + '...'
     : biographyText;
 
-  const sourceName = doctor.source_metadata?.name || doctor.source || 'Directory Sources';
+  const sourceName = doctor.source_metadata?.name || doctor.source || (isBangla ? 'ডিরেক্টরি তথ্যসূত্র' : 'Directory Sources');
   const sourceProfileUrl = doctor.source_metadata?.profile_url || doctor.profileUrl;
 
   return (
@@ -327,10 +338,14 @@ export default function DoctorProfile() {
             <CheckCircle2 style={{ width: 22, height: 22, color: '#16a34a' }} />
             <div>
               <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#15803d' }}>
-                Appointment Confirmed! Serial #{bookingSuccess.serialNumber || '14'}
+                {isBangla
+                  ? `অ্যাপয়েন্টমেন্ট নিশ্চিত হয়েছে! সিরিয়াল #${formatNumber(bookingSuccess.serialNumber || 14)}`
+                  : `Appointment Confirmed! Serial #${bookingSuccess.serialNumber || '14'}`}
               </div>
               <div style={{ fontSize: '0.75rem', color: '#166534' }}>
-                Doctor: {doctor.name} • Time: {bookingSuccess.slot || 'Evening Slot'}
+                {isBangla
+                  ? `চিকিৎসক: ${doctor.name} • সময়: ${bookingSuccess.slot || 'সান্ধ্য শিডিউল'}`
+                  : `Doctor: ${doctor.name} • Time: ${bookingSuccess.slot || 'Evening Slot'}`}
               </div>
             </div>
           </div>
@@ -339,7 +354,7 @@ export default function DoctorProfile() {
             className="btn btn-primary"
             style={{ fontSize: '0.78rem', padding: '8px 16px', background: '#16a34a', border: 'none' }}
           >
-            View in Dashboard
+            {isBangla ? 'ড্যাশবোর্ডে দেখুন' : 'View in Dashboard'}
           </Link>
         </div>
       )}
@@ -358,7 +373,7 @@ export default function DoctorProfile() {
           }}
         >
           <ArrowLeft style={{ width: 16, height: 16 }} />
-          <span>All Rajshahi Doctors</span>
+          <span>{isBangla ? 'রাজশাহীর সকল চিকিৎসক' : 'All Rajshahi Doctors'}</span>
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -373,7 +388,7 @@ export default function DoctorProfile() {
             }}
           >
             {copied ? <Check style={{ width: 13, height: 13, color: 'var(--color-success)' }} /> : <Share2 style={{ width: 13, height: 13 }} />}
-            {copied ? 'Link Copied!' : 'Share Profile'}
+            {copied ? (isBangla ? 'লিংক কপি হয়েছে!' : 'Link Copied!') : (isBangla ? 'প্রোফাইল শেয়ার করুন' : 'Share Profile')}
           </button>
         </div>
       </div>
@@ -404,7 +419,7 @@ export default function DoctorProfile() {
                 fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em'
               }}>
                 <Stethoscope style={{ width: 15, height: 15 }} />
-                <span>Specialized Field: {doctor.specialty}</span>
+                <span>{isBangla ? `বিশেষায়িত বিভাগ: ${translateSpecialty(doctor.specialty)}` : `Specialized Field: ${doctor.specialty}`}</span>
               </div>
 
               {doctor.verified ? (
@@ -415,7 +430,7 @@ export default function DoctorProfile() {
                   border: '1px solid rgba(22, 163, 74, 0.25)',
                   fontSize: '0.75rem', fontWeight: 700
                 }}>
-                  <CheckCircle2 style={{ width: 14, height: 14 }} /> Verified Practitioner
+                  <CheckCircle2 style={{ width: 14, height: 14 }} /> {isBangla ? 'যাচাইকৃত চিকিৎসক' : 'Verified Practitioner'}
                 </div>
               ) : (
                 <div style={{
@@ -425,7 +440,7 @@ export default function DoctorProfile() {
                   border: '1px solid var(--color-border)',
                   fontSize: '0.75rem', fontWeight: 600
                 }}>
-                  <BadgeCheck style={{ width: 14, height: 14, color: 'var(--color-primary)' }} /> Registered Directory Profile
+                  <BadgeCheck style={{ width: 14, height: 14, color: 'var(--color-primary)' }} /> {isBangla ? 'নিবন্ধিত ডিরেক্টরি প্রোফাইল' : 'Registered Directory Profile'}
                 </div>
               )}
             </div>
@@ -445,7 +460,7 @@ export default function DoctorProfile() {
 
                 {/* Primary Specialty title */}
                 <div style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)', marginBottom: 6 }}>
-                  {doctor.specialty}
+                  {translateSpecialty(doctor.specialty)}
                 </div>
 
                 {/* Multiple Specialty Badges */}
@@ -460,7 +475,7 @@ export default function DoctorProfile() {
                           border: '1px solid rgba(13, 124, 110, 0.15)'
                         }}
                       >
-                        {sp}
+                        {translateSpecialty(sp)}
                       </span>
                     ))}
                   </div>
@@ -491,10 +506,10 @@ export default function DoctorProfile() {
                       color: '#b45309', fontSize: '0.8rem', fontWeight: 800
                     }}>
                       <Star style={{ width: 14, height: 14, fill: '#f59e0b', stroke: '#f59e0b' }} />
-                      <span>{doctor.rating.toFixed(1)}</span>
+                      <span>{formatNumber(doctor.rating.toFixed(1))}</span>
                       {doctor.reviewCount > 0 && (
                         <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', fontWeight: 500 }}>
-                          ({doctor.reviewCount} reviews)
+                          ({formatNumber(doctor.reviewCount)} {isBangla ? 'টি রিভিউ' : 'reviews'})
                         </span>
                       )}
                     </div>
@@ -520,7 +535,7 @@ export default function DoctorProfile() {
                       color: 'var(--color-primary)', fontSize: '0.8rem', fontWeight: 700
                     }}>
                       <BadgeCheck style={{ width: 14, height: 14 }} />
-                      <span>BMDC: {doctor.bmdcRegistration}</span>
+                      <span>BMDC: {formatNumber(doctor.bmdcRegistration)}</span>
                     </div>
                   )}
 
@@ -530,7 +545,7 @@ export default function DoctorProfile() {
                     background: '#f0fdf4', border: '1.5px solid #86efac',
                     color: '#15803d', fontSize: '0.8rem', fontWeight: 800
                   }}>
-                    <span>Fee: ৳{getConsultationFee(doctor)}</span>
+                    <span>{isBangla ? `পরামর্শ ফি: ${formatCurrency(getConsultationFee(doctor))}` : `Fee: ৳${getConsultationFee(doctor)}`}</span>
                   </div>
                 </div>
               </div>
@@ -550,10 +565,10 @@ export default function DoctorProfile() {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 2 }}>
-                    About the Doctor (ডাক্তার সম্পর্কে)
+                    {isBangla ? 'চিকিৎসক পরিচিতি ও বিবরণ' : 'About the Doctor'}
                   </h3>
                   <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                    Professional background, consultation profile, and clinical service
+                    {isBangla ? 'পেশাদার পটভূমি, কনসাল্টেশন প্রোফাইল ও চিকিৎসাসেবা' : 'Professional background, consultation profile, and clinical service'}
                   </p>
                 </div>
               </div>
@@ -575,7 +590,9 @@ export default function DoctorProfile() {
                     padding: '8px 0 0 0', display: 'inline-flex', alignItems: 'center', gap: 4
                   }}
                 >
-                  {bioExpanded ? 'Show Less ↑' : 'Read Full Biography ↓'}
+                  {bioExpanded
+                    ? (isBangla ? 'সংক্ষেপে দেখুন ↑' : 'Show Less ↑')
+                    : (isBangla ? 'সম্পূর্ণ বায়োগ্রাফি পড়ুন ↓' : 'Read Full Biography ↓')}
                 </button>
               )}
             </div>
@@ -593,10 +610,10 @@ export default function DoctorProfile() {
               </div>
               <div>
                 <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 2 }}>
-                  Specialization & Medical Focus
+                  {isBangla ? 'বিশেষজ্ঞ ক্ষেত্র ও চিকিৎসা পরিধি' : 'Specialization & Medical Focus'}
                 </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                  Clinical specialties, treated conditions, and expertise areas
+                  {isBangla ? 'ক্লিনিক্যাল বিশেষত্ব, চিকিৎসার আওতাধীন রোগসমূহ এবং দক্ষতা' : 'Clinical specialties, treated conditions, and expertise areas'}
                 </p>
               </div>
             </div>
@@ -605,7 +622,7 @@ export default function DoctorProfile() {
             {medicalFocusList.length > 0 && (
               <div style={{ marginBottom: 16 }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 8, letterSpacing: '0.04em' }}>
-                  Areas of Clinical Focus & Treatments
+                  {isBangla ? 'ক্লিনিক্যাল ফোকাস ও চিকিৎসার ক্ষেত্রসমূহ' : 'Areas of Clinical Focus & Treatments'}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {medicalFocusList.map((focusItem, idx) => (
@@ -635,13 +652,15 @@ export default function DoctorProfile() {
                 background: 'var(--color-primary-50)', border: '1px solid rgba(13, 124, 110, 0.15)'
               }}>
                 <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-primary)', letterSpacing: '0.04em' }}>
-                  Primary Specialized Field
+                  {isBangla ? 'প্রধান বিশেষায়িত ক্ষেত্র' : 'Primary Specialized Field'}
                 </div>
                 <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-text)', marginTop: 4 }}>
-                  {doctor.specialty}
+                  {translateSpecialty(doctor.specialty)}
                 </div>
                 <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)', marginTop: 6, lineHeight: 1.5 }}>
-                  Providing specialized patient consultations, expert clinical assessment, and tailored treatment plans in Rajshahi.
+                  {isBangla
+                    ? 'রাজশাহীতে বিশেষজ্ঞ পরামর্শ, নিখুঁত ক্লিনিক্যাল মূল্যায়ন ও সুনির্দিষ্ট চিকিৎসাসেবা প্রদান করছেন।'
+                    : 'Providing specialized patient consultations, expert clinical assessment, and tailored treatment plans in Rajshahi.'}
                 </p>
               </div>
 
@@ -651,14 +670,18 @@ export default function DoctorProfile() {
                 background: 'var(--color-bg)', border: '1px solid var(--color-border)'
               }}>
                 <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-text-muted)', letterSpacing: '0.04em' }}>
-                  Professional Registration
+                  {isBangla ? 'পেশাদার নিবন্ধন' : 'Professional Registration'}
                 </div>
                 <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-text)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <BadgeCheck style={{ width: 18, height: 18, color: 'var(--color-primary)' }} />
-                  {doctor.bmdcRegistration ? `BMDC #${doctor.bmdcRegistration}` : 'Verified Clinical Practitioner'}
+                  {doctor.bmdcRegistration
+                    ? `BMDC #${formatNumber(doctor.bmdcRegistration)}`
+                    : (isBangla ? 'যাচাইকৃত ক্লিনিক্যাল প্র্যাকটিশনার' : 'Verified Clinical Practitioner')}
                 </div>
                 <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)', marginTop: 6, lineHeight: 1.5 }}>
-                  Registered with Bangladesh Medical & Dental Council (BMDC) with active practicing credentials.
+                  {isBangla
+                    ? 'বাংলাদেশ মেডিকেল অ্যান্ড ডেন্টাল কাউন্সিল (BMDC) দ্বারা অনুমোদিত ও সক্রিয় প্র্যাকটিসকারী।'
+                    : 'Registered with Bangladesh Medical & Dental Council (BMDC) with active practicing credentials.'}
                 </p>
               </div>
             </div>
@@ -676,10 +699,10 @@ export default function DoctorProfile() {
               </div>
               <div>
                 <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 2 }}>
-                  Education & Training (শিক্ষা ও প্রশিক্ষণ)
+                  {isBangla ? 'শিক্ষা ও ক্লিনিক্যাল প্রশিক্ষণ' : 'Education & Training'}
                 </h3>
                 <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                  Medical degrees, post-graduate credentials, and clinical fellowships
+                  {isBangla ? 'চিকিৎসাবিজ্ঞান ডিগ্রি, উচ্চতর পোস্ট-গ্র্যাজুয়েট ও ফেলোশিপ' : 'Medical degrees, post-graduate credentials, and clinical fellowships'}
                 </p>
               </div>
             </div>
@@ -688,7 +711,7 @@ export default function DoctorProfile() {
             {qualificationsList.length > 0 && (
               <div style={{ marginBottom: 18 }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 8, letterSpacing: '0.04em' }}>
-                  Degrees & Qualifications
+                  {isBangla ? 'ডিগ্রি ও শিক্ষাগত যোগ্যতা' : 'Degrees & Qualifications'}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {qualificationsList.map((degree, idx) => (
@@ -713,7 +736,7 @@ export default function DoctorProfile() {
             {doctor.fellowships?.length > 0 && (
               <div style={{ marginBottom: 18 }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 8, letterSpacing: '0.04em' }}>
-                  Clinical Fellowships & Memberships
+                  {isBangla ? 'ক্লিনিক্যাল ফেলোশিপ ও পেশাদার সদস্যপদ' : 'Clinical Fellowships & Memberships'}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {doctor.fellowships.map((fellow, idx) => (
@@ -742,7 +765,7 @@ export default function DoctorProfile() {
                 marginBottom: 12
               }}>
                 <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 4 }}>
-                  Specialized Clinical Training
+                  {isBangla ? 'বিশেষায়িত ক্লিনিক্যাল প্রশিক্ষণ' : 'Specialized Clinical Training'}
                 </div>
                 <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-text)', lineHeight: 1.5 }}>
                   {doctor.training}
@@ -760,7 +783,7 @@ export default function DoctorProfile() {
                 <Building2 style={{ width: 20, height: 20, color: 'var(--color-primary)', flexShrink: 0 }} />
                 <div>
                   <div style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-primary)' }}>
-                    Current Workplace / Primary Hospital
+                    {isBangla ? 'বর্তমান কর্মস্থল / প্রধান হাসপাতাল' : 'Current Workplace / Primary Hospital'}
                   </div>
                   <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--color-text)', marginTop: 2 }}>
                     {doctor.workplace}
@@ -788,10 +811,10 @@ export default function DoctorProfile() {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 2 }}>
-                    Chambers & Visiting Schedules (চেম্বার ও সময়সূচী)
+                    {isBangla ? 'চেম্বার ও সাক্ষাতের সময়সূচী' : 'Chambers & Visiting Schedules'}
                   </h3>
                   <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                    Visiting hours, locations and direct phone lines for appointments
+                    {isBangla ? 'রোগী দেখার সময়, চেম্বারের ঠিকানা ও সিরিয়ালের সরাসরি ফোন লাইন' : 'Visiting hours, locations and direct phone lines for appointments'}
                   </p>
                 </div>
               </div>
@@ -802,7 +825,9 @@ export default function DoctorProfile() {
                   background: 'var(--color-primary-50)', border: '1px solid var(--color-primary-100)',
                   borderRadius: '99px', padding: '4px 10px'
                 }}>
-                  {doctor.chambers.length} Chamber{doctor.chambers.length > 1 ? 's' : ''} in Rajshahi
+                  {isBangla
+                    ? `রাজশাহীতে ${formatNumber(doctor.chambers.length)}টি চেম্বার`
+                    : `${doctor.chambers.length} Chamber${doctor.chambers.length > 1 ? 's' : ''} in Rajshahi`}
                 </span>
               )}
             </div>
@@ -817,7 +842,9 @@ export default function DoctorProfile() {
               <div style={{ padding: '24px', textAlign: 'center', background: 'var(--color-bg)', borderRadius: 'var(--radius-lg)' }}>
                 <Info style={{ width: 24, height: 24, color: 'var(--color-text-muted)', margin: '0 auto 8px' }} />
                 <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)' }}>
-                  Chamber visiting schedule not listed online. Please consult hospital directly at {doctor.workplace || 'Rajshahi Medical'}.
+                  {isBangla
+                    ? `অনলাইনে চেম্বারের সময়সূচী তালিকাভুক্ত নেই। অনুগ্রহ করে সরাসরি ${doctor.workplace || 'রাজশাহী মেডিকেল'}-এ যোগাযোগ করুন।`
+                    : `Chamber visiting schedule not listed online. Please consult hospital directly at ${doctor.workplace || 'Rajshahi Medical'}.`}
                 </p>
               </div>
             )}
@@ -836,18 +863,20 @@ export default function DoctorProfile() {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 2 }}>
-                    Patient Reviews & Ratings
+                    {isBangla ? 'রোগীদের রিভিউ ও মূল্যায়ন' : 'Patient Reviews & Ratings'}
                   </h3>
                   <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                    Verified patient consultation feedback
+                    {isBangla ? 'যাচাইকৃত রোগীদের কনসাল্টেশন অভিজ্ঞতা ও মতামত' : 'Verified patient consultation feedback'}
                   </p>
                 </div>
               </div>
 
               {doctor.rating > 0 && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 900, color: '#b45309' }}>★ {doctor.rating.toFixed(1)}</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>({doctor.reviewCount} reviews)</span>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 900, color: '#b45309' }}>★ {formatNumber(doctor.rating.toFixed(1))}</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                    ({formatNumber(doctor.reviewCount)} {isBangla ? 'টি রিভিউ' : 'reviews'})
+                  </span>
                 </div>
               )}
             </div>
@@ -863,7 +892,9 @@ export default function DoctorProfile() {
             ) : (
               <div style={{ padding: '20px', textAlign: 'center', background: 'var(--color-bg)', borderRadius: 'var(--radius-lg)' }}>
                 <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', margin: 0 }}>
-                  No patient reviews have been posted yet. Feedback is collected after verified chamber consultations.
+                  {isBangla
+                    ? 'এখনো কোনো রোগী রিভিউ দেননি। চেম্বারে সরাসরি কনসাল্টেশনের পর মূল্যায়ন সংগ্রহ করা হয়।'
+                    : 'No patient reviews have been posted yet. Feedback is collected after verified chamber consultations.'}
                 </p>
               </div>
             )}
@@ -883,15 +914,17 @@ export default function DoctorProfile() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
               <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--color-success)', boxShadow: '0 0 0 3px rgba(22, 163, 74, 0.2)' }} />
               <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--color-primary)', letterSpacing: '0.04em' }}>
-                Quick Booking Access
+                {isBangla ? 'সহজ অ্যাপয়েন্টমেন্ট সেবা' : 'Quick Booking Access'}
               </span>
             </div>
 
             <h3 style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: 'var(--font-heading)', color: 'var(--color-text)', marginBottom: 8, letterSpacing: '-0.02em' }}>
-              Book an Appointment
+              {isBangla ? 'সিরিয়াল বুকিং করুন' : 'Book an Appointment'}
             </h3>
             <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, marginBottom: 14 }}>
-              Book a verified serial online or call the chamber coordinator directly during consulting hours.
+              {isBangla
+                ? 'অনলাইনে সরাসরি যাচাইকৃত সিরিয়াল নিন অথবা কনসাল্টিং সময়ে সরাসরি যোগাযোগ করুন।'
+                : 'Book a verified serial online or call the chamber coordinator directly during consulting hours.'}
             </p>
 
             {/* Consultation Fee Highlight */}
@@ -903,14 +936,17 @@ export default function DoctorProfile() {
             }}>
               <div>
                 <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Consultation Fee
+                  {isBangla ? 'পরামর্শ ফি' : 'Consultation Fee'}
                 </div>
                 <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#15803d', marginTop: 1 }}>
-                  ৳{getConsultationFee(doctor)} <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#16a34a' }}>/ visit</span>
+                  {formatCurrency(getConsultationFee(doctor))}{' '}
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#16a34a' }}>
+                    {isBangla ? '/ সাক্ষাৎ' : '/ visit'}
+                  </span>
                 </div>
               </div>
               <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#15803d', background: '#dcfce7', padding: '3px 9px', borderRadius: '99px' }}>
-                Standard
+                {isBangla ? 'নিয়মিত ফি' : 'Standard'}
               </div>
             </div>
 
@@ -928,7 +964,7 @@ export default function DoctorProfile() {
               }}
             >
               <Calendar style={{ width: 18, height: 18 }} />
-              Book Serial Online (অনলাইন সিরিয়াল)
+              {isBangla ? 'অনলাইন সিরিয়াল বুকিং' : 'Book Serial Online'}
             </button>
 
             {primaryPhone ? (
@@ -944,13 +980,13 @@ export default function DoctorProfile() {
                   }}
                 >
                   <Phone style={{ width: 16, height: 16, color: 'var(--color-primary)' }} />
-                  Call {primaryPhone}
+                  {isBangla ? `কল করুন ${primaryPhone}` : `Call ${primaryPhone}`}
                 </a>
 
                 {doctor.chambers?.[0]?.appointment_numbers?.length > 1 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
                     <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
-                      Alternative Numbers:
+                      {isBangla ? 'বিকল্প যোগাযোগের নম্বর:' : 'Alternative Numbers:'}
                     </div>
                     {doctor.chambers[0].appointment_numbers.slice(1).map((n, i) => (
                       <a
@@ -976,7 +1012,9 @@ export default function DoctorProfile() {
                 border: '1px solid var(--color-border)', fontSize: '0.8rem', color: 'var(--color-text-secondary)',
                 marginBottom: 16, textAlign: 'center'
               }}>
-                Call hospital reception or visit chamber directly for appointment serial.
+                {isBangla
+                  ? 'অ্যাপয়েন্টমেন্ট সিরিয়ালের জন্য হাসপাতালের রিসেপশনে যোগাযোগ করুন বা চেম্বারে সরাসরি আসুন।'
+                  : 'Call hospital reception or visit chamber directly for appointment serial.'}
               </div>
             )}
 
@@ -989,8 +1027,12 @@ export default function DoctorProfile() {
               }}>
                 <Clock style={{ width: 14, height: 14, color: 'var(--color-primary)', marginTop: 2, flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontWeight: 800, color: 'var(--color-primary)', fontSize: '0.7rem', textTransform: 'uppercase' }}>Main Schedule</div>
-                  <div style={{ fontWeight: 700, marginTop: 2 }}>{doctor.chambers[0].visiting_hours || doctor.chambers[0].visiting_hour}</div>
+                  <div style={{ fontWeight: 800, color: 'var(--color-primary)', fontSize: '0.7rem', textTransform: 'uppercase' }}>
+                    {isBangla ? 'প্রধান সময়সূচী' : 'Main Schedule'}
+                  </div>
+                  <div style={{ fontWeight: 700, marginTop: 2 }}>
+                    {doctor.chambers[0].visiting_hours || doctor.chambers[0].visiting_hour}
+                  </div>
                 </div>
               </div>
             )}
@@ -1004,15 +1046,20 @@ export default function DoctorProfile() {
           }}>
             <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
               <ShieldCheck style={{ width: 16, height: 16, color: 'var(--color-primary)' }} />
-              Patient Checklist
+              {isBangla ? 'রোগীদের জন্য পরামর্শ ও নির্দেশিকা' : 'Patient Checklist'}
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, padding: 0, margin: 0 }}>
-              {[
+              {(isBangla ? [
+                'একই দিনের সিরিয়ালের জন্য সকাল ১১:০০ টার আগে যোগাযোগ করুন।',
+                'পূর্ববর্তী প্রেসক্রিপশন ও সব ডায়াগনস্টিক টেস্ট রিপোর্ট সাথে রাখুন।',
+                'আপনার নির্ধারিত সিরিয়াল সময়ের অন্তত ১৫ মিনিট আগে উপস্থিত হন।',
+                'শারীরিক পরীক্ষার উপযোগী আরামদায়ক পোশাক পরিধান করুন।'
+              ] : [
                 'Call before 11:00 AM for same-day serial booking.',
                 'Bring previous prescriptions & diagnostic test reports.',
                 'Arrive at least 15 minutes before your allotted serial.',
                 'Wear comfortable clothing suitable for clinical examination.'
-              ].map((tip, i) => (
+              ]).map((tip, i) => (
                 <li key={i} style={{ display: 'flex', gap: 8, fontSize: '0.77rem', color: 'var(--color-text-secondary)', lineHeight: 1.45 }}>
                   <CheckCircle2 style={{ width: 13, height: 13, color: 'var(--color-primary)', marginTop: 2, flexShrink: 0 }} />
                   <span>{tip}</span>
@@ -1031,12 +1078,14 @@ export default function DoctorProfile() {
               <Info style={{ width: 15, height: 15, color: 'var(--color-text-muted)', marginTop: 2, flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--color-text)' }}>
-                  Source: {sourceName}
+                  {isBangla ? `তথ্যসূত্র: ${sourceName}` : `Source: ${sourceName}`}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginTop: 2 }}>
                   {doctor.source_metadata?.last_imported_at || doctor.lastScraped
-                    ? `Verified Directory: ${new Date(doctor.source_metadata?.last_imported_at || doctor.lastScraped).toLocaleDateString('en-BD', { year: 'numeric', month: 'short', day: 'numeric' })}`
-                    : 'Rajshahi Healthcare Directory'}
+                    ? (isBangla
+                        ? `যাচাইকৃত ডিরেক্টরি: ${formatDate(doctor.source_metadata?.last_imported_at || doctor.lastScraped)}`
+                        : `Verified Directory: ${new Date(doctor.source_metadata?.last_imported_at || doctor.lastScraped).toLocaleDateString('en-BD', { year: 'numeric', month: 'short', day: 'numeric' })}`)
+                    : (isBangla ? 'রাজশাহী ডিজিটাল স্বাস্থ্য ডিরেক্টরি' : 'Rajshahi Healthcare Directory')}
                 </div>
                 {sourceProfileUrl && (
                   <a
@@ -1049,12 +1098,12 @@ export default function DoctorProfile() {
                       marginTop: 8, textDecoration: 'none'
                     }}
                   >
-                    View Original Directory Profile <ExternalLink style={{ width: 10, height: 10 }} />
+                    {isBangla ? 'মূল ডিরেক্টরি প্রোফাইল দেখুন' : 'View Original Directory Profile'} <ExternalLink style={{ width: 10, height: 10 }} />
                   </a>
                 )}
                 {doctor.profile_claim && (
                   <div style={{ fontSize: '0.65rem', color: 'var(--color-text-muted)', marginTop: 6 }}>
-                    Status: {doctor.profile_claim}
+                    {isBangla ? `স্ট্যাটাস: ${doctor.profile_claim}` : `Status: ${doctor.profile_claim}`}
                   </div>
                 )}
               </div>

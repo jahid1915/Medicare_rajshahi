@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_fexo-120-tablet-120mg-medicine-medicine-120mg_831cde2c",
+  "slug": "fexo-120-tablet-120mg-medicine-medicine-120mg",
+  "identity": {
+    "brandName": "fexo 120 tablet 120mg Medicine",
+    "genericName": "Fexofenadine Hydrochloride",
+    "activeIngredients": [
+      "Fexofenadine Hydrochloride"
+    ],
+    "strength": "120mg",
+    "dosageForm": "Medicine",
+    "variant": null,
+    "packageSize": "Tablet-(120mg)",
+    "manufacturer": "Square Pharmaceuticals PLC. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Allergy Immune System",
+    "categorySlug": "allergy-immune-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Allergy Immune System",
+      "Medicine"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 10.8,
+    "listPrice": 12,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(120mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T08:03:31.285Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/original.webp",
+      "url": "/api/medicines/storage/medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/original.webp",
+      "width": 480,
+      "height": 347,
+      "mimeType": "image/webp",
+      "checksumSha256": "5e7d5b25677e4d4fd2be50cf26eed1e409635282f0bce912df6b9dd478189e53",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/detail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/detail.webp",
+        "checksumSha256": "804bda127934be42a5541235855c67462c01b712cba90ea13900a26125b0179d"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/thumbnail.webp",
+        "checksumSha256": "086dcd9556c892f7c6c875e4aee2d66b57948611020c8839e926af9fcec5784d"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "fexo-120-tablet-120mg.png",
+        "checksumSha256": "831cde2cbbd390033410fce74d0c5dd264878909d3689f95ac192e99d3cbb738",
+        "path": "D:\\Medi\\arogga_medicine_categories\\14_allergy_immune_system\\fexo-120-tablet-120mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/7546/fexo-120-tablet-120mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:03:31.285Z",
+    "lastUpdatedAt": "2026-10-28T08:03:31.285Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:03:31.285Z"
+  }
+}

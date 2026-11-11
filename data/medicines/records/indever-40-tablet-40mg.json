@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_indever-40-tablet-40mg_7353add1",
+  "slug": "indever-40-tablet-40mg",
+  "identity": {
+    "brandName": "Indever 40",
+    "genericName": "Propranolol Hydrochloride",
+    "activeIngredients": [
+      "Propranolol Hydrochloride"
+    ],
+    "strength": "40mg",
+    "dosageForm": "Tablet",
+    "variant": null,
+    "packageSize": "Tablet-(40mg)",
+    "manufacturer": null,
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "Central Nervous System",
+    "categorySlug": "central-nervous-system",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "Central Nervous System",
+      "Tablet"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 13.5,
+    "listPrice": 15,
+    "discountPercent": 10,
+    "priceUnit": "Tablet-(40mg)",
+    "availability": "available",
+    "lastVerifiedAt": "2026-10-28T07:59:41.190Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/original.webp",
+      "url": "/api/medicines/storage/medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/original.webp",
+      "width": 480,
+      "height": 344,
+      "mimeType": "image/webp",
+      "checksumSha256": "e3529fef8bc4858735f32156a26860428a79fcf21dbd56db3e4b3755488d2e0a",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/detail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/detail.webp",
+        "checksumSha256": "2d6d11b1d463dd9d60ac628e4e701af66405f7549067047631b85c2d4555b68c"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/thumbnail.webp",
+        "checksumSha256": "f7fc9d5417e99865322c5debf49da223779f25e079cc20659f54ee653b5e5f93"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "indever-40-tablet-40mg.png",
+        "checksumSha256": "7353add17f5515ffe3bad845253e31e892f111077e905487b36a552311417630",
+        "path": "D:\\Medi\\arogga_medicine_categories\\08_central_nervous_system\\indever-40-tablet-40mg.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/9399/indever-40-tablet-40mg"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T07:59:41.190Z",
+    "lastUpdatedAt": "2026-10-28T07:59:41.190Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T07:59:41.190Z"
+  }
+}

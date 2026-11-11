@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "med_sevorane-inhaler-inhalation-inhalation_3534ad2b",
+  "slug": "sevorane-inhaler-inhalation-inhalation",
+  "identity": {
+    "brandName": "Sevorane Inhaler Inhalation",
+    "genericName": "Sevoflurane",
+    "activeIngredients": [
+      "Sevoflurane"
+    ],
+    "strength": null,
+    "dosageForm": "Inhalation",
+    "variant": null,
+    "packageSize": null,
+    "manufacturer": "Unimed Unihealth Pharmaceuticals Ltd. >",
+    "countryOfOrigin": "Bangladesh",
+    "sku": null,
+    "barcode": null
+  },
+  "classification": {
+    "categoryId": null,
+    "categoryName": "General Anesthesia",
+    "categorySlug": "general-anesthesia",
+    "subcategoryId": null,
+    "subcategoryName": null,
+    "therapeuticClass": null,
+    "routeOfAdministration": null,
+    "prescriptionStatus": "unknown",
+    "tags": [
+      "General Anesthesia",
+      "Inhalation"
+    ]
+  },
+  "commerce": {
+    "currency": "BDT",
+    "sellingPrice": 513021.84,
+    "listPrice": 570024.27,
+    "discountPercent": 10,
+    "priceUnit": "unit",
+    "availability": "out_of_stock",
+    "lastVerifiedAt": "2026-10-28T08:05:48.220Z"
+  },
+  "images": {
+    "primary": {
+      "storageKey": "medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/original.webp",
+      "url": "/api/medicines/storage/medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/original.webp",
+      "width": 480,
+      "height": 343,
+      "mimeType": "image/webp",
+      "checksumSha256": "88e5038960a6f1e4ee9323dfad34d737be5a498dfbdefcc5fe943c8a56ece5b9",
+      "verificationStatus": "verified"
+    },
+    "gallery": [
+      {
+        "role": "detail",
+        "storageKey": "medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/detail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/detail.webp",
+        "checksumSha256": "1647158e759a130c80077d8e22e7dab2a9533c0d356e592f3690dc8f812aec73"
+      },
+      {
+        "role": "thumbnail",
+        "storageKey": "medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/thumbnail.webp",
+        "url": "/api/medicines/storage/medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/thumbnail.webp",
+        "checksumSha256": "368be14406056d50ea4704096c9ec46589f9784e39f9223b7d3c2a6eb979702b"
+      }
+    ],
+    "thumbnailUrl": "/api/medicines/storage/medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/thumbnail.webp",
+    "detailUrl": "/api/medicines/storage/medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/detail.webp"
+  },
+  "content": {
+    "summary": null,
+    "introduction": null,
+    "indications": [],
+    "mechanismOfAction": null,
+    "pharmacology": null,
+    "dosageAndAdministration": null,
+    "adultDose": null,
+    "pediatricDose": null,
+    "contraindications": [],
+    "precautions": [],
+    "sideEffects": [],
+    "seriousAdverseEffects": [],
+    "drugInteractions": [],
+    "pregnancyAndBreastfeeding": null,
+    "overdose": null,
+    "storageInstructions": "Store below 30°C in a dry place protected from light.",
+    "patientCounselling": [],
+    "safetyAdvice": [],
+    "faqs": [],
+    "relatedMedicineIds": []
+  },
+  "provenance": {
+    "sourceScreenshots": [
+      {
+        "filename": "sevorane-inhaler.png",
+        "checksumSha256": "3534ad2b2c6be57efc0fda1f2cdcf56e1856307961d3c5db329f44ffec8eae49",
+        "path": "D:\\Medi\\arogga_medicine_categories\\17_general_anesthesia\\sevorane-inhaler.png"
+      }
+    ],
+    "sourcePages": [
+      "https://www.arogga.com/product/25943/sevorane-inhaler"
+    ],
+    "fieldSources": {
+      "brandName": "screenshot_hero",
+      "genericName": "screenshot_hero",
+      "sellingPrice": "screenshot_hero"
+    },
+    "extractedAt": "2026-10-28T08:05:48.220Z",
+    "lastUpdatedAt": "2026-10-28T08:05:48.220Z",
+    "verificationStatus": "verified",
+    "reviewNotes": []
+  },
+  "publication": {
+    "status": "published",
+    "publishedAt": "2026-10-28T08:05:48.220Z"
+  }
+}
