@@ -58,6 +58,19 @@ frontend/playwright-report/
 *.log
 npm-debug.log*
 
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+python-ai/.venv/
+python-ai/__pycache__/
+python-ai/**/__pycache__/
+
 # IDE & OS files
 .vscode/
 .idea/
