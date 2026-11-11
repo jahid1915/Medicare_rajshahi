@@ -1,0 +1,32 @@
+model_name: "niramoy_ckd_risk_screener"
+version: "1.0.0"
+task_type: "binary_classification"
+features:
+  - "age"
+  - "systolic_bp"
+  - "diastolic_bp"
+  - "bmi"
+  - "fasting_blood_glucose"
+  - "urine_albumin_dipstick"
+  - "serum_creatinine"
+  - "history_hypertension"
+target: "has_ckd"
+patient_id_col: "patient_id"
+
+hyperparameters:
+  max_depth: 4
+  n_estimators: 150
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+
+calibration:
+  method: "isotonic"
+  cv_folds: 5
+
+paths:
+  train_data: "datasets/ckd_train.csv"
+  test_data: "datasets/ckd_test.csv"
+  artifact_dir: "artifacts/ckd/"
+

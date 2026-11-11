@@ -1,0 +1,29 @@
+model_name: "niramoy_ecg_sensor_fusion"
+version: "1.0.0"
+task_type: "multiclass_classification"
+sampling_rate_hz: 500
+accelerometer_rate_hz: 100
+window_size_seconds: 5
+num_classes: 4
+target_classes:
+  0: "Normal Sinus Rhythm"
+  1: "Atrial Fibrillation"
+  2: "Premature Ventricular Contraction"
+  3: "Sinus Tachycardia / Bradycardia"
+
+filters:
+  lowcut_hz: 0.5
+  highcut_hz: 45.0
+  notch_hz: 50.0
+  wavelet: "db4"
+
+hyperparameters:
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 25
+  dropout: 0.3
+  random_state: 42
+
+paths:
+  artifact_dir: "artifacts/ecg/"
+

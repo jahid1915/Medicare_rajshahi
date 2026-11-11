@@ -1,0 +1,3173 @@
+{
+  "Doctor": {
+    "fields": {
+      "name": {
+        "type": "String",
+        "enum": []
+      },
+      "slug": {
+        "type": "String",
+        "enum": []
+      },
+      "normalized_name": {
+        "type": "String",
+        "enum": []
+      },
+      "source_names": {
+        "type": "Array"
+      },
+      "specialty": {
+        "type": "String",
+        "enum": []
+      },
+      "specialties": {
+        "type": "Array"
+      },
+      "qualifications": {
+        "type": "String",
+        "enum": []
+      },
+      "degrees": {
+        "type": "Array"
+      },
+      "fellowships": {
+        "type": "Array"
+      },
+      "training": {
+        "type": "String",
+        "enum": []
+      },
+      "education_training": {
+        "type": "Array"
+      },
+      "medical_focus": {
+        "type": "Array"
+      },
+      "designation": {
+        "type": "String",
+        "enum": []
+      },
+      "workplace": {
+        "type": "String",
+        "enum": []
+      },
+      "experience": {
+        "type": "String",
+        "enum": []
+      },
+      "biography": {
+        "type": "String",
+        "enum": []
+      },
+      "bmdcRegistration": {
+        "type": "String",
+        "enum": []
+      },
+      "verified": {
+        "type": "Boolean"
+      },
+      "rating": {
+        "type": "Number"
+      },
+      "reviewCount": {
+        "type": "Number"
+      },
+      "reviews_data.rating": {
+        "type": "Number"
+      },
+      "reviews_data.review_count": {
+        "type": "Number"
+      },
+      "reviews_data.reviews": {
+        "type": "Array"
+      },
+      "profile_claim": {
+        "type": "String",
+        "enum": []
+      },
+      "chambers": {
+        "type": "Array"
+      },
+      "imageUrl": {
+        "type": "String",
+        "enum": []
+      },
+      "profileUrl": {
+        "type": "String",
+        "enum": []
+      },
+      "source": {
+        "type": "String",
+        "enum": []
+      },
+      "source_metadata.name": {
+        "type": "String",
+        "enum": []
+      },
+      "source_metadata.profile_url": {
+        "type": "String",
+        "enum": []
+      },
+      "source_metadata.last_imported_at": {
+        "type": "Date"
+      },
+      "lastScraped": {
+        "type": "Date"
+      },
+      "city": {
+        "type": "String",
+        "enum": []
+      },
+      "country": {
+        "type": "String",
+        "enum": []
+      },
+      "is_active": {
+        "type": "Boolean"
+      },
+      "isOutdated": {
+        "type": "Boolean"
+      },
+      "adminNotes": {
+        "type": "String",
+        "enum": []
+      },
+      "user_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "hospital_id": {
+        "type": "ObjectId",
+        "ref": "Hospital"
+      },
+      "consultation_fee": {
+        "type": "Number"
+      },
+      "currency": {
+        "type": "String",
+        "enum": []
+      },
+      "available_for_telemedicine": {
+        "type": "Boolean"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "slug": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "normalized_name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "verified": -1,
+          "rating": -1,
+          "reviewCount": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "specialty": 1,
+          "verified": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "workplace": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "user_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "chambers.name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "slug": 1,
+          "is_active": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "specialty": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "specialties": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "workplace": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "verified": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "rating": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "city": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "profileUrl": 1
+        },
+        {
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "source_metadata.profile_url": 1
+        },
+        {
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "bmdcRegistration": 1
+        },
+        {
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "name": "text",
+          "specialty": "text",
+          "qualifications": "text",
+          "designation": "text",
+          "workplace": "text",
+          "medical_focus": "text"
+        },
+        {
+          "weights": {
+            "name": 10,
+            "specialty": 5,
+            "designation": 3,
+            "qualifications": 2,
+            "workplace": 2,
+            "medical_focus": 2
+          },
+          "background": true
+        }
+      ]
+    ]
+  },
+  "DoctorBranch": {
+    "fields": {
+      "doctorId": {
+        "type": "ObjectId",
+        "ref": "Doctor"
+      },
+      "name": {
+        "type": "String",
+        "enum": []
+      },
+      "address": {
+        "type": "String",
+        "enum": []
+      },
+      "city": {
+        "type": "String",
+        "enum": []
+      },
+      "phone": {
+        "type": "String",
+        "enum": []
+      },
+      "roomNumber": {
+        "type": "String",
+        "enum": []
+      },
+      "consultationFee": {
+        "type": "Number"
+      },
+      "latitude": {
+        "type": "Number"
+      },
+      "longitude": {
+        "type": "Number"
+      },
+      "active": {
+        "type": "Boolean"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "doctorId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctorId": 1,
+          "active": 1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "DoctorSchedule": {
+    "fields": {
+      "doctorId": {
+        "type": "ObjectId",
+        "ref": "Doctor"
+      },
+      "branchId": {
+        "type": "ObjectId",
+        "ref": "DoctorBranch"
+      },
+      "dayOfWeek": {
+        "type": "Number"
+      },
+      "dayName": {
+        "type": "String",
+        "enum": []
+      },
+      "startTime": {
+        "type": "String",
+        "enum": []
+      },
+      "endTime": {
+        "type": "String",
+        "enum": []
+      },
+      "slotDuration": {
+        "type": "Number"
+      },
+      "maxPatients": {
+        "type": "Number"
+      },
+      "consultationType": {
+        "type": "String",
+        "enum": [
+          "in_person",
+          "online",
+          "both"
+        ]
+      },
+      "active": {
+        "type": "Boolean"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "doctorId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "branchId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctorId": 1,
+          "branchId": 1,
+          "dayOfWeek": 1,
+          "active": 1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "Appointment": {
+    "fields": {
+      "appointmentId": {
+        "type": "String",
+        "enum": []
+      },
+      "serialNumber": {
+        "type": "String",
+        "enum": []
+      },
+      "patientId": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "patient_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "doctorId": {
+        "type": "ObjectId",
+        "ref": "Doctor"
+      },
+      "doctor_id": {
+        "type": "ObjectId",
+        "ref": "Doctor"
+      },
+      "branchId": {
+        "type": "ObjectId",
+        "ref": "DoctorBranch"
+      },
+      "branch_id": {
+        "type": "ObjectId",
+        "ref": "DoctorBranch"
+      },
+      "facility_id": {
+        "type": "ObjectId",
+        "ref": "Hospital"
+      },
+      "chamber_index": {
+        "type": "Number"
+      },
+      "appointmentDate": {
+        "type": "Date"
+      },
+      "appointment_date": {
+        "type": "Date"
+      },
+      "startTime": {
+        "type": "String",
+        "enum": []
+      },
+      "endTime": {
+        "type": "String",
+        "enum": []
+      },
+      "time_slot": {
+        "type": "String",
+        "enum": []
+      },
+      "appointmentType": {
+        "type": "String",
+        "enum": [
+          "Online Consultation",
+          "In-person Consultation",
+          "in_person",
+          "video_call",
+          "phone_call",
+          "online",
+          "ONLINE",
+          "IN_PERSON",
+          "ONLINE_CONSULTATION",
+          "IN_PERSON_CONSULTATION",
+          "chamber",
+          "CHAMBER",
+          "offline"
+        ]
+      },
+      "consultation_type": {
+        "type": "String",
+        "enum": []
+      },
+      "consultationFee": {
+        "type": "Number"
+      },
+      "consultation_fee": {
+        "type": "Number"
+      },
+      "currency": {
+        "type": "String",
+        "enum": []
+      },
+      "status": {
+        "type": "String",
+        "enum": [
+          "PENDING_PAYMENT",
+          "CONFIRMED",
+          "WAITING",
+          "IN_PROGRESS",
+          "COMPLETED",
+          "CANCELLED",
+          "NO_SHOW",
+          "REFUND_PENDING",
+          "REFUNDED",
+          "EXPIRED",
+          "RESCHEDULED",
+          "pending",
+          "awaiting_payment",
+          "confirmed",
+          "waiting",
+          "in_progress",
+          "completed",
+          "cancelled",
+          "no_show"
+        ]
+      },
+      "paymentStatus": {
+        "type": "String",
+        "enum": [
+          "UNPAID",
+          "PENDING",
+          "PAID",
+          "FAILED",
+          "CANCELLED",
+          "REFUNDED",
+          "unpaid",
+          "pending",
+          "paid",
+          "failed"
+        ]
+      },
+      "paymentId": {
+        "type": "ObjectId",
+        "ref": "Payment"
+      },
+      "sslTransactionId": {
+        "type": "String",
+        "enum": []
+      },
+      "order_id": {
+        "type": "ObjectId",
+        "ref": "Order"
+      },
+      "holdExpiresAt": {
+        "type": "Date"
+      },
+      "emailDeliveryStatus": {
+        "type": "String",
+        "enum": [
+          "PENDING",
+          "SENT",
+          "FAILED"
+        ]
+      },
+      "pdfUrl": {
+        "type": "String",
+        "enum": []
+      },
+      "pdfAccessTokenHash": {
+        "type": "String",
+        "enum": []
+      },
+      "pdfAccessTokenExpiresAt": {
+        "type": "Date"
+      },
+      "patientName": {
+        "type": "String",
+        "enum": []
+      },
+      "patient_name": {
+        "type": "String",
+        "enum": []
+      },
+      "patientEmail": {
+        "type": "String",
+        "enum": []
+      },
+      "patientPhone": {
+        "type": "String",
+        "enum": []
+      },
+      "patient_phone": {
+        "type": "String",
+        "enum": []
+      },
+      "gender": {
+        "type": "String",
+        "enum": []
+      },
+      "age": {
+        "type": "String",
+        "enum": []
+      },
+      "address": {
+        "type": "String",
+        "enum": []
+      },
+      "emergencyContact": {
+        "type": "String",
+        "enum": []
+      },
+      "bloodGroup": {
+        "type": "String",
+        "enum": []
+      },
+      "consultationReason": {
+        "type": "String",
+        "enum": []
+      },
+      "family_member_name": {
+        "type": "String",
+        "enum": []
+      },
+      "symptoms": {
+        "type": "String",
+        "enum": []
+      },
+      "ai_triage_summary": {
+        "type": "String",
+        "enum": []
+      },
+      "doctor_notes": {
+        "type": "String",
+        "enum": []
+      },
+      "cancelled_at": {
+        "type": "Date"
+      },
+      "cancel_reason": {
+        "type": "String",
+        "enum": []
+      },
+      "completed_at": {
+        "type": "Date"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "appointmentId": 1
+        },
+        {
+          "unique": true,
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "serialNumber": 1
+        },
+        {
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "patientId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctorId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "branchId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "paymentStatus": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "sslTransactionId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "holdExpiresAt": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctorId": 1,
+          "appointmentDate": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "patientEmail": 1,
+          "appointmentDate": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctorId": 1,
+          "branchId": 1,
+          "appointmentDate": 1,
+          "time_slot": 1
+        },
+        {
+          "unique": true,
+          "partialFilterExpression": {
+            "status": {
+              "$in": [
+                "CONFIRMED",
+                "confirmed",
+                "PENDING_PAYMENT",
+                "awaiting_payment"
+              ]
+            }
+          },
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctorId": 1,
+          "branchId": 1,
+          "appointmentDate": 1,
+          "time_slot": 1,
+          "status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "patientId": 1,
+          "appointmentDate": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "status": 1,
+          "holdExpiresAt": 1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "Medicine": {
+    "fields": {
+      "full_name": {
+        "type": "String",
+        "enum": []
+      },
+      "source_form": {
+        "type": "String",
+        "enum": []
+      },
+      "categories": {
+        "type": "Array"
+      },
+      "base_unit": {
+        "type": "String",
+        "enum": []
+      },
+      "sales_unit": {
+        "type": "String",
+        "enum": []
+      },
+      "source_discount": {
+        "type": "String",
+        "enum": []
+      },
+      "currency": {
+        "type": "String",
+        "enum": []
+      },
+      "release_characteristics": {
+        "type": "String",
+        "enum": []
+      },
+      "overview": {
+        "type": "Embedded"
+      },
+      "medical_description": {
+        "type": "Embedded"
+      },
+      "safety_advices": {
+        "type": "Embedded"
+      },
+      "verification": {
+        "type": "Embedded"
+      },
+      "alternative_brands": {
+        "type": "Array"
+      },
+      "source_raw": {
+        "type": "Mixed"
+      },
+      "source_hash": {
+        "type": "String",
+        "enum": []
+      },
+      "source_file_hash": {
+        "type": "String",
+        "enum": []
+      },
+      "last_updated": {
+        "type": "Date"
+      },
+      "slug": {
+        "type": "String",
+        "enum": []
+      },
+      "brand_name": {
+        "type": "String",
+        "enum": []
+      },
+      "generic_name": {
+        "type": "String",
+        "enum": []
+      },
+      "category": {
+        "type": "String",
+        "enum": [
+          "Analgesic & Antipyretic",
+          "Gastrointestinal",
+          "Antibiotic",
+          "Antihistamine",
+          "Cardiovascular",
+          "Antidiabetic",
+          "Vitamin & Mineral",
+          "Respiratory",
+          "Dermatological",
+          "Neurological & Psychiatric",
+          "Ophthalmic",
+          "Emergency & Critical",
+          "Other",
+          "Cerebrovascular System",
+          "Miscellaneous",
+          "Anemia & Other Blood Disorders",
+          "Anemia Other Blood Disorders",
+          "Eye Preparations",
+          "ENT Preparations",
+          "Ent Preparations",
+          "Chemotherapy & Immunosuppressants",
+          "Chemotherapy Immunosuppressants",
+          "Musculoskeletal Systems",
+          "Central Nervous System",
+          "Endocrine & Metabolic System",
+          "Endocrine Metabolic System",
+          "Dermatological Preparations",
+          "Analgesic & Antipyretic",
+          "Analgesic Antipyretic",
+          "Vitamin Mineral & Nutritional Deficiency",
+          "Vitamin Mineral Nutritional Deficiency",
+          "Gastrointestinal System",
+          "Allergy & Immune System",
+          "Allergy Immune System",
+          "Respiratory System",
+          "Bone Formation & Disorders",
+          "Bone Formation Disorders",
+          "General Anesthesia"
+        ]
+      },
+      "category_id": {
+        "type": "ObjectId",
+        "ref": "MedicineCategory"
+      },
+      "subcategory_id": {
+        "type": "ObjectId",
+        "ref": "MedicineCategory"
+      },
+      "therapeutic_class": {
+        "type": "String",
+        "enum": []
+      },
+      "manufacturer": {
+        "type": "String",
+        "enum": []
+      },
+      "dosage_form": {
+        "type": "String",
+        "enum": [
+          "Tablet",
+          "Capsule",
+          "Syrup",
+          "Suspension",
+          "Injection",
+          "Ointment",
+          "Eye Drops",
+          "Inhaler",
+          "Sachet",
+          "Powder",
+          "Other",
+          "Eye/Ear Drops",
+          "Topical/Ointment",
+          "Gel",
+          "Lotion",
+          "Suppository",
+          "IV Infusion",
+          "Iv Infusion",
+          "Infusion",
+          "Drops",
+          "Pediatric Drops",
+          "Paediatric Drops",
+          "Cream",
+          "Solution",
+          "Spray",
+          "Nasal Spray",
+          "Vial",
+          "Ampoule"
+        ]
+      },
+      "strength": {
+        "type": "String",
+        "enum": []
+      },
+      "unit": {
+        "type": "String",
+        "enum": []
+      },
+      "unit_price": {
+        "type": "Number"
+      },
+      "requires_prescription": {
+        "type": "Boolean"
+      },
+      "is_otc": {
+        "type": "Boolean"
+      },
+      "description": {
+        "type": "String",
+        "enum": []
+      },
+      "indications": {
+        "type": "String",
+        "enum": []
+      },
+      "dosage_guidelines": {
+        "type": "String",
+        "enum": []
+      },
+      "side_effects": {
+        "type": "String",
+        "enum": []
+      },
+      "precautions": {
+        "type": "String",
+        "enum": []
+      },
+      "image_url": {
+        "type": "String",
+        "enum": []
+      },
+      "images": {
+        "type": "Mixed"
+      },
+      "faqs": {
+        "type": "Array"
+      },
+      "related_medicine_ids": {
+        "type": "Array"
+      },
+      "active_ingredients": {
+        "type": "Array"
+      },
+      "is_active": {
+        "type": "Boolean"
+      },
+      "publication_status": {
+        "type": "String",
+        "enum": [
+          "published",
+          "draft",
+          "needs_review",
+          "archived"
+        ]
+      },
+      "source_key": {
+        "type": "String",
+        "enum": []
+      },
+      "source_id": {
+        "type": "String",
+        "enum": []
+      },
+      "source_url": {
+        "type": "String",
+        "enum": []
+      },
+      "source_category": {
+        "type": "String",
+        "enum": []
+      },
+      "source_updated_at": {
+        "type": "Date"
+      },
+      "source_imported_at": {
+        "type": "Date"
+      },
+      "external_mrp": {
+        "type": "Number"
+      },
+      "external_selling_price": {
+        "type": "Number"
+      },
+      "external_discount_percent": {
+        "type": "Number"
+      },
+      "external_availability": {
+        "type": "String",
+        "enum": []
+      },
+      "pack_size": {
+        "type": "String",
+        "enum": []
+      },
+      "description_status": {
+        "type": "String",
+        "enum": [
+          "unverified",
+          "educational",
+          "verified_indication"
+        ]
+      },
+      "content_rights_reference": {
+        "type": "String",
+        "enum": []
+      },
+      "image_rights_reference": {
+        "type": "String",
+        "enum": []
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "brand_name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "generic_name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "category": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "manufacturer": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "publication_status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "slug": 1
+        },
+        {
+          "unique": true,
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "category": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "categories": 1,
+          "brand_name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "source_key": 1,
+          "source_id": 1
+        },
+        {
+          "unique": true,
+          "partialFilterExpression": {
+            "source_key": {
+              "$type": "string"
+            },
+            "source_id": {
+              "$type": "string"
+            }
+          },
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "brand_name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "generic_name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "brand_name": "text",
+          "generic_name": "text",
+          "manufacturer": "text",
+          "category": "text"
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "Pharmacy": {
+    "fields": {
+      "name": {
+        "type": "String",
+        "enum": []
+      },
+      "slug": {
+        "type": "String",
+        "enum": []
+      },
+      "license_number": {
+        "type": "String",
+        "enum": []
+      },
+      "owner_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "owner_user_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "ownerUserId": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "phone": {
+        "type": "String",
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "enum": []
+      },
+      "address": {
+        "type": "String",
+        "enum": []
+      },
+      "area": {
+        "type": "String",
+        "enum": []
+      },
+      "category": {
+        "type": "String",
+        "enum": []
+      },
+      "source_record_id": {
+        "type": "String",
+        "enum": []
+      },
+      "source_file": {
+        "type": "String",
+        "enum": []
+      },
+      "raw_opening_hours": {
+        "type": "String",
+        "enum": []
+      },
+      "coordinate_status": {
+        "type": "String",
+        "enum": [
+          "verified",
+          "plus_code_resolved",
+          "unverified"
+        ]
+      },
+      "google_maps_search_url": {
+        "type": "String",
+        "enum": []
+      },
+      "possible_duplicate_of": {
+        "type": "String",
+        "enum": []
+      },
+      "is_duplicate": {
+        "type": "Boolean"
+      },
+      "area_verified": {
+        "type": "Boolean"
+      },
+      "schedule.saturday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.saturday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.saturday.closed": {
+        "type": "Boolean"
+      },
+      "schedule.sunday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.sunday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.sunday.closed": {
+        "type": "Boolean"
+      },
+      "schedule.monday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.monday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.monday.closed": {
+        "type": "Boolean"
+      },
+      "schedule.tuesday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.tuesday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.tuesday.closed": {
+        "type": "Boolean"
+      },
+      "schedule.wednesday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.wednesday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.wednesday.closed": {
+        "type": "Boolean"
+      },
+      "schedule.thursday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.thursday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.thursday.closed": {
+        "type": "Boolean"
+      },
+      "schedule.friday.open": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.friday.close": {
+        "type": "String",
+        "enum": []
+      },
+      "schedule.friday.closed": {
+        "type": "Boolean"
+      },
+      "city": {
+        "type": "String",
+        "enum": []
+      },
+      "district": {
+        "type": "String",
+        "enum": []
+      },
+      "latitude": {
+        "type": "Number"
+      },
+      "longitude": {
+        "type": "Number"
+      },
+      "rating": {
+        "type": "Number"
+      },
+      "review_count": {
+        "type": "Number"
+      },
+      "is_verified": {
+        "type": "Boolean"
+      },
+      "is_active": {
+        "type": "Boolean"
+      },
+      "active": {
+        "type": "Boolean"
+      },
+      "is_24_7": {
+        "type": "Boolean"
+      },
+      "opening_hours.open": {
+        "type": "String",
+        "enum": []
+      },
+      "opening_hours.close": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_available": {
+        "type": "Boolean"
+      },
+      "delivery_areas": {
+        "type": "Array"
+      },
+      "delivery_eta_mins": {
+        "type": "Number"
+      },
+      "delivery_fee": {
+        "type": "Number"
+      },
+      "free_delivery_above": {
+        "type": "Number"
+      },
+      "banner_image": {
+        "type": "String",
+        "enum": []
+      },
+      "featured_notice": {
+        "type": "String",
+        "enum": []
+      },
+      "accepted_payment_methods": {
+        "type": "Array"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "is_active": 1,
+          "is_verified": -1,
+          "name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "is_24_7": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "delivery_available": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "name": "text",
+          "address": "text",
+          "area": "text"
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "city": 1,
+          "area": 1,
+          "is_active": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "source_record_id": 1
+        },
+        {
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "owner_id": 1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "PharmacyInventory": {
+    "fields": {
+      "pharmacy_id": {
+        "type": "ObjectId",
+        "ref": "Pharmacy"
+      },
+      "medicine_id": {
+        "type": "ObjectId",
+        "ref": "Medicine"
+      },
+      "stock_quantity": {
+        "type": "Number"
+      },
+      "reserved_quantity": {
+        "type": "Number"
+      },
+      "available_quantity": {
+        "type": "Number"
+      },
+      "unit_price": {
+        "type": "Number"
+      },
+      "discounted_price": {
+        "type": "Number"
+      },
+      "batch_number": {
+        "type": "String",
+        "enum": []
+      },
+      "expiry_date": {
+        "type": "Date"
+      },
+      "in_stock": {
+        "type": "Boolean"
+      },
+      "reorder_level": {
+        "type": "Number"
+      },
+      "stock_status": {
+        "type": "String",
+        "enum": [
+          "IN_STOCK",
+          "LOW_STOCK",
+          "OUT_OF_STOCK",
+          "EXPIRED"
+        ]
+      },
+      "demand_trend": {
+        "type": "String",
+        "enum": [
+          "Surging",
+          "High Demand",
+          "Stable",
+          "Low Demand"
+        ]
+      },
+      "trend_reason": {
+        "type": "String",
+        "enum": []
+      },
+      "risk_level": {
+        "type": "String",
+        "enum": [
+          "Critical Shortage",
+          "Surge Warning",
+          "Normal",
+          "Overstocked"
+        ]
+      },
+      "last_updated_by": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "is_active": {
+        "type": "Boolean"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "pharmacy_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "medicine_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "expiry_date": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "in_stock": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "stock_status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "pharmacy_id": 1,
+          "medicine_id": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "pharmacy_id": 1,
+          "stock_status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "in_stock": 1,
+          "stock_quantity": 1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "Order": {
+    "fields": {
+      "order_number": {
+        "type": "String",
+        "enum": []
+      },
+      "patient_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "provider_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "order_type": {
+        "type": "String",
+        "enum": [
+          "doctor_appointment",
+          "hospital_booking",
+          "ambulance",
+          "diagnostic",
+          "pharmacy",
+          "teleconsultation"
+        ]
+      },
+      "service_reference_id": {
+        "type": "ObjectId"
+      },
+      "items": {
+        "type": "Array"
+      },
+      "subtotal": {
+        "type": "Number"
+      },
+      "discount": {
+        "type": "Number"
+      },
+      "platform_fee": {
+        "type": "Number"
+      },
+      "delivery_fee": {
+        "type": "Number"
+      },
+      "tax": {
+        "type": "Number"
+      },
+      "total_amount": {
+        "type": "Number"
+      },
+      "currency": {
+        "type": "String",
+        "enum": []
+      },
+      "amount_paid": {
+        "type": "Number"
+      },
+      "amount_remaining": {
+        "type": "Number"
+      },
+      "payment_status": {
+        "type": "String",
+        "enum": [
+          "pending",
+          "partial",
+          "paid",
+          "refunded",
+          "partially_refunded"
+        ]
+      },
+      "order_status": {
+        "type": "String",
+        "enum": [
+          "pending",
+          "awaiting_payment",
+          "confirmed",
+          "processing",
+          "completed",
+          "cancelled",
+          "refunded"
+        ]
+      },
+      "notes": {
+        "type": "String",
+        "enum": []
+      },
+      "cancelled_at": {
+        "type": "Date"
+      },
+      "cancel_reason": {
+        "type": "String",
+        "enum": []
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "order_number": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "order_status": 1,
+          "payment_status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "PharmacyOrder": {
+    "fields": {
+      "order_number": {
+        "type": "String",
+        "enum": []
+      },
+      "patient_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "request_key": {
+        "type": "String",
+        "enum": []
+      },
+      "pharmacy_name": {
+        "type": "String",
+        "enum": []
+      },
+      "pharmacy_id": {
+        "type": "ObjectId",
+        "ref": "Pharmacy"
+      },
+      "items": {
+        "type": "Array"
+      },
+      "prescription_id": {
+        "type": "ObjectId",
+        "ref": "Prescription"
+      },
+      "prescription_required": {
+        "type": "Boolean"
+      },
+      "prescription_image": {
+        "type": "String",
+        "enum": []
+      },
+      "prescription_verified": {
+        "type": "Boolean"
+      },
+      "verified_by": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "subtotal": {
+        "type": "Number"
+      },
+      "delivery_fee": {
+        "type": "Number"
+      },
+      "discount": {
+        "type": "Number"
+      },
+      "total_amount": {
+        "type": "Number"
+      },
+      "delivery_address.recipient_name": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_address.phone": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_address.street": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_address.area": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_address.city": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_address.additional_notes": {
+        "type": "String",
+        "enum": []
+      },
+      "delivery_type": {
+        "type": "String",
+        "enum": [
+          "home_delivery",
+          "pickup"
+        ]
+      },
+      "payment_method": {
+        "type": "String",
+        "enum": [
+          "cash_on_delivery",
+          "bkash",
+          "nagad",
+          "card",
+          "sslcommerz"
+        ]
+      },
+      "payment_status": {
+        "type": "String",
+        "enum": [
+          "pending",
+          "paid",
+          "failed",
+          "refunded"
+        ]
+      },
+      "status": {
+        "type": "String",
+        "enum": [
+          "pending",
+          "confirmed",
+          "preparing",
+          "out_for_delivery",
+          "delivered",
+          "cancelled"
+        ]
+      },
+      "timeline": {
+        "type": "Array"
+      },
+      "cancel_reason": {
+        "type": "String",
+        "enum": []
+      },
+      "notes": {
+        "type": "String",
+        "enum": []
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "order_number": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "pharmacy_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "pharmacy_id": 1,
+          "status": 1,
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient_id": 1,
+          "request_key": 1
+        },
+        {
+          "unique": true,
+          "partialFilterExpression": {
+            "request_key": {
+              "$type": "string"
+            }
+          },
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient_id": 1,
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "Hospital": {
+    "fields": {
+      "name": {
+        "type": "String",
+        "enum": []
+      },
+      "short_name": {
+        "type": "String",
+        "enum": []
+      },
+      "type": {
+        "type": "String",
+        "enum": [
+          "government",
+          "private",
+          "clinic",
+          "ngo"
+        ]
+      },
+      "city": {
+        "type": "String",
+        "enum": []
+      },
+      "district": {
+        "type": "String",
+        "enum": []
+      },
+      "division": {
+        "type": "String",
+        "enum": []
+      },
+      "area": {
+        "type": "String",
+        "enum": []
+      },
+      "address": {
+        "type": "String",
+        "enum": []
+      },
+      "latitude": {
+        "type": "Number"
+      },
+      "longitude": {
+        "type": "Number"
+      },
+      "phone": {
+        "type": "String",
+        "enum": []
+      },
+      "emergency_phone": {
+        "type": "String",
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "enum": []
+      },
+      "website": {
+        "type": "String",
+        "enum": []
+      },
+      "is_verified": {
+        "type": "Boolean"
+      },
+      "verification_level": {
+        "type": "String",
+        "enum": [
+          "verified",
+          "hospital_verified",
+          "admin_verified",
+          "unverified"
+        ]
+      },
+      "verified_at": {
+        "type": "Date"
+      },
+      "verified_by": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "has_icu": {
+        "type": "Boolean"
+      },
+      "has_ccu": {
+        "type": "Boolean"
+      },
+      "has_nicu": {
+        "type": "Boolean"
+      },
+      "has_picu": {
+        "type": "Boolean"
+      },
+      "has_emergency": {
+        "type": "Boolean"
+      },
+      "has_blood_bank": {
+        "type": "Boolean"
+      },
+      "has_pharmacy": {
+        "type": "Boolean"
+      },
+      "has_diagnostic": {
+        "type": "Boolean"
+      },
+      "has_ambulance": {
+        "type": "Boolean"
+      },
+      "has_dialysis": {
+        "type": "Boolean"
+      },
+      "bed_count_approx": {
+        "type": "Number"
+      },
+      "facility_type": {
+        "type": "String",
+        "enum": [
+          "hospital",
+          "diagnostic_center",
+          "clinic",
+          "specialized_center"
+        ]
+      },
+      "doctor_count": {
+        "type": "Number"
+      },
+      "doctor_ids": {
+        "type": "Array"
+      },
+      "specialties": {
+        "type": "Array"
+      },
+      "visiting_hours": {
+        "type": "String",
+        "enum": []
+      },
+      "services": {
+        "type": "Array"
+      },
+      "description": {
+        "type": "String",
+        "enum": []
+      },
+      "is_active": {
+        "type": "Boolean"
+      },
+      "admin_user_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "facility_type": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "is_verified": -1,
+          "name": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "type": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_active": 1,
+          "area": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "city": 1,
+          "district": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "type": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "is_verified": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "has_icu": 1,
+          "has_emergency": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "name": "text",
+          "area": "text"
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "HospitalResource": {
+    "fields": {
+      "hospital_id": {
+        "type": "ObjectId",
+        "ref": "Hospital"
+      },
+      "resource_type": {
+        "type": "String",
+        "enum": [
+          "general_bed",
+          "cabin",
+          "ac_cabin",
+          "non_ac_cabin",
+          "icu",
+          "ccu",
+          "nicu",
+          "picu",
+          "hdu",
+          "emergency_bed",
+          "isolation_bed",
+          "burn_bed",
+          "operation_theatre",
+          "dialysis_unit",
+          "ambulance",
+          "oxygen_unit",
+          "ventilator"
+        ]
+      },
+      "resource_name": {
+        "type": "String",
+        "enum": []
+      },
+      "total_capacity": {
+        "type": "Number"
+      },
+      "available_count": {
+        "type": "Number"
+      },
+      "occupied_count": {
+        "type": "Number"
+      },
+      "reserved_count": {
+        "type": "Number"
+      },
+      "maintenance_count": {
+        "type": "Number"
+      },
+      "occupancy_percentage": {
+        "type": "Number"
+      },
+      "status": {
+        "type": "String",
+        "enum": [
+          "available",
+          "limited",
+          "full",
+          "unavailable",
+          "maintenance",
+          "unknown"
+        ]
+      },
+      "is_bookable": {
+        "type": "Boolean"
+      },
+      "booking_policy": {
+        "type": "String",
+        "enum": [
+          "online_booking",
+          "request_only",
+          "hospital_confirmation_required",
+          "information_only"
+        ]
+      },
+      "price_per_day": {
+        "type": "Number"
+      },
+      "last_updated": {
+        "type": "Date"
+      },
+      "updated_by": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "source": {
+        "type": "String",
+        "enum": [
+          "hospital_admin",
+          "manual",
+          "api",
+          "system"
+        ]
+      },
+      "verification_status": {
+        "type": "String",
+        "enum": [
+          "verified",
+          "hospital_verified",
+          "admin_verified",
+          "unverified",
+          "stale"
+        ]
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "hospital_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "hospital_id": 1,
+          "resource_type": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "status": 1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "HospitalUnit": {
+    "fields": {
+      "hospital_id": {
+        "type": "ObjectId",
+        "ref": "Hospital"
+      },
+      "resource_id": {
+        "type": "ObjectId",
+        "ref": "HospitalResource"
+      },
+      "resource_type": {
+        "type": "String",
+        "enum": []
+      },
+      "unit_code": {
+        "type": "String",
+        "enum": []
+      },
+      "unit_name": {
+        "type": "String",
+        "enum": []
+      },
+      "floor": {
+        "type": "String",
+        "enum": []
+      },
+      "ward": {
+        "type": "String",
+        "enum": []
+      },
+      "category": {
+        "type": "String",
+        "enum": []
+      },
+      "price_per_day": {
+        "type": "Number"
+      },
+      "status": {
+        "type": "String",
+        "enum": [
+          "available",
+          "occupied",
+          "reserved",
+          "maintenance",
+          "unavailable"
+        ]
+      },
+      "is_bookable": {
+        "type": "Boolean"
+      },
+      "current_patient_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "notes": {
+        "type": "String",
+        "enum": []
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "hospital_id": 1,
+          "resource_type": 1,
+          "status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "unit_code": 1,
+          "hospital_id": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ]
+    ]
+  },
+  "AmbulanceTracking": {
+    "fields": {
+      "ambulanceId": {
+        "type": "String",
+        "enum": []
+      },
+      "driverId": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "vehicleNumber": {
+        "type": "String",
+        "enum": []
+      },
+      "providerName": {
+        "type": "String",
+        "enum": []
+      },
+      "ambulanceType": {
+        "type": "String",
+        "enum": [
+          "Basic Ambulance (BLS)",
+          "AC Ambulance",
+          "ICU Ambulance",
+          "Specialized Ambulance"
+        ]
+      },
+      "isTrackingActive": {
+        "type": "Boolean"
+      },
+      "status": {
+        "type": "String",
+        "enum": [
+          "available",
+          "on_trip",
+          "offline"
+        ]
+      },
+      "currentLocation.latitude": {
+        "type": "Number"
+      },
+      "currentLocation.longitude": {
+        "type": "Number"
+      },
+      "lastUpdatedAt": {
+        "type": "Date"
+      },
+      "activeTripId": {
+        "type": "String",
+        "enum": []
+      },
+      "registrationNumber": {
+        "type": "String",
+        "enum": []
+      },
+      "verificationStatus": {
+        "type": "String",
+        "enum": [
+          "unverified",
+          "verified"
+        ]
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "ambulanceId": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "driverId": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "isTrackingActive": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "status": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "isTrackingActive": 1,
+          "lastUpdatedAt": -1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "AmbulanceTrip": {
+    "fields": {
+      "tripNumber": {
+        "type": "String",
+        "enum": []
+      },
+      "requestKey": {
+        "type": "String",
+        "enum": []
+      },
+      "patient": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "driver": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "ambulanceId": {
+        "type": "String",
+        "enum": []
+      },
+      "pickup": {
+        "type": "String",
+        "enum": []
+      },
+      "destination": {
+        "type": "String",
+        "enum": []
+      },
+      "contactName": {
+        "type": "String",
+        "enum": []
+      },
+      "contactPhone": {
+        "type": "String",
+        "enum": []
+      },
+      "status": {
+        "type": "String",
+        "enum": [
+          "requested",
+          "accepted",
+          "arriving",
+          "picked_up",
+          "completed",
+          "cancelled"
+        ]
+      },
+      "history": {
+        "type": "Array"
+      },
+      "fareMinor": {
+        "type": "Number"
+      },
+      "paymentStatus": {
+        "type": "String",
+        "enum": [
+          "unbilled"
+        ]
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "tripNumber": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient": 1,
+          "requestKey": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "driver": 1,
+          "status": 1,
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient": 1,
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  },
+  "User": {
+    "fields": {
+      "name": {
+        "type": "String",
+        "enum": []
+      },
+      "email": {
+        "type": "String",
+        "enum": []
+      },
+      "phone": {
+        "type": "String",
+        "enum": []
+      },
+      "password": {
+        "type": "String",
+        "enum": []
+      },
+      "admin_username": {
+        "type": "String",
+        "enum": []
+      },
+      "admin_session_version": {
+        "type": "Number"
+      },
+      "must_change_password": {
+        "type": "Boolean"
+      },
+      "role": {
+        "type": "String",
+        "enum": [
+          "patient",
+          "doctor",
+          "specialist_doctor",
+          "pharmacy_owner",
+          "pharmacist",
+          "hospital_admin",
+          "hospital_management",
+          "nurse",
+          "lab_tech",
+          "radiology_tech",
+          "receptionist",
+          "ambulance_op",
+          "researcher",
+          "compliance_auditor",
+          "super_admin"
+        ]
+      },
+      "date_of_birth": {
+        "type": "Date"
+      },
+      "gender": {
+        "type": "String",
+        "enum": [
+          "male",
+          "female",
+          "other"
+        ]
+      },
+      "address": {
+        "type": "String",
+        "enum": []
+      },
+      "blood_group": {
+        "type": "String",
+        "enum": []
+      },
+      "profile_picture": {
+        "type": "String",
+        "enum": []
+      },
+      "preferred_language": {
+        "type": "String",
+        "enum": []
+      },
+      "emergency_contact": {
+        "type": "String",
+        "enum": []
+      },
+      "emergency_contact_name": {
+        "type": "String",
+        "enum": []
+      },
+      "emergency_contact_relation": {
+        "type": "String",
+        "enum": []
+      },
+      "emergency_contact_phone": {
+        "type": "String",
+        "enum": []
+      },
+      "allergies": {
+        "type": "String",
+        "enum": []
+      },
+      "existing_conditions": {
+        "type": "String",
+        "enum": []
+      },
+      "previous_surgeries": {
+        "type": "String",
+        "enum": []
+      },
+      "current_medications": {
+        "type": "String",
+        "enum": []
+      },
+      "medical_history": {
+        "type": "String",
+        "enum": []
+      },
+      "hospital_id": {
+        "type": "ObjectId",
+        "ref": "Hospital"
+      },
+      "pharmacy_id": {
+        "type": "ObjectId",
+        "ref": "Pharmacy"
+      },
+      "is_active": {
+        "type": "Boolean"
+      },
+      "is_verified": {
+        "type": "Boolean"
+      },
+      "is_email_verified": {
+        "type": "Boolean"
+      },
+      "last_login": {
+        "type": "Date"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "email": 1
+        },
+        {
+          "unique": true,
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "phone": 1
+        },
+        {
+          "unique": true,
+          "sparse": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "admin_username": 1
+        },
+        {
+          "unique": true,
+          "sparse": true,
+          "background": true
+        }
+      ]
+    ]
+  },
+  "Prescription": {
+    "fields": {
+      "prescription_number": {
+        "type": "String",
+        "enum": []
+      },
+      "patient_id": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "doctor_id": {
+        "type": "ObjectId",
+        "ref": "Doctor"
+      },
+      "appointment_id": {
+        "type": "ObjectId",
+        "ref": "Appointment"
+      },
+      "appointment_number": {
+        "type": "String",
+        "enum": []
+      },
+      "doctor_name": {
+        "type": "String",
+        "enum": []
+      },
+      "doctor_specialization": {
+        "type": "String",
+        "enum": []
+      },
+      "doctor_bmdc_reg": {
+        "type": "String",
+        "enum": []
+      },
+      "hospital_name": {
+        "type": "String",
+        "enum": []
+      },
+      "diagnosis": {
+        "type": "String",
+        "enum": []
+      },
+      "chief_complaints": {
+        "type": "String",
+        "enum": []
+      },
+      "vitals.blood_pressure": {
+        "type": "String",
+        "enum": []
+      },
+      "vitals.pulse": {
+        "type": "String",
+        "enum": []
+      },
+      "vitals.temperature": {
+        "type": "String",
+        "enum": []
+      },
+      "vitals.weight": {
+        "type": "String",
+        "enum": []
+      },
+      "medicines": {
+        "type": "Array"
+      },
+      "tests_advised": {
+        "type": "Array"
+      },
+      "advice": {
+        "type": "String",
+        "enum": []
+      },
+      "follow_up_date": {
+        "type": "Date"
+      },
+      "file_url": {
+        "type": "String",
+        "enum": []
+      },
+      "health_record_public_id": {
+        "type": "String",
+        "enum": []
+      },
+      "source_type": {
+        "type": "String",
+        "enum": [
+          "teleconsultation",
+          "in_person",
+          "patient_upload"
+        ]
+      },
+      "is_verified": {
+        "type": "Boolean"
+      },
+      "verified_by": {
+        "type": "ObjectId",
+        "ref": "User"
+      },
+      "_id": {
+        "type": "ObjectId"
+      },
+      "createdAt": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date"
+      },
+      "__v": {
+        "type": "Number"
+      }
+    },
+    "indexes": [
+      [
+        {
+          "prescription_number": 1
+        },
+        {
+          "unique": true,
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "patient_id": 1,
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "appointment_id": 1
+        },
+        {
+          "background": true
+        }
+      ],
+      [
+        {
+          "doctor_id": 1,
+          "createdAt": -1
+        },
+        {
+          "background": true
+        }
+      ]
+    ]
+  }
+}

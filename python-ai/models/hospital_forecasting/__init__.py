@@ -1,0 +1,2 @@
+# Hospital forecasting package
+

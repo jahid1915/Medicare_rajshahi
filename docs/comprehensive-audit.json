@@ -1,0 +1,733 @@
+{
+  "timestamp": "2026-10-28T19:10:45.489Z",
+  "totalFilesAudited": 6800,
+  "totalSizeBytes": 1302327817,
+  "statusCounts": {
+    "KEEP": 5790,
+    "REVIEW": 972,
+    "SAFE TO REMOVE": 38
+  },
+  "safeToRemoveBytes": 49296892,
+  "safeToRemoveFiles": [
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/anestho-iv-0-5gm-injection-500mg.png",
+      "sizeBytes": 1453413,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/anestho-iv-1gm-injection-1gm.png",
+      "sizeBytes": 1440322,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/calypsol-injection-500mg.png",
+      "sizeBytes": 1215723,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/diprivan-1-injection-10mg-ml.png",
+      "sizeBytes": 1240754,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/fluothane-solution.png",
+      "sizeBytes": 1077897,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/flurane-inhalation-solution-100ml.png",
+      "sizeBytes": 1220674,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/forane-solution-100ml.png",
+      "sizeBytes": 1163632,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/fresofol-1-injection-10mg-ml-26548.png",
+      "sizeBytes": 1238267,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/fresofol-1-injection-10mg-ml.png",
+      "sizeBytes": 1238084,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/g-thiopentone-iv-injection-1gm.png",
+      "sizeBytes": 1212454,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/g-thiopentone-iv-injection-500mg.png",
+      "sizeBytes": 1214657,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/halosin-solution-1-87g-ml-25592.png",
+      "sizeBytes": 1234070,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/halosin-solution-1-87g-ml.png",
+      "sizeBytes": 1229494,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/index.csv",
+      "sizeBytes": 5537,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/isoflow-100ml-solution-100.png",
+      "sizeBytes": 1290894,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/kain-injection-50mg-ml.png",
+      "sizeBytes": 1566008,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/ketalar-injection-50mg-ml.png",
+      "sizeBytes": 1466446,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/ketaride-injection-500mg-ml.png",
+      "sizeBytes": 1588951,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/ketmine-injection-50mg-ml.png",
+      "sizeBytes": 1213166,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/pentothal-sodium-injection.png",
+      "sizeBytes": 1416777,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/pofol-iv-injection-10mg-ml.png",
+      "sizeBytes": 1521031,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/propofol-lipuro-injection-10mg-ml.png",
+      "sizeBytes": 1377096,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/README.md",
+      "sizeBytes": 4816,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/sevorane-inhaler.png",
+      "sizeBytes": 1169932,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/terrell-solution-100ml.png",
+      "sizeBytes": 1222346,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/thiopen-1g-injection-1gm.png",
+      "sizeBytes": 1536619,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/thiopen-500-injection-500mg.png",
+      "sizeBytes": 1433178,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/thioton-injection-500mg.png",
+      "sizeBytes": 1501593,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/thioton-iv-injection-1gm.png",
+      "sizeBytes": 1187849,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/thioton-iv-injection-500gm.png",
+      "sizeBytes": 1191616,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/tps-iv-injection-1gm.png",
+      "sizeBytes": 1640139,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/tps-iv-injection-500mg.png",
+      "sizeBytes": 1538740,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/ufol-injection-10mg-ml.png",
+      "sizeBytes": 1414759,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/uforane-100ml-solution-100.png",
+      "sizeBytes": 1304940,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "arogga_medicine_screenshots/general_anesthesia/uforane-250ml-solution-100.png",
+      "sizeBytes": 1307428,
+      "reason": "Exact binary duplicate of source image preserved in arogga_medicine_categories/"
+    },
+    {
+      "relPath": "eng.traineddata",
+      "sizeBytes": 5199098,
+      "reason": "Redundant duplicate of backend/eng.traineddata (5.2 MB) left in root after earlier CLI runs"
+    },
+    {
+      "relPath": "frontend/public/doctor-images/test_hamid.jpg",
+      "sizeBytes": 17241,
+      "reason": "Exact duplicate of abm-golam-robbani.jpg; unreferenced test fixture not in DB"
+    },
+    {
+      "relPath": "refactor-app.js",
+      "sizeBytes": 1251,
+      "reason": "Obsolete one-off developer scratch script; not imported or referenced anywhere"
+    }
+  ],
+  "duplicates": [
+    {
+      "hash": "ab34b4246e616722f6a7f7d2b32847a48341b5ea74a76df721ce833e7534d4e6",
+      "sizeBytes": 1453413,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/anestho-iv-0-5gm-injection-500mg.png",
+        "arogga_medicine_screenshots/general_anesthesia/anestho-iv-0-5gm-injection-500mg.png"
+      ]
+    },
+    {
+      "hash": "e028f8a567df9ab1680ee87f65116d4efdb13fa467ff840ec3db9d05400d547d",
+      "sizeBytes": 1440322,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/anestho-iv-1gm-injection-1gm.png",
+        "arogga_medicine_screenshots/general_anesthesia/anestho-iv-1gm-injection-1gm.png"
+      ]
+    },
+    {
+      "hash": "879f2f93a103f6028479242a0c1d77fde707c743ba9d3d8a8480856a58fe9173",
+      "sizeBytes": 1215723,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/calypsol-injection-500mg.png",
+        "arogga_medicine_screenshots/general_anesthesia/calypsol-injection-500mg.png"
+      ]
+    },
+    {
+      "hash": "5534a29518d078e4e439a56e851f6e4ad21018385174c47d2d105c24974aad6a",
+      "sizeBytes": 1240754,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/diprivan-1-injection-10mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/diprivan-1-injection-10mg-ml.png"
+      ]
+    },
+    {
+      "hash": "2bff6145b71b146ac1614ebab4b727607034ac5122a9c3e3c116c33e92a7b11d",
+      "sizeBytes": 1077897,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/fluothane-solution.png",
+        "arogga_medicine_screenshots/general_anesthesia/fluothane-solution.png"
+      ]
+    },
+    {
+      "hash": "620a54f799d4d822c83220adc0cf4458833fe7decc8e8df4a6f3bd1becd39e3f",
+      "sizeBytes": 1220674,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/flurane-inhalation-solution-100ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/flurane-inhalation-solution-100ml.png"
+      ]
+    },
+    {
+      "hash": "8b805a60b1c0bd2dee56b2ff3fc6f01dea47d8574fddaa0d22bfd432361a235e",
+      "sizeBytes": 1163632,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/forane-solution-100ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/forane-solution-100ml.png"
+      ]
+    },
+    {
+      "hash": "eecde525cb75917368a3ac9708d7f0bbedaeec6b38d1971950ded08899c68b46",
+      "sizeBytes": 1238267,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/fresofol-1-injection-10mg-ml-26548.png",
+        "arogga_medicine_screenshots/general_anesthesia/fresofol-1-injection-10mg-ml-26548.png"
+      ]
+    },
+    {
+      "hash": "d0e933d8201e01dbf46a006b36514c99ee7618439723f70b03c1c4934fc1f2b6",
+      "sizeBytes": 1238084,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/fresofol-1-injection-10mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/fresofol-1-injection-10mg-ml.png"
+      ]
+    },
+    {
+      "hash": "f73664c2f8614c1062cccf9a011450dea5e54d99b46beb3ae1b355287d0ebf7f",
+      "sizeBytes": 1212454,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/g-thiopentone-iv-injection-1gm.png",
+        "arogga_medicine_screenshots/general_anesthesia/g-thiopentone-iv-injection-1gm.png"
+      ]
+    },
+    {
+      "hash": "7d65faae3866a793f1c8b5c5453e3fef27962844cb239b4dd34887ee2ee64ff7",
+      "sizeBytes": 1214657,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/g-thiopentone-iv-injection-500mg.png",
+        "arogga_medicine_screenshots/general_anesthesia/g-thiopentone-iv-injection-500mg.png"
+      ]
+    },
+    {
+      "hash": "2ec98f077e6ecb587dc2849441ecec789dafa8ce9797a08e3da8b98b7a682e2c",
+      "sizeBytes": 1234070,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/halosin-solution-1-87g-ml-25592.png",
+        "arogga_medicine_screenshots/general_anesthesia/halosin-solution-1-87g-ml-25592.png"
+      ]
+    },
+    {
+      "hash": "77326080aba74c7a2f7117cc2e757a67c046e615e719dd68eccb820c60dbbff0",
+      "sizeBytes": 1229494,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/halosin-solution-1-87g-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/halosin-solution-1-87g-ml.png"
+      ]
+    },
+    {
+      "hash": "df1dcfacf75f2cc5277cc220af459dea37ed3b7da3316c2d8d085b690973c545",
+      "sizeBytes": 5537,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/index.csv",
+        "arogga_medicine_screenshots/general_anesthesia/index.csv"
+      ]
+    },
+    {
+      "hash": "5e8bc11a692baee4400a28e3c5a256ff87e3f44c8447743c0d69bdb960d90ef9",
+      "sizeBytes": 1290894,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/isoflow-100ml-solution-100.png",
+        "arogga_medicine_screenshots/general_anesthesia/isoflow-100ml-solution-100.png"
+      ]
+    },
+    {
+      "hash": "c957bd841f07f92bb993d8430f818dcd24744d97dbd70344e628b776905a2493",
+      "sizeBytes": 1566008,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/kain-injection-50mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/kain-injection-50mg-ml.png"
+      ]
+    },
+    {
+      "hash": "f5dcd7f12cc4886ba37afacca5eb1e629c88ae6fdaf691eba48c4f9211d33a82",
+      "sizeBytes": 1466446,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/ketalar-injection-50mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/ketalar-injection-50mg-ml.png"
+      ]
+    },
+    {
+      "hash": "fc07ebaa590761cf2c20ea2c701c00109ae8bc79abe3e523b9213e65ed66cb34",
+      "sizeBytes": 1588951,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/ketaride-injection-500mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/ketaride-injection-500mg-ml.png"
+      ]
+    },
+    {
+      "hash": "1c0aa11e82eedb0f3428d8694f932ae35ba41ecd906ce735e2f3f10574a00a3a",
+      "sizeBytes": 1213166,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/ketmine-injection-50mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/ketmine-injection-50mg-ml.png"
+      ]
+    },
+    {
+      "hash": "48bc1d5f05bda6c7169996cda53686213e90b0bf9ff6d1ecb91c2507246deb0f",
+      "sizeBytes": 1416777,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/pentothal-sodium-injection.png",
+        "arogga_medicine_screenshots/general_anesthesia/pentothal-sodium-injection.png"
+      ]
+    },
+    {
+      "hash": "913dbee660b8967a6588f55df73337bfbbc82e45be957ec7db912b7052145a40",
+      "sizeBytes": 1521031,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/pofol-iv-injection-10mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/pofol-iv-injection-10mg-ml.png"
+      ]
+    },
+    {
+      "hash": "03ad07234c01152287be9402526a309aa8fd17370123a548c3583ed10378b517",
+      "sizeBytes": 1377096,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/propofol-lipuro-injection-10mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/propofol-lipuro-injection-10mg-ml.png"
+      ]
+    },
+    {
+      "hash": "13172c10d4d0d0f6894f9f7b64e89c73dcad3e26307a24888cb7600034e8d34f",
+      "sizeBytes": 4816,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/README.md",
+        "arogga_medicine_screenshots/general_anesthesia/README.md"
+      ]
+    },
+    {
+      "hash": "3534ad2b2c6be57efc0fda1f2cdcf56e1856307961d3c5db329f44ffec8eae49",
+      "sizeBytes": 1169932,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/sevorane-inhaler.png",
+        "arogga_medicine_screenshots/general_anesthesia/sevorane-inhaler.png"
+      ]
+    },
+    {
+      "hash": "3b0bfb2b344bced621949f236027c17a87d63dd790b80feb444d55c694e36d9c",
+      "sizeBytes": 1222346,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/terrell-solution-100ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/terrell-solution-100ml.png"
+      ]
+    },
+    {
+      "hash": "2f8ceb6211997c14bd26679c9c79ede8d38c63d9a8978d2d0cff2044a9707c4f",
+      "sizeBytes": 1536619,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/thiopen-1g-injection-1gm.png",
+        "arogga_medicine_screenshots/general_anesthesia/thiopen-1g-injection-1gm.png"
+      ]
+    },
+    {
+      "hash": "e1b7754eafef2d96932ab45e8c32a29960aadc91867abc5335c35fffb1b96049",
+      "sizeBytes": 1433178,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/thiopen-500-injection-500mg.png",
+        "arogga_medicine_screenshots/general_anesthesia/thiopen-500-injection-500mg.png"
+      ]
+    },
+    {
+      "hash": "0c610957b9e86d7fdf836d9ecef6487327c893d0b1e7a405a5b08d50cccab137",
+      "sizeBytes": 1501593,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/thioton-injection-500mg.png",
+        "arogga_medicine_screenshots/general_anesthesia/thioton-injection-500mg.png"
+      ]
+    },
+    {
+      "hash": "fb63d5799b8f74ad28fc98070fe63e8c6d9973351cb367332a7e96f1caf9e8c3",
+      "sizeBytes": 1187849,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/thioton-iv-injection-1gm.png",
+        "arogga_medicine_screenshots/general_anesthesia/thioton-iv-injection-1gm.png"
+      ]
+    },
+    {
+      "hash": "f92871274362247f90c2fc489131176549febe3b8bf2033ac9ae8fc59f0d0683",
+      "sizeBytes": 1191616,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/thioton-iv-injection-500gm.png",
+        "arogga_medicine_screenshots/general_anesthesia/thioton-iv-injection-500gm.png"
+      ]
+    },
+    {
+      "hash": "020ef6ee0ca1a264800c122c4df04bdd1f68e39a53ce96d33131c190f0822bf1",
+      "sizeBytes": 1640139,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/tps-iv-injection-1gm.png",
+        "arogga_medicine_screenshots/general_anesthesia/tps-iv-injection-1gm.png"
+      ]
+    },
+    {
+      "hash": "5ee43107085dfa76409df27305f64ab474124793319f726776873f9ce95c22c0",
+      "sizeBytes": 1538740,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/tps-iv-injection-500mg.png",
+        "arogga_medicine_screenshots/general_anesthesia/tps-iv-injection-500mg.png"
+      ]
+    },
+    {
+      "hash": "1af2d8446aad634a188ef0e19c1b80e86befb591225b93dd8251a7d4878be66c",
+      "sizeBytes": 1414759,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/ufol-injection-10mg-ml.png",
+        "arogga_medicine_screenshots/general_anesthesia/ufol-injection-10mg-ml.png"
+      ]
+    },
+    {
+      "hash": "65ce56222650e015a213b61dbd154c3b34a0ca6fb2e8694cae7071ce887354fb",
+      "sizeBytes": 1304940,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/uforane-100ml-solution-100.png",
+        "arogga_medicine_screenshots/general_anesthesia/uforane-100ml-solution-100.png"
+      ]
+    },
+    {
+      "hash": "df3164675fd49aef7ecef6f76e0bd7181bc88880b5e55636183c9115a61a6643",
+      "sizeBytes": 1307428,
+      "count": 2,
+      "files": [
+        "arogga_medicine_categories/17_general_anesthesia/uforane-250ml-solution-100.png",
+        "arogga_medicine_screenshots/general_anesthesia/uforane-250ml-solution-100.png"
+      ]
+    },
+    {
+      "hash": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747",
+      "sizeBytes": 5199098,
+      "count": 2,
+      "files": [
+        "backend/eng.traineddata",
+        "eng.traineddata"
+      ]
+    },
+    {
+      "hash": "73fca1be8f2cd11c4fb9d16114d9bf85051afa9ff3fc3eb415f1ea8d86abeede",
+      "sizeBytes": 16640,
+      "count": 2,
+      "files": [
+        "backend/public/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/detail.webp",
+        "backend/public/storage/medicines/musculoskeletal-systems/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/detail.webp"
+      ]
+    },
+    {
+      "hash": "b8f58d5ca86fd92a90342b215186f8f30eed3ce8d5c88592d0649b46115f9de5",
+      "sizeBytes": 18668,
+      "count": 2,
+      "files": [
+        "backend/public/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/original.webp",
+        "backend/public/storage/medicines/musculoskeletal-systems/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/original.webp"
+      ]
+    },
+    {
+      "hash": "2b45f5630d37f10fd19ddefafba8dc98c98ab357acf9d6750430fdf1f49f6fdd",
+      "sizeBytes": 5234,
+      "count": 2,
+      "files": [
+        "backend/public/storage/medicines/bone-formation-disorders/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/thumbnail.webp",
+        "backend/public/storage/medicines/musculoskeletal-systems/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/thumbnail.webp"
+      ]
+    },
+    {
+      "hash": "b5c287cb936dc822ffb4db507894d2a820e125cf81e4050afebeb7cd84ab6320",
+      "sizeBytes": 4636,
+      "count": 2,
+      "files": [
+        "backend/public/storage/medicines/general-anesthesia/anestho-iv-05gm-injection-injection-05gm/7262dd6a5bac/detail.webp",
+        "backend/public/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/detail.webp"
+      ]
+    },
+    {
+      "hash": "7262dd6a5bac83089c37e0fbc9e10136cd08779d6ccf65fe259fcd6690c40e6c",
+      "sizeBytes": 4648,
+      "count": 2,
+      "files": [
+        "backend/public/storage/medicines/general-anesthesia/anestho-iv-05gm-injection-injection-05gm/7262dd6a5bac/original.webp",
+        "backend/public/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/original.webp"
+      ]
+    },
+    {
+      "hash": "3f72776089b04b8b73a3e873bd6911cfca70b0b602ef0b0ef1e7f7ef788ce827",
+      "sizeBytes": 2024,
+      "count": 2,
+      "files": [
+        "backend/public/storage/medicines/general-anesthesia/anestho-iv-05gm-injection-injection-05gm/7262dd6a5bac/thumbnail.webp",
+        "backend/public/storage/medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/thumbnail.webp"
+      ]
+    },
+    {
+      "hash": "9e7648710be0f9d256aa1c4782c7eae8da7b4d8d07c0630826ec73a34f37d874",
+      "sizeBytes": 8698,
+      "count": 3,
+      "files": [
+        "backend/public/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-1gm/408d4f3da15f/detail.webp",
+        "backend/public/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/detail.webp",
+        "backend/public/storage/medicines/general-anesthesia/thioton-iv-injection-injection-500gm/408d4f3da15f/detail.webp"
+      ]
+    },
+    {
+      "hash": "408d4f3da15f125fbbd6c3978a7566af35c42bb8c88a1e2c6802f7576dc5d308",
+      "sizeBytes": 9032,
+      "count": 3,
+      "files": [
+        "backend/public/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-1gm/408d4f3da15f/original.webp",
+        "backend/public/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/original.webp",
+        "backend/public/storage/medicines/general-anesthesia/thioton-iv-injection-injection-500gm/408d4f3da15f/original.webp"
+      ]
+    },
+    {
+      "hash": "64d99ad8fca5b7fb38d28f4c7c49352306b5f46e75d0f5567ffedc87dc0645c1",
+      "sizeBytes": 3192,
+      "count": 3,
+      "files": [
+        "backend/public/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-1gm/408d4f3da15f/thumbnail.webp",
+        "backend/public/storage/medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/thumbnail.webp",
+        "backend/public/storage/medicines/general-anesthesia/thioton-iv-injection-injection-500gm/408d4f3da15f/thumbnail.webp"
+      ]
+    },
+    {
+      "hash": "4f2d45ed0a0434e5b4211d0f65384b83259226d90b9708ce0a0d36049e9d6e85",
+      "sizeBytes": 17241,
+      "count": 2,
+      "files": [
+        "frontend/public/doctor-images/abm-golam-robbani.jpg",
+        "frontend/public/doctor-images/test_hamid.jpg"
+      ]
+    },
+    {
+      "hash": "2751eb11835900a1e3398a3e266ceaad5fff494de94eba9f9cacfc92e469677f",
+      "sizeBytes": 16388,
+      "count": 48,
+      "files": [
+        "frontend/public/doctor-images/achinta-kumar-mallick.jpg",
+        "frontend/public/doctor-images/ahmed-asif-iqbal.jpg",
+        "frontend/public/doctor-images/akm-nurul-amin.jpg",
+        "frontend/public/doctor-images/din-mohammad-sohel.jpg",
+        "frontend/public/doctor-images/golam-mohammad.jpg",
+        "frontend/public/doctor-images/hasibul-hasan-emon.jpg",
+        "frontend/public/doctor-images/iftekhar-md-kudrat-e-khuda.jpg",
+        "frontend/public/doctor-images/kallyanashish-majumdar-gourav.jpg",
+        "frontend/public/doctor-images/kh-nafiz-rahman.jpg",
+        "frontend/public/doctor-images/khandaker-golam-mostafa-kabir.jpg",
+        "frontend/public/doctor-images/m-a-a-mamun.jpg",
+        "frontend/public/doctor-images/m-a-hai.jpg",
+        "frontend/public/doctor-images/mainuddin-ahmed.jpg",
+        "frontend/public/doctor-images/md-abdur-rashid.jpg",
+        "frontend/public/doctor-images/md-abul-hossain.jpg",
+        "frontend/public/doctor-images/md-akhtarul-islam.jpg",
+        "frontend/public/doctor-images/md-amzad-hossain-sardar.jpg",
+        "frontend/public/doctor-images/md-ariful-hasan.jpg",
+        "frontend/public/doctor-images/md-ariful-islam.jpg",
+        "frontend/public/doctor-images/md-asem-ali.jpg",
+        "frontend/public/doctor-images/md-ashraful-alam.jpg",
+        "frontend/public/doctor-images/md-azizul-haque.jpg",
+        "frontend/public/doctor-images/md-azizul-islam.jpg",
+        "frontend/public/doctor-images/md-badruzzaman.jpg",
+        "frontend/public/doctor-images/md-baharul-islam.jpg",
+        "frontend/public/doctor-images/md-enamul-haque.jpg",
+        "frontend/public/doctor-images/md-golam-mortuza.jpg",
+        "frontend/public/doctor-images/md-hasan-ali-monsur.jpg",
+        "frontend/public/doctor-images/md-ishaque-ali.jpg",
+        "frontend/public/doctor-images/md-mahbubur-rahman-khan-badshah.jpg",
+        "frontend/public/doctor-images/md-mohidul-alam.jpg",
+        "frontend/public/doctor-images/md-moniruzzaman-sarker.jpg",
+        "frontend/public/doctor-images/md-nahiduzzaman-nahid.jpg",
+        "frontend/public/doctor-images/md-safiul-islam.jpg",
+        "frontend/public/doctor-images/md-saifur-rahman.jpg",
+        "frontend/public/doctor-images/md-shahadat-hossain-rowshon.jpg",
+        "frontend/public/doctor-images/md-shahidul-islam.jpg",
+        "frontend/public/doctor-images/md-tobibur-rahman-sheikh.jpg",
+        "frontend/public/doctor-images/md-wasim-hossain.jpg",
+        "frontend/public/doctor-images/moktar-ali.jpg",
+        "frontend/public/doctor-images/nazmul-huda-sumon.jpg",
+        "frontend/public/doctor-images/nurul-islam-chowdhury.jpg",
+        "frontend/public/doctor-images/obaydul-haque.jpg",
+        "frontend/public/doctor-images/s-m-imdadul-haque.jpg",
+        "frontend/public/doctor-images/sayed-ahmed-babu.jpg",
+        "frontend/public/doctor-images/sayed-ahmed.jpg",
+        "frontend/public/doctor-images/syed-sirajul-islam.jpg",
+        "frontend/public/doctor-images/zillur-rahman.jpg"
+      ]
+    },
+    {
+      "hash": "5d35dad1674b9793238438bbddfc20b9cd97dc44e2e9f14c7cf22b4b2a5f3093",
+      "sizeBytes": 15472,
+      "count": 2,
+      "files": [
+        "frontend/public/doctor-images/dr-a-b-m-kefayet-ullah-bhuiyan-sonologist-chattogram.webp",
+        "frontend/public/doctor-images/prof-dr-pabitra-kumar-bhattacharjee-sonologist-chattogram.webp"
+      ]
+    },
+    {
+      "hash": "2b20fb11d11dc4a70f006a339ecfa1588ca49a526b56d6aaef214dde6b9e9aa3",
+      "sizeBytes": 15622,
+      "count": 3,
+      "files": [
+        "frontend/public/doctor-images/dr-mizanur-rahaman-sinha-alternative-medicine.webp",
+        "frontend/public/doctor-images/dr-shahjalal-ahmed-homeopathic.webp",
+        "frontend/public/doctor-images/dr-shamimul-arshad-shamim-alternative-medicine.webp"
+      ]
+    },
+    {
+      "hash": "4d0b2cf8e8fbc9e20136cc9430d9a2d51724c62b91b8fa145c13843794fa2620",
+      "sizeBytes": 7484,
+      "count": 2,
+      "files": [
+        "frontend/public/doctor-images/dr-mohammod-ferdaus-kamal-pathologist-chattogram.webp",
+        "frontend/public/doctor-images/dr-s-m-masud-clinical-pathologist-dhaka.webp"
+      ]
+    },
+    {
+      "hash": "7f384e8e6a3a3b5f97c9e1c02d9b624c306262234476c049588276578c999a37",
+      "sizeBytes": 13044,
+      "count": 21,
+      "files": [
+        "frontend/public/doctor-images/eliza-khanom.jpg",
+        "frontend/public/doctor-images/elora-parveen.jpg",
+        "frontend/public/doctor-images/f-a-m-monjuman-ara-begum.jpg",
+        "frontend/public/doctor-images/farzana-begum.jpg",
+        "frontend/public/doctor-images/hamida-parvin.jpg",
+        "frontend/public/doctor-images/haowa-begum-siddiqa.jpg",
+        "frontend/public/doctor-images/humayara-shahrin-simi.jpg",
+        "frontend/public/doctor-images/jannatul-ferdous.jpg",
+        "frontend/public/doctor-images/khondoker-seheli-nasrin-lina.jpg",
+        "frontend/public/doctor-images/moushumi-sarkar.jpg",
+        "frontend/public/doctor-images/nargis-jahan.jpg",
+        "frontend/public/doctor-images/nasrin-ara-parvin.jpg",
+        "frontend/public/doctor-images/rokeya-khatun.jpg",
+        "frontend/public/doctor-images/shahnaz-banu-champa.jpg",
+        "frontend/public/doctor-images/sharifa-rani.jpg",
+        "frontend/public/doctor-images/sharmin-selina-sultana.jpg",
+        "frontend/public/doctor-images/sunondita-sarkar.jpg",
+        "frontend/public/doctor-images/tamanna-tasneem.jpg",
+        "frontend/public/doctor-images/tanzila-alam.jpg",
+        "frontend/public/doctor-images/umme-habiba-joti.jpg",
+        "frontend/public/doctor-images/wahida-khatun.jpg"
+      ]
+    }
+  ]
+}

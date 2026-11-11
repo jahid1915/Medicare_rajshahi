@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.9875,
+  "precision": 0.9895833333333334,
+  "recall_sensitivity": 0.9947643979057592,
+  "specificity": 0.9591836734693877,
+  "f1_score": 0.9921671018276762,
+  "auroc": 0.9996794529330056,
+  "auprc": 0.9999183335267288,
+  "brier_score": 0.008641119797400976,
+  "expected_calibration_error": 0.02295568392583265
+}
