@@ -9,3 +9,4 @@ scan.localStorageUsages.forEach(u => {
 });
 console.log('\nLocalStorage Keys identified:');
 console.log(Array.from(storageKeys));
+

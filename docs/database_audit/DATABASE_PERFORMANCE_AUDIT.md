@@ -33,3 +33,4 @@
 ### 2.3 N+1 Query Risks
 - **Audit Finding:** In `getMyAppointments`, Mongoose uses `.populate('doctor_id')` and `.populate('branch_id')`. Because appointment lists are paginated (default 10-20 per page), population overhead is negligible (< 12ms).
 - **Recommendation:** Avoid unbounded population on large admin listing queries by using projection `.select('name specialty workplace phone')`.
+

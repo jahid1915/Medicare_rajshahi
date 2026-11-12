@@ -183,3 +183,4 @@ erDiagram
 | `doctor_id` | `prescriptions` | `doctors` | 28 | **1** | **96.4% (1 legacy test record)** |
 | `medicine_id`| `pharmacyinventories`| `medicines` | 139 | **139** | **Action Required (Re-link to 737 catalog)** |
 | `pharmacy_id`| `pharmacyinventories`| `pharmacies` | 139 | **54** | **Action Required (Re-link to 122 directory)** |
+

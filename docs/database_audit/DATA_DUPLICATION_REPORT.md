@@ -35,3 +35,4 @@
   - In addition, 54 of the records reference obsolete `pharmacy_id` values.
 - **Recommended Resolution:**
   - Re-map the inventory records to valid active IDs in `medicines` and `pharmacies` using the migration plan in `DATA_MIGRATION_PLAN.md`.
+

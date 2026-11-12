@@ -37,3 +37,4 @@ A comprehensive abstract syntax tree and textual scan was executed across all 41
 | `AIReportExplainer.jsx` | Line 8 | `sampleReports = { cbc: ..., lipid: ... }` | Provides preloaded dummy lab report texts for new users to test the AI Explainer before uploading real PDFs |
 | `PharmacyStore.jsx` | Line 32 | `fallbackPharm = { name: "Central Rajshahi Dispensary" }` | Temporary UI placeholder if a logged-in pharmacy owner has not yet created their pharmacy profile |
 | `MedicineImage.jsx` | Line 9 | Image error fallback to generic placeholder SVG | Prevents broken image icons if third-party pharmaceutical image URL fails to load |
+

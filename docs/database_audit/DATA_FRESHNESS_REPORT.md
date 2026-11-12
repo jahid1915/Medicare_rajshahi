@@ -31,3 +31,4 @@ The frontend implements an in-memory client cache (`cacheStore = new Map()`) to 
   - `GET /api/pharmacies`
   - `GET /api/diagnostics/categories`
 - **Invalidation:** Cache is stored only in tab memory (not persisted across page reloads) and is automatically bypassed for any state-mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`).
+

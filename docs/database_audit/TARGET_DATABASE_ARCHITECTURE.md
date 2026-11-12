@@ -56,3 +56,4 @@ flowchart TD
     Hospitals --> Resources
     Appointments --> Payments
 ```
+

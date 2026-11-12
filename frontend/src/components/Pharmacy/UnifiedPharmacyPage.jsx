@@ -121,6 +121,10 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
   const [featuredLoading, setFeaturedLoading] = useState(true);
 
   // Modals & Drawers
+  const [selectedMedicineModal, setSelectedMedicineModal] = useState(null);
+  const [modalDetailsLoading, setModalDetailsLoading] = useState(false);
+  const [modalFullData, setModalFullData] = useState(null);
+  const [modalQuantity, setModalQuantity] = useState(1);
   const [showPrescriptionModal, setShowPrescriptionModal] = useState(false);
   const [prescriptionResults, setPrescriptionResults] = useState(null);
   const [showCartDrawer, setShowCartDrawer] = useState(false);
@@ -193,6 +197,31 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
     loadHomeData();
     return () => { mounted = false; };
   }, []);
+
+  // Fetch full clinical details whenever a medicine modal is opened
+  useEffect(() => {
+    if (!selectedMedicineModal) {
+      setModalFullData(null);
+      setModalQuantity(1);
+      return;
+    }
+    const medId = selectedMedicineModal._id || selectedMedicineModal.id;
+    if (!medId) return;
+    setModalDetailsLoading(true);
+    fetch(`${BASE_URL}/medicines/${medId}`)
+      .then(r => r.json())
+      .then(res => {
+        if (res && res.data) {
+          setModalFullData(res.data);
+        }
+      })
+      .catch(err => {
+        console.warn('Could not fetch full medicine details:', err);
+      })
+      .finally(() => {
+        setModalDetailsLoading(false);
+      });
+  }, [selectedMedicineModal]);
 
   // Debounced Search Handler
   useEffect(() => {
@@ -800,13 +829,13 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
                     <div
                       key={med._id}
                       className="pharm-med-card"
-                      onClick={() => navigate(`/medicines/${med._id}`)}
+                      onClick={() => setSelectedMedicineModal(med)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter') navigate(`/medicines/${med._id}`);
+                        if (e.key === 'Enter') setSelectedMedicineModal(med);
                       }}
-                      title={`Click to view full details of ${med.brand_name}`}
+                      title={`Click to view full clinical details of ${med.brand_name}`}
                     >
                       <div className="pharm-med-thumb">
                         <img
@@ -1562,6 +1591,416 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
           </div>
         </div>
       )}
+
+      {/* ─── Interactive Medicine Clinical Details Modal ─── */}
+      {selectedMedicineModal && (() => {
+        const fullMed = modalFullData?.medicine || selectedMedicineModal;
+        const alts = modalFullData?.alternatives || fullMed.alternative_brands || [];
+        const partnerPharmacies = modalFullData?.availablePharmacies || [];
+        const sellingPrice = fullMed.external_selling_price ?? fullMed.unit_price ?? fullMed.pricing?.selling_price ?? 0;
+        const mrp = fullMed.external_mrp ?? fullMed.pricing?.mrp ?? Math.round((sellingPrice / 0.9) * 100) / 100;
+        const usesList = fullMed.overview?.uses?.length ? fullMed.overview.uses : (fullMed.indications ? fullMed.indications.split(';').map(s => s.trim()).filter(Boolean) : []);
+        const sideEffectsList = fullMed.overview?.common_side_effects?.length ? fullMed.overview.common_side_effects : (fullMed.side_effects ? fullMed.side_effects.split(';').map(s => s.trim()).filter(Boolean) : []);
+        const inCartItem = items.find(i => (i.medicineId === fullMed._id || i.medicineId === fullMed.id));
+
+        return (
+          <div
+            onClick={() => setSelectedMedicineModal(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(15, 23, 42, 0.72)',
+              backdropFilter: 'blur(6px)',
+              zIndex: 1050,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1rem',
+              overflowY: 'auto'
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: '#ffffff',
+                borderRadius: '20px',
+                width: '100%',
+                maxWidth: '780px',
+                maxHeight: '90vh',
+                overflowY: 'auto',
+                boxShadow: '0 25px 60px -15px rgba(0,0,0,0.3)',
+                border: '1px solid #e2e8f0',
+                position: 'relative',
+                animation: 'modalSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+              }}
+            >
+              {/* Modal Top Header */}
+              <div style={{
+                position: 'sticky',
+                top: 0,
+                background: '#ffffff',
+                zIndex: 10,
+                padding: '1.25rem 1.5rem',
+                borderBottom: '1px solid #e2e8f0',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                gap: '1rem'
+              }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
+                    <h3 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>
+                      {fullMed.brand_name}
+                    </h3>
+                    {fullMed.strength && (
+                      <span style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.8rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                        {fullMed.strength}
+                      </span>
+                    )}
+                    <span style={{ background: '#f1f5f9', color: '#475569', fontSize: '0.8rem', fontWeight: 600, padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                      {fullMed.dosage_form || 'Tablet'}
+                    </span>
+                    {fullMed.requires_prescription && (
+                      <span style={{ background: '#fef2f2', color: '#dc2626', fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid #fecaca' }}>
+                        Rx Required
+                      </span>
+                    )}
+                  </div>
+                  <p style={{ margin: 0, color: '#0d7c6e', fontSize: '0.92rem', fontWeight: 600 }}>
+                    {fullMed.generic_name || 'Generic Formulation'}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSelectedMedicineModal(null)}
+                  style={{
+                    background: '#f1f5f9',
+                    border: 'none',
+                    borderRadius: '50%',
+                    width: '36px',
+                    height: '36px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    color: '#64748b'
+                  }}
+                  aria-label="Close details"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div style={{ padding: '1.5rem' }}>
+                {modalDetailsLoading && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0d7c6e', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                    <RefreshCw size={14} className="animate-spin" />
+                    <span>Loading verified clinical monograph & Rajshahi partner inventory...</span>
+                  </div>
+                )}
+
+                {/* Hero Showcase: Image + Quick Purchase Card */}
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(180px, 220px) 1fr',
+                  gap: '1.5rem',
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '16px',
+                  padding: '1.25rem',
+                  marginBottom: '1.5rem'
+                }}>
+                  {/* Image View */}
+                  <div style={{ background: '#ffffff', borderRadius: '12px', padding: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #e2e8f0', minHeight: '160px' }}>
+                    <img
+                      src={fullMed.image_url || fullMed.images?.primary?.url || fullMed.images?.thumbnailUrl || '/assets/healthcare/pharmacy-medicines-1.jpg'}
+                      alt={fullMed.brand_name}
+                      style={{ maxWidth: '100%', maxHeight: '150px', objectFit: 'contain' }}
+                      onError={(e) => { e.target.src = '/assets/healthcare/pharmacy-medicines-1.jpg'; }}
+                    />
+                  </div>
+
+                  {/* Pricing & Cart Action */}
+                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                        <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0d7c6e' }}>
+                          ৳{sellingPrice}
+                        </span>
+                        {mrp > sellingPrice && (
+                          <span style={{ textDecoration: 'line-through', color: '#94a3b8', fontSize: '1rem', fontWeight: 600 }}>
+                            ৳{mrp}
+                          </span>
+                        )}
+                        {mrp > sellingPrice && (
+                          <span style={{ background: '#ecfdf5', color: '#059669', fontSize: '0.8rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '6px' }}>
+                            {Math.round(((mrp - sellingPrice) / mrp) * 100)}% OFF
+                          </span>
+                        )}
+                        <span style={{ color: '#64748b', fontSize: '0.85rem' }}>/ {fullMed.unit || 'unit'}</span>
+                      </div>
+
+                      <div style={{ fontSize: '0.86rem', color: '#475569', marginBottom: '0.25rem' }}>
+                        <strong>Manufacturer:</strong> {fullMed.manufacturer || fullMed.product_info?.brand || 'Verified Pharma Ltd.'}
+                      </div>
+                      <div style={{ fontSize: '0.86rem', color: '#475569', marginBottom: '0.75rem' }}>
+                        <strong>Category:</strong> {fullMed.category || 'Essential Medicine'}
+                      </div>
+                    </div>
+
+                    {/* Interactive Quantity & Add to Cart */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0' }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', border: '1.5px solid #cbd5e1', borderRadius: '10px', background: '#ffffff', overflow: 'hidden' }}>
+                        <button
+                          type="button"
+                          onClick={() => setModalQuantity(q => Math.max(1, q - 1))}
+                          style={{ padding: '0.45rem 0.75rem', background: 'transparent', border: 'none', cursor: 'pointer', color: '#334155' }}
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus size={14} />
+                        </button>
+                        <span style={{ minWidth: '32px', textAlign: 'center', fontWeight: 700, fontSize: '0.92rem' }}>
+                          {modalQuantity}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setModalQuantity(q => q + 1)}
+                          style={{ padding: '0.45rem 0.75rem', background: 'transparent', border: 'none', cursor: 'pointer', color: '#334155' }}
+                          aria-label="Increase quantity"
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          addToCart(fullMed, null, modalQuantity);
+                          setCartToast({ name: fullMed.brand_name, show: true });
+                          setTimeout(() => setCartToast(null), 3500);
+                        }}
+                        style={{
+                          background: 'linear-gradient(135deg, #0d7c6e 0%, #086156 100%)',
+                          color: '#ffffff',
+                          border: 'none',
+                          padding: '0.65rem 1.4rem',
+                          borderRadius: '10px',
+                          fontWeight: 700,
+                          fontSize: '0.9rem',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.5rem',
+                          cursor: 'pointer',
+                          boxShadow: '0 4px 12px rgba(13, 124, 110, 0.25)'
+                        }}
+                      >
+                        <ShoppingCart size={16} />
+                        <span>Add {modalQuantity} to Cart</span>
+                      </button>
+
+                      {inCartItem && (
+                        <span style={{ fontSize: '0.82rem', color: '#059669', fontWeight: 600 }}>
+                          ✓ {inCartItem.quantity} currently in cart
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section: Clinical Information */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+                  {/* Indications / Uses */}
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#0f172a', fontWeight: 700 }}>
+                      <Activity size={16} color="#0d7c6e" />
+                      <span>Indications & Clinical Uses (ব্যবহার ও নির্দেশিকা)</span>
+                    </div>
+                    {usesList.length > 0 ? (
+                      <ul style={{ margin: 0, paddingLeft: '1.25rem', color: '#334155', fontSize: '0.88rem', lineHeight: '1.6' }}>
+                        {usesList.map((u, i) => <li key={i}>{u}</li>)}
+                      </ul>
+                    ) : (
+                      <p style={{ margin: 0, color: '#475569', fontSize: '0.88rem', lineHeight: '1.5' }}>
+                        {fullMed.overview?.about || fullMed.description || `${fullMed.brand_name} is formulated with ${fullMed.generic_name || 'verified active ingredients'} for primary symptom relief and clinical maintenance.`}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Dosage & Administration */}
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#0f172a', fontWeight: 700 }}>
+                      <FileText size={16} color="#0d7c6e" />
+                      <span>Dosage & Administration (সেবনবিধি ও সেবনমাত্রা)</span>
+                    </div>
+                    <p style={{ margin: 0, color: '#334155', fontSize: '0.88rem', lineHeight: '1.5' }}>
+                      {fullMed.medical_description?.administration || fullMed.overview?.how_to_use || 'Take in the exact dose and duration as advised by a registered physician. Swallow whole with a glass of water.'}
+                    </p>
+                    {fullMed.medical_description?.adult_dose && (
+                      <div style={{ marginTop: '0.5rem', fontSize: '0.84rem', color: '#047857', background: '#ecfdf5', padding: '0.4rem 0.75rem', borderRadius: '8px' }}>
+                        <strong>Adult Dose:</strong> {fullMed.medical_description.adult_dose}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Precautions & Side Effects */}
+                  <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#0f172a', fontWeight: 700 }}>
+                      <ShieldCheck size={16} color="#0d7c6e" />
+                      <span>Safety Precautions & Side Effects (পার্শ্বপ্রতিক্রিয়া ও সতর্কতা)</span>
+                    </div>
+                    <p style={{ margin: '0 0 0.5rem 0', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5' }}>
+                      {fullMed.medical_description?.contraindication || 'Contraindicated in individuals with known hypersensitivity to the active substance.'}
+                    </p>
+                    {sideEffectsList.length > 0 && (
+                      <div style={{ fontSize: '0.84rem', color: '#b45309', background: '#fffbeb', padding: '0.4rem 0.75rem', borderRadius: '8px', border: '1px solid #fef3c7' }}>
+                        <strong>Common Side Effects:</strong> {sideEffectsList.join(', ')}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Section: Partner Pharmacies in Rajshahi */}
+                {partnerPharmacies.length > 0 && (
+                  <div style={{ marginBottom: '1.5rem' }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Store size={16} color="#0d7c6e" />
+                      <span>Available in Verified Rajshahi Partner Pharmacies</span>
+                    </h4>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                      {partnerPharmacies.map(inv => (
+                        <div key={inv._id} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem', background: '#ffffff' }}>
+                          <strong style={{ fontSize: '0.9rem', color: '#0f172a', display: 'block' }}>{inv.pharmacy_id?.name}</strong>
+                          <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block', marginBottom: '0.35rem' }}>{inv.pharmacy_id?.area || 'Rajshahi'}</span>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span style={{ fontWeight: 800, color: '#0d7c6e', fontSize: '0.95rem' }}>৳{inv.discounted_price ?? inv.unit_price}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                addToCart({ ...fullMed, unit_price: inv.discounted_price ?? inv.unit_price }, inv.pharmacy_id, 1);
+                                setCartToast({ name: `${fullMed.brand_name} (${inv.pharmacy_id?.name})`, show: true });
+                              }}
+                              style={{ background: '#e6f5f3', border: 'none', color: '#0d7c6e', padding: '0.3rem 0.65rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                            >
+                              + Add from here
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Section: Cheaper Alternative Brands */}
+                {alts.length > 0 && (
+                  <div style={{ marginBottom: '1rem' }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Sparkles size={16} color="#0d7c6e" />
+                      <span>Equivalent Brands (Same Generic {fullMed.generic_name})</span>
+                    </h4>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '0.75rem' }}>
+                      {alts.slice(0, 4).map((alt, idx) => (
+                        <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem', background: '#f8fafc' }}>
+                          <strong style={{ fontSize: '0.9rem', color: '#0f172a', display: 'block' }}>{alt.name || alt.brand_name}</strong>
+                          <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block', marginBottom: '0.35rem' }}>{alt.manufacturer}</span>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span style={{ fontWeight: 800, color: '#0d7c6e' }}>৳{alt.price || alt.unit_price}</span>
+                            {alt.diffLabel && (
+                              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: alt.diffLabel.includes('Save') ? '#059669' : '#475569' }}>
+                                {alt.diffLabel}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer Actions */}
+              <div style={{
+                position: 'sticky',
+                bottom: 0,
+                background: '#ffffff',
+                zIndex: 10,
+                padding: '1rem 1.5rem',
+                borderTop: '1px solid #e2e8f0',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.75rem'
+              }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate(`/medicines/${fullMed._id || fullMed.slug}`);
+                    setSelectedMedicineModal(null);
+                  }}
+                  style={{
+                    background: '#f1f5f9',
+                    border: 'none',
+                    color: '#334155',
+                    padding: '0.6rem 1.1rem',
+                    borderRadius: '8px',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <ExternalLink size={14} />
+                  <span>Open Dedicated Product Page</span>
+                </button>
+
+                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMedicineModal(null)}
+                    style={{
+                      background: '#ffffff',
+                      border: '1.5px solid #cbd5e1',
+                      color: '#475569',
+                      padding: '0.6rem 1.25rem',
+                      borderRadius: '8px',
+                      fontSize: '0.85rem',
+                      fontWeight: 600,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCartDrawer(true);
+                      setSelectedMedicineModal(null);
+                    }}
+                    style={{
+                      background: '#0d7c6e',
+                      color: '#ffffff',
+                      border: 'none',
+                      padding: '0.6rem 1.25rem',
+                      borderRadius: '8px',
+                      fontSize: '0.85rem',
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.45rem',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <ShoppingCart size={15} />
+                    <span>View Cart & Checkout</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ─── Instant Cart Notification Toast ─── */}
       {cartToast && (

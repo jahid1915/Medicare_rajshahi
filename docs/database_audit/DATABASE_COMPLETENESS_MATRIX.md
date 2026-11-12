@@ -49,3 +49,4 @@
 | **Confirmed MongoDB-Backed Features** | **21** | Backed by live persistent Atlas documents |
 | **Partially MongoDB-Backed Features** | **2** | Diagnostic Test Package Overlay, Document AI Mock Fixtures |
 | **Features Needing Re-linking / Migration** | **2** | Pharmacy Inventory ObjectIds, Diagnostics Collection Unification |
+

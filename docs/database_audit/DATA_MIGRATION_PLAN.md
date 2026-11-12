@@ -60,3 +60,4 @@ mongorestore --uri="$MONGO_URI" --drop --collection=hospitals dump/medicare_rajs
 # 2. Verify restored document counts
 node backend/scripts/auditCollections.js
 ```
+

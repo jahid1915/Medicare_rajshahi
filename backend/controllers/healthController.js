@@ -662,22 +662,31 @@ exports.passport = wrap(async (req, res) => {
     isPrimaryPersonalQR: true,
     revokedAt: null,
     expiresAt: { $gt: new Date() }
-  });
+  }).select("+rawToken +tokenHash");
 
-  let rawToken = null;
-  if (!primaryShare) {
+  let rawToken = primaryShare ? primaryShare.rawToken : null;
+  if (!primaryShare || !rawToken) {
     rawToken = crypto.randomBytes(32).toString("base64url");
-    primaryShare = await HealthShare.create({
-      publicId: crypto.randomUUID(),
-      patient: user._id,
-      tokenHash: hash(rawToken),
-      label: "Personal Medical Health Passport",
-      isPrimaryPersonalQR: true,
-      accessModePolicy: "doctor_approval_required",
-      allowEmergencyRequests: true,
-      fields: FIELDS,
-      expiresAt: new Date(Date.now() + 365 * 24 * 3600000) // 1 year auto-renewing
-    });
+    if (primaryShare) {
+      primaryShare.rawToken = rawToken;
+      primaryShare.tokenHash = hash(rawToken);
+      primaryShare.revokedAt = null;
+      primaryShare.expiresAt = new Date(Date.now() + 365 * 24 * 3600000);
+      await primaryShare.save();
+    } else {
+      primaryShare = await HealthShare.create({
+        publicId: crypto.randomUUID(),
+        patient: user._id,
+        rawToken: rawToken,
+        tokenHash: hash(rawToken),
+        label: "Personal Medical Health Passport",
+        isPrimaryPersonalQR: true,
+        accessModePolicy: "doctor_approval_required",
+        allowEmergencyRequests: true,
+        fields: FIELDS,
+        expiresAt: new Date(Date.now() + 365 * 24 * 3600000) // 1 year auto-renewing
+      });
+    }
   }
 
   // 3. Aggregate Patient Clinical Overview
@@ -721,6 +730,14 @@ exports.passport = wrap(async (req, res) => {
       expiresAt: primaryShare.expiresAt,
       accessCount: primaryShare.accessCount || 0
     },
+    primaryShare: {
+      publicId: primaryShare.publicId,
+      token: rawToken,
+      allowEmergencyRequests: primaryShare.allowEmergencyRequests,
+      accessModePolicy: primaryShare.accessModePolicy,
+      expiresAt: primaryShare.expiresAt,
+      accessCount: primaryShare.accessCount || 0
+    },
     metrics: {
       recordsCount,
       prescriptionsCount,
@@ -750,6 +767,7 @@ exports.regenerateQR = wrap(async (req, res) => {
   const newShare = await HealthShare.create({
     publicId: crypto.randomUUID(),
     patient: req.user._id,
+    rawToken: rawToken,
     tokenHash: hash(rawToken),
     label: "Personal Medical Health Passport",
     isPrimaryPersonalQR: true,

@@ -23,3 +23,4 @@
 1. **Zero Database Overwrite:** No external service has write permissions to MongoDB Atlas directly. All external responses (e.g. SSLCOMMERZ transaction IDs) are validated and parsed by the backend controller before persisting to `payments`.
 2. **Offline Resilience:** If all external LLM keys are absent, Niramoy automatically falls back to its built-in MongoDB Atlas RAG knowledge base (`rag_knowledge_base`, 1,728 chunks) and local clinical rules engine.
 3. **No External PII Leakage:** Patient private clinical data, prescriptions, and health records are never forwarded to Google Maps or public endpoints.
+

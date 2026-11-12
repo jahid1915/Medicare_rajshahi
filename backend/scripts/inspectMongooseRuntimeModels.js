@@ -43,3 +43,4 @@ files.forEach(file => {
 });
 
 console.log(JSON.stringify(report, null, 2));
+

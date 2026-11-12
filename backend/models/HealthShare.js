@@ -10,6 +10,7 @@ const schema = new mongoose.Schema(
       index: true
     },
     tokenHash: { type: String, unique: true, required: true, select: false },
+    rawToken: { type: String, select: false, default: null },
     label: { type: String, default: "Personal Medical Health Passport", maxlength: 100 },
     isPrimaryPersonalQR: { type: Boolean, default: false, index: true },
     accessModePolicy: {

@@ -47,3 +47,4 @@
 | `POST` | `/api/pharmacy-orders` | `pharmacyOrderController.createOrder` | `PharmacyOrder` | `pharmacyorders` | `create()` + stock verification | Yes (Customer) |
 | `POST` | `/api/payments/sslcommerz/initiate` | `paymentController.initiateSslCommerz` | `Payment` | `payments` | `create()` + SSLCOMMERZ Session init | Yes (Authenticated) |
 | `POST` | `/api/payments/webhook` | `paymentController.handleWebhook` | `Payment`, `Appointment` | `payments`, `appointments` | `findOneAndUpdate({ tran_id })` | SSLCOMMERZ Signature |
+

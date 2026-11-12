@@ -44,3 +44,4 @@
 | **Super Admin Gateway Txns** | `AdminTransactions.jsx` | `GET /api/payments` | `paymentController.getPayments` | MongoDB Atlas | `payments` | None | **Verified MongoDB-backed** |
 | **Legal Privacy & Terms Content** | `PrivacyPolicyPage.jsx` | Internal Static File | Client Utility | Static Code | `frontend/src/data/legalContent.js` | None | **Static Data** |
 | **Medical Document AI OCR Diff** | `DocumentComparisonView.jsx` | Internal Static Object | Client Utility | Static Code | `frontend/src/data/hospitalStore.js` | None | **Mock/Demo Data** |
+

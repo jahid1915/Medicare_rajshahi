@@ -27,3 +27,4 @@ async function compareDiagnostics() {
   await mongoose.disconnect();
 }
 compareDiagnostics().catch(console.error);
+

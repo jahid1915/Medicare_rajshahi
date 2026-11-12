@@ -38,3 +38,4 @@ routeFiles.forEach(file => {
 console.log('Total routes found:', endpoints.length);
 fs.writeFileSync(path.join(__dirname, '../../docs/api_routes_raw.json'), JSON.stringify(endpoints, null, 2));
 console.log('Saved to docs/api_routes_raw.json');
+

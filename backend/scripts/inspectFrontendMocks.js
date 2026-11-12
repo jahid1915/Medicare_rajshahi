@@ -14,3 +14,4 @@ Object.keys(byFile).forEach(f => {
   console.log(`\nFile: ${f} (${byFile[f].length} occurrences)`);
   byFile[f].slice(0, 3).forEach(occ => console.log(`  Line ${occ.line}: ${occ.snippet}`));
 });
+

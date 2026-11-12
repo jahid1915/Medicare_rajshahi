@@ -88,3 +88,4 @@
 ### 2.4 Collection: `doctorschedules` (2,136 Documents)
 - **Indexes (4):** `_id`, `doctor_id`, `branch_id`, `day_of_week`.
 - **Core Fields:** `doctor_id` (ObjectId, ref: Doctor), `branch_id` (ObjectId, ref: DoctorBranch), `day_of_week` (String), `start_time` (String), `end_time` (String), `slot_duration_minutes` (Number), `max_patients` (Number), `is_active` (Boolean).
+

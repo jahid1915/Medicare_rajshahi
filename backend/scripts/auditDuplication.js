@@ -61,3 +61,4 @@ async function checkDuplicates() {
   await mongoose.disconnect();
 }
 checkDuplicates().catch(console.error);
+

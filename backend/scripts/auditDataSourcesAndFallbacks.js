@@ -71,3 +71,4 @@ console.log('Mock/Fallback references:', findings.mockOrDummyVariables.length);
 
 fs.writeFileSync(path.join(rootDir, 'docs/data_sources_scan.json'), JSON.stringify(findings, null, 2));
 console.log('Wrote docs/data_sources_scan.json');
+

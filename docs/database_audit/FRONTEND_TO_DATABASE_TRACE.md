@@ -158,3 +158,4 @@ Frontend Component:
                   └── MongoDB Atlas Collection: `prescriptions`
                       └── Document Persisted: Stored with unique Rx ID, doctor digital signature, and QR hash
 ```
+
