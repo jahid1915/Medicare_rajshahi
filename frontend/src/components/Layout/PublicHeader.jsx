@@ -201,13 +201,15 @@ export default function NiramoyNavbar() {
                     >
                       <LayoutDashboard size={15} /> {t('nav.dashboard', 'Dashboard')}
                     </Link>
-                    <Link
-                      to="/passport"
-                      className="navbar__user-menu-item"
-                      onClick={() => setUserDropdownOpen(false)}
-                    >
-                      <ShieldCheck size={15} /> {t('nav.healthPassport', 'Health Passport')}
-                    </Link>
+                    {user.role === 'patient' && (
+                      <Link
+                        to="/dashboard/health-pass"
+                        className="navbar__user-menu-item"
+                        onClick={() => setUserDropdownOpen(false)}
+                      >
+                        <ShieldCheck size={15} /> {t('nav.healthPassport', 'Health Passport')}
+                      </Link>
+                    )}
                     <button
                       className="navbar__user-menu-item danger"
                       onClick={() => { logout(); navigate('/'); setUserDropdownOpen(false); }}

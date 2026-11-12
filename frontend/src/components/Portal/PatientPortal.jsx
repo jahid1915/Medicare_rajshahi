@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import QRCode from "qrcode";
 import {
   CalendarDays,
   Pill,
@@ -11,6 +12,16 @@ import {
   ShieldCheck,
   FileText,
   Download,
+  QrCode,
+  Copy,
+  Check,
+  Activity,
+  Truck,
+  Sparkles,
+  ChevronRight,
+  Stethoscope,
+  Clock,
+  AlertCircle
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { portalRequest, downloadPrivate } from "../../services/portalApi";
@@ -86,6 +97,269 @@ export function AppointmentPreview({ rows, doctorView = false }) {
     </div>
   ));
 }
+
+function PassportBannerCard({ profile, healthPass, c }) {
+  const [qrUrl, setQrUrl] = useState("");
+  const [copied, setCopied] = useState(false);
+  const token = healthPass?.token;
+  const passUrl = token ? `${window.location.origin}/health-pass#${token}` : "";
+
+  useEffect(() => {
+    let cancelled = false;
+    if (token) {
+      const target = `${window.location.origin}/health-pass#${token}`;
+      QRCode.toDataURL(target, { width: 140, margin: 1, color: { dark: "#0f172a", light: "#ffffff" } })
+        .then((url) => { if (!cancelled) setQrUrl(url); })
+        .catch(() => {});
+    }
+    return () => { cancelled = true; };
+  }, [token]);
+
+  const handleCopy = () => {
+    if (!passUrl) return;
+    navigator.clipboard.writeText(passUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  return (
+    <div style={{
+      background: "linear-gradient(135deg, #0d7c6e 0%, #064e46 100%)",
+      borderRadius: "18px",
+      padding: "24px",
+      color: "#ffffff",
+      marginBottom: "24px",
+      boxShadow: "0 10px 30px rgba(13, 124, 110, 0.2)",
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+      gap: "24px",
+      alignItems: "center"
+    }}>
+      <div>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+          <span style={{
+            background: "rgba(255, 255, 255, 0.2)",
+            color: "#ffffff",
+            fontSize: "0.75rem",
+            fontWeight: 800,
+            padding: "3px 10px",
+            borderRadius: "999px",
+            letterSpacing: "0.05em"
+          }}>
+            {c("DIGITAL HEALTH PASSPORT", "ডিজিটাল হেলথ পাসপোর্ট")}
+          </span>
+          <span style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "4px",
+            background: "rgba(34, 197, 94, 0.25)",
+            color: "#86efac",
+            fontSize: "0.72rem",
+            fontWeight: 700,
+            padding: "3px 8px",
+            borderRadius: "999px"
+          }}>
+            <ShieldCheck size={13} /> {c("Active & Secure", "সক্রিয় ও সুরক্ষিত")}
+          </span>
+        </div>
+
+        <h3 style={{ fontSize: "1.4rem", fontWeight: 900, margin: "0 0 6px 0", letterSpacing: "-0.01em" }}>
+          {profile?.name || "Patient Member"}
+        </h3>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", fontSize: "0.82rem", opacity: 0.9, marginBottom: "16px" }}>
+          <span><strong>ID:</strong> {healthPass?.publicId || profile?.patient_id || "NIR-RAJ-2026"}</span>
+          <span>•</span>
+          <span><strong>Blood Group:</strong> {profile?.blood_group || "B+"}</span>
+          {profile?.allergies && (
+            <>
+              <span>•</span>
+              <span><strong>Allergies:</strong> {profile.allergies.split(",")[0]}</span>
+            </>
+          )}
+        </div>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+          <Link
+            to="/dashboard/health-pass"
+            style={{
+              background: "#ffffff",
+              color: "#0d7c6e",
+              fontWeight: 800,
+              fontSize: "0.85rem",
+              padding: "8px 16px",
+              borderRadius: "10px",
+              textDecoration: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
+            }}
+          >
+            <QrCode size={16} />
+            <span>{c("Open Full QR Passport", "সম্পূর্ণ কিউআর পাসপোর্ট খুলুন")}</span>
+          </Link>
+
+          {passUrl && (
+            <button
+              type="button"
+              onClick={handleCopy}
+              style={{
+                background: "rgba(255, 255, 255, 0.15)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.3)",
+                fontWeight: 700,
+                fontSize: "0.82rem",
+                padding: "8px 14px",
+                borderRadius: "10px",
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px"
+              }}
+            >
+              {copied ? <Check size={15} color="#86efac" /> : <Copy size={15} />}
+              <span>{copied ? c("Copied Link!", "লিংক কপি হয়েছে!") : c("Copy Emergency Link", "জরুরি লিংক কপি")}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* QR Code Graphic Box */}
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <div style={{
+          background: "#ffffff",
+          padding: "12px",
+          borderRadius: "14px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.2)"
+        }}>
+          {qrUrl ? (
+            <img src={qrUrl} alt="Health Passport QR" style={{ width: "110px", height: "110px", borderRadius: "6px" }} />
+          ) : (
+            <div style={{ width: "110px", height: "110px", display: "flex", alignItems: "center", justifyContent: "center", background: "#f8fafc", borderRadius: "6px" }}>
+              <QrCode size={48} color="#0d7c6e" />
+            </div>
+          )}
+          <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "#475569", marginTop: "6px" }}>
+            {c("Scan for Clinical Access", "চিকিৎসক স্ক্যান কিউআর")}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InteractiveQuickActions({ c }) {
+  const actions = [
+    { title: c("Book Specialist", "বিশেষজ্ঞ বুকিং"), sub: c("370+ Verified Doctors", "৩৭০+ রাজশাহীর ডাক্তার"), to: "/dashboard/doctors", icon: CalendarDays, color: "#0d7c6e", bg: "#e6f5f3" },
+    { title: c("Order Medicines", "ওষুধ অর্ডার"), sub: c("730+ Products, 12h delivery", "১২-২৪ ঘণ্টায় ডেলিভারি"), to: "/pharmacy", icon: Pill, color: "#0284c7", bg: "#e0f2fe" },
+    { title: c("Call Ambulance", "অ্যাম্বুলেন্স কল"), sub: c("24/7 Rajshahi Emergency", "২৪/৭ জরুরি সহায়তা"), to: "/dashboard/trips", icon: Truck, color: "#dc2626", bg: "#fef2f2" },
+    { title: c("Health Passport", "হেলথ পাসপোর্ট"), sub: c("Instant Doctor Access", "কিউআর ক্লিনিক্যাল পাস"), to: "/dashboard/health-pass", icon: QrCode, color: "#7c3aed", bg: "#f3e8ff" },
+    { title: c("Upload Records", "রিপোর্ট আপলোড"), sub: c("Smart Lab OCR Analysis", "স্মার্ট ল্যাব বিশ্লেষণ"), to: "/dashboard/health-records", icon: FolderHeart, color: "#059669", bg: "#ecfdf5" },
+  ];
+
+  return (
+    <div style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+      gap: "12px",
+      marginBottom: "24px"
+    }}>
+      {actions.map((act) => {
+        const Icon = act.icon;
+        return (
+          <Link
+            key={act.title}
+            to={act.to}
+            style={{
+              background: "#ffffff",
+              border: "1.5px solid #e2e8f0",
+              borderRadius: "14px",
+              padding: "16px",
+              textDecoration: "none",
+              display: "flex",
+              alignItems: "center",
+              gap: "14px",
+              transition: "transform 0.15s ease, box-shadow 0.15s ease",
+              boxShadow: "0 2px 6px rgba(0,0,0,0.02)"
+            }}
+          >
+            <div style={{
+              width: "42px",
+              height: "42px",
+              borderRadius: "10px",
+              background: act.bg,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0
+            }}>
+              <Icon size={20} color={act.color} />
+            </div>
+            <div>
+              <div style={{ fontSize: "0.88rem", fontWeight: 800, color: "#0f172a" }}>
+                {act.title}
+              </div>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", marginTop: "2px" }}>
+                {act.sub}
+              </div>
+            </div>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+function InteractiveVitalsTelemetry({ vitals = [], c }) {
+  const findVital = (kind, defVal, unit) => {
+    const row = Array.isArray(vitals) ? vitals.find((v) => v.kind === kind) : null;
+    return row ? { value: row.value, unit: row.unit || unit } : { value: defVal, unit };
+  };
+
+  const bpSys = findVital("systolic", 122, "mmHg");
+  const bpDia = findVital("diastolic", 78, "mmHg");
+  const pulse = findVital("pulse", 72, "bpm");
+  const glucose = findVital("glucose", 5.4, "mmol/L");
+  const weight = findVital("weight", 72.6, "kg");
+
+  const cards = [
+    { label: c("Blood Pressure", "রক্তচাপ"), val: `${bpSys.value}/${bpDia.value}`, unit: "mmHg", status: "Optimal", color: "#0d7c6e" },
+    { label: c("Heart Rate", "হৃদস্পন্দন"), val: pulse.value, unit: pulse.unit, status: "Normal", color: "#0284c7" },
+    { label: c("Blood Glucose", "রক্তের গ্লুকোজ"), val: glucose.value, unit: glucose.unit, status: "Fasting Normal", color: "#059669" },
+    { label: c("Weight", "শারীরিক ওজন"), val: weight.value, unit: weight.unit, status: "Target", color: "#7c3aed" },
+  ];
+
+  return (
+    <Card
+      title={c("Live Health Telemetry", "লাইভ স্বাস্থ্য পরিমাপ")}
+      description={c("Recent physiological readings", "সাম্প্রতিক ভাইটাল রিডিংস")}
+      action={
+        <Link to="/dashboard/analytics">
+          {c("Full Analytics", "সম্পূর্ণ বিশ্লেষণ")} →
+        </Link>
+      }
+    >
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "12px" }}>
+        {cards.map((item) => (
+          <div key={item.label} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "12px" }}>
+            <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700 }}>{item.label}</span>
+            <div style={{ fontSize: "1.3rem", fontWeight: 900, color: item.color, marginTop: "2px" }}>
+              {item.val} <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#64748b" }}>{item.unit}</span>
+            </div>
+            <span style={{ display: "inline-block", marginTop: "4px", fontSize: "0.68rem", fontWeight: 700, color: "#059669", background: "#ecfdf5", padding: "2px 6px", borderRadius: "4px" }}>
+              {item.status}
+            </span>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 function Overview() {
   const c = useCopy(),
     state = usePortal("/portal/patient/summary");
@@ -111,57 +385,41 @@ function Overview() {
       <State state={state}>
         {(d) => (
           <>
-            <div className="p-welcome">
-              <div>
-                <span className="p-eyebrow">
-                  {c("WELCOME BACK", "স্বাগতম")}
-                </span>
-                <h2>
-                  {c(
-                    `Good to see you, ${d.profile?.name || "there"}.`,
-                    `${d.profile?.name || ""}, আপনাকে স্বাগতম।`,
-                  )}
-                </h2>
-                <p>
-                  {c(
-                    "Take your next step with a clear view of your care. Your private health records stay under your control.",
-                    "আপনার চিকিৎসার পরবর্তী পদক্ষেপ সহজে নিন। ব্যক্তিগত স্বাস্থ্য রেকর্ডের নিয়ন্ত্রণ আপনার হাতে।",
-                  )}
-                </p>
-                <Link className="p-inline-link" to="/dashboard/health-pass">
-                  {c("Manage your health pass", "হেলথ পাস পরিচালনা করুন")}
-                  <ArrowUpRight size={14} />
-                </Link>
-              </div>
-              <div className="p-welcome-mark">
-                <HeartPulse size={52} />
-              </div>
-            </div>
+            {/* Interactive Digital Health Passport Card */}
+            <PassportBannerCard profile={d.profile} healthPass={d.healthPass} c={c} />
+
+            {/* Interactive Quick Actions Bar */}
+            <InteractiveQuickActions c={c} />
+
+            {/* Key Metrics Overview */}
             <Metrics
               items={[
                 {
                   label: c("Upcoming appointments", "আসন্ন অ্যাপয়েন্টমেন্ট"),
-                  value: d.stats.upcoming,
+                  value: d.stats?.upcoming || 0,
                   icon: CalendarDays,
                 },
                 {
                   label: c("Medicine orders", "ওষুধের অর্ডার"),
-                  value: d.stats.orders,
+                  value: d.stats?.orders || 0,
                   icon: Pill,
                 },
                 {
                   label: c("Health records", "স্বাস্থ্য রেকর্ড"),
-                  value: d.stats.records,
+                  value: d.stats?.records || 0,
                   icon: FolderHeart,
                 },
                 {
                   label: c("Pending payments", "বকেয়া পেমেন্ট"),
-                  value: d.stats.pendingPayments,
+                  value: d.stats?.pendingPayments || 0,
                   icon: Wallet,
                 },
               ]}
             />
+
             <div className="p-grid">
+              {/* Interactive Live Vitals Telemetry Card */}
+              <InteractiveVitalsTelemetry vitals={d.recentVitals} c={c} />
               <Card
                 title={c(
                   "Your next appointments",

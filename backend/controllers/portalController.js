@@ -10,6 +10,7 @@ const Doctor = require("../models/Doctor"),
   Order = require("../models/PharmacyOrder");
 const HealthRecord = require("../models/HealthRecord"),
   Measurement = require("../models/HealthMeasurement"),
+  HealthShare = require("../models/HealthShare"),
   Trip = require("../models/AmbulanceTrip"),
   Tracking = require("../models/AmbulanceTracking");
 const Schedule = require("../models/DoctorSchedule"),
@@ -171,6 +172,8 @@ exports.patientSummary = wrap(async (req, res) => {
     records,
     measurements,
     upcomingCount,
+    primaryShare,
+    recentVitals,
   ] = await Promise.all([
     User.findById(req.user._id)
       .select(
@@ -198,11 +201,30 @@ exports.patientSummary = wrap(async (req, res) => {
     HealthRecord.countDocuments({ patient: req.user._id, deletedAt: null }),
     Measurement.countDocuments({ patient: req.user._id }),
     Appointment.countDocuments(upcoming),
+    HealthShare.findOne({
+      patient: req.user._id,
+      $or: [{ isPrimaryPersonalQR: true }, { is_primary: true }],
+      revokedAt: null,
+    })
+      .select("+rawToken +tokenHash")
+      .lean(),
+    Measurement.find({ patient: req.user._id })
+      .sort({ measuredAt: -1 })
+      .limit(6)
+      .lean(),
   ]);
   successResponse(res, {
     profile,
     appointments,
     prescriptions,
+    healthPass: primaryShare
+      ? {
+          publicId: primaryShare.publicId,
+          token: primaryShare.rawToken || null,
+          expiresAt: primaryShare.expiresAt,
+        }
+      : null,
+    recentVitals: recentVitals || [],
     stats: {
       upcoming: upcomingCount,
       orders,

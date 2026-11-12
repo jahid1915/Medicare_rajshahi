@@ -116,6 +116,28 @@ function ClinicalLayout(){const{user}=useAuth();return ['doctor','specialist_doc
 function ClinicalPage({section}){const{user}=useAuth();return ['doctor','specialist_doctor'].includes(user?.role)?<DoctorWorkspace section={section}/>:<DoctorPortal initialTab={section==='overview'?'dashboard':section}/>;}
 function LegacyDoctorWorkspace(){const{tab}=useParams();return <DoctorPortal initialTab={tab||'dashboard'}/>;}
 
+function PassportRedirect() {
+  const { user, isAuthenticated, loading } = useAuth();
+  if (loading) return null;
+  if (!isAuthenticated) return <Navigate to="/signin" state={{ from: '/dashboard/health-pass' }} replace />;
+  if (user?.role === 'patient') {
+    return <Navigate to="/dashboard/health-pass" replace />;
+  }
+  if (['doctor', 'specialist_doctor'].includes(user?.role)) {
+    return <Navigate to="/doctor-portal" replace />;
+  }
+  if (['hospital_admin', 'hospital_management', 'receptionist'].includes(user?.role)) {
+    return <Navigate to="/hospital-portal" replace />;
+  }
+  if (['pharmacy_owner', 'pharmacist'].includes(user?.role)) {
+    return <Navigate to="/pharmacy-portal" replace />;
+  }
+  if (['super_admin', 'compliance_auditor'].includes(user?.role)) {
+    return <Navigate to="/admin" replace />;
+  }
+  return <Navigate to="/" replace />;
+}
+
 function PageLoader() {
   return (
     <div className="niramoy-page-loader" role="status" aria-live="polite">
@@ -184,8 +206,8 @@ export default function App() {
               <Route path="forgot-password" element={<ForgotPasswordPage />} />
             </Route>
 
-            {/* ═══ PATIENT DASHBOARD (auth required) ═══ */}
-            <Route element={<ProtectedRoute><PortalLayout role="patient" /></ProtectedRoute>}>
+            {/* ═══ PATIENT DASHBOARD (auth required, patient only) ═══ */}
+            <Route element={<ProtectedRoute roles={['patient']}><PortalLayout role="patient" /></ProtectedRoute>}>
               <Route path="dashboard" element={<PatientPortal />} />
               <Route path="dashboard/legacy" element={<PatientDashboard />} />
               <Route path="dashboard/ai-assistant" element={<AIVoiceChatContainer />} />
@@ -288,7 +310,8 @@ export default function App() {
             <Route path=":collection/:id" element={<AdminRecordDetail />} />
           </Route>
 
-          {/* Fallback */}
+          {/* Health Passport Navigation Aliases & Public Sharing */}
+          <Route path="passport" element={<PassportRedirect />} />
           <Route path="health-pass" element={<PublicHealthPass/>}/>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
