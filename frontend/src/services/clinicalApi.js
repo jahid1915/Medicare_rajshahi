@@ -1,9 +1,9 @@
 import { BASE_URL } from "./api";
+import sessionManager from "../utils/sessionManager";
 
 async function request(endpoint, { method = "GET", body } = {}) {
-  const token =
-    localStorage.getItem("niramoy_token") ||
-    localStorage.getItem("medicare_token");
+  const token = sessionManager.getTabToken();
+  const sessionId = sessionManager.getTabSessionId();
 
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     method,
@@ -11,7 +11,8 @@ async function request(endpoint, { method = "GET", body } = {}) {
     headers: {
       "Content-Type": "application/json",
       "X-Requested-With": "XMLHttpRequest",
-      ...(token ? { Authorization: `Bearer ${token}` } : {})
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(sessionId ? { "X-Session-Id": sessionId } : {})
     },
     ...(body ? { body: JSON.stringify(body) } : {})
   });

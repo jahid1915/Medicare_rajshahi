@@ -24,6 +24,7 @@ import {
   ShieldCheck,
   ArrowUpRight,
   MapPin,
+  Video,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../i18n";
@@ -33,6 +34,7 @@ import "./portal.css";
 const nav = {
   patient: [
     ["", "Overview", "এক নজরে", LayoutDashboard],
+    ["telemedicine", "Video consultations", "ভিডিও কনসাল্টেশন", Video],
     ["appointments", "My appointments", "আমার অ্যাপয়েন্টমেন্ট", CalendarDays],
     ["pharmacy-orders", "My medicines", "আমার ওষুধ", Pill],
     ["health-records", "Health records", "স্বাস্থ্য রেকর্ড", FolderHeart],
@@ -242,8 +244,19 @@ export default function PortalLayout({ role }) {
               )}
             </Link>
             <div className="p-account-name">
-              <strong>{user?.name}</strong>
-              <small>{roleName}</small>
+              <strong>{user?.name || "Member"}</strong>
+              <div className="p-account-sub">
+                <small>{roleName}</small>
+                {(user?.address || user?.city) && (
+                  <>
+                    <span className="p-account-dot">•</span>
+                    <small className="p-account-address" title={user.address || user.city}>
+                      <MapPin size={10} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '2px' }} />
+                      {user.address || user.city}
+                    </small>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </header>

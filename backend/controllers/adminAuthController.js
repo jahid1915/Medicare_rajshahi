@@ -6,6 +6,7 @@ const AdminLoginAttempt = require('../models/AdminLoginAttempt');
 const { successResponse, errorResponse } = require("../utils/responseHelper");
 const { recordPasswordChange } = require("../services/accountInventoryService");
 const { setAuthCookie, clearAuthCookie } = require("../utils/cookieHelper");
+const sessionService = require("../services/sessionService");
 
 // ── In-memory login attempt tracking ────────────────────────────────────────
 const MAX_ATTEMPTS = 5;
@@ -170,7 +171,15 @@ exports.adminLogin = async (req, res, next) => {
     user.last_login = new Date();
     await user.save({ validateBeforeSave: false });
 
-    const token = generateAdminToken(user);
+    const sessionData = await sessionService.createSession({
+      userId: user._id,
+      role: user.role,
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      isAdmin: true,
+      sessionVersion: user.admin_session_version || 0
+    });
+    const token = sessionData.accessToken;
 
     await AuditLog.create({
       actor_id: user._id,
@@ -190,10 +199,12 @@ exports.adminLogin = async (req, res, next) => {
         email: user.email,
         role: user.role,
         is_active: user.is_active,
-        last_login: user.last_login
-        ,must_change_password: user.must_change_password
+        last_login: user.last_login,
+        must_change_password: user.must_change_password
       },
       token,
+      refreshToken: sessionData.refreshToken,
+      sessionId: sessionData.sessionId,
       expiresIn: process.env.ADMIN_TOKEN_EXPIRES_IN || "4h"
     }, "Admin login successful");
   } catch (err) {
@@ -232,18 +243,55 @@ exports.adminGetMe = async (req, res, next) => {
  */
 exports.adminLogout = async (req, res, next) => {
   try {
-    await User.updateOne({ _id: req.user.id }, { $inc: { admin_session_version: 1 } });
+    const sessionId = req.body?.sessionId || (req.headers && req.headers['x-session-id']) || req.auth?.sessionId;
+    if (sessionId) {
+      await sessionService.revokeSession(sessionId, "ADMIN_LOGOUT");
+    }
     await AuditLog.create({
       actor_id: req.user.id,
       actor_name: req.user.name,
       actor_role: req.user.role,
       action: "ADMIN_LOGOUT",
       ip_address: req.ip,
-      detail: "Admin logged out"
+      detail: `Admin logged out (Session: ${sessionId || 'current'})`
     });
     clearAuthCookie(res);
     return successResponse(res, {}, "Logged out successfully");
   } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * POST /api/admin/auth/refresh
+ * Refreshes an admin tab session
+ */
+exports.adminRefresh = async (req, res, next) => {
+  try {
+    const sessionId = req.body?.sessionId || (req.headers && req.headers['x-session-id']);
+    const refreshToken = req.body?.refreshToken || req.body?.refresh_token;
+
+    if (!sessionId || !refreshToken) {
+      return errorResponse(res, "Session ID and Refresh Token are required", 422, "MISSING_SESSION_CREDENTIALS");
+    }
+
+    const refreshResult = await sessionService.verifyAndRefreshSession({
+      sessionId,
+      refreshToken,
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent")
+    });
+
+    setAuthCookie(res, refreshResult.accessToken, 4 * 60 * 60 * 1000);
+    return successResponse(res, {
+      token: refreshResult.accessToken,
+      refreshToken: refreshResult.refreshToken,
+      sessionId: refreshResult.sessionId
+    }, "Admin token refreshed successfully");
+  } catch (err) {
+    if (err.statusCode) {
+      return errorResponse(res, err.message, err.statusCode, err.code);
+    }
     next(err);
   }
 };

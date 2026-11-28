@@ -10,6 +10,8 @@ const { sendOtpEmail, sendPasswordResetEmail } = require("../services/emailServi
 const { successResponse, errorResponse } = require("../utils/responseHelper");
 const { recordAccount, recordPasswordChange } = require("../services/accountInventoryService");
 const { setAuthCookie, clearAuthCookie } = require("../utils/cookieHelper");
+const sessionService = require("../services/sessionService");
+const Session = require("../models/Session");
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -209,7 +211,14 @@ exports.register = async (req, res, next) => {
       await Pharmacy.findByIdAndUpdate(userData.pharmacy_id, { owner_id: user._id });
     }
 
-    const token = generateToken(user);
+    const sessionData = await sessionService.createSession({
+      userId: user._id,
+      role: user.role,
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      isAdmin: false
+    });
+    const token = sessionData.accessToken;
 
     // Populate organization details before returning
     const populatedUser = await User.findById(user._id)
@@ -232,7 +241,12 @@ exports.register = async (req, res, next) => {
     });
 
     setAuthCookie(res, token);
-    return successResponse(res, { user: populatedUser, token }, "Registration successful", 201);
+    return successResponse(res, {
+      user: populatedUser,
+      token,
+      refreshToken: sessionData.refreshToken,
+      sessionId: sessionData.sessionId
+    }, "Registration successful", 201);
   } catch (err) {
     next(err);
   }
@@ -532,7 +546,14 @@ exports.verifyOtp = async (req, res, next) => {
     }
     }
 
-    const token = generateToken(user);
+    const sessionData = await sessionService.createSession({
+      userId: user._id,
+      role: user.role,
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      isAdmin: false
+    });
+    const token = sessionData.accessToken;
 
     await AuditLog.create({
       actor_id: user._id,
@@ -555,6 +576,8 @@ exports.verifyOtp = async (req, res, next) => {
     return successResponse(res, {
       user: populatedUser,
       token,
+      refreshToken: sessionData.refreshToken,
+      sessionId: sessionData.sessionId,
       isNewUser,
       profileCompletion: populatedUser.calculateProfileCompletion ? populatedUser.calculateProfileCompletion() : null
     }, isNewUser ? "Patient account created successfully" : "Logged in successfully", isNewUser ? 201 : 200);
@@ -751,7 +774,14 @@ exports.login = async (req, res, next) => {
       user.last_login = new Date();
       user.save({ validateBeforeSave: false }).catch(() => {});
 
-      const token = generateToken(user);
+      const sessionData = await sessionService.createSession({
+        userId: user._id,
+        role: user.role,
+        ipAddress: req.ip,
+        userAgent: req.get("user-agent"),
+        isAdmin: false
+      });
+      const token = sessionData.accessToken;
 
       AuditLog.create({
         actor_id: user._id,
@@ -763,7 +793,12 @@ exports.login = async (req, res, next) => {
       }).catch(() => {});
 
       setAuthCookie(res, token);
-      return successResponse(res, { user, token }, "Login successful");
+      return successResponse(res, {
+        user,
+        token,
+        refreshToken: sessionData.refreshToken,
+        sessionId: sessionData.sessionId
+      }, "Login successful");
     }
 
     if (dbLookupError) {
@@ -1087,8 +1122,88 @@ exports.changePassword = async (req, res, next) => {
 
 exports.logout = async (req, res, next) => {
   try {
+    const sessionId = req.body?.sessionId || (req.headers && req.headers['x-session-id']) || req.auth?.sessionId;
+    if (sessionId) {
+      await sessionService.revokeSession(sessionId, "USER_LOGOUT");
+    }
     clearAuthCookie(res);
     return successResponse(res, null, "Logged out successfully");
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * POST /api/auth/refresh
+ * Rotates refresh token & issues new short-lived access token for this specific tab session
+ */
+exports.refresh = async (req, res, next) => {
+  try {
+    const sessionId = req.body?.sessionId || (req.headers && req.headers['x-session-id']);
+    const refreshToken = req.body?.refreshToken || req.body?.refresh_token;
+
+    if (!sessionId || !refreshToken) {
+      return errorResponse(res, "Session ID and Refresh Token are required", 422, "MISSING_SESSION_CREDENTIALS");
+    }
+
+    const refreshResult = await sessionService.verifyAndRefreshSession({
+      sessionId,
+      refreshToken,
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent")
+    });
+
+    setAuthCookie(res, refreshResult.accessToken);
+    return successResponse(res, {
+      token: refreshResult.accessToken,
+      refreshToken: refreshResult.refreshToken,
+      sessionId: refreshResult.sessionId
+    }, "Token refreshed successfully");
+  } catch (err) {
+    if (err.statusCode) {
+      return errorResponse(res, err.message, err.statusCode, err.code);
+    }
+    next(err);
+  }
+};
+
+/**
+ * GET /api/auth/sessions
+ * Returns all active sessions for the current user
+ */
+exports.getSessions = async (req, res, next) => {
+  try {
+    const currentSessionId = req.auth?.sessionId || (req.headers && req.headers['x-session-id']);
+    const sessions = await sessionService.getUserActiveSessions(req.user._id || req.user.id);
+    const sanitized = sessions.map(s => ({
+      sessionId: s.session_id,
+      role: s.role,
+      ipAddress: s.ip_address,
+      userAgent: s.user_agent,
+      createdAt: s.createdAt,
+      lastActivityAt: s.last_activity_at,
+      expiresAt: s.expires_at,
+      isCurrent: s.session_id === currentSessionId
+    }));
+    return successResponse(res, sanitized, "Active sessions retrieved");
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * DELETE /api/auth/sessions/:sessionId
+ * Explicitly revokes a specific session
+ */
+exports.deleteSession = async (req, res, next) => {
+  try {
+    const { sessionId } = req.params;
+    const session = await Session.findOne({ session_id: sessionId, user_id: req.user._id || req.user.id });
+    if (!session) {
+      return errorResponse(res, "Session not found", 404, "SESSION_NOT_FOUND");
+    }
+    await sessionService.revokeSession(sessionId, "USER_REMOTE_LOGOUT");
+    return successResponse(res, null, "Session revoked successfully");
   } catch (err) {
     next(err);
   }

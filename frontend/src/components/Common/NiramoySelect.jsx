@@ -137,67 +137,7 @@ export default function NiramoySelect({
     setHighlightedIndex(-1);
   };
 
-  // If NOT searchable and simple dropdown is desired, we can render the enhanced native select
-  if (!searchable) {
-    return (
-      <div className={`niramoy-select-group ${className}`} style={{ display: 'flex', flexDirection: 'column', gap: '5px', ...style }}>
-        {label && (
-          <label htmlFor={selectId} className="niramoy-select-label" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-text, #1e293b)' }}>
-            {label} {required && <span style={{ color: '#ef4444' }}>*</span>}
-          </label>
-        )}
-        <div style={{ position: 'relative', width: '100%' }}>
-          <select
-            id={selectId}
-            value={value}
-            disabled={disabled}
-            required={required}
-            onChange={(e) => onChange && onChange(e, e.target.value)}
-            className="niramoy-select"
-            style={{
-              width: '100%',
-              height: '42px',
-              padding: '8px 36px 8px 14px',
-              borderRadius: '12px',
-              border: error ? '1.5px solid #ef4444' : '1.5px solid var(--color-border, #cbd5e1)',
-              background: disabled ? '#f1f5f9' : '#ffffff',
-              color: value ? 'var(--color-text, #0f172a)' : '#94a3b8',
-              fontSize: '0.88rem',
-              fontWeight: 600,
-              fontFamily: 'inherit',
-              appearance: 'none',
-              WebkitAppearance: 'none',
-              cursor: disabled ? 'not-allowed' : 'pointer',
-              outline: 'none',
-              transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
-              ...selectStyle
-            }}
-          >
-            {placeholder && <option value="">{placeholder}</option>}
-            {normalizedOptions.map((opt) => (
-              <option key={String(opt.value)} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            size={16}
-            style={{
-              position: 'absolute',
-              right: '12px',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              color: disabled ? '#94a3b8' : 'var(--color-text-muted, #64748b)',
-              pointerEvents: 'none'
-            }}
-          />
-        </div>
-        {error && <span style={{ fontSize: '0.74rem', color: '#ef4444', marginTop: '2px' }}>{error}</span>}
-      </div>
-    );
-  }
-
-  // Searchable custom dropdown
+  // Custom floating accessible dropdown
   return (
     <div
       ref={containerRef}
@@ -278,48 +218,50 @@ export default function NiramoySelect({
             animation: 'dropdownFadeIn 0.15s ease-out'
           }}
         >
-          {/* Search Box */}
-          <div style={{ padding: '8px', borderBottom: '1px solid #f1f5f9' }}>
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <Search size={14} style={{ position: 'absolute', left: '10px', color: '#94a3b8' }} />
-              <input
-                ref={searchInputRef}
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setHighlightedIndex(0);
-                }}
-                style={{
-                  width: '100%',
-                  padding: '6px 10px 6px 32px',
-                  borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
-                  fontSize: '0.82rem',
-                  outline: 'none',
-                  fontFamily: 'inherit'
-                }}
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  style={{
-                    position: 'absolute',
-                    right: '8px',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#94a3b8',
-                    padding: 0
+          {/* Optional Search Box */}
+          {searchable && (
+            <div style={{ padding: '8px', borderBottom: '1px solid #f1f5f9' }}>
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                <Search size={14} style={{ position: 'absolute', left: '10px', color: '#94a3b8' }} />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  placeholder="Search..."
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setHighlightedIndex(0);
                   }}
-                >
-                  <X size={14} />
-                </button>
-              )}
+                  style={{
+                    width: '100%',
+                    padding: '6px 10px 6px 32px',
+                    borderRadius: '8px',
+                    border: '1px solid #cbd5e1',
+                    fontSize: '0.82rem',
+                    outline: 'none',
+                    fontFamily: 'inherit'
+                  }}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    style={{
+                      position: 'absolute',
+                      right: '8px',
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      color: '#94a3b8',
+                      padding: 0
+                    }}
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Options List */}
           <ul

@@ -1,10 +1,12 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useLanguage } from "../../i18n";
 import { portalRequest } from "../../services/portalApi";
 import {
   Search,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  Check,
   RefreshCw,
   Inbox,
   AlertCircle,
@@ -529,6 +531,84 @@ export function ActionButton({
     </>
   );
 }
+export function PortalSelect({
+  value,
+  onChange,
+  options = [],
+  placeholder = "Select...",
+  ariaLabel,
+  className = "",
+  style = {}
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    if (open) {
+      document.addEventListener("mousedown", handleOutside);
+      document.addEventListener("touchstart", handleOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+    };
+  }, [open]);
+
+  const normalized = options.map((opt) => {
+    if (typeof opt === "object" && opt !== null) {
+      return { value: opt.value, label: opt.label || opt.name || opt.value };
+    }
+    return { value: opt, label: String(opt).replaceAll("_", " ") };
+  });
+
+  const selected = normalized.find((o) => String(o.value) === String(value)) || normalized[0];
+
+  return (
+    <div
+      ref={containerRef}
+      className={`portal-custom-select ${className}`}
+      style={{ position: "relative", display: "inline-block", minWidth: "175px", ...style }}
+    >
+      <button
+        type="button"
+        className="portal-select-trigger"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-label={ariaLabel}
+      >
+        <span className="portal-select-label">{selected ? selected.label : placeholder}</span>
+        <ChevronDown size={14} className={`portal-select-chevron ${open ? "open" : ""}`} />
+      </button>
+
+      {open && (
+        <div className="portal-select-menu">
+          {normalized.map((opt) => {
+            const isSelected = String(opt.value) === String(value);
+            return (
+              <div
+                key={String(opt.value)}
+                className={`portal-select-item ${isSelected ? "active" : ""}`}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+              >
+                <span>{opt.label}</span>
+                {isSelected && <Check size={13} className="portal-select-check" />}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function RecordList({ endpoint, columns, filters }) {
   const state = useQueryList(endpoint),
     c = useCopy();
@@ -537,22 +617,23 @@ export function RecordList({ endpoint, columns, filters }) {
       <div className="p-toolbar">
         <SearchBox value={state.search} onChange={state.setSearch} />
         {filters && (
-          <label className="p-field">
+          <label className="p-field" style={{ margin: 0 }}>
             <span className="p-sr">{c("Status", "অবস্থা")}</span>
-            <select
+            <PortalSelect
               value={state.status}
-              onChange={(e) => {
-                state.setStatus(e.target.value);
+              onChange={(val) => {
+                state.setStatus(val);
                 state.setPage(1);
               }}
-            >
-              <option value="all">{c("All statuses", "সব অবস্থা")}</option>
-              {filters.map((s) => (
-                <option key={s} value={s}>
-                  {s.replaceAll("_", " ")}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: "all", label: c("All statuses", "সব অবস্থা") },
+                ...filters.map((s) => ({
+                  value: s,
+                  label: s.replaceAll("_", " "),
+                })),
+              ]}
+              ariaLabel={c("Status", "অবস্থা")}
+            />
           </label>
         )}
       </div>

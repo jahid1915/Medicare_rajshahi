@@ -23,6 +23,7 @@ import {
   Pager,
   SearchBox,
   Status,
+  PortalSelect,
   ActionButton,
   ActionForm,
   Field,
@@ -197,26 +198,23 @@ function Orders() {
       />
       <Card title={c("Incoming & previous orders", "নতুন ও আগের অর্ডার")}>
         <div className="p-toolbar">
-          <select
-            aria-label={c("Order status", "অর্ডারের অবস্থা")}
+          <PortalSelect
+            ariaLabel={c("Order status", "অর্ডারের অবস্থা")}
             value={state.status}
-            onChange={(e) => {
-              state.setStatus(e.target.value);
+            onChange={(val) => {
+              state.setStatus(val);
               state.setPage(1);
             }}
-          >
-            <option value="all">{c("All statuses", "সব অবস্থা")}</option>
-            {[
-              "pending",
-              "confirmed",
-              "preparing",
-              "out_for_delivery",
-              "delivered",
-              "cancelled",
-            ].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
+            options={[
+              { value: "all", label: c("All statuses", "সব অবস্থা") },
+              { value: "pending", label: c("Pending", "পেন্ডিং") },
+              { value: "confirmed", label: c("Confirmed", "নিশ্চিত") },
+              { value: "preparing", label: c("Preparing", "প্রস্তুত হচ্ছে") },
+              { value: "out_for_delivery", label: c("Out for delivery", "ডেলিভারিতে আছে") },
+              { value: "delivered", label: c("Delivered", "ডেলিভার্ড") },
+              { value: "cancelled", label: c("Cancelled", "বাতিল") },
+            ]}
+          />
         </div>
         <State state={state}>
           {(d) => (

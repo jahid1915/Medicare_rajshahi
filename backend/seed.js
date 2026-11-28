@@ -219,7 +219,7 @@ const STANDARD_TESTS = [
 
 async function seedDatabase() {
   console.log('\n=============================================================');
-  console.log('🚀 [Niramoy DB Seeder & Vercel Migration]');
+  console.log('🚀 [Niramoy DB Seeder & Cloud Migration]');
   console.log('Connecting to MongoDB Atlas...');
   console.log('=============================================================\n');
 

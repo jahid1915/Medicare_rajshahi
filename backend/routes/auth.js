@@ -16,7 +16,10 @@ const {
   verifyForgotOtp,
   resetPassword,
   changePassword,
-  logout
+  logout,
+  refresh,
+  getSessions,
+  deleteSession
 } = require("../controllers/authController");
 const { protect } = require("../middleware/auth");
 const { authLimiter } = require("../middleware/rateLimiter");
@@ -38,8 +41,11 @@ router.post("/verify-patient-checkout", authLimiter, verifyPatientCheckout);
 // Standard Staff Auth
 router.post("/register", authLimiter, register);
 router.post("/login",    authLimiter, login);
+router.post("/refresh",  authLimiter, refresh);
 router.post("/logout",   protect, logout);
 router.get("/me",        protect, getMe);
+router.get("/sessions",  protect, getSessions);
+router.delete("/sessions/:sessionId", protect, deleteSession);
 
 // Password Reset Flow (email OTP — 3 steps)
 router.post("/forgot-password",    authLimiter, forgotPassword);

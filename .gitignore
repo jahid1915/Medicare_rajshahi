@@ -76,3 +76,12 @@ python-ai/**/__pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Netlify local state
+.netlify/
+
+# Local debug logs and scratch outputs
+backend-log.txt
+frontend-log.txt
+test_output.pdf
+report_reference/

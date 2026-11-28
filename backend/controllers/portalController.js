@@ -207,6 +207,7 @@ exports.patientSummary = wrap(async (req, res) => {
       revokedAt: null,
     })
       .select("+rawToken +tokenHash")
+      .sort({ createdAt: -1 })
       .lean(),
     Measurement.find({ patient: req.user._id })
       .sort({ measuredAt: -1 })
@@ -222,6 +223,8 @@ exports.patientSummary = wrap(async (req, res) => {
           publicId: primaryShare.publicId,
           token: primaryShare.rawToken || null,
           expiresAt: primaryShare.expiresAt,
+          recordIds: primaryShare.recordIds || [],
+          prescriptionIds: primaryShare.prescriptionIds || []
         }
       : null,
     recentVitals: recentVitals || [],

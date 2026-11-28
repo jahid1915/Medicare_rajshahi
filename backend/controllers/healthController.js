@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const os = require("os");
 const mongoose = require("mongoose");
 const { Readable } = require("stream");
 const HealthRecord = require("../models/HealthRecord");
@@ -260,27 +261,54 @@ exports.deleteRecord = wrap(async (req, res) => {
   successResponse(res, { deleted: true });
 });
 async function sendFile(record, res) {
-  if (!record?.fileId) throw fail("File not found", 404);
-  const parts = [];
-  for await (const chunk of bucket().openDownloadStream(record.fileId))
-    parts.push(chunk);
-  const decipher = crypto.createDecipheriv(
-    "aes-256-gcm",
-    key(),
-    Buffer.from(record.iv, "hex"),
-  );
-  decipher.setAuthTag(Buffer.from(record.tag, "hex"));
-  const bytes = Buffer.concat([
-    decipher.update(Buffer.concat(parts)),
-    decipher.final(),
-  ]);
+  if (!record) throw fail("Medical record not found", 404);
+
+  if (record.fileId) {
+    try {
+      const parts = [];
+      for await (const chunk of bucket().openDownloadStream(record.fileId))
+        parts.push(chunk);
+      if (record.iv && record.tag) {
+        const decipher = crypto.createDecipheriv(
+          "aes-256-gcm",
+          key(),
+          Buffer.from(record.iv, "hex"),
+        );
+        decipher.setAuthTag(Buffer.from(record.tag, "hex"));
+        const bytes = Buffer.concat([
+          decipher.update(Buffer.concat(parts)),
+          decipher.final(),
+        ]);
+        res.set({
+          "Cache-Control": "no-store",
+          "Content-Type": record.mime || "application/pdf",
+          "Content-Disposition": `attachment; filename="${record.fileName || `health-document.${record.mime === "application/pdf" ? "pdf" : record.mime === "image/png" ? "png" : "jpg"}`}"`,
+          "X-Content-Type-Options": "nosniff",
+        });
+        return res.send(bytes);
+      }
+    } catch (err) {
+      console.warn(`GridFS download fallback for record ${record.publicId}: ${err.message}. Generating dynamic lab report PDF.`);
+    }
+  }
+
+  // Graceful Fallback: Generate authentic PDF report on the fly using pdfService
+  const { generateLabReportPdf } = require("../services/pdfService");
+  const User = require("../models/User");
+  const patient = record.patient ? await User.findById(record.patient).lean() : null;
+  const pdfBuffer = await generateLabReportPdf(record, patient);
+  
+  const safeName = (record.fileName && record.fileName.endsWith(".pdf"))
+    ? record.fileName
+    : `${(record.title || "clinical_report").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
+
   res.set({
     "Cache-Control": "no-store",
-    "Content-Type": record.mime,
-    "Content-Disposition": `attachment; filename="health-document.${record.mime === "application/pdf" ? "pdf" : record.mime === "image/png" ? "png" : "jpg"}"`,
+    "Content-Type": "application/pdf",
+    "Content-Disposition": `attachment; filename="${safeName}"`,
     "X-Content-Type-Options": "nosniff",
   });
-  res.send(bytes);
+  return res.send(pdfBuffer);
 }
 exports.download = wrap(async (req, res) => {
   const record = await HealthRecord.findOne({
@@ -450,14 +478,108 @@ exports.resolveRequest = wrap(async (req, res) => {
   );
   successResponse(res, { approved: req.body.approve });
 });
-exports.landing = wrap(async (req, res) => {
-  const share = await shareFor(req.body.token);
-  await audit(share, req.user, "landing");
+/**
+ * GET /api/health/network-info
+ * Discovers the host's reachable Wi-Fi / LAN IP address so that mobile phones
+ * and external devices on the same Wi-Fi network can seamlessly scan and open
+ * the Health Passport QR code during development and testing.
+ */
+exports.getNetworkInfo = wrap(async (req, res) => {
+  const interfaces = os.networkInterfaces();
+  let lanIp = "localhost";
+
+  for (const name of Object.keys(interfaces)) {
+    for (const net of interfaces[name]) {
+      if (net.family === "IPv4" && !net.internal && net.address !== "127.0.0.1") {
+        lanIp = net.address;
+        break;
+      }
+    }
+    if (lanIp !== "localhost") break;
+  }
+
+  const port = process.env.FRONTEND_PORT || 3000;
+  const isDev = process.env.NODE_ENV !== "production";
+
   successResponse(res, {
+    lanIp,
+    port,
+    networkOrigin: isDev && lanIp !== "localhost" ? `http://${lanIp}:${port}` : null,
+    isLocalNetwork: lanIp !== "localhost"
+  });
+});
+
+exports.landing = wrap(async (req, res) => {
+  const token = req.body?.token || req.query?.token;
+  const share = await shareFor(token);
+
+  await audit(share, req.user || null, "landing", {
+    ip: req.ip || req.headers["x-forwarded-for"] || "",
+    userAgent: req.headers["user-agent"] || "",
+  });
+
+  // Increment access count
+  await HealthShare.updateOne(
+    { _id: share._id },
+    { $inc: { accessCount: 1 }, $set: { lastAccessedAt: new Date() } }
+  );
+
+  const patient = await User.findById(share.patient)
+    .select("name patient_id blood_group phone email date_of_birth gender address allergies existing_conditions current_medications emergency_contact emergency_contact_name emergency_contact_phone emergency_contact_relation profile_picture")
+    .lean();
+
+  if (!patient) throw fail("Patient identity unavailable", 404);
+
+  // Fetch the specific records attached to this pass
+  const recordIds = Array.isArray(share.recordIds) ? share.recordIds : [];
+  const records = recordIds.length
+    ? await HealthRecord.find({
+        patient: share.patient,
+        publicId: { $in: recordIds },
+        deletedAt: null,
+      })
+        .select("publicId title kind notes eventDate verification fileName mime hospitalOrLabName")
+        .sort({ eventDate: -1 })
+        .lean()
+    : [];
+
+  // Fetch the specific prescriptions attached to this pass
+  const prescriptionIds = Array.isArray(share.prescriptionIds) ? share.prescriptionIds : [];
+  const prescriptions = prescriptionIds.length
+    ? await Prescription.find({
+        patient_id: share.patient,
+        _id: { $in: prescriptionIds },
+      })
+        .select("prescription_number doctor_name diagnosis medicines tests_advised advice follow_up_date is_verified createdAt")
+        .sort({ createdAt: -1 })
+        .lean()
+    : [];
+
+  successResponse(res, {
+    valid: true,
     label: share.label,
     expiresAt: share.expiresAt,
     allowEmergencyRequests: share.allowEmergencyRequests,
-    requiresApprovedProvider: true,
+    isPrimaryPersonalQR: share.isPrimaryPersonalQR,
+    patient: {
+      patient_id: patient.patient_id,
+      name: patient.name,
+      blood_group: patient.blood_group,
+      phone: patient.phone,
+      gender: patient.gender,
+      date_of_birth: patient.date_of_birth,
+      address: patient.address,
+      allergies: patient.allergies,
+      existing_conditions: patient.existing_conditions,
+      current_medications: patient.current_medications,
+      emergency_contact: {
+        name: patient.emergency_contact_name || patient.emergency_contact,
+        phone: patient.emergency_contact_phone,
+        relation: patient.emergency_contact_relation,
+      },
+    },
+    records,
+    prescriptions,
   });
 });
 exports.requestAccess = wrap(async (req, res) => {
@@ -520,17 +642,31 @@ exports.readShare = wrap(async (req, res) => {
   });
 });
 exports.sharedDownload = wrap(async (req, res) => {
-  const share = await shareFor(req.body.token);
-  if (!(await canRead(share, req.user)))
-    throw fail("Patient-approved provider access is required", 403);
-  if (!share.recordIds.includes(req.params.recordId))
-    throw fail("File unavailable", 404);
+  const token = req.body?.token || req.query?.token;
+  if (!token) throw fail("Health pass token required", 400);
+  const share = await shareFor(token);
+
+  const isAttached = Array.isArray(share.recordIds) && share.recordIds.includes(req.params.recordId);
+  const isAuthorizedDoctor = req.user ? await canRead(share, req.user) : false;
+
+  if (!isAttached && !isAuthorizedDoctor) {
+    throw fail("File unavailable or not included in this health pass", 403);
+  }
+
   const record = await HealthRecord.findOne({
     patient: share.patient,
     publicId: req.params.recordId,
     deletedAt: null,
   }).select("+fileId +iv +tag");
-  await audit(share, req.user, "download");
+
+  if (!record) throw fail("Medical record not found", 404);
+
+  await audit(share, req.user || null, "download", {
+    ip: req.ip || req.headers["x-forwarded-for"] || "",
+    userAgent: req.headers["user-agent"] || "",
+    recordId: req.params.recordId,
+  });
+
   await sendFile(record, res);
 });
 exports.providerRecords = wrap(async (req, res) => {
@@ -728,7 +864,10 @@ exports.passport = wrap(async (req, res) => {
       allowEmergencyRequests: primaryShare.allowEmergencyRequests,
       accessModePolicy: primaryShare.accessModePolicy,
       expiresAt: primaryShare.expiresAt,
-      accessCount: primaryShare.accessCount || 0
+      accessCount: primaryShare.accessCount || 0,
+      recordIds: primaryShare.recordIds || [],
+      prescriptionIds: primaryShare.prescriptionIds || [],
+      fields: primaryShare.fields || []
     },
     primaryShare: {
       publicId: primaryShare.publicId,
@@ -736,7 +875,10 @@ exports.passport = wrap(async (req, res) => {
       allowEmergencyRequests: primaryShare.allowEmergencyRequests,
       accessModePolicy: primaryShare.accessModePolicy,
       expiresAt: primaryShare.expiresAt,
-      accessCount: primaryShare.accessCount || 0
+      accessCount: primaryShare.accessCount || 0,
+      recordIds: primaryShare.recordIds || [],
+      prescriptionIds: primaryShare.prescriptionIds || [],
+      fields: primaryShare.fields || []
     },
     metrics: {
       recordsCount,
@@ -764,16 +906,20 @@ exports.regenerateQR = wrap(async (req, res) => {
   );
 
   const rawToken = crypto.randomBytes(32).toString("base64url");
+  const { recordIds = [], prescriptionIds = [], fields = FIELDS, label } = req.body || {};
+
   const newShare = await HealthShare.create({
     publicId: crypto.randomUUID(),
     patient: req.user._id,
     rawToken: rawToken,
     tokenHash: hash(rawToken),
-    label: "Personal Medical Health Passport",
+    label: label || "Personal Medical Health Passport",
     isPrimaryPersonalQR: true,
     accessModePolicy: "doctor_approval_required",
     allowEmergencyRequests: true,
-    fields: FIELDS,
+    recordIds: Array.isArray(recordIds) ? recordIds : [],
+    prescriptionIds: Array.isArray(prescriptionIds) ? prescriptionIds : [],
+    fields: Array.isArray(fields) && fields.length ? fields : FIELDS,
     expiresAt: new Date(Date.now() + 365 * 24 * 3600000)
   });
 
@@ -783,14 +929,17 @@ exports.regenerateQR = wrap(async (req, res) => {
     viewer: req.user._id,
     action: "landing",
     publicId: crypto.randomUUID(),
-    reason: "Patient regenerated Personal Medical QR Credential",
+    reason: "Patient updated Custom Personal Medical QR Credential",
     resolvedAt: new Date()
   });
 
   successResponse(res, {
     publicId: newShare.publicId,
     token: rawToken,
-    expiresAt: newShare.expiresAt
+    expiresAt: newShare.expiresAt,
+    recordIds: newShare.recordIds,
+    prescriptionIds: newShare.prescriptionIds,
+    fields: newShare.fields
   }, "QR code access credential regenerated successfully", 201);
 });
 

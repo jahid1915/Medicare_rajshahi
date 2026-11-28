@@ -23,6 +23,7 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024, files: 1, fields: 8, fieldSize: 8000 },
 });
+router.get("/network-info", c.getNetworkInfo);
 router.post("/pass/landing", publicLimit, optionalAuth, c.landing);
 router.post("/pass/emergency", publicLimit, c.emergencyView);
 router.post(
@@ -33,7 +34,7 @@ router.post(
   c.requestAccess,
 );
 router.post("/pass/read", publicLimit, protect, c.readShare);
-router.post("/pass/files/:recordId", publicLimit, protect, c.sharedDownload);
+router.all("/pass/files/:recordId", publicLimit, optionalAuth, c.sharedDownload);
 router.get(
   "/provider/patients/:patientId/records",
   protect,

@@ -216,14 +216,47 @@
 .p-top-actions {
   gap: 14px;
 }
-.p-account-name strong,
-.p-account-name small {
+.p-account-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.2;
+}
+.p-account-name strong {
   display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--p-ink, #0f2a42);
+  letter-spacing: -0.01em;
+}
+.p-account-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11px;
+  color: var(--p-muted, #64748b);
+  margin-top: 1px;
 }
 .p-account-name small {
+  font-size: 11px;
+  color: var(--p-muted, #64748b);
+  text-transform: capitalize;
+}
+.p-account-dot {
   font-size: 10px;
-  color: var(--p-muted);
+  color: var(--p-line, #cbd5e1);
+}
+.p-account-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--p-accent, #0d7c6e) !important;
+  font-weight: 600;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .p-avatar {
   display: grid;
@@ -643,6 +676,207 @@
   padding: 10px 12px;
   width: 100%;
   font-size: 12px;
+}
+
+/* ─── Modern Portal Select & Dropdown Styling ─── */
+.portal-custom-select {
+  position: relative;
+  min-width: 175px;
+  user-select: none;
+}
+
+.portal-select-trigger {
+  width: 100%;
+  height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--p-line, #cbd5e1);
+  background: var(--p-surface, #ffffff);
+  color: var(--p-ink, #0f172a);
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
+}
+
+.portal-select-trigger:hover {
+  border-color: var(--p-accent, #0d7c6e);
+  box-shadow: 0 2px 6px rgba(13, 124, 110, 0.12);
+}
+
+.portal-select-trigger:focus-visible {
+  border-color: var(--p-accent, #0d7c6e);
+  box-shadow: 0 0 0 3px rgba(13, 124, 110, 0.16);
+}
+
+.portal-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.portal-select-chevron {
+  color: var(--p-muted, #64748b);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.portal-select-chevron.open {
+  transform: rotate(180deg);
+  color: var(--p-accent, #0d7c6e);
+}
+
+.portal-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: 280px;
+  background: var(--p-surface, #ffffff);
+  border: 1.5px solid var(--p-line, rgba(13, 124, 110, 0.2));
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  padding: 6px;
+  z-index: 1200;
+  animation: dropdownFadeIn 0.15s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.portal-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--p-ink, #0f172a);
+  cursor: pointer;
+  transition: all 0.12s ease;
+  user-select: none;
+  text-transform: capitalize;
+}
+
+.portal-select-item:hover {
+  background: var(--p-soft, #f0fdfa);
+  color: var(--p-accent, #0d7c6e);
+}
+
+.portal-select-item.active {
+  background: rgba(13, 124, 110, 0.1);
+  color: var(--p-accent, #0d7c6e);
+  font-weight: 700;
+}
+
+.portal-select-check {
+  color: var(--p-accent, #0d7c6e);
+  flex-shrink: 0;
+}
+
+/* Enhanced Native Select inside Portal */
+.niramoy-portal select,
+.p-toolbar > select,
+.p-field select {
+  height: 40px;
+  padding: 8px 36px 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--p-line, #cbd5e1);
+  background-color: var(--p-surface, #ffffff);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230d7c6e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  color: var(--p-ink, #0f172a);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.niramoy-portal select:hover:not(:disabled),
+.p-toolbar > select:hover:not(:disabled) {
+  border-color: var(--p-accent, #0d7c6e);
+  box-shadow: 0 2px 6px rgba(13, 124, 110, 0.12);
+}
+
+.niramoy-portal select:focus,
+.p-toolbar > select:focus {
+  border-color: var(--p-accent, #0d7c6e);
+  box-shadow: 0 0 0 3px rgba(13, 124, 110, 0.16);
+}
+
+.niramoy-portal select option {
+  background-color: #ffffff;
+  color: #0f172a;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Dark mode support */
+[data-portal-theme="dark"] .portal-select-trigger,
+[data-admin-theme="dark"] .portal-select-trigger {
+  background: #102a24;
+  border-color: rgba(94, 234, 212, 0.25);
+  color: #f1f5f9;
+}
+
+[data-portal-theme="dark"] .portal-select-menu,
+[data-admin-theme="dark"] .portal-select-menu {
+  background: #04241f;
+  border-color: rgba(94, 234, 212, 0.3);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+[data-portal-theme="dark"] .portal-select-item,
+[data-admin-theme="dark"] .portal-select-item {
+  color: #e2e8f0;
+}
+
+[data-portal-theme="dark"] .portal-select-item:hover,
+[data-admin-theme="dark"] .portal-select-item:hover {
+  background: rgba(94, 234, 212, 0.15);
+  color: #5eead4;
+}
+
+[data-portal-theme="dark"] .portal-select-item.active,
+[data-admin-theme="dark"] .portal-select-item.active {
+  background: rgba(94, 234, 212, 0.22);
+  color: #5eead4;
+}
+
+[data-portal-theme="dark"] .niramoy-portal select,
+[data-portal-theme="dark"] .p-toolbar > select,
+[data-admin-theme="dark"] .p-toolbar > select {
+  background-color: #102a24;
+  border-color: rgba(94, 234, 212, 0.25);
+  color: #f1f5f9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235eead4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+[data-portal-theme="dark"] .niramoy-portal select option,
+[data-admin-theme="dark"] .p-toolbar > select option {
+  background-color: #04241f;
+  color: #ffffff;
 }
 .niramoy-portal :is(input[type="checkbox"], input[type="radio"]) {
   width: 16px;

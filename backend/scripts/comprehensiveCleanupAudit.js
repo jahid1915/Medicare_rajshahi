@@ -277,7 +277,7 @@ async function runComprehensiveAudit() {
     } else if (referencedInDb || referencedInCode || dynamicMatch) {
       status = 'KEEP';
       reason = 'Actively referenced by database records, APIs, or source code';
-    } else if (['package.json', 'package-lock.json', '.env', '.gitignore', 'vercel.json', 'README.md'].includes(fileName)) {
+    } else if (['package.json', 'package-lock.json', '.env', '.gitignore', 'netlify.toml', 'README.md'].includes(fileName)) {
       status = 'KEEP';
       reason = 'Core repository configuration file';
     } else {

@@ -45,6 +45,7 @@
   "author": "Niramoy Healthcare Architecture Team",
   "license": "ISC",
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.0.7",
+    "playwright": "^1.65.0"
   }
 }

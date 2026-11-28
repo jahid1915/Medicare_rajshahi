@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import QRCode from "qrcode";
 import {
@@ -21,10 +21,18 @@ import {
   ChevronRight,
   Stethoscope,
   Clock,
-  AlertCircle
+  AlertCircle,
+  MapPin,
+  Eye,
+  Video,
+  PhoneOff,
+  ExternalLink,
+  RefreshCw,
 } from "lucide-react";
+import DiagnosticReportModal from "./DiagnosticReportModal";
 import { useAuth } from "../../context/AuthContext";
 import { portalRequest, downloadPrivate } from "../../services/portalApi";
+import { videoConsultationsAPI } from "../../services/api";
 import {
   useCopy,
   usePortal,
@@ -38,6 +46,7 @@ import {
   Table,
   Pager,
   SearchBox,
+  PortalSelect,
   ActionForm,
   Field,
   Notice,
@@ -98,7 +107,9 @@ export function AppointmentPreview({ rows, doctorView = false }) {
   ));
 }
 
-function PassportBannerCard({ profile, healthPass, c }) {
+function PassportBannerCard({ profile, healthPass, c, user: propUser }) {
+  const { user: authUser } = useAuth();
+  const user = propUser || authUser;
   const [qrUrl, setQrUrl] = useState("");
   const [copied, setCopied] = useState(false);
   const token = healthPass?.token;
@@ -164,17 +175,28 @@ function PassportBannerCard({ profile, healthPass, c }) {
         </div>
 
         <h3 style={{ fontSize: "1.4rem", fontWeight: 900, margin: "0 0 6px 0", letterSpacing: "-0.01em" }}>
-          {profile?.name || "Patient Member"}
+          {profile?.name || user?.name || "Patient Member"}
         </h3>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", fontSize: "0.82rem", opacity: 0.9, marginBottom: "16px" }}>
-          <span><strong>ID:</strong> {healthPass?.publicId || profile?.patient_id || "NIR-RAJ-2026"}</span>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", fontSize: "0.84rem", opacity: 0.95, marginBottom: "16px" }}>
+          <span><strong>ID:</strong> {healthPass?.publicId || profile?.patient_id || user?.patient_id || "NIR-RAJ-2026-84729"}</span>
           <span>•</span>
-          <span><strong>Blood Group:</strong> {profile?.blood_group || "B+"}</span>
-          {profile?.allergies && (
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <MapPin size={13} color="#5eead4" />
+            <strong>{c("Address:", "ঠিকানা:")}</strong> {profile?.address || user?.address || "Kazihata, Rajshahi, Bangladesh"}
+          </span>
+          <span>•</span>
+          <span><strong>{c("Blood Group:", "রক্তের গ্রুপ:")}</strong> {profile?.blood_group || user?.blood_group || "B+"}</span>
+          {(profile?.phone || user?.phone) && (
             <>
               <span>•</span>
-              <span><strong>Allergies:</strong> {profile.allergies.split(",")[0]}</span>
+              <span><strong>{c("Phone:", "ফোন:")}</strong> {profile?.phone || user?.phone}</span>
+            </>
+          )}
+          {(profile?.allergies || user?.allergies) && (
+            <>
+              <span>•</span>
+              <span><strong>{c("Allergies:", "অ্যালার্জি:")}</strong> {(profile?.allergies || user?.allergies).split(",")[0]}</span>
             </>
           )}
         </div>
@@ -563,26 +585,23 @@ export function AppointmentTable({
           onChange={state.setSearch}
           placeholder={c("Search appointments…", "অ্যাপয়েন্টমেন্ট খুঁজুন…")}
         />
-        <select
-          aria-label={c("Appointment status", "অ্যাপয়েন্টমেন্টের অবস্থা")}
+        <PortalSelect
+          ariaLabel={c("Appointment status", "অ্যাপয়েন্টমেন্টের অবস্থা")}
           value={state.status}
-          onChange={(e) => {
-            state.setStatus(e.target.value);
+          onChange={(val) => {
+            state.setStatus(val);
             state.setPage(1);
           }}
-        >
-          <option value="all">{c("All statuses", "সব অবস্থা")}</option>
-          {[
-            "CONFIRMED",
-            "PENDING_PAYMENT",
-            "WAITING",
-            "IN_PROGRESS",
-            "COMPLETED",
-            "CANCELLED",
-          ].map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
+          options={[
+            { value: "all", label: c("All statuses", "সব অবস্থা") },
+            { value: "CONFIRMED", label: c("Confirmed", "নিশ্চিত") },
+            { value: "PENDING_PAYMENT", label: c("Pending Payment", "পেমেন্ট বাকি") },
+            { value: "WAITING", label: c("Waiting", "অপেক্ষমাণ") },
+            { value: "IN_PROGRESS", label: c("In Progress", "চলমান") },
+            { value: "COMPLETED", label: c("Completed", "সম্পন্ন") },
+            { value: "CANCELLED", label: c("Cancelled", "বাতিল") },
+          ]}
+        />
       </div>
       <State state={state}>
         {(data) => (
@@ -841,6 +860,8 @@ export function Records({ vehicle = false }) {
   const c = useCopy(),
     endpoint = vehicle ? "/health/vehicle-documents" : "/health/records",
     state = useQueryList(endpoint);
+  const { user } = useAuth();
+  const [previewRecord, setPreviewRecord] = useState(null);
   return (
     <>
       <PageHeading
@@ -888,18 +909,26 @@ export function Records({ vehicle = false }) {
                       label: c("Actions", "কার্যক্রম"),
                       render: (r) => (
                         <div className="p-row-actions">
-                          {r.fileName && (
-                            <ActionButton
-                              action={() =>
-                                downloadPrivate(
-                                  `${endpoint}/${r.publicId}/file`,
-                                  r.fileName,
-                                )
-                              }
-                            >
-                              <Download size={13} />
-                              {c("Download", "ডাউনলোড")}
-                            </ActionButton>
+                          {(r.fileName || r.publicId) && (
+                            <>
+                              <ActionButton
+                                action={() => setPreviewRecord(r)}
+                              >
+                                <Eye size={13} />
+                                {c("View Report", "রিপোর্ট দেখুন")}
+                              </ActionButton>
+                              <ActionButton
+                                action={() =>
+                                  downloadPrivate(
+                                    `${endpoint}/${r.publicId}/file`,
+                                    r.fileName || `${(r.title || "clinical_report").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`,
+                                  )
+                                }
+                              >
+                                <Download size={13} />
+                                {c("Download", "ডাউনলোড")}
+                              </ActionButton>
+                            </>
                           )}
                           <ActionButton
                             confirmText={c(
@@ -983,6 +1012,20 @@ export function Records({ vehicle = false }) {
           </ActionForm>
         </Card>
       </div>
+
+      {previewRecord && (
+        <DiagnosticReportModal
+          record={previewRecord}
+          patient={user}
+          onClose={() => setPreviewRecord(null)}
+          onDownload={() =>
+            downloadPrivate(
+              `${endpoint}/${previewRecord.publicId}/file`,
+              previewRecord.fileName || `${(previewRecord.title || "clinical_report").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`,
+            )
+          }
+        />
+      )}
     </>
   );
 }
@@ -1531,9 +1574,297 @@ function TripLocation({ ambulanceId }) {
     </div>
   );
 }
+function PatientTelemedicine() {
+  const c = useCopy();
+  const [benefit, setBenefit] = useState({ eligible: true, loading: true });
+  const [consultations, setConsultations] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState("all"); // "all" | "upcoming" | "completed"
+
+  const loadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      const [benRes, consRes] = await Promise.all([
+        videoConsultationsAPI.getBenefitStatus(),
+        videoConsultationsAPI.getMyConsultations()
+      ]);
+      if (benRes?.success) {
+        setBenefit({ eligible: benRes.eligible, status: benRes.status, stats: benRes.stats, loading: false });
+      }
+      if (consRes?.success) {
+        setConsultations(consRes.consultations || []);
+      }
+    } catch (err) {
+      console.error("Error loading telemedicine dashboard:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const handleCancel = async (id) => {
+    if (!window.confirm(c("Are you sure you want to cancel this video consultation?", "আপনি কি নিশ্চিত যে এই ভিডিও পরামর্শ বাতিল করতে চান?"))) {
+      return;
+    }
+    try {
+      const res = await videoConsultationsAPI.cancel(id, { cancellationReason: "Cancelled by patient" });
+      if (res?.success) {
+        alert(c("Consultation cancelled. Any free consultation benefit has been restored.", "পরামর্শ বাতিল হয়েছে। আপনার ফ্রি কনসাল্টেশন সুবিধা পুনর্বহাল করা হয়েছে।"));
+        loadData();
+      } else {
+        alert(res?.message || "Failed to cancel.");
+      }
+    } catch (e) {
+      alert(e.message || "Cancellation failed.");
+    }
+  };
+
+  const filtered = consultations.filter((item) => {
+    if (filter === "upcoming") return ["SCHEDULED", "WAITING", "IN_PROGRESS"].includes(item.status);
+    if (filter === "completed") return item.status === "COMPLETED";
+    return true;
+  });
+
+  return (
+    <>
+      <PageHeading
+        eyebrow={c("TELEMEDICINE & HD VIDEO CALLS", "টেলিমেডিসিন ও ভিডিও কনসাল্টেশন")}
+        title={c("My Video Consultations", "আমার ভিডিও কনসাল্টেশন")}
+        action={
+          <Link className="p-primary" to="/dashboard/doctors">
+            <Video style={{ width: 16, height: 16, marginRight: 6, display: "inline" }} />
+            {c("Book Video Consultation", "নতুন ভিডিও কল বুক করুন")}
+          </Link>
+        }
+      />
+
+      {/* Free 1st Video Consultation Banner */}
+      {benefit.eligible ? (
+        <div style={{
+          background: "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)",
+          border: "1.5px solid #86efac", borderRadius: "16px", padding: "18px 24px",
+          marginBottom: "20px", display: "flex", alignItems: "center", justifyContent: "space-between",
+          boxShadow: "0 4px 12px rgba(34, 197, 94, 0.12)"
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <div style={{
+              width: 48, height: 48, borderRadius: "14px", background: "#22c55e",
+              color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+              boxShadow: "0 4px 10px rgba(34, 197, 94, 0.3)", flexShrink: 0
+            }}>
+              <Sparkles style={{ width: 24, height: 24 }} />
+            </div>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <h4 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#14532d", margin: 0 }}>
+                  {c("1 Free Video Consultation Available!", "১টি ফ্রি ভিডিও কনসাল্টেশন সক্রিয়!")}
+                </h4>
+                <span style={{
+                  fontSize: "0.65rem", fontWeight: 800, background: "#15803d",
+                  color: "#fff", padding: "2px 8px", borderRadius: "99px", textTransform: "uppercase"
+                }}>
+                  100% Free (৳0)
+                </span>
+              </div>
+              <p style={{ fontSize: "0.82rem", color: "#166534", margin: "4px 0 0 0" }}>
+                {c(
+                  "Every Niramoy patient gets exactly ONE complimentary HD video consultation with any registered specialist.",
+                  "নিরাময় পরিবারের সদস্য হিসেবে যেকোনো বিশেষজ্ঞ চিকিৎসকের সাথে ১টি লাইভ ভিডিও কনসাল্টেশন সম্পূর্ণ বিনামূল্যে উপভোগ করুন।"
+                )}
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/dashboard/doctors"
+            style={{
+              background: "#0d7c6e", color: "#fff", padding: "10px 18px", borderRadius: "10px",
+              fontWeight: 800, fontSize: "0.85rem", textDecoration: "none", flexShrink: 0,
+              boxShadow: "0 2px 8px rgba(13, 124, 110, 0.25)"
+            }}
+          >
+            {c("Claim Free Consultation", "ফ্রি কনসাল্টেশন নিন")}
+          </Link>
+        </div>
+      ) : (
+        <div style={{
+          background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "16px",
+          padding: "14px 20px", marginBottom: "20px", display: "flex", alignItems: "center",
+          justifyContent: "space-between"
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <ShieldCheck style={{ width: 20, height: 20, color: "#0d7c6e" }} />
+            <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "#334155" }}>
+              {c(
+                "Lifetime Free Video Benefit: Used • Standard Telemedicine Active",
+                "১ম ফ্রি ভিডিও সুবিধা: ব্যবহৃত হয়েছে • নিয়মিত টেলিমেডিসিন সেবা চালু রয়েছে"
+              )}
+            </span>
+          </div>
+          <span style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: 600 }}>
+            {c("Secure SSLCommerz Payment", "সুরক্ষিত পেমেন্ট গেটওয়ে")}
+          </span>
+        </div>
+      )}
+
+      {/* Filter Tabs */}
+      <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
+        {[
+          ["all", c("All Consultations", "সবগুলো")],
+          ["upcoming", c("Upcoming & Live", "আসন্ন ও লাইভ")],
+          ["completed", c("Completed History", "সম্পন্ন ইতিহাস")]
+        ].map(([val, lbl]) => (
+          <button
+            key={val}
+            onClick={() => setFilter(val)}
+            style={{
+              padding: "8px 16px", borderRadius: "10px", fontSize: "0.8rem", fontWeight: 700,
+              border: filter === val ? "1.5px solid #0d7c6e" : "1px solid #e2e8f0",
+              background: filter === val ? "rgba(13, 124, 110, 0.08)" : "#fff",
+              color: filter === val ? "#0d7c6e" : "#64748b", cursor: "pointer"
+            }}
+          >
+            {lbl}
+          </button>
+        ))}
+      </div>
+
+      {/* Consultations List */}
+      <Card title={c("Consultation Schedule & Records", "পরামর্শের সময়সূচি ও রেকর্ড")}>
+        {loading ? (
+          <div style={{ padding: "32px", textAlign: "center", color: "#64748b" }}>
+            <RefreshCw style={{ width: 24, height: 24, animation: "spin 1s linear infinite", margin: "0 auto 8px auto" }} />
+            <div>{c("Loading video consultations...", "ভিডিও কনসাল্টেশন লোড হচ্ছে...")}</div>
+          </div>
+        ) : filtered.length === 0 ? (
+          <Empty
+            title={c("No video consultations found", "কোনো ভিডিও কনসাল্টেশন পাওয়া যায়নি")}
+            subtitle={c("Schedule a 1-on-1 video call with top physicians in Rajshahi.", "রাজশাহীর শীর্ষ চিকিৎসকদের সাথে ১-অন-১ লাইভ ভিডিও পরামর্শ বুক করুন।")}
+            action={
+              <Link className="p-primary" to="/dashboard/doctors">
+                {c("Find Doctors for Video Call", "ডাক্তার খুঁজুন")}
+              </Link>
+            }
+          />
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            {filtered.map((item) => {
+              const isLive = ["SCHEDULED", "WAITING", "IN_PROGRESS"].includes(item.status);
+              const isFree = item.isFreeConsultation;
+              return (
+                <div
+                  key={item._id}
+                  style={{
+                    border: isLive ? "1.5px solid #0d7c6e" : "1px solid #e2e8f0",
+                    borderRadius: "14px", padding: "16px 20px", background: isLive ? "#f0fdfa" : "#fff",
+                    display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between",
+                    gap: "14px", boxShadow: isLive ? "0 4px 14px rgba(13, 124, 110, 0.08)" : "none"
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                    <div style={{
+                      width: 48, height: 48, borderRadius: "12px", background: "#f1f5f9",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      color: "#0d7c6e", fontWeight: 800, fontSize: "1.1rem", border: "1px solid #e2e8f0"
+                    }}>
+                      <Video style={{ width: 22, height: 22 }} />
+                    </div>
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                        <h4 style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0f172a", margin: 0 }}>
+                          {item.doctorId?.name || c("Specialist Doctor", "বিশেষজ্ঞ চিকিৎসক")}
+                        </h4>
+                        <span style={{
+                          fontSize: "0.68rem", fontWeight: 700, padding: "2px 8px", borderRadius: "99px",
+                          background: item.status === "COMPLETED" ? "#dcfce7" : item.status === "CANCELLED" ? "#fee2e2" : "#ccfbf1",
+                          color: item.status === "COMPLETED" ? "#15803d" : item.status === "CANCELLED" ? "#b91c1c" : "#0d7c6e"
+                        }}>
+                          {item.status}
+                        </span>
+                        {isFree && (
+                          <span style={{
+                            fontSize: "0.65rem", fontWeight: 800, background: "#15803d",
+                            color: "#fff", padding: "2px 6px", borderRadius: "99px"
+                          }}>
+                            FREE (৳0)
+                          </span>
+                        )}
+                      </div>
+                      <p style={{ fontSize: "0.78rem", color: "#64748b", margin: "3px 0 0 0" }}>
+                        {item.doctorId?.specialty || c("General Telemedicine", "টেলিমেডিসিন")} • {item.duration || 15} {c("Mins", "মিনিট")} • ID: <span style={{ fontFamily: "monospace" }}>{item.consultationId}</span>
+                      </p>
+                      <div style={{ fontSize: "0.76rem", color: "#475569", marginTop: "4px", display: "flex", alignItems: "center", gap: "12px" }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                          <CalendarDays style={{ width: 12, height: 12, color: "#0d7c6e" }} />
+                          {date(item.scheduledAt)}
+                        </span>
+                        <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                          <Clock style={{ width: 12, height: 12, color: "#0d7c6e" }} />
+                          {item.timeSlot}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    {isLive && (
+                      <Link
+                        to={`/video-consultation/${item.consultationId || item._id}`}
+                        style={{
+                          background: "linear-gradient(135deg, #0d7c6e 0%, #064e3b 100%)",
+                          color: "#fff", border: "none", borderRadius: "10px", padding: "10px 18px",
+                          fontSize: "0.85rem", fontWeight: 800, textDecoration: "none", display: "inline-flex",
+                          alignItems: "center", gap: "6px", boxShadow: "0 4px 10px rgba(13, 124, 110, 0.25)"
+                        }}
+                      >
+                        <Video style={{ width: 14, height: 14 }} />
+                        <span>{c("Join Video Room", "ভিডিও রুমে প্রবেশ করুন")}</span>
+                      </Link>
+                    )}
+
+                    {item.status === "SCHEDULED" && (
+                      <button
+                        onClick={() => handleCancel(item._id)}
+                        style={{
+                          background: "#fff", color: "#b91c1c", border: "1px solid #fecaca",
+                          borderRadius: "10px", padding: "8px 14px", fontSize: "0.78rem",
+                          fontWeight: 700, cursor: "pointer"
+                        }}
+                      >
+                        {c("Cancel", "বাতিল")}
+                      </button>
+                    )}
+
+                    {item.status === "COMPLETED" && item.prescriptionId && (
+                      <Link
+                        to="/dashboard/prescriptions"
+                        style={{
+                          background: "#f1f5f9", color: "#0f172a", border: "1px solid #cbd5e1",
+                          borderRadius: "10px", padding: "8px 14px", fontSize: "0.78rem",
+                          fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px"
+                        }}
+                      >
+                        <FileText style={{ width: 12, height: 12 }} />
+                        <span>{c("View Prescription", "প্রেসক্রিপশন")}</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Card>
+    </>
+  );
+}
+
 export default function PatientPortal({ section = "overview" }) {
   const c = useCopy();
   if (section === "overview") return <Overview />;
+  if (section === "telemedicine" || section === "video-consultations") return <PatientTelemedicine />;
   if (section === "appointments")
     return (
       <>

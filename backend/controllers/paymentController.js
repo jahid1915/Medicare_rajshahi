@@ -66,7 +66,15 @@ async function validateAndConfirmTransaction(payload) {
       current.status_history.push({ from_status: payment.status, to_status: "successful", changed_at: current.paid_at, actor_role: "gateway_validation", note: "Verified by gateway validation API" });
       await current.save({ session });
       await require("../services/financeService").recordReceipt(current, session);
-      if (appointment) await Appointment.updateOne({ _id: appointment._id }, { $set: { paymentStatus: "PAID", status: "CONFIRMED", paymentId: current._id } }, { session });
+      if (appointment) {
+        await Appointment.updateOne({ _id: appointment._id }, { $set: { paymentStatus: "PAID", status: "CONFIRMED", paymentId: current._id } }, { session });
+        const VideoConsultation = require("../models/VideoConsultation");
+        await VideoConsultation.updateOne(
+          { $or: [{ appointmentId: appointment._id }, { sslTransactionId: tran_id }] },
+          { $set: { paymentStatus: "PAID", status: "SCHEDULED", paymentId: current._id } },
+          { session }
+        );
+      }
       if (payment.order_id) {
         const PharmacyOrder = require("../models/PharmacyOrder");
         await PharmacyOrder.updateOne(
@@ -146,6 +154,25 @@ async function validateAndConfirmTransaction(payload) {
       console.error("[Post-Payment PDF/Email Error]:", docErr.message);
       appointment.emailDeliveryStatus = "FAILED";
       await appointment.save();
+    }
+
+    // Video Consultation Email & Notification Hook
+    try {
+      const VideoConsultation = require("../models/VideoConsultation");
+      const videoConsultation = await VideoConsultation.findOne({
+        $or: [{ appointmentId: appointment._id }, { sslTransactionId: tran_id }]
+      }).populate("doctorId").populate("patientId");
+
+      if (videoConsultation) {
+        const { sendVideoConsultationConfirmationEmail } = require("../services/emailService");
+        await sendVideoConsultationConfirmationEmail({
+          consultation: videoConsultation,
+          patient: videoConsultation.patientId,
+          doctor: videoConsultation.doctorId
+        });
+      }
+    } catch (vErr) {
+      console.warn("[Post-Payment Video Consultation Email Error]:", vErr.message);
     }
 
     await AuditLog.create({
@@ -570,7 +597,7 @@ exports.renderSandboxCheckout = (req, res) => {
         </div>
 
         <!-- Form 1: Simulate Payment Success -->
-        <form method="POST" action="${safeBackendUrl}/api/payments/sslcommerz/success">
+        <form method="POST" action="/api/payments/sslcommerz/success">
           <input type="hidden" name="tran_id" value="${safeTranId}" />
           <input type="hidden" name="val_id" value="SIM_VAL_${safeTranId}" />
           <input type="hidden" name="status" value="VALID" />
@@ -584,7 +611,7 @@ exports.renderSandboxCheckout = (req, res) => {
         </form>
 
         <!-- Form 2: Simulate Payment Failure -->
-        <form method="POST" action="${safeBackendUrl}/api/payments/sslcommerz/fail">
+        <form method="POST" action="/api/payments/sslcommerz/fail">
           <input type="hidden" name="tran_id" value="${safeTranId}" />
           <input type="hidden" name="sandbox_token" value="${safeToken}" />
           <input type="hidden" name="status" value="FAILED" />
@@ -594,7 +621,7 @@ exports.renderSandboxCheckout = (req, res) => {
         </form>
 
         <!-- Form 3: Simulate Payment Cancellation -->
-        <form method="POST" action="${safeBackendUrl}/api/payments/sslcommerz/cancel">
+        <form method="POST" action="/api/payments/sslcommerz/cancel">
           <input type="hidden" name="tran_id" value="${safeTranId}" />
           <input type="hidden" name="sandbox_token" value="${safeToken}" />
           <input type="hidden" name="status" value="CANCELLED" />

@@ -36,7 +36,7 @@ const ragContext = body.ragContext || '';
 const sessionId = body.sessionId || (user && (user.id || user._id)) || 'guest_default_session';
 
 // Production configurable backend URL with safe cloud fallback
-const backendUrl = (body.backendUrl || 'https://niramoy-health.vercel.app').replace(/\\/+$/, '');
+const backendUrl = (body.backendUrl || 'https://medicare-rajshahi.onrender.com').replace(/\\/+$/, '');
 
 // Webhook secret for authorized backend tool calls
 const n8nSecret = headers['x-n8n-webhook-secret'] || headers['x-niramoy-secret'] || headers['x-api-key'] || body.secret || 'niramoy_secure_webhook_secret_2026';
@@ -171,7 +171,7 @@ Current Session Context:
         toolDescription: "Retrieve verified official healthcare knowledge, doctor guidelines, hospital policies, emergency procedures, appointment booking steps, and facility information from Niramoy Central RAG. Input the user query or clinical question as 'query'.",
         description: "Retrieve verified official healthcare knowledge, doctor guidelines, hospital policies, emergency procedures, appointment booking steps, and facility information from Niramoy Central RAG. Input the user query or clinical question as 'query'.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/query",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/query",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -212,7 +212,7 @@ Current Session Context:
         toolDescription: "Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Dermatology, Neurology, Nephrology, Oncology, etc.), city, or maximum fee. Returns doctor names, degrees, workplaces (RMCH, etc.), chamber locations, visiting hours, and consultation fees in BDT.",
         description: "Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Dermatology, Neurology, Nephrology, Oncology, etc.), city, or maximum fee. Returns doctor names, degrees, workplaces (RMCH, etc.), chamber locations, visiting hours, and consultation fees in BDT.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/tools/execute",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -253,7 +253,7 @@ Current Session Context:
         toolDescription: "Query verified hospitals and clinics in Rajshahi with real-time bed transparency for ICU, CCU, NICU, PICU, HDU, or General beds. Also checks 24/7 emergency department availability, addresses, and emergency hotlines.",
         description: "Query verified hospitals and clinics in Rajshahi with real-time bed transparency for ICU, CCU, NICU, PICU, HDU, or General beds. Also checks 24/7 emergency department availability, addresses, and emergency hotlines.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/tools/execute",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -294,7 +294,7 @@ Current Session Context:
         toolDescription: "Compare verified diagnostic lab test prices (e.g. CBC, Lipid Profile, Blood Sugar, USG, X-Ray, ECG, Urine R/E, HbA1c) across certified diagnostic centers in Rajshahi. Returns centers, test fee in BDT, phone, and fasting/preparation requirements.",
         description: "Compare verified diagnostic lab test prices (e.g. CBC, Lipid Profile, Blood Sugar, USG, X-Ray, ECG, Urine R/E, HbA1c) across certified diagnostic centers in Rajshahi. Returns centers, test fee in BDT, phone, and fasting/preparation requirements.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/tools/execute",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -335,7 +335,7 @@ Current Session Context:
         toolDescription: "Search verified medicines by brand name or generic name, check prescription rules, strength, dosage form, MRP pricing in BDT, and licensed pharmacy stock availability in Rajshahi.",
         description: "Search verified medicines by brand name or generic name, check prescription rules, strength, dosage form, MRP pricing in BDT, and licensed pharmacy stock availability in Rajshahi.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/tools/execute",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -376,7 +376,7 @@ Current Session Context:
         toolDescription: "Search 24/7 emergency ambulance dispatch desks in Rajshahi. Supports Basic Ambulance (BLS), ICU Ambulance with ventilator, and Freezer Ambulance. Returns 24/7 phone hotlines and equipment.",
         description: "Search 24/7 emergency ambulance dispatch desks in Rajshahi. Supports Basic Ambulance (BLS), ICU Ambulance with ventilator, and Freezer Ambulance. Returns 24/7 phone hotlines and equipment.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/tools/execute",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -417,7 +417,7 @@ Current Session Context:
         toolDescription: "Check user appointment status, upcoming doctor bookings, serial numbers, and chamber schedules for the authenticated patient.",
         description: "Check user appointment status, upcoming doctor bookings, serial numbers, and chamber schedules for the authenticated patient.",
         method: "POST",
-        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://niramoy-health.vercel.app' }}/api/rag/tools/execute",
+        url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         sendHeaders: true,
         parametersHeaders: {
           values: [
@@ -553,7 +553,7 @@ return [{
     {
       parameters: {
         method: "POST",
-        url: "https://niramoy-health.vercel.app/api/rag/sync",
+        url: "https://medicare-rajshahi.onrender.com/api/rag/sync",
         sendHeaders: true,
         headerParameters: {
           parameters: [

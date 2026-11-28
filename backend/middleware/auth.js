@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const Session = require("../models/Session");
 const { errorResponse } = require("../utils/responseHelper");
 
 /**
@@ -65,6 +66,24 @@ const protect = async (req, res, next) => {
     if (decoded.isAdmin && decoded.sessionVersion !== (user.admin_session_version || 0)) {
       return errorResponse(res, 'Admin session revoked', 401, 'SESSION_REVOKED');
     }
+
+    // Tab-bound session verification if session_id is provided in token or header
+    const sessionId = decoded.sessionId || (req.headers && req.headers['x-session-id']);
+    if (sessionId) {
+      const session = await Session.findOne({ session_id: sessionId });
+      if (session) {
+        if (session.is_revoked) {
+          return errorResponse(res, "This session has been signed out or revoked", 401, "SESSION_REVOKED");
+        }
+        if (session.expires_at && session.expires_at < new Date()) {
+          return errorResponse(res, "Session has expired. Please sign in again.", 401, "SESSION_EXPIRED");
+        }
+        session.last_activity_at = new Date();
+        session.save().catch(() => {});
+        req.session = session;
+      }
+    }
+
     req.auth = decoded;
 
     req.user = {

@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import HospitalResourceDashboard from "../HospitalResource/HospitalResourceDashboard";
 import { 
   Search, Filter, MapPin, Phone, ShieldCheck, ChevronRight, Building2, 
   Ambulance, AlertTriangle, Stethoscope, Clock, Sparkles, Navigation, 
   Star, ExternalLink, Activity, Bed, CheckCircle2, XCircle, HeartPulse, 
-  Calendar, Info, Compass, X
+  Calendar, Info, Compass, X, Globe, Mail, Droplet, Pill, Syringe, Baby
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n";
@@ -88,6 +89,20 @@ function formatKm(km) {
 function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources }) {
   const { isBangla, formatNumber } = useLanguage();
 
+  // Close on Escape & Lock body scroll
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
   if (!hospital) return null;
 
   const specialties = hospital.specialties || hospital.services || [];
@@ -100,33 +115,68 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
     ? `https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&travelmode=driving`
     : hospital.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.name + ' Rajshahi')}`;
 
-  return (
+  const facilitiesList = [
+    { label: isBangla ? "জরুরী বিভাগ (২৪/৭)" : "Emergency (24/7)", active: hospital.has_emergency, icon: AlertTriangle, color: "#dc2626" },
+    { label: isBangla ? "ব্লাড ব্যাংক" : "Blood Bank", active: hospital.has_blood_bank, icon: Droplet, color: "#e11d48" },
+    { label: isBangla ? "ফার্মেসি" : "Pharmacy", active: hospital.has_pharmacy, icon: Pill, color: "#0d9488" },
+    { label: isBangla ? "ডায়াগনস্টিক ল্যাব" : "Diagnostics", active: hospital.has_diagnostic, icon: Activity, color: "#0284c7" },
+    { label: isBangla ? "অ্যাম্বুলেন্স" : "Ambulance", active: hospital.has_ambulance, icon: Ambulance, color: "#ea580c" },
+    { label: isBangla ? "ডায়ালাইসিস ইউনিট" : "Dialysis Unit", active: hospital.has_dialysis, icon: Syringe, color: "#7c3aed" },
+    { label: isBangla ? "অপারেশন থিয়েটার (OT)" : "Operation Theater", active: hospital.has_ot, icon: HeartPulse, color: "#2563eb" },
+    { label: isBangla ? "মাতৃত্ব ও নবজাতক যত্ন" : "Maternity Care", active: hospital.has_maternity, icon: Baby, color: "#db2777" }
+  ];
+
+  const modalContent = (
     <div
       style={{
-        position: "fixed", inset: 0, zIndex: 1000,
-        background: "rgba(15, 23, 42, 0.7)", backdropFilter: "blur(4px)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "16px"
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        width: "100vw",
+        height: "100vh",
+        zIndex: 99999,
+        background: "rgba(15, 23, 42, 0.75)",
+        backdropFilter: "blur(6px)",
+        WebkitBackdropFilter: "blur(6px)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "20px 16px",
+        boxSizing: "border-box",
+        overflowY: "auto"
       }}
       onClick={onClose}
     >
       <div
         style={{
-          background: "var(--bg-card)", borderRadius: "18px",
-          width: "100%", maxWidth: "780px", maxHeight: "90vh",
-          display: "flex", flexDirection: "column",
-          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35)",
-          border: "1px solid var(--border-default)", overflow: "hidden"
+          background: "var(--bg-card)",
+          borderRadius: "20px",
+          width: "100%",
+          maxWidth: "860px",
+          maxHeight: "min(92vh, 880px)",
+          margin: "auto",
+          display: "flex",
+          flexDirection: "column",
+          boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)",
+          border: "1px solid var(--border-default)",
+          overflow: "hidden"
         }}
         onClick={e => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div style={{
-          padding: "20px 24px", borderBottom: "1px solid var(--border-default)",
-          display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px",
-          background: "var(--bg-card)"
+          padding: "20px 24px",
+          borderBottom: "1px solid var(--border-default)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          gap: "16px",
+          background: "var(--bg-card)",
+          flexShrink: 0
         }}>
-          <div>
+          <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
               <span style={{
                 padding: "3px 10px", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 700,
@@ -158,11 +208,11 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
               )}
             </div>
 
-            <h2 style={{ fontSize: "1.35rem", fontWeight: 900, color: "var(--text-primary)", lineHeight: 1.25, margin: 0 }}>
+            <h2 style={{ fontSize: "1.4rem", fontWeight: 900, color: "var(--text-primary)", lineHeight: 1.25, margin: 0 }}>
               {hospital.name}
             </h2>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "6px", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "6px", fontSize: "0.84rem", color: "var(--text-muted)" }}>
               <MapPin size={14} style={{ color: "var(--primary)", flexShrink: 0 }} />
               <span>{hospital.address || `${hospital.area || 'Rajshahi'}, Bangladesh`}</span>
             </div>
@@ -173,21 +223,21 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
             aria-label="Close modal"
             style={{
               background: "var(--bg-badge)", border: "none", borderRadius: "50%",
-              width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", color: "var(--text-muted)", transition: "background 0.15s"
+              width: "38px", height: "38px", display: "flex", alignItems: "center", justifyContent: "center",
+              cursor: "pointer", color: "var(--text-muted)", transition: "background 0.15s", flexShrink: 0
             }}
           >
-            <X size={18} />
+            <X size={20} />
           </button>
         </div>
 
         {/* Modal Scrollable Body */}
-        <div style={{ padding: "24px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ padding: "24px", overflowY: "auto", flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", gap: "22px" }}>
           
-          {/* Rating, Google Maps & Quick Actions Banner */}
+          {/* Rating, Quick Contact & Navigation Banner */}
           <div style={{
-            background: "var(--bg-badge)", borderRadius: "12px", padding: "16px 20px",
-            display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px"
+            background: "var(--bg-badge)", borderRadius: "14px", padding: "16px 20px",
+            display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "14px"
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
               {hospital.google_rating ? (
@@ -216,7 +266,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                   rel="noreferrer"
                   style={{
                     display: "inline-flex", alignItems: "center", gap: "4px",
-                    fontSize: "0.78rem", fontWeight: 700, color: "var(--primary)", textDecoration: "none"
+                    fontSize: "0.8rem", fontWeight: 700, color: "var(--primary)", textDecoration: "none"
                   }}
                 >
                   <ExternalLink size={13} /> {isBangla ? "গুগল ম্যাপে দেখুন" : "View on Google Maps"}
@@ -230,7 +280,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                   href={`tel:${hospital.phone}`}
                   style={{
                     display: "inline-flex", alignItems: "center", gap: "6px",
-                    padding: "8px 14px", borderRadius: "8px", fontSize: "0.78rem", fontWeight: 700,
+                    padding: "8px 14px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
                     background: "#0284c7", color: "white", textDecoration: "none"
                   }}
                 >
@@ -242,11 +292,37 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                   href={`tel:${hospital.emergency_phone}`}
                   style={{
                     display: "inline-flex", alignItems: "center", gap: "6px",
-                    padding: "8px 14px", borderRadius: "8px", fontSize: "0.78rem", fontWeight: 700,
+                    padding: "8px 14px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
                     background: "#dc2626", color: "white", textDecoration: "none"
                   }}
                 >
                   <AlertTriangle size={13} /> {isBangla ? "জরুরী:" : "Emergency:"} {hospital.emergency_phone}
+                </a>
+              )}
+              {hospital.website && (
+                <a
+                  href={hospital.website.startsWith("http") ? hospital.website : `https://${hospital.website}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: "6px",
+                    padding: "8px 14px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
+                    background: "var(--bg-card)", color: "var(--text-primary)", border: "1px solid var(--border-default)", textDecoration: "none"
+                  }}
+                >
+                  <Globe size={13} style={{ color: "var(--primary)" }} /> {isBangla ? "ওয়েবসাইট" : "Website"}
+                </a>
+              )}
+              {hospital.email && (
+                <a
+                  href={`mailto:${hospital.email}`}
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: "6px",
+                    padding: "8px 14px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
+                    background: "var(--bg-card)", color: "var(--text-primary)", border: "1px solid var(--border-default)", textDecoration: "none"
+                  }}
+                >
+                  <Mail size={13} style={{ color: "var(--primary)" }} /> {hospital.email}
                 </a>
               )}
               <a
@@ -255,7 +331,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                 rel="noreferrer"
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "6px",
-                  padding: "8px 14px", borderRadius: "8px", fontSize: "0.78rem", fontWeight: 700,
+                  padding: "8px 14px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
                   background: "var(--primary)", color: "white", textDecoration: "none"
                 }}
               >
@@ -264,32 +340,32 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
             </div>
           </div>
 
-          {/* Description */}
+          {/* Description / Overview */}
           {hospital.description && (
             <div>
-              <h4 style={{ fontSize: "0.88rem", fontWeight: 800, color: "var(--text-primary)", marginBottom: "6px" }}>
+              <h4 style={{ fontSize: "0.92rem", fontWeight: 800, color: "var(--text-primary)", marginBottom: "8px" }}>
                 {isBangla ? "হাসপাতাল পরিচিতি" : "Hospital Overview"}
               </h4>
-              <p style={{ fontSize: "0.84rem", color: "var(--text-secondary)", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "0.86rem", color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>
                 {hospital.description}
               </p>
             </div>
           )}
 
-          {/* Capacity & Bed Breakdown */}
+          {/* Capacity & Critical Care Units */}
           <div style={{
             background: "var(--bg-card)", border: "1.5px solid var(--border-default)",
             borderRadius: "14px", padding: "18px 20px"
           }}>
             <h4 style={{
-              fontSize: "0.92rem", fontWeight: 800, color: "var(--text-primary)",
+              fontSize: "0.94rem", fontWeight: 800, color: "var(--text-primary)",
               display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px"
             }}>
-              <Bed size={16} style={{ color: "var(--primary)" }} />
-              {isBangla ? "শয্যা ও ইউনিট ধারণক্ষমতা" : "Bed Capacity & Critical Units"}
+              <Bed size={17} style={{ color: "var(--primary)" }} />
+              {isBangla ? "শয্যা ও আইসিইউ ধারণক্ষমতা" : "Bed Capacity & Critical Care Units"}
             </h4>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "12px", marginBottom: "14px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "12px", marginBottom: "14px" }}>
               <div style={{ background: "var(--bg-badge)", padding: "12px", borderRadius: "10px" }}>
                 <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700 }}>
                   {isBangla ? "মোট শয্যা" : "Total Capacity"}
@@ -301,9 +377,9 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
 
               <div style={{ background: "var(--bg-badge)", padding: "12px", borderRadius: "10px" }}>
                 <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700 }}>
-                  {isBangla ? "আইসিইউ (ICU)" : "ICU Facility"}
+                  {isBangla ? "আইসিইউ (ICU)" : "ICU Unit"}
                 </span>
-                <div style={{ fontSize: "1.1rem", fontWeight: 800, color: hospital.has_icu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <div style={{ fontSize: "1.05rem", fontWeight: 800, color: hospital.has_icu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
                   {hospital.has_icu ? <CheckCircle2 size={16} color="#16a34a" /> : <XCircle size={16} />}
                   {hospital.has_icu ? (isBangla ? "উপলব্ধ" : "Available") : (isBangla ? "নেই" : "Unavailable")}
                 </div>
@@ -311,9 +387,9 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
 
               <div style={{ background: "var(--bg-badge)", padding: "12px", borderRadius: "10px" }}>
                 <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700 }}>
-                  {isBangla ? "সিসিইউ (CCU)" : "CCU Facility"}
+                  {isBangla ? "সিসিইউ (CCU)" : "CCU Unit"}
                 </span>
-                <div style={{ fontSize: "1.1rem", fontWeight: 800, color: hospital.has_ccu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <div style={{ fontSize: "1.05rem", fontWeight: 800, color: hospital.has_ccu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
                   {hospital.has_ccu ? <CheckCircle2 size={16} color="#16a34a" /> : <XCircle size={16} />}
                   {hospital.has_ccu ? (isBangla ? "উপলব্ধ" : "Available") : (isBangla ? "নেই" : "Unavailable")}
                 </div>
@@ -321,18 +397,28 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
 
               <div style={{ background: "var(--bg-badge)", padding: "12px", borderRadius: "10px" }}>
                 <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700 }}>
-                  {isBangla ? "এনআইসিইউ (NICU)" : "NICU Facility"}
+                  {isBangla ? "এনআইসিইউ (NICU)" : "NICU Unit"}
                 </span>
-                <div style={{ fontSize: "1.1rem", fontWeight: 800, color: hospital.has_nicu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <div style={{ fontSize: "1.05rem", fontWeight: 800, color: hospital.has_nicu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
                   {hospital.has_nicu ? <CheckCircle2 size={16} color="#16a34a" /> : <XCircle size={16} />}
                   {hospital.has_nicu ? (isBangla ? "উপলব্ধ" : "Available") : (isBangla ? "নেই" : "Unavailable")}
+                </div>
+              </div>
+
+              <div style={{ background: "var(--bg-badge)", padding: "12px", borderRadius: "10px" }}>
+                <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700 }}>
+                  {isBangla ? "এইচডিইউ (HDU)" : "HDU Unit"}
+                </span>
+                <div style={{ fontSize: "1.05rem", fontWeight: 800, color: hospital.has_hdu ? "#16a34a" : "var(--text-muted)", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                  {hospital.has_hdu ? <CheckCircle2 size={16} color="#16a34a" /> : <XCircle size={16} />}
+                  {hospital.has_hdu ? (isBangla ? "উপলব্ধ" : "Available") : (isBangla ? "নেই" : "Unavailable")}
                 </div>
               </div>
             </div>
 
             {/* Wards Breakdown */}
             {(wards.general_wards || wards.private_cabins || wards.vip_cabins) && (
-              <div style={{ borderTop: "1px dashed var(--border-default)", paddingTop: "12px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "0.8rem" }}>
+              <div style={{ borderTop: "1px dashed var(--border-default)", paddingTop: "12px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "0.82rem" }}>
                 {wards.general_wards && (
                   <div><strong>{isBangla ? "জেনারেল ওয়ার্ড:" : "General Wards:"}</strong> <span style={{ color: "var(--text-secondary)" }}>{wards.general_wards}</span></div>
                 )}
@@ -346,22 +432,56 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
             )}
           </div>
 
+          {/* Key Facilities Grid */}
+          <div>
+            <h4 style={{
+              fontSize: "0.94rem", fontWeight: 800, color: "var(--text-primary)",
+              display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px"
+            }}>
+              <Sparkles size={16} style={{ color: "var(--primary)" }} />
+              {isBangla ? "অন্যান্য সেবা ও সুবিধা সমূহ" : "Key Facilities & Specialized Services"}
+            </h4>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "10px" }}>
+              {facilitiesList.map((item, idx) => {
+                const IconComponent = item.icon;
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: "flex", alignItems: "center", gap: "8px",
+                      padding: "10px 14px", borderRadius: "10px",
+                      background: item.active ? "var(--bg-badge)" : "transparent",
+                      border: `1px solid ${item.active ? "var(--border-default)" : "rgba(148, 163, 184, 0.2)"}`,
+                      opacity: item.active ? 1 : 0.45
+                    }}
+                  >
+                    <IconComponent size={16} style={{ color: item.active ? item.color : "var(--text-muted)", flexShrink: 0 }} />
+                    <span style={{ fontSize: "0.8rem", fontWeight: item.active ? 700 : 500, color: "var(--text-primary)" }}>
+                      {item.label}
+                    </span>
+                    {item.active && <CheckCircle2 size={13} color="#16a34a" style={{ marginLeft: "auto" }} />}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Specialties & Clinical Departments */}
           {specialties.length > 0 && (
             <div>
               <h4 style={{
-                fontSize: "0.92rem", fontWeight: 800, color: "var(--text-primary)",
+                fontSize: "0.94rem", fontWeight: 800, color: "var(--text-primary)",
                 display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px"
               }}>
                 <Stethoscope size={16} style={{ color: "var(--primary)" }} />
-                {isBangla ? "চিকিৎসা বিভাগ ও বিশেষজ্ঞ বিভাগ" : "Clinical Departments & Specialties"}
+                {isBangla ? "চিকিৎসা বিভাগ ও বিশেষজ্ঞ ডিপার্টমেন্ট" : "Clinical Departments & Medical Specialties"}
               </h4>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                 {specialties.map(spec => (
                   <span
                     key={spec}
                     style={{
-                      padding: "4px 10px", borderRadius: "6px", fontSize: "0.78rem", fontWeight: 600,
+                      padding: "5px 12px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 600,
                       background: "var(--bg-badge)", color: "var(--text-primary)",
                       border: "1px solid var(--border-default)"
                     }}
@@ -377,18 +497,18 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
           {imagingServices.length > 0 && (
             <div>
               <h4 style={{
-                fontSize: "0.92rem", fontWeight: 800, color: "var(--text-primary)",
+                fontSize: "0.94rem", fontWeight: 800, color: "var(--text-primary)",
                 display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px"
               }}>
                 <Activity size={16} style={{ color: "var(--primary)" }} />
-                {isBangla ? "ডায়াগনস্টিক ও ইমেজিং সুবিধা" : "Diagnostic & Imaging Equipment"}
+                {isBangla ? "ডায়াগনস্টিক ও ইমেজিং সুবিধা" : "Diagnostic & Advanced Imaging Facilities"}
               </h4>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                 {imagingServices.map(srv => (
                   <span
                     key={srv}
                     style={{
-                      padding: "4px 10px", borderRadius: "6px", fontSize: "0.78rem", fontWeight: 600,
+                      padding: "5px 12px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 600,
                       background: "rgba(13,148,136,0.08)", color: "var(--primary)",
                       border: "1px solid rgba(13,148,136,0.25)"
                     }}
@@ -400,29 +520,41 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
             </div>
           )}
 
-          {/* Visiting Hours & Administration */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
+          {/* Visiting Hours & Admission Info */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "12px" }}>
             {hospital.visiting_hours && (
               <div style={{ background: "var(--bg-badge)", padding: "14px", borderRadius: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "0.8rem", color: "var(--text-primary)" }}>
-                  <Clock size={14} style={{ color: "var(--primary)" }} />
+                <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "0.82rem", color: "var(--text-primary)" }}>
+                  <Clock size={15} style={{ color: "var(--primary)" }} />
                   {isBangla ? "রোগী পরিদর্শনের সময়" : "Visiting Hours"}
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "var(--text-secondary)", marginTop: "4px" }}>
+                <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: 1.4 }}>
                   {hospital.visiting_hours}
                 </div>
               </div>
             )}
 
-            <div style={{ background: "var(--bg-badge)", padding: "14px", borderRadius: "10px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "0.8rem", color: "var(--text-primary)" }}>
-                <Info size={14} style={{ color: "var(--primary)" }} />
-                {isBangla ? "তথ্যের উৎস ও নির্ভরযোগ্যতা" : "Provenance & Reliability"}
+            {hospital.admission_info && (
+              <div style={{ background: "var(--bg-badge)", padding: "14px", borderRadius: "10px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "0.82rem", color: "var(--text-primary)" }}>
+                  <Building2 size={15} style={{ color: "var(--primary)" }} />
+                  {isBangla ? "ভর্তি সংক্রান্ত তথ্য" : "Admission Information"}
+                </div>
+                <div style={{ fontSize: "0.84rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: 1.4 }}>
+                  {hospital.admission_info}
+                </div>
               </div>
-              <div style={{ fontSize: "0.76rem", color: "var(--text-secondary)", marginTop: "4px" }}>
-                <div><strong>Source:</strong> {hospital.source_url ? <a href={hospital.source_url} target="_blank" rel="noreferrer" style={{ color: "var(--primary)" }}>{hospital.source_url.replace(/https?:\/\/(www\.)?/, '').slice(0, 30)}...</a> : (hospital.google_maps_url ? 'Google Maps Official Listing' : 'Verified Directory')}</div>
+            )}
+
+            <div style={{ background: "var(--bg-badge)", padding: "14px", borderRadius: "10px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700, fontSize: "0.82rem", color: "var(--text-primary)" }}>
+                <Info size={15} style={{ color: "var(--primary)" }} />
+                {isBangla ? "তথ্যের উৎস ও নির্ভরযোগ্যতা" : "Provenance & Verification"}
+              </div>
+              <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", marginTop: "6px", display: "flex", flexDirection: "column", gap: "3px" }}>
+                <div><strong>Source:</strong> {hospital.source_url ? <a href={hospital.source_url} target="_blank" rel="noreferrer" style={{ color: "var(--primary)" }}>{hospital.source_url.replace(/https?:\/\/(www\.)?/, '').slice(0, 32)}...</a> : (hospital.google_maps_url ? 'Google Maps Official Listing' : 'Verified Directory')}</div>
                 <div><strong>Verified Date:</strong> {hospital.last_verified_date || '2026-10-28'}</div>
-                <div><strong>Status:</strong> <span style={{ color: "#16a34a", fontWeight: 700 }}>{hospital.data_quality_status || 'Verified'}</span></div>
+                <div><strong>Quality Status:</strong> <span style={{ color: "#16a34a", fontWeight: 700 }}>{hospital.data_quality_status || 'Verified'}</span></div>
               </div>
             </div>
           </div>
@@ -431,14 +563,19 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
 
         {/* Modal Footer */}
         <div style={{
-          padding: "16px 24px", borderTop: "1px solid var(--border-default)",
-          display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px",
-          background: "var(--bg-card)"
+          padding: "16px 24px",
+          borderTop: "1px solid var(--border-default)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "12px",
+          background: "var(--bg-card)",
+          flexShrink: 0
         }}>
           <button
             onClick={onClose}
             style={{
-              padding: "9px 18px", borderRadius: "8px", fontSize: "0.82rem", fontWeight: 700,
+              padding: "9px 20px", borderRadius: "8px", fontSize: "0.84rem", fontWeight: 700,
               background: "transparent", color: "var(--text-secondary)",
               border: "1px solid var(--border-default)", cursor: "pointer"
             }}
@@ -446,20 +583,35 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
             {isBangla ? "বন্ধ করুন" : "Close"}
           </button>
 
-          <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                padding: "9px 16px", borderRadius: "8px", fontSize: "0.84rem", fontWeight: 700,
+                background: "var(--bg-badge)", color: "var(--text-primary)", border: "1px solid var(--border-default)",
+                textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px"
+              }}
+            >
+              <Navigation size={14} style={{ color: "var(--primary)" }} />
+              {isBangla ? "দিকনির্দেশ" : "Directions"}
+            </a>
+
             <button
               onClick={() => {
                 onClose();
                 onViewResources && onViewResources(hospital._id || hospital.id);
               }}
               style={{
-                padding: "9px 18px", borderRadius: "8px", fontSize: "0.82rem", fontWeight: 700,
+                padding: "9px 18px", borderRadius: "8px", fontSize: "0.84rem", fontWeight: 700,
                 background: "var(--primary)", color: "white", border: "none", cursor: "pointer",
-                display: "flex", alignItems: "center", gap: "6px"
+                display: "flex", alignItems: "center", gap: "6px",
+                boxShadow: "0 4px 12px rgba(13, 148, 136, 0.25)"
               }}
             >
               <Building2 size={15} />
-              {isBangla ? "রিসোর্স ও লাইভ শয্যা ড্যাশবোর্ড" : "Live Bed Resources"}
+              {isBangla ? "লাইভ শয্যা ও রিসোর্স ড্যাশবোর্ড" : "Live Bed Resources"}
             </button>
           </div>
         </div>
@@ -467,6 +619,8 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modalContent, document.body) : null;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

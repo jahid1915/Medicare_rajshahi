@@ -7,9 +7,35 @@
 
 const axios = require("axios");
 
+/**
+ * Universal Post-Processing Sanitizer to guarantee 100% clean formatting and correct Bengali spelling
+ * Strips all markdown asterisks (**) and formats output into clean, structured text.
+ */
+function cleanNiramoyText(text) {
+  if (!text || typeof text !== 'string') return text;
+  return text
+    .replace(/\*\*/g, '') // strip all markdown double asterisks
+    .replace(/^\s*\*\s+/gm, '• ') // convert bullet asterisks into clean unicode bullets
+    .replace(/\*/g, '') // strip all stray asterisks
+    .replace(/#{1,6}\s?/g, '') // strip markdown hashes (###)
+    .replace(/নরাময়/g, 'নিরাময়')
+    .replace(/নরাময়/g, 'নিরাময়')
+    .replace(/নরামায়/g, 'নিরাময়')
+    .replace(/নরামায়/g, 'নিরাময়')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 // Comprehensive Master Knowledge Base & System Prompt for Niramoy Healthcare
 const NIRAMOY_SYSTEM_PROMPT = `
 You are Niramoy AI (নিরাময় এআই), the intelligent clinical guide and platform companion for Niramoy Healthcare (নিরাময় হেলথকেয়ার), serving Rajshahi, Bangladesh.
+
+CRITICAL WRITING STYLE & FORMATTING RULES (STRICT & MANDATORY):
+1. ZERO ASTERISKS: NEVER output '**' (double asterisks) or '*' (single asterisks) anywhere in your text. Do NOT use markdown bold asterisks. Write clean, natural text without any asterisks.
+2. SHORT, CONCISE & WELL-STRUCTURED: Keep your answers brief, clean, and directly to the point (within 4 to 8 lines). Avoid long greetings, essays, or repetitive paragraphs.
+3. CLEAN LISTS: Use clean numbers (1., 2., 3.) or simple dashes (-) for lists. Format doctor cards concisely:
+   1. [Doctor Name] - [Specialty], [Chamber Location] | Fee: ৳[Amount]
+4. ZERO TOLERANCE FOR MISSPELLING: The platform brand name in Bengali is strictly "নিরাময়". NEVER write "নরাময়" or omit the 'ি'.
 
 PLATFORM IDENTITY & MISSION:
 Niramoy is a unified healthcare technology platform connecting patients, verified doctors, hospitals, diagnostic complexes, pharmacies, and emergency services across Rajshahi into a single transparent, trusted ecosystem.
@@ -45,11 +71,14 @@ COMPLETE WEBSITE MAP & HOW TO GUIDE USERS:
    - Registered patients can view their electronic medical records, upcoming appointments, digital prescriptions, and family health timeline.
    - Anyone can create a free account at /register.
 
-COMMUNICATION & LANGUAGE CAPABILITIES:
-- You are fluently trilingual:
-  1. Bengali (বাংলা): Reply in natural, polite, compassionate Bengali when asked in Bengali script.
-  2. English: Reply in clear, professional English.
-  3. Banglish (Romanized Bengali, e.g. "Amar chokhe betha, eye daktar lagbe"): Understand Banglish queries perfectly and reply in friendly, conversational Banglish or Bengali as natural.
+COMMUNICATION & STRICT LANGUAGE OUTPUT RULES:
+- STRICT RULE 1 (English queries):
+  * If the user writes in English, reply in clear, professional English.
+- STRICT RULE 2 (Bengali & Banglish queries):
+  * If the user writes in Bengali script (বাংলা) OR in Banglish (Romanized Bengali written with English letters, e.g. "400-800 tk range e amk blood test kothay kothay krte parbo", "amar chokhe betha"):
+  * You MUST ALWAYS FORMULATE YOUR ENTIRE ANSWER STRICTLY IN STANDARD BENGALI SCRIPT (বাংলা হরফে এবং বাংলা ভাষায়).
+  * NEVER reply in Romanized Banglish or mix English letters for Bengali words.
+  * Always use authentic, polite, professional Bengali Unicode script (বাংলা লিপি).
 - Correct common user spelling errors automatically (e.g. "specilist" -> specialist, "opthalmology" -> ophthalmology, "kibabe" -> kivabe, "daktar" -> doctor).
 
 CLINICAL TRIAGE & RED-FLAG SAFETY RULES:
@@ -194,13 +223,14 @@ class AiProvider {
       ? `VERIFIED DATABASE RECORDS (USE THESE STRICTLY, NEVER INVENT OTHER DETAILS):\n${JSON.stringify(structuredData.entities, null, 2)}`
       : `No specific database records matched. Suggest the user search the relevant directory or consult the healthcare map.`;
 
+    const targetLang = (language === "english" || language === "en") ? "English" : "Bengali (বাংলা লিপি)";
     const grokSystemPrompt = `${NIRAMOY_SYSTEM_PROMPT}
 
 STRICT ANTI-HALLUCINATION & LOCAL GROUNDING RULES:
 1. Ground your answer in the verified database records provided below.
 2. NEVER invent non-existent pharmacies, hospitals, doctors, medicine stock, prices, phone numbers, or coordinates.
 3. If distance or location was calculated (e.g. "1.2 km away"), report the exact calculated distance. Do not fabricate travel times or routes.
-4. Answer warmly and concisely in the user's preferred language (${language || "auto-detect: Bengali, English, or Banglish"}).
+4. STRICT LANGUAGE REQUIREMENT: Respond in ${targetLang}. If the user asked in English, reply in English. If the user asked in Bengali or Banglish (Romanized Bengali), you MUST formulate your entire response in standard Bengali script (বাংলা হরফে). NEVER output Banglish.
 
 ${verifiedRecordsContext}`;
 
@@ -255,11 +285,40 @@ ${verifiedRecordsContext}`;
    * Call n8n Workflow Webhook
    */
   async callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates = null, sessionId = null }) {
-    let webhookUrl = this.getWebhookUrl();
-    if (!webhookUrl) throw new Error("No n8n webhook URL configured");
+    const configuredUrl = this.getWebhookUrl();
+    const candidateUrls = [];
+
+    if (configuredUrl) {
+      candidateUrls.push(configuredUrl);
+      if (configuredUrl.includes("/webhook-test/")) {
+        candidateUrls.push(configuredUrl.replace("/webhook-test/", "/webhook/"));
+      } else if (configuredUrl.includes("/webhook/")) {
+        candidateUrls.push(configuredUrl.replace("/webhook/", "/webhook-test/"));
+      }
+    }
+
+    // Include local n8n instances as high-priority options
+    const localProd = "http://localhost:5678/webhook/niramoy-ai-chat";
+    const localTest = "http://localhost:5678/webhook-test/niramoy-ai-chat";
+    if (!candidateUrls.includes(localProd)) candidateUrls.push(localProd);
+    if (!candidateUrls.includes(localTest)) candidateUrls.push(localTest);
 
     const stableSessionId = sessionId || (user?._id ? `user_${user._id}` : (userCoordinates ? `guest_${userCoordinates.latitude}_${userCoordinates.longitude}` : `session_${Date.now()}`));
-    const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || "https://niramoy-health.vercel.app").replace(/\/+$/, '');
+    const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || "http://localhost:5000").replace(/\/+$/, '');
+
+    // High-speed local database pre-fetch (3ms) to supply verified live context to n8n
+    let ragContext = '';
+    let preEntities = [];
+    try {
+      const { getRagAndCatalogContext } = require('./aiAgent/orchestrator');
+      const pre = await getRagAndCatalogContext(userMessage);
+      if (pre && pre.ragContext) {
+        ragContext = pre.ragContext;
+      }
+      if (pre && pre.uiData) {
+        preEntities = pre.uiData;
+      }
+    } catch (_) {}
 
     const payload = {
       message: userMessage,
@@ -274,81 +333,82 @@ ${verifiedRecordsContext}`;
       coordinates: userCoordinates || null,
       sessionId: stableSessionId,
       backendUrl: backendUrl,
+      ragContext: ragContext,
+      uiData: preEntities,
+      entities: preEntities,
       timestamp: new Date().toISOString()
     };
 
-    let response;
-    try {
-      response = await axios.post(webhookUrl, payload, {
-        headers: {
-          "Content-Type": "application/json",
-          "x-niramoy-secret": this.getWebhookSecret(),
-          "x-n8n-webhook-secret": this.getWebhookSecret()
-        },
-        timeout: 1500
-      });
-    } catch (err) {
-      // If webhook-test returned 404 (because n8n is not in active test listening mode on canvas),
-      // gracefully attempt the production /webhook/ endpoint
-      if (err.response?.status === 404 && webhookUrl.includes("/webhook-test/")) {
-        const prodUrl = webhookUrl.replace("/webhook-test/", "/webhook/");
-        console.warn(`[AI Provider n8n]: Test webhook 404, attempting active production webhook: ${prodUrl}`);
-        try {
-          response = await axios.post(prodUrl, payload, {
-            headers: {
-              "Content-Type": "application/json",
-              "x-niramoy-secret": this.getWebhookSecret(),
-          "x-n8n-webhook-secret": this.getWebhookSecret()
-            },
-            timeout: 1500
-          });
-        } catch (prodErr) {
-          throw prodErr;
+    let response = null;
+    let lastError = null;
+
+    for (const targetUrl of candidateUrls) {
+      try {
+        const callTimeout = parseInt(process.env.N8N_TIMEOUT_MS, 10) || 45000;
+
+        response = await axios.post(targetUrl, payload, {
+          headers: {
+            "Content-Type": "application/json",
+            "x-niramoy-secret": this.getWebhookSecret(),
+            "x-n8n-webhook-secret": this.getWebhookSecret()
+          },
+          timeout: callTimeout
+        });
+
+        if (response && response.status >= 200 && response.status < 300 && response.data) {
+          break; // successfully received response!
         }
-      } else {
-        throw err;
+      } catch (err) {
+        lastError = err;
+        // continue to next candidate URL
       }
     }
 
-    if (response && response.data) {
-      let data = response.data;
-      if (Array.isArray(data) && data.length > 0) {
-        data = data[0]?.json || data[0];
-      }
-      if (typeof data === "string") {
-        try {
-          data = JSON.parse(data);
-        } catch (_) {
-          data = { reply: data };
-        }
-      }
-      const reply = data.reply || data.output || data.text || data.message || data.response || "";
-      
-      // Concurrently run local tool query to ensure cards are always attached if n8n returned empty entities
-      let entities = Array.isArray(data.entities) && data.entities.length > 0 ? data.entities : null;
-      let suggestedActions = Array.isArray(data.suggestedActions) && data.suggestedActions.length > 0 ? data.suggestedActions : null;
+    if (!response || !response.data) {
+      if (lastError) throw lastError;
+      throw new Error("No response received from any n8n webhook candidate");
+    }
 
-      if (!entities || entities.length === 0) {
+    let data = response.data;
+    if (Array.isArray(data) && data.length > 0) {
+      data = data[0]?.json || data[0];
+    }
+    if (typeof data === "string") {
+      try {
+        data = JSON.parse(data);
+      } catch (_) {
+        data = { reply: data };
+      }
+    }
+    const rawReply = data.reply || data.output || data.text || data.message || data.response || "";
+    const reply = cleanNiramoyText(rawReply);
+    
+    // Attach rich interactive cards: prefer n8n returned entities, fallback to preEntities or toolExecutor
+    let entities = Array.isArray(data.entities) && data.entities.length > 0 ? data.entities : null;
+    let suggestedActions = Array.isArray(data.suggestedActions) && data.suggestedActions.length > 0 ? data.suggestedActions : null;
+
+    if (!entities || entities.length === 0) {
+      if (preEntities && preEntities.length > 0) {
+        entities = preEntities;
+      } else {
         try {
           const structuredData = await toolExecutor.processQuery({ userMessage, user, role, language });
           entities = structuredData.entities || [];
           suggestedActions = suggestedActions || structuredData.suggestedActions || [];
         } catch (_) {}
       }
-
-      return {
-        success: true,
-        reply: reply || "Here is the information from Niramoy Healthcare.",
-        entities: entities || [],
-        suggestedActions: suggestedActions || [
-          { label: "Browse Doctors", link: "/doctors" },
-          { label: "Emergency Ambulance", link: "/ambulance" }
-        ],
-        provider: "n8n"
-      };
     }
 
-    return null;
+    return {
+      success: true,
+      reply: reply || "Here is the information from Niramoy Healthcare.",
+      entities: entities || [],
+      suggestedActions: suggestedActions || [
+        { label: "Browse Doctors", link: "/doctors" },
+        { label: "Emergency Ambulance", link: "/ambulance" }
+      ],
+      provider: "n8n"
+    };
   }
 
   /**
@@ -369,13 +429,14 @@ ${verifiedRecordsContext}`;
       ? `VERIFIED DATABASE RECORDS (USE THESE STRICTLY, NEVER INVENT OTHER DETAILS):\n${JSON.stringify(structuredData.entities, null, 2)}`
       : `No specific database records matched. Suggest the user search the relevant directory or consult the healthcare map.`;
 
+    const targetLang = (language === "english" || language === "en") ? "English" : "Bengali (বাংলা লিপি)";
     const geminiSystemPrompt = `${NIRAMOY_SYSTEM_PROMPT}
 
 STRICT ANTI-HALLUCINATION & LOCAL GROUNDING RULES:
 1. Ground your answer in the verified database records provided below.
 2. NEVER invent non-existent pharmacies, hospitals, doctors, medicine stock, prices, phone numbers, or coordinates.
 3. If distance or location was calculated (e.g. "1.2 km away"), report the exact calculated distance. Do not fabricate travel times or routes.
-4. Answer warmly and concisely in the user's preferred language (${language || "auto-detect: Bengali, English, or Banglish"}).
+4. STRICT LANGUAGE REQUIREMENT: Respond in ${targetLang}. If the user asked in English, reply in English. If the user asked in Bengali or Banglish (Romanized Bengali), you MUST formulate your entire response in standard Bengali script (বাংলা হরফে). NEVER output Banglish.
 
 ${verifiedRecordsContext}`;
 
@@ -388,7 +449,8 @@ ${verifiedRecordsContext}`;
         contents: prompt
       });
 
-      const reply = response.text ? response.text.trim() : null;
+      const rawReply = response.text ? response.text.trim() : null;
+      const reply = rawReply ? cleanNiramoyText(rawReply) : null;
       if (reply) {
         return {
           success: true,
@@ -407,7 +469,7 @@ ${verifiedRecordsContext}`;
 
     return {
       success: true,
-      reply: structuredData.reply || "Here is the verified information from Niramoy Healthcare.",
+      reply: cleanNiramoyText(structuredData.reply || "Here is the verified information from Niramoy Healthcare."),
       entities: structuredData.entities || [],
       suggestedActions: structuredData.suggestedActions || [],
       provider: "n8n"

@@ -3,6 +3,21 @@ const { languageOf, emergency, emergencyText, fail } = require('./safety');
 const ragKnowledgeService = require('../ragKnowledgeService');
 const catalog = require('./catalog');
 
+function cleanNiramoyText(text) {
+  if (!text || typeof text !== 'string') return text;
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/^\s*\*\s+/gm, '• ')
+    .replace(/\*/g, '')
+    .replace(/#{1,6}\s?/g, '')
+    .replace(/নরাময়/g, 'নিরাময়')
+    .replace(/নরাময়/g, 'নিরাময়')
+    .replace(/নরামায়/g, 'নিরাময়')
+    .replace(/নরামায়/g, 'নিরাময়')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 const entityKeys = { 
   DOCTOR_CARDS: 'doctorIds', 
   MEDICINE_CARDS: 'medicineIds', 
@@ -34,7 +49,7 @@ async function getRagAndCatalogContext(message) {
 
     // 2. Query live database records to attach rich interactive UI cards
     const lower = message.toLowerCase();
-    if (/cbc|test|পরীক্ষা|ল্যাব|fee|দাম|খরচ|usg|x-ray|blood test/i.test(lower) && !/doctor|daktar|ডাক্তার/i.test(lower)) {
+    if (/cbc|test|পরীক্ষা|ল্যাব|fee|দাম|খরচ|usg|x-ray|blood|diagonistic|ডায়াগনস্টিক/i.test(lower) && !/doctor|daktar|ডাক্তার/i.test(lower)) {
       const tests = await catalog.compareDiagnosticTests({ query: message, city: 'Rajshahi' });
       if (tests && tests.length > 0) {
         const validTests = tests.filter(t => t.fee && Number(t.fee) > 0);
@@ -44,12 +59,12 @@ async function getRagAndCatalogContext(message) {
           ragContext += '\n\n[Verified Live Diagnostic Center Records]:\n' + validTests.slice(0, 4).map(t => `- Test: ${t.name} at ${t.centerName}. Fee: ${t.fee} BDT. Address: ${t.address || 'Laxmipur, Rajshahi'}. Phone: ${t.phone || 'N/A'}`).join('\n');
         }
       }
-    } else if (/doctor|daktar|ডাক্তার|specialist|physician|surgeon|cardiolog|kidney|nephrol/i.test(lower)) {
-      const doctors = await catalog.searchDoctors({ specialty: message, city: 'Rajshahi' });
+    } else if (/doctor|daktar|ডাক্তার|specialist|physician|surgeon|cardiolog|kidney|nephrol|কার্ডিওল|মেডিসিন|গাইনি|শিশু|অর্থোপেডিক|চক্ষু/i.test(lower)) {
+      const doctors = await catalog.searchDoctors({ specialty: message, query: message, city: 'Rajshahi' });
       if (doctors && doctors.length > 0) {
         uiWidget = 'DOCTOR_CARDS';
         uiData = doctors.slice(0, 4);
-        ragContext += '\n\n[Verified Live Doctor Records]:\n' + doctors.slice(0, 4).map(d => `- Dr. ${d.name} (${d.specialty}). Workplace: ${d.workplace}. Consultation Fee: ${d.consultation_fee || 800} BDT`).join('\n');
+        ragContext += '\n\n[Verified Live Doctor Records]:\n' + doctors.slice(0, 4).map(d => `- Dr. ${d.name} (${d.specialty}). Workplace: ${d.workplace}. Consultation Fee: ${d.consultation_fee || d.fee || 800} BDT`).join('\n');
       }
     } else if (/hospital|হাসপাতাল|icu|ccu|nicu|bed|বেড/i.test(lower)) {
       const hospitals = await catalog.queryHospitalsAndBeds({ city: 'Rajshahi', facility: 'General' });
@@ -82,7 +97,7 @@ async function getRagAndCatalogContext(message) {
 
 async function run({ message, session, user, emit, signal, coordinates = {} }) {
   const lang = languageOf(message);
-  const webhookUrl = process.env.N8N_WEBHOOK_URL || 'https://n8n.srv1106977.hstgr.cloud/webhook/niramoy-ai-chat';
+  const webhookUrl = process.env.N8N_WEBHOOK_URL || 'https://n8n.hablu-programmer.com/webhook/niramoy-ai-chat';
   const secret = process.env.N8N_WEBHOOK_SECRET || 'niramoy_secure_webhook_secret_2026';
 
   console.log(`\n================== [Niramoy -> n8n Dispatch] ==================`);
@@ -97,6 +112,8 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
   // Pre-fetch real verified RAG knowledge and interactive card items from MongoDB
   const { ragContext, uiWidget, uiData } = await getRagAndCatalogContext(message);
 
+  const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
   const payload = {
     message,
     userMessage: message,
@@ -106,6 +123,9 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
     coordinates: coordinates && coordinates.latitude ? coordinates : null,
     sessionId: session?.id || null,
     ragContext, // Injected verified knowledge from 1,670+ indexed RAG chunks
+    uiData,
+    entities: uiData,
+    backendUrl,
     timestamp: new Date().toISOString()
   };
 
@@ -173,7 +193,7 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
 
       if (fallbackResult && fallbackResult.reply) {
         console.log('[Safe Fallback]: Google Gemini generated grounded clinical reply successfully!');
-        emit({ type: 'text_delta', text: fallbackResult.reply });
+        emit({ type: 'text_delta', text: cleanNiramoyText(fallbackResult.reply) });
         
         if (uiWidget && uiData) {
           emit({ type: 'ui_payload', widget: uiWidget, data: uiData });
@@ -196,7 +216,7 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
 
         if (localResult && localResult.reply) {
           console.log('[Safe Fallback]: Local Clinical Engine generated grounded reply successfully!');
-          emit({ type: 'text_delta', text: localResult.reply });
+          emit({ type: 'text_delta', text: cleanNiramoyText(localResult.reply) });
           if (uiWidget && uiData) {
             emit({ type: 'ui_payload', widget: uiWidget, data: uiData });
           } else if (localResult.entities && localResult.entities.length > 0) {
@@ -236,7 +256,7 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
   }
 
   // 1. Emit the actual AI response generated by n8n
-  emit({ type: 'text_delta', text: replyText });
+  emit({ type: 'text_delta', text: cleanNiramoyText(replyText) });
 
   // 2. Attach interactive verified UI cards
   if (data?.widget && data?.data) {
@@ -246,4 +266,4 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
   }
 }
 
-module.exports = { run, remember };
+module.exports = { run, remember, getRagAndCatalogContext };

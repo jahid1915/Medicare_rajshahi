@@ -889,3 +889,84 @@
     padding-bottom: max(14px, env(safe-area-inset-bottom, 14px));
   }
 }
+
+/* ── 16. Inline Action Buttons inside Message Bubbles ── */
+.niramoy-ai-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #087F8C 0%, #06636e 100%);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  margin: 4px 6px 4px 0;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(8, 127, 140, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  vertical-align: middle;
+}
+
+.niramoy-ai-inline-btn:hover {
+  background: linear-gradient(135deg, #0aa3b3 0%, #087F8C 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(8, 127, 140, 0.35);
+}
+
+.niramoy-ai-inline-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(8, 127, 140, 0.2);
+}
+
+/* ── 17. Structured Beautiful Prose & Section Headers ── */
+.niramoy-ai-prose-body {
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: #1e293b;
+  letter-spacing: -0.005em;
+}
+
+.niramoy-ai-line {
+  margin-bottom: 3px;
+}
+
+.niramoy-ai-section-title {
+  color: #087F8C;
+  font-weight: 750;
+  font-size: 0.98rem;
+  margin: 12px 0 6px;
+  display: block;
+  letter-spacing: -0.01em;
+}
+
+.niramoy-ai-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(8, 127, 140, 0.08);
+  color: #087F8C;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  margin: 0 3px;
+  border-radius: 6px;
+  border: 1px solid rgba(8, 127, 140, 0.22);
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: all 0.15s ease;
+}
+
+.niramoy-ai-route-pill:hover {
+  background: #087F8C;
+  color: #ffffff;
+  border-color: #087F8C;
+  transform: translateY(-1px);
+}
+
+.niramoy-ai-route-label {
+  font-size: 0.72rem;
+  opacity: 0.88;
+}

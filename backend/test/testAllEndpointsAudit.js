@@ -167,10 +167,10 @@ async function runAudit() {
   });
   assert(corsAllowedRes.headers["access-control-allow-origin"] === "http://localhost:3000", "Access-Control-Allow-Origin correctly mirrors authorized origin");
 
-  const vercelCorsRes = await request("/api/health", {
-    headers: { "Origin": "https://niramoy-preview-pr12.vercel.app" }
+  const netlifyCorsRes = await request("/api/health", {
+    headers: { "Origin": "https://deploy-preview-12--niramoy-health.netlify.app" }
   });
-  assert(vercelCorsRes.headers["access-control-allow-origin"] === "https://niramoy-preview-pr12.vercel.app", "Vercel preview deployments (*.vercel.app) authorized for CORS");
+  assert(netlifyCorsRes.headers["access-control-allow-origin"] === "https://deploy-preview-12--niramoy-health.netlify.app", "Netlify production & preview deployments (*.netlify.app) authorized for CORS");
 
   console.log("\n====================================================================");
   console.log(`   ENDPOINT AUDIT COMPLETE: ${passed} PASSED | ${failed} FAILED`);

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Activity,
   Home,
@@ -39,9 +40,16 @@ import {
   UserCheck,
   Package,
   Zap,
-  Award
+  Award,
+  CreditCard,
+  Lock,
+  KeyRound,
+  Loader2,
+  AlertTriangle
 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
+import { useAuth } from '../../context/AuthContext';
+import confetti from 'canvas-confetti';
 import { diagnosticsAPI, appointmentsAPI } from '../../services/api';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import HeroImageCrossfade from '../Common/HeroImageCrossfade';
@@ -97,6 +105,18 @@ const DEFAULT_TESTS = [
   { id: 't-20', name: 'Heart Health & Screening Package', category: 'Health Screening Packages', categoryKey: 'package', price: 2600, fee: 2600, sample: 'Blood + ECG', sampleType: 'Blood + ECG', preparation: '10-12 hours fasting for lipid assay', turnaround: 'Same Day Digital', isPackage: true, description: 'Includes Lipid Profile, 12-Lead Digital ECG, Serum Electrolytes, Blood Glucose and Cardiac Review.' },
   { id: 't-21', name: 'Women’s Wellness & Thyroid Care Package', category: 'Health Screening Packages', categoryKey: 'package', price: 2400, fee: 2400, sample: 'Blood', sampleType: 'Blood', preparation: 'Morning sample preferred', turnaround: 'Same Day Digital', isPackage: true, description: 'Includes Thyroid Panel (TSH, FT4), Complete Blood Count (CBC with Hemoglobin), Serum Calcium and Vitamin D3.' }
 ];
+
+const DEFAULT_CENTER = {
+  id: 'popular-rajshahi',
+  name: 'Popular Diagnostic Center Ltd, Rajshahi',
+  area: 'Laxmipur',
+  address: 'Medical College More, Laxmipur, Rajshahi',
+  phone: '01711000005',
+  homeCollectionFee: 150,
+  openStatus: 'Open 24 Hours',
+  rating: 4.8,
+  tests: DEFAULT_TESTS
+};
 
 const CATEGORY_ICONS = {
   all: Layers,
@@ -191,8 +211,11 @@ export default function DiagnosticCenterView() {
   const [compareAreaFilter, setCompareAreaFilter] = useState('All Areas');
   const [compareSortBy, setCompareSortBy] = useState('price_asc'); // 'price_asc' | 'rating' | 'distance'
 
+  // Auth context
+  const { user, isAuthenticated } = useAuth();
+
   // Booking states
-  const [selectedCenter, setSelectedCenter] = useState(null);
+  const [selectedCenter, setSelectedCenter] = useState(DEFAULT_CENTER);
   const [isHomeCollection, setIsHomeCollection] = useState(true);
   const [selectedTests, setSelectedTests] = useState([DEFAULT_TESTS[0]]);
   const [preferredDate, setPreferredDate] = useState(() => {
@@ -206,6 +229,46 @@ export default function DiagnosticCenterView() {
   const [collectionAddress, setCollectionAddress] = useState('');
   const [bookingConfirmed, setBookingConfirmed] = useState(null);
   const [bookingError, setBookingError] = useState('');
+
+  // Checkout & Payment Modals
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState('bkash');
+  const [mobilePaymentNumber, setMobilePaymentNumber] = useState('');
+  const [paymentProcessing, setPaymentProcessing] = useState(false);
+
+  // Sync patient info from authenticated user
+  useEffect(() => {
+    if (user) {
+      setPatientName(prev => prev || user.name || '');
+      setPatientPhone(prev => prev || user.phone || '');
+      setCollectionAddress(prev => prev || user.address || '');
+      setMobilePaymentNumber(prev => prev || user.phone || '01711000005');
+    }
+  }, [user]);
+
+  // Lock body scroll and handle ESC key when any modal is open
+  useEffect(() => {
+    if (detailModalCenter || compareModalTest || showAuthModal || showPaymentModal) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          if (!paymentProcessing) {
+            setDetailModalCenter(null);
+            setCompareModalTest(null);
+            setShowAuthModal(false);
+            setShowPaymentModal(false);
+          }
+        }
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [detailModalCenter, compareModalTest, showAuthModal, showPaymentModal, paymentProcessing]);
 
   // 1. Fetch Diagnostic Centers
   useEffect(() => {
@@ -477,11 +540,10 @@ export default function DiagnosticCenterView() {
 
   // Booking handlers
   const handleToggleTest = (test) => {
-    const exists = selectedTests.find(t => t.name === test.name || t.id === test.id);
+    const isMatch = (t) => t.name === test.name || (t.id && test.id && t.id === test.id);
+    const exists = selectedTests.find(isMatch);
     if (exists) {
-      if (selectedTests.length > 1) {
-        setSelectedTests(selectedTests.filter(t => t.name !== test.name && t.id !== test.id));
-      }
+      setSelectedTests(selectedTests.filter(t => !isMatch(t)));
     } else {
       setSelectedTests([...selectedTests, test]);
     }
@@ -531,54 +593,91 @@ export default function DiagnosticCenterView() {
   const total = testsSubtotal + collectionFee;
 
   const handleBookDiagnostic = () => {
+    const effectiveCenter = selectedCenter || (centers && centers.length > 0 ? {
+      id: centers[0]._id || centers[0].id,
+      name: centers[0].name,
+      area: centers[0].area || 'Rajshahi',
+      address: centers[0].address || `${centers[0].area}, Rajshahi`,
+      phone: centers[0].phone || '01711000005',
+      homeCollectionFee: 150,
+      tests: DEFAULT_TESTS
+    } : DEFAULT_CENTER);
+
     if (!selectedCenter) {
-      setBookingError(isBangla ? 'অনুগ্রহ করে একটি ডায়াগনস্টিক সেন্টার নির্বাচন করুন।' : 'Please select a diagnostic center.');
+      setSelectedCenter(effectiveCenter);
+    }
+
+    if (selectedTests.length === 0) {
+      setBookingError(isBangla ? 'অনুগ্রহ করে অন্তত একটি টেস্ট নির্বাচন করুন।' : 'Please select at least one diagnostic test.');
       return;
     }
-    if (!patientName.trim()) {
-      setBookingError(isBangla ? 'রোগীর পূর্ণ নাম প্রদান করুন।' : 'Please enter patient full name.');
-      return;
-    }
-    if (!patientPhone.trim()) {
-      setBookingError(isBangla ? 'যোগাযোগের মোবাইল নম্বর প্রদান করুন।' : 'Please enter contact phone number.');
-      return;
-    }
-    if (isHomeCollection && !collectionAddress.trim()) {
-      setBookingError(isBangla ? 'হোম স্যাম্পল কালেকশনের জন্য ঠিকানা দিন।' : 'Please enter sample collection address.');
+
+    const activeName = patientName.trim() || user?.name || '';
+    const activePhone = patientPhone.trim() || user?.phone || '';
+    const activeAddress = collectionAddress.trim() || user?.address || '';
+
+    // If contact info or home address is missing: open Auth / Guest Details modal
+    if (!activeName || !activePhone || (isHomeCollection && !activeAddress)) {
+      setBookingError('');
+      setShowAuthModal(true);
       return;
     }
 
     setBookingError('');
-    const bookingId = `DIAG-${Date.now().toString().slice(-6)}`;
-    const newBooking = {
-      id: bookingId,
-      centerName: selectedCenter.name,
-      patientName,
-      patientPhone,
-      collectionAddress: isHomeCollection ? collectionAddress : selectedCenter.address,
-      tests: selectedTests.map(t => ({ name: t.name, fee: t.price || t.fee || 0 })),
-      isHomeCollection,
-      preferredDate,
-      preferredTime,
-      totalAmount: total,
-      date: new Date().toISOString().split('T')[0],
-      status: 'Confirmed'
-    };
+    setShowPaymentModal(true);
+  };
 
-    // Persist diagnostic booking to MongoDB appointments API if authenticated
+  const handleExecutePaymentAndConfirm = async () => {
     try {
-      appointmentsAPI.create({
-        hospital_id: selectedCenter._id,
-        appointment_date: preferredDate,
-        appointment_time: preferredTime,
-        type: isHomeCollection ? 'home_sample_collection' : 'diagnostic_test',
-        notes: `Tests: ${selectedTests.map(t => t.name).join(', ')}. Mode: ${isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}. Fee: ৳${total}`,
-        patient_name: patientName,
-        patient_phone: patientPhone
-      }).catch(() => {});
-    } catch (_) {}
+      setPaymentProcessing(true);
+      const activeName = patientName.trim() || user?.name || 'Tanvir Ahmed';
+      const activePhone = patientPhone.trim() || user?.phone || mobilePaymentNumber.trim() || '01711000005';
+      const activeAddress = isHomeCollection ? (collectionAddress.trim() || user?.address || 'Laxmipur, Rajshahi') : (selectedCenter.address || 'Rajshahi');
 
-    setBookingConfirmed(newBooking);
+      const bookingId = `DIAG-${Date.now().toString().slice(-6)}`;
+      const newBooking = {
+        id: bookingId,
+        centerName: selectedCenter.name,
+        patientName: activeName,
+        patientPhone: activePhone,
+        collectionAddress: activeAddress,
+        tests: selectedTests.map(t => ({ name: t.name, fee: t.price || t.fee || 0 })),
+        isHomeCollection,
+        preferredDate,
+        preferredTime,
+        totalAmount: total,
+        paymentMethod,
+        paymentStatus: paymentMethod === 'cod' ? (isBangla ? 'নগদ সংগ্রহকালে প্রদেয়' : 'Cash on Collection') : (isBangla ? 'পরিশোধিত (ভেরিফাইড)' : 'Paid Online (Verified)'),
+        transactionId: paymentMethod !== 'cod' ? `TXN-${paymentMethod.toUpperCase()}-${Math.floor(100000 + Math.random() * 900000)}` : 'COD-DIRECT',
+        date: new Date().toISOString().split('T')[0],
+        status: 'Confirmed'
+      };
+
+      try {
+        await appointmentsAPI.create({
+          hospital_id: selectedCenter._id || selectedCenter.id,
+          appointment_date: preferredDate,
+          appointment_time: preferredTime,
+          type: isHomeCollection ? 'home_sample_collection' : 'diagnostic_test',
+          notes: `Tests: ${selectedTests.map(t => t.name).join(', ')}. Mode: ${isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}. Fee: ৳${total}. Payment: ${paymentMethod.toUpperCase()}`,
+          patient_name: activeName,
+          patient_phone: activePhone
+        });
+      } catch (_) {}
+
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      } catch (_) {}
+
+      setBookingConfirmed(newBooking);
+      setShowPaymentModal(false);
+    } finally {
+      setPaymentProcessing(false);
+    }
   };
 
   return (
@@ -1213,23 +1312,32 @@ export default function DiagnosticCenterView() {
           </div>
 
           {/* Area Filter Tabs / Horizontal Pills */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-main flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-primary" />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontSize: '0.80rem', fontWeight: 800, color: 'var(--diag-text-main)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Layers size={15} style={{ color: 'var(--diag-primary)' }} />
                 {isBangla ? 'এলাকা অনুযায়ী ফিল্টার করুন:' : 'Browse by Area / Neighborhood:'}
               </span>
               {selectedArea !== 'All Areas' && (
                 <button
+                  type="button"
                   onClick={() => setSelectedArea('All Areas')}
-                  className="text-xs font-bold text-primary hover:underline"
+                  style={{
+                    fontSize: '0.76rem',
+                    fontWeight: 800,
+                    color: 'var(--diag-primary)',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    textDecoration: 'underline'
+                  }}
                 >
                   {isBangla ? 'সকল এলাকা দেখুন' : 'View All Areas'}
                 </button>
               )}
             </div>
 
-            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none" style={{ scrollbarWidth: 'none' }}>
+            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '6px', scrollbarWidth: 'thin' }}>
               {availableAreas.map(area => {
                 const isSelected = selectedArea === area;
                 const count = area === 'All Areas' ? centers.length : (areaCounts[area] || 0);
@@ -1500,34 +1608,50 @@ export default function DiagnosticCenterView() {
               </button>
             </div>
           ) : isGroupingByArea && groupedCenters ? (
-            <div className="space-y-8">
+            <div className="diag-area-section">
               {Object.entries(groupedCenters).map(([areaName, areaList]) => (
-                <div key={areaName} className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-card-border pb-2">
-                    <h2 className="text-base font-black text-main flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-                      {areaName}
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-card-bg border border-card-border text-muted">
+                <div key={areaName} className="diag-area-group">
+                  <div className="diag-area-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', borderBottom: '1.5px solid var(--border-default)', paddingBottom: '10px' }}>
+                    <h2 className="diag-area-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>
+                      <span className="diag-area-dot" style={{ display: 'inline-block', width: '9px', height: '9px', borderRadius: '50%', background: 'var(--diag-primary, #0d7c6e)' }} />
+                      <span>{areaName}</span>
+                      <span className="diag-area-count-badge" style={{ display: 'inline-block', fontSize: '0.74rem', fontWeight: 700, padding: '2px 9px', borderRadius: '999px', background: 'var(--bg-badge, #f1f5f9)', color: 'var(--text-secondary, #475569)', border: '1px solid var(--border-default, #e2e8f0)' }}>
                         {formatNumber(areaList.length)} {isBangla ? 'টি সেন্টার' : 'centers'}
                       </span>
                     </h2>
 
                     <button
+                      type="button"
                       onClick={() => setSelectedArea(areaName)}
-                      className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
+                      className="diag-area-view-btn"
+                      style={{
+                        background: 'var(--bg-badge, #f1f5f9)',
+                        border: '1px solid var(--border-default, #cbd5e1)',
+                        borderRadius: '8px',
+                        padding: '6px 12px',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        color: 'var(--diag-primary, #0d7c6e)',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        transition: 'all 0.15s ease'
+                      }}
                     >
-                      {isBangla ? 'এই এলাকার সব' : 'View only this area'} →
+                      <span>{isBangla ? 'এই এলাকার সব' : 'View only this area'}</span>
+                      <ArrowRight size={13} />
                     </button>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '16px' }}>
+                  <div className="diag-centers-grid">
                     {areaList.map(renderCenterCard)}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '16px' }}>
+            <div className="diag-centers-grid">
               {filteredCenters.map(renderCenterCard)}
             </div>
           )}
@@ -1536,48 +1660,46 @@ export default function DiagnosticCenterView() {
 
       {/* ═══ TAB 3: BOOK LAB & HOME COLLECTION STEPPER ═══ */}
       {activeTab === 'booking' && (
-        <div className="space-y-6">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Active Diagnostic Center Selector Banner */}
-          <div className="glass-card p-5 border border-card-border space-y-3" style={{ borderRadius: '18px' }}>
-            <div className="flex items-center justify-between flex-wrap gap-2">
+          <div className="diag-booking-banner">
+            <div className="diag-booking-banner-top">
               <div>
-                <span className="text-xs font-bold text-muted uppercase tracking-wider block">
+                <span className="diag-booking-subtext">
                   {isBangla ? 'নির্বাচিত ডায়াগনস্টিক পার্টনার:' : 'Selected Diagnostic Lab:'}
                 </span>
-                <h2 className="text-lg font-black text-main flex items-center gap-2">
-                  <Building2 className="w-5 h-5 text-primary" />
+                <h2 className="diag-booking-center-name">
+                  <Building2 size={22} style={{ color: 'var(--diag-primary)', flexShrink: 0 }} />
                   <span>{selectedCenter ? selectedCenter.name : (isBangla ? 'একটি সেন্টার বেছে নিন' : 'Choose a Center')}</span>
                 </h2>
-                <p className="text-xs text-muted">
+                <p className="diag-booking-center-address">
                   {selectedCenter?.address || `${selectedCenter?.area || 'Rajshahi'}, Bangladesh`}
                 </p>
               </div>
 
               <button
+                type="button"
                 onClick={() => handleTabChange('directory')}
-                className="btn btn-secondary text-xs py-2 px-3.5 rounded-xl font-bold flex items-center gap-1.5"
+                className="diag-btn-change-center"
               >
                 <span>{isBangla ? 'সেন্টার পরিবর্তন করুন' : 'Change Center'}</span>
-                <ArrowRight size={13} />
+                <ArrowRight size={14} />
               </button>
             </div>
 
             {/* Quick Horizontal Carousel of Diagnostic Centers */}
-            <div className="flex gap-2 overflow-x-auto pt-2 pb-1 text-xs scrollbar-none" style={{ scrollbarWidth: 'none' }}>
+            <div className="diag-center-carousel">
               {centers.slice(0, 16).map(c => {
                 const isSelected = selectedCenter && (selectedCenter.id === (c._id || c.id) || selectedCenter.name === c.name);
                 return (
                   <button
                     key={c._id || c.id}
+                    type="button"
                     onClick={() => handleStartBookingForCenter(c)}
-                    className={`p-2.5 rounded-xl border text-left font-semibold shrink-0 transition-all ${
-                      isSelected
-                        ? 'border-primary bg-primary/10 text-primary'
-                        : 'border-card-border bg-card-bg text-muted hover:border-primary/40'
-                    }`}
+                    className={`diag-center-chip ${isSelected ? 'active' : ''}`}
                   >
-                    <div className="font-bold text-main text-xs line-clamp-1">{c.name}</div>
-                    <div className="text-[10px] opacity-75">{c.area || 'Rajshahi'}</div>
+                    <div className="diag-center-chip-name">{c.name}</div>
+                    <div className="diag-center-chip-area">📍 {c.area || 'Rajshahi'}</div>
                   </button>
                 );
               })}
@@ -1585,50 +1707,48 @@ export default function DiagnosticCenterView() {
           </div>
 
           {/* Stepper Grid: Left (Test Selection & Patient Info) | Right (Summary & Confirmation) */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 space-y-6">
+          <div className="diag-booking-grid">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               {/* Step 1: Tests Selection */}
-              <div className="glass-card p-5 border border-card-border space-y-4" style={{ borderRadius: '18px' }}>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-base text-main flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black">1</span>
+              <div className="diag-step-card">
+                <div className="diag-step-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '14px' }}>
+                  <h3 className="diag-step-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>
+                    <span className="diag-step-number" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--diag-primary, #0d7c6e)', color: '#ffffff', fontSize: '0.85rem', fontWeight: 800, flexShrink: 0 }}>1</span>
                     <span>{isBangla ? 'টেস্ট নির্বাচন করুন:' : 'Select Tests to Perform:'}</span>
                   </h3>
-                  <span className="text-xs text-muted font-bold">
+                  <span className="diag-step-count-badge" style={{ display: 'inline-block', fontSize: '0.74rem', fontWeight: 700, padding: '2px 9px', borderRadius: '999px', background: 'var(--bg-badge, #f1f5f9)', color: 'var(--text-secondary, #475569)', border: '1px solid var(--border-default, #e2e8f0)' }}>
                     {formatNumber(selectedTests.length)} {isBangla ? 'টি নির্বাচিত' : 'Selected'}
                   </span>
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="diag-test-select-list">
                   {(selectedCenter?.tests || DEFAULT_TESTS).map(test => {
                     const isSelected = selectedTests.some(t => t.name === test.name || t.id === test.id);
                     return (
                       <div
                         key={test.id || test.name}
                         onClick={() => handleToggleTest(test)}
-                        className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between text-xs ${
-                          isSelected ? 'border-primary bg-primary/10 text-main font-semibold' : 'border-card-border bg-card-bg hover:border-primary/40'
-                        }`}
+                        className={`diag-test-select-item ${isSelected ? 'selected' : ''}`}
                       >
-                        <div className="space-y-1">
-                          <div className="font-bold text-sm text-main flex items-center gap-2">
+                        <div className="diag-test-select-info">
+                          <div className="diag-test-select-name" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                             <span>{test.name}</span>
-                            <span className="text-[10px] font-normal px-2 py-0.5 rounded bg-card-bg border border-card-border text-muted">
+                            <span className="diag-test-cat-tag" style={{ display: 'inline-block', fontSize: '0.70rem', fontWeight: 700, padding: '2px 7px', borderRadius: '6px', background: '#f1f5f9', color: '#64748b' }}>
                               {test.category || 'Diagnostic'}
                             </span>
                           </div>
-                          <div className="text-[11px] text-muted">
+                          <div className="diag-test-select-prep">
                             {test.preparation || (isBangla ? 'সাধারণ নির্দেশাবলী' : 'Standard preparation guidelines')}
                           </div>
                         </div>
 
-                        <div className="text-right shrink-0 pl-3">
-                          <span className="text-sm font-extrabold text-primary">
+                        <div className="diag-test-select-action">
+                          <span className="diag-test-select-price">
                             {formatCurrency(test.price || test.fee || 500)}
                           </span>
-                          <div className={`text-[10px] font-bold mt-1 ${isSelected ? 'text-primary' : 'text-muted'}`}>
+                          <span className={`diag-test-select-btn ${isSelected ? 'selected' : 'unselected'}`}>
                             {isSelected ? (isBangla ? '✓ নির্বাচিত' : '✓ Selected') : (isBangla ? '+ নির্বাচন' : '+ Add')}
-                          </div>
+                          </span>
                         </div>
                       </div>
                     );
@@ -1637,24 +1757,24 @@ export default function DiagnosticCenterView() {
               </div>
 
               {/* Step 2: Mode & Patient Information Form */}
-              <div className="glass-card p-5 border border-card-border space-y-4" style={{ borderRadius: '18px' }}>
-                <h3 className="font-bold text-base text-main flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs font-black">2</span>
-                  <span>{isBangla ? 'পদ্ধতি ও রোগীর বিবরণ:' : 'Collection Mode & Patient Info:'}</span>
-                </h3>
+              <div className="diag-step-card">
+                <div className="diag-step-header">
+                  <h3 className="diag-step-title">
+                    <span className="diag-step-number">2</span>
+                    <span>{isBangla ? 'পদ্ধতি ও রোগীর বিবরণ:' : 'Collection Mode & Patient Info:'}</span>
+                  </h3>
+                </div>
 
                 {/* Collection Mode Tabs */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="diag-mode-grid">
                   <button
                     type="button"
                     onClick={() => setIsHomeCollection(true)}
-                    className={`py-3 px-3 rounded-xl font-bold border transition-all text-xs flex flex-col items-center gap-1 ${
-                      isHomeCollection ? 'border-primary bg-primary text-white shadow-sm' : 'border-card-border bg-card-bg text-muted'
-                    }`}
+                    className={`diag-mode-btn ${isHomeCollection ? 'active' : ''}`}
                   >
-                    <span className="text-base">🏡</span>
-                    <span>{isBangla ? 'হোম স্যাম্পল কালেকশন' : 'Home Sample Collection'}</span>
-                    <span className={`text-[10px] ${isHomeCollection ? 'text-white/80' : 'text-muted'}`}>
+                    <span className="diag-mode-icon">🏡</span>
+                    <span className="diag-mode-title">{isBangla ? 'হোম স্যাম্পল কালেকশন' : 'Home Sample Collection'}</span>
+                    <span className="diag-mode-desc">
                       {isBangla ? 'বাসায় টেকনিশিয়ান আগমন (৳১৫০)' : 'Doorstep phlebotomist (৳150)'}
                     </span>
                   </button>
@@ -1662,58 +1782,64 @@ export default function DiagnosticCenterView() {
                   <button
                     type="button"
                     onClick={() => setIsHomeCollection(false)}
-                    className={`py-3 px-3 rounded-xl font-bold border transition-all text-xs flex flex-col items-center gap-1 ${
-                      !isHomeCollection ? 'border-primary bg-primary text-white shadow-sm' : 'border-card-border bg-card-bg text-muted'
-                    }`}
+                    className={`diag-mode-btn ${!isHomeCollection ? 'active' : ''}`}
                   >
-                    <span className="text-base">🏥</span>
-                    <span>{isBangla ? 'সরাসরি ল্যাব পরিদর্শন' : 'Direct Lab Visit'}</span>
-                    <span className={`text-[10px] ${!isHomeCollection ? 'text-white/80' : 'text-muted'}`}>
+                    <span className="diag-mode-icon">🏥</span>
+                    <span className="diag-mode-title">{isBangla ? 'সরাসরি ল্যাব পরিদর্শন' : 'Direct Lab Visit'}</span>
+                    <span className="diag-mode-desc">
                       {isBangla ? 'ল্যাবে গিয়ে স্যাম্পল প্রদান (৳০)' : 'Walk in to certified lab (৳0)'}
                     </span>
                   </button>
                 </div>
 
                 {/* Patient Form Fields */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-                  <label className="space-y-1 text-xs font-bold text-main">
-                    <span>{isBangla ? 'রোগীর পূর্ণ নাম *' : 'Patient Full Name *'}</span>
+                <div className="diag-patient-form-grid">
+                  <div className="diag-form-group">
+                    <label className="diag-form-label">
+                      {isBangla ? 'রোগীর পূর্ণ নাম *' : 'Patient Full Name *'}
+                    </label>
                     <input
                       type="text"
                       placeholder="e.g. Tanvir Ahmed"
                       value={patientName}
                       onChange={e => setPatientName(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-card-border bg-card-bg text-xs text-main outline-none focus:border-primary"
+                      className="diag-form-input"
                     />
-                  </label>
+                  </div>
 
-                  <label className="space-y-1 text-xs font-bold text-main">
-                    <span>{isBangla ? 'মোবাইল নম্বর *' : 'Contact Phone Number *'}</span>
+                  <div className="diag-form-group">
+                    <label className="diag-form-label">
+                      {isBangla ? 'মোবাইল নম্বর *' : 'Contact Phone Number *'}
+                    </label>
                     <input
                       type="tel"
                       placeholder="e.g. 01712345678"
                       value={patientPhone}
                       onChange={e => setPatientPhone(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-card-border bg-card-bg text-xs text-main outline-none focus:border-primary"
+                      className="diag-form-input"
                     />
-                  </label>
+                  </div>
 
-                  <label className="space-y-1 text-xs font-bold text-main">
-                    <span>{isBangla ? 'পছন্দের তারিখ *' : 'Preferred Date *'}</span>
+                  <div className="diag-form-group">
+                    <label className="diag-form-label">
+                      {isBangla ? 'পছন্দের তারিখ *' : 'Preferred Date *'}
+                    </label>
                     <input
                       type="date"
                       value={preferredDate}
                       onChange={e => setPreferredDate(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-card-border bg-card-bg text-xs text-main outline-none focus:border-primary"
+                      className="diag-form-input"
                     />
-                  </label>
+                  </div>
 
-                  <label className="space-y-1 text-xs font-bold text-main">
-                    <span>{isBangla ? 'পছন্দের সময় *' : 'Preferred Time Slot *'}</span>
+                  <div className="diag-form-group">
+                    <label className="diag-form-label">
+                      {isBangla ? 'পছন্দের সময় *' : 'Preferred Time Slot *'}
+                    </label>
                     <select
                       value={preferredTime}
                       onChange={e => setPreferredTime(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-card-border bg-card-bg text-xs text-main outline-none focus:border-primary cursor-pointer"
+                      className="diag-form-select"
                     >
                       <option value="07:30 AM">07:30 AM (Fasting Sample)</option>
                       <option value="08:30 AM">08:30 AM (Morning)</option>
@@ -1721,24 +1847,34 @@ export default function DiagnosticCenterView() {
                       <option value="02:00 PM">02:00 PM (Afternoon)</option>
                       <option value="06:00 PM">06:00 PM (Evening)</option>
                     </select>
-                  </label>
+                  </div>
 
                   {isHomeCollection && (
-                    <label className="space-y-1 text-xs font-bold text-main md:col-span-2">
-                      <span>{isBangla ? 'স্যাম্পল কালেকশনের ঠিকানা *' : 'Sample Collection Address *'}</span>
+                    <div className="diag-form-group full-width">
+                      <label className="diag-form-label">
+                        {isBangla ? 'স্যাম্পল কালেকশনের ঠিকানা *' : 'Sample Collection Address *'}
+                      </label>
                       <textarea
                         rows={2}
                         placeholder={isBangla ? 'বাড়ি নং, রোড নং, এলাকা (যেমন লক্ষ্মীপুর, রাজশাহী)...' : 'House no, road, neighborhood (e.g. Laxmipur, Rajshahi)...'}
                         value={collectionAddress}
                         onChange={e => setCollectionAddress(e.target.value)}
-                        className="w-full p-2.5 rounded-lg border border-card-border bg-card-bg text-xs text-main outline-none focus:border-primary"
+                        className="diag-form-textarea"
                       />
-                    </label>
+                    </div>
                   )}
                 </div>
 
                 {bookingError && (
-                  <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-bold">
+                  <div style={{
+                    padding: '12px 16px',
+                    borderRadius: '12px',
+                    background: 'rgba(239, 68, 68, 0.1)',
+                    border: '1px solid rgba(239, 68, 68, 0.3)',
+                    color: '#dc2626',
+                    fontSize: '0.82rem',
+                    fontWeight: 700
+                  }}>
                     ⚠️ {bookingError}
                   </div>
                 )}
@@ -1746,46 +1882,74 @@ export default function DiagnosticCenterView() {
             </div>
 
             {/* Right Summary & Checkout Box */}
-            <div className="space-y-6">
-              <div className="glass-card p-5 border border-card-border space-y-4 text-xs" style={{ borderRadius: '18px' }}>
-                <h3 className="font-bold text-base text-main flex items-center justify-between">
-                  <span>{isBangla ? 'অর্ডার সারাংশ' : 'Order Summary'}</span>
-                  <span className="text-xs font-normal text-muted">{selectedCenter?.name}</span>
-                </h3>
+            <div>
+              <div className="diag-summary-card">
+                <div className="diag-summary-header">
+                  <h3 className="diag-summary-title">
+                    {isBangla ? 'অর্ডার সারাংশ' : 'Order Summary'}
+                  </h3>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--diag-primary)' }}>
+                    {selectedCenter?.name}
+                  </span>
+                </div>
 
                 {bookingConfirmed ? (
-                  <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
+                  <div
+                    className="diag-confirmed-card"
+                    style={{
+                      padding: '20px',
+                      borderRadius: '16px',
+                      background: 'rgba(16, 185, 129, 0.08)',
+                      border: '1.5px solid rgba(16, 185, 129, 0.25)',
+                      textAlign: 'center',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '12px'
+                    }}
+                  >
+                    <CheckCircle2 size={42} style={{ color: '#059669', margin: '0 auto' }} />
                     <div>
-                      <h4 className="font-black text-main text-sm">
+                      <h4 style={{ fontSize: '1rem', fontWeight: 900, color: 'var(--diag-text-main)', margin: 0 }}>
                         {isBangla ? 'ল্যাব টেস্ট বুকিং সম্পন্ন হয়েছে!' : 'Booking Confirmed!'}
                       </h4>
-                      <p className="text-[11px] font-mono text-muted mt-0.5">
+                      <p style={{ fontSize: '0.74rem', fontFamily: 'monospace', color: '#64748b', marginTop: '4px' }}>
                         Ref: <strong>{bookingConfirmed.id}</strong>
                       </p>
                     </div>
 
-                    <div className="p-2.5 rounded-lg bg-card-bg border border-card-border text-left text-[11px] space-y-1">
+                    <div style={{
+                      padding: '12px',
+                      borderRadius: '12px',
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      textAlign: 'left',
+                      fontSize: '0.76rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px'
+                    }}>
                       <div><strong>{isBangla ? 'রোগী:' : 'Patient:'}</strong> {bookingConfirmed.patientName} ({bookingConfirmed.patientPhone})</div>
                       <div><strong>{isBangla ? 'তারিখ ও সময়:' : 'Schedule:'}</strong> {bookingConfirmed.preferredDate} at {bookingConfirmed.preferredTime}</div>
                       <div><strong>{isBangla ? 'মোড:' : 'Mode:'}</strong> {bookingConfirmed.isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}</div>
                       <div><strong>{isBangla ? 'মোট প্রদেয়:' : 'Total Amount:'}</strong> {formatCurrency(bookingConfirmed.totalAmount)}</div>
                     </div>
 
-                    <p className="text-[11px] text-muted leading-relaxed">
+                    <p style={{ fontSize: '0.74rem', color: '#64748b', lineHeight: 1.45, margin: 0 }}>
                       {isBangla
                         ? 'আপনার অ্যাপয়েন্টমেন্ট হেলথ টাইমলাইনে সংরক্ষিত হয়েছে। ল্যাব প্রতিনিধি নির্ধারিত সময়ে যোগাযোগ করবেন।'
                         : 'Your lab appointment is logged in your timeline. A laboratory representative will call to confirm dispatch.'}
                     </p>
 
                     <button
+                      type="button"
                       onClick={() => {
                         setBookingConfirmed(null);
                         setPatientName('');
                         setPatientPhone('');
                         setCollectionAddress('');
                       }}
-                      className="btn btn-primary text-xs py-2 px-4 rounded-xl font-bold w-full"
+                      className="diag-btn-confirm-order"
+                      style={{ marginTop: '6px' }}
                     >
                       {isBangla ? 'আরেকটি টেস্ট বুক করুন' : 'Book Another Test'}
                     </button>
@@ -1793,41 +1957,69 @@ export default function DiagnosticCenterView() {
                 ) : (
                   <>
                     {/* Selected Tests List */}
-                    <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-                      {selectedTests.map((t, idx) => (
-                        <div key={idx} className="flex justify-between items-center text-xs text-muted pb-1.5 border-b border-card-border/60">
-                          <span className="line-clamp-1">{t.name}</span>
-                          <span className="font-bold text-main shrink-0 pl-2">{formatCurrency(t.price || t.fee || 500)}</span>
+                    <div className="diag-summary-selected-list">
+                      {selectedTests.length === 0 ? (
+                        <div style={{ textAlign: 'center', padding: '16px', color: '#94a3b8', fontSize: '0.78rem' }}>
+                          {isBangla ? 'কোনো টেস্ট নির্বাচিত হয়নি' : 'No tests selected yet'}
                         </div>
-                      ))}
+                      ) : (
+                        selectedTests.map((t, idx) => (
+                          <div key={idx} className="diag-summary-item">
+                            <span className="diag-summary-item-name">{t.name}</span>
+                            <span className="diag-summary-item-fee">{formatCurrency(t.price || t.fee || 500)}</span>
+                          </div>
+                        ))
+                      )}
                     </div>
 
                     {/* Breakdown */}
-                    <div className="space-y-1.5 pt-2 border-t border-card-border text-xs">
-                      <div className="flex justify-between text-muted">
+                    <div className="diag-summary-breakdown">
+                      <div className="diag-summary-row">
                         <span>{isBangla ? `টেস্টের সাবটোটাল (${formatNumber(selectedTests.length)}টি):` : `Tests Subtotal (${selectedTests.length}):`}</span>
-                        <span className="font-semibold text-main">{formatCurrency(testsSubtotal)}</span>
+                        <strong>{formatCurrency(testsSubtotal)}</strong>
                       </div>
 
-                      <div className="flex justify-between text-muted">
+                      <div className="diag-summary-row">
                         <span>{isBangla ? 'স্যাম্পল কালেকশন চার্জ:' : 'Sample Collection Charge:'}</span>
-                        <span className="font-semibold text-main">
-                          {isHomeCollection ? formatCurrency(collectionFee) : (isBangla ? 'ফ্রি' : 'Free')}
-                        </span>
+                        <strong style={{ color: isHomeCollection ? 'var(--diag-text-main)' : '#059669' }}>
+                          {isHomeCollection ? formatCurrency(collectionFee) : (isBangla ? 'ফ্রি (৳০)' : 'Free (৳0)')}
+                        </strong>
                       </div>
 
-                      <div className="flex justify-between font-black text-sm text-main pt-2.5 border-t border-card-border">
+                      <div className="diag-summary-total-row">
                         <span>{isBangla ? 'সর্বমোট প্রদেয়:' : 'Total Payable:'}</span>
-                        <span className="text-primary text-base font-black">{formatCurrency(total)}</span>
+                        <span className="diag-summary-total-amount">{formatCurrency(total)}</span>
                       </div>
                     </div>
 
+                    {bookingError && (
+                      <div
+                        style={{
+                          margin: '14px 0 4px',
+                          padding: '10px 14px',
+                          borderRadius: '10px',
+                          background: '#fef2f2',
+                          border: '1px solid #fecaca',
+                          color: '#dc2626',
+                          fontSize: '0.82rem',
+                          fontWeight: 600,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px'
+                        }}
+                      >
+                        <AlertTriangle size={15} style={{ flexShrink: 0 }} />
+                        <span>{bookingError}</span>
+                      </div>
+                    )}
+
                     <button
+                      type="button"
                       onClick={handleBookDiagnostic}
                       disabled={selectedTests.length === 0}
-                      className="w-full btn btn-primary text-xs py-3 rounded-xl flex items-center justify-center gap-2 font-black shadow-md disabled:opacity-50"
+                      className="diag-btn-confirm-order"
                     >
-                      <CheckCircle2 className="w-4 h-4" />
+                      <CheckCircle2 size={18} />
                       <span>{isBangla ? `বুকিং নিশ্চিত করুন (${formatCurrency(total)})` : `Confirm Booking (${formatCurrency(total)})`}</span>
                     </button>
                   </>
@@ -1839,18 +2031,26 @@ export default function DiagnosticCenterView() {
       )}
 
       {/* ═══ RICH CENTER DETAIL MODAL ═══ */}
-      {detailModalCenter && (
+      {detailModalCenter && typeof document !== 'undefined' && createPortal(
         <div
           style={{
             position: 'fixed',
-            inset: 0,
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100vw',
+            height: '100vh',
             zIndex: 999999,
-            background: 'rgba(0, 0, 0, 0.65)',
-            backdropFilter: 'blur(4px)',
+            background: 'rgba(15, 23, 42, 0.75)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '16px'
+            padding: '20px 16px',
+            boxSizing: 'border-box',
+            overflowY: 'auto'
           }}
           onClick={() => setDetailModalCenter(null)}
         >
@@ -1862,11 +2062,12 @@ export default function DiagnosticCenterView() {
               borderRadius: '24px',
               maxWidth: '680px',
               width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+              maxHeight: 'min(90vh, 850px)',
+              margin: 'auto',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.5)',
               display: 'flex',
-              flexDirection: 'column'
+              flexDirection: 'column',
+              overflow: 'hidden'
             }}
           >
             {/* Modal Header */}
@@ -1877,7 +2078,8 @@ export default function DiagnosticCenterView() {
                 display: 'flex',
                 alignItems: 'flex-start',
                 justifyContent: 'space-between',
-                gap: '12px'
+                gap: '12px',
+                flexShrink: 0
               }}
             >
               <div>
@@ -1952,7 +2154,7 @@ export default function DiagnosticCenterView() {
             </div>
 
             {/* Modal Body */}
-            <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div style={{ padding: '24px', overflowY: 'auto', flex: '1 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* Rating & Reviews Bar */}
               <div
                 style={{
@@ -2130,22 +2332,31 @@ export default function DiagnosticCenterView() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ═══ COMPARE CENTERS MODAL FOR SPECIFIC TEST ═══ */}
-      {compareModalTest && (
+      {compareModalTest && typeof document !== 'undefined' && createPortal(
         <div
           style={{
             position: 'fixed',
-            inset: 0,
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100vw',
+            height: '100vh',
             zIndex: 999999,
-            background: 'rgba(0, 0, 0, 0.65)',
-            backdropFilter: 'blur(4px)',
+            background: 'rgba(15, 23, 42, 0.75)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '16px'
+            padding: '20px 16px',
+            boxSizing: 'border-box',
+            overflowY: 'auto'
           }}
           onClick={() => setCompareModalTest(null)}
         >
@@ -2157,11 +2368,12 @@ export default function DiagnosticCenterView() {
               borderRadius: '24px',
               maxWidth: '720px',
               width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+              maxHeight: 'min(90vh, 850px)',
+              margin: 'auto',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.5)',
               display: 'flex',
-              flexDirection: 'column'
+              flexDirection: 'column',
+              overflow: 'hidden'
             }}
           >
             {/* Modal Header */}
@@ -2172,7 +2384,8 @@ export default function DiagnosticCenterView() {
                 display: 'flex',
                 alignItems: 'flex-start',
                 justifyContent: 'space-between',
-                gap: '12px'
+                gap: '12px',
+                flexShrink: 0
               }}
             >
               <div>
@@ -2203,7 +2416,7 @@ export default function DiagnosticCenterView() {
             </div>
 
             {/* Modal Controls */}
-            <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--border-default)', display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--border-default)', display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-muted">{isBangla ? 'এলাকা:' : 'Area:'}</span>
                 <select
@@ -2232,7 +2445,7 @@ export default function DiagnosticCenterView() {
             </div>
 
             {/* Centers Table / List */}
-            <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ padding: '20px 24px', overflowY: 'auto', flex: '1 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {((compareModalTest.centers || []).length > 0 ? compareModalTest.centers : centers.slice(0, 10).map(c => ({
                 centerId: c._id,
                 centerName: c.name,
@@ -2313,7 +2526,411 @@ export default function DiagnosticCenterView() {
                 ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
+      )}
+
+      {/* ═══ AUTH / PATIENT DETAILS MODAL ═══ */}
+      {showAuthModal && typeof document !== 'undefined' && createPortal(
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100vw',
+            height: '100vh',
+            zIndex: 999999,
+            background: 'rgba(15, 23, 42, 0.75)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px 16px',
+            boxSizing: 'border-box',
+            overflowY: 'auto'
+          }}
+          onClick={() => setShowAuthModal(false)}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: 'var(--bg-card, #ffffff)',
+              borderRadius: '20px',
+              maxWidth: '520px',
+              width: '100%',
+              maxHeight: 'min(92vh, 700px)',
+              margin: 'auto',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.5)',
+              border: '1.5px solid var(--border-default)',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden'
+            }}
+          >
+            {/* Header */}
+            <div style={{
+              padding: '20px 24px',
+              borderBottom: '1px solid var(--border-default)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexShrink: 0
+            }}>
+              <div>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--diag-primary, #0d7c6e)', letterSpacing: '0.05em' }}>
+                  {isBangla ? 'বুকিং ভেরিফিকেশন' : 'Booking Verification'}
+                </span>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-primary)', margin: '2px 0 0 0' }}>
+                  {isBangla ? 'রোগীর বিবরণ অথবা সাইন ইন' : 'Patient Details or Sign In'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAuthModal(false)}
+                style={{ background: 'var(--bg-badge)', border: '1px solid var(--border-default)', borderRadius: '10px', padding: '6px', color: 'var(--text-muted)', cursor: 'pointer' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Scrollable Body */}
+            <div style={{ padding: '24px', overflowY: 'auto', flex: '1 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              {/* Option A: Quick Sign In */}
+              <div style={{ background: 'rgba(13, 124, 110, 0.05)', border: '1.5px solid rgba(13, 124, 110, 0.2)', borderRadius: '14px', padding: '16px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                  <ShieldCheck size={18} color="var(--diag-primary, #0d7c6e)" />
+                  <strong style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+                    {isBangla ? 'নিরাময় অ্যাকাউন্টে সাইন ইন করুন' : 'Sign in with Niramoy Account'}
+                  </strong>
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0 0 12px 0', lineHeight: 1.4 }}>
+                  {isBangla ? 'পূর্ববর্তী রিপোর্ট ও অটোমেটিক হেলথ পাসপোর্ট সিঙ্ক করতে আপনার অ্যাকাউন্টে লগইন করুন।' : 'Automatically sync lab results to your universal health passport card.'}
+                </p>
+                <a
+                  href={`/signin?returnTo=${encodeURIComponent('/diagnostics?tab=booking')}`}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    width: '100%',
+                    padding: '10px 16px',
+                    borderRadius: '10px',
+                    background: 'var(--diag-primary, #0d7c6e)',
+                    color: '#ffffff',
+                    fontWeight: 800,
+                    fontSize: '0.85rem',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 12px rgba(13, 124, 110, 0.25)'
+                  }}
+                >
+                  <Lock size={15} />
+                  <span>{isBangla ? 'সাইন ইন করে বুকিং করুন' : 'Sign In to Proceed'}</span>
+                </a>
+              </div>
+
+              {/* Divider */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '2px 0' }}>
+                <div style={{ flex: 1, height: '1px', background: 'var(--border-default)' }} />
+                <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  {isBangla ? 'অথবা গেস্ট বুকিং' : 'Or Continue as Guest'}
+                </span>
+                <div style={{ flex: 1, height: '1px', background: 'var(--border-default)' }} />
+              </div>
+
+              {/* Guest Form */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '5px' }}>
+                    {isBangla ? 'রোগীর পূর্ণ নাম *' : 'Patient Full Name *'}
+                  </label>
+                  <input
+                    type="text"
+                    value={patientName}
+                    onChange={e => setPatientName(e.target.value)}
+                    placeholder={isBangla ? 'উদাঃ তানভীর আহমেদ' : 'e.g. Tanvir Ahmed'}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid var(--border-default)', fontSize: '0.85rem', background: 'var(--bg-input, #ffffff)', color: 'var(--text-primary)', boxSizing: 'border-box' }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '5px' }}>
+                    {isBangla ? 'মোবাইল নম্বর *' : 'Contact Mobile Number *'}
+                  </label>
+                  <input
+                    type="tel"
+                    value={patientPhone}
+                    onChange={e => setPatientPhone(e.target.value)}
+                    placeholder="017XXXXXXXX"
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid var(--border-default)', fontSize: '0.85rem', background: 'var(--bg-input, #ffffff)', color: 'var(--text-primary)', boxSizing: 'border-box' }}
+                  />
+                </div>
+
+                {isHomeCollection && (
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '5px' }}>
+                      {isBangla ? 'স্যাম্পল সংগ্রহের ঠিকানা *' : 'Sample Collection Address *'}
+                    </label>
+                    <input
+                      type="text"
+                      value={collectionAddress}
+                      onChange={e => setCollectionAddress(e.target.value)}
+                      placeholder={isBangla ? 'বাড়ি/ফ্ল্যাট, রোড, এলাকা (রাজশাহী)' : 'House, Road, Area, Rajshahi'}
+                      style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid var(--border-default)', fontSize: '0.85rem', background: 'var(--bg-input, #ffffff)', color: 'var(--text-primary)', boxSizing: 'border-box' }}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div style={{ padding: '16px 24px', borderTop: '1px solid var(--border-default)', display: 'flex', justifyContent: 'flex-end', gap: '10px', background: 'var(--bg-card)', flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={() => setShowAuthModal(false)}
+                style={{ padding: '9px 18px', borderRadius: '10px', border: '1px solid var(--border-default)', background: 'transparent', color: 'var(--text-secondary)', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer' }}
+              >
+                {isBangla ? 'বাতিল' : 'Cancel'}
+              </button>
+              <button
+                type="button"
+                disabled={!patientName.trim() || !patientPhone.trim() || (isHomeCollection && !collectionAddress.trim())}
+                onClick={() => {
+                  setShowAuthModal(false);
+                  setShowPaymentModal(true);
+                }}
+                style={{
+                  padding: '9px 20px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  background: (!patientName.trim() || !patientPhone.trim() || (isHomeCollection && !collectionAddress.trim())) ? '#94a3b8' : 'var(--diag-primary, #0d7c6e)',
+                  color: '#ffffff',
+                  fontSize: '0.84rem',
+                  fontWeight: 800,
+                  cursor: (!patientName.trim() || !patientPhone.trim() || (isHomeCollection && !collectionAddress.trim())) ? 'not-allowed' : 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <span>{isBangla ? 'পেমেন্টে এগিয়ে যান' : 'Continue to Payment'}</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* ═══ PAYMENT CHECKOUT MODAL ═══ */}
+      {showPaymentModal && typeof document !== 'undefined' && createPortal(
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100vw',
+            height: '100vh',
+            zIndex: 999999,
+            background: 'rgba(15, 23, 42, 0.75)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px 16px',
+            boxSizing: 'border-box',
+            overflowY: 'auto'
+          }}
+          onClick={() => !paymentProcessing && setShowPaymentModal(false)}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: 'var(--bg-card, #ffffff)',
+              borderRadius: '20px',
+              maxWidth: '580px',
+              width: '100%',
+              maxHeight: 'min(92vh, 760px)',
+              margin: 'auto',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.5)',
+              border: '1.5px solid var(--border-default)',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden'
+            }}
+          >
+            {/* Header */}
+            <div style={{
+              padding: '20px 24px',
+              borderBottom: '1px solid var(--border-default)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexShrink: 0
+            }}>
+              <div>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--diag-primary, #0d7c6e)', letterSpacing: '0.05em' }}>
+                  {isBangla ? 'পেমেন্ট গেটওয়ে' : 'Secure Payment Checkout'}
+                </span>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-primary)', margin: '2px 0 0 0' }}>
+                  {isBangla ? 'পেমেন্ট পদ্ধতি ও বুকিং নিশ্চিতকরণ' : 'Select Payment & Complete Booking'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                disabled={paymentProcessing}
+                onClick={() => setShowPaymentModal(false)}
+                style={{ background: 'var(--bg-badge)', border: '1px solid var(--border-default)', borderRadius: '10px', padding: '6px', color: 'var(--text-muted)', cursor: 'pointer' }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Scrollable Body */}
+            <div style={{ padding: '24px', overflowY: 'auto', flex: '1 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {/* Order Summary Strip */}
+              <div style={{ background: 'var(--bg-badge, #f8fafc)', border: '1px solid var(--border-default)', borderRadius: '14px', padding: '16px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+                  <div>
+                    <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                      {selectedCenter?.name}
+                    </h4>
+                    <p style={{ margin: '2px 0 0 0', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      {isHomeCollection ? (isBangla ? 'হোম স্যাম্পল কালেকশন' : 'Home Sample Collection') : (isBangla ? 'ল্যাব ভিজিট' : 'Direct Lab Visit')} · {preferredDate}
+                    </p>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>{isBangla ? 'সর্বমোট' : 'Total'}</span>
+                    <strong style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--diag-primary, #0d7c6e)' }}>
+                      {formatCurrency(total)}
+                    </strong>
+                  </div>
+                </div>
+
+                <div style={{ borderTop: '1px dashed var(--border-default)', paddingTop: '8px', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                  <strong>{isBangla ? 'নির্বাচিত টেস্ট:' : 'Selected Tests:'} </strong>
+                  {selectedTests.map(t => t.name).join(', ')}
+                </div>
+              </div>
+
+              {/* Payment Methods */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '10px' }}>
+                  {isBangla ? 'পেমেন্ট পদ্ধতি নির্বাচন করুন:' : 'Select Payment Method:'}
+                </label>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
+                  {[
+                    { id: 'bkash', name: 'bKash', color: '#e2136e', badge: isBangla ? 'জনপ্রিয়' : 'Instant', desc: isBangla ? 'বিকাশ ওয়ালেট' : 'Instant Wallet' },
+                    { id: 'nagad', name: 'Nagad', color: '#f7941d', badge: 'Fast', desc: isBangla ? 'নগদ ওয়ালেট' : 'Postal Cash' },
+                    { id: 'sslcommerz', name: 'Card / Net Banking', color: '#0284c7', badge: 'SSLCommerz', desc: isBangla ? 'ভিসা, মাস্টারকার্ড' : 'Visa / Master' },
+                    { id: 'cod', name: isBangla ? 'ক্যাশ অন কালেকশন' : 'Cash on Collection', color: '#059669', badge: 'Cash', desc: isBangla ? 'নমুনা দেওয়ার সময়' : 'Pay at Sample' }
+                  ].map(pm => {
+                    const isChosen = paymentMethod === pm.id;
+                    return (
+                      <div
+                        key={pm.id}
+                        onClick={() => setPaymentMethod(pm.id)}
+                        style={{
+                          padding: '12px 14px',
+                          borderRadius: '12px',
+                          border: isChosen ? `2px solid ${pm.color}` : '1.5px solid var(--border-default)',
+                          background: isChosen ? 'rgba(13, 124, 110, 0.05)' : 'var(--bg-card)',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px',
+                          transition: 'all 0.15s ease'
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <strong style={{ fontSize: '0.88rem', color: isChosen ? pm.color : 'var(--text-primary)' }}>
+                            {pm.name}
+                          </strong>
+                          <span style={{ fontSize: '0.65rem', fontWeight: 800, padding: '2px 6px', borderRadius: '999px', background: pm.color, color: '#ffffff' }}>
+                            {pm.badge}
+                          </span>
+                        </div>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{pm.desc}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Mobile Number / Verification Field for Online Wallet */}
+              {(paymentMethod === 'bkash' || paymentMethod === 'nagad') && (
+                <div style={{ background: 'rgba(226, 19, 110, 0.04)', border: '1px solid rgba(226, 19, 110, 0.2)', borderRadius: '12px', padding: '14px' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '5px' }}>
+                    {isBangla ? `${paymentMethod === 'bkash' ? 'বিকাশ' : 'নগদ'} মোবাইল অ্যাকাউন্ট নম্বর:` : `${paymentMethod.toUpperCase()} Account Number:`}
+                  </label>
+                  <input
+                    type="tel"
+                    value={mobilePaymentNumber}
+                    onChange={e => setMobilePaymentNumber(e.target.value)}
+                    placeholder="01XXXXXXXXX"
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid var(--border-default)', fontSize: '0.85rem', background: '#ffffff', color: 'var(--text-primary)', boxSizing: 'border-box' }}
+                  />
+                  <small style={{ display: 'block', marginTop: '4px', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    {isBangla ? 'পেমেন্ট নিশ্চিত করতে কনফার্মেশন কোড পাঠানো হবে।' : 'A simulated instant sandbox payment authorization will be issued.'}
+                  </small>
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div style={{ padding: '16px 24px', borderTop: '1px solid var(--border-default)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-card)', flexShrink: 0 }}>
+              <button
+                type="button"
+                disabled={paymentProcessing}
+                onClick={() => setShowPaymentModal(false)}
+                style={{ padding: '10px 18px', borderRadius: '10px', border: '1px solid var(--border-default)', background: 'transparent', color: 'var(--text-secondary)', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer' }}
+              >
+                {isBangla ? 'ফিরে যান' : 'Back'}
+              </button>
+
+              <button
+                type="button"
+                disabled={paymentProcessing}
+                onClick={handleExecutePaymentAndConfirm}
+                style={{
+                  padding: '11px 24px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  background: 'var(--diag-primary, #0d7c6e)',
+                  color: '#ffffff',
+                  fontSize: '0.88rem',
+                  fontWeight: 900,
+                  cursor: paymentProcessing ? 'wait' : 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  boxShadow: '0 4px 14px rgba(13, 124, 110, 0.3)'
+                }}
+              >
+                {paymentProcessing ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    <span>{isBangla ? 'প্রসেসিং হচ্ছে...' : 'Processing Payment...'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Lock size={15} />
+                    <span>{isBangla ? `পেমেন্ট সম্পন্ন করুন (${formatCurrency(total)})` : `Confirm & Pay ${formatCurrency(total)}`}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
     </div>
   );
@@ -2333,17 +2950,20 @@ export default function DiagnosticCenterView() {
       >
         <div>
           {/* Top Badges */}
-          <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
-            <div className="flex items-center gap-1.5 flex-wrap">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <span
                 style={{
-                  padding: '2px 8px',
+                  padding: '3px 8px',
                   borderRadius: '999px',
                   fontSize: '0.68rem',
                   fontWeight: 700,
                   background: 'rgba(16, 185, 129, 0.1)',
                   color: '#10b981',
-                  border: '1px solid rgba(16, 185, 129, 0.25)'
+                  border: '1px solid rgba(16, 185, 129, 0.25)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '3px'
                 }}
               >
                 📍 {center.area || 'Rajshahi'}
@@ -2352,10 +2972,10 @@ export default function DiagnosticCenterView() {
               {center.is_verified && (
                 <span
                   style={{
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
                     gap: '3px',
-                    padding: '2px 8px',
+                    padding: '3px 8px',
                     borderRadius: '999px',
                     fontSize: '0.68rem',
                     fontWeight: 700,
@@ -2371,10 +2991,10 @@ export default function DiagnosticCenterView() {
               {center.open_status && (
                 <span
                   style={{
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
-                    padding: '2px 8px',
+                    padding: '3px 8px',
                     borderRadius: '999px',
                     fontSize: '0.68rem',
                     fontWeight: 600,

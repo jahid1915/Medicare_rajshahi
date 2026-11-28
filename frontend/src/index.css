@@ -697,7 +697,6 @@ select.input {
 /* â”€â”€â”€ Page Transition System â”€â”€â”€ */
 .niramoy-page-transition {
   animation: niramoyPageIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: opacity, transform;
   min-height: 60vh;
 }
 
@@ -983,7 +982,7 @@ select.input {
 }
 
 .navbar__cart {
-  color: rgba(255, 255, 255, 0.9);
+  color: #142D45;
   position: relative;
   display: flex;
   align-items: center;
@@ -992,15 +991,15 @@ select.input {
   height: 36px;
   border-radius: 10px;
   transition: all 0.2s ease;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #f8fafc;
+  border: 1.5px solid rgba(8, 127, 140, 0.2);
   text-decoration: none;
 }
 
 .navbar__cart:hover {
-  color: #5eead4;
-  background: rgba(94, 234, 212, 0.15);
-  border-color: rgba(94, 234, 212, 0.3);
+  color: #087F8C;
+  background: #EAF8FA;
+  border-color: rgba(8, 127, 140, 0.4);
 }
 
 .navbar__cart-count {
@@ -1022,47 +1021,122 @@ select.input {
 }
 
 .navbar__user-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(94, 234, 212, 0.25);
-  color: #ffffff;
+  padding: 3px 12px 3px 4px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid #0d9488;
+  color: #0f172a;
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  font-weight: 700;
   transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.12);
+  white-space: nowrap;
 }
 
 .navbar__user-btn:hover {
-  background: rgba(94, 234, 212, 0.18);
-  border-color: rgba(94, 234, 212, 0.45);
+  background: #f0fdfa;
+  border-color: #0f766e;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+  transform: translateY(-1px);
+}
+
+.navbar__user-shortname {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a !important;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1;
 }
 
 .navbar__avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
-  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+}
+
+.navbar__avatar--lg {
+  width: 44px;
+  height: 44px;
+  font-size: 1rem;
+  border: 2px solid #5eead4;
+}
+
+.navbar__user-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.15;
+  min-width: 0;
+  flex: 1;
+}
+
+.navbar__user-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0f2a42;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+  display: block;
+}
+
+.navbar__user-address {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #0d9488;
+  max-width: 140px;
+}
+
+.navbar__user-address-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.navbar__user-chevron {
+  color: #0d9488;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.navbar__user-chevron.open {
+  transform: rotate(180deg);
 }
 
 .navbar__user-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 10px);
   right: 0;
-  min-width: 200px;
-  background: #03231e;
-  border: 1px solid rgba(94, 234, 212, 0.25);
+  width: 220px;
+  max-width: calc(100vw - 32px);
+  background: #04241f;
+  border: 1.5px solid rgba(94, 234, 212, 0.35);
   border-radius: 14px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(94, 234, 212, 0.15);
   padding: 8px;
   z-index: 1100;
   animation: fadeIn 0.18s ease-out;
@@ -1072,36 +1146,126 @@ select.input {
 }
 
 .navbar__user-menu-header {
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.15);
   margin-bottom: 4px;
 }
 
-.navbar__user-menu-header strong {
+.navbar__user-menu-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.navbar__user-menu-title-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.navbar__user-menu-name {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
+  font-weight: 800;
   color: #ffffff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.navbar__user-menu-header span {
-  display: block;
-  font-size: 0.72rem;
-  color: #5eead4;
+.navbar__user-menu-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.navbar__role-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #04241f;
+  background: #5eead4;
+  padding: 2px 8px;
+  border-radius: 9999px;
   text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+.navbar__id-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #99f6e4;
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+
+.navbar__user-details-card {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.navbar__user-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.navbar__user-detail-icon {
+  color: #5eead4;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.navbar__user-detail-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.navbar__user-detail-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 1px;
+}
+
+.navbar__user-detail-value {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.navbar__user-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .navbar__user-menu-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
   background: transparent;
   border: none;
@@ -1112,24 +1276,28 @@ select.input {
 }
 
 .navbar__user-menu-item:hover {
-  background: rgba(94, 234, 212, 0.12);
+  background: rgba(94, 234, 212, 0.15);
   color: #5eead4;
+  transform: translateX(2px);
 }
 
 .navbar__user-menu-item.danger {
-  color: #f87171;
+  color: #fca5a5;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 10px;
 }
 
 .navbar__user-menu-item.danger:hover {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(239, 68, 68, 0.18);
   color: #ef4444;
 }
 
 .navbar__mobile-toggle {
   display: none;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff !important;
+  background: #f8fafc;
+  border: 1.5px solid rgba(8, 127, 140, 0.2);
+  color: #0f2a42 !important;
   cursor: pointer;
   padding: 7px;
   border-radius: 10px;
@@ -1139,9 +1307,9 @@ select.input {
 }
 
 .navbar__mobile-toggle:hover {
-  background: rgba(94, 234, 212, 0.18);
-  border-color: rgba(94, 234, 212, 0.35);
-  color: #5eead4 !important;
+  background: #EAF8FA;
+  border-color: rgba(8, 127, 140, 0.4);
+  color: #087F8C !important;
 }
 
 /* Mobile Drawer Overlay and Panel */
@@ -4237,46 +4405,94 @@ body,
 
 /* â”€â”€â”€ 17. GLOBAL DROPDOWN & SELECT SYSTEM (Parts 17 & 18) â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 select,
-.niramoy-select {
+.niramoy-select,
+.diag-styled-select,
+.diag-form-select,
+.blood-select {
   height: 42px;
   padding: 8px 36px 8px 14px;
-  border-radius: 12px;
+  border-radius: 11px;
   border: 1.5px solid var(--color-border, #cbd5e1);
   background-color: #ffffff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230d7c6e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 16px;
   color: var(--color-text, #0f172a);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
   font-family: inherit;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 select:hover:not(:disabled),
-.niramoy-select:hover:not(:disabled) {
-  border-color: #94a3b8;
+.niramoy-select:hover:not(:disabled),
+.diag-styled-select:hover:not(:disabled),
+.diag-form-select:hover:not(:disabled),
+.blood-select:hover:not(:disabled) {
+  border-color: var(--color-primary, #0d7c6e);
+  box-shadow: 0 2px 8px rgba(13, 124, 110, 0.12);
 }
 
 select:focus,
-.niramoy-select:focus {
+.niramoy-select:focus,
+.diag-styled-select:focus,
+.diag-form-select:focus,
+.blood-select:focus {
   border-color: var(--color-primary, #0d7c6e);
-  box-shadow: 0 0 0 3px rgba(13, 124, 110, 0.12);
+  box-shadow: 0 0 0 3px rgba(13, 124, 110, 0.18);
 }
 
 select:disabled,
-.niramoy-select:disabled {
+.niramoy-select:disabled,
+.diag-styled-select:disabled,
+.diag-form-select:disabled,
+.blood-select:disabled {
   background-color: #f1f5f9;
   color: #94a3b8;
   cursor: not-allowed;
   border-color: #e2e8f0;
+}
+
+select option,
+.niramoy-select option,
+.diag-styled-select option,
+.diag-form-select option,
+.blood-select option {
+  background-color: #ffffff;
+  color: #0f172a;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Universal Dark Mode Dropdown Support */
+[data-theme="dark"] select,
+[data-portal-theme="dark"] select,
+[data-admin-theme="dark"] select,
+.dark select,
+[data-theme="dark"] .niramoy-select,
+[data-theme="dark"] .diag-styled-select,
+[data-theme="dark"] .diag-form-select,
+[data-theme="dark"] .blood-select {
+  background-color: #0b221d !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(94, 234, 212, 0.28) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235eead4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+}
+
+[data-theme="dark"] select option,
+[data-portal-theme="dark"] select option,
+[data-admin-theme="dark"] select option,
+.dark select option {
+  background-color: #04241f !important;
+  color: #ffffff !important;
 }
 
 @keyframes dropdownFadeIn {
@@ -4345,4 +4561,36 @@ body.lang-bn .specialty-title {
 .niramoy-lang-toggle:focus-visible {
   outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
+}
+
+/* ─── A4 Clinical Laboratory Report Print Styles ─── */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #a4-printable-report, #a4-printable-report * {
+    visibility: visible;
+  }
+  #a4-printable-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-width: 210mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 14mm 15mm !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
 }

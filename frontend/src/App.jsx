@@ -233,7 +233,8 @@ export default function App() {
               <Route path="dashboard/documents" element={<DocumentComparisonView />} />
               <Route path="dashboard/privacy" element={<PrivacyConsentCenter />} />
               <Route path="dashboard/report-explainer" element={<AIReportExplainer />} />
-              <Route path="dashboard/telemedicine" element={<TeleconsultationRoom />} />
+              <Route path="dashboard/telemedicine" element={<PatientPortal section="telemedicine" />} />
+              <Route path="dashboard/video-consultations" element={<PatientPortal section="telemedicine" />} />
             </Route>
 
             {/* ═══ DOCTOR PORTAL (auth + doctor roles) ═══ */}
@@ -284,14 +285,23 @@ export default function App() {
             </ProtectedRoute>
           }>
             <Route path="hospital-portal" element={<HospitalResourceDashboard />} />
+            <Route path="hospital_portal" element={<HospitalResourceDashboard />} />
             <Route path="hospital-portal/beds" element={<ComingSoon title="Bed Management" />} />
+            <Route path="hospital_portal/beds" element={<ComingSoon title="Bed Management" />} />
             <Route path="hospital-portal/admissions" element={<ComingSoon title="Admissions" />} />
+            <Route path="hospital_portal/admissions" element={<ComingSoon title="Admissions" />} />
             <Route path="hospital-portal/emergency" element={<EarlyWarningCenter />} />
+            <Route path="hospital_portal/emergency" element={<EarlyWarningCenter />} />
             <Route path="hospital-portal/ambulances" element={<ComingSoon title="Ambulance Fleet" />} />
+            <Route path="hospital_portal/ambulances" element={<ComingSoon title="Ambulance Fleet" />} />
             <Route path="hospital-portal/resources" element={<HospitalResourceDashboard />} />
+            <Route path="hospital_portal/resources" element={<HospitalResourceDashboard />} />
             <Route path="hospital-portal/forecasting" element={<HospitalResourceDashboard />} />
+            <Route path="hospital_portal/forecasting" element={<HospitalResourceDashboard />} />
             <Route path="hospital-portal/what-if" element={<WhatIfSimulator />} />
+            <Route path="hospital_portal/what-if" element={<WhatIfSimulator />} />
             <Route path="hospital-portal/iot" element={<IotTelemetryDashboard />} />
+            <Route path="hospital_portal/iot" element={<IotTelemetryDashboard />} />
           </Route>
 
           {/* ═══ SUPER ADMIN (auth + admin roles) ═══ */}
@@ -313,6 +323,7 @@ export default function App() {
           {/* Health Passport Navigation Aliases & Public Sharing */}
           <Route path="passport" element={<PassportRedirect />} />
           <Route path="health-pass" element={<PublicHealthPass/>}/>
+          <Route path="video-consultation/:consultationId" element={<ProtectedRoute><TeleconsultationRoom /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </React.Suspense>

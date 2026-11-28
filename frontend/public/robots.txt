@@ -1,5 +1,5 @@
 # Robots.txt for Niramoy Healthcare Platform
-# Domain: https://niramoy-health.vercel.app
+# Domain: https://niramoy-health.netlify.app
 
 User-agent: *
 Allow: /
@@ -25,4 +25,4 @@ Disallow: /doctor-portal/
 Disallow: /dashboard/
 Disallow: /api/
 
-Sitemap: https://niramoy-health.vercel.app/sitemap.xml
+Sitemap: https://niramoy-health.netlify.app/sitemap.xml

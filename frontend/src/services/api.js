@@ -2,6 +2,9 @@
  * Niramoy API Client
  * Central fetch wrapper for all backend API calls
  */
+import sessionManager from '../utils/sessionManager';
+
+const DEFAULT_RENDER_URL = "https://medicare-rajshahi.onrender.com";
 
 export const getApiBaseUrl = () => {
   if (import.meta.env.VITE_API_BASE_URL) {
@@ -12,13 +15,37 @@ export const getApiBaseUrl = () => {
     }
     return url.replace(/\/+$/, "");
   }
-  if (typeof window !== "undefined" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+  if (typeof window !== "undefined") {
+    // Direct Render connection on Netlify avoids the 26s proxy limit and preserves SSE streaming
+    if (window.location.hostname.endsWith(".netlify.app")) {
+      return `${DEFAULT_RENDER_URL}/api`;
+    }
     return "/api";
   }
   return "http://localhost:5000/api";
 };
 
 export const BASE_URL = getApiBaseUrl();
+
+export const getSocketBaseUrl = () => {
+  if (import.meta.env.VITE_SOCKET_URL) {
+    return import.meta.env.VITE_SOCKET_URL.trim().replace(/\/+$/, "");
+  }
+  if (import.meta.env.VITE_API_BASE_URL) {
+    try {
+      return new URL(BASE_URL, typeof window !== "undefined" ? window.location.origin : "http://localhost:5000").origin;
+    } catch {
+      // Fall through to host-based origin resolution
+    }
+  }
+  if (typeof window !== "undefined") {
+    if (window.location.hostname.endsWith(".netlify.app")) {
+      return DEFAULT_RENDER_URL;
+    }
+    return window.location.origin;
+  }
+  return "http://localhost:5000";
+};
 
 // ── In-Memory Fast Cache for Static / Meta Data ─────────────────────────────
 const cacheStore = new Map();
@@ -64,9 +91,13 @@ async function request(method, path, body = null, requireAuth = false, customTtl
       headers["Content-Type"] = "application/json";
     }
 
-    const token = localStorage.getItem("niramoy_token") || localStorage.getItem("medicare_token");
+    const token = sessionManager.getTabToken();
+    const sessionId = sessionManager.getTabSessionId();
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
+    }
+    if (sessionId) {
+      headers["X-Session-Id"] = sessionId;
     }
 
     const isAiRoute = path.startsWith("/ai");
@@ -330,5 +361,30 @@ export const aiAPI = {
     return request("POST", "/ai/suggest-prescription", { diagnosis, symptoms }, true);
   }
 };
+
+// Video Consultation (Telemedicine) API
+export const videoConsultationsAPI = {
+  getBenefitStatus: () => request("GET", "/video-consultations/benefit", null, true),
+  getDoctorConfig: (doctorId) => request("GET", `/video-consultations/doctor/${doctorId}`),
+  book: (body) => request("POST", "/video-consultations/book", body, true),
+  getMyConsultations: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request("GET", `/video-consultations/my${qs ? "?" + qs : ""}`, null, true);
+  },
+  getDoctorSchedule: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request("GET", `/video-consultations/doctor-schedule${qs ? "?" + qs : ""}`, null, true);
+  },
+  getById: (id) => request("GET", `/video-consultations/${id}`, null, true),
+  getRoomToken: (id) => request("POST", `/video-consultations/${id}/room-token`, {}, true),
+  complete: (id, body = {}) => request("POST", `/video-consultations/${id}/complete`, body, true),
+  cancel: (id, body = {}) => request("POST", `/video-consultations/${id}/cancel`, body, true),
+  updateDoctorSettings: (body) => request("PATCH", "/video-consultations/doctor/settings", body, true),
+  getAdminAnalytics: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request("GET", `/video-consultations/admin/analytics${qs ? "?" + qs : ""}`, null, true);
+  }
+};
+
 
 

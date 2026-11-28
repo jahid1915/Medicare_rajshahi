@@ -1,7 +1,14 @@
 import { BASE_URL } from './api';
+import sessionManager from '../utils/sessionManager';
+
 const headers = () => {
-  const token = localStorage.getItem('niramoy_token') || localStorage.getItem('medicare_token');
-  return { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+  const token = sessionManager.getTabToken();
+  const sessionId = sessionManager.getTabSessionId();
+  return {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(sessionId ? { 'X-Session-Id': sessionId } : {})
+  };
 };
 export async function agentAction(body, signal) {
   const response = await fetch(`${BASE_URL}/ai/tools`, { method: 'POST', headers: headers(), body: JSON.stringify(body), signal });

@@ -353,8 +353,14 @@ export function AiDiagnosticCard({ data: d }) {
       <p className="agent-diag-center">
         <Building size={13} /> <strong>{d.centerName}</strong>
       </p>
+      {d.address && <p className="agent-hospital-addr"><MapPin size={13} /> {d.address}</p>}
       <p className="agent-diag-prep">{d.preparation || 'Contact the center for preparation instructions.'}</p>
       <Contact data={d} />
+      <div className="agent-actions" style={{ marginTop: '10px' }}>
+        <Link className="button-link agent-primary-action" to={d.link || "/diagnostics"}>
+          🔬 টেস্ট বুকিং / সেন্টার প্রোফাইল →
+        </Link>
+      </div>
     </article>
   );
 }

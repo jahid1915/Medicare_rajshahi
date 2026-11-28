@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n';
 import NiramoyLogo from '../Common/NiramoyLogo';
 import LanguageToggle from '../Common/LanguageToggle';
+import UserAvatar, { getUserShortName } from '../Common/UserAvatar';
 import {
   LayoutDashboard, Sparkles, UserCheck, ShoppingBag,
   FileText, Activity, Users, Lock, LogOut,
@@ -260,13 +261,23 @@ export default function DashboardLayout() {
             background: 'var(--color-primary-50)', border: '1px solid rgba(13, 124, 110, 0.1)',
             marginBottom: 'var(--sp-6)', minWidth: 0
           }}>
-            <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {user?.name || (lang === 'bn' ? 'ব্যবহারকারী' : 'User')}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+              <UserAvatar user={user} size={36} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div
+                  title={user?.name}
+                  style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                >
+                  {getUserShortName(user)}
+                </div>
+                <div
+                  style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', textTransform: 'capitalize', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                >
+                  {user?.role?.replace(/_/g, ' ')}
+                </div>
+              </div>
             </div>
-            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {user?.email}
-            </div>
-            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid rgba(13, 124, 110, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid rgba(13, 124, 110, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>
                 {lang === 'bn' ? 'ভাষা:' : 'Language:'}
               </span>
@@ -385,29 +396,13 @@ export default function DashboardLayout() {
             <button
               onClick={() => navigate(location.pathname.startsWith('/doctor-portal') ? '/doctor-portal/profile' : '/dashboard')}
               style={{
-                background: 'var(--color-primary-50, #f0fdfa)', border: '1px solid rgba(13, 124, 110, 0.2)',
-                cursor: 'pointer', color: 'var(--color-primary, #0d7c6e)', width: 44, height: 44,
-                borderRadius: 'var(--radius-md, 8px)', display: 'flex', padding: 0,
-                alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative'
+                background: 'transparent', border: 'none',
+                cursor: 'pointer', padding: 0, display: 'flex',
+                alignItems: 'center', justifyContent: 'center'
               }}
               aria-label="Profile"
             >
-              {(user?.avatar || user?.profile_picture || user?.imageUrl) ? (
-                <img
-                  src={user.avatar || user.profile_picture || user.imageUrl}
-                  alt={user.name || 'User'}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              ) : (
-                <>
-                  <UserCheck style={{ width: 18, height: 18 }} />
-                  <span style={{
-                    position: 'absolute', bottom: 4, right: 4,
-                    width: 8, height: 8, borderRadius: '50%', background: '#10b981',
-                    boxShadow: '0 0 0 2px white'
-                  }} />
-                </>
-              )}
+              <UserAvatar user={user} size={36} />
             </button>
           </div>
         </header>

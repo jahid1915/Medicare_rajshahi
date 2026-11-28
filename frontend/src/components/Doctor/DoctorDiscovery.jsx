@@ -3,9 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search, Star, MapPin, Award, UserCheck, Filter, X,
   ChevronDown, Phone, Clock, RefreshCw, AlertCircle, Users,
-  Building2, Stethoscope, CheckCircle2, SlidersHorizontal, Calendar
+  Building2, Stethoscope, CheckCircle2, SlidersHorizontal, Calendar, Video
 } from 'lucide-react';
 import AppointmentBookingModal from './AppointmentBookingModal';
+import VideoConsultationModal from './VideoConsultationModal';
 import HeroImageCrossfade from '../Common/HeroImageCrossfade';
 import { BASE_URL, doctorsAPI } from '../../services/api';
 import { SPECIALTIES } from '../../data/specialties';
@@ -137,7 +138,7 @@ function SkeletonCard() {
 }
 
 // ─── Doctor Card (Matches Reference Screenshot media_1790915620206.png) ─────
-function DoctorCard({ doctor, onBook }) {
+function DoctorCard({ doctor, onBook, onVideoBook }) {
   const { t, isBangla, translateSpecialty, formatNumber } = useLanguage();
   const primaryChamber = doctor.chambers?.[0];
   const chamberCount = doctor.chambers?.length || 0;
@@ -298,6 +299,22 @@ function DoctorCard({ doctor, onBook }) {
         >
           {t('doctors.book', 'Book')}
         </button>
+        <button
+          onClick={() => onVideoBook && onVideoBook(doctor)}
+          className="btn btn-secondary btn-sm"
+          style={{
+            padding: '6px 10px',
+            color: '#0d7c6e',
+            background: 'rgba(13, 124, 110, 0.08)',
+            border: '1px solid rgba(13, 124, 110, 0.25)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}
+          title={isBangla ? 'ভিডিও কনসাল্টেশন (১ম ফ্রি)' : 'Video Consultation (1st Free)'}
+        >
+          <Video style={{ width: 14, height: 14 }} />
+        </button>
         {primaryPhone && (
           <a
             href={`tel:${primaryPhone}`}
@@ -359,6 +376,7 @@ export default function DoctorDiscovery() {
   const [totalPages, setTotalPages]     = useState(1);
   const [total, setTotal]               = useState(0);
   const [selectedDoctorForBooking, setSelectedDoctorForBooking] = useState(null);
+  const [selectedDoctorForVideo, setSelectedDoctorForVideo] = useState(null);
 
   // URL search params sync
   const [searchParams, setSearchParams] = useSearchParams();
@@ -933,7 +951,11 @@ export default function DoctorDiscovery() {
           <div className="doctor-directory-grid">
             {doctors.map((doc, i) => (
               <div key={doc._id || doc.slug} style={{ animation: `fadeIn 0.3s var(--ease-out) ${i * 0.04}s both`, height: '100%' }}>
-                <DoctorCard doctor={doc} onBook={(d) => setSelectedDoctorForBooking(d)} />
+                <DoctorCard
+                  doctor={doc}
+                  onBook={(d) => setSelectedDoctorForBooking(d)}
+                  onVideoBook={(d) => setSelectedDoctorForVideo(d)}
+                />
               </div>
             ))}
           </div>
@@ -949,6 +971,17 @@ export default function DoctorDiscovery() {
           onBookingSuccess={(booking) => {
             setSelectedDoctorForBooking(null);
             alert(`${isBangla ? 'অ্যাপয়েন্টমেন্ট সফলভাবে বুক হয়েছে!' : 'Appointment booked successfully!'} Serial #${booking.serialNumber || '14'} ${isBangla ? 'ডাক্তার:' : 'for'} ${booking.doctorName || 'doctor'}.`);
+          }}
+        />
+      )}
+
+      {/* ── Video Consultation Modal ── */}
+      {selectedDoctorForVideo && (
+        <VideoConsultationModal
+          doctor={selectedDoctorForVideo}
+          onClose={() => setSelectedDoctorForVideo(null)}
+          onBookingSuccess={(consultation) => {
+            setSelectedDoctorForVideo(null);
           }}
         />
       )}

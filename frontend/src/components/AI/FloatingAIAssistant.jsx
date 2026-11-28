@@ -362,8 +362,65 @@ export default function FloatingAIAssistant() {
       const aiReplyText = res?.reply || (language === 'bn' ? 'রাজশাহীর স্বাস্থ্য তথ্য সংগ্রহ করা সম্ভব হয়নি।' : "I couldn't retrieve the latest data. Please browse our Doctor or Pharmacy directory.");
       const rawEntities = Array.isArray(res?.entities) ? res.entities : (Array.isArray(res?.data) ? res.data : []);
       const entities = rawEntities.map(e => {
-        let chamber = e.chamber || e.hospital || '';
+        const isDiagnostic = e.type === 'diagnostic' || !!e.centerName || !!e.testName;
+        const isMedicine = e.type === 'medicine' || !!e.brand_name || !!e.generic_name;
+        const isAmbulance = e.type === 'ambulance' || !!e.vehicleType || !!e.ambulanceType;
+
+        if (isDiagnostic) {
+          const testName = e.name || e.testName || 'ল্যাব টেস্ট';
+          const centerName = e.centerName || 'ভেরিফাইড ডায়াগনস্টিক কমপ্লেক্স';
+          const feeStr = e.fee ? (typeof e.fee === 'number' ? `৳${e.fee}` : `${e.fee}`) : '';
+          return {
+            _id: e._id || e.id,
+            id: e.id || e._id,
+            type: 'diagnostic',
+            name: centerName,
+            specialty: `🔬 টেস্ট: ${testName}`,
+            chamber: e.address || 'লক্ষ্মীপুর, রাজশাহী',
+            fee: feeStr,
+            link: e.link || '/diagnostics',
+            actionLabel: language === 'bn' ? 'টেস্ট বুকিং' : 'Book Test'
+          };
+        }
+
+        if (isMedicine) {
+          const brand = e.brand_name || e.name || 'ওষুধ';
+          const generic = e.generic_name ? `${e.generic_name} ${e.strength || ''}` : (e.dosage_form || 'ট্যাবলেট');
+          const priceStr = e.unit_price || e.mrp ? `৳${e.unit_price || e.mrp}` : '';
+          return {
+            _id: e._id || e.id,
+            id: e.id || e._id,
+            type: 'medicine',
+            name: brand,
+            specialty: `💊 ${generic}`,
+            chamber: e.pharmacy_name || 'নিকটস্থ ফার্মেসি',
+            fee: priceStr,
+            link: e.link || '/medicines',
+            actionLabel: language === 'bn' ? 'অর্ডার করুন' : 'Order'
+          };
+        }
+
+        if (isAmbulance) {
+          const title = e.providerName || e.name || 'জরুরি অ্যাম্বুলেন্স';
+          const typeName = e.ambulanceType || e.vehicleType || 'Basic Ambulance';
+          const phone = e.phone || '0721-775094';
+          return {
+            _id: e._id || e.id,
+            id: e.id || e._id,
+            type: 'ambulance',
+            name: title,
+            specialty: `🚑 ${typeName}`,
+            chamber: e.area || 'রাজশাহী সদর',
+            fee: e.baseFare ? `৳${e.baseFare}` : '২৪/৭ সার্ভিস',
+            link: `tel:${phone.replace(/[^+0-9]/g, '')}`,
+            actionLabel: language === 'bn' ? 'কল করুন' : 'Call'
+          };
+        }
+
+        // Default: Doctor
+        let chamber = e.chamber || e.workplace || e.hospital || '';
         let fee = e.fee || e.consultation_fee || '';
+        if (typeof fee === 'number') fee = `৳${fee}`;
         if (e.details) {
           if (!chamber) {
             const mChamber = e.details.match(/Chamber:\s*([^|]+)/i);
@@ -377,12 +434,13 @@ export default function FloatingAIAssistant() {
         return {
           _id: e._id || e.id,
           id: e.id || e._id,
-          name: e.name || e.title || (language === 'bn' ? 'যাচাইকৃত বিশেষজ্ঞ ডাক্তার' : 'Verified Specialist Doctor'),
-          specialty: e.specialty || e.subtitle || e.specialization || (language === 'bn' ? 'ক্লিনিক্যাল কনসালটেন্ট' : 'Clinical Specialist'),
+          type: 'doctor',
+          name: e.name || (language === 'bn' ? 'যাচাইকৃত বিশেষজ্ঞ ডাক্তার' : 'Verified Specialist Doctor'),
+          specialty: e.specialty || (language === 'bn' ? 'ক্লিনিক্যাল কনসালটেন্ট' : 'Clinical Specialist'),
           chamber,
           fee,
           details: e.details || '',
-          link: e.link || (e._id ? `/doctors/${e._id}` : '/doctors'),
+          link: e.link || (e._id ? `/doctors/${e.slug || e._id}` : '/doctors'),
           actionLabel: e.actionLabel || (language === 'bn' ? 'বুকিং' : 'Book')
         };
       }).filter(e => e.name || e.specialty);
@@ -435,6 +493,97 @@ export default function FloatingAIAssistant() {
     stopSpeaking();
     setMessages([]);
     sessionStorage.removeItem(STORAGE_KEY_MESSAGES);
+  };
+
+  const handleActionLink = (url) => {
+    if (!url) return;
+    if (url.startsWith('tel:')) {
+      window.location.href = url;
+    } else if (url.startsWith('http')) {
+      window.open(url, '_blank');
+    } else {
+      setIsOpen(false);
+      navigate(url);
+    }
+  };
+
+  const renderBubbleText = (text) => {
+    if (!text) return null;
+    const lines = text.split('\n');
+
+    return (
+      <div className="niramoy-ai-prose-body">
+        {lines.map((line, lineIdx) => {
+          const trimmed = line.trim();
+
+          // Highlight Section Headers like "আপনার জন্য করণীয়:" or "আপনার জন্য করণীয়:" in signature teal
+          const isSectionHeader = /^(আপনার জন্য করণীয়|আপনার জন্য করণীয়|করণীয়|করণীয়|জরুরি তথ্য|নির্দেশনা|পরামর্শ):/i.test(trimmed);
+          if (isSectionHeader) {
+            return (
+              <div key={lineIdx} className="niramoy-ai-section-title">
+                {trimmed}
+              </div>
+            );
+          }
+
+          if (!trimmed) {
+            return <div key={lineIdx} style={{ height: '8px' }} />;
+          }
+
+          // Split line by markdown links and route mentions
+          const parts = line.split(/(\[[^\]]+\]\([^)]+\)|\/(?:diagnostics|doctors|medicines|hospitals|ambulance|pharmacies)\b)/g);
+
+          return (
+            <div key={lineIdx} className="niramoy-ai-line">
+              {parts.map((part, partIdx) => {
+                const mdMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+                if (mdMatch) {
+                  const [, label, url] = mdMatch;
+                  return (
+                    <button
+                      key={partIdx}
+                      type="button"
+                      className="niramoy-ai-inline-btn"
+                      onClick={() => handleActionLink(url)}
+                    >
+                      <span>{label}</span>
+                      <ArrowRight size={11} />
+                    </button>
+                  );
+                }
+
+                const routeMatch = part.match(/^\/(diagnostics|doctors|medicines|hospitals|ambulance|pharmacies)$/);
+                if (routeMatch) {
+                  const routeNames = {
+                    '/doctors': 'ডাক্তার তালিকা',
+                    '/diagnostics': 'ল্যাব টেস্ট',
+                    '/medicines': 'ওষুধ অর্ডার',
+                    '/hospitals': 'হাসপাতাল ও বেড',
+                    '/ambulance': 'জরুরি অ্যাম্বুলেন্স',
+                    '/pharmacies': 'ফার্মেসি'
+                  };
+                  return (
+                    <button
+                      key={partIdx}
+                      type="button"
+                      className="niramoy-ai-route-pill"
+                      onClick={() => handleActionLink(part)}
+                      title={`Go to ${part}`}
+                    >
+                      <span>{part}</span>
+                      <span className="niramoy-ai-route-label">({routeNames[part] || 'দেখুন'})</span>
+                      <ArrowRight size={10} />
+                    </button>
+                  );
+                }
+
+                return part;
+              })}
+            </div>
+          );
+        })}
+      </div>
+    );
   };
 
   return (
@@ -613,7 +762,7 @@ export default function FloatingAIAssistant() {
                           />
                         )}
 
-                        <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>
+                        {renderBubbleText(m.text)}
 
                         {/* Clean Doctor Result Links (Only if real data exists) */}
                         {m.entities && m.entities.length > 0 && (

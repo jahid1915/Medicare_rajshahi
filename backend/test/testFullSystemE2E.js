@@ -97,6 +97,7 @@ async function runTests() {
       phone: testPhone,
       otp_hash: testHash,
       expires_at: new Date(Date.now() + 5 * 60 * 1000),
+      purpose: "PATIENT_AUTH",
       verified: false
     });
 
@@ -234,7 +235,7 @@ async function runTests() {
       .post("/api/payments/sslcommerz/ipn")
       .send({
         tran_id: transactionId,
-        val_id: `SIM_VAL_${Date.now()}`,
+        val_id: `SIM_VAL_${transactionId}`,
         status: "VALID",
         amount: paymentRecord.amount,
         currency: "BDT",
@@ -330,7 +331,7 @@ async function runTests() {
 
     // 9. Excel Import Validation & Audit Trail
     console.log("\n9. Testing Excel / CSV Inventory Import & Validation...");
-    const sampleCsv = `Brand Name,Generic Name,Category,Quantity,Price,Batch Number,Expiry Date\nSeclo 20,Omeprazole,Gastrointestinal,100,70,BATCH-2026,2027-12-31\nBad Med,Unknown,InvalidCat,-50,0,BATCH-ERR,invalid-date`;
+    const sampleCsv = `Brand Name,Generic Name,Manufacturer,Category,Strength,Dosage Form,Prescription Required,Quantity,Price,Batch Number,Expiry Date\nSeclo 20,Omeprazole,Square Pharmaceuticals,Gastrointestinal,20 mg,Capsule,no,100,70,BATCH-2026,2027-12-31\nBad Med,Unknown,Bad Pharma,InvalidCat,10 mg,Tablet,no,-50,0,BATCH-ERR,invalid-date`;
     const buffer = Buffer.from(sampleCsv);
 
     const importRes = await request(app)
@@ -370,7 +371,8 @@ async function runTests() {
     });
 
     const availRes = await request(app)
-      .get(`/api/pharmacies/availability/by-prescription/${testPrescription._id}`);
+      .get(`/api/pharmacies/availability/by-prescription/${testPrescription._id}`)
+      .set("Authorization", `Bearer ${patientToken}`);
     assert(availRes.status === 200, "Prescription availability endpoint responded successfully with real DB record");
     assert(Array.isArray(availRes.body.data.pharmacies), "Returned list of matching pharmacies with live stock status");
     assert(availRes.body.data.prescriptionNumber === testPrescription.prescription_number, "Matched real prescription number from database");

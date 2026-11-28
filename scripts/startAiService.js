@@ -64,3 +64,4 @@ if (!pythonCmd) {
   process.on('SIGINT', cleanup);
   process.on('SIGTERM', cleanup);
 }
+

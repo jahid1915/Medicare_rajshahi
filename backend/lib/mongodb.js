@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 
 /**
  * Global is used here to maintain a cached connection across hot-reloads
- * in development and across serverless function invocations on Vercel.
+ * in development and across long-lived or cloud Node.js deployments.
  */
 let cached = global.mongoose;
 

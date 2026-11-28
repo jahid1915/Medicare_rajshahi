@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import {
   Pill,
@@ -1547,17 +1548,21 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
       </main>
 
       {/* ─── Cart Slide-out Drawer Modal ─── */}
-      {showCartDrawer && (
+      {showCartDrawer && typeof document !== 'undefined' && createPortal(
         <div
           onClick={() => setShowCartDrawer(false)}
           style={{
             position: 'fixed',
-            inset: 0,
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
             background: 'rgba(15, 23, 42, 0.65)',
             backdropFilter: 'blur(4px)',
-            zIndex: 1000,
+            zIndex: 999999,
             display: 'flex',
-            justifyContent: 'flex-end'
+            justifyContent: 'flex-end',
+            boxSizing: 'border-box'
           }}
         >
           <div
@@ -1589,7 +1594,8 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
 
             <MedicineCart isDrawer={true} onCloseDrawer={() => setShowCartDrawer(false)} />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ─── Interactive Medicine Clinical Details Modal ─── */}
@@ -1603,20 +1609,24 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
         const sideEffectsList = fullMed.overview?.common_side_effects?.length ? fullMed.overview.common_side_effects : (fullMed.side_effects ? fullMed.side_effects.split(';').map(s => s.trim()).filter(Boolean) : []);
         const inCartItem = items.find(i => (i.medicineId === fullMed._id || i.medicineId === fullMed.id));
 
-        return (
+        const modalContent = (
           <div
             onClick={() => setSelectedMedicineModal(null)}
             style={{
               position: 'fixed',
-              inset: 0,
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
               background: 'rgba(15, 23, 42, 0.72)',
               backdropFilter: 'blur(6px)',
-              zIndex: 1050,
+              zIndex: 999999,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               padding: '1rem',
-              overflowY: 'auto'
+              overflowY: 'auto',
+              boxSizing: 'border-box'
             }}
           >
             <div
@@ -2000,6 +2010,8 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
             </div>
           </div>
         );
+
+        return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null;
       })()}
 
       {/* ─── Instant Cart Notification Toast ─── */}
@@ -2063,17 +2075,21 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
       )}
 
       {/* ─── Medicine Safety Assistant Modal ─── */}
-      {showSafetyModal && (
+      {showSafetyModal && typeof document !== 'undefined' && createPortal(
         <div style={{
           position: 'fixed',
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
           background: 'rgba(15, 23, 42, 0.65)',
           backdropFilter: 'blur(4px)',
-          zIndex: 1100,
+          zIndex: 999999,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '1.5rem'
+          padding: '1.5rem',
+          boxSizing: 'border-box'
         }}>
           <div style={{
             background: '#ffffff',
@@ -2187,21 +2203,26 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
               </div>
             ) : null}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ─── Rate Pharmacy Review Modal ─── */}
-      {reviewOrder && (
+      {reviewOrder && typeof document !== 'undefined' && createPortal(
         <div style={{
           position: 'fixed',
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
           background: 'rgba(15, 23, 42, 0.65)',
           backdropFilter: 'blur(4px)',
-          zIndex: 1200,
+          zIndex: 999999,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '1.5rem'
+          padding: '1.5rem',
+          boxSizing: 'border-box'
         }}>
           <div style={{
             background: '#ffffff',
@@ -2282,7 +2303,8 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ─── Prescription Upload Modal ─── */}

@@ -1,14 +1,14 @@
 import { BASE_URL } from './api';
-
-const ADMIN_TOKEN_KEY = 'niramoy_admin_token';
-const ADMIN_USER_KEY = 'niramoy_admin_user';
+import sessionManager from '../utils/sessionManager';
 
 function getAdminHeaders() {
-  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  const token = sessionManager.getTabAdminToken() || sessionManager.getTabToken();
+  const sessionId = sessionManager.getTabAdminSessionId() || sessionManager.getTabSessionId();
   return {
     'Content-Type': 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
-    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+    ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+    ...(sessionId ? { 'X-Session-Id': sessionId } : {})
   };
 }
 
@@ -52,25 +52,44 @@ export async function downloadAdminFile(path, name) {
 
 // ── Auth ────────────────────────────────────────────────────────────────────
 export const adminAuthAPI = {
-  login: (body) => adminRequest('POST', '/auth/login', body),
+  login: async (body) => {
+    const res = await adminRequest('POST', '/auth/login', body);
+    if (res.data?.token) {
+      sessionManager.setTabAdminSession({
+        sessionId: res.data.sessionId,
+        token: res.data.token,
+        refreshToken: res.data.refreshToken,
+        user: res.data.user
+      });
+    }
+    return res;
+  },
   getMe: () => adminRequest('GET', '/auth/me'),
-  logout: () => adminRequest('POST', '/auth/logout'),
+  logout: async () => {
+    const sessionId = sessionManager.getTabAdminSessionId() || sessionManager.getTabSessionId();
+    try {
+      await adminRequest('POST', '/auth/logout', { sessionId });
+    } catch (_) {}
+    adminAuthAPI.clearSession();
+  },
   changePassword: (body) => adminRequest('PUT', '/auth/change-password', body),
 
-  // Session helpers
-  saveSession: (user, token) => {
-    localStorage.setItem(ADMIN_TOKEN_KEY, token);
-    localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(user));
+  // Session helpers (strictly tab-scoped via sessionStorage)
+  saveSession: (user, token, refreshToken, sessionId) => {
+    sessionManager.setTabAdminSession({
+      sessionId,
+      token,
+      refreshToken,
+      user
+    });
   },
   clearSession: () => {
-    localStorage.removeItem(ADMIN_TOKEN_KEY);
-    localStorage.removeItem(ADMIN_USER_KEY);
+    sessionManager.clearTabAdminSession();
   },
-  getToken: () => localStorage.getItem(ADMIN_TOKEN_KEY),
-  getUser: () => {
-    try { return JSON.parse(localStorage.getItem(ADMIN_USER_KEY)); } catch { return null; }
-  },
-  isAuthenticated: () => !!localStorage.getItem(ADMIN_TOKEN_KEY)
+  getToken: () => sessionManager.getTabAdminToken() || sessionManager.getTabToken(),
+  getUser: () => sessionManager.getTabAdminUser() || sessionManager.getTabUser(),
+  getSessionId: () => sessionManager.getTabAdminSessionId() || sessionManager.getTabSessionId(),
+  isAuthenticated: () => !!(sessionManager.getTabAdminToken() || (sessionManager.getTabUser()?.role === 'super_admin' && sessionManager.getTabToken()))
 };
 
 // ── Dashboard ───────────────────────────────────────────────────────────────

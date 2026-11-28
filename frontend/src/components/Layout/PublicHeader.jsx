@@ -5,9 +5,11 @@ import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../i18n';
 import NiramoyLogo from '../Common/NiramoyLogo';
 import LanguageToggle from '../Common/LanguageToggle';
+import UserAvatar, { getUserShortName } from '../Common/UserAvatar';
 import {
   LayoutDashboard, LogOut, X, Menu, ShoppingCart,
-  Stethoscope, Building2, Activity, Pill, ShieldCheck, Ambulance, MapPin, Droplets
+  Stethoscope, Building2, Activity, Pill, ShieldCheck, Ambulance, Droplets,
+  Settings, ChevronDown
 } from 'lucide-react';
 
 const MAIN_NAV_ITEMS = [
@@ -25,6 +27,14 @@ function getDashboard(role) {
   if (['doctor', 'specialist_doctor', 'nurse', 'lab_tech', 'radiology_tech'].includes(role)) return '/doctor-portal';
   if (['super_admin', 'compliance_auditor', 'researcher'].includes(role)) return '/admin';
   return '/dashboard';
+}
+
+function getProfileLink(role) {
+  if (role === 'doctor' || role === 'specialist_doctor') return '/doctor-portal/profile';
+  if (role === 'hospital_admin' || role === 'hospital_management') return '/hospital-portal';
+  if (role === 'pharmacy_owner' || role === 'pharmacist') return '/pharmacy-portal';
+  if (role === 'super_admin') return '/admin';
+  return '/dashboard/settings';
 }
 
 export default function NiramoyNavbar() {
@@ -171,51 +181,49 @@ export default function NiramoyNavbar() {
                   onClick={() => setUserDropdownOpen(o => !o)}
                   aria-expanded={userDropdownOpen}
                   aria-haspopup="true"
+                  title={user.name || 'User'}
                 >
-                  <div className="navbar__avatar" style={{ overflow: 'hidden' }}>
-                    {(user.avatar || user.profile_picture || user.imageUrl) ? (
-                      <img
-                        src={user.avatar || user.profile_picture || user.imageUrl}
-                        alt={user.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      />
-                    ) : (
-                      initials
-                    )}
-                  </div>
-                  <span style={{ maxWidth: 90, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {user.name?.split(' ')[0]}
+                  <UserAvatar user={user} size={30} />
+                  <span className="navbar__user-shortname">
+                    {getUserShortName(user)}
                   </span>
+                  <ChevronDown size={14} className={`navbar__user-chevron ${userDropdownOpen ? 'open' : ''}`} />
                 </button>
 
                 {userDropdownOpen && (
                   <div className="navbar__user-menu">
-                    <div className="navbar__user-menu-header">
-                      <strong>{user.name}</strong>
-                      <span>{user.role?.replace(/_/g, ' ')}</span>
-                    </div>
-                    <Link
-                      to={getDashboard(user.role)}
-                      className="navbar__user-menu-item"
-                      onClick={() => setUserDropdownOpen(false)}
-                    >
-                      <LayoutDashboard size={15} /> {t('nav.dashboard', 'Dashboard')}
-                    </Link>
-                    {user.role === 'patient' && (
+                    <div className="navbar__user-menu-links">
+                      <Link
+                        to={getDashboard(user.role)}
+                        className="navbar__user-menu-item"
+                        onClick={() => setUserDropdownOpen(false)}
+                      >
+                        <LayoutDashboard size={16} /> <span>{t('nav.dashboard', 'Dashboard')}</span>
+                      </Link>
+
                       <Link
                         to="/dashboard/health-pass"
                         className="navbar__user-menu-item"
                         onClick={() => setUserDropdownOpen(false)}
                       >
-                        <ShieldCheck size={15} /> {t('nav.healthPassport', 'Health Passport')}
+                        <ShieldCheck size={16} /> <span>{t('nav.healthPassport', 'Health Passport')}</span>
                       </Link>
-                    )}
-                    <button
-                      className="navbar__user-menu-item danger"
-                      onClick={() => { logout(); navigate('/'); setUserDropdownOpen(false); }}
-                    >
-                      <LogOut size={15} /> {t('nav.signOut', 'Sign Out')}
-                    </button>
+
+                      <Link
+                        to={getProfileLink(user.role)}
+                        className="navbar__user-menu-item"
+                        onClick={() => setUserDropdownOpen(false)}
+                      >
+                        <Settings size={16} /> <span>{t('nav.settings', 'Profile & Settings')}</span>
+                      </Link>
+
+                      <button
+                        className="navbar__user-menu-item danger"
+                        onClick={() => { logout(); navigate('/'); setUserDropdownOpen(false); }}
+                      >
+                        <LogOut size={16} /> <span>{t('nav.signOut', 'Sign Out')}</span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -292,20 +300,15 @@ export default function NiramoyNavbar() {
               {user ? (
                 <>
                   <div className="navbar__mobile-user-card">
-                    <div className="navbar__avatar" style={{ overflow: 'hidden' }}>
-                      {(user.avatar || user.profile_picture || user.imageUrl) ? (
-                        <img
-                          src={user.avatar || user.profile_picture || user.imageUrl}
-                          alt={user.name}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        />
-                      ) : (
-                        initials
-                      )}
-                    </div>
+                    <UserAvatar user={user} size={40} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
-                      <div style={{ fontSize: '0.72rem', color: '#5eead4' }}>{user.role?.replace(/_/g, ' ')}</div>
+                      <div style={{ fontSize: '0.90rem', fontWeight: 800, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {user.name}
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', color: '#5eead4', marginTop: '2px' }}>
+                        <span style={{ textTransform: 'capitalize' }}>{user.role?.replace(/_/g, ' ')}</span>
+                        {user.patient_id && <span>• {user.patient_id}</span>}
+                      </div>
                     </div>
                   </div>
                   <Link
@@ -316,6 +319,24 @@ export default function NiramoyNavbar() {
                   >
                     <LayoutDashboard size={16} />
                     <span>{t('nav.dashboard', 'Dashboard')}</span>
+                  </Link>
+                  <Link
+                    to="/dashboard/health-pass"
+                    onClick={() => setMobileOpen(false)}
+                    className="navbar__mobile-cta-btn"
+                    style={{ background: 'rgba(94, 234, 212, 0.15)', color: '#5eead4', border: '1px solid rgba(94, 234, 212, 0.3)' }}
+                  >
+                    <ShieldCheck size={16} />
+                    <span>{t('nav.healthPassport', 'Health Passport')}</span>
+                  </Link>
+                  <Link
+                    to={getProfileLink(user.role)}
+                    onClick={() => setMobileOpen(false)}
+                    className="navbar__mobile-cta-btn"
+                    style={{ background: 'rgba(94, 234, 212, 0.15)', color: '#5eead4', border: '1px solid rgba(94, 234, 212, 0.3)' }}
+                  >
+                    <Settings size={16} />
+                    <span>{t('nav.settings', 'Profile & Settings')}</span>
                   </Link>
                   <button
                     onClick={() => { logout(); navigate('/'); setMobileOpen(false); }}

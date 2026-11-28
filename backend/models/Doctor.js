@@ -78,7 +78,20 @@ const doctorSchema = new mongoose.Schema({
   hospital_id: { type: mongoose.Schema.Types.ObjectId, ref: "Hospital" },
   consultation_fee: { type: Number },
   currency: { type: String, default: "BDT" },
-  available_for_telemedicine: { type: Boolean, default: false },
+  available_for_telemedicine: { type: Boolean, default: true },
+
+  // Video Consultation Configuration (Dynamic for all doctors)
+  video_consultation_enabled: { type: Boolean, default: true, index: true },
+  video_consultation_fee: { type: Number, default: 500 },
+  video_consultation_duration: { type: Number, default: 15 }, // minutes
+  video_availability: {
+    type: mongoose.Schema.Types.Mixed,
+    default: {
+      days: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      hours: "09:00 AM - 09:00 PM",
+      instant_active: true
+    }
+  },
 
 }, { timestamps: true });
 

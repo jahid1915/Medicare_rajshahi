@@ -5,7 +5,7 @@ import {
   ArrowUpRight, Download, RefreshCw, ShieldCheck, Wallet, CalendarDays,
   Stethoscope, Building2, Package, Pill, Activity, Users, Settings,
   Lock, Eye, EyeOff, Shield, Sliders, CheckCircle2, AlertCircle,
-  Database, Server, Globe, Key, User, Check, Sparkles
+  Database, Server, Globe, Key, User, Check, Sparkles, Video
 } from 'lucide-react';
 import './admin.css';
 
@@ -54,6 +54,7 @@ export function AdminOverview() {
   const [chartTab, setChartTab] = useState('appointments');
   const overview = useData(`/overview?${new URLSearchParams(query)}`);
   const account = useData(`/platform-account?${new URLSearchParams(query)}`);
+  const videoAnalytics = useData('/video-consultations/analytics');
 
   return (
     <>
@@ -91,7 +92,7 @@ export function AdminOverview() {
             <ShieldCheck size={14} color="#0d7c6e" /> Super Admin Workspace
           </span>
           <button
-            onClick={() => { overview.reload(); account.reload(); }}
+            onClick={() => { overview.reload(); account.reload(); videoAnalytics.reload(); }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -385,6 +386,101 @@ export function AdminOverview() {
                     </div>
                   </section>
                 )}
+              </State>
+
+              {/* Telemedicine & Video Consultation Analytics */}
+              <State resource={videoAnalytics}>
+                {videoAnalytics.data?.analytics && (() => {
+                  const va = videoAnalytics.data.analytics;
+                  return (
+                    <section style={{
+                      background: 'var(--admin-surface)',
+                      border: '1.5px solid var(--admin-line)',
+                      borderRadius: '16px',
+                      padding: '22px',
+                      marginBottom: '24px',
+                      boxShadow: '0 2px 10px rgba(0,0,0,0.02)'
+                    }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#ccfbf1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Video size={18} color="#0d7c6e" />
+                          </div>
+                          <div>
+                            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--admin-text)' }}>
+                              Telemedicine Operations & Video Consultation Analytics
+                            </h2>
+                            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--admin-muted)' }}>
+                              Real-time WebRTC 1-on-1 consultations, 1-time free benefits tracking, and commission accounting.
+                            </p>
+                          </div>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 800, background: '#f0fdf4', color: '#16a34a', padding: '4px 10px', borderRadius: '99px', border: '1px solid #86efac' }}>
+                            Commission Rate: {va.platformCommissionRate || 15}%
+                          </span>
+                        </div>
+                      </div>
+
+                      <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                        gap: '14px',
+                        marginBottom: '16px'
+                      }}>
+                        <div style={{ background: 'var(--admin-bg)', border: '1px solid var(--admin-line)', borderRadius: '12px', padding: '16px' }}>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--admin-muted)', fontWeight: 700 }}>TOTAL CONSULTATIONS</span>
+                          <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0f172a', marginTop: '4px' }}>
+                            {va.totalConsultations || 0}
+                          </div>
+                          <span style={{ fontSize: '0.72rem', color: '#0d7c6e', fontWeight: 600 }}>
+                            {va.completedConsultations || 0} completed
+                          </span>
+                        </div>
+
+                        <div style={{ background: 'var(--admin-bg)', border: '1px solid var(--admin-line)', borderRadius: '12px', padding: '16px' }}>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--admin-muted)', fontWeight: 700 }}>1-TIME FREE CALLS</span>
+                          <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#16a34a', marginTop: '4px' }}>
+                            {va.freeConsultations || 0}
+                          </div>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--admin-muted)' }}>
+                            ৳0 Patient Benefit
+                          </span>
+                        </div>
+
+                        <div style={{ background: 'var(--admin-bg)', border: '1px solid var(--admin-line)', borderRadius: '12px', padding: '16px' }}>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--admin-muted)', fontWeight: 700 }}>PAID VIDEO SESSIONS</span>
+                          <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0284c7', marginTop: '4px' }}>
+                            {va.paidConsultations || 0}
+                          </div>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--admin-muted)' }}>
+                            SSLCommerz verified
+                          </span>
+                        </div>
+
+                        <div style={{ background: 'var(--admin-bg)', border: '1px solid var(--admin-line)', borderRadius: '12px', padding: '16px' }}>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--admin-muted)', fontWeight: 700 }}>TELEMEDICINE REVENUE</span>
+                          <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0f172a', marginTop: '4px' }}>
+                            ৳{Number(va.totalRevenue || 0).toLocaleString('en-BD')}
+                          </div>
+                          <span style={{ fontSize: '0.72rem', color: '#16a34a', fontWeight: 600 }}>
+                            Gross paid volume
+                          </span>
+                        </div>
+
+                        <div style={{ background: 'var(--admin-bg)', border: '1px solid var(--admin-line)', borderRadius: '12px', padding: '16px' }}>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--admin-muted)', fontWeight: 700 }}>PLATFORM COMMISSION</span>
+                          <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0d7c6e', marginTop: '4px' }}>
+                            ৳{Number(va.totalCommission || 0).toLocaleString('en-BD')}
+                          </div>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--admin-muted)' }}>
+                            Ledger snapshot recorded
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                  );
+                })()}
               </State>
 
               {/* Activity Telemetry Chart Section */}

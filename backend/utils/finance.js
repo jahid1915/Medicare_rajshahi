@@ -1,4 +1,4 @@
-const CATEGORIES = ['doctor_appointment', 'pharmacy_order', 'ambulance', 'diagnostic_test', 'hospital_admission'];
+const CATEGORIES = ['doctor_appointment', 'video_consultation', 'pharmacy_order', 'ambulance', 'diagnostic_test', 'hospital_admission'];
 function invalid(message) { const error = new Error(message); error.statusCode = 422; return error; }
 function integer(value, name, max = 100000000000) {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0 || value > max) throw invalid(`Invalid ${name}`);

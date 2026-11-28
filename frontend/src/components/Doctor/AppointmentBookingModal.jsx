@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Calendar, Clock, CreditCard, ShieldCheck, CheckCircle2,
@@ -394,12 +395,21 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     }
   };
 
-  return (
+  // Lock body scroll while modal is mounted
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  const modalContent = (
     <div style={{
-      position: 'fixed', inset: 0, zIndex: 1000,
+      position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 999999,
       background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      padding: window.innerWidth <= 640 ? '0' : '16px'
+      padding: window.innerWidth <= 640 ? '0' : '16px', boxSizing: 'border-box'
     }}>
       <div className="booking-modal-content" style={{
         background: '#ffffff', borderRadius: window.innerWidth <= 640 ? '0' : '24px',
@@ -1217,4 +1227,6 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
       />
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null;
 }

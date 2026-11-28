@@ -4,7 +4,7 @@ const fail = (message, statusCode = 422) => Object.assign(new Error(message), { 
 const escapeRegex = value => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function languageOf(text) {
   if (/[\u0980-\u09ff]/.test(text)) return 'bn';
-  if (/\b(amar|ami|apnar|apni|daktar|doctor|betha|lagbe|kivabe|kibhabe|koto|dam|kothay|korte|parbo|ache|ase|chai|buker|shomossha|oshudh|osudh|khobor|debo|dibo|hobe|janben|bhai)\b/i.test(text)) return 'banglish';
+  if (/\b(amar|ami|apnar|apni|daktar|doctor|betha|lagbe|kivabe|kibhabe|koto|dam|kothay|korte|parbo|ache|ase|chai|buker|shomossha|oshudh|osudh|khobor|debo|dibo|hobe|janben|bhai|range|bolo|bolen)\b/i.test(text)) return 'bn';
   return 'en';
 }
 function emergency(text) {

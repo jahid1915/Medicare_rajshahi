@@ -8,7 +8,8 @@ const {
   adminLogin,
   adminGetMe,
   adminLogout,
-  adminChangePassword
+  adminChangePassword,
+  adminRefresh
 } = require("../controllers/adminAuthController");
 
 // Admin CRUD Controller
@@ -16,9 +17,10 @@ const admin = require("../controllers/adminController");
 const { adminSession, passwordChanged, reauthenticate } = require('../middleware/adminSecurity');
 
 // ═══════════════════════════════════════════════════════════════════════════
-// ADMIN AUTH ROUTES (no auth required for login)
+// ADMIN AUTH ROUTES (no auth required for login or token refresh)
 // ═══════════════════════════════════════════════════════════════════════════
 router.post("/auth/login", authLimiter, adminLogin);
+router.post("/auth/refresh", authLimiter, adminRefresh);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ALL ROUTES BELOW REQUIRE: protect + super_admin role
@@ -48,6 +50,7 @@ router.get('/fee-policies', consoleController.policies);
 router.post('/fee-policies/preview', authorize('super_admin'), consoleController.preview);
 router.post('/fee-policies', authorize('super_admin'), authLimiter, reauthenticate, consoleController.createPolicy);
 router.get('/platform-account', consoleController.account);
+router.get('/video-consultations/analytics', require('../controllers/videoConsultationController').getAdminVideoAnalytics);
 router.get('/exports/:collection', consoleController.export);
 router.get('/records/:collection', consoleController.list);
 router.get('/records/:collection/:id', consoleController.detail);

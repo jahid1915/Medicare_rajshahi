@@ -25,7 +25,7 @@ export default function AdminLoginPage() {
     setLoading(true);
     try {
       const res = await adminAuthAPI.login({ email, password });
-      adminAuthAPI.saveSession(res.data.user, res.data.token);
+      adminAuthAPI.saveSession(res.data.user, res.data.token, res.data.refreshToken, res.data.sessionId);
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.message || 'Login failed');

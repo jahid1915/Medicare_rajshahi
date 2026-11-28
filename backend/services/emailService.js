@@ -345,8 +345,120 @@ async function sendPasswordResetEmail({ email, otp, name = "User" }) {
   }
 }
 
+/**
+ * Send Video Consultation Booking Confirmation Email
+ */
+async function sendVideoConsultationConfirmationEmail({ consultation, patient, doctor }) {
+  try {
+    const client = getTransporter();
+    const recipientEmail = patient?.email || consultation?.patientEmail;
+    if (!recipientEmail || isPlaceholderCredential(recipientEmail, "dummy")) {
+      return { success: false, reason: "No valid recipient email provided" };
+    }
+
+    const scheduledDateStr = new Date(consultation.scheduledAt).toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+    const timeStr = consultation.timeSlot || "Scheduled Slot";
+    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:3000";
+    const joinLink = `${frontendUrl}/dashboard?tab=telemedicine&consultationId=${consultation.consultationId}`;
+
+    const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head><meta charset="utf-8"/></head>
+    <body style="margin: 0; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; color: #0f172a;">
+      <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;">
+        <div style="background: linear-gradient(135deg, #0d7c6e 0%, #064e3b 100%); padding: 28px 24px; text-align: center; color: #ffffff;">
+          <div style="font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #99f6e4; margin-bottom: 6px;">
+            NIRAMOY HEALTHCARE NETWORK • TELEMEDICINE
+          </div>
+          <h1 style="margin: 0; font-size: 22px; font-weight: 800;">Video Consultation Confirmed</h1>
+          <p style="margin: 6px 0 0 0; font-size: 13px; color: #ccfbf1;">Official Teleconsultation Appointment Booking</p>
+        </div>
+
+        <div style="padding: 24px;">
+          <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;">
+            <div style="font-size: 11px; font-weight: 800; color: #15803d; text-transform: uppercase; letter-spacing: 0.5px;">CONSULTATION ID</div>
+            <div style="font-size: 20px; font-weight: 900; color: #0d7c6e; margin-top: 2px;">${consultation.consultationId}</div>
+            <div style="font-size: 12px; font-weight: 600; color: #166534; margin-top: 4px;">
+              ${consultation.isFreeConsultation ? "✓ 1st Free Video Consultation Benefit Applied (৳0)" : "✓ Consultation Confirmed • Payment Verified"}
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13.5px;">
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Doctor:</td>
+              <td style="padding: 10px 0; font-weight: 800; color: #0f172a; text-align: right;">${doctor?.name || "Specialist Doctor"} (${doctor?.specialty || "Clinical Specialist"})</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Patient:</td>
+              <td style="padding: 10px 0; font-weight: 700; color: #0f172a; text-align: right;">${patient?.name || "Patient"}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Date:</td>
+              <td style="padding: 10px 0; font-weight: 700; color: #0f172a; text-align: right;">${scheduledDateStr}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Time:</td>
+              <td style="padding: 10px 0; font-weight: 800; color: #0d7c6e; text-align: right;">${timeStr}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Session Duration:</td>
+              <td style="padding: 10px 0; font-weight: 600; color: #0f172a; text-align: right;">${consultation.duration || 15} minutes</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Consultation Fee:</td>
+              <td style="padding: 10px 0; font-weight: 800; color: ${consultation.isFreeConsultation ? "#15803d" : "#0f172a"}; text-align: right;">
+                ${consultation.isFreeConsultation ? "৳0 (Free 1st Consultation)" : `৳${consultation.consultationFee}`}
+              </td>
+            </tr>
+          </table>
+
+          <div style="text-align: center; margin: 28px 0;">
+            <a href="${joinLink}" style="display: inline-block; background: #0d7c6e; color: #ffffff; text-decoration: none; padding: 13px 30px; border-radius: 9px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(13, 124, 110, 0.35);">
+              Join Video Consultation
+            </a>
+          </div>
+
+          <div style="background: #f8fafc; border-radius: 8px; padding: 14px 16px; font-size: 12px; color: #475569; line-height: 1.5;">
+            <strong>Joining Instructions:</strong>
+            <ul style="margin: 6px 0 0 0; padding-left: 18px;">
+              <li>Please join 5 minutes before your scheduled appointment time.</li>
+              <li>Ensure your camera and microphone permissions are enabled on your device.</li>
+              <li>Have your previous medical prescriptions and diagnostic test reports ready.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px; text-align: center; font-size: 11px; color: #94a3b8;">
+          Niramoy Healthcare Network • Rajshahi, Bangladesh • Hotline: 16263 • WebRTC Encrypted Telemedicine
+        </div>
+      </div>
+    </body>
+    </html>
+    `;
+
+    const info = await client.sendMail({
+      from: `"${process.env.EMAIL_FROM_NAME || "Niramoy Healthcare"}" <${process.env.SMTP_FROM || process.env.SMTP_USER || "no-reply@niramoy.health"}>`,
+      to: recipientEmail,
+      subject: `Confirmed: Video Consultation #${consultation.consultationId} with Dr. ${doctor?.name || "Specialist"} - Niramoy`,
+      html: htmlContent
+    });
+
+    return { success: true, messageId: info.messageId };
+  } catch (err) {
+    console.error("[Email Service Error]: Failed to send video consultation email:", err.message);
+    return { success: false, error: err.message };
+  }
+}
+
 module.exports = {
   sendOtpEmail,
   sendPasswordResetEmail,
-  sendAppointmentConfirmationEmail
+  sendAppointmentConfirmationEmail,
+  sendVideoConsultationConfirmationEmail
 };

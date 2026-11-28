@@ -28,7 +28,7 @@ const newCallN8nBody = `async callN8n({ userMessage, history, user, role, langua
     if (!webhookUrl) throw new Error("No n8n webhook URL configured");
 
     const stableSessionId = sessionId || (user?._id ? \`user_\${user._id}\` : (userCoordinates ? \`guest_\${userCoordinates.latitude}_\${userCoordinates.longitude}\` : \`session_\${Date.now()}\`));
-    const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || "https://niramoy-health.vercel.app").replace(/\\/+$/, '');
+    const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || "https://medicare-rajshahi.onrender.com").replace(/\\/+$/, '');
 
     const payload = {
       message: userMessage,

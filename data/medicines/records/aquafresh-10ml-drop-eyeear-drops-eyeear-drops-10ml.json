@@ -36,7 +36,7 @@
     "discountPercent": 10,
     "priceUnit": "unit",
     "availability": "available",
-    "lastVerifiedAt": "2026-11-04T21:26:27.429Z"
+    "lastVerifiedAt": "2026-11-27T16:06:33.933Z"
   },
   "images": {
     "primary": {
@@ -101,13 +101,13 @@
       "genericName": null,
       "sellingPrice": "screenshot_hero"
     },
-    "extractedAt": "2026-11-04T21:26:27.429Z",
-    "lastUpdatedAt": "2026-11-04T21:26:27.429Z",
+    "extractedAt": "2026-11-27T16:06:33.933Z",
+    "lastUpdatedAt": "2026-11-27T16:06:33.933Z",
     "verificationStatus": "needs_review",
     "reviewNotes": []
   },
   "publication": {
     "status": "published",
-    "publishedAt": "2026-11-04T21:26:27.429Z"
+    "publishedAt": "2026-11-27T16:06:33.933Z"
   }
 }

@@ -1,49 +1,51 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { BASE_URL } from '../services/api';
+import sessionManager from '../utils/sessionManager';
 
 const API_BASE = BASE_URL;
-const TOKEN_KEY = 'niramoy_token';
-const USER_KEY = 'niramoy_user';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
+  const [sessionId, setSessionId] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Restore session on mount
+  // Restore tab-isolated session on mount from sessionStorage
   useEffect(() => {
-    const savedToken = localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');
-    const savedUser = localStorage.getItem(USER_KEY) || localStorage.getItem('medicare_user');
+    sessionManager.purgeLegacyLocalStorage();
+    const savedToken = sessionManager.getTabToken();
+    const savedUser = sessionManager.getTabUser();
+    const savedSessionId = sessionManager.getTabSessionId();
+
     if (savedToken && savedUser) {
-      try {
-        setToken(savedToken);
-        setUser(JSON.parse(savedUser));
-      } catch {
-        localStorage.removeItem(TOKEN_KEY);
-        localStorage.removeItem(USER_KEY);
-        localStorage.removeItem('medicare_token');
-        localStorage.removeItem('medicare_user');
-      }
+      setToken(savedToken);
+      setUser(savedUser);
+      setSessionId(savedSessionId);
     }
     setLoading(false);
   }, []);
 
-  const saveSession = useCallback((userData, tokenStr) => {
+  const saveSession = useCallback((userData, tokenStr, refreshTokenStr, sessionIdStr) => {
+    const finalSessionId = sessionIdStr || sessionId || sessionManager.getTabSessionId();
     setUser(userData);
     setToken(tokenStr);
-    localStorage.setItem(TOKEN_KEY, tokenStr);
-    localStorage.setItem(USER_KEY, JSON.stringify(userData));
-  }, []);
+    if (finalSessionId) setSessionId(finalSessionId);
+
+    sessionManager.setTabSession({
+      sessionId: finalSessionId,
+      token: tokenStr,
+      refreshToken: refreshTokenStr || sessionManager.getTabRefreshToken(),
+      user: userData
+    });
+  }, [sessionId]);
 
   const clearSession = useCallback(() => {
     setUser(null);
     setToken(null);
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-    localStorage.removeItem('medicare_token');
-    localStorage.removeItem('medicare_user');
+    setSessionId(null);
+    sessionManager.clearTabSession();
   }, []);
 
   const register = useCallback(async (formData) => {
@@ -59,7 +61,7 @@ export function AuthProvider({ children }) {
       err.errors = data.errors;
       throw err;
     }
-    saveSession(data.data.user, data.data.token);
+    saveSession(data.data.user, data.data.token, data.data.refreshToken, data.data.sessionId);
     return data.data;
   }, [saveSession]);
 
@@ -75,7 +77,7 @@ export function AuthProvider({ children }) {
       err.code = data.code;
       throw err;
     }
-    saveSession(data.data.user, data.data.token);
+    saveSession(data.data.user, data.data.token, data.data.refreshToken, data.data.sessionId);
     return data.data;
   }, [saveSession]);
 
@@ -106,7 +108,7 @@ export function AuthProvider({ children }) {
       err.code = data.code;
       throw err;
     }
-    saveSession(data.data.user, data.data.token);
+    saveSession(data.data.user, data.data.token, data.data.refreshToken, data.data.sessionId);
     return data.data;
   }, [saveSession]);
 
@@ -115,11 +117,55 @@ export function AuthProvider({ children }) {
   const verifyPatientOtp = verifyOtp;
   const verifyPatientCheckout = verifyOtp;
 
+  // ── Single-Flight Token Refresh Mutex ──────────────────────────────────────
+  let refreshInFlight = null;
+
+  const refreshSession = useCallback(async () => {
+    if (refreshInFlight) return refreshInFlight;
+
+    const currentSessionId = sessionId || sessionManager.getTabSessionId();
+    const currentRefreshToken = sessionManager.getTabRefreshToken();
+
+    if (!currentSessionId || !currentRefreshToken) {
+      clearSession();
+      return null;
+    }
+
+    refreshInFlight = (async () => {
+      try {
+        const res = await fetch(`${API_BASE}/auth/refresh`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Session-Id': currentSessionId
+          },
+          body: JSON.stringify({
+            sessionId: currentSessionId,
+            refreshToken: currentRefreshToken
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          clearSession();
+          return null;
+        }
+        const currentUser = user || sessionManager.getTabUser();
+        saveSession(currentUser, data.data.token, data.data.refreshToken, data.data.sessionId);
+        return data.data;
+      } catch (_) {
+        return null;
+      } finally {
+        refreshInFlight = null;
+      }
+    })();
+
+    return refreshInFlight;
+  }, [sessionId, user, saveSession, clearSession]);
+
   // ── Password Reset Flow ────────────────────────────────────────────────────
 
-  /** Step 1: Request a password reset OTP sent to email or WhatsApp */
   const forgotPassword = useCallback(async (target) => {
-    const payload = typeof target === 'string' 
+    const payload = typeof target === 'string'
       ? (target.includes('@') ? { email: target } : { identifier: target, phone: target })
       : target;
     const res = await fetch(`${API_BASE}/auth/forgot-password`, {
@@ -136,7 +182,6 @@ export function AuthProvider({ children }) {
     return data.data;
   }, []);
 
-  /** Step 2: Verify the 6-digit OTP — returns { reset_token } */
   const verifyForgotOtp = useCallback(async (target, otp) => {
     const payload = typeof target === 'string'
       ? (target.includes('@') ? { email: target, otp } : { identifier: target, phone: target, otp })
@@ -155,7 +200,6 @@ export function AuthProvider({ children }) {
     return data.data;
   }, []);
 
-  /** Step 3: Reset password using the JWT reset token */
   const resetPassword = useCallback(async (reset_token, new_password, confirm_password) => {
     const res = await fetch(`${API_BASE}/auth/reset-password`, {
       method: 'POST',
@@ -171,14 +215,16 @@ export function AuthProvider({ children }) {
     return data.data;
   }, []);
 
-  /** Authenticated: change password (requires current password) */
   const changePassword = useCallback(async ({ current_password, new_password, confirm_password }) => {
-    const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');
+    const currentToken = token || sessionManager.getTabToken();
+    const currentSessionId = sessionId || sessionManager.getTabSessionId();
+
     const res = await fetch(`${API_BASE}/auth/change-password`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${currentToken}`
+        'Authorization': `Bearer ${currentToken}`,
+        ...(currentSessionId ? { 'X-Session-Id': currentSessionId } : {})
       },
       body: JSON.stringify({ current_password, new_password, confirm_password })
     });
@@ -189,17 +235,20 @@ export function AuthProvider({ children }) {
       throw err;
     }
     return data.data;
-  }, [token]);
+  }, [token, sessionId]);
 
   // ── Profile ────────────────────────────────────────────────────────────────
 
   const updateProfile = useCallback(async (profileData) => {
-    const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');
+    const currentToken = token || sessionManager.getTabToken();
+    const currentSessionId = sessionId || sessionManager.getTabSessionId();
+
     const res = await fetch(`${API_BASE}/auth/profile`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${currentToken}`
+        'Authorization': `Bearer ${currentToken}`,
+        ...(currentSessionId ? { 'X-Session-Id': currentSessionId } : {})
       },
       body: JSON.stringify(profileData)
     });
@@ -211,39 +260,75 @@ export function AuthProvider({ children }) {
     }
     if (data.data?.user) {
       setUser(data.data.user);
-      localStorage.setItem(USER_KEY, JSON.stringify(data.data.user));
+      sessionManager.setTabSession({
+        sessionId: currentSessionId,
+        token: currentToken,
+        user: data.data.user
+      });
     }
     return data.data;
-  }, [token]);
+  }, [token, sessionId]);
 
   const fetchProfile = useCallback(async () => {
-    const currentToken = token || localStorage.getItem(TOKEN_KEY) || localStorage.getItem('medicare_token');
+    const currentToken = token || sessionManager.getTabToken();
+    const currentSessionId = sessionId || sessionManager.getTabSessionId();
     if (!currentToken) return null;
+
     try {
       const res = await fetch(`${API_BASE}/auth/profile`, {
-        headers: { 'Authorization': `Bearer ${currentToken}` }
+        headers: {
+          'Authorization': `Bearer ${currentToken}`,
+          ...(currentSessionId ? { 'X-Session-Id': currentSessionId } : {})
+        }
       });
       const data = await res.json();
       if (res.ok && data.data?.user) {
         setUser(data.data.user);
-        localStorage.setItem(USER_KEY, JSON.stringify(data.data.user));
+        sessionManager.setTabSession({
+          sessionId: currentSessionId,
+          token: currentToken,
+          user: data.data.user
+        });
         return data.data;
+      }
+      if (res.status === 401) {
+        // Attempt refresh
+        const refreshed = await refreshSession();
+        if (refreshed) {
+          return fetchProfile();
+        }
       }
     } catch {
       // Keep cached session
     }
     return user;
-  }, [token, user]);
+  }, [token, sessionId, user, refreshSession]);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    const currentSessionId = sessionId || sessionManager.getTabSessionId();
+    const currentToken = token || sessionManager.getTabToken();
+
+    try {
+      await fetch(`${API_BASE}/auth/logout`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(currentToken ? { 'Authorization': `Bearer ${currentToken}` } : {}),
+          ...(currentSessionId ? { 'X-Session-Id': currentSessionId } : {})
+        },
+        body: JSON.stringify({ sessionId: currentSessionId })
+      });
+    } catch (_) {}
+
     clearSession();
-  }, [clearSession]);
+  }, [sessionId, token, clearSession]);
 
   const fetchMe = fetchProfile;
 
   const value = {
     user,
     token,
+    sessionId,
     loading,
     isAuthenticated: !!user && !!token,
     register,
@@ -260,6 +345,7 @@ export function AuthProvider({ children }) {
     changePassword,
     updateProfile,
     fetchProfile,
+    refreshSession,
     logout,
     fetchMe
   };
@@ -269,7 +355,6 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-
 }
 
 export function useAuth() {
@@ -279,4 +364,3 @@ export function useAuth() {
 }
 
 export default AuthContext;
-

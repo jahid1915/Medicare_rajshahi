@@ -87,11 +87,11 @@ function detectLanguage(text) {
   }
   // Common Banglish markers
   const banglishPatterns = [
-    /\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|chai|daktar|daktari|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|bujhte|bolen|lagbe)\b/i,
-    /\b(te|er|e|r|re)\b.*\b(doctor|medicine|appointment|ambulance|hospital)\b/i
+    /\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|chai|daktar|daktari|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|bujhte|bolen|lagbe|range|bolo|krte|korte|parbo)\b/i,
+    /\b(te|er|e|r|re)\b.*\b(doctor|medicine|appointment|ambulance|hospital|test)\b/i
   ];
   if (banglishPatterns.some(p => p.test(text))) {
-    return "banglish";
+    return "bangla";
   }
   return "english";
 }
@@ -128,8 +128,10 @@ class AiService {
     }
 
     const detected = detectLanguage(raw);
-    // If the input is in Bangla script, always respond in Bangla; otherwise respect explicit language choice if provided
-    const lang = /[\u0980-\u09FF]/.test(raw) ? "bangla" : (language || detected);
+    // Strict Language Rule: If query is in Bangla or Banglish, always respond in Bangla script. If English, respond in English.
+    const isExplicitEng = language === "english" || language === "en";
+    const isExplicitBn = language === "bangla" || language === "bn";
+    const lang = isExplicitBn ? "bangla" : isExplicitEng ? "english" : (detected === "english" ? "english" : "bangla");
     const lower = raw.toLowerCase();
 
     // 1. Intercept prompt injection and secret extraction attempts

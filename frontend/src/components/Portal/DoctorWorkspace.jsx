@@ -20,6 +20,7 @@ import {
   Mail,
   Phone,
   Sparkles,
+  Video,
 } from "lucide-react";
 import ClinicalAssistantWorkspace from "../Doctor/ClinicalAssistantWorkspace";
 import { portalRequest } from "../../services/portalApi";
@@ -248,6 +249,19 @@ function DoctorActions({ appointment, reload, setClinical }) {
         >
           {c("Care notes", "চিকিৎসার নোট")}
         </button>
+      )}
+      {(appointment.consultation_type === 'video' || appointment.roomId || appointment.consultationId) && (
+        <Link
+          to={`/video-consultation/${appointment.consultationId || appointment.roomId || appointment._id}`}
+          style={{
+            background: "#0d7c6e", color: "#fff", display: "inline-flex",
+            alignItems: "center", gap: 4, textDecoration: "none", padding: "5px 12px",
+            borderRadius: 8, fontSize: "0.75rem", fontWeight: 800
+          }}
+        >
+          <Video style={{ width: 12, height: 12 }} />
+          <span>{c("Join Video Room", "ভিডিও রুমে যোগ দিন")}</span>
+        </Link>
       )}
     </div>
   );

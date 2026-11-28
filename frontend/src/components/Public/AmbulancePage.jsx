@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   Truck, PhoneCall, ShieldCheck, MapPin, AlertTriangle, Clock,
@@ -972,20 +973,21 @@ export default function AmbulancePage() {
       </div>
 
       {/* 8. BOOKING / DISPATCH REQUEST MODAL */}
-      {bookingModalProvider && (
+      {bookingModalProvider && typeof document !== 'undefined' && createPortal(
         <div style={{
           position: 'fixed',
           top: 0,
           left: 0,
-          right: 0,
-          bottom: 0,
+          width: '100vw',
+          height: '100vh',
           background: 'rgba(15, 23, 42, 0.65)',
           backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           padding: '20px',
-          zIndex: 1000
+          boxSizing: 'border-box',
+          zIndex: 999999
         }}
         onClick={(e) => { if (e.target === e.currentTarget) setBookingModalProvider(null); }}
         >
@@ -1204,7 +1206,8 @@ export default function AmbulancePage() {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

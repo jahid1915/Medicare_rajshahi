@@ -1,11 +1,12 @@
 import { BASE_URL } from "./api";
+import sessionManager from "../utils/sessionManager";
+
 export async function portalRequest(
   path,
   { method = "GET", body, signal, headers = {} } = {},
 ) {
-  const token =
-    localStorage.getItem("niramoy_token") ||
-    localStorage.getItem("medicare_token");
+  const token = sessionManager.getTabToken();
+  const sessionId = sessionManager.getTabSessionId();
   const form = body instanceof FormData;
   const res = await fetch(`${BASE_URL}${path}`, {
     method,
@@ -14,6 +15,7 @@ export async function portalRequest(
     headers: {
       "X-Requested-With": "XMLHttpRequest",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(sessionId ? { "X-Session-Id": sessionId } : {}),
       ...(!form && body ? { "Content-Type": "application/json" } : {}),
       ...headers,
     },

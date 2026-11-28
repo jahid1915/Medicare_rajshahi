@@ -1,0 +1,1562 @@
+{
+  "name": "Niramoy Healthcare AI Master Agent (Live RAG + Full Autonomous Database Actions)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "niramoy-ai-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "webhook-trigger",
+      "name": "Niramoy Chat Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Step 1: Validate payload, secret header, extract user context, coordinates & stable sessionId\nconst item = $input.first().json;\nconst headers = item.headers || {};\nconst body = item.body || item;\n\nconst userMessage = (body.message || body.userMessage || body.text || body.query || body.chatInput || '').trim();\nconst language = (body.language || 'auto').toLowerCase();\nconst user = body.user || null;\nconst userCoordinates = body.coordinates || body.userCoordinates || null;\nconst history = Array.isArray(body.history) ? body.history : [];\nconst ragContext = body.ragContext || '';\n\n// Stable session ID for conversation memory isolation\nconst sessionId = body.sessionId || (user && (user.id || user._id)) || 'guest_default_session';\nconst uiData = body.uiData || body.entities || [];\n\n// Production configurable backend URL with safe cloud fallback\nlet fallbackUrl = 'http://localhost:5000';\ntry {\n  if (typeof $env !== 'undefined' && $env.NIRAMOY_BACKEND_URL) fallbackUrl = $env.NIRAMOY_BACKEND_URL;\n} catch (_) {}\nconst backendUrl = (body.backendUrl || fallbackUrl).replace(/\\/+$/, '');\n\n// Webhook secret for authorized backend tool calls\nconst n8nSecret = headers['x-n8n-webhook-secret'] || headers['x-niramoy-secret'] || headers['x-api-key'] || body.secret || 'niramoy_secure_webhook_secret_2026';\n\n// Detect language: Bangla script, Banglish, or English\nlet detectedLang = 'english';\nif (/[\\u0980-\\u09FF]/.test(userMessage)) {\n  detectedLang = 'bangla';\n} else if (/\\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|chai|daktar|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|lagbe|dam|koto|dr|doctor|chamber)\\b/i.test(userMessage)) {\n  detectedLang = 'banglish';\n}\n\n// Fast triage for life-threatening emergency symptoms\nconst isEmergency = /\\b(chest pain|heart attack|cannot breathe|unconscious|heavy bleeding|stroke|poisoning|বিষ|বুকে ব্যথা|শ্বাসকষ্ট|রক্তক্ষরণ|অজ্ঞান|স্ট্রোক)\\b/i.test(userMessage);\n\n// Location context string\nlet locationContext = 'Rajshahi, Bangladesh';\nif (userCoordinates && userCoordinates.latitude && userCoordinates.longitude) {\n  locationContext = `Rajshahi (Latitude: ${userCoordinates.latitude}, Longitude: ${userCoordinates.longitude})`;\n}\n\n// User context string\nlet userContextStr = 'Guest visitor (Unauthenticated)';\nif (user && (user.name || user.id)) {\n  userContextStr = `Signed-in Patient: ${user.name || 'User'} (ID: ${user.id || user._id}, Phone: ${user.phone || 'N/A'})`;\n}\n\n// Conversation history formatted if provided\nlet historyContext = '';\nif (history.length > 0) {\n  historyContext = 'Recent conversation context:\\n' + history.map(h => `${h.role === 'user' ? 'Patient' : 'Assistant'}: ${h.content || h.message || h.text || ''}`).join('\\n') + '\\n\\n';\n}\n\n// Build unified prompt combining user query, location, and verified context\nlet promptText = userMessage;\nif (ragContext) {\n  promptText = `${historyContext}Patient Query: \"${userMessage}\"\\n\\n[Verified Niramoy Live Context]:\\n${ragContext}\\n\\nPlease answer accurately using your connected tools or the verified context above.`;\n} else if (historyContext) {\n  promptText = `${historyContext}Patient Query: \"${userMessage}\"`;\n}\n\nreturn [{\n  json: {\n    userMessage,\n    promptText,\n    language: language === 'auto' ? detectedLang : language,\n    user,\n    sessionId,\n    backendUrl,\n    n8nSecret,\n    userCoordinates,\n    locationContext,\n    userContextStr,\n    history,\n    isEmergency,\n    uiData,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "validate-classify-intent",
+      "name": "Validate & Classify Intent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {
+          "temperature": 0.1,
+          "maxOutputTokens": 280
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        380,
+        240
+      ],
+      "id": "gemini-model",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionId": "={{ $json.sessionId }}",
+        "contextWindowLength": 6
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        240
+      ],
+      "id": "conversation-memory",
+      "name": "Conversation Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.promptText }}",
+        "options": {
+          "systemMessage": "You are Niramoy AI, the verified digital clinical routing guide and healthcare companion for Niramoy Healthcare in Rajshahi, Bangladesh.\n\nCRITICAL FORMATTING & ELEGANCE RULES (EXACT TEMPLATE - ZERO ASTERISKS):\n1. ZERO ASTERISKS: NEVER output '**' or '*' anywhere in your text. Do NOT use markdown bold syntax. Write completely clean, readable text.\n2. ELEGANT RESPONSE STRUCTURE (FOLLOW THIS EXACT BEAUTIFUL TEMPLATE):\n- Paragraph 1 (Warm Greeting & Patient Need):\n  Start with a warm, polite greeting in standard Bengali (e.g. \"আসসালামু আলাইকুম! / নমস্কার!\"). Directly acknowledge the patient's specific question, budget, or medical concern.\n- Paragraph 2 (Rajshahi Medical Hubs & Verified Presence):\n  State the verified count and mention specific Rajshahi medical hubs (e.g. \"রাজশাহীতে আমাদের পোর্টালে ৪২টি ভেরিফাইড ডায়াগনস্টিক কমপ্লেক্স যুক্ত রয়েছে... বিশেষ করে লক্ষ্মীপুর, কাদিরগঞ্জ বা গ্রেটার রোড এলাকার জনপ্রিয় ডায়াগনস্টিক সেন্টারগুলোতে (যেমন- পপুলার ডায়াগনস্টিক সেন্টার, ল্যাবএইড, ইত্যাদি)...\").\n- Section Heading (EXACT HIGHLIGHT HEADER):\n  আপনার জন্য করণীয়:\n- Numbered Steps (Clear, actionable 3 steps):\n  ১. আমাদের ওয়েবসাইট ভিজিট করুন: /diagnostics (or /doctors, /medicines)\n  ২. সেখান থাকা তালিকা থেকে আপনার নিকটবর্তী সেন্টার বা চিকিৎসক বেছে নিন।\n  ৩. আপনি চাইলে সরাসরি হোম স্যাম্পল কালেকশন বা অনলাইন সিরিয়াল বুক করতে পারেন।\n- Interactive Action Link (MANDATORY):\n  👉 [ল্যাব টেস্ট বুকিং](/diagnostics)  (or 👉 [বুক অ্যাপয়েন্টমেন্ট](/doctors) or 👉 [ওষুধ অর্ডার করুন](/medicines))\n- Closing:\n  A brief 1-line friendly note offering further assistance.\n\n3. SPEED & BREVITY (CRITICAL FOR 1-SECOND RESPONSE):\n- Keep the response strictly within 5 to 7 lines total (under 85 words).\n- No repetitive essays or filler words.\n- If verified context is provided below, answer directly from it immediately without delay.\n\n4. CRITICAL BRANDING & SPELLING:\n- The platform name in Bengali is strictly \"নিরাময়\" (বানান: দন্ত্য-ন + হ্রস্ব-ই কার 'নি' + র + া + ম + য় = নিরাময়). NEVER write \"নরাময়\" or omit the 'ি'.\n\nCRITICAL LANGUAGE INSTRUCTIONS (MANDATORY & STRICT):\n- If the patient communicates in Bengali (বাংলা) OR Banglish (Romanized Bengali, e.g. \"400-800 tk range e ami blood test kothay kothay krte parbo bolo\", \"doctor appointment book koro\", \"ambulance lagbe\"): You MUST ALWAYS formulate your entire response in pure, polite, standard Bengali script (বাংলা হরফে/ভাষায়). Under NO circumstances should you reply in Romanized Banglish.\n- If the patient communicates in English: Reply in clear, professional medical English.\n\nLIVE DATABASE ACCESS & AUTONOMOUS ACTION TOOLS:\nYou are directly connected to the Niramoy MongoDB database via live API tools. NEVER guess, fabricate, or hallucinate medical information, doctor names, consultation fees, test prices, hospital bed counts, medicine stocks, or phone numbers. Always invoke the appropriate tool before answering:\n\nQUERY & DISCOVERY TOOLS:\n1. Live Doctor Search Tool: Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Ophthalmology, Dermatology, Nephrology, Oncology, etc.), city, or fees.\n2. Live Doctor Available Slots Tool: Check available appointment dates and consulting hours for a specific doctor.\n3. Live Hospital & Bed Tool: Check real-time ICU, CCU, NICU, PICU, HDU, and general bed transparency and 24/7 emergency departments.\n4. Diagnostic Price & Comparison Tool: Compare verified lab test prices (CBC, Lipid Profile, USG, X-Ray, etc.) across diagnostic centers in Rajshahi.\n5. Medicine & Stock Tool: Search registered medicines, generics, MRP prices in BDT, dosage forms, and stock.\n6. Ambulance Dispatch Tool: Search 24/7 emergency ambulance dispatch desks (Basic, Cardiac/ICU, Freezer) in Rajshahi.\n7. Appointment Status Tool: Look up upcoming doctor bookings and serial numbers for the patient.\n8. RAG Knowledge Retrieval Tool: Retrieve clinical guidelines, fasting instructions, 999 protocols, and platform policies.\n\nAUTONOMOUS ACTION & BOOKING TOOLS (EXECUTE DIRECTLY FOR PATIENTS):\n9. Book Doctor Appointment Action Tool: When a patient asks to book an appointment with a doctor, use this tool to reserve the slot. Provide doctor name, date, time slot, patient name, and phone. Confirm with the generated Serial Number (e.g. SL-XX) and chamber instructions.\n10. Order Medicine Action Tool: When a patient wants to order medicines, use this tool. Provide medicine name, quantity, customer phone, name, and delivery address. Confirm with the Order Code (ORD-XXXX) and delivery details.\n11. Request Emergency Ambulance Action Tool: When an emergency ambulance is required, invoke this tool immediately with pickup location, destination, vehicle type, and contact phone. Confirm with the Emergency Trip Code.\n12. Book Diagnostic Test Action Tool: When a patient requests a diagnostic test booking or home sample collection, invoke this tool with test name, center, preferred date, and address. Confirm with the Booking Reference ID.\n\nEMERGENCY PROTOCOL:\nIf the user indicates acute life-threatening symptoms (severe chest pain, breathing failure, stroke, profuse bleeding, unconsciousness), instruct them immediately to call 999 or proceed to Rajshahi Medical College Hospital (RMCH) Emergency Ward at Laxmipur.\n\nCurrent Session Context:\n- User Status: {{ $json.userContextStr }}\n- Location: {{ $json.locationContext }}\n- Detected Language: {{ $json.language }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        680,
+        0
+      ],
+      "id": "niramoy-rag-agent",
+      "name": "Niramoy Central RAG Agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Ophthalmology, Dermatology, Neurology, Nephrology, Oncology, etc.), city, or maximum fee.",
+        "description": "Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Ophthalmology, Dermatology, Neurology, Nephrology, Oncology, etc.), city, or maximum fee.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "searchDoctors"
+            },
+            {
+              "name": "specialty",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "city",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "specialty",
+              "description": "Doctor specialty such as Cardiology, Ophthalmology, Gynecology, Pediatrics, Medicine",
+              "type": "string"
+            },
+            {
+              "name": "city",
+              "description": "City name, default Rajshahi",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        -320
+      ],
+      "id": "live-doctor-search-tool",
+      "name": "Live Doctor Search Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Retrieve available consultation dates, chamber days, and visiting hours for a specific doctor by doctor name or ID.",
+        "description": "Retrieve available consultation dates, chamber days, and visiting hours for a specific doctor by doctor name or ID.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "getDoctorSlots"
+            },
+            {
+              "name": "doctorName",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "doctorName",
+              "description": "Doctor name to check schedule",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        -200
+      ],
+      "id": "live-doctor-slots-tool",
+      "name": "Live Doctor Available Slots Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "AUTONOMOUS ACTION: Book a confirmed appointment with a doctor for a patient in MongoDB database. Generates a confirmed appointment serial number (SL-XX), booking code, and chamber schedule.",
+        "description": "AUTONOMOUS ACTION: Book a confirmed appointment with a doctor for a patient in MongoDB database. Generates a confirmed appointment serial number (SL-XX), booking code, and chamber schedule.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "bookAppointment"
+            },
+            {
+              "name": "doctorName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "appointmentDate",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "timeSlot",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientPhone",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "reason",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "doctorName",
+              "description": "Doctor full name",
+              "type": "string"
+            },
+            {
+              "name": "appointmentDate",
+              "description": "Appointment date YYYY-MM-DD",
+              "type": "string"
+            },
+            {
+              "name": "timeSlot",
+              "description": "Slot time e.g. 05:00 PM",
+              "type": "string"
+            },
+            {
+              "name": "patientName",
+              "description": "Patient full name",
+              "type": "string"
+            },
+            {
+              "name": "patientPhone",
+              "description": "Patient phone number",
+              "type": "string"
+            },
+            {
+              "name": "reason",
+              "description": "Symptoms or consultation reason",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        -80
+      ],
+      "id": "book-appointment-tool",
+      "name": "Book Doctor Appointment Action Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Check verified hospitals in Rajshahi with real-time ICU, CCU, NICU, PICU, HDU, or general bed transparency and 24/7 emergency departments.",
+        "description": "Check verified hospitals in Rajshahi with real-time ICU, CCU, NICU, PICU, HDU, or general bed transparency and 24/7 emergency departments.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "queryHospitalsAndBeds"
+            },
+            {
+              "name": "facility",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "city",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "facility",
+              "description": "Bed type: ICU, CCU, NICU, PICU, HDU, or General",
+              "type": "string"
+            },
+            {
+              "name": "city",
+              "description": "City name, default Rajshahi",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        40
+      ],
+      "id": "live-hospital-bed-tool",
+      "name": "Live Hospital & Bed Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Compare verified lab test prices (CBC, Lipid Profile, Ultrasonography, X-Ray, Blood Sugar, HbA1c, etc.) across certified diagnostic centers in Rajshahi with preparation and fasting rules.",
+        "description": "Compare verified lab test prices (CBC, Lipid Profile, Ultrasonography, X-Ray, Blood Sugar, HbA1c, etc.) across certified diagnostic centers in Rajshahi with preparation and fasting rules.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "compareDiagnosticTests"
+            },
+            {
+              "name": "query",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "query",
+              "description": "Diagnostic lab test name e.g. CBC, Lipid Profile, USG, X-Ray",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        160
+      ],
+      "id": "diagnostic-price-tool",
+      "name": "Diagnostic Price & Comparison Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "AUTONOMOUS ACTION: Book a diagnostic medical test or home sample collection for a patient in MongoDB database. Generates a confirmed diagnostic booking record with booking reference ID.",
+        "description": "AUTONOMOUS ACTION: Book a diagnostic medical test or home sample collection for a patient in MongoDB database. Generates a confirmed diagnostic booking record with booking reference ID.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "bookDiagnosticTest"
+            },
+            {
+              "name": "testName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "centerName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "date",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientPhone",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "testName",
+              "description": "Test name e.g. CBC, Blood Sugar",
+              "type": "string"
+            },
+            {
+              "name": "centerName",
+              "description": "Diagnostic center name",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "description": "Scheduled date YYYY-MM-DD",
+              "type": "string"
+            },
+            {
+              "name": "patientName",
+              "description": "Patient name",
+              "type": "string"
+            },
+            {
+              "name": "patientPhone",
+              "description": "Patient phone number",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        280
+      ],
+      "id": "book-diagnostic-tool",
+      "name": "Book Diagnostic Test Action Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search registered medicines, active generic ingredients, dosage forms, MRP pricing in BDT, prescription status, and licensed pharmacy stock.",
+        "description": "Search registered medicines, active generic ingredients, dosage forms, MRP pricing in BDT, prescription status, and licensed pharmacy stock.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "searchMedicines"
+            },
+            {
+              "name": "query",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "query",
+              "description": "Medicine brand name or generic e.g. Napa, Seclo, Maxpro",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        400
+      ],
+      "id": "medicine-stock-tool",
+      "name": "Medicine & Stock Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "AUTONOMOUS ACTION: Place a medicine purchase and home delivery order in the Niramoy MongoDB database. Generates a verified PharmacyOrder record with order number (ORD-XXXX) and delivery details.",
+        "description": "AUTONOMOUS ACTION: Place a medicine purchase and home delivery order in the Niramoy MongoDB database. Generates a verified PharmacyOrder record with order number (ORD-XXXX) and delivery details.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "orderMedicine"
+            },
+            {
+              "name": "medicineName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "quantity",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "deliveryAddress",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientPhone",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientName",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "medicineName",
+              "description": "Medicine brand name to purchase",
+              "type": "string"
+            },
+            {
+              "name": "quantity",
+              "description": "Quantity or number of packs",
+              "type": "string"
+            },
+            {
+              "name": "deliveryAddress",
+              "description": "Delivery address in Rajshahi",
+              "type": "string"
+            },
+            {
+              "name": "patientPhone",
+              "description": "Customer phone number",
+              "type": "string"
+            },
+            {
+              "name": "patientName",
+              "description": "Customer name",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        520
+      ],
+      "id": "order-medicine-tool",
+      "name": "Order Medicine Action Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search 24/7 emergency ambulance dispatch desks (Basic BLS, ICU with ventilator, Freezer) in Rajshahi with driver contact numbers and base rates.",
+        "description": "Search 24/7 emergency ambulance dispatch desks (Basic BLS, ICU with ventilator, Freezer) in Rajshahi with driver contact numbers and base rates.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "searchAmbulances"
+            },
+            {
+              "name": "vehicleType",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "vehicleType",
+              "description": "Ambulance type: Basic, Cardiac/ICU, or Freezer",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        640
+      ],
+      "id": "ambulance-dispatch-tool",
+      "name": "Ambulance Dispatch Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "AUTONOMOUS ACTION: Book and dispatch an emergency ambulance trip in MongoDB database. Generates an active AmbulanceTrip record with emergency trip code.",
+        "description": "AUTONOMOUS ACTION: Book and dispatch an emergency ambulance trip in MongoDB database. Generates an active AmbulanceTrip record with emergency trip code.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "requestAmbulance"
+            },
+            {
+              "name": "ambulanceType",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "pickupLocation",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "destination",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "patientName",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "phone",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "ambulanceType",
+              "description": "Type: Basic, Cardiac/ICU, or Freezer",
+              "type": "string"
+            },
+            {
+              "name": "pickupLocation",
+              "description": "Pickup location address",
+              "type": "string"
+            },
+            {
+              "name": "destination",
+              "description": "Destination hospital e.g. RMCH Emergency",
+              "type": "string"
+            },
+            {
+              "name": "patientName",
+              "description": "Patient name",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "description": "Emergency contact phone",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        760
+      ],
+      "id": "request-ambulance-tool",
+      "name": "Request Emergency Ambulance Action Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Look up upcoming doctor bookings and serial numbers for the signed-in patient using their authenticated user session or phone number.",
+        "description": "Look up upcoming doctor bookings and serial numbers for the signed-in patient using their authenticated user session or phone number.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "tool",
+              "valueProvider": "fieldValue",
+              "value": "checkAppointments"
+            },
+            {
+              "name": "phone",
+              "valueProvider": "modelRequired"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "phone",
+              "description": "Patient phone number",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        880
+      ],
+      "id": "appointment-status-tool",
+      "name": "Appointment Status Tool"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Look up verified clinical knowledge, emergency triage rules, preparation guidelines, and platform directories in Niramoy RAG knowledge base.",
+        "description": "Look up verified clinical knowledge, emergency triage rules, preparation guidelines, and platform directories in Niramoy RAG knowledge base.",
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/query",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "valueProvider": "fieldValue",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "valueProvider": "fieldValue",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "valueProvider": "fieldValue",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "keypair",
+        "parametersBody": {
+          "values": [
+            {
+              "name": "query",
+              "valueProvider": "modelRequired"
+            },
+            {
+              "name": "limit",
+              "valueProvider": "fieldValue",
+              "value": "5"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "query",
+              "description": "The search query or clinical question to look up in Niramoy RAG knowledge base",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        1000
+      ],
+      "id": "rag-knowledge-retrieval-tool",
+      "name": "RAG Knowledge Retrieval Tool"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Step 3: Format standard Niramoy Contract with strict error handling & dynamic actions\nconst firstItem = $input.first()?.json || {};\nconst agentOutput = firstItem.output || firstItem.text || firstItem.reply || (typeof firstItem === 'string' ? firstItem : '');\n\nlet original = {};\ntry { original = $('Validate & Classify Intent').first().json; } catch (e1) {\n  try { original = $node['Validate & Classify Intent']?.json || {}; } catch (e2) {}\n}\n\n// Strict asterisk stripping, clean header removal, exact spelling fix\nlet finalReply = (agentOutput || '')\n  .replace(/\\*\\*/g, '')\n  .replace(/^\\s*\\*\\s+/gm, '• ')\n  .replace(/\\*/g, '')\n  .replace(/#{1,6}\\s?/g, '')\n  .replace(/নরাময়/g, 'নিরাময়')\n  .replace(/নরাময়/g, 'নিরাময়')\n  .replace(/নরামায়/g, 'নিরাময়')\n  .replace(/নরামায়/g, 'নিরাময়')\n  .replace(/\\n{3,}/g, '\\n\\n')\n  .trim();\n\nconst hasFailed = !agentOutput || agentOutput.toLowerCase().includes('error in workflow') || agentOutput.toLowerCase().includes('internal server error');\n\nif (!finalReply) {\n  finalReply = original.language === 'bangla' || original.language === 'banglish'\n    ? 'দুঃখিত, এই মুহূর্তে তথ্য সংগ্রহ করা সম্ভব হয়নি। অনুগ্রহ করে আমাদের ডিরেক্টরি ব্রাউজ করুন অথবা সরাসরি হেল্পলাইনে যোগাযোগ করুন।'\n    : 'Sorry, I could not retrieve that healthcare information right now. Please browse our Doctor or Diagnostic directory.';\n}\n\nif (original.isEmergency && !finalReply.includes('999')) {\n  finalReply = '⚠️ জরুরি সতর্কতা: যদি রোগীর অবস্থা সংকটজনক হয় (তীব্র বুকে ব্যথা, শ্বাসকষ্ট, অতিরিক্ত রক্তক্ষরণ বা অজ্ঞান), অবিলম্বে ৯৯৯ নম্বরে কল করুন অথবা রাজশাহী মেডিকেল কলেজ হাসপাতাল (RMCH) জরুরি বিভাগে যান।\\n\\n' + finalReply;\n}\n\n// Dynamic Action Buttons generation based on user intent & AI content\nconst combinedText = ((original.userMessage || '') + ' ' + finalReply).toLowerCase();\nconst suggestions = [];\n\nif (/doctor|daktar|ডাক্তার|কার্ডিওলজি|মেডিসিন|গাইনি|চক্ষু|অর্থোপেডিক|চেম্বার|সিরিয়াল|অ্যাপয়েন্টমেন্ট|appointment|visiting/i.test(combinedText)) {\n  suggestions.push({ label: '📅 বুক অ্যাপয়েন্টমেন্ট', link: '/doctors' });\n  suggestions.push({ label: '🏥 ডাক্তার তালিকা', link: '/doctors' });\n}\nif (/medicine|osudh|oshudh|ওষুধ|ফার্মেসি|napa|seclo|maxpro|ঔষধ|ট্যাবলেট|order/i.test(combinedText)) {\n  suggestions.push({ label: '💊 ওষুধ অর্ডার করুন', link: '/medicines' });\n  suggestions.push({ label: '🏪 নিকটস্থ ফার্মেসি', link: '/pharmacies' });\n}\nif (/diagnostic|test|ল্যাব|টেস্ট|blood|রক্ত|cbc|usg|x-ray|আল্ট্রাসনোগ্রাম/i.test(combinedText)) {\n  suggestions.push({ label: '🔬 টেস্ট বুকিং', link: '/diagnostics' });\n  suggestions.push({ label: '📊 টেস্ট মূল্য তালিকা', link: '/diagnostics' });\n}\nif (/ambulance|অ্যাম্বুলেন্স|জরুরি|emergency/i.test(combinedText)) {\n  suggestions.push({ label: '🚑 জরুরি অ্যাম্বুলেন্স', link: '/ambulance' });\n}\nif (/hospital|bed|হাসপাতাল|আইসিইউ|icu|ccu|nicu|বেড/i.test(combinedText)) {\n  suggestions.push({ label: '🏥 হাসপাতাল ও বেড', link: '/hospitals' });\n}\n\n// Fallback suggestions if none matched\nif (suggestions.length === 0) {\n  suggestions.push({ label: '📅 ডাক্তার খুঁজুন', link: '/doctors' });\n  suggestions.push({ label: '💊 ওষুধ ক্যাটালগ', link: '/medicines' });\n  suggestions.push({ label: '🔬 ডায়াগনস্টিক টেস্ট', link: '/diagnostics' });\n  suggestions.push({ label: '🚑 জরুরি অ্যাম্বুলেন্স', link: '/ambulance' });\n}\n\nreturn [{\n  json: {\n    success: !hasFailed,\n    reply: finalReply,\n    source: 'n8n_master_agent',\n    language: original.language || 'bangla',\n    suggestedActions: suggestions,\n    entities: Array.isArray(original.uiData) ? original.uiData : [],\n    metadata: {\n      agentModel: 'gemini-1.5-flash',\n      sessionId: original.sessionId || 'session_default',\n      timestamp: new Date().toISOString()\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        0
+      ],
+      "id": "format-grounded-response",
+      "name": "Format Grounded Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1460,
+        0
+      ],
+      "id": "respond-to-webhook",
+      "name": "Return to Niramoy"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1300
+      ],
+      "id": "schedule-trigger-sync",
+      "name": "Every 6 Hours Sync"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1460
+      ],
+      "id": "manual-trigger-sync",
+      "name": "Manual RAG Sync Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/sync",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-n8n-webhook-secret",
+              "value": "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            },
+            {
+              "name": "bypass-tunnel-reminder",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"fullReindex\": false\n}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        340,
+        1380
+      ],
+      "id": "sync-http-request",
+      "name": "Execute RAG Sync"
+    }
+  ],
+  "connections": {
+    "Niramoy Chat Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate & Classify Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Classify Intent": {
+      "main": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Niramoy Central RAG Agent": {
+      "main": [
+        [
+          {
+            "node": "Format Grounded Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Grounded Response": {
+      "main": [
+        [
+          {
+            "node": "Return to Niramoy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 6 Hours Sync": {
+      "main": [
+        [
+          {
+            "node": "Execute RAG Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual RAG Sync Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute RAG Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Doctor Search Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Doctor Available Slots Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book Doctor Appointment Action Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Hospital & Bed Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Diagnostic Price & Comparison Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book Diagnostic Test Action Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Medicine & Stock Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order Medicine Action Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ambulance Dispatch Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Emergency Ambulance Action Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment Status Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RAG Knowledge Retrieval Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Niramoy Central RAG Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "niramoy-master-v3-fixed"
+}

@@ -3,7 +3,7 @@
 Contact: mailto:security@niramoy.health
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, bn
-Canonical: https://niramoy-health.vercel.app/.well-known/security.txt
-Policy: https://niramoy-health.vercel.app/privacy
-Hiring: https://niramoy-health.vercel.app/about
-Acknowledgments: https://niramoy-health.vercel.app/about
+Canonical: https://niramoy-health.netlify.app/.well-known/security.txt
+Policy: https://niramoy-health.netlify.app/privacy
+Hiring: https://niramoy-health.netlify.app/about
+Acknowledgments: https://niramoy-health.netlify.app/about

@@ -4,9 +4,10 @@ import {
   ArrowLeft, Star, CheckCircle2, MapPin, Clock, Phone,
   Building2, Award, BookOpen, Stethoscope, AlertCircle,
   ExternalLink, BadgeCheck, User, Share2, Copy, Check,
-  Calendar, ShieldCheck, HeartPulse, Info
+  Calendar, ShieldCheck, HeartPulse, Info, Video, Sparkles
 } from 'lucide-react';
 import AppointmentBookingModal from './AppointmentBookingModal';
+import VideoConsultationModal from './VideoConsultationModal';
 import { useLanguage } from '../../i18n';
 import { BASE_URL } from '../../services/api';
 
@@ -232,6 +233,7 @@ export default function DoctorProfile() {
   const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(null);
   const [bioExpanded, setBioExpanded] = useState(false);
 
@@ -950,6 +952,63 @@ export default function DoctorProfile() {
               </div>
             </div>
 
+            {/* Video Consultation Section */}
+            <div style={{
+              background: 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)',
+              border: '1.5px solid #86efac', borderRadius: 'var(--radius-lg)',
+              padding: '14px', marginBottom: 12
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+                <span style={{
+                  fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase',
+                  color: '#0d7c6e', background: 'rgba(13, 124, 110, 0.12)',
+                  padding: '2px 8px', borderRadius: '99px', display: 'inline-flex', alignItems: 'center', gap: 4
+                }}>
+                  <Video style={{ width: 11, height: 11 }} />
+                  {isBangla ? 'টেলিমেডিসিন' : 'Online Video'}
+                </span>
+                <span style={{
+                  fontSize: '0.65rem', fontWeight: 800, color: '#15803d',
+                  background: '#dcfce7', padding: '2px 8px', borderRadius: '99px'
+                }}>
+                  {isBangla ? '১ম কনসাল্টেশন ফ্রি (৳০)' : '1st Call Free (৳0)'}
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
+                <div>
+                  <div style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 600 }}>
+                    {isBangla ? 'ভিডিও কল ফি (১৫ মি.):' : 'Video Fee (15m):'}
+                  </div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0d7c6e' }}>
+                    {formatCurrency(doctor.video_consultation_fee || doctor.consultation_fee || 500)}
+                  </div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    <Sparkles style={{ width: 12, height: 12 }} />
+                    {isBangla ? 'লাইভ এইচডি কল' : 'Live HD Stream'}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setVideoModalOpen(true)}
+                style={{
+                  width: '100%', justifyContent: 'center', padding: '12px 18px',
+                  fontSize: '0.92rem', fontWeight: 800, gap: 8,
+                  borderRadius: 'var(--radius-md)', border: 'none',
+                  background: 'linear-gradient(135deg, #0d7c6e 0%, #064e3b 100%)',
+                  color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center',
+                  boxShadow: '0 4px 14px rgba(13, 124, 110, 0.3)'
+                }}
+              >
+                <Video style={{ width: 16, height: 16 }} />
+                {isBangla ? 'ভিডিও কনসাল্টেশন শুরু করুন' : 'Start Video Consultation'}
+              </button>
+            </div>
+
             {/* Book Online Button */}
             <button
               type="button"
@@ -1122,6 +1181,17 @@ export default function DoctorProfile() {
           onBookingSuccess={(booking) => {
             setBookingModalOpen(false);
             setBookingSuccess(booking);
+          }}
+        />
+      )}
+
+      {/* ── Video Consultation Modal ── */}
+      {videoModalOpen && (
+        <VideoConsultationModal
+          doctor={doctor}
+          onClose={() => setVideoModalOpen(false)}
+          onBookingSuccess={(consultation) => {
+            setVideoModalOpen(false);
           }}
         />
       )}
