@@ -388,12 +388,15 @@ function Prescriptions() {
       <div
         style={{
           display: "flex",
+          flexWrap: "wrap",
           gap: "8px",
           marginBottom: "18px",
           background: "#f1f5f9",
-          padding: "4px",
+          padding: "5px",
           borderRadius: "12px",
-          width: "fit-content"
+          width: "100%",
+          maxWidth: "fit-content",
+          boxSizing: "border-box"
         }}
       >
         <button
@@ -403,12 +406,13 @@ function Prescriptions() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            padding: "8px 16px",
+            padding: "8px 14px",
             borderRadius: "8px",
             fontWeight: 600,
-            fontSize: "0.88rem",
+            fontSize: "0.84rem",
             cursor: "pointer",
             border: "none",
+            whiteSpace: "nowrap",
             background: tab === "ai_assistant" ? "#fff" : "transparent",
             color: tab === "ai_assistant" ? "#0d9488" : "#64748b",
             boxShadow: tab === "ai_assistant" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"
@@ -425,12 +429,13 @@ function Prescriptions() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            padding: "8px 16px",
+            padding: "8px 14px",
             borderRadius: "8px",
             fontWeight: 600,
-            fontSize: "0.88rem",
+            fontSize: "0.84rem",
             cursor: "pointer",
             border: "none",
+            whiteSpace: "nowrap",
             background: tab === "history" ? "#fff" : "transparent",
             color: tab === "history" ? "#0f172a" : "#64748b",
             boxShadow: tab === "history" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"
@@ -447,12 +452,13 @@ function Prescriptions() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            padding: "8px 16px",
+            padding: "8px 14px",
             borderRadius: "8px",
             fontWeight: 600,
-            fontSize: "0.88rem",
+            fontSize: "0.84rem",
             cursor: "pointer",
             border: "none",
+            whiteSpace: "nowrap",
             background: tab === "manual" ? "#fff" : "transparent",
             color: tab === "manual" ? "#0f172a" : "#64748b",
             boxShadow: tab === "manual" ? "0 1px 3px rgba(0,0,0,0.1)" : "none"

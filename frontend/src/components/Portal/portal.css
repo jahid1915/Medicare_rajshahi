@@ -1349,7 +1349,53 @@
     padding: 22px 14px;
   }
   .p-table-scroll table {
-    min-width: 600px;
+    min-width: 0;
+    width: 100%;
+    white-space: normal;
+  }
+  .p-table-scroll thead {
+    display: none;
+  }
+  .p-table-scroll tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .p-table-scroll tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    background: var(--p-bg);
+  }
+  .p-table-scroll tbody td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 4px 0;
+    border: 0;
+    white-space: normal;
+    text-align: left;
+    word-break: break-word;
+    width: 100%;
+  }
+  .p-table-scroll tbody td::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--p-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    display: block;
+  }
+  .p-table-scroll tbody td:last-child {
+    padding-top: 8px;
+    border-top: 1px dashed var(--p-line);
+    align-items: flex-start;
   }
   .p-topbar .p-breadcrumb strong {
     font-size: 11px;

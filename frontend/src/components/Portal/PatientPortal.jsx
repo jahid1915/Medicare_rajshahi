@@ -137,17 +137,17 @@ function PassportBannerCard({ profile, healthPass, c, user: propUser }) {
     <div style={{
       background: "linear-gradient(135deg, #0d7c6e 0%, #064e46 100%)",
       borderRadius: "18px",
-      padding: "24px",
+      padding: "20px",
       color: "#ffffff",
       marginBottom: "24px",
       boxShadow: "0 10px 30px rgba(13, 124, 110, 0.2)",
       display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-      gap: "24px",
+      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+      gap: "20px",
       alignItems: "center"
     }}>
-      <div>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
           <span style={{
             background: "rgba(255, 255, 255, 0.2)",
             color: "#ffffff",
@@ -174,30 +174,22 @@ function PassportBannerCard({ profile, healthPass, c, user: propUser }) {
           </span>
         </div>
 
-        <h3 style={{ fontSize: "1.4rem", fontWeight: 900, margin: "0 0 6px 0", letterSpacing: "-0.01em" }}>
+        <h3 style={{ fontSize: "1.35rem", fontWeight: 900, margin: "0 0 8px 0", letterSpacing: "-0.01em", color: "#ffffff" }}>
           {profile?.name || user?.name || "Patient Member"}
         </h3>
 
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", fontSize: "0.84rem", opacity: 0.95, marginBottom: "16px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 14px", fontSize: "0.84rem", opacity: 0.95, marginBottom: "16px", wordBreak: "break-word" }}>
           <span><strong>ID:</strong> {healthPass?.publicId || profile?.patient_id || user?.patient_id || "NIR-RAJ-2026-84729"}</span>
-          <span>•</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-            <MapPin size={13} color="#5eead4" />
+          <span>
+            <MapPin size={13} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
             <strong>{c("Address:", "ঠিকানা:")}</strong> {profile?.address || user?.address || "Kazihata, Rajshahi, Bangladesh"}
           </span>
-          <span>•</span>
           <span><strong>{c("Blood Group:", "রক্তের গ্রুপ:")}</strong> {profile?.blood_group || user?.blood_group || "B+"}</span>
           {(profile?.phone || user?.phone) && (
-            <>
-              <span>•</span>
-              <span><strong>{c("Phone:", "ফোন:")}</strong> {profile?.phone || user?.phone}</span>
-            </>
+            <span><strong>{c("Phone:", "ফোন:")}</strong> {profile?.phone || user?.phone}</span>
           )}
           {(profile?.allergies || user?.allergies) && (
-            <>
-              <span>•</span>
-              <span><strong>{c("Allergies:", "অ্যালার্জি:")}</strong> {(profile?.allergies || user?.allergies).split(",")[0]}</span>
-            </>
+            <span><strong>{c("Allergies:", "অ্যালার্জি:")}</strong> {(profile?.allergies || user?.allergies).split(",")[0]}</span>
           )}
         </div>
 

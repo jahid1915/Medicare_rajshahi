@@ -41,32 +41,32 @@ export default function WhatIfSimulator() {
   const isSevereBottleneck = simBedOccupancy > 90 || simWaitTime > 45 || simStaffWorkload > 90;
 
   return (
-    <div style={{ padding: '24px', color: 'var(--text-main)' }}>
+    <div style={{ padding: '16px', color: 'var(--text-main)', maxWidth: '100%', boxSizing: 'border-box' }}>
       {/* Header Title */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', gap: '16px' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', gap: '14px' }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
             <span className="badge badge-primary">🎮 Hospital "What-If" Control Room</span>
             <span className="badge badge-info">Monte Carlo Scenario Engine</span>
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 900 }}>Operational Scenario Simulator</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+          <h1 style={{ fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', fontWeight: 900, margin: '0 0 6px' }}>Operational Scenario Simulator</h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', margin: 0 }}>
             Test hypothetical emergency surges, staff shortages, or capacity changes to predict hospital bottlenecks before they occur.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={resetParameters} className="btn btn-secondary">
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', width: '100%' }}>
+          <button onClick={resetParameters} className="btn btn-secondary" style={{ whiteSpace: 'nowrap' }}>
             <RotateCcw style={{ width: 16, height: 16 }} /> Reset Defaults
           </button>
-          <button onClick={handleRunSimulation} disabled={isSimulating} className="btn btn-primary" style={{ padding: '10px 24px' }}>
+          <button onClick={handleRunSimulation} disabled={isSimulating} className="btn btn-primary" style={{ padding: '10px 20px', whiteSpace: 'nowrap' }}>
             {isSimulating ? <Sparkles className="animate-spin" style={{ width: 16, height: 16 }} /> : <Play style={{ width: 16, height: 16 }} />}
             {isSimulating ? 'Running Model...' : 'Execute Simulation'}
           </button>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
         {/* LEFT COLUMN: SIMULATION CONTROLS */}
         <div className="dashboard-card" style={{ height: 'fit-content' }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>

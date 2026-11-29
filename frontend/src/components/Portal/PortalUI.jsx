@@ -291,7 +291,7 @@ export function Table({ columns, rows, caption }) {
           {rows.map((row, i) => (
             <tr key={row._id || row.publicId || i}>
               {columns.map((col) => (
-                <td key={col.key}>
+                <td key={col.key} data-label={col.label || ""}>
                   {col.render ? col.render(row) : String(row[col.key] ?? "—")}
                 </td>
               ))}

@@ -361,34 +361,34 @@ export default function DashboardLayout() {
               onClick={() => setMobileOpen(true)}
               style={{
                 background: 'var(--color-bg-muted, #f1f5f9)', border: 'none', cursor: 'pointer',
-                color: 'var(--color-text-primary, #0f172a)', width: 44, height: 44,
+                color: 'var(--color-text-primary, #0f172a)', width: 38, height: 38,
                 borderRadius: 'var(--radius-md, 8px)', display: 'flex',
                 alignItems: 'center', justifyContent: 'center', flexShrink: 0
               }}
               aria-label="Open navigation menu"
             >
-              <Menu style={{ width: 22, height: 22 }} />
+              <Menu style={{ width: 20, height: 20 }} />
             </button>
-            <Link to="/" style={{ textDecoration: 'none', minWidth: 0, display: 'flex', alignItems: 'center' }}>
+            <Link to="/" style={{ textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0, display: 'flex', alignItems: 'center' }}>
               <NiramoyLogo size="sm" showTagline={false} />
             </Link>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <LanguageToggle variant="default" />
             <button
               onClick={() => navigate(location.pathname.startsWith('/doctor-portal') ? '/doctor-portal/messages' : '/dashboard')}
               style={{
                 background: 'var(--color-bg-muted, #f1f5f9)', border: 'none', cursor: 'pointer',
-                color: 'var(--color-text-secondary, #475569)', width: 44, height: 44,
+                color: 'var(--color-text-secondary, #475569)', width: 36, height: 36,
                 borderRadius: 'var(--radius-md, 8px)', display: 'flex',
-                alignItems: 'center', justifyContent: 'center', position: 'relative'
+                alignItems: 'center', justifyContent: 'center', position: 'relative', flexShrink: 0
               }}
               aria-label="Notifications"
             >
-              <Bell style={{ width: 19, height: 19 }} />
+              <Bell style={{ width: 17, height: 17 }} />
               <span style={{
-                position: 'absolute', top: 9, right: 9, width: 8, height: 8,
+                position: 'absolute', top: 7, right: 7, width: 7, height: 7,
                 borderRadius: '50%', background: 'var(--color-primary, #0d7c6e)'
               }} />
             </button>

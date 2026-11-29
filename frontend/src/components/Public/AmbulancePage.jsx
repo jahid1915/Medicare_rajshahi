@@ -279,20 +279,20 @@ export default function AmbulancePage() {
       </div>
 
       {/* 2. MAIN HERO SECTION (Luminous, airy medical card matching Doctor & Blood Bank) */}
-      <div style={{ maxWidth: '1240px', margin: '24px auto 0', padding: '0 20px' }}>
-        <section style={{
+      <div style={{ maxWidth: '1240px', margin: '24px auto 0', padding: '0 14px' }}>
+        <section className="niramoy-ambulance-hero" style={{
           background: 'linear-gradient(135deg, #fef2f2 0%, #ffffff 42%, #f0fdfa 100%)',
           borderRadius: '24px',
           border: '1.5px solid rgba(239, 68, 68, 0.15)',
           boxShadow: '0 12px 36px -4px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(220, 38, 38, 0.03)',
-          padding: '36px 40px',
+          padding: '32px 24px',
           position: 'relative',
           overflow: 'hidden'
         }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '36px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: '28px',
             alignItems: 'center'
           }}>
             {/* Left Content Column */}

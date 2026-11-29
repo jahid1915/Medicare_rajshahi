@@ -1061,7 +1061,7 @@ export default function HospitalSearchPage({ onViewHospital }) {
           pointerEvents: 'none'
         }} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 0.95fr)', alignItems: 'center', gap: '32px' }}>
+        <div className="niramoy-hero-split" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 0.95fr)', alignItems: 'center', gap: '32px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
               <span style={{

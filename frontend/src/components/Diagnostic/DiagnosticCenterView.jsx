@@ -701,7 +701,7 @@ export default function DiagnosticCenterView() {
           pointerEvents: 'none'
         }} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.95fr', alignItems: 'center', gap: '32px' }}>
+        <div className="niramoy-hero-split" style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.95fr', alignItems: 'center', gap: '32px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
               <span style={{
@@ -836,7 +836,7 @@ export default function DiagnosticCenterView() {
             </div>
 
             {/* 4 Clean Luminous Stat Badges */}
-            <div style={{
+            <div className="niramoy-4col-to-2col" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
               gap: '8px',

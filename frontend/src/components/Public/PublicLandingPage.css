@@ -823,18 +823,34 @@
   }
 }
 
+@media (max-width: 900px) {
+  .cinematic-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+
+  .cinematic-hero__scene-badge {
+    position: static;
+    align-self: flex-start;
+    max-width: 100%;
+    margin-top: 2px;
+  }
+}
+
 @media (max-width: 640px) {
   .cinematic-hero {
-    min-height: 88vh;
-    padding: calc(var(--navbar-height, 60px) + 20px) 16px 44px;
+    min-height: auto;
+    padding: calc(var(--navbar-height, 64px) + 28px) 16px 36px;
   }
 
   .cinematic-hero__title {
-    font-size: 2.1rem;
+    font-size: 2rem;
   }
 
   .cinematic-hero__subtitle {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
   }
 
   .cinematic-hero__actions {
@@ -850,9 +866,17 @@
 
   .cinematic-hero__trust {
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
     border-radius: 16px;
     padding: 12px 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cinematic-hero__scene-badge {
+    font-size: 0.76rem;
+    padding: 7px 14px;
   }
 
   .cinematic-trust-divider {

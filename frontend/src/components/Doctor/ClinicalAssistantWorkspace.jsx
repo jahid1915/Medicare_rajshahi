@@ -421,8 +421,8 @@ export default function ClinicalAssistantWorkspace({ initialAppointmentId = null
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <label style={{ fontSize: "0.85rem", fontWeight: 600, color: "#334155" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", width: "100%" }}>
+          <label style={{ fontSize: "0.85rem", fontWeight: 600, color: "#334155", whiteSpace: "nowrap" }}>
             Patient Consultation:
           </label>
           <select
@@ -435,7 +435,9 @@ export default function ClinicalAssistantWorkspace({ initialAppointmentId = null
               fontSize: "0.9rem",
               background: "#f8fafc",
               fontWeight: 500,
-              minWidth: "260px"
+              flex: "1 1 200px",
+              minWidth: 0,
+              maxWidth: "100%"
             }}
           >
             {validAppointments.length === 0 ? (
@@ -680,7 +682,7 @@ export default function ClinicalAssistantWorkspace({ initialAppointmentId = null
       )}
 
       {/* ── TWO-COLUMN CLINICAL WORKSPACE ───────────────────────────────── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.25fr", gap: "24px", alignItems: "start" }}>
+      <div className="niramoy-hero-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.25fr", gap: "24px", alignItems: "start" }}>
         {/* ═══════════════════════════════════════════════════════════════════════
             LEFT COLUMN: AI SYMPTOM ANALYSIS & CLINICAL DECISION SUPPORT
             ═══════════════════════════════════════════════════════════════════════ */}
@@ -1333,7 +1335,7 @@ export default function ClinicalAssistantWorkspace({ initialAppointmentId = null
                       </button>
                     </div>
 
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: "8px" }}>
                       <div>
                         <label style={{ fontSize: "0.75rem", fontWeight: 600, color: "#64748b" }}>Dosage Schedule</label>
                         <select

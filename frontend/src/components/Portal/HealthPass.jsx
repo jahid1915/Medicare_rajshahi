@@ -738,19 +738,16 @@ export default function HealthPass() {
                   ✓ {c("Verified Patient", "যাচাইকৃত রোগী")}
                 </span>
               </div>
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", fontSize: "0.85rem", opacity: 0.95, margin: "6px 0 2px 0" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                  <MapPin size={13} color="#5eead4" />
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", fontSize: "0.85rem", opacity: 0.95, margin: "6px 0 2px 0" }}>
+                <span>
+                  <MapPin size={13} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
                   <strong>{c("Address:", "ঠিকানা:")}</strong> {passportData?.address || user?.address || "Kazihata, Rajshahi, Bangladesh"}
                 </span>
                 {(passportData?.phone || user?.phone) && (
-                  <>
-                    <span>•</span>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                      <Phone size={12} color="#5eead4" />
-                      <strong>{c("Phone:", "ফোন:")}</strong> {passportData?.phone || user?.phone}
-                    </span>
-                  </>
+                  <span>
+                    <Phone size={12} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
+                    <strong>{c("Phone:", "ফোন:")}</strong> {passportData?.phone || user?.phone}
+                  </span>
                 )}
               </div>
               <p style={{ margin: "4px 0 0 0", fontSize: "0.82rem", opacity: 0.8, fontWeight: 500 }}>

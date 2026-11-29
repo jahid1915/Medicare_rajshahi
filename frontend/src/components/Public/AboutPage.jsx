@@ -108,7 +108,8 @@ export default function AboutPage() {
             fontWeight: 900,
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
-            margin: '0 0 16px 0'
+            margin: '0 0 16px 0',
+            color: '#ffffff'
           }}>
             {isBangla ? 'নিরাময় সম্পর্কে জানুন' : 'About Niramoy'}
           </h1>

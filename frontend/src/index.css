@@ -4594,3 +4594,25 @@ body.lang-bn .specialty-title {
     margin: 0;
   }
 }
+
+/* ═══ Global Mobile Responsive Helpers (<= 900px & <= 640px) ═══ */
+@media (max-width: 900px) {
+  .niramoy-hero-split {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .niramoy-map-split {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .niramoy-4col-to-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .niramoy-ambulance-hero {
+    padding: 22px 16px !important;
+    border-radius: 18px !important;
+  }
+}

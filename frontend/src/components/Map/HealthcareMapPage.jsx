@@ -218,7 +218,7 @@ export default function HealthcareMapPage() {
           }}>
             <Compass size={14} /> NIRAMOY EASY MAP &amp; GPS NAVIGATION
           </div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 900, margin: '0 0 8px 0', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 900, margin: '0 0 8px 0', letterSpacing: '-0.02em', color: '#ffffff' }}>
             Interactive Healthcare Map
           </h1>
           <p style={{ fontSize: '0.98rem', color: 'rgba(255,255,255,0.9)', maxWidth: '720px', margin: 0, lineHeight: 1.5 }}>
@@ -404,7 +404,7 @@ export default function HealthcareMapPage() {
         </div>
 
         {/* Layout: Map and Sidebar List */}
-        <div style={{
+        <div className="niramoy-map-split" style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(0, 1.6fr) minmax(320px, 1fr)',
           gap: '20px',
@@ -415,13 +415,13 @@ export default function HealthcareMapPage() {
             background: '#ffffff', borderRadius: '18px', border: '1px solid #e2e8f0',
             padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <MapPin size={18} style={{ color: '#0d7c6e' }} />
                 <span style={{ fontWeight: 800, fontSize: '0.95rem', color: '#1e293b' }}>
                   Rajshahi Map View
                 </span>
-                <span style={{ fontSize: '0.78rem', background: '#f1f5f9', color: '#475569', padding: '2px 8px', borderRadius: '99px', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.78rem', background: '#f1f5f9', color: '#475569', padding: '2px 8px', borderRadius: '99px', fontWeight: 600, whiteSpace: 'nowrap' }}>
                   {filteredItems.length} markers
                 </span>
               </div>

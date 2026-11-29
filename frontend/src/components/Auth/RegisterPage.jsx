@@ -508,12 +508,12 @@ export default function RegisterPage() {
                         type="button"
                         onClick={() => setPatientForm(p => ({ ...p, channel: 'whatsapp' }))}
                         style={{
-                          padding: '9px 6px', border: 'none', borderRadius: '8px',
+                          padding: '9px 4px', border: 'none', borderRadius: '8px',
                           background: patientForm.channel === 'whatsapp' ? '#25D366' : 'transparent',
                           color: patientForm.channel === 'whatsapp' ? 'white' : 'var(--color-text-muted)',
-                          fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
+                          fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', whiteSpace: 'nowrap',
                           boxShadow: patientForm.channel === 'whatsapp' ? '0 2px 8px rgba(37,211,102,0.35)' : 'none',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
                           transition: 'all 0.2s ease'
                         }}
                       >

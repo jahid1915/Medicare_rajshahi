@@ -250,11 +250,11 @@ export default function HospitalResourceDashboard({ hospitalId: propHospitalId, 
         </div>
 
         {/* Facility Dropdown Switcher */}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-          <label htmlFor="hospital-select" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#475569" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", width: "100%" }}>
+          <label htmlFor="hospital-select" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#475569", whiteSpace: "nowrap" }}>
             Active Facility:
           </label>
-          <div style={{ position: "relative" }}>
+          <div style={{ position: "relative", flex: "1 1 200px", minWidth: 0, maxWidth: "340px" }}>
             <select
               id="hospital-select"
               value={selectedHospitalId}
@@ -269,7 +269,8 @@ export default function HospitalResourceDashboard({ hospitalId: propHospitalId, 
                 fontWeight: 700,
                 color: "#0f172a",
                 cursor: "pointer",
-                maxWidth: "320px"
+                width: "100%",
+                maxWidth: "100%"
               }}
             >
               {availableHospitals.map((h) => (

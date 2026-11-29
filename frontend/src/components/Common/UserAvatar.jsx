@@ -127,9 +127,14 @@ export function FemaleAvatarShape({ size = 32, className = '' }) {
  *    - If gender is 'male' (or default): renders MaleAvatarShape
  */
 export default function UserAvatar({ user, size = 32, className = '' }) {
+  const [imgError, setImgError] = React.useState(false);
   const avatarUrl = user?.avatar || user?.profile_picture || user?.imageUrl;
 
-  if (avatarUrl) {
+  React.useEffect(() => {
+    setImgError(false);
+  }, [avatarUrl]);
+
+  if (avatarUrl && !imgError) {
     return (
       <div
         className={className}
@@ -146,6 +151,7 @@ export default function UserAvatar({ user, size = 32, className = '' }) {
         <img
           src={avatarUrl}
           alt={user?.name || 'User'}
+          onError={() => setImgError(true)}
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>

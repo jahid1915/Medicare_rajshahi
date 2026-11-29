@@ -769,7 +769,7 @@ export function AdminSecurity({ onChanged }) {
 
       {/* Tab 1: Credentials & Password */}
       {activeTab === 'credentials' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
           {/* Admin Profile Identity Card */}
           <section className="console-panel" style={{ margin: 0 }}>
             <h2 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>

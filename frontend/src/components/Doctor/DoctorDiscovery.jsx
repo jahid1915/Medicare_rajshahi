@@ -689,7 +689,7 @@ export default function DoctorDiscovery() {
           </div>
 
           {stats && (
-            <div style={{
+            <div className="niramoy-4col-to-2col" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
               gap: '8px',

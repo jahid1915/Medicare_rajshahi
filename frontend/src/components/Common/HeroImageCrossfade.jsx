@@ -110,26 +110,28 @@ export default function HeroImageCrossfade({
         <div
           style={{
             position: 'absolute',
-            bottom: '12px',
-            left: '12px',
-            right: '12px',
+            bottom: '10px',
+            left: '10px',
+            right: '10px',
             background: 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(10px)',
             WebkitBackdropFilter: 'blur(10px)',
             borderRadius: '12px',
-            padding: '8px 14px',
+            padding: '7px 12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '6px 10px',
             boxShadow: '0 4px 14px rgba(0, 0, 0, 0.12)',
             zIndex: 4
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            {BadgeIcon && <BadgeIcon size={16} color="#0d7c6e" style={{ flexShrink: 0 }} />}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: '1 1 auto' }}>
+            {BadgeIcon && <BadgeIcon size={15} color="#0d7c6e" style={{ flexShrink: 0 }} />}
             <span
               style={{
-                fontSize: '0.80rem',
+                fontSize: '0.76rem',
                 fontWeight: 800,
                 color: '#0f2a42',
                 whiteSpace: 'nowrap',
@@ -167,13 +169,16 @@ export default function HeroImageCrossfade({
                     title={`Slide ${dotIdx + 1}`}
                     style={{
                       width: dotIdx === currentIndex ? '14px' : '6px',
+                      minWidth: dotIdx === currentIndex ? '14px' : '6px',
                       height: '6px',
+                      minHeight: '6px',
                       borderRadius: '999px',
                       background: dotIdx === currentIndex ? '#0d7c6e' : '#cbd5e1',
                       border: 'none',
                       padding: 0,
                       cursor: 'pointer',
-                      transition: 'all 0.3s ease'
+                      transition: 'all 0.3s ease',
+                      flexShrink: 0
                     }}
                   />
                 ))}
