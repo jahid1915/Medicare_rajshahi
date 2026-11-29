@@ -586,14 +586,15 @@ export default function HealthPass() {
     a.remove();
   };
 
+  const isLocalDevHost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
   const getScannableOrigin = () => {
     if (qrTargetMode === "localhost") {
       return window.location.origin;
     }
-    const isLocalhost =
-      window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1";
-    if (isLocalhost && networkInfo?.lanIp && networkInfo.lanIp !== "localhost") {
+    if (isLocalDevHost && networkInfo?.lanIp && networkInfo.lanIp !== "localhost") {
       return `http://${networkInfo.lanIp}:${window.location.port || 3000}`;
     }
     return window.location.origin;
@@ -639,17 +640,24 @@ export default function HealthPass() {
 
   return (
     <>
+      <style>{`
+        .hp-hero { background: linear-gradient(135deg, #0d7c6e 0%, #064e46 50%, #0f2a42 100%); border-radius: 24px; padding: 26px 30px; color: #ffffff; margin-bottom: 22px; box-shadow: 0 14px 34px rgba(13, 124, 110, 0.22); }
+        .hp-main-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-bottom: 28px; }
+        .hp-card { background: #ffffff; border-radius: 20px; border: 2px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.04); padding: 26px; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; }
+        .hp-record-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 12px; cursor: pointer; transition: all 0.15s ease; gap: 10px; }
+        .hp-record-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .hp-scanner-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        @media (max-width: 640px) {
+          .hp-hero { padding: 18px 16px; border-radius: 18px; margin-bottom: 16px; }
+          .hp-main-grid { gap: 16px; margin-bottom: 20px; }
+          .hp-card { padding: 16px 14px; border-radius: 16px; }
+          .hp-scanner-btns > button { flex: 1 1 auto; justify-content: center; }
+          .hp-record-row { flex-direction: column; align-items: stretch; }
+          .hp-record-actions { justify-content: flex-end; }
+        }
+      `}</style>
       {/* ═══ Universal Health Identity Hero Banner ═══ */}
-      <div
-        style={{
-          background: "linear-gradient(135deg, #0d7c6e 0%, #064e46 50%, #0f2a42 100%)",
-          borderRadius: "24px",
-          padding: "26px 30px",
-          color: "#ffffff",
-          marginBottom: "24px",
-          boxShadow: "0 14px 34px rgba(13, 124, 110, 0.22)",
-        }}
-      >
+      <div className="hp-hero">
         <div
           style={{
             display: "flex",
@@ -839,7 +847,7 @@ export default function HealthPass() {
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          <div className="hp-scanner-btns">
             <input
               ref={mobileCameraInputRef}
               type="file"
@@ -1085,18 +1093,12 @@ export default function HealthPass() {
       </div>
 
       {/* ═══ UNIFIED 2-COLUMN HEALTH PASSPORT WORKSPACE ═══ */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "24px", marginBottom: "28px" }}>
+      <div className="hp-main-grid">
         
         {/* ═══ COLUMN 1: LIVE HEALTH PASSPORT QR CARD ═══ */}
         <div
+          className="hp-card"
           style={{
-            background: "#ffffff",
-            borderRadius: "20px",
-            border: "2px solid #e2e8f0",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.04)",
-            padding: "26px",
-            display: "flex",
-            flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
             position: "relative",
@@ -1125,7 +1127,8 @@ export default function HealthPass() {
             </div>
           </div>
 
-          {/* QR Destination / Network Mode Switcher */}
+          {/* QR Destination / Network Mode Switcher (Local Dev Only) */}
+          {isLocalDevHost && (
           <div
             style={{
               display: "flex",
@@ -1138,6 +1141,7 @@ export default function HealthPass() {
               width: "100%",
               marginBottom: "14px",
               boxSizing: "border-box",
+              flexWrap: "wrap"
             }}
           >
             <button
@@ -1190,6 +1194,7 @@ export default function HealthPass() {
               <span>💻 {c("This PC (Localhost)", "এই পিসি (Localhost)")}</span>
             </button>
           </div>
+          )}
 
           {/* QR Box */}
           <div
@@ -1261,7 +1266,8 @@ export default function HealthPass() {
             )}
           </div>
 
-          {/* Wi-Fi / Local Area Guidance */}
+          {/* Wi-Fi / Phone Scan Guidance */}
+          {isLocalDevHost ? (
           <div
             style={{
               background: qrTargetMode === "network" ? "#f0fdf4" : "#f8fafc",
@@ -1287,6 +1293,33 @@ export default function HealthPass() {
               )}
             </span>
           </div>
+          ) : (
+          <div
+            style={{
+              background: "#f0fdfa",
+              border: "1px solid #99f6e4",
+              borderRadius: "10px",
+              padding: "8px 12px",
+              fontSize: "0.76rem",
+              color: "#0f766e",
+              textAlign: "left",
+              width: "100%",
+              marginBottom: "14px",
+              boxSizing: "border-box",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <span>📱</span>
+            <span>
+              {c(
+                "Scan with any phone camera to open your read-only Niramoy Health Passport dashboard.",
+                "যেকোনো ফোনের ক্যামেরা দিয়ে এই QR স্ক্যান করলেই আপনার রিড-অনলি হেলথ পাসপোর্ট ড্যাশবোর্ড ওপেন হবে।"
+              )}
+            </span>
+          </div>
+          )}
 
           {/* Live Share Link with Copy Toast */}
           {url && (
@@ -1419,17 +1452,7 @@ export default function HealthPass() {
         </div>
 
         {/* ═══ COLUMN 2: SELECT REPORTS TO INCLUDE IN QR PASSPORT ═══ */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "20px",
-            border: "2px solid #e2e8f0",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.04)",
-            padding: "26px",
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
+        <div className="hp-card">
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px", flexWrap: "wrap", gap: "10px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <div
@@ -1504,16 +1527,10 @@ export default function HealthPass() {
                   <div
                     key={r.publicId}
                     onClick={() => handleToggleRecord(r.publicId)}
+                    className="hp-record-row"
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "12px 14px",
-                      borderRadius: "12px",
                       background: isChecked ? "#f0fdfa" : "#f8fafc",
                       border: `1.5px solid ${isChecked ? "#0d7c6e" : "#e2e8f0"}`,
-                      cursor: "pointer",
-                      transition: "all 0.15s ease",
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "12px", flex: 1, minWidth: 0 }}>
@@ -1547,7 +1564,7 @@ export default function HealthPass() {
                       </div>
                     </div>
 
-                      <div style={{ display: "flex", gap: "6px", flexShrink: 0, marginLeft: "8px" }}>
+                      <div className="hp-record-actions">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -2201,26 +2218,32 @@ export function PublicHealthPass() {
   };
 
   return (
-    <div className="niramoy-portal p-public-pass" style={{ maxWidth: "860px", margin: "0 auto", padding: "16px" }}>
+    <div className="niramoy-portal p-public-pass php-shell" style={{ maxWidth: "860px", margin: "0 auto", boxSizing: "border-box" }}>
+      <style>{`
+        .php-shell { padding: 20px 16px 56px; }
+        .php-topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #ffffff; border-radius: 16px; border: 1.5px solid #e2e8f0; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 10px; }
+        .php-hero { background: linear-gradient(135deg, #0d7c6e 0%, #064e46 50%, #0f2a42 100%); border-radius: 22px; padding: 24px; color: #ffffff; margin-bottom: 18px; box-shadow: 0 12px 30px rgba(13, 124, 110, 0.2); }
+        .php-emergency { background: #fef2f2; border: 2px solid #ef4444; border-radius: 18px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(239, 68, 68, 0.08); }
+        .php-emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; font-size: 0.85rem; }
+        .php-report-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .php-report-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+        .php-report-btn { border-radius: 10px; padding: 9px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+        @media (max-width: 640px) {
+          .php-shell { padding: 12px 12px 84px; }
+          .php-topbar { padding: 10px 14px; border-radius: 14px; margin-bottom: 14px; }
+          .php-hero { padding: 18px 16px; border-radius: 18px; margin-bottom: 14px; }
+          .php-emergency { padding: 14px; border-radius: 16px; margin-bottom: 16px; }
+          .php-emergency-grid { grid-template-columns: 1fr; }
+          .php-report-card { padding: 14px; flex-direction: column; align-items: stretch; }
+          .php-report-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+          .php-report-btn { width: 100%; padding: 10px 12px; }
+        }
+      `}</style>
       <div className="p-pass-container">
         {/* Top Uniform Read-Only QR Header */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "12px 18px",
-            background: "#ffffff",
-            borderRadius: "16px",
-            border: "1.5px solid #e2e8f0",
-            marginBottom: "20px",
-            boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
-            flexWrap: "wrap",
-            gap: "10px",
-          }}
-        >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#0d7c6e", fontWeight: 900, fontSize: "1.12rem" }}>
-            <ShieldCheck size={26} color="#0d7c6e" />
+        <div className="php-topbar">
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#0d7c6e", fontWeight: 900, fontSize: "1.06rem" }}>
+            <ShieldCheck size={24} color="#0d7c6e" />
             <span>Niramoy Health Passport</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
@@ -2236,10 +2259,11 @@ export function PublicHealthPass() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "4px",
+                whiteSpace: "nowrap",
               }}
             >
               <Lock size={11} />
-              {c("Read-Only QR Reports Dashboard", "শুধুমাত্র দেখার জন্য QR রিপোর্ট ড্যাশবোর্ড")}
+              {c("Read-Only QR Reports Dashboard", "শুধুমাত্র দেখার জন্য QR রিপোর্ট")}
             </span>
             <button
               onClick={() => setLanguage(lang === "bn" ? "en" : "bn")}
@@ -2251,6 +2275,7 @@ export function PublicHealthPass() {
                 fontSize: "0.76rem",
                 fontWeight: 700,
                 cursor: "pointer",
+                whiteSpace: "nowrap",
               }}
             >
               {lang === "bn" ? "EN" : "বাংলা"}
@@ -2312,16 +2337,7 @@ export function PublicHealthPass() {
           <>
             {/* ═══ PATIENT HEALTH IDENTITY HERO CARD ═══ */}
             {landing.patient && (
-              <div
-                style={{
-                  background: "linear-gradient(135deg, #0d7c6e 0%, #064e46 50%, #0f2a42 100%)",
-                  borderRadius: "22px",
-                  padding: "24px",
-                  color: "#ffffff",
-                  marginBottom: "20px",
-                  boxShadow: "0 12px 30px rgba(13, 124, 110, 0.2)",
-                }}
-              >
+              <div className="php-hero">
                 <div
                   style={{
                     display: "flex",
@@ -2392,54 +2408,39 @@ export function PublicHealthPass() {
                     display: "flex",
                     flexWrap: "wrap",
                     alignItems: "center",
-                    gap: "12px",
-                    fontSize: "0.84rem",
+                    gap: "6px 14px",
+                    fontSize: "0.82rem",
                     opacity: 0.95,
                   }}
                 >
                   {landing.patient.address && (
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                      <MapPin size={13} color="#5eead4" />
-                      {landing.patient.address}
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <MapPin size={13} color="#5eead4" style={{ flexShrink: 0 }} />
+                      <span>{landing.patient.address}</span>
                     </span>
                   )}
                   {landing.patient.phone && (
-                    <>
-                      <span>•</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                        <Phone size={12} color="#5eead4" />
-                        {landing.patient.phone}
-                      </span>
-                    </>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <Phone size={12} color="#5eead4" style={{ flexShrink: 0 }} />
+                      <span>{landing.patient.phone}</span>
+                    </span>
                   )}
                   {landing.expiresAt && (
-                    <>
-                      <span>•</span>
-                      <span style={{ fontSize: "0.76rem", opacity: 0.8 }}>
-                        {c("Valid through", "মেয়াদ")}: {new Date(landing.expiresAt).toLocaleDateString()}
-                      </span>
-                    </>
+                    <span style={{ fontSize: "0.75rem", opacity: 0.85 }}>
+                      {c("Valid through", "মেয়াদ")}: {new Date(landing.expiresAt).toLocaleDateString()}
+                    </span>
                   )}
                 </div>
               </div>
             )}
 
             {/* ═══ EMERGENCY CLINICAL SUMMARY BOX (MODE C) ═══ */}
-            <div
-              style={{
-                background: "#fef2f2",
-                border: "2px solid #ef4444",
-                borderRadius: "18px",
-                padding: "20px",
-                marginBottom: "22px",
-                boxShadow: "0 8px 24px rgba(239, 68, 68, 0.08)",
-              }}
-            >
+            <div className="php-emergency">
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
                 <span style={{ fontSize: "1.3rem" }}>🚨</span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 900, color: "#991b1b" }}>
-                    {c("Emergency Medical Profile (First Responders)", "জরুরি স্বাস্থ্য তথ্য সারাংশ (ফার্স্ট রেসপন্ডার)")}
+                  <h3 style={{ margin: 0, fontSize: "1.02rem", fontWeight: 900, color: "#991b1b" }}>
+                    {c("Emergency Medical Profile & Health History", "জরুরি স্বাস্থ্য তথ্য ও ইতিহাস")}
                   </h3>
                   <span style={{ fontSize: "0.76rem", color: "#7f1d1d" }}>
                     {c("Instant critical summary for doctors and emergency personnel", "জরুরি চিকিৎসার জন্য প্রয়োজনীয় স্বাস্থ্য তথ্য")}
@@ -2447,14 +2448,7 @@ export function PublicHealthPass() {
                 </div>
               </div>
 
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                  gap: "12px",
-                  fontSize: "0.85rem",
-                }}
-              >
+              <div className="php-emergency-grid">
                 <div style={{ background: "#ffffff", padding: "12px", borderRadius: "10px", border: "1px solid #fecaca" }}>
                   <strong style={{ color: "#9f1239", display: "block", marginBottom: "4px", fontSize: "0.78rem" }}>
                     ⚠️ {c("Critical Allergies", "অ্যালার্জি")}:
@@ -2481,6 +2475,28 @@ export function PublicHealthPass() {
                     {landing.patient?.current_medications || c("None documented", "কোনোটি নথিবদ্ধ নেই")}
                   </span>
                 </div>
+
+                {landing.patient?.medical_history && (
+                  <div style={{ background: "#ffffff", padding: "12px", borderRadius: "10px", border: "1px solid #fecaca" }}>
+                    <strong style={{ color: "#4338ca", display: "block", marginBottom: "4px", fontSize: "0.78rem" }}>
+                      🩺 {c("Past Medical History", "পূর্ববর্তী চিকিৎসার ইতিহাস")}:
+                    </strong>
+                    <span style={{ color: "#0f172a", fontWeight: 600 }}>
+                      {landing.patient.medical_history}
+                    </span>
+                  </div>
+                )}
+
+                {landing.patient?.previous_surgeries && (
+                  <div style={{ background: "#ffffff", padding: "12px", borderRadius: "10px", border: "1px solid #fecaca" }}>
+                    <strong style={{ color: "#9a3412", display: "block", marginBottom: "4px", fontSize: "0.78rem" }}>
+                      🏥 {c("Previous Surgeries", "পূর্ববর্তী সার্জারি")}:
+                    </strong>
+                    <span style={{ color: "#0f172a", fontWeight: 600 }}>
+                      {landing.patient.previous_surgeries}
+                    </span>
+                  </div>
+                )}
 
                 {landing.patient?.emergency_contact?.phone && (
                   <div style={{ background: "#eff6ff", padding: "12px", borderRadius: "10px", border: "1px solid #bfdbfe" }}>
@@ -2608,22 +2624,8 @@ export function PublicHealthPass() {
                 return filteredRecs.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                   {filteredRecs.map((r) => (
-                    <div
-                      key={r.publicId}
-                      style={{
-                        background: "#ffffff",
-                        border: "1.5px solid #e2e8f0",
-                        borderRadius: "14px",
-                        padding: "16px 18px",
-                        boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        flexWrap: "wrap",
-                        gap: "12px",
-                      }}
-                    >
-                      <div style={{ flex: 1, minWidth: "220px" }}>
+                    <div key={r.publicId} className="php-report-card">
+                      <div style={{ flex: "1 1 260px", minWidth: 0 }}>
                         <div
                           style={{
                             display: "flex",
@@ -2692,22 +2694,15 @@ export function PublicHealthPass() {
                         )}
                       </div>
 
-                      <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                      <div className="php-report-actions">
                         <button
                           type="button"
                           onClick={() => handleOpenPreview(r)}
+                          className="php-report-btn"
                           style={{
                             background: "#f0fdfa",
                             color: "#0d7c6e",
                             border: "1.5px solid #99f6e4",
-                            borderRadius: "10px",
-                            padding: "9px 14px",
-                            fontSize: "0.82rem",
-                            fontWeight: 700,
-                            cursor: "pointer",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "6px",
                           }}
                         >
                           <Eye size={14} />
@@ -2717,18 +2712,11 @@ export function PublicHealthPass() {
                           type="button"
                           onClick={() => handleDownloadRecord(r)}
                           disabled={downloadingId === r.publicId}
+                          className="php-report-btn"
                           style={{
                             background: "#0d7c6e",
                             color: "#ffffff",
                             border: "none",
-                            borderRadius: "10px",
-                            padding: "9px 16px",
-                            fontSize: "0.82rem",
-                            fontWeight: 700,
-                            cursor: "pointer",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "6px",
                             boxShadow: "0 2px 8px rgba(13, 124, 110, 0.2)",
                           }}
                         >

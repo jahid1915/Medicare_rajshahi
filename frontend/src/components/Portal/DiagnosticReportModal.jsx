@@ -118,18 +118,18 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
 
   return (
     <div
+      className="drm-overlay"
       style={{
         position: "fixed",
         inset: 0,
         zIndex: 99999,
-        background: "rgba(15, 23, 42, 0.78)",
+        background: "rgba(15, 23, 42, 0.8)",
         backdropFilter: "blur(6px)",
         WebkitBackdropFilter: "blur(6px)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "flex-start",
-        padding: "20px 16px",
         overflowY: "auto",
         boxSizing: "border-box"
       }}
@@ -137,96 +137,97 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
         if (e.target === e.currentTarget) onClose();
       }}
     >
+      <style>{`
+        .drm-overlay { padding: 20px 16px 40px; }
+        .drm-topbar { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; color: #ffffff; }
+        .drm-topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+        .drm-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .drm-btn { border: none; border-radius: 8px; padding: 8px 13px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+        .drm-sheet { width: 100%; max-width: 760px; min-height: 1020px; background: #ffffff; border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); padding: 36px 42px; box-sizing: border-box; color: #0f172a; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; position: relative; }
+        .drm-meta-grid { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; display: grid; grid-template-columns: 1.8fr 1.3fr 0.6fr 0.8fr 1.5fr; row-gap: 10px; column-gap: 12px; }
+        .drm-meta-span2 { grid-column: span 2; }
+        .drm-table-wrap { border: 1px solid #cbd5e1; border-radius: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
+        .drm-mobile-results { display: none; }
+        .drm-comments-row { display: grid; grid-template-columns: 125px 1fr; gap: 10px; align-items: baseline; }
+        .drm-sig-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: flex-end; margin-top: auto; padding-top: 14px; border-top: 1px solid #e2e8f0; margin-bottom: 16px; }
+        .drm-footer { border-top: 1px solid #cbd5e1; padding-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.7rem; color: #64748b; }
+        @media (max-width: 640px) {
+          .drm-overlay { padding: 10px 8px 80px; }
+          .drm-topbar { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 10px; }
+          .drm-topbar-actions { justify-content: flex-end; }
+          .drm-btn { padding: 7px 11px; font-size: 0.78rem; }
+          .drm-sheet { min-height: auto; padding: 18px 14px; border-radius: 12px; }
+          .drm-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 12px; column-gap: 10px; row-gap: 8px; }
+          .drm-meta-span2 { grid-column: span 1; }
+          .drm-table-wrap { display: none; }
+          .drm-mobile-results { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+          .drm-comments-row { grid-template-columns: 1fr; gap: 2px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; }
+          .drm-sig-grid { grid-template-columns: 1fr; gap: 14px; }
+          .drm-section-label { letter-spacing: 0.9px !important; font-size: 0.78rem !important; }
+        }
+      `}</style>
       {/* Top Floating Control Bar */}
-      <div
-        className="no-print"
-        style={{
-          width: "100%",
-          maxWidth: "800px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "14px",
-          color: "#ffffff"
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ fontSize: "1rem", fontWeight: 800 }}>
-            {isBangla ? "অফিসিয়াল ল্যাব রিপোর্ট প্রিভিউ (A4)" : "Official Laboratory Report Preview (A4)"}
+      <div className="no-print drm-topbar">
+        <div className="drm-topbar-left">
+          <span style={{ fontSize: "0.96rem", fontWeight: 800, lineHeight: 1.25 }}>
+            {isBangla ? "অফিসিয়াল ল্যাব রিপোর্ট প্রিভিউ" : "Official Report Preview"}
           </span>
           <span
             style={{
-              fontSize: "0.72rem",
+              fontSize: "0.7rem",
               background: "#0d7c6e",
               color: "#ffffff",
-              padding: "2px 8px",
+              padding: "2px 9px",
               borderRadius: "999px",
-              fontWeight: 700
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+              flexShrink: 0
             }}
           >
             A4 Standard
           </span>
         </div>
 
-        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <div className="drm-topbar-actions">
           <button
             type="button"
             onClick={handlePrint}
+            className="drm-btn"
             style={{
               background: "#ffffff",
               color: "#0f172a",
-              border: "none",
-              borderRadius: "8px",
-              padding: "8px 14px",
-              fontSize: "0.82rem",
-              fontWeight: 700,
-              cursor: "pointer",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
               boxShadow: "0 2px 6px rgba(0,0,0,0.15)"
             }}
           >
             <Printer size={15} />
-            <span>{isBangla ? "প্রিন্ট করুন" : "Print Report"}</span>
+            <span>{isBangla ? "প্রিন্ট" : "Print"}</span>
           </button>
 
           {onDownload && (
             <button
               type="button"
               onClick={onDownload}
+              className="drm-btn"
               style={{
                 background: "#0d7c6e",
                 color: "#ffffff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "8px 14px",
-                fontSize: "0.82rem",
-                fontWeight: 700,
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
                 boxShadow: "0 2px 8px rgba(13, 124, 110, 0.4)"
               }}
             >
               <Download size={15} />
-              <span>{isBangla ? "পিডিএফ ডাউনলোড" : "Download PDF"}</span>
+              <span>{isBangla ? "PDF ডাউনলোড" : "Download PDF"}</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={onClose}
+            aria-label={isBangla ? "বন্ধ করুন" : "Close preview"}
+            className="drm-btn"
             style={{
               background: "rgba(255, 255, 255, 0.2)",
               color: "#ffffff",
-              border: "none",
-              borderRadius: "8px",
-              padding: "8px 10px",
-              cursor: "pointer",
-              display: "inline-flex",
-              alignItems: "center"
+              padding: "8px 10px"
             }}
           >
             <X size={18} />
@@ -234,25 +235,11 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
         </div>
       </div>
 
-      {/* ═══ STRICT SINGLE-PAGE A4 REPORT SHEET ═══ */}
+      {/* ═══ RESPONSIVE A4 REPORT SHEET ═══ */}
       <div
         ref={printRef}
         id="a4-printable-report"
-        style={{
-          width: "100%",
-          maxWidth: "760px",
-          minHeight: "1020px",
-          background: "#ffffff",
-          borderRadius: "4px",
-          boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
-          padding: "36px 42px",
-          boxSizing: "border-box",
-          color: "#0f172a",
-          fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif",
-          display: "flex",
-          flexDirection: "column",
-          position: "relative"
-        }}
+        className="drm-sheet"
       >
         {/* 1. Header: Niramoy Branding & Diagnostic Lab */}
         <div style={{ marginBottom: "12px" }}>
@@ -279,53 +266,41 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
         </div>
 
         {/* 3. Patient & Order Information Box */}
-        <div
-          style={{
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-            padding: "12px 16px",
-            marginBottom: "18px",
-            display: "grid",
-            gridTemplateColumns: "1.8fr 1.3fr 0.6fr 0.8fr 1.5fr",
-            rowGap: "10px",
-            columnGap: "12px"
-          }}
-        >
+        <div className="drm-meta-grid">
           {/* Row 1 */}
           <div>
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>PATIENT</div>
-            <div style={{ fontSize: "0.88rem", fontWeight: 800, color: "#0f172a" }}>{pName}</div>
+            <div style={{ fontSize: "0.86rem", fontWeight: 800, color: "#0f172a" }}>{pName}</div>
           </div>
           <div>
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>DATE OF BIRTH</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#0f172a" }}>{pDob}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#0f172a" }}>{pDob}</div>
           </div>
           <div>
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>AGE</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#0f172a" }}>{pAge}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#0f172a" }}>{pAge}</div>
           </div>
           <div>
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>SEX</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#0f172a" }}>{pSex}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#0f172a" }}>{pSex}</div>
           </div>
           <div>
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>MRN</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 800, color: "#0f172a" }}>{mrn}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 800, color: "#0f172a", wordBreak: "break-all" }}>{mrn}</div>
           </div>
 
           {/* Row 2 */}
-          <div style={{ gridColumn: "span 2" }}>
+          <div className="drm-meta-span2">
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>ORDERING PHYSICIAN</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 800, color: "#0f172a" }}>{physician}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 800, color: "#0f172a" }}>{physician}</div>
           </div>
-          <div style={{ gridColumn: "span 2" }}>
+          <div className="drm-meta-span2">
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>COLLECTED</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#0f172a" }}>{collectedDate}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#0f172a" }}>{collectedDate}</div>
           </div>
           <div>
             <div style={{ fontSize: "0.62rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>REPORTED</div>
-            <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#0f172a" }}>{reportedDate}</div>
+            <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#0f172a" }}>{reportedDate}</div>
           </div>
         </div>
 
@@ -350,13 +325,13 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
           </div>
         ) : (
         <>
-        <div style={{ fontSize: "0.88rem", fontWeight: 900, color: "#0b4d68", letterSpacing: "2px", textTransform: "uppercase", marginBottom: "8px" }}>
-          R E S U L T S
+        <div className="drm-section-label" style={{ fontSize: "0.86rem", fontWeight: 900, color: "#0b4d68", letterSpacing: "2px", textTransform: "uppercase", marginBottom: "8px" }}>
+          RESULTS
         </div>
 
         {/* 5. RESULTS Table */}
-        <div style={{ border: "1px solid #cbd5e1", borderRadius: "4px", overflow: "hidden", marginBottom: "16px" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.8rem" }}>
+        <div className="drm-table-wrap">
+          <table style={{ width: "100%", minWidth: "500px", borderCollapse: "collapse", textAlign: "left", fontSize: "0.8rem" }}>
             <thead>
               <tr style={{ background: "#0b4d68", color: "#ffffff" }}>
                 <th style={{ padding: "7px 12px", fontWeight: 800, width: "32%" }}>Test</th>
@@ -415,16 +390,53 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
           </table>
         </div>
 
+        {/* Mobile Stacked Results View (Zero Horizontal Scroll on Phones) */}
+        <div className="drm-mobile-results">
+          {parameters.map((param, idx) => {
+            const isFlagged = Boolean(param.flag);
+            return (
+              <div
+                key={idx}
+                style={{
+                  border: `1px solid ${isFlagged ? "#fecaca" : "#e2e8f0"}`,
+                  background: isFlagged ? "#fef2f2" : idx % 2 === 0 ? "#ffffff" : "#f8fafc",
+                  borderRadius: "8px",
+                  padding: "10px 12px",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "8px" }}>
+                  <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0f172a" }}>{param.test}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
+                    <span style={{ fontSize: "0.86rem", fontWeight: 900, color: isFlagged ? "#b91c1c" : "#0b4d68" }}>
+                      {param.result} {param.units}
+                    </span>
+                    {isFlagged && (
+                      <span style={{ background: "#991b1b", color: "#ffffff", fontSize: "0.64rem", fontWeight: 900, padding: "2px 6px", borderRadius: "4px" }}>
+                        {param.flag}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {param.range && (
+                  <div style={{ fontSize: "0.72rem", color: "#64748b", marginTop: "3px" }}>
+                    Reference Range: <strong style={{ color: "#334155" }}>{param.range}</strong>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
         {/* 6. COMMENTS & INTERPRETATION */}
         <div style={{ marginBottom: "18px" }}>
-          <div style={{ fontSize: "0.8rem", fontWeight: 900, color: "#0b4d68", letterSpacing: "1.8px", textTransform: "uppercase", marginBottom: "8px" }}>
-            C O M M E N T S   &   I N T E R P R E T A T I O N
+          <div className="drm-section-label" style={{ fontSize: "0.8rem", fontWeight: 900, color: "#0b4d68", letterSpacing: "1.4px", textTransform: "uppercase", marginBottom: "8px" }}>
+            COMMENTS &amp; INTERPRETATION
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "0.78rem" }}>
             {comments.map((cItem, i) => (
-              <div key={i} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: "10px", alignItems: "baseline" }}>
+              <div key={i} className="drm-comments-row">
                 <span style={{ fontWeight: 800, color: "#0b4d68" }}>{cItem.key}</span>
-                <span style={{ color: "#334155", lineHeight: "1.4" }}>{cItem.text}</span>
+                <span style={{ color: "#334155", lineHeight: "1.45" }}>{cItem.text}</span>
               </div>
             ))}
           </div>
@@ -433,18 +445,7 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
         )}
 
         {/* 7. Doctor Review & Signature Section ("doctor check kore sign dibe shei option o raikho") */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1.15fr",
-            gap: "20px",
-            alignItems: "flex-end",
-            marginTop: "auto",
-            paddingTop: "14px",
-            borderTop: "1px solid #e2e8f0",
-            marginBottom: "16px"
-          }}
-        >
+        <div className="drm-sig-grid">
           {/* Left Column: Reviewing Pathologist & Script Signature */}
           <div>
             <div
@@ -498,16 +499,7 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
         </div>
 
         {/* 8. Footer (Strictly at bottom of A4 Page 1) */}
-        <div
-          style={{
-            borderTop: "1px solid #cbd5e1",
-            paddingTop: "8px",
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: "0.7rem",
-            color: "#64748b"
-          }}
-        >
+        <div className="drm-footer">
           <div>
             {record.hospitalOrLabName || "Brookmore Diagnostic Laboratory"} • CLIA #34D2098765 • DGHS Reg: #9842
           </div>
