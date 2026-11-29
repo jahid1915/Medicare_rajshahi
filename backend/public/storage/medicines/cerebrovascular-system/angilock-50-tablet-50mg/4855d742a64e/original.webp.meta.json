@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/angilock-50-tablet-50mg/4855d742a64e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4855d742a64e36c7b6d862afeaf238303036e40746a80edfd941e0222a92c1c4",
-  "size": 15204,
+  "checksumSha256": "cd2678698abfe760578b3e6e92db648fcfe8b37523ca2467688122682047496f",
+  "size": 15470,
   "uploadedAt": "2026-10-28T07:54:40.295Z",
   "medicineSlug": "angilock-50-tablet-50mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 340
+  "height": 340,
+  "updatedAt": "2026-11-29T00:59:14.701Z"
 }

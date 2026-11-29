@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/tryptin-25-tablet-25mg/e982354eed9a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b2080b10479daf0c3db6b2c6271b6832301db084b498cf4cb61e7c946fe4a01c",
-  "size": 11078,
+  "checksumSha256": "6ed6e74929d01ff83cbbceb7a9372c50a4d7f2f26e4b0b86dcd099b650fd347f",
+  "size": 17214,
   "uploadedAt": "2026-10-28T07:59:57.718Z",
   "medicineSlug": "tryptin-25-tablet-25mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:14.164Z"
 }

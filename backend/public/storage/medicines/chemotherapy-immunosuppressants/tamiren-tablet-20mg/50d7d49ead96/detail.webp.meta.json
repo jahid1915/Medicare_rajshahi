@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/tamiren-tablet-20mg/50d7d49ead96/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3564ab79ec197fc4459b99db606ab1af84b3ec7cda633d3120e2ff82dbdfc30b",
-  "size": 12806,
+  "checksumSha256": "22b6e3984205ad1591aac774f69264cbcc833a0bfc841e5a9be81547b9c5e96d",
+  "size": 20500,
   "uploadedAt": "2026-10-28T07:58:51.511Z",
   "medicineSlug": "tamiren-tablet-20mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:20.255Z"
 }

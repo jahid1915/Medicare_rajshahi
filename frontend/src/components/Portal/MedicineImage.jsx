@@ -6,7 +6,8 @@ import { BASE_URL } from '../../services/api';
 const resolveBackendAssetUrl = (url) => {
   if (!url || typeof url !== 'string') return '';
   if (/^https?:\/\//i.test(url)) return url;
-  if (url.startsWith('/api/') && /^https?:\/\//i.test(BASE_URL)) {
+  const isLocalDevHost = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+  if (!isLocalDevHost && url.startsWith('/api/') && /^https?:\/\//i.test(BASE_URL)) {
     const backendOrigin = BASE_URL.replace(/\/api\/?$/, '');
     return `${backendOrigin}${url}`;
   }
@@ -15,9 +16,8 @@ const resolveBackendAssetUrl = (url) => {
 
 export default function MedicineImage({ medicine = {}, className = '', priority = false, size = 'auto' }) {
   const c = useCopy();
-  const [failed, setFailed] = useState(false);
+  const [attemptIndex, setAttemptIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
-  const [attemptFallback, setAttemptFallback] = useState(false);
 
   const p = medicine.product_info || {};
   const name = p.name || medicine.brand_name || 'Medicine';
@@ -31,17 +31,18 @@ export default function MedicineImage({ medicine = {}, className = '', priority 
 
   const resolvedPrimary = resolveBackendAssetUrl(primarySrc);
   const resolvedThumb = resolveBackendAssetUrl(thumbSrc);
-  const relativeFallback = typeof primarySrc === 'string' && primarySrc.startsWith('/api/') ? primarySrc : '';
+  const relativeDetail = typeof primarySrc === 'string' && primarySrc.startsWith('/api/') ? primarySrc : '';
+  const relativeThumb = typeof thumbSrc === 'string' && thumbSrc.startsWith('/api/') ? thumbSrc : '';
+
+  const candidates = Array.from(new Set([resolvedPrimary, resolvedThumb, relativeDetail, relativeThumb].filter(Boolean)));
 
   useEffect(() => {
-    setFailed(false);
+    setAttemptIndex(0);
     setLoaded(false);
-    setAttemptFallback(false);
-  }, [resolvedPrimary]);
+  }, [primarySrc, thumbSrc]);
 
-  const currentSrc = attemptFallback
-    ? (resolvedThumb && resolvedThumb !== resolvedPrimary ? resolvedThumb : relativeFallback || resolvedPrimary)
-    : resolvedPrimary;
+  const failed = attemptIndex >= candidates.length;
+  const currentSrc = !failed ? candidates[attemptIndex] : '';
 
   const safe = typeof currentSrc === 'string' && currentSrc.length > 0 && (/^https?:\/\//i.test(currentSrc) || /^\/(?!\/)/.test(currentSrc));
   const key = String(p.id || medicine._id || name);
@@ -49,12 +50,7 @@ export default function MedicineImage({ medicine = {}, className = '', priority 
   const Icon = /injection/i.test(form) ? Syringe : /inhaler/i.test(form) ? Wind : /syrup|solution|drop|lotion|suspension/i.test(form) ? Droplets : /tablet|capsule/i.test(form) ? Pill : Package;
 
   const handleError = () => {
-    const hasAlternate = (resolvedThumb && resolvedThumb !== resolvedPrimary) || (relativeFallback && relativeFallback !== resolvedPrimary);
-    if (!attemptFallback && hasAlternate) {
-      setAttemptFallback(true);
-    } else {
-      setFailed(true);
-    }
+    setAttemptIndex((idx) => idx + 1);
   };
 
   return (
@@ -62,7 +58,7 @@ export default function MedicineImage({ medicine = {}, className = '', priority 
       {safe && !failed ? (
         <img
           src={currentSrc}
-          srcSet={!attemptFallback && resolvedThumb && resolvedThumb !== resolvedPrimary ? `${resolvedThumb} 300w, ${resolvedPrimary} 600w` : undefined}
+          srcSet={attemptIndex === 0 && resolvedThumb && resolvedThumb !== resolvedPrimary ? `${resolvedThumb} 300w, ${resolvedPrimary} 600w` : undefined}
           sizes="(max-width: 600px) 160px, (max-width: 1200px) 240px, 400px"
           alt={name}
           loading={priority ? 'eager' : 'lazy'}

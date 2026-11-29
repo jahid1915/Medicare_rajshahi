@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/finix-10-capsule-capsule-10mg/e725f4c1ed24/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "96cd8b515fb81c1adda9e52652737bec5890e8697b205b7379a5ade19f5941fc",
-  "size": 10856,
+  "checksumSha256": "dabf9f654b22d9588e55ed4da145524999e69da5da4760afd4f316628adca1d8",
+  "size": 18478,
   "uploadedAt": "2026-10-28T08:02:48.028Z",
   "medicineSlug": "finix-10-capsule-capsule-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:34.677Z"
 }

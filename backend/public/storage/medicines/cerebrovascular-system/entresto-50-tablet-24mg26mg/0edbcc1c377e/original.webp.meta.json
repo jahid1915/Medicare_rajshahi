@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/entresto-50-tablet-24mg26mg/0edbcc1c377e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0edbcc1c377e87a8f42a9b1697c7f02f6ea5550dbd6368843691e5cb4d3b3365",
-  "size": 27292,
+  "checksumSha256": "f3f07d93aa716052e9720867ab25577aa2c1531fab31982a381421dd16f557a3",
+  "size": 26136,
   "uploadedAt": "2026-10-28T07:54:51.641Z",
   "medicineSlug": "entresto-50-tablet-24mg26mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 340
+  "height": 340,
+  "updatedAt": "2026-11-29T00:59:15.436Z"
 }

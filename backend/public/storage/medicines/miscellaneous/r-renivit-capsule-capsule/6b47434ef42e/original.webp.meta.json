@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/r-renivit-capsule-capsule/6b47434ef42e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6b47434ef42e8e0ab8ea341bbcd3f6ab28a192884aa90f2b21a3f9a583f9e095",
-  "size": 19372,
+  "checksumSha256": "0f2a1cc3ca5d90707777700f195fb2e9bb02b804a7cf994153e9e9eb76c3418d",
+  "size": 14288,
   "uploadedAt": "2026-10-28T07:55:59.271Z",
   "medicineSlug": "r-renivit-capsule-capsule",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:40.511Z"
 }

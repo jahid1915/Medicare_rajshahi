@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/ace-orange-flavour-100ml-syrup-syrup-100ml/fe7c95afac69/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fdc150cf9d98733be59df34f650b150633a26424d1eeffdb10b3c0cd4be1b094",
-  "size": 3268,
+  "checksumSha256": "765e836325154d56277bc8bd2c04821ff3fccb0298d2526342cef23a31809860",
+  "size": 7212,
   "uploadedAt": "2026-10-28T08:01:22.669Z",
   "medicineSlug": "ace-orange-flavour-100ml-syrup-syrup-100ml",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:04.422Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/joinix-ts-tablet-600mg750mg/bda7450a6195/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "515c4d80e241a798dd8e5fd77d94fe5536984210b9162ccbe124062f3fe747ae",
-  "size": 12646,
+  "checksumSha256": "110df8579907611f34653e4581d7a41946acd9123c78521c109a8f0d0fb4d14a",
+  "size": 19726,
   "uploadedAt": "2026-10-28T08:04:46.853Z",
   "medicineSlug": "joinix-ts-tablet-600mg750mg",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:11.322Z"
 }

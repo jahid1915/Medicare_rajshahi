@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calbo-d-tablet-200iu/0afe75c0ab24/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "67a3a778a1bdeff6ab7ea18c40e5df203006df34337028c4ba75371a19ea1f6f",
-  "size": 11946,
+  "checksumSha256": "cc50569ee2646995c623d3d9eaa6cc952772351ab12c915232e344ac7040864c",
+  "size": 15230,
   "uploadedAt": "2026-10-28T08:01:52.924Z",
   "medicineSlug": "calbo-d-tablet-200iu",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:46.524Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/plagrin-75-tablet-75mg/26745905124e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "91b68257d1efe244f6d9790af9a75ade85f910549a5af70d2d9e1863385b508a",
-  "size": 15960,
+  "checksumSha256": "4000494bea412852cbb659b68fbaf0a13e5b72bbf8e0998a7db42512fe40f170",
+  "size": 25724,
   "uploadedAt": "2026-10-28T07:55:09.091Z",
   "medicineSlug": "plagrin-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:16.559Z"
 }

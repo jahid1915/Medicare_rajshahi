@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/nebanol-10gm-powder-other-other-10gm/d8c1d359c2b4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d8c1d359c2b4b071755081ca16ce03f13cd5d2bca54cc3204b0a7b4f10e52498",
-  "size": 14726,
+  "checksumSha256": "def5bb3ba53915a7c48770fe01f8f2837b02cc09f34807313def618ac1a907c3",
+  "size": 9208,
   "uploadedAt": "2026-10-28T07:57:16.205Z",
   "medicineSlug": "nebanol-10gm-powder-other-other-10gm",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:31.617Z"
 }

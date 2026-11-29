@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-d-tablet-200iu/defb7390533c/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6f31890afa95a3fdf42a8d5a1a3b5e7e9d2d2a52ff0b3cecadacb79e089c96fb",
-  "size": 5068,
+  "checksumSha256": "e6b25743a5d9bf218f50b863a74584e63f51be9d86a4b1424299461f831332ef",
+  "size": 7590,
   "uploadedAt": "2026-10-28T08:01:53.805Z",
   "medicineSlug": "calboral-d-tablet-200iu",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:46.590Z"
 }

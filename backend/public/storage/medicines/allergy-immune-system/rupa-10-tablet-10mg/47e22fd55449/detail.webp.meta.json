@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/rupa-10-tablet-10mg/47e22fd55449/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a887908971ab076a27fa48916e58a7d068b83e6f18dde85938ad8ab2459383ba",
-  "size": 12014,
+  "checksumSha256": "8cfc8dc7f462906358fa4dc42cd40f4261c3743ea1a7e63f975d28cd7b5fbb4d",
+  "size": 18712,
   "uploadedAt": "2026-10-28T08:03:38.771Z",
   "medicineSlug": "rupa-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:03.558Z"
 }

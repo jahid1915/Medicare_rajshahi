@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/ecosprin-plus-tablet-75mg/bb677adc0fea/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3f3d55ce4158f27bb51a9d31812599fc24dd99785ca886e1a781b6580dfd5ad1",
-  "size": 4264,
+  "checksumSha256": "1c525ff6c95904dc5497714a40e4f4ce4332288b991c14ae313c2226f7221f28",
+  "size": 7660,
   "uploadedAt": "2026-10-28T07:54:50.007Z",
   "medicineSlug": "ecosprin-plus-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.363Z"
 }

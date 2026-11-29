@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/lijenta-5-tablet-5mg/3ffa058c8c94/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "56452bf49194b7ca0bf190decfd3252335f49d59700ade9a95afe32dc9c0a40f",
-  "size": 13596,
+  "checksumSha256": "e17a0388ccaf79d4357f8afc34a5bc27b9f9dbb7617f5b021e9711e1a2680c9f",
+  "size": 21064,
   "uploadedAt": "2026-10-28T08:00:21.332Z",
   "medicineSlug": "lijenta-5-tablet-5mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.588Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/prasurel-10-tablet-10mg/6469eac46754/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6469eac467542b22a43520cc09f9ed476721b96be01f2d2fc11e00ffc782afaf",
-  "size": 14664,
+  "checksumSha256": "44946905fcc100859623f5f57e4b78f5a99b1cbbbaf6713ec060bd4475be92d1",
+  "size": 14952,
   "uploadedAt": "2026-10-28T07:55:10.078Z",
   "medicineSlug": "prasurel-10-tablet-10mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:16.623Z"
 }

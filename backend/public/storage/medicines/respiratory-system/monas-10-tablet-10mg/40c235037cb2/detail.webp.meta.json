@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/monas-10-tablet-10mg/40c235037cb2/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a228683c0e4ee44c4435a98cc2a2972351429e1b2f01bd27e90ee3f72374c02c",
-  "size": 19588,
+  "checksumSha256": "d86e210e55104dc2bd386cf5ef48ef8e5c8ed98eedb3efd7bac417561d13fca8",
+  "size": 35820,
   "uploadedAt": "2026-10-28T08:03:53.808Z",
   "medicineSlug": "monas-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:44.118Z"
 }

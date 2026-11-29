@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/feglo-fz-tablet-225mg/21ac7499af97/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "84232b6357a15ee0024ed33390e48d9b96aeab629fc1105c78f0796d04770136",
-  "size": 4928,
+  "checksumSha256": "dacee938f4480dc5b9c500a9c3bb760a8235c8f0328b4c3e4a84d18c47168846",
+  "size": 7146,
   "uploadedAt": "2026-10-28T07:56:17.936Z",
   "medicineSlug": "feglo-fz-tablet-225mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.927Z"
 }

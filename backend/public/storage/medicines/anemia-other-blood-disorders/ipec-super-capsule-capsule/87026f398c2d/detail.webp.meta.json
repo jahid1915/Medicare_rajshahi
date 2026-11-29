@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/ipec-super-capsule-capsule/87026f398c2d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "31ec6676887d90df68c50a4e92cf197661c5602672016a12c52b86ad546631db",
-  "size": 13552,
+  "checksumSha256": "3ef25a23581ae5a5fa1ec1b52ce639a028f228ac01fa30491cde574ef0b37d1d",
+  "size": 14714,
   "uploadedAt": "2026-10-28T07:56:28.876Z",
   "medicineSlug": "ipec-super-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:07.725Z"
 }

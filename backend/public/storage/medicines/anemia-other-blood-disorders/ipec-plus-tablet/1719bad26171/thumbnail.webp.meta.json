@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/ipec-plus-tablet/1719bad26171/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0649b2555dddc464ed6677c7b633368b726925bcf9a6937512da38e49aa15acc",
-  "size": 4242,
+  "checksumSha256": "e1fcd265977ddacd5210190ba2250ee558bf309dcfd11786d1e86b93bb828ad4",
+  "size": 5836,
   "uploadedAt": "2026-10-28T07:56:27.989Z",
   "medicineSlug": "ipec-plus-tablet",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.670Z"
 }

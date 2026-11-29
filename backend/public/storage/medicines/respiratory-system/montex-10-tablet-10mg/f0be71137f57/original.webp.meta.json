@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/montex-10-tablet-10mg/f0be71137f57/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f0be71137f5707120063f5979ac777e44bedef7df2f38878aec2116d376a168a",
-  "size": 14436,
+  "checksumSha256": "a5b3aa59d016998f0f649d9aa4507c96c23efc81b329f66a10cae1426d5e0007",
+  "size": 15146,
   "uploadedAt": "2026-10-28T08:04:01.332Z",
   "medicineSlug": "montex-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:44.691Z"
 }

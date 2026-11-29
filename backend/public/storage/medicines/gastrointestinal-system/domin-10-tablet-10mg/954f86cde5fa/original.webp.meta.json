@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/domin-10-tablet-10mg/954f86cde5fa/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "954f86cde5faa53d1f855dca8187f5385e01392db924537218bee91b86ca5f9c",
-  "size": 24578,
+  "checksumSha256": "f8f0421cdc6bd4e46c6b3c2df17e9c5f661a6ed1cb965319698e33d434ccbf2d",
+  "size": 25554,
   "uploadedAt": "2026-10-28T08:02:38.880Z",
   "medicineSlug": "domin-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:34.089Z"
 }

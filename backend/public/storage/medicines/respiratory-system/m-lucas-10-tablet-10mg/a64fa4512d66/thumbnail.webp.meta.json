@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/m-lucas-10-tablet-10mg/a64fa4512d66/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "868b8bf5d7e753a02e279b5f3304503fe0b461139121125a54d5d930b7cf085b",
-  "size": 4782,
+  "checksumSha256": "0d874c6e3c23f7a3d93ad1359026cf7f180c19a48923ee4457390cc28051e2b5",
+  "size": 9626,
   "uploadedAt": "2026-10-28T08:03:53.061Z",
   "medicineSlug": "m-lucas-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.055Z"
 }

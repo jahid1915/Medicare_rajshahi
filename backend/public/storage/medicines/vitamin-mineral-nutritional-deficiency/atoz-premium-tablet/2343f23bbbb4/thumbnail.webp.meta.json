@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/atoz-premium-tablet/2343f23bbbb4/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "63071a15a89cdc8ce92d77a9d4a093d6bb2e49598a3a03851f76f4d33726ae0d",
-  "size": 4160,
+  "checksumSha256": "ec6780051219fed3adb300ab97f29a793d4327f13a4359109a377378b921c379",
+  "size": 5588,
   "uploadedAt": "2026-10-28T08:01:47.511Z",
   "medicineSlug": "atoz-premium-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:46.112Z"
 }

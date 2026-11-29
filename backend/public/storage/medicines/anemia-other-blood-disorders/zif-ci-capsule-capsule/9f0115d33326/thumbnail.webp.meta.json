@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/zif-ci-capsule-capsule/9f0115d33326/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9557ba60e5f79041dc7295ac5aac44d80a4e17ffb7bf0b68b7882d356e5608d1",
-  "size": 4382,
+  "checksumSha256": "1a46e0e7b7731218ce66d1b0bfd2d40d46330d7d2b318f65f72fe2ccb75d3590",
+  "size": 5726,
   "uploadedAt": "2026-10-28T07:56:52.022Z",
   "medicineSlug": "zif-ci-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:09.099Z"
 }

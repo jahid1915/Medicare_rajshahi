@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/kerasol-6-cream-topicalointment-topicalointment-6/f3d99cb3d33c/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f3d99cb3d33cd6f263d8f10812cd1a2ddb4b1f9206fc7b688981b6a2658a803e",
-  "size": 20090,
+  "checksumSha256": "4d7a082267d6dc2bc5deb2b5b19e0cb6b33886508311ab6f518f93e519672d5e",
+  "size": 14742,
   "uploadedAt": "2026-10-28T08:01:02.454Z",
   "medicineSlug": "kerasol-6-cream-topicalointment-topicalointment-6",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:21.875Z"
 }

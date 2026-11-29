@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/micoral-gel-30gm-topicalointment-topicalointment-30gm/b9a9da4646b0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b9a9da4646b0083a2467210005c3448aa30ecc58e4d4594416f9e5becdf55440",
-  "size": 10386,
+  "checksumSha256": "23ed16d068a57eff8280d6dc283753c57c9ae0b51e4a541e81e7dac0cb470cd4",
+  "size": 10316,
   "uploadedAt": "2026-10-28T07:57:54.876Z",
   "medicineSlug": "micoral-gel-30gm-topicalointment-topicalointment-30gm",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:27.399Z"
 }

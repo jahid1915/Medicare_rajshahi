@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/prosma-syrup-syrup-1mg5ml/d4cd253ff655/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9fad5cc0ffcb3d4d25735e6bbc53fac4e212b5edcbbad951b2b3bf3119c6509e",
-  "size": 14478,
+  "checksumSha256": "35fc78fcdcba415fff63584e242ec3352b31c6a60ebd4d16ec9e7b3da75a969a",
+  "size": 22712,
   "uploadedAt": "2026-10-28T08:04:04.998Z",
   "medicineSlug": "prosma-syrup-syrup-1mg5ml",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.001Z"
 }

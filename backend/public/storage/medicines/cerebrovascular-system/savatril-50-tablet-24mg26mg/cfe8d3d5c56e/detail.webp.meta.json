@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/savatril-50-tablet-24mg26mg/cfe8d3d5c56e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0fc760eadf5081aeaef9f191738d635b93fcacf0e1f61167b27f341702b9a4b5",
-  "size": 13204,
+  "checksumSha256": "57154dd30367f230339b2aa2243ceea1a09f3e9f65485a28fda3b40705722bf3",
+  "size": 21086,
   "uploadedAt": "2026-10-28T07:55:14.380Z",
   "medicineSlug": "savatril-50-tablet-24mg26mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:16.883Z"
 }

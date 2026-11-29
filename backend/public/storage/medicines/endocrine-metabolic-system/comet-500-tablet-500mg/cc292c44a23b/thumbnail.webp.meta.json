@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/comet-500-tablet-500mg/cc292c44a23b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c93f0f8d6403b74117c03cfc7f9cb1ccb102752db6ae132a73441ab08f518e57",
-  "size": 3658,
+  "checksumSha256": "9d15a14e7e8de71001a3e2f3d4ce64aa16bfa86649474aa7728ad5c66c196e5c",
+  "size": 8410,
   "uploadedAt": "2026-10-28T08:00:05.076Z",
   "medicineSlug": "comet-500-tablet-500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:23.414Z"
 }

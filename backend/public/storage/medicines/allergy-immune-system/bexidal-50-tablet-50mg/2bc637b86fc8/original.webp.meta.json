@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/bexidal-50-tablet-50mg/2bc637b86fc8/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2bc637b86fc81cbbdb70757e20c01d68b3e94042458ec5e2f3177b0db04f3c43",
-  "size": 12160,
+  "checksumSha256": "1c6bbab55452064b892a8c31b640e5c348a95f2c2075f190d90e640782e6ddb3",
+  "size": 6862,
   "uploadedAt": "2026-10-28T08:03:19.777Z",
   "medicineSlug": "bexidal-50-tablet-50mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:01.278Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/comprid-xr-60-tablet-60mg/57396d10bcfb/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "48e319e4713818f1dcbddf051d0d96fceb9e236439cb13dedbde0f0d36b2eeda",
-  "size": 14394,
+  "checksumSha256": "1da38f5a540c08fd95466ee8dfb96273fe6ee61f191d582d8497dcb2d35447ac",
+  "size": 24050,
   "uploadedAt": "2026-10-28T08:00:09.685Z",
   "medicineSlug": "comprid-xr-60-tablet-60mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:23.722Z"
 }

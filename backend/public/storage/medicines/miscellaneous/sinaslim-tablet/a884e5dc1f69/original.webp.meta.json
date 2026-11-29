@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/sinaslim-tablet/a884e5dc1f69/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a884e5dc1f694514bb72035c5949adedbbf8c38c443b53f00ec90e457b3b9653",
-  "size": 12778,
+  "checksumSha256": "9656a5c3ad36299e5f95e120ca9137fa63a94bb4ca30d46c2f49d4a47bab2439",
+  "size": 7202,
   "uploadedAt": "2026-10-28T07:56:04.142Z",
   "medicineSlug": "sinaslim-tablet",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:40.812Z"
 }

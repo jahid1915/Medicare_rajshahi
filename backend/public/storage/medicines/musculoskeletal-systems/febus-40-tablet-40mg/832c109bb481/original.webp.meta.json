@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/febus-40-tablet-40mg/832c109bb481/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "832c109bb48114d94bd292e7bcaf46c828606bc28b4ac4725a4c23f041e2cd9c",
-  "size": 20824,
+  "checksumSha256": "68ac31ae483e528157935e1c300d296f6cc75bedc4b6e9c0f567d000b1843be0",
+  "size": 21422,
   "uploadedAt": "2026-10-28T07:59:02.461Z",
   "medicineSlug": "febus-40-tablet-40mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:41.476Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/mucolyt-100ml-syrup-syrup-100ml/bee2729b953e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9c50311524efa44d955d949dabd2403f4462dabb51e555aa62717781930a5475",
-  "size": 13278,
+  "checksumSha256": "7db3065beceea4d189b0e0edf034cd318670e2b55281a7c5fff6ef25fb335deb",
+  "size": 24478,
   "uploadedAt": "2026-10-28T08:04:02.852Z",
   "medicineSlug": "mucolyt-100ml-syrup-syrup-100ml",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:44.812Z"
 }

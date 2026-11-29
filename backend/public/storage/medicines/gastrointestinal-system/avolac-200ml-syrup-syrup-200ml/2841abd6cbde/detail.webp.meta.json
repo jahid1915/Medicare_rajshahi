@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/avolac-200ml-syrup-syrup-200ml/2841abd6cbde/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a7691cf21857f03cf19ec4299629783e68785124c64e9354f8705b848bc0ea4b",
-  "size": 5498,
+  "checksumSha256": "9a0caa4764e532df680bbdf513df8cfa5a852a2b3415108b8c89e156a8028da8",
+  "size": 9274,
   "uploadedAt": "2026-10-28T08:02:32.213Z",
   "medicineSlug": "avolac-200ml-syrup-syrup-200ml",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:33.636Z"
 }

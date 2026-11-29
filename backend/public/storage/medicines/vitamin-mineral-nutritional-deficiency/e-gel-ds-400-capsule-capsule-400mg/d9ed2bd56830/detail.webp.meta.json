@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-gel-ds-400-capsule-capsule-400mg/d9ed2bd56830/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "25a48eb057e6c94099e21cfc84e729aba9ae2686f4ffc054c05cbde4dd60684e",
-  "size": 16480,
+  "checksumSha256": "91434a423343aa7fae73d6a44fe2f77a8ea33f2bf74c4cb9db6d880b469a14c9",
+  "size": 19130,
   "uploadedAt": "2026-10-28T08:02:05.453Z",
   "medicineSlug": "e-gel-ds-400-capsule-capsule-400mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.288Z"
 }

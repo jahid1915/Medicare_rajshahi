@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/arthrosin-ts-tablet-600mg750mg/6477cfafb2a4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6477cfafb2a41acf4826ab618ad8cc61df92d0d99c8eff3139a7bc329fde71d3",
-  "size": 17402,
+  "checksumSha256": "a47aa3475ebada5bde17500d9b4203830811cf5101451db468203d3094acad14",
+  "size": 17610,
   "uploadedAt": "2026-10-28T08:04:18.911Z",
   "medicineSlug": "arthrosin-ts-tablet-600mg750mg",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:09.356Z"
 }

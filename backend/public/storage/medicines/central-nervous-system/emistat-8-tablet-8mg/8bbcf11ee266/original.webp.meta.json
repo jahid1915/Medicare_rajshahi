@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/emistat-8-tablet-8mg/8bbcf11ee266/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8bbcf11ee266735359482b488b739a5d511b7453f21530549ca37b6b03c13ec9",
-  "size": 13582,
+  "checksumSha256": "c3a02fc936c5ef204a832129aaad8e873acc399e9aceb3d262d44adcc5b2e183",
+  "size": 14052,
   "uploadedAt": "2026-10-28T07:59:36.615Z",
   "medicineSlug": "emistat-8-tablet-8mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:12.652Z"
 }

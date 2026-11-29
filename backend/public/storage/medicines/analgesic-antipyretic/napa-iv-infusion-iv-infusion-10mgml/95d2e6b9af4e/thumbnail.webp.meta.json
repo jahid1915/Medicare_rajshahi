@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/napa-iv-infusion-iv-infusion-10mgml/95d2e6b9af4e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "44aedd29afe57a441d76c2f0e22bec89562efd21a60f858e9862c9a7a4a6ddc3",
-  "size": 2276,
+  "checksumSha256": "bb8125e1801da6543075139ba148d3f85f97b8179f5ed223cdb4f4be5c3fad97",
+  "size": 4880,
   "uploadedAt": "2026-10-28T08:01:30.815Z",
   "medicineSlug": "napa-iv-infusion-iv-infusion-10mgml",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:05.148Z"
 }

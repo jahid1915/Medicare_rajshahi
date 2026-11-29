@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/giloba-60-other-other/ad255d454655/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9a67a4b9fed432c69f02ffe751ba25c3eaf914318683b1218d0472d4f38413cd",
-  "size": 15252,
+  "checksumSha256": "dd280d273fb6372111c65cf04938def8a3091b271764a5cac463806d8f3bcf77",
+  "size": 19862,
   "uploadedAt": "2026-10-28T07:55:46.139Z",
   "medicineSlug": "giloba-60-other-other",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:39.713Z"
 }

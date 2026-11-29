@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/fresofol-1-injection-injection-1/42a1c7dc1c78/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "42a1c7dc1c78655c2927a45a128248b0083d53ba175fd775fdb1f2c28b9dac20",
-  "size": 7428,
+  "checksumSha256": "60b600e376e15133376801b27e7e07587297ddbe6b954f294215eb4b8937a5bd",
+  "size": 4002,
   "uploadedAt": "2026-10-28T08:05:36.538Z",
   "medicineSlug": "fresofol-1-injection-injection-1",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:36.959Z"
 }

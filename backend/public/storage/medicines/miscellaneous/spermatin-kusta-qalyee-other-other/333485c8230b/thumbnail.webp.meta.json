@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/spermatin-kusta-qalyee-other-other/333485c8230b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dd46b459acbb0ba0ba6e7d8827d29503835773cbb8683cd93f8d5cc337312690",
-  "size": 5258,
+  "checksumSha256": "6b497cff6013524a7148134ac50adad85328f9cd65a6ed0c924f46601c9099fb",
+  "size": 8602,
   "uploadedAt": "2026-10-28T07:56:04.939Z",
   "medicineSlug": "spermatin-kusta-qalyee-other-other",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:40.871Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/giane-35-tablet-35mcg/b3b3fff9da7f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b3b3fff9da7f54158b96870df8ed68688992890a792d90200fbbb7b5e55495fe",
-  "size": 13414,
+  "checksumSha256": "742c93df40176fe4964c2e7f8dc3f89fa2a559d9d914d51191bc09ba638ca4f5",
+  "size": 13718,
   "uploadedAt": "2026-10-28T08:00:57.274Z",
   "medicineSlug": "giane-35-tablet-35mcg",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:21.463Z"
 }

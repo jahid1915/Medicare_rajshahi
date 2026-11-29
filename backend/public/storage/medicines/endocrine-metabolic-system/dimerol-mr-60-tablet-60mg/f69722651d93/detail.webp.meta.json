@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/dimerol-mr-60-tablet-60mg/f69722651d93/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a5752f58d6190153ab8e58731b47800822e576e9a361e92e0567fa22bb8543bd",
-  "size": 12764,
+  "checksumSha256": "751b64e727079bd817fdb529a8c41ff2025aae25d0140d04f176edcb852c7121",
+  "size": 21596,
   "uploadedAt": "2026-10-28T08:00:13.429Z",
   "medicineSlug": "dimerol-mr-60-tablet-60mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.041Z"
 }

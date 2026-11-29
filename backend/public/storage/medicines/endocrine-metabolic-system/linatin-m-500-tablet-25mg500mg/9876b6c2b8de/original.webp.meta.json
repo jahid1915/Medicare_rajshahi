@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/linatin-m-500-tablet-25mg500mg/9876b6c2b8de/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9876b6c2b8dedc55db0d9e381bfe14fd25e93bb4708d22e609ec38898eef9bf3",
-  "size": 14816,
+  "checksumSha256": "eb85df7a84d1303b19d99a7013bfcdb4c414f818cb4472fd1c282aceb4f126de",
+  "size": 15444,
   "uploadedAt": "2026-10-28T08:00:26.162Z",
   "medicineSlug": "linatin-m-500-tablet-25mg500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:24.898Z"
 }

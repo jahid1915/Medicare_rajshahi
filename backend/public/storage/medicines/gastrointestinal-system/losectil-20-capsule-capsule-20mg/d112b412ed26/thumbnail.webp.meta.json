@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/losectil-20-capsule-capsule-20mg/d112b412ed26/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "933a5d01446e302162b68fdf7ea4db42fc108a74d7d7719bf5dd0b776c1b846a",
-  "size": 5170,
+  "checksumSha256": "1378b80c4c96fef5ca0f21bf85e2e5cf161fb39950c014e754dabde6a3fddeb2",
+  "size": 9652,
   "uploadedAt": "2026-10-28T08:02:55.744Z",
   "medicineSlug": "losectil-20-capsule-capsule-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.160Z"
 }

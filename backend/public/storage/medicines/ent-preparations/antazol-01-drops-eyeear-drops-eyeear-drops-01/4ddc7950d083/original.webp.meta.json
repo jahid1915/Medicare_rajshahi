@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/antazol-01-drops-eyeear-drops-eyeear-drops-01/4ddc7950d083/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4ddc7950d083fec75f973e723a1037b617f1567ae4a181ee124fc967112509cd",
-  "size": 11870,
+  "checksumSha256": "58587a5f8afb96775066d6ac512caff4d39e03d6dd80483a6c0e14729789a56f",
+  "size": 7238,
   "uploadedAt": "2026-10-28T07:57:36.045Z",
   "medicineSlug": "antazol-01-drops-eyeear-drops-eyeear-drops-01",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:26.264Z"
 }

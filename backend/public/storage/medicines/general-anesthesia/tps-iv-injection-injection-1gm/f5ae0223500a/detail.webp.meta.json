@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-1gm/f5ae0223500a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a844ea839583fcf39f5fec8324f6cfaddd8f42e9bc7a8e5ec3873b860b3255a0",
-  "size": 9680,
+  "checksumSha256": "5d49f67ea63ed921e1ab8d3c646b29bfca2b2ec49845920f9f86cb7faa3ba465",
+  "size": 17548,
   "uploadedAt": "2026-10-28T08:05:53.957Z",
   "medicineSlug": "tps-iv-injection-injection-1gm",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.157Z"
 }

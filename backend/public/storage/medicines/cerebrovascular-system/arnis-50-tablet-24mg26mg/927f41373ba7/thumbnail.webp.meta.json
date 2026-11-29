@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/arnis-50-tablet-24mg26mg/927f41373ba7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9d5c876a4acb29a2156a361c85f199038ac9a9712475b55e93c8240500d298d9",
-  "size": 4372,
+  "checksumSha256": "ee81f8911167687ac6d4bfd1b9d9439eeb831027ff484e293832d2fe263f2b5c",
+  "size": 8674,
   "uploadedAt": "2026-10-28T07:54:42.119Z",
   "medicineSlug": "arnis-50-tablet-24mg26mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:14.832Z"
 }

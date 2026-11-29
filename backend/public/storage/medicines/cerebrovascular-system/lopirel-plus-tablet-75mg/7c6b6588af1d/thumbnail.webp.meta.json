@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/lopirel-plus-tablet-75mg/7c6b6588af1d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3b29976dd4054209e722996317ec4be610c04184bf965231d5b6aa47a2929126",
-  "size": 5556,
+  "checksumSha256": "7263361557ecc9a40182146c2b006a78237c0fab4fd3fe670ae856ca669bdfda",
+  "size": 10236,
   "uploadedAt": "2026-10-28T07:54:53.391Z",
   "medicineSlug": "lopirel-plus-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.569Z"
 }

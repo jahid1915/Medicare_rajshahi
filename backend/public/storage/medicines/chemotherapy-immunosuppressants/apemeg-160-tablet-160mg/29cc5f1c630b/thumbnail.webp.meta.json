@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/apemeg-160-tablet-160mg/29cc5f1c630b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "28976de7c1530d4d54f5bfb73d0de694f521287ce8631cfed881894f9d1f4648",
-  "size": 3368,
+  "checksumSha256": "0bcf0bec1d57d63a8b89f1b2ecbf70fd3c54c06df13c339213a24e4ee8006f12",
+  "size": 5866,
   "uploadedAt": "2026-10-28T07:58:14.880Z",
   "medicineSlug": "apemeg-160-tablet-160mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.406Z"
 }

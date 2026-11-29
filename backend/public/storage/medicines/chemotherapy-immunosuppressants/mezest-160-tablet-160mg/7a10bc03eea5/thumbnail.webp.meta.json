@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/mezest-160-tablet-160mg/7a10bc03eea5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c90f7f2a2df8439b01c0f3fa0a5127e8dc426b0530b8d56ad4de1ecd784c2a1f",
-  "size": 3790,
+  "checksumSha256": "a2ac40b4943791b10d0545248f1d85912947d1eb1824d10c8c9957609fdbf60c",
+  "size": 8158,
   "uploadedAt": "2026-10-28T07:58:44.342Z",
   "medicineSlug": "mezest-160-tablet-160mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:19.602Z"
 }

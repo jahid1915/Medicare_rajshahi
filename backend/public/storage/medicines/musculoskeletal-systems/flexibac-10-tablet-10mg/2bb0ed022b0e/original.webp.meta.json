@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/flexibac-10-tablet-10mg/2bb0ed022b0e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2bb0ed022b0e93e210a4ebbde942f940140549bf26cf6c6b701078cc0d2951e4",
-  "size": 21462,
+  "checksumSha256": "57ad2b1d039d4be0df329fab070a4cab6f003fc423966bc590896392b01d53f5",
+  "size": 21114,
   "uploadedAt": "2026-10-28T07:59:06.661Z",
   "medicineSlug": "flexibac-10-tablet-10mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 341
+  "height": 341,
+  "updatedAt": "2026-11-29T00:59:41.734Z"
 }

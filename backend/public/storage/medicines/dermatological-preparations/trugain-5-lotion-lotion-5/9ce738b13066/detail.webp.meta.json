@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/trugain-5-lotion-lotion-5/9ce738b13066/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fdc498e8e8085df42b0d6cbf103623682e3a044c6a756a8f5dd0cb679382cd77",
-  "size": 11742,
+  "checksumSha256": "5ee35c62ae12b52b092d0f9c71956c8fda1bb921e393962612a8304643deeab9",
+  "size": 22176,
   "uploadedAt": "2026-10-28T08:01:13.898Z",
   "medicineSlug": "trugain-5-lotion-lotion-5",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:22.754Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/sitagil-m-500-er-tablet-500mg50mg/a8b6cb3d68d9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0eca75f0b7709323344f2c35482a278264ebbe71193c2aa24fa67137ae6d3233",
-  "size": 3484,
+  "checksumSha256": "1b8d3904bdcfa34feaa33bbace275c2c1120fa5ae859d8a0e722bd141085d2e1",
+  "size": 8048,
   "uploadedAt": "2026-10-28T08:00:37.537Z",
   "medicineSlug": "sitagil-m-500-er-tablet-500mg50mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:25.654Z"
 }

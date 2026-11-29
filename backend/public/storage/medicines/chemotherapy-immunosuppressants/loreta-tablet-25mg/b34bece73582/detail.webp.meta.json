@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/loreta-tablet-25mg/b34bece73582/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "25b133face14c9d6fdbfb0dc5ece2dae52da113b65ea3d1dc92a0f2ab35f8bcf",
-  "size": 13724,
+  "checksumSha256": "edf532faac4a03db820e70cc47946ec36701fa01d652f2c95b92c0044ba7e901",
+  "size": 23340,
   "uploadedAt": "2026-10-28T07:58:39.079Z",
   "medicineSlug": "loreta-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:19.186Z"
 }

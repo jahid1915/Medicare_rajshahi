@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/diprosal-lotion-lotion-001/8c94c719cfd7/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8b50bb60e9a73ba61901aa871e3e8065339549860770792f967fb99c221a15e4",
-  "size": 12394,
+  "checksumSha256": "4dec6be35a28a62ae7a19f69676670470153c2a05fbadc8858683d0df4098d03",
+  "size": 14550,
   "uploadedAt": "2026-10-28T08:03:27.441Z",
   "medicineSlug": "diprosal-lotion-lotion-001",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:02.151Z"
 }

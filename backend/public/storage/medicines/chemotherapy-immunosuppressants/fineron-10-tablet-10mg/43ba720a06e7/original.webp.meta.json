@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/fineron-10-tablet-10mg/43ba720a06e7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "43ba720a06e79f8e201c78cf133f47ba972deabd400b4435c83fb80a3004d538",
-  "size": 16936,
+  "checksumSha256": "ba77891d379374378ae43f5f91c30b2e20f858f35d070d938a283a750bd78f87",
+  "size": 16022,
   "uploadedAt": "2026-10-28T07:58:23.737Z",
   "medicineSlug": "fineron-10-tablet-10mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 331
+  "height": 331,
+  "updatedAt": "2026-11-29T00:59:18.093Z"
 }

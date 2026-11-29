@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/fungidal-cream-topicalointment-topicalointment-2/5ff5f76d5974/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5ff5f76d597464e71bc618f32f5d5b717c416be1d5ce5efa8684e2218daff815",
-  "size": 15946,
+  "checksumSha256": "20df588cc7997feb52bf38ab56e515fc2c341f88ad52d0712421a16156712341",
+  "size": 12074,
   "uploadedAt": "2026-10-28T07:57:50.445Z",
   "medicineSlug": "fungidal-cream-topicalointment-topicalointment-2",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 340
+  "height": 340,
+  "updatedAt": "2026-11-29T00:59:27.126Z"
 }

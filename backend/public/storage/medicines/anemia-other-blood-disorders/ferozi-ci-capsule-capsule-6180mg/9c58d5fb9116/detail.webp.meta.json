@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/ferozi-ci-capsule-capsule-6180mg/9c58d5fb9116/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7e6d6d058e754d087140181d7227e18a242bff10eed37d369cc624b6dd7f33f6",
-  "size": 14628,
+  "checksumSha256": "f13fe91782e91adef7ce56f887ec34007564bb8624c8f45f17c14d3e71f8085b",
+  "size": 17442,
   "uploadedAt": "2026-10-28T07:56:21.253Z",
   "medicineSlug": "ferozi-ci-capsule-capsule-6180mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:07.191Z"
 }

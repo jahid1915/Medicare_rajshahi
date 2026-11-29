@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/olonex-5-tablet-5mg/dbce4056f3f2/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dbce4056f3f259c24aa642b75d65ae628168ab6f77607f836996dd01267618dc",
-  "size": 11570,
+  "checksumSha256": "1203c4fd5e16e0d3fa21fe1b1320e40a28a0e8d13d216297185beb731d4fa781",
+  "size": 12014,
   "uploadedAt": "2026-10-28T07:57:21.269Z",
   "medicineSlug": "olonex-5-tablet-5mg",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:32.140Z"
 }

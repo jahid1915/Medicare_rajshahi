@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/montene-10-tablet-10mg/b1e25eb1ccde/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cf731d889c2bb517d6bbf2714d707d62e1ea67962df5f9daa80243d0f44db91d",
-  "size": 4254,
+  "checksumSha256": "983324d533fff4f81624358dd0d6b6dfdcaab0dd30bc2876477102f6a5e178ce",
+  "size": 7528,
   "uploadedAt": "2026-10-28T08:04:00.578Z",
   "medicineSlug": "montene-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.634Z"
 }

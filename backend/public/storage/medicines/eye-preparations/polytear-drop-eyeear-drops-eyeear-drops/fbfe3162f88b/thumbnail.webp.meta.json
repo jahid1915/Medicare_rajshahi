@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/polytear-drop-eyeear-drops-eyeear-drops/fbfe3162f88b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7a30661cdc4aa08fa2d0bc70a4b6a73e826c793268a2c37a8cfe3f2874dc1a10",
-  "size": 3896,
+  "checksumSha256": "c7ef5e27fcb613f0ba6b319d303088fea839309dc0c2539ae140d7a98f00bb51",
+  "size": 8072,
   "uploadedAt": "2026-10-28T07:57:24.634Z",
   "medicineSlug": "polytear-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:32.456Z"
 }

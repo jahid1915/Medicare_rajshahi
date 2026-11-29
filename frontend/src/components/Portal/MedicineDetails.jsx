@@ -12,7 +12,6 @@ import {
   Share2, 
   CheckCircle2, 
   Heart, 
-  TrendingUp, 
   Plus, 
   ShoppingCart,
   FileText,
@@ -282,12 +281,8 @@ export default function MedicineDetails({ medicine: m = {}, alternatives = [], o
           {/* Main Purchase & Identification Card */}
           <section className="arogga-purchase-card">
             
-            {/* View Count & Share Banner */}
-            <div className="arogga-view-banner">
-              <div className="arogga-view-count">
-                <TrendingUp size={15} className="arogga-trend-icon" />
-                <span>794252 people viewed this</span>
-              </div>
+            {/* Verified & Share Banner */}
+            <div className="arogga-view-banner" style={{ justifyContent: 'flex-end' }}>
               <div className="arogga-social-icons">
                 <span className="arogga-badge-pill" title="Verified medicine">
                   <ShieldCheck size={16} />

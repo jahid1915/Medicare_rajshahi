@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/tearon-fresh-drop-eyeear-drops-eyeear-drops-1/14435db0e174/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6317db052f7a138be260d3757e9fc3105baa80d84d353ecc78d9043ce575508f",
-  "size": 12498,
+  "checksumSha256": "cba5199c0d20a1979b9457b5d8774b3f92b4369e743d449806da7f87aa66bc30",
+  "size": 17738,
   "uploadedAt": "2026-10-28T07:57:30.361Z",
   "medicineSlug": "tearon-fresh-drop-eyeear-drops-eyeear-drops-1",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:33.178Z"
 }

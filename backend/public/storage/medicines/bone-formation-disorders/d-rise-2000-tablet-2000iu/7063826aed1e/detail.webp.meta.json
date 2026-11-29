@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-rise-2000-tablet-2000iu/7063826aed1e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7ffb8d18a9875e5c0bc69b1e298965c6fa25fd73da4fedcc8b80167353572374",
-  "size": 20518,
+  "checksumSha256": "6e7bdce780a8f33c5a31ba85da29c3a99cfa6fcf323af058fb0b181112b3c90d",
+  "size": 29264,
   "uploadedAt": "2026-10-28T08:04:35.367Z",
   "medicineSlug": "d-rise-2000-tablet-2000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.600Z"
 }

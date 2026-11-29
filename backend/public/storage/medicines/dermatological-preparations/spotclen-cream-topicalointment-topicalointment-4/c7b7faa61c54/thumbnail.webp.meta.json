@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/spotclen-cream-topicalointment-topicalointment-4/c7b7faa61c54/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "15f931ae5f6b92e67cd1543a3d4b34fea34db51425447ee2dfeb6292bc6a9487",
-  "size": 2184,
+  "checksumSha256": "334824d529600363ca06977bc4e5539b459d2d300934867e7039be1301e86b76",
+  "size": 5328,
   "uploadedAt": "2026-10-28T08:01:11.390Z",
   "medicineSlug": "spotclen-cream-topicalointment-topicalointment-4",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.565Z"
 }

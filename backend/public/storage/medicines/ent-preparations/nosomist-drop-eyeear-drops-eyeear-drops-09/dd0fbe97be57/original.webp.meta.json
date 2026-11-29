@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/nosomist-drop-eyeear-drops-eyeear-drops-09/dd0fbe97be57/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dd0fbe97be57fa7eaa0550b9d7592eae43db0ff4ae01fbbf34b3ab90adf35f72",
-  "size": 12208,
+  "checksumSha256": "b4249e428422e9833697889005930bda9313e97dbd7aa6493c2c96cc384f7c9d",
+  "size": 11962,
   "uploadedAt": "2026-10-28T07:57:59.476Z",
   "medicineSlug": "nosomist-drop-eyeear-drops-eyeear-drops-09",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 330
+  "height": 330,
+  "updatedAt": "2026-11-29T00:59:27.694Z"
 }

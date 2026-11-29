@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/napa-250-suppository-suppository-250mg/df1537f67ca4/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c8e81d013e9d80beb9d0a480035161ee53ec0b24e97d1de3cd55efa6964dab82",
-  "size": 4354,
+  "checksumSha256": "086c0ca557723226dcbbe9562ae802f1c39fec47c97c93890bba813862f73775",
+  "size": 9252,
   "uploadedAt": "2026-10-28T08:01:29.961Z",
   "medicineSlug": "napa-250-suppository-suppository-250mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:05.076Z"
 }

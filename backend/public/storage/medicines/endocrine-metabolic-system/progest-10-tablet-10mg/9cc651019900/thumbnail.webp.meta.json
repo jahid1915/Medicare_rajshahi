@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/progest-10-tablet-10mg/9cc651019900/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fb0ec77ca41f540b55219824d55a9ac0559cb459f1fd719ace6048dcd2fc2eb4",
-  "size": 4504,
+  "checksumSha256": "180cfbc5cda44dbd5b0fd0f6e80366924928f177ed4b6bca2c06cee74c324c57",
+  "size": 8934,
   "uploadedAt": "2026-10-28T08:00:33.677Z",
   "medicineSlug": "progest-10-tablet-10mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:25.407Z"
 }

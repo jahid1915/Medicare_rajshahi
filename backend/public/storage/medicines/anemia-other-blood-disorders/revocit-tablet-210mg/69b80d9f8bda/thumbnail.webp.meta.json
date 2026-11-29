@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/revocit-tablet-210mg/69b80d9f8bda/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a96a880763ffb2faab538f21d98063b6871af14f6bd1df02df2b7693d2082706",
-  "size": 4870,
+  "checksumSha256": "8f60cf62f88a3223e041fb0660595ecc36621bcab5e2a75c5364c16f4ac1b243",
+  "size": 6210,
   "uploadedAt": "2026-10-28T07:56:46.536Z",
   "medicineSlug": "revocit-tablet-210mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:08.725Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/telmipres-80-tablet-80mg/f0768911939f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "06917b764ba7331782ed929c263d164c12c1e84ead10ead722ac0368e2dd4954",
-  "size": 4432,
+  "checksumSha256": "9381b28f05329780c14648beab86bc1e83efa37a1606e25f8ecb2b676d6100d4",
+  "size": 8862,
   "uploadedAt": "2026-10-28T07:55:20.501Z",
   "medicineSlug": "telmipres-80-tablet-80mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.279Z"
 }

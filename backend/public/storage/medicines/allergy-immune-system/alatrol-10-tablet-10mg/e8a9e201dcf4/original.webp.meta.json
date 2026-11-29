@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/alatrol-10-tablet-10mg/e8a9e201dcf4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e8a9e201dcf435b420a8799e54aa9222b4ef22aa207c6b579bb222f1880edd74",
-  "size": 13516,
+  "checksumSha256": "af88364b694622ca9a25de5826f627c6fe7dd7b57ad1d26e56c4a451a7f43eef",
+  "size": 13716,
   "uploadedAt": "2026-10-28T08:03:11.477Z",
   "medicineSlug": "alatrol-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:00.552Z"
 }

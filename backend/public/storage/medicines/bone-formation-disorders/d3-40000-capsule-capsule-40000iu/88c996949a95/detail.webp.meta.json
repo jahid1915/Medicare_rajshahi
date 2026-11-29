@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d3-40000-capsule-capsule-40000iu/88c996949a95/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "78aa72295a92eb6a430a9fb65770aedc369a12d16374b9b49f1e53c80699db74",
-  "size": 12306,
+  "checksumSha256": "87f61b0263d90b0322df1801fe89db52996c0f9e93eaf1391f138f027fd6ea17",
+  "size": 14200,
   "uploadedAt": "2026-10-28T08:04:41.633Z",
   "medicineSlug": "d3-40000-capsule-capsule-40000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.984Z"
 }

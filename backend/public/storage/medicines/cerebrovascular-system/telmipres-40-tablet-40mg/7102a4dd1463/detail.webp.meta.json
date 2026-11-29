@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/telmipres-40-tablet-40mg/7102a4dd1463/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "313296e0215d9fc039be3e7b43414787a91b6b0db45ed8f091053cb0ca07a4d7",
-  "size": 11800,
+  "checksumSha256": "4a551d71403d5cedede8f1854fea8abd25db9eb5bca68104532584bc47088715",
+  "size": 18914,
   "uploadedAt": "2026-10-28T07:55:19.426Z",
   "medicineSlug": "telmipres-40-tablet-40mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:17.207Z"
 }

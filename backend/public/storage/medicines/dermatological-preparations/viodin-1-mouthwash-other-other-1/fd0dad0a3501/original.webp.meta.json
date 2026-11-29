@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/viodin-1-mouthwash-other-other-1/fd0dad0a3501/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fd0dad0a3501296bd07c19f186993fb58f27544097ff0892493241280b494c31",
-  "size": 8954,
+  "checksumSha256": "59cf25a667155cdc6d969ad03ad319b590968a225312b996cad4b0247a88c244",
+  "size": 8718,
   "uploadedAt": "2026-10-28T08:01:15.276Z",
   "medicineSlug": "viodin-1-mouthwash-other-other-1",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:22.880Z"
 }

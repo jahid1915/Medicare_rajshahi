@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/nuvifer-capsule-capsule-30mg/e11c04073d15/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f942693e0f562bc41d2a363a06e23f99fa8a142278a699edccc4263c7807a975",
-  "size": 3780,
+  "checksumSha256": "b9010edfdaa9da6fb0ad7c5b7a8b777c993bcfd5d793a6441d7215227ad43032",
+  "size": 8028,
   "uploadedAt": "2026-10-28T07:56:39.633Z",
   "medicineSlug": "nuvifer-capsule-capsule-30mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:08.352Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/loratin-10-tablet-10mg/805fa91ae23c/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "805fa91ae23c0d0aace171f288c9c78ec571212e1c4afcdc64a03f2e3a239e81",
-  "size": 18016,
+  "checksumSha256": "c14e616cb94b22b3925e225e5b49ee726fc2a4d3ede362166579ea3d06a8b371",
+  "size": 13302,
   "uploadedAt": "2026-10-28T08:03:35.277Z",
   "medicineSlug": "loratin-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:03.142Z"
 }

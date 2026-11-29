@@ -574,3 +574,51 @@ exports.getAdminVideoAnalytics = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+
+/**
+ * Download Online Video Consultation Clinical Summary & Rx Report PDF
+ * GET /api/video-consultations/:id/pdf
+ */
+exports.downloadVideoConsultationPdf = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const consultation = await VideoConsultation.findOne({
+      $or: [{ consultationId: id }, { roomId: id }, ...(mongoose.isValidObjectId(id) ? [{ _id: id }] : [])]
+    })
+      .populate("doctorId", "name specialty designation workplace qualifications bmdc_number bmdcRegistration userId")
+      .populate("patientId", "name email phone gender date_of_birth blood_group address patient_id")
+      .populate("prescriptionId")
+      .lean();
+
+    if (!consultation) {
+      return res.status(404).json({ success: false, message: "Video consultation not found" });
+    }
+
+    const isPatient = String(consultation.patientId?._id || consultation.patientId) === String(req.user._id);
+    const isDoctor = String(consultation.doctorId?.userId || consultation.doctorId) === String(req.user._id);
+    const isAdmin = req.user.role === "super_admin";
+
+    if (!isPatient && !isDoctor && !isAdmin) {
+      return res.status(403).json({ success: false, message: "Access denied" });
+    }
+
+    const { generateOnlineConsultationPdf } = require("../services/pdfService");
+    const pdfBuffer = await generateOnlineConsultationPdf(
+      { ...consultation, prescription: consultation.prescriptionId || consultation.prescription },
+      consultation.doctorId,
+      consultation.patientId
+    );
+
+    res.set({
+      "Cache-Control": "no-store",
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="Online-Consultation-${consultation.consultationId || consultation._id}.pdf"`,
+      "Content-Length": pdfBuffer.length,
+      "X-Content-Type-Options": "nosniff"
+    });
+    return res.end(pdfBuffer);
+  } catch (err) {
+    console.error("downloadVideoConsultationPdf error:", err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};

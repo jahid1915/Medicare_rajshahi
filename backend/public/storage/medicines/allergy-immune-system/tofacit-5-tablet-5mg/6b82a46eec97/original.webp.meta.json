@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/tofacit-5-tablet-5mg/6b82a46eec97/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6b82a46eec977ac11903d62a074305d887c7e80ca5b0abcb77b83b692cf6bca4",
-  "size": 15472,
+  "checksumSha256": "7ec67fd3187eb497ce2d4c4893fb945027b2d6b1c9426649110e363cefaff3cd",
+  "size": 16068,
   "uploadedAt": "2026-10-28T08:03:41.587Z",
   "medicineSlug": "tofacit-5-tablet-5mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:03.869Z"
 }

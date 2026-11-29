@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/nephrodyl-other-other/80552ae2a042/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "80552ae2a042e76a1c833f049a9b7698dd27eba54e329e63ef93bc3db9b0bde4",
-  "size": 11036,
+  "checksumSha256": "fa1dcaad2d8ea3e117ce0dd6551b87c0c0efb757d3dccc91187c6c746b99eafd",
+  "size": 5846,
   "uploadedAt": "2026-10-28T07:55:54.120Z",
   "medicineSlug": "nephrodyl-other-other",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 341
+  "height": 341,
+  "updatedAt": "2026-11-29T00:59:40.170Z"
 }

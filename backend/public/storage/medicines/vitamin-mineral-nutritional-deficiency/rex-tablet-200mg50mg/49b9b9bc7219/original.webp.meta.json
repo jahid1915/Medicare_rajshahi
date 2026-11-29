@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/rex-tablet-200mg50mg/49b9b9bc7219/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "49b9b9bc7219c2ccfba95d0b35234048625c324b366b990ef80d9ab213ad8d2a",
-  "size": 19958,
+  "checksumSha256": "e714566ea497c4048643c0681d5d44986ed3b3cefb4c525b9886e2c5cb0a1a77",
+  "size": 14230,
   "uploadedAt": "2026-10-28T08:02:21.788Z",
   "medicineSlug": "rex-tablet-200mg50mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:48.299Z"
 }

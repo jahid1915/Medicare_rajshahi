@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/bioprem-1-capsule-capsule-1mg/c49f583d4215/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c2031dc8da738ad8459e913522f315eef52b31c55b1249008f1d60428e4074d7",
-  "size": 16328,
+  "checksumSha256": "0aba9237d1313ec46a1a31d2750e99fd7c63688d867666c48e4d8deaf8ae3bf1",
+  "size": 21170,
   "uploadedAt": "2026-10-28T07:55:27.411Z",
   "medicineSlug": "bioprem-1-capsule-capsule-1mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.727Z"
 }

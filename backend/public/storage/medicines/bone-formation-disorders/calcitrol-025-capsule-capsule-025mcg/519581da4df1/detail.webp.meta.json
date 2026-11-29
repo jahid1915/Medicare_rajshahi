@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/calcitrol-025-capsule-capsule-025mcg/519581da4df1/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bfd39f7bcc3eaa2c45df2e421ac2c9a481db28a9a749c45bf3ace28b6a8b078b",
-  "size": 13718,
+  "checksumSha256": "8c406f231d5911e0c79161642c181f43ed3e5b351ff4bcd470fa783a7cdc7644",
+  "size": 22524,
   "uploadedAt": "2026-10-28T08:04:20.407Z",
   "medicineSlug": "calcitrol-025-capsule-capsule-025mcg",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:09.511Z"
 }

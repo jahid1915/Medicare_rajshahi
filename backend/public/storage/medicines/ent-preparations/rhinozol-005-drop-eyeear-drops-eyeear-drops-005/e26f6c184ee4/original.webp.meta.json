@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/rhinozol-005-drop-eyeear-drops-eyeear-drops-005/e26f6c184ee4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e26f6c184ee43a8b4bef7e30164821150d7876cfa4f6556a623ec05d085eb84a",
-  "size": 15678,
+  "checksumSha256": "8c0fa51f8facfb37a693796e3498b0be36f82767a9d8894cef8c212df46c6db0",
+  "size": 10990,
   "uploadedAt": "2026-10-28T07:58:04.785Z",
   "medicineSlug": "rhinozol-005-drop-eyeear-drops-eyeear-drops-005",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:28.072Z"
 }

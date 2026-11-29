@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fexomin-120-tablet-120mg/f04d114b43dd/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f04d114b43ddf90a6a86c573ab737a5fe0a402000039368b360894335fcd5e52",
-  "size": 13762,
+  "checksumSha256": "6513de2223b13cf70712ab8a86973c99f6e934be696ed39c6d9e2e733b106d0c",
+  "size": 9054,
   "uploadedAt": "2026-10-28T08:03:33.481Z",
   "medicineSlug": "fexomin-120-tablet-120mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 347
+  "height": 347,
+  "updatedAt": "2026-11-29T00:59:02.889Z"
 }

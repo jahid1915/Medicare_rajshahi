@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/zif-a-other-other/2902de6ea8b0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2902de6ea8b05bdc9ce9213896af09b82fe310d363ef84e450c2379f8e0ec7d3",
-  "size": 18740,
+  "checksumSha256": "bfb607c028a2778ed08abfb98915d0d6c8b3ee8792a71bb6bf66e12e11ae6bce",
+  "size": 13428,
   "uploadedAt": "2026-10-28T07:56:51.134Z",
   "medicineSlug": "zif-a-other-other",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:09.039Z"
 }

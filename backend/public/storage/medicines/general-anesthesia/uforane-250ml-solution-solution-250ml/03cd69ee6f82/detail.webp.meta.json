@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/uforane-250ml-solution-solution-250ml/03cd69ee6f82/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1ff4b709cf751f2b7a9fc81fe16c62a50e6cd865ce88b9c44fb87b7b6df99660",
-  "size": 14244,
+  "checksumSha256": "9abadf12692399c2cbff9f4fc943c17522aaf229c4df87d9b88569cc0df20c3e",
+  "size": 16224,
   "uploadedAt": "2026-10-28T08:05:56.651Z",
   "medicineSlug": "uforane-250ml-solution-solution-250ml",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.384Z"
 }

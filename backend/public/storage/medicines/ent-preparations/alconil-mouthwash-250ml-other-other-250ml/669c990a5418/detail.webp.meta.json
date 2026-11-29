@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/alconil-mouthwash-250ml-other-other-250ml/669c990a5418/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e6bd385e236c69445af2ce0de7b589027db399cb5bc8a7872d28800b7687de0f",
-  "size": 10694,
+  "checksumSha256": "53e5b4f2e1a9b98cc54ec99a7906e209842b70dd849443d9655af5d96b9bdaad",
+  "size": 13456,
   "uploadedAt": "2026-10-28T07:57:34.343Z",
   "medicineSlug": "alconil-mouthwash-250ml-other-other-250ml",
   "categorySlug": "ent-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:26.150Z"
 }

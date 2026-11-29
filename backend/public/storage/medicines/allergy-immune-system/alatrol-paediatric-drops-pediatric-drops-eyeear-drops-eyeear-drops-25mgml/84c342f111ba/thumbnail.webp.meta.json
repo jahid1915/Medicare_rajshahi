@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml/84c342f111ba/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c52117e1bfe6f18934da41b8b146d26885907c241e60c3ba96dec95d42ac83f0",
-  "size": 3196,
+  "checksumSha256": "deb46206fdb36aa48bf8c3d4d48c47fda0167ea78597e9ddd1d7a133f3a58255",
+  "size": 7402,
   "uploadedAt": "2026-10-28T08:03:13.378Z",
   "medicineSlug": "alatrol-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-25mgml",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:00.716Z"
 }

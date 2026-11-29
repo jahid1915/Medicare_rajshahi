@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/ovario-tablet-150mg550mg/3c67bf4f9661/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3c67bf4f9661805c6a505c906b45eb5b2c3307863c934f97263cc61c2e0d016c",
-  "size": 15474,
+  "checksumSha256": "a13e5f547e479f5ea81b23c1e9dae24e97d1ae18827f496e415f0c3f5b6b793e",
+  "size": 10164,
   "uploadedAt": "2026-10-28T07:55:55.731Z",
   "medicineSlug": "ovario-tablet-150mg550mg",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:40.276Z"
 }

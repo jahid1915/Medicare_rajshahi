@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/tamoxi-20-tablet-20mg/ce206bb1db18/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c9c795972eb153d3125d06071887d59c950f387205011c0458a1b1dd069467a3",
-  "size": 3568,
+  "checksumSha256": "c282816196356b50b538350a9651ecce1ce73d751593d695a73d46f3b8c99153",
+  "size": 7664,
   "uploadedAt": "2026-10-28T07:58:53.164Z",
   "medicineSlug": "tamoxi-20-tablet-20mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:20.400Z"
 }

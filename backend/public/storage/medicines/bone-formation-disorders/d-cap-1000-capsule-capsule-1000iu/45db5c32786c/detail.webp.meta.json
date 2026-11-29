@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-cap-1000-capsule-capsule-1000iu/45db5c32786c/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d68d2b801fa32362dfa83151b0a2b02b83e809f82cbd7712aa727dc732a7bc3a",
-  "size": 13124,
+  "checksumSha256": "35288200532626b219583c12a4024d41777bb52257e2a0995b95d0c3f64f64b5",
+  "size": 14480,
   "uploadedAt": "2026-10-28T08:04:31.456Z",
   "medicineSlug": "d-cap-1000-capsule-capsule-1000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.335Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/doxofyl-200-tablet-200mg/38a986267dab/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "de77a6d63f0cfe99da463eb15c1446be1502b1a9b879a7869de149b0db80cf3e",
-  "size": 4386,
+  "checksumSha256": "226039319ee051cc914d33a7a81104df8ce172bfbb9c361f23e37c74ccc456b0",
+  "size": 8750,
   "uploadedAt": "2026-10-28T08:03:50.323Z",
   "medicineSlug": "doxofyl-200-tablet-200mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:43.824Z"
 }

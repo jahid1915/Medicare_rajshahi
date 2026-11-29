@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/lulizol-20gm-cream-topicalointment-topicalointment-20gm/a822edc6238f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9ccb02e74b1f5a001e2ad632eccc8abba70c532f4a37f129be405e24a369171e",
-  "size": 10430,
+  "checksumSha256": "d8e1ddbdafbc837860864335be6300da1a2c84b0998610049712e7b93079a76a",
+  "size": 15824,
   "uploadedAt": "2026-10-28T08:01:05.319Z",
   "medicineSlug": "lulizol-20gm-cream-topicalointment-topicalointment-20gm",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:22.137Z"
 }

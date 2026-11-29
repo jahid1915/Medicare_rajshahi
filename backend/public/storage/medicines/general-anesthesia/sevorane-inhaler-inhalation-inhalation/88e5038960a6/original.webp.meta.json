@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/sevorane-inhaler-inhalation-inhalation/88e5038960a6/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "88e5038960a6f1e4ee9323dfad34d737be5a498dfbdefcc5fe943c8a56ece5b9",
-  "size": 16984,
+  "checksumSha256": "9feea32eb2296ceeff21aac902d025338934b3cb10e7a4e535e94ae273b752cd",
+  "size": 11290,
   "uploadedAt": "2026-10-28T08:05:48.318Z",
   "medicineSlug": "sevorane-inhaler-inhalation-inhalation",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:37.759Z"
 }

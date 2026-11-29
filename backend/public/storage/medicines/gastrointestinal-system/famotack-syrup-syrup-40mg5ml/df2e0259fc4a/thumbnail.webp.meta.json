@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/famotack-syrup-syrup-40mg5ml/df2e0259fc4a/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "430091939bc39b72dd2c45185dd9dd550866eb0de273302af31ebc0e0a61e001",
-  "size": 3998,
+  "checksumSha256": "cba71db5c06e1523214d87e95dc9b37236c690e43538ed31133401d128a2fa53",
+  "size": 8000,
   "uploadedAt": "2026-10-28T08:02:45.100Z",
   "medicineSlug": "famotack-syrup-syrup-40mg5ml",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:34.512Z"
 }

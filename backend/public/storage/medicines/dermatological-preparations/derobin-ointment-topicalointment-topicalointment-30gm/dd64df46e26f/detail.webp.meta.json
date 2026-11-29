@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/derobin-ointment-topicalointment-topicalointment-30gm/dd64df46e26f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "47e01e09f7a64fc1a0355060d8f9c43dd3117e14b2c5be746a5483e47c0bfda5",
-  "size": 13794,
+  "checksumSha256": "ef8c0dad86497ca73536daea0276c016202d127408ba1a5604c85f327c14d7f2",
+  "size": 14384,
   "uploadedAt": "2026-10-28T08:00:51.787Z",
   "medicineSlug": "derobin-ointment-topicalointment-topicalointment-30gm",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:21.084Z"
 }

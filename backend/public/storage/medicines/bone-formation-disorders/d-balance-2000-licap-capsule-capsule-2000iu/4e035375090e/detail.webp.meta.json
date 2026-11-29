@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-balance-2000-licap-capsule-capsule-2000iu/4e035375090e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "976213469f289aec95ddec511b6109bf0878a258446922aed8cf84bcf6afbfa1",
-  "size": 16504,
+  "checksumSha256": "2dfa84967c8594e26dfd41e093866e9f413c12d1c50133dd71773385d8743915",
+  "size": 18754,
   "uploadedAt": "2026-10-28T08:04:25.443Z",
   "medicineSlug": "d-balance-2000-licap-capsule-capsule-2000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:09.905Z"
 }

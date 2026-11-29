@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/anclog-75-tablet-75mg/7d84814e5f26/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e0e15a6e874bc1458a8406f6ef6fb11005928140ea1076a86bf66c8f87b640ef",
-  "size": 3696,
+  "checksumSha256": "48d836916ee5c0564683e50023d3a0437ab0d4fe0c99b946e6acd8e59642a411",
+  "size": 6384,
   "uploadedAt": "2026-10-28T07:54:38.384Z",
   "medicineSlug": "anclog-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:14.571Z"
 }

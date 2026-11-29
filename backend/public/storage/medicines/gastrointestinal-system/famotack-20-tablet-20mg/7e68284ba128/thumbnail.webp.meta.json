@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/famotack-20-tablet-20mg/7e68284ba128/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4909e467a5e8157db504e64b6aedf25767400a73a72ffdcb33c2f335212ea84b",
-  "size": 4186,
+  "checksumSha256": "5fd48703cc304fcf7cfee157e00d76dd3fabf6e6f6a85154f48939032eb3b269",
+  "size": 8328,
   "uploadedAt": "2026-10-28T08:02:44.218Z",
   "medicineSlug": "famotack-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:34.453Z"
 }

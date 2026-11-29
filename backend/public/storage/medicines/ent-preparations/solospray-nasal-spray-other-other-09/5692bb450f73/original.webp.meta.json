@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/solospray-nasal-spray-other-other-09/5692bb450f73/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5692bb450f7377c8977a038fca9577425adf59368ddd6a862cfb037ecc21eda6",
-  "size": 10296,
+  "checksumSha256": "1cb0e6337b2ff99aff2acfc446a233ff1ca3e9134407c66aeb94a28c8cc23a73",
+  "size": 9576,
   "uploadedAt": "2026-10-28T07:58:09.891Z",
   "medicineSlug": "solospray-nasal-spray-other-other-09",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 331
+  "height": 331,
+  "updatedAt": "2026-11-29T00:59:28.501Z"
 }

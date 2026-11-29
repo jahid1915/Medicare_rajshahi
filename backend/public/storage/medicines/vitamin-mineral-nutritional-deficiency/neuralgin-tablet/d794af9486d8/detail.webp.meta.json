@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neuralgin-tablet/d794af9486d8/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "018c7b9b1116ea94f93f6a070600770c1119b455a8e8c588e7ebdeb7e297a02d",
-  "size": 12696,
+  "checksumSha256": "999ce6efe45c2ed418ff74a57ebf517761b9a10bd6f7154471fa2920ee0fc931",
+  "size": 13842,
   "uploadedAt": "2026-10-28T08:02:14.249Z",
   "medicineSlug": "neuralgin-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.789Z"
 }

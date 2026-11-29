@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/irobest-tablet/fcd487cba2c0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fcd487cba2c0acf50e29231bee25dc9cd3ee26bca11cf047bd74e35f5ea85f2e",
-  "size": 18770,
+  "checksumSha256": "e6ad32efcdd4f8f9dd2a66c5885b04043db19541d05f318e61f7a8ea26945c9e",
+  "size": 13386,
   "uploadedAt": "2026-10-28T07:56:29.863Z",
   "medicineSlug": "irobest-tablet",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 340
+  "height": 340,
+  "updatedAt": "2026-11-29T00:59:07.788Z"
 }

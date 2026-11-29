@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/mecol-05-tablet-05mg/68839b605db4/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "416f7e223131dbd1392f2bcf610c4483b2647c395b5fb3e000f4a851f6ac41b1",
-  "size": 4538,
+  "checksumSha256": "83260d3bb52a2b2c0febfdf46eb1c9f6f6ad8789df141abfecccfbcddcd57140",
+  "size": 6204,
   "uploadedAt": "2026-10-28T07:56:32.639Z",
   "medicineSlug": "mecol-05-tablet-05mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.914Z"
 }

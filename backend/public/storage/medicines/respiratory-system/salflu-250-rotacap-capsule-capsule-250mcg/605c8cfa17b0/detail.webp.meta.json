@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/salflu-250-rotacap-capsule-capsule-250mcg/605c8cfa17b0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a92c9421c59ea659395a27022625574b39baab1330319c53a34a4ed1defa934d",
-  "size": 15676,
+  "checksumSha256": "9d16b2ebaabf2dce95acf012afb6464113ce99106969d0d5ad0e77e13b8a26e7",
+  "size": 24970,
   "uploadedAt": "2026-10-28T08:04:08.021Z",
   "medicineSlug": "salflu-250-rotacap-capsule-capsule-250mcg",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.246Z"
 }

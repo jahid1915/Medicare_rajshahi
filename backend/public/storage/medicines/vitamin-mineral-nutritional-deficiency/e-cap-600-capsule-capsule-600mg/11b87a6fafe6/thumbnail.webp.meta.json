@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-600-capsule-capsule-600mg/11b87a6fafe6/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e046a0aae41586e265db0e250588887df8b4dc8b524b6f9f245104c1c3de29d1",
-  "size": 4920,
+  "checksumSha256": "f449172f78103f36889d36cec42e66fc67a1baf8b3479894d15b55fd132d4d10",
+  "size": 6938,
   "uploadedAt": "2026-10-28T08:02:03.698Z",
   "medicineSlug": "e-cap-600-capsule-capsule-600mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:47.176Z"
 }

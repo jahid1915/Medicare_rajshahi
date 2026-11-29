@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/magnox-365-tablet-365mg/48a3596c8c14/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "48a3596c8c14297b2958e5c5bab1da5912fe5d6990a05b67bd0ac1d707ba5386",
-  "size": 17316,
+  "checksumSha256": "70946dcb5c94bd10329e37e381d7bb72cb0c31f8ef2b8ef93d9d04fccd6a6dd4",
+  "size": 12318,
   "uploadedAt": "2026-10-28T08:02:10.446Z",
   "medicineSlug": "magnox-365-tablet-365mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:47.583Z"
 }

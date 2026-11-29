@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/naprosyn-500-tablet-500mg/96329b109776/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "edb8cf545be22d322ef7642a7e727d61e6718b00c410af46daa8695ff2239ef0",
-  "size": 12000,
+  "checksumSha256": "4f7b9c246a7ea31bc2d6e8d174bb9d474265518e4aa6b19ff6fe49c8ad255026",
+  "size": 19690,
   "uploadedAt": "2026-10-28T07:59:19.744Z",
   "medicineSlug": "naprosyn-500-tablet-500mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:42.408Z"
 }

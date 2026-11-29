@@ -11,7 +11,8 @@ const {
   completeConsultationHandler,
   cancelConsultationHandler,
   updateDoctorVideoSettings,
-  getAdminVideoAnalytics
+  getAdminVideoAnalytics,
+  downloadVideoConsultationPdf
 } = require("../controllers/videoConsultationController");
 const { protect, authorize } = require("../middleware/auth");
 
@@ -31,6 +32,7 @@ router.patch("/doctor/settings", updateDoctorVideoSettings);
 router.get("/admin/analytics", authorize("super_admin", "compliance_auditor"), getAdminVideoAnalytics);
 
 // Specific consultation actions
+router.get("/:id/pdf", downloadVideoConsultationPdf);
 router.get("/:id", getVideoConsultationById);
 router.post("/:id/room-token", getRoomTokenHandler);
 router.post("/:id/complete", completeConsultationHandler);

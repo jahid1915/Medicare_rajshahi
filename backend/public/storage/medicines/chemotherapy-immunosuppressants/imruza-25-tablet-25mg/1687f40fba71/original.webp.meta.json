@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/imruza-25-tablet-25mg/1687f40fba71/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1687f40fba71da0118bcd9270a1562ab6149f883f3e3aaff8800a06dfcacf509",
-  "size": 10548,
+  "checksumSha256": "029b2fbd46336641b55cf624fbca88a2335548c83b973f04165b504c9ccfbfab",
+  "size": 10970,
   "uploadedAt": "2026-10-28T07:58:31.042Z",
   "medicineSlug": "imruza-25-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 332
+  "height": 332,
+  "updatedAt": "2026-11-29T00:59:18.577Z"
 }

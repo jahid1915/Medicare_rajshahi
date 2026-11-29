@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/ketaride-injection-injection-500mgml/4946df18ec88/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "931bab56c475e5f47ef4ed42422ce262a6a76422c621578bdfc24454ee49d15d",
-  "size": 5956,
+  "checksumSha256": "4e54134861c782e03c01f1b31733943d1f73a76f49f5675e2aeb9b1e87a650f1",
+  "size": 13258,
   "uploadedAt": "2026-10-28T08:05:43.758Z",
   "medicineSlug": "ketaride-injection-injection-500mgml",
   "categorySlug": "general-anesthesia",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:37.473Z"
 }

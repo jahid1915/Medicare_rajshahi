@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/citofer-210-tablet-210mg/57c815d9215f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1bfe8e00323d753acbf06c927de6b654e7cdd029a2da676a97b7b5160a566b61",
-  "size": 2580,
+  "checksumSha256": "3d348564dfabcc07fda00c7b50553ed53114d5ec80451268f7875e2bfb200df7",
+  "size": 1766,
   "uploadedAt": "2026-10-28T07:56:12.285Z",
   "medicineSlug": "citofer-210-tablet-210mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.591Z"
 }

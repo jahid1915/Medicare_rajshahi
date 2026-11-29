@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/voricare-200-tablet-200mg/ececaaaa49fa/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7f95205311d07b241034424153c4eba069976e54d7d783c0e4c3b545d8f41537",
-  "size": 3542,
+  "checksumSha256": "eb30986879c2c81ad5eec41b0d23894f6757059e09a40c1136711b2cae891831",
+  "size": 6988,
   "uploadedAt": "2026-10-28T08:01:17.362Z",
   "medicineSlug": "voricare-200-tablet-200mg",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:23.057Z"
 }

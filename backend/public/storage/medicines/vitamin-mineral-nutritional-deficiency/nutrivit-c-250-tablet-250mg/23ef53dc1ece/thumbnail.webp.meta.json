@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/nutrivit-c-250-tablet-250mg/23ef53dc1ece/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0d42bb4adf307b4ba948cacae39aa41f022cacac22c6f8f34f7fc2825063741d",
-  "size": 5398,
+  "checksumSha256": "8ffac0ea954c45afdccd9d9c9463f4d1a083495b6230e248efa47bade3f57665",
+  "size": 8388,
   "uploadedAt": "2026-10-28T08:02:17.093Z",
   "medicineSlug": "nutrivit-c-250-tablet-250mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:47.953Z"
 }

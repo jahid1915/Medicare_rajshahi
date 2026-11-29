@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/exium-20-capsule-capsule-20mg/62d273110402/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "62d273110402a2ef5bedf03d9723a3dfa63bfb3be696f0fb2257d52a9cd880e0",
-  "size": 14048,
+  "checksumSha256": "8b22fa7c94c127bd4837aed1e2385dbb05ef8cc1c3d82259a16a4ca0de19a912",
+  "size": 14392,
   "uploadedAt": "2026-10-28T07:59:00.186Z",
   "medicineSlug": "exium-20-capsule-capsule-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:41.342Z"
 }

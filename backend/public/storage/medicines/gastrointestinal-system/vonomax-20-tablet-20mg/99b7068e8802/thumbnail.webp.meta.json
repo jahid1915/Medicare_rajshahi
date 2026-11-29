@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/vonomax-20-tablet-20mg/99b7068e8802/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "06f477bd6e4804fa75e6d1c2090e46d712c5f4973e3cf67c6ef5f26720826eae",
-  "size": 4750,
+  "checksumSha256": "ec3b3802f7f6978e9ea2d4725433677abd0a3ecc378ad5a8604964a3bc2aef10",
+  "size": 7804,
   "uploadedAt": "2026-10-28T08:03:08.481Z",
   "medicineSlug": "vonomax-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:36.272Z"
 }

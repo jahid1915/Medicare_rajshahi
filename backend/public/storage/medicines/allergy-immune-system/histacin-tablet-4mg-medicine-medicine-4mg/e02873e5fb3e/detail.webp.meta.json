@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/histacin-tablet-4mg-medicine-medicine-4mg/e02873e5fb3e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "45bc57770243dab012ff00182f4dc5c7d138fd97dbb199fe89588d7e866af835",
-  "size": 14986,
+  "checksumSha256": "ba3ebde14b6d9fd86647d88b62d0fdaffa235c0acf3d3ed26d1d9d58f07083a2",
+  "size": 28250,
   "uploadedAt": "2026-10-28T08:03:34.153Z",
   "medicineSlug": "histacin-tablet-4mg-medicine-medicine-4mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:02.980Z"
 }

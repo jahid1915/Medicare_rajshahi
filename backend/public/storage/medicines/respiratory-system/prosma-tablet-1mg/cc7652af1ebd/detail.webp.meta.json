@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/prosma-tablet-1mg/cc7652af1ebd/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5ac48553ba8545dfa0763ab448198bd5712ac65ddc2f5f411a26ea9fcbdbaf65",
-  "size": 16344,
+  "checksumSha256": "5c13620558fe3b931da7ac825526335897325346451eebb6dbce615ed7f4f2dc",
+  "size": 20432,
   "uploadedAt": "2026-10-28T08:04:05.961Z",
   "medicineSlug": "prosma-tablet-1mg",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.059Z"
 }

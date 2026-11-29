@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/ufol-injection-injection-10mgml/628f288a853b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8f4a684751411d4f767949160dfd4e6ba9e2d5ed71714eb5c82a0872e6e7290e",
-  "size": 12036,
+  "checksumSha256": "49ba1279452b119469a84632a8d56fa80373f1aecfaf6815b54c44bd0b42b505",
+  "size": 13420,
   "uploadedAt": "2026-10-28T08:05:55.267Z",
   "medicineSlug": "ufol-injection-injection-10mgml",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.263Z"
 }

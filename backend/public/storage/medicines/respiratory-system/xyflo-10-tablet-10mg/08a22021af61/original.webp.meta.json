@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/xyflo-10-tablet-10mg/08a22021af61/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "08a22021af6158927f32d43d77d0b168fe6fb24e621cd1817c53c92cc8317dea",
-  "size": 11974,
+  "checksumSha256": "5391bd6794f05932c2dfed45f05fae5e0e44fcc3a0d8d16e6269d5b50536210a",
+  "size": 11642,
   "uploadedAt": "2026-10-28T08:04:16.512Z",
   "medicineSlug": "xyflo-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:45.998Z"
 }

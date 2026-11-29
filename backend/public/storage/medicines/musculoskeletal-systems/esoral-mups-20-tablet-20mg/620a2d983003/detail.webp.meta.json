@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/esoral-mups-20-tablet-20mg/620a2d983003/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d31af41ce6bd70738028ba5ccc655d0a94df931acc16e1a5de3434135333f771",
-  "size": 13672,
+  "checksumSha256": "255b5618a8499ff9a1cc4bebca5aa1e22e3bc03f33f38a82383e5c51e4f0a6a5",
+  "size": 21818,
   "uploadedAt": "2026-10-28T07:58:58.435Z",
   "medicineSlug": "esoral-mups-20-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:41.218Z"
 }

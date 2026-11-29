@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/safi-capsule-capsule/7160d270da8b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6d88288cf20b61c91e7b477308097ae1d13415f278e10094e28d2402fa375b25",
-  "size": 5818,
+  "checksumSha256": "96efaa92795717c23b46ebe2d0bcace3f98a1ac914153dae0fd9157e54d4e08f",
+  "size": 10600,
   "uploadedAt": "2026-10-28T07:56:02.116Z",
   "medicineSlug": "safi-capsule-capsule",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:40.706Z"
 }

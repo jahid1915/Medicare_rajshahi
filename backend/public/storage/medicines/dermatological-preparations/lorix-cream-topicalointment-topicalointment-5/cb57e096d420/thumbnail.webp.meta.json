@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/lorix-cream-topicalointment-topicalointment-5/cb57e096d420/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "11479708f18902b05c1e512650fad9c1cfd69777c9f029ffa809a7a4e4dd212f",
-  "size": 4280,
+  "checksumSha256": "6c383ef7a9ed1502724f24ad716b4ec68599d98276697dd46af7b68c6c6907cb",
+  "size": 9238,
   "uploadedAt": "2026-10-28T08:01:04.024Z",
   "medicineSlug": "lorix-cream-topicalointment-topicalointment-5",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.012Z"
 }

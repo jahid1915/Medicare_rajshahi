@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/fezol-25-tablet-25mg/ac3e35212971/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f9baa82404565607d94dd6a43ce59d4d7529fcc7fb4bd8568ebe91eedca601da",
-  "size": 3514,
+  "checksumSha256": "0a1cccc52954bdfab7c1d0edfcfb99e8925b58a7e42e2b56d941f05690535df8",
+  "size": 9060,
   "uploadedAt": "2026-10-28T07:58:22.791Z",
   "medicineSlug": "fezol-25-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:18.029Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/maxpro-40-tablet-tablet-40mg/896923c97da7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "896923c97da713969bfabbf449d58a25b9fa229ee7924a838e9261b3fda7d4e9",
-  "size": 18852,
+  "checksumSha256": "b92991560831036f2683d31a7af05af4ef5c4ae9b596cfd15138e242cea9750b",
+  "size": 18918,
   "uploadedAt": "2026-10-28T07:59:13.893Z",
   "medicineSlug": "maxpro-40-tablet-tablet-40mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:42.168Z"
 }

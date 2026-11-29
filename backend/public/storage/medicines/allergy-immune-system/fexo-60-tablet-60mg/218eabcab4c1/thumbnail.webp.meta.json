@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fexo-60-tablet-60mg/218eabcab4c1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b7ec3b090457c15733071741cb549457f904e39538942d3fe7754c58e61acab4",
-  "size": 4642,
+  "checksumSha256": "d99abddd537713e477fd509888ab8a4f5306f4ff4ef23859cb770eb8e6573889",
+  "size": 6478,
   "uploadedAt": "2026-10-28T08:03:32.789Z",
   "medicineSlug": "fexo-60-tablet-60mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:02.822Z"
 }

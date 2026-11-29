@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-rise-solution-solution-2000iu/a61fb810f978/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a61fb810f9788c74b531fe28f77ab7bf0b9976a97adf340c0b31df0188dbc2c4",
-  "size": 18944,
+  "checksumSha256": "6aae712b9c7c0599f6d719c9291a3c13870073e975bb124774049495fa4669bc",
+  "size": 13576,
   "uploadedAt": "2026-10-28T08:04:39.528Z",
   "medicineSlug": "d-rise-solution-solution-2000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:10.869Z"
 }

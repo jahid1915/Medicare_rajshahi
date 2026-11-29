@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/nexum-mups-20-tablet-20mg-medicine-medicine-20mg/7682dbdbad69/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9a98ba619477e0d7efd20a30d7de4d6f4d51a7281d6197740bd24e7da8c5df88",
-  "size": 4614,
+  "checksumSha256": "6531d1a24a827d17bab5d9ec6f391c9d5ac6ed04df2b0b5459ae4007b2cb8786",
+  "size": 10022,
   "uploadedAt": "2026-10-28T07:59:22.082Z",
   "medicineSlug": "nexum-mups-20-tablet-20mg-medicine-medicine-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:42.539Z"
 }

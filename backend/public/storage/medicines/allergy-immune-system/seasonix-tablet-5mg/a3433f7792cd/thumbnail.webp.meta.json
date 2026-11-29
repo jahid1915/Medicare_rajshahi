@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/seasonix-tablet-5mg/a3433f7792cd/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4b2688ddbc5375a0f70189a256b9a30558b546f67e141a54f08e91d0b9dc5bb2",
-  "size": 3780,
+  "checksumSha256": "74fab8ba4636893b7ad5a1171464ba452a3646c5ff639a4b1c111ff9dc5ad508",
+  "size": 8038,
   "uploadedAt": "2026-10-28T08:03:40.225Z",
   "medicineSlug": "seasonix-tablet-5mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:03.720Z"
 }

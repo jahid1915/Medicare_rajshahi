@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/pantonix-20-tablet-20mg/2d510df62320/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0d5224d1fff2707994be8e56e7958d127faf2d7579256019ac6afd6ece25b16a",
-  "size": 15400,
+  "checksumSha256": "79198a4858d6b5e43ec5636c760df8639a99df1106f844bb4839d9b0474a4fc5",
+  "size": 19770,
   "uploadedAt": "2026-10-28T08:03:01.721Z",
   "medicineSlug": "pantonix-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:35.650Z"
 }

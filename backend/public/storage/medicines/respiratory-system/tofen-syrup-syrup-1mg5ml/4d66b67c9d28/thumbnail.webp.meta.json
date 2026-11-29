@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/tofen-syrup-syrup-1mg5ml/4d66b67c9d28/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c3fd2aacf007afdc571dfea0678ba785b950ced68da20cb6ec851ee7106dcf71",
-  "size": 5866,
+  "checksumSha256": "9b57c13d4ec3aee5e71b23767948c6891063650f88c97fbe53d28d1ad62f51f6",
+  "size": 11072,
   "uploadedAt": "2026-10-28T08:04:12.947Z",
   "medicineSlug": "tofen-syrup-syrup-1mg5ml",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:45.700Z"
 }

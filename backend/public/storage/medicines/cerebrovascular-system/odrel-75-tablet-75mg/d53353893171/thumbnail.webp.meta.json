@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/odrel-75-tablet-75mg/d53353893171/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0d8d1855babda08f015196fe5fa2897eec777667eacfc58e7cbf92938278a686",
-  "size": 4774,
+  "checksumSha256": "9ac892e7386f79cbbbb43dadfefb231169a4c70146db330f4cc9e7a60c756978",
+  "size": 10100,
   "uploadedAt": "2026-10-28T07:54:56.080Z",
   "medicineSlug": "odrel-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.767Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/carticare-max-9-tablet-750mg50mg/2bcf6ec8034e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a2b2509af37e0d814fa7f6b87b4c19f75296834fc02723ebd74af94d6825990a",
-  "size": 15074,
+  "checksumSha256": "1d9c7d4f562ccb458174d9f650395822d6e1a01c89ffc3ea57276b1ddbca91e9",
+  "size": 19838,
   "uploadedAt": "2026-10-28T08:04:21.132Z",
   "medicineSlug": "carticare-max-9-tablet-750mg50mg",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:09.600Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/isoflow-100ml-solution-solution-100ml/9e02139639b1/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9e02139639b1a035d2a8042e69a465a94e903035f187c43c66d18e896dc43246",
-  "size": 14508,
+  "checksumSha256": "e953a44f30966b3d738292f65e429d2fa8949ef8c2b538fc4c6cbfdc87b17898",
+  "size": 9646,
   "uploadedAt": "2026-10-28T08:05:41.371Z",
   "medicineSlug": "isoflow-100ml-solution-solution-100ml",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:37.259Z"
 }

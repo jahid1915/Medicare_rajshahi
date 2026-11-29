@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/pladex-75-tablet-75mg/ead7a49116cb/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "49734a7af725eb59c908275030e05b5c71972b1f74a79f5c948c80985ac3b409",
-  "size": 4044,
+  "checksumSha256": "b6034194cf6e279c56dcffa8750e3351800a1b613487730cc8f806b26f63bf55",
+  "size": 9096,
   "uploadedAt": "2026-10-28T07:55:07.357Z",
   "medicineSlug": "pladex-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:16.434Z"
 }

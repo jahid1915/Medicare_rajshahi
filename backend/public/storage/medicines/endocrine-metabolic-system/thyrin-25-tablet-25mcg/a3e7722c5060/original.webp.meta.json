@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/thyrin-25-tablet-25mcg/a3e7722c5060/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a3e7722c5060f3118e3fa1a906a54a51ff31feec5f5466ee52033a481d8a6eea",
-  "size": 14658,
+  "checksumSha256": "da9e0567df77c13f774e89a59fc696f7f2bd2a138a1db91f957b89559e8fb9cb",
+  "size": 15128,
   "uploadedAt": "2026-10-28T08:00:39.964Z",
   "medicineSlug": "thyrin-25-tablet-25mcg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:25.771Z"
 }

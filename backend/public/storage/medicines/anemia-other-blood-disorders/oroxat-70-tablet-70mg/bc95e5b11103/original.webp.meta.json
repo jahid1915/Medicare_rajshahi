@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/oroxat-70-tablet-70mg/bc95e5b11103/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bc95e5b111036d9993ebd99a0503a03d038401684a6ee5e4a859274eb6217b90",
-  "size": 12458,
+  "checksumSha256": "9b14fbea3e1b8ab63494baa8a92e7cccc5a02841c317c179d975907a784ca699",
+  "size": 7536,
   "uploadedAt": "2026-10-28T07:56:41.837Z",
   "medicineSlug": "oroxat-70-tablet-70mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:08.471Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/jardian-10-tablet-10mg/3e09023582ee/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "71efbab661368d8af1ced811b056f4700f70de14de545b370b82966560cb9318",
-  "size": 13604,
+  "checksumSha256": "4f66ed32bb4ed6cdb09be9f58eab0f5a5c086a5cf344b8661e135bd99e56d230",
+  "size": 22346,
   "uploadedAt": "2026-10-28T08:00:20.582Z",
   "medicineSlug": "jardian-10-tablet-10mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.525Z"
 }

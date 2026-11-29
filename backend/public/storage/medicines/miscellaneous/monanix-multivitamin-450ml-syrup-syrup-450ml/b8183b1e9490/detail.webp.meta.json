@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/monanix-multivitamin-450ml-syrup-syrup-450ml/b8183b1e9490/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5ad6b074dae008124e992a75869b94d14ca788c0366ab7db99500d2f8d3a6316",
-  "size": 19312,
+  "checksumSha256": "2554eabf8e51bccf8ecaa20fd925f3a23f99726faa8b569e0a569db5faaa4268",
+  "size": 28016,
   "uploadedAt": "2026-10-28T07:55:51.705Z",
   "medicineSlug": "monanix-multivitamin-450ml-syrup-syrup-450ml",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.058Z"
 }

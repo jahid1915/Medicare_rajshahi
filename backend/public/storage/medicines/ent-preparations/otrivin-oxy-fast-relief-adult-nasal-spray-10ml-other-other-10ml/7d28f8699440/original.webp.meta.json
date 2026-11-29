@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml/7d28f8699440/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7d28f8699440b31893810b9aa2ae2dd42648a35678b135180606fa5776b44948",
-  "size": 23982,
+  "checksumSha256": "3b436b017ed09f4c0f0ffacd4d47d7d104d0e67c79982be24aaefbda7456ea97",
+  "size": 23166,
   "uploadedAt": "2026-10-28T07:58:02.102Z",
   "medicineSlug": "otrivin-oxy-fast-relief-adult-nasal-spray-10ml-other-other-10ml",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 330
+  "height": 330,
+  "updatedAt": "2026-11-29T00:59:27.879Z"
 }

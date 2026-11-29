@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/unix-c-lotion-70ml-lotion-70ml/a8fb9ee7bb77/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e3ff0d5b94e45e0fd3e7a007916a2ab4805653cfdf685e06ff30ed52555359c0",
-  "size": 4468,
+  "checksumSha256": "833b712983761a2a3e574b9a0570828b4b3cb47b6e56b44631178cfc760f3949",
+  "size": 9118,
   "uploadedAt": "2026-10-28T08:01:14.570Z",
   "medicineSlug": "unix-c-lotion-70ml-lotion-70ml",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.825Z"
 }

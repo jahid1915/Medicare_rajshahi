@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/relentus-tablet-2mg/38670f602e53/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8c719a17964715f2e2f314c8989003fd1a3292b6fc1d0deb60a15cbe817a3fa6",
-  "size": 4640,
+  "checksumSha256": "d97a57225946a6595e5a433ad3e10ad097ea66c0bc700a44650040ea071d891c",
+  "size": 10812,
   "uploadedAt": "2026-10-28T07:59:26.340Z",
   "medicineSlug": "relentus-tablet-2mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:42.870Z"
 }

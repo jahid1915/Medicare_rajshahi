@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/seclo-20-capsule-capsule-20mg/bebf445b05e0/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bea5d61b33e485bbc2c7a018af8cedc710782e7a390e94f47017b634433d33be",
-  "size": 5672,
+  "checksumSha256": "76a2394557bf10f6459b890a25ca9fec9f0c11965015a5e0df16d49254358786",
+  "size": 12448,
   "uploadedAt": "2026-10-28T08:03:06.791Z",
   "medicineSlug": "seclo-20-capsule-capsule-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:36.129Z"
 }

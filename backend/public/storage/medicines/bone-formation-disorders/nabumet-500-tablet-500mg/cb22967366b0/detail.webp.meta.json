@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/nabumet-500-tablet-500mg/cb22967366b0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cc76059adc48e2b7e44da1100dec3f2790bd0a07cc8894fd1418571cf4736c0a",
-  "size": 11932,
+  "checksumSha256": "627dc147347daf859cb5b6ad7070731855a5fec3b82f8cd8cf8bb20b2b1f7875",
+  "size": 18942,
   "uploadedAt": "2026-10-28T08:04:52.081Z",
   "medicineSlug": "nabumet-500-tablet-500mg",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:11.740Z"
 }

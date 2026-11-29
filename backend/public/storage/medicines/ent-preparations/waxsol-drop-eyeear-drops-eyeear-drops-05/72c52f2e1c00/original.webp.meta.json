@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/waxsol-drop-eyeear-drops-eyeear-drops-05/72c52f2e1c00/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "72c52f2e1c00e355124d65a9b3397c173dae337469e622f62971a12805d1a252",
-  "size": 16974,
+  "checksumSha256": "e0710165a654b217cbe8b32db40a1172b1102e4436f8d172f6336836483d16ef",
+  "size": 11660,
   "uploadedAt": "2026-10-28T07:58:10.686Z",
   "medicineSlug": "waxsol-drop-eyeear-drops-eyeear-drops-05",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:28.564Z"
 }

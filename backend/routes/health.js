@@ -70,6 +70,7 @@ router.delete(
 );
 router.use(protect, authorize("patient"));
 router.get("/passport", c.passport);
+router.get("/summary/pdf", c.downloadHealthSummaryPdf);
 router.post("/passport/regenerate-qr", c.regenerateQR);
 router.patch("/passport/emergency-toggle", c.toggleEmergency);
 router.get("/timeline", c.timeline);

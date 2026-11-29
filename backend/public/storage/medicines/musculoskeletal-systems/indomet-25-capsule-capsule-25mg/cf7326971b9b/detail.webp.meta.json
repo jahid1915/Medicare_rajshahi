@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/indomet-25-capsule-capsule-25mg/cf7326971b9b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f10532085f849445d9531abd229bf52bd14fd5728bb462e64cdf40ac44f10171",
-  "size": 17928,
+  "checksumSha256": "442636ef88f2735daaa754c92f2fd4e4b812529ced7ae158ef7bb09ab2543202",
+  "size": 29486,
   "uploadedAt": "2026-10-28T07:59:09.942Z",
   "medicineSlug": "indomet-25-capsule-capsule-25mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:41.936Z"
 }

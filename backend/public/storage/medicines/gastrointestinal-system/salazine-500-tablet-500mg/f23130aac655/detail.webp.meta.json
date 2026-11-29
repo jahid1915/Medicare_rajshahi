@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/salazine-500-tablet-500mg/f23130aac655/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "674fd2b5154cc7a99fa85d461cc13ec8d9e9013eb129e5d9d634d820cad417e1",
-  "size": 16404,
+  "checksumSha256": "4b5f0f6aca0864a1ab803a3f3ce2e2d73da94cf2ad85d2d2365ca9a583076ba3",
+  "size": 25908,
   "uploadedAt": "2026-10-28T08:03:05.475Z",
   "medicineSlug": "salazine-500-tablet-500mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:35.962Z"
 }

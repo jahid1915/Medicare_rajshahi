@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-d-tablet-200iu/545c0dde887f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "545c0dde887fa34ed32e572d893cfc90d03eed8830fae519639f6682d47c72ce",
-  "size": 23122,
+  "checksumSha256": "a4a3a74d013822a8f14614e82406bb84640697b4d252063f0e8d8c1c367220c2",
+  "size": 18456,
   "uploadedAt": "2026-10-28T08:01:58.897Z",
   "medicineSlug": "coralcal-d-tablet-200iu",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:46.880Z"
 }

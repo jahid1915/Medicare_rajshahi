@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/empazin-10-tablet-10mg/c5539a9b747c/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b9d7fc53d9331d9fd017f83fc34d0f915e3b8cd1e049777c8eeea77d5a2f1f6e",
-  "size": 11276,
+  "checksumSha256": "6ef157d68ed438a13de412bdae794bf41f0136ce4773432b58ad42c5cd502a4d",
+  "size": 17998,
   "uploadedAt": "2026-10-28T08:00:15.986Z",
   "medicineSlug": "empazin-10-tablet-10mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.222Z"
 }

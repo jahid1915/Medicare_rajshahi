@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/kain-injection-injection-50mgml/7b3f99446eae/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "455db03e3dbee48c8c8ad762e0c974137edb27dadd78f0c4e909d92d3f466124",
-  "size": 4336,
+  "checksumSha256": "61c2bdcdae6a18856593f88706aec6022b028c8e77481de17880a625f9aef3cc",
+  "size": 12136,
   "uploadedAt": "2026-10-28T08:05:42.143Z",
   "medicineSlug": "kain-injection-injection-50mgml",
   "categorySlug": "general-anesthesia",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:37.338Z"
 }

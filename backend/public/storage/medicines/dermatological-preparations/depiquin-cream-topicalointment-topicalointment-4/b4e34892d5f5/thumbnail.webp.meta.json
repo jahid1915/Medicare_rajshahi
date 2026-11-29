@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/depiquin-cream-topicalointment-topicalointment-4/b4e34892d5f5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9c666197a6e06485ea59ed7d54ee241b61c3b875f12fe80207f5210d95476599",
-  "size": 3608,
+  "checksumSha256": "19e04903adff4c96ad5bfc7b5ac2d73d339a17d33fc47228370e1a441fdb4be4",
+  "size": 7112,
   "uploadedAt": "2026-10-28T08:00:49.461Z",
   "medicineSlug": "depiquin-cream-topicalointment-topicalointment-4",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:20.972Z"
 }

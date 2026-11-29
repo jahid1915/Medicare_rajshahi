@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/ketmine-injection-injection-50mgml/432bf3b62c75/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "432bf3b62c75a8a6733ede145f52b1fe6df452e7c441c24641acf40ab7b97a1e",
-  "size": 6408,
+  "checksumSha256": "659998a2f4891beb3fa46303729fa0f1f92d481ed10fbcafa0851e187aa211bd",
+  "size": 3908,
   "uploadedAt": "2026-10-28T08:05:44.543Z",
   "medicineSlug": "ketmine-injection-injection-50mgml",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:37.524Z"
 }

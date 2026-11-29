@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/preneed-ci-capsule-capsule/ddeeca25bf9f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "22e9effb661ad1019d745a14b10da30fcf5a1d7d0397c262f2d94e6a4a22f328",
-  "size": 4846,
+  "checksumSha256": "11ef60266d4711eb296cc2a9b5d6e557eaffb2fb162b0d6d7fd781048c41ecfa",
+  "size": 7662,
   "uploadedAt": "2026-10-28T07:56:45.646Z",
   "medicineSlug": "preneed-ci-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:08.660Z"
 }

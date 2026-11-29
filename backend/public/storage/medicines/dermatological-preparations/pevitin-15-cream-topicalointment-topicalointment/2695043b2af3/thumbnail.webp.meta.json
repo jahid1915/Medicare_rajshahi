@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/pevitin-15-cream-topicalointment-topicalointment/2695043b2af3/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "611698ac5e87b473141072e1fbc1255cefbd0e44d9b114a8b96452cfd62f9a30",
-  "size": 4230,
+  "checksumSha256": "01942176b05d9f05ab9ca04fbbbbfc3c0110b3797b0ac3b7e85599017b4ae65c",
+  "size": 5288,
   "uploadedAt": "2026-10-28T08:01:08.766Z",
   "medicineSlug": "pevitin-15-cream-topicalointment-topicalointment",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.390Z"
 }

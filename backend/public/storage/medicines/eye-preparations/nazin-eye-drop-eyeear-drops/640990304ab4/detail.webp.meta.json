@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/nazin-eye-drop-eyeear-drops/640990304ab4/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ba5049af3e40a53c7b835783f42951804fec82e9273ffc5853e3c58adf8790df",
-  "size": 13802,
+  "checksumSha256": "ef8698a624942aa6fa33ab785da8be6b207a3fba3c20a5c573173e3f3adce389",
+  "size": 17608,
   "uploadedAt": "2026-10-28T06:01:05.356Z",
   "medicineSlug": "nazin-eye-drop-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:31.429Z"
 }

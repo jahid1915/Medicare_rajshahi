@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/orostar-plus-250ml-other-other-250ml/0706310387a7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9aa774aff3e35cf9ee76b8ab28184dd93d7234e40b4e7bb6bb967c8c3ee83252",
-  "size": 3448,
+  "checksumSha256": "e38d76a05456b0e2028f0b8d19fbedf81f8ab6d561104cb8161cea1c8634ef87",
+  "size": 5884,
   "uploadedAt": "2026-10-28T07:58:01.268Z",
   "medicineSlug": "orostar-plus-250ml-other-other-250ml",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:27.811Z"
 }

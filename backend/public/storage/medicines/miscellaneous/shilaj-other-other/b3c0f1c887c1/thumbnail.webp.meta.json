@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/shilaj-other-other/b3c0f1c887c1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bce8f8407aef6f8c5a2cda80801025e8ed9e736f630ab818f95a9aa8b66678ed",
-  "size": 4392,
+  "checksumSha256": "3ff833f4b4cb19529355c30743ce6b74ec862ac362d8b90663638c8270d85c55",
+  "size": 6508,
   "uploadedAt": "2026-10-28T07:56:03.055Z",
   "medicineSlug": "shilaj-other-other",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:40.761Z"
 }

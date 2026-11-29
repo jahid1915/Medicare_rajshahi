@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/betson-n-15gm-cream-topicalointment-topicalointment-15gm/243e145fecc3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "243e145fecc3d140c27dadc982398e5012d772489c50145d777358f3036133e7",
-  "size": 12692,
+  "checksumSha256": "8be89f3a7cbd402d159822d18e874a457f137c2538408a1cc893e9e61c04fcf3",
+  "size": 12068,
   "uploadedAt": "2026-10-28T07:57:43.164Z",
   "medicineSlug": "betson-n-15gm-cream-topicalointment-topicalointment-15gm",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 311
+  "height": 311,
+  "updatedAt": "2026-11-29T00:59:26.673Z"
 }

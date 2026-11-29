@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import QRCode from "qrcode";
 import {
@@ -25,11 +25,62 @@ import {
   Share2,
   MapPin,
   Zap,
+  Camera,
+  Upload,
+  Stethoscope,
+  BadgeCheck,
+  Activity,
+  X,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../i18n";
 import DiagnosticReportModal from "./DiagnosticReportModal";
+import { BASE_URL } from "../../services/api";
 import { portalRequest, downloadPrivate } from "../../services/portalApi";
+
+async function compressCameraPhoto(fileOrBlob) {
+  if (fileOrBlob?.type === "application/pdf") return fileOrBlob;
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objUrl = URL.createObjectURL(fileOrBlob);
+    img.onload = () => {
+      try {
+        const maxDim = 1800;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            URL.revokeObjectURL(objUrl);
+            if (!blob) return resolve(fileOrBlob);
+            const name = (fileOrBlob.name || `report-scan-${Date.now()}`).replace(/\.[^.]+$/, "") + ".jpg";
+            resolve(new File([blob], name, { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          0.88
+        );
+      } catch {
+        URL.revokeObjectURL(objUrl);
+        resolve(fileOrBlob);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      resolve(fileOrBlob);
+    };
+    img.src = objUrl;
+  });
+}
 import {
   useCopy,
   usePortal,
@@ -138,9 +189,28 @@ export default function HealthPass() {
     [emergencyEnabled, setEmergencyEnabled] = useState(true),
     [regenerating, setRegenerating] = useState(false),
     [copied, setCopied] = useState(false),
-    [bottomTab, setBottomTab] = useState("requests"), // requests | history
+    [bottomTab, setBottomTab] = useState("scans"), // scans | requests | history
     [networkInfo, setNetworkInfo] = useState(null),
     [qrTargetMode, setQrTargetMode] = useState("network"); // "network" (Phone Wi-Fi) | "localhost"
+
+  // Phone Camera / Photo Report Scanner states
+  const mobileCameraInputRef = useRef(null);
+  const galleryInputRef = useRef(null);
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+  const [captureFile, setCaptureFile] = useState(null);
+  const [capturePreviewUrl, setCapturePreviewUrl] = useState("");
+  const [captureTitle, setCaptureTitle] = useState("");
+  const [captureKind, setCaptureKind] = useState("lab_report");
+  const [captureLab, setCaptureLab] = useState("");
+  const [captureNotes, setCaptureNotes] = useState("");
+  const [capturing, setCapturing] = useState(false);
+  const [captureStatusMsg, setCaptureStatusMsg] = useState("");
+  const [captureErrorMsg, setCaptureErrorMsg] = useState("");
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraError, setCameraError] = useState("");
+  const [previewOwnRecord, setPreviewOwnRecord] = useState(null);
+  const [previewOwnUrl, setPreviewOwnUrl] = useState(null);
 
   // Fetch host machine network info for external phone scanning
   useEffect(() => {
@@ -341,6 +411,168 @@ export default function HealthPass() {
       alert(err.message || "Failed to regenerate QR");
     } finally {
       setRegenerating(false);
+    }
+  };
+
+  const closeLiveCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setCameraOpen(false);
+    setCameraError("");
+  };
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+      }
+      if (capturePreviewUrl) URL.revokeObjectURL(capturePreviewUrl);
+      if (previewOwnUrl) URL.revokeObjectURL(previewOwnUrl);
+    };
+  }, []);
+
+  const handleCameraFilePicked = async (rawFile) => {
+    if (!rawFile) return;
+    setCaptureErrorMsg("");
+    setCaptureStatusMsg("");
+    const compressed = await compressCameraPhoto(rawFile);
+    setCaptureFile(compressed);
+    if (capturePreviewUrl) URL.revokeObjectURL(capturePreviewUrl);
+    if (compressed.type.startsWith("image/")) {
+      setCapturePreviewUrl(URL.createObjectURL(compressed));
+    } else {
+      setCapturePreviewUrl("");
+    }
+    if (!captureTitle) {
+      const todayLabel = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      setCaptureTitle(`Scanned Report - ${todayLabel}`);
+    }
+  };
+
+  const openLiveCamera = async () => {
+    setCameraError("");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      mobileCameraInputRef.current?.click();
+      return;
+    }
+    try {
+      setCameraOpen(true);
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+      }
+    } catch (err) {
+      setCameraError(
+        c(
+          "Camera permission denied or unavailable. Use 'Phone Camera / Photo' button below to pick from camera.",
+          "ক্যামেরা পারমিশন পাওয়া যায়নি। নিচের 'ফোন ক্যামেরা / ছবি' বাটন ব্যবহার করুন।"
+        )
+      );
+    }
+  };
+
+  const snapLivePhoto = async () => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(
+      async (blob) => {
+        if (blob) {
+          const snapped = new File([blob], `camera-report-${Date.now()}.jpg`, { type: "image/jpeg" });
+          await handleCameraFilePicked(snapped);
+        }
+        closeLiveCamera();
+      },
+      "image/jpeg",
+      0.9
+    );
+  };
+
+  const handleSaveCapturedReport = async () => {
+    if (!captureFile) {
+      setCaptureErrorMsg(c("Please snap or select a report photo first.", "প্রথমে একটি রিপোর্টের ছবি তুলুন বা নির্বাচন করুন।"));
+      return;
+    }
+    try {
+      setCapturing(true);
+      setCaptureErrorMsg("");
+      setCaptureStatusMsg("");
+
+      const fd = new FormData();
+      fd.append("file", captureFile);
+      fd.append("title", (captureTitle || `Medical Report (${new Date().toLocaleDateString("en-GB")})`).trim());
+      fd.append("kind", captureKind || "lab_report");
+      fd.append("hospitalOrLabName", captureLab.trim());
+      fd.append("notes", captureNotes.trim());
+      fd.append("eventDate", new Date().toISOString());
+      fd.append("addToPassport", "true");
+
+      const saved = await portalRequest("/health/records", { method: "POST", body: fd });
+      const newPublicId = saved?.publicId;
+
+      if (newPublicId) {
+        await portalRequest(`/health/records/${newPublicId}/ocr`, { method: "POST" }).catch(() => null);
+      }
+
+      const [freshPassport, freshRecords] = await Promise.all([
+        portalRequest("/health/passport").catch(() => null),
+        portalRequest("/health/records?limit=50").catch(() => null),
+      ]);
+      if (freshPassport) {
+        setPassportData(freshPassport);
+        const activeShare = freshPassport.primaryShare || freshPassport.qrCredential;
+        if (activeShare?.token) setPass(activeShare);
+      }
+      const rows = freshRecords?.rows || [];
+      if (rows.length) setPatientRecords(rows);
+      if (newPublicId) {
+        setSelectedRecordIds((prev) => (prev.includes(newPublicId) ? prev : [newPublicId, ...prev]));
+      }
+      if (logs?.reload) logs.reload();
+
+      if (capturePreviewUrl) URL.revokeObjectURL(capturePreviewUrl);
+      setCaptureFile(null);
+      setCapturePreviewUrl("");
+      setCaptureTitle("");
+      setCaptureLab("");
+      setCaptureNotes("");
+      setCaptureStatusMsg(
+        c(
+          "Report photo captured, combined with your health history, and added to your QR Health Passport!",
+          "রিপোর্টের ছবি তোলা হয়েছে এবং আপনার পূর্বের হেলথ হিস্ট্রিসহ QR হেলথ পাসপোর্টে যুক্ত হয়েছে!"
+        )
+      );
+    } catch (err) {
+      setCaptureErrorMsg(err.message || c("Failed to save report photo", "রিপোর্ট সংরক্ষণ করা যায়নি"));
+    } finally {
+      setCapturing(false);
+    }
+  };
+
+  const handlePreviewOwnRecord = async (record) => {
+    setPreviewOwnRecord(record);
+    if (previewOwnUrl) {
+      URL.revokeObjectURL(previewOwnUrl);
+      setPreviewOwnUrl(null);
+    }
+    if (record?.mime?.startsWith("image/")) {
+      try {
+        const blob = await portalRequest(`/health/records/${record.publicId}/file?inline=1`);
+        if (blob instanceof Blob) {
+          setPreviewOwnUrl(URL.createObjectURL(blob));
+        }
+      } catch (_) {}
     }
   };
 
@@ -576,6 +808,280 @@ export default function HealthPass() {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* ═══ PHONE CAMERA REPORT SCANNER & HEALTH HISTORY MERGER ═══ */}
+      <div
+        style={{
+          background: "#ffffff",
+          borderRadius: "20px",
+          border: "2px solid #99f6e4",
+          boxShadow: "0 10px 28px rgba(13, 124, 110, 0.08)",
+          padding: "22px 24px",
+          marginBottom: "24px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div style={{ width: 42, height: 42, borderRadius: "12px", background: "linear-gradient(135deg, #0d7c6e, #0f766e)", display: "grid", placeItems: "center", color: "#ffffff", flexShrink: 0 }}>
+              <Camera size={22} />
+            </div>
+            <div>
+              <h3 style={{ margin: 0, fontSize: "1.08rem", fontWeight: 800, color: "#0f172a" }}>
+                {c("Scan Paper Report with Camera & Add to Health Passport", "ফোনের ক্যামেরায় রিপোর্টের ছবি তুলে হেলথ পাসপোর্টে যুক্ত করুন")}
+              </h3>
+              <p style={{ margin: "2px 0 0", fontSize: "0.78rem", color: "#64748b" }}>
+                {c(
+                  "Snap a photo of any lab report or prescription — automatically merges with your existing health history & QR Passport.",
+                  "যেকোনো ল্যাব রিপোর্ট বা প্রেসক্রিপশনের ছবি তুলুন — স্বয়ংক্রিয়ভাবে আপনার হেলথ হিস্ট্রি ও QR পাসপোর্টে যুক্ত হবে।"
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <input
+              ref={mobileCameraInputRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              style={{ display: "none" }}
+              onChange={(e) => {
+                if (e.target.files?.[0]) handleCameraFilePicked(e.target.files[0]);
+                e.target.value = "";
+              }}
+            />
+            <input
+              ref={galleryInputRef}
+              type="file"
+              accept="image/*,application/pdf"
+              style={{ display: "none" }}
+              onChange={(e) => {
+                if (e.target.files?.[0]) handleCameraFilePicked(e.target.files[0]);
+                e.target.value = "";
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => mobileCameraInputRef.current?.click()}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "7px",
+                padding: "10px 16px",
+                borderRadius: "12px",
+                border: "none",
+                background: "linear-gradient(135deg, #0d7c6e 0%, #064e3b 100%)",
+                color: "#ffffff",
+                fontSize: "0.84rem",
+                fontWeight: 800,
+                cursor: "pointer",
+                boxShadow: "0 4px 12px rgba(13, 124, 110, 0.25)",
+              }}
+            >
+              <Camera size={16} />
+              <span>{c("Open Phone Camera", "ফোন ক্যামেরা খুলুন")}</span>
+            </button>
+            <button
+              type="button"
+              onClick={openLiveCamera}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "7px",
+                padding: "10px 14px",
+                borderRadius: "12px",
+                border: "1.5px solid #0d7c6e",
+                background: "#f0fdfa",
+                color: "#0d7c6e",
+                fontSize: "0.82rem",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              <Activity size={15} />
+              <span>{c("Live Webcam", "লাইভ ক্যামেরা")}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => galleryInputRef.current?.click()}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "7px",
+                padding: "10px 14px",
+                borderRadius: "12px",
+                border: "1.5px solid #cbd5e1",
+                background: "#f8fafc",
+                color: "#334155",
+                fontSize: "0.82rem",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              <Upload size={15} />
+              <span>{c("Upload Image / PDF", "ছবি / পিডিএফ")}</span>
+            </button>
+          </div>
+        </div>
+
+        {cameraOpen && (
+          <div style={{ background: "#0f172a", borderRadius: "14px", padding: "14px", marginBottom: "14px", textAlign: "center", color: "#ffffff" }}>
+            {cameraError ? (
+              <p style={{ margin: "8px 0", color: "#fca5a5", fontSize: "0.85rem" }}>{cameraError}</p>
+            ) : (
+              <video ref={videoRef} autoPlay playsInline muted style={{ width: "100%", maxHeight: "340px", borderRadius: "10px", objectFit: "contain", background: "#000000" }} />
+            )}
+            <div style={{ display: "flex", justifyContent: "center", gap: "10px", marginTop: "12px" }}>
+              {!cameraError && (
+                <button
+                  type="button"
+                  onClick={snapLivePhoto}
+                  style={{ background: "#14b8a6", color: "#042f2e", border: "none", padding: "9px 20px", borderRadius: "10px", fontWeight: 800, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                >
+                  <Camera size={16} />
+                  <span>{c("Snap Report Photo", "ছবি তুলুন")}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={closeLiveCamera}
+                style={{ background: "rgba(255,255,255,0.16)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.3)", padding: "9px 16px", borderRadius: "10px", fontWeight: 700, cursor: "pointer" }}
+              >
+                {c("Cancel", "বাতিল")}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {captureFile && (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px", background: "#f8fafc", padding: "16px", borderRadius: "14px", border: "1.5px solid #cbd5e1", marginTop: "8px" }}>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "10px", padding: "10px", border: "1px solid #e2e8f0" }}>
+              {capturePreviewUrl ? (
+                <img src={capturePreviewUrl} alt="Captured report preview" style={{ maxWidth: "100%", maxHeight: "220px", objectFit: "contain", borderRadius: "8px" }} />
+              ) : (
+                <div style={{ padding: "30px 10px", textAlign: "center", color: "#475569" }}>
+                  <FileText size={36} color="#0d7c6e" style={{ margin: "0 auto 6px" }} />
+                  <div style={{ fontSize: "0.82rem", fontWeight: 700 }}>{captureFile.name}</div>
+                </div>
+              )}
+              <span style={{ marginTop: "8px", fontSize: "0.72rem", color: "#64748b" }}>
+                {captureFile.name} ({Math.max(1, Math.round(captureFile.size / 1024))} KB)
+              </span>
+            </div>
+
+            <div style={{ display: "grid", gap: "10px" }}>
+              <div>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#334155", marginBottom: "4px" }}>
+                  {c("Report Title *", "রিপোর্টের শিরোনাম *")}
+                </label>
+                <input
+                  type="text"
+                  value={captureTitle}
+                  onChange={(e) => setCaptureTitle(e.target.value)}
+                  placeholder={c("e.g., Serum Creatinine Report - Nov 2026", "যেমন: রক্তের সিবিসি রিপোর্ট")}
+                  style={{ width: "100%", padding: "9px 12px", borderRadius: "9px", border: "1px solid #cbd5e1", fontSize: "0.84rem", boxSizing: "border-box" }}
+                />
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#334155", marginBottom: "4px" }}>
+                    {c("Category", "ধরন")}
+                  </label>
+                  <select
+                    value={captureKind}
+                    onChange={(e) => setCaptureKind(e.target.value)}
+                    style={{ width: "100%", padding: "9px 10px", borderRadius: "9px", border: "1px solid #cbd5e1", fontSize: "0.82rem", background: "#ffffff" }}
+                  >
+                    <option value="lab_report">{c("Diagnostic Lab Report", "ল্যাব রিপোর্ট")}</option>
+                    <option value="cbc">{c("CBC / Blood Test", "রক্ত পরীক্ষা (CBC)")}</option>
+                    <option value="prescription">{c("Doctor Prescription", "প্রেসক্রিপশন")}</option>
+                    <option value="ecg">{c("ECG / Echo", "ইসিজি / ইকো")}</option>
+                    <option value="xray">{c("X-Ray / Ultrasound", "এক্স-রে / আল্ট্রাসাউন্ড")}</option>
+                    <option value="discharge_summary">{c("Discharge Summary", "ডিসচার্জ সামারি")}</option>
+                    <option value="document">{c("Other Medical Document", "অন্যান্য ডকুমেন্ট")}</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#334155", marginBottom: "4px" }}>
+                    {c("Hospital / Lab Name", "হাসপাতাল / ল্যাব")}
+                  </label>
+                  <input
+                    type="text"
+                    value={captureLab}
+                    onChange={(e) => setCaptureLab(e.target.value)}
+                    placeholder={c("e.g., Popular Diagnostic / RMCH", "যেমন: পপুলার ডায়াগনস্টিক")}
+                    style={{ width: "100%", padding: "9px 10px", borderRadius: "9px", border: "1px solid #cbd5e1", fontSize: "0.82rem", boxSizing: "border-box" }}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#334155", marginBottom: "4px" }}>
+                  {c("Clinical Notes (Optional)", "সংক্ষিপ্ত নোট (ঐচ্ছিক)")}
+                </label>
+                <input
+                  type="text"
+                  value={captureNotes}
+                  onChange={(e) => setCaptureNotes(e.target.value)}
+                  placeholder={c("Doctor advice, symptoms, or test findings", "উপসর্গ বা পরীক্ষার মূল তথ্য")}
+                  style={{ width: "100%", padding: "9px 12px", borderRadius: "9px", border: "1px solid #cbd5e1", fontSize: "0.82rem", boxSizing: "border-box" }}
+                />
+              </div>
+
+              <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={handleSaveCapturedReport}
+                  disabled={capturing}
+                  style={{
+                    flex: 1,
+                    minWidth: "200px",
+                    padding: "11px 16px",
+                    borderRadius: "10px",
+                    border: "none",
+                    background: "linear-gradient(135deg, #0d7c6e 0%, #064e3b 100%)",
+                    color: "#ffffff",
+                    fontSize: "0.86rem",
+                    fontWeight: 800,
+                    cursor: capturing ? "wait" : "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "8px",
+                  }}
+                >
+                  <Zap size={16} color="#5eead4" />
+                  <span>{capturing ? c("Saving & Linking to QR...", "সেভ ও QR-এ যুক্ত হচ্ছে...") : c("Save to Health Passport & Update QR", "হেলথ পাসপোর্ট ও QR-এ যুক্ত করুন")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (capturePreviewUrl) URL.revokeObjectURL(capturePreviewUrl);
+                    setCaptureFile(null);
+                    setCapturePreviewUrl("");
+                  }}
+                  style={{ padding: "10px 14px", borderRadius: "10px", border: "1px solid #cbd5e1", background: "#ffffff", color: "#475569", fontSize: "0.82rem", fontWeight: 700, cursor: "pointer" }}
+                >
+                  {c("Discard", "বাতিল")}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {captureErrorMsg && (
+          <div style={{ marginTop: "10px", background: "#fef2f2", border: "1px solid #fca5a5", color: "#991b1b", padding: "10px 14px", borderRadius: "10px", fontSize: "0.82rem", fontWeight: 700 }}>
+            {captureErrorMsg}
+          </div>
+        )}
+        {captureStatusMsg && (
+          <div style={{ marginTop: "10px", background: "#ecfdf5", border: "1px solid #6ee7b7", color: "#065f46", padding: "10px 14px", borderRadius: "10px", fontSize: "0.84rem", fontWeight: 700, display: "flex", alignItems: "center", gap: "8px" }}>
+            <CheckCircle2 size={17} color="#059669" />
+            <span>{captureStatusMsg}</span>
+          </div>
+        )}
       </div>
 
       {/* ═══ UNIFIED 2-COLUMN HEALTH PASSPORT WORKSPACE ═══ */}
@@ -1041,31 +1547,54 @@ export default function HealthPass() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        downloadPrivate(`/health/records/${r.publicId}/file`, r.fileName || `${(r.title || "report").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`);
-                      }}
-                      style={{
-                        padding: "6px 10px",
-                        borderRadius: "8px",
-                        background: "#ffffff",
-                        border: "1px solid #cbd5e1",
-                        color: "#0d7c6e",
-                        fontSize: "0.72rem",
-                        fontWeight: 700,
-                        cursor: "pointer",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "4px",
-                        flexShrink: 0,
-                        marginLeft: "8px"
-                      }}
-                    >
-                      <Download size={12} />
-                      <span>{c("PDF", "পিডিএফ")}</span>
-                    </button>
+                      <div style={{ display: "flex", gap: "6px", flexShrink: 0, marginLeft: "8px" }}>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handlePreviewOwnRecord(r);
+                          }}
+                          style={{
+                            padding: "6px 10px",
+                            borderRadius: "8px",
+                            background: "#f0fdfa",
+                            border: "1px solid #99f6e4",
+                            color: "#0d7c6e",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "4px",
+                          }}
+                        >
+                          <Eye size={12} />
+                          <span>{c("View", "দেখুন")}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            downloadPrivate(`/health/records/${r.publicId}/file`, r.fileName || `${(r.title || "report").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`);
+                          }}
+                          style={{
+                            padding: "6px 10px",
+                            borderRadius: "8px",
+                            background: "#ffffff",
+                            border: "1px solid #cbd5e1",
+                            color: "#0d7c6e",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "4px",
+                          }}
+                        >
+                          <Download size={12} />
+                          <span>{c("File", "ডাউনলোড")}</span>
+                        </button>
+                      </div>
                   </div>
                 );
               })
@@ -1216,9 +1745,30 @@ export default function HealthPass() {
         </div>
       </div>
 
-      {/* ═══ BOTTOM COMPACT SECTION: ACCESS REQUESTS & AUDIT LOGS ═══ */}
+      {/* ═══ BOTTOM COMPACT SECTION: QR SCAN LOGS (WITH DOCTOR PROFILES), REQUESTS & HISTORY ═══ */}
       <div style={{ marginTop: "24px" }}>
-        <div style={{ display: "flex", gap: "8px", marginBottom: "16px", background: "#f1f5f9", padding: "4px", borderRadius: "12px", width: "fit-content" }}>
+        <div style={{ display: "flex", gap: "8px", marginBottom: "16px", background: "#f1f5f9", padding: "4px", borderRadius: "12px", width: "fit-content", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => setBottomTab("scans")}
+            style={{
+              padding: "8px 18px",
+              borderRadius: "9px",
+              fontSize: "0.82rem",
+              fontWeight: 700,
+              border: "none",
+              cursor: "pointer",
+              background: bottomTab === "scans" ? "#ffffff" : "transparent",
+              color: bottomTab === "scans" ? "#0d7c6e" : "#64748b",
+              boxShadow: bottomTab === "scans" ? "0 2px 6px rgba(0,0,0,0.06)" : "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px"
+            }}
+          >
+            <Stethoscope size={14} />
+            <span>{c("Who Scanned Your QR", "কে কে আপনার QR স্ক্যান করেছে")}</span>
+          </button>
           <button
             type="button"
             onClick={() => setBottomTab("requests")}
@@ -1264,9 +1814,144 @@ export default function HealthPass() {
             }}
           >
             <ShieldCheck size={14} />
-            <span>{c("Access History & Audit", "পাসের ইতিহাস ও অডিট")}</span>
+            <span>{c("Pass History & Audit", "পাসের ইতিহাস ও অডিট")}</span>
           </button>
         </div>
+
+        {bottomTab === "scans" && (
+          <Card
+            title={c("QR Passport Scan & Doctor Verification Log", "কিউআর পাসপোর্ট স্ক্যান ও চিকিৎসক প্রোফাইল লগ")}
+            description={c(
+              "Every time anyone scans your Health Passport QR or opens a report, their identity, verified doctor profile (if a doctor scanned), and timestamp appear here.",
+              "যখনই কেউ আপনার হেলথ পাসপোর্ট QR স্ক্যান করে বা রিপোর্ট দেখে, তার তথ্য ও চিকিৎসক হলে চিকিৎসকের প্রোফাইল এখানে যুক্ত হয়।"
+            )}
+          >
+            <PagedState state={logs}>
+              {(d) => {
+                const scanRows = d.rows || [];
+                const docScansCount = scanRows.filter((x) => !!x.doctorProfile).length;
+                return (
+                  <>
+                    <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px" }}>
+                      <span style={{ background: "#f0fdfa", color: "#0d7c6e", border: "1px solid #99f6e4", padding: "5px 12px", borderRadius: "999px", fontSize: "0.76rem", fontWeight: 800 }}>
+                        {c("Total QR Events:", "মোট স্ক্যান:")} {d.total || scanRows.length}
+                      </span>
+                      <span style={{ background: "#eff6ff", color: "#1d4ed8", border: "1px solid #bfdbfe", padding: "5px 12px", borderRadius: "999px", fontSize: "0.76rem", fontWeight: 800 }}>
+                        🩺 {c("Doctor Scans:", "চিকিৎসক স্ক্যান:")} {docScansCount}
+                      </span>
+                    </div>
+
+                    {scanRows.length === 0 ? (
+                      <div style={{ padding: "24px", textAlign: "center", color: "#64748b", background: "#f8fafc", borderRadius: "12px", fontSize: "0.86rem" }}>
+                        {c("No QR scans recorded yet. When someone scans your Health Passport QR, it will show up here immediately.", "এখনো কেউ আপনার QR স্ক্যান করেনি। স্ক্যান করলে সাথে সাথে এখানে দেখা যাবে।")}
+                      </div>
+                    ) : (
+                      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                        {scanRows.map((r) => (
+                          <div
+                            key={r.publicId || r._id}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              flexWrap: "wrap",
+                              gap: "12px",
+                              padding: "14px 16px",
+                              borderRadius: "14px",
+                              border: `1.5px solid ${r.doctorProfile ? "#99f6e4" : "#e2e8f0"}`,
+                              background: r.doctorProfile ? "#f0fdfa" : "#ffffff",
+                            }}
+                          >
+                            <div style={{ display: "flex", alignItems: "center", gap: "12px", flex: 1, minWidth: "240px" }}>
+                              {r.doctorProfile?.imageUrl ? (
+                                <img
+                                  src={r.doctorProfile.imageUrl}
+                                  alt={r.doctorProfile.name}
+                                  style={{ width: 44, height: 44, borderRadius: "12px", objectFit: "cover", border: "2px solid #0d7c6e", flexShrink: 0 }}
+                                />
+                              ) : (
+                                <div style={{ width: 44, height: 44, borderRadius: "12px", background: r.doctorProfile ? "#0d7c6e" : "#e2e8f0", color: r.doctorProfile ? "#ffffff" : "#475569", display: "grid", placeItems: "center", flexShrink: 0 }}>
+                                  {r.doctorProfile ? <Stethoscope size={20} /> : <User size={20} />}
+                                </div>
+                              )}
+                              <div>
+                                {r.doctorProfile ? (
+                                  <>
+                                    <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                                      <strong style={{ fontSize: "0.92rem", color: "#0f172a" }}>{r.doctorProfile.name}</strong>
+                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "3px", fontSize: "0.68rem", fontWeight: 800, color: "#047857", background: "#dcfce7", padding: "2px 8px", borderRadius: "999px" }}>
+                                        <BadgeCheck size={12} />
+                                        {c("Verified Doctor", "ভেরিফায়েড চিকিৎসক")}
+                                      </span>
+                                    </div>
+                                    <div style={{ fontSize: "0.78rem", color: "#0f766e", fontWeight: 700, marginTop: "2px" }}>
+                                      {r.doctorProfile.specialty} • {r.doctorProfile.qualifications}
+                                    </div>
+                                    <div style={{ fontSize: "0.73rem", color: "#475569", marginTop: "2px" }}>
+                                      {r.doctorProfile.workplace}
+                                      {r.doctorProfile.bmdcRegistration ? ` • BMDC: ${r.doctorProfile.bmdcRegistration}` : ""}
+                                    </div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                                      <strong style={{ fontSize: "0.88rem", color: "#0f172a" }}>
+                                        {r.viewer?.name || c(`QR Visitor (${r.deviceLabel || "Mobile Scanner"})`, `QR ভিজিটর (${r.deviceLabel || "মোবাইল স্ক্যানার"})`)}
+                                      </strong>
+                                      {r.viewer?.role && (
+                                        <span style={{ fontSize: "0.68rem", fontWeight: 700, background: "#f1f5f9", color: "#475569", padding: "2px 8px", borderRadius: "999px" }}>
+                                          {r.viewer.role}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div style={{ fontSize: "0.75rem", color: "#64748b", marginTop: "2px" }}>
+                                      {r.reason || r.deviceLabel || c("Scanned Health Passport QR", "হেলথ পাসপোর্ট QR স্ক্যান")}
+                                      {r.maskedIp ? ` • IP: ${r.maskedIp}` : ""}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+
+                            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "6px" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                <Status value={r.action} />
+                                {r.doctorProfile?.slug && (
+                                  <Link
+                                    to={`/doctors/${r.doctorProfile.slug}`}
+                                    style={{
+                                      fontSize: "0.74rem",
+                                      fontWeight: 800,
+                                      color: "#0d7c6e",
+                                      background: "#ffffff",
+                                      border: "1px solid #0d7c6e",
+                                      padding: "4px 10px",
+                                      borderRadius: "8px",
+                                      textDecoration: "none",
+                                      display: "inline-flex",
+                                      alignItems: "center",
+                                      gap: "4px",
+                                    }}
+                                  >
+                                    <span>{c("Doctor Profile", "ডাক্তার প্রোফাইল")}</span>
+                                    <ExternalLink size={11} />
+                                  </Link>
+                                )}
+                              </div>
+                              <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 600 }}>
+                                {dateTime(r.createdAt)}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                );
+              }}
+            </PagedState>
+          </Card>
+        )}
 
         {bottomTab === "requests" && (
           <Card
@@ -1414,6 +2099,27 @@ export default function HealthPass() {
           </Card>
         )}
       </div>
+
+      {previewOwnRecord && (
+        <DiagnosticReportModal
+          record={previewOwnRecord}
+          patient={passportData}
+          inlineFileUrl={previewOwnUrl}
+          onClose={() => {
+            setPreviewOwnRecord(null);
+            if (previewOwnUrl) {
+              URL.revokeObjectURL(previewOwnUrl);
+              setPreviewOwnUrl(null);
+            }
+          }}
+          onDownload={() =>
+            downloadPrivate(
+              `/health/records/${previewOwnRecord.publicId}/file`,
+              previewOwnRecord.fileName || `${(previewOwnRecord.title || "report").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`
+            )
+          }
+        />
+      )}
     </>
   );
 }
@@ -1424,16 +2130,17 @@ export function PublicHealthPass() {
     { lang, setLanguage } = useLanguage();
   const [token] = useState(() => window.location.hash.slice(1)),
     [landing, setLanding] = useState(null),
-    [clinical, setClinical] = useState(null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
     [downloadingId, setDownloadingId] = useState(null),
-    [previewRecord, setPreviewRecord] = useState(null);
+    [previewRecord, setPreviewRecord] = useState(null),
+    [previewImageUrl, setPreviewImageUrl] = useState(null),
+    [reportFilter, setReportFilter] = useState("all"); // all | photos | labs
 
   useEffect(() => {
     let active = true;
     if (!token) {
-      setError(c("Invalid or missing health pass token in link", "লিংকে হেলথ পাস টোকেন পাওয়া যায়নি"));
+      setError(c("Invalid or missing health pass QR token. You can only access this dashboard by scanning a patient's Health Passport QR code.", "লিংকে হেলথ পাস QR টোকেন পাওয়া যায়নি। শুধুমাত্র রোগীর হেলথ পাসপোর্ট QR স্ক্যান করেই এই ড্যাশবোর্ডে প্রবেশ করা যাবে।"));
       setLoading(false);
       return;
     }
@@ -1459,10 +2166,19 @@ export function PublicHealthPass() {
     };
   }, [token]);
 
+  const handleOpenPreview = (record) => {
+    setPreviewRecord(record);
+    if (record?.mime?.startsWith("image/")) {
+      setPreviewImageUrl(`${BASE_URL}/health/pass/files/${record.publicId}?token=${encodeURIComponent(token)}&inline=1`);
+    } else {
+      setPreviewImageUrl(null);
+    }
+  };
+
   const handleDownloadRecord = async (record) => {
     try {
       setDownloadingId(record.publicId);
-      const downloadUrl = `/api/health/pass/files/${record.publicId}?token=${encodeURIComponent(token)}`;
+      const downloadUrl = `${BASE_URL}/health/pass/files/${record.publicId}?token=${encodeURIComponent(token)}`;
       const res = await fetch(downloadUrl);
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -1485,9 +2201,9 @@ export function PublicHealthPass() {
   };
 
   return (
-    <div className="niramoy-portal p-public-pass" style={{ maxWidth: "800px", margin: "0 auto", padding: "16px" }}>
+    <div className="niramoy-portal p-public-pass" style={{ maxWidth: "860px", margin: "0 auto", padding: "16px" }}>
       <div className="p-pass-container">
-        {/* Top App Header */}
+        {/* Top Uniform Read-Only QR Header */}
         <div
           style={{
             display: "flex",
@@ -1499,36 +2215,31 @@ export function PublicHealthPass() {
             border: "1.5px solid #e2e8f0",
             marginBottom: "20px",
             boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
+            flexWrap: "wrap",
+            gap: "10px",
           }}
         >
-          <Link
-            to="/"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              textDecoration: "none",
-              color: "#0d7c6e",
-              fontWeight: 900,
-              fontSize: "1.15rem",
-            }}
-          >
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#0d7c6e", fontWeight: 900, fontSize: "1.12rem" }}>
             <ShieldCheck size={26} color="#0d7c6e" />
-            <span>Niramoy Digital Health</span>
-          </Link>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span>Niramoy Health Passport</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span
               style={{
                 fontSize: "0.72rem",
                 fontWeight: 800,
-                color: "#059669",
-                background: "#ecfdf5",
-                border: "1px solid #a7f3d0",
+                color: "#0369a1",
+                background: "#f0f9ff",
+                border: "1px solid #bae6fd",
                 padding: "3px 10px",
                 borderRadius: "999px",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "4px",
               }}
             >
-              ● {c("Official Health Passport", "অফিসিয়াল হেলথ পাস")}
+              <Lock size={11} />
+              {c("Read-Only QR Reports Dashboard", "শুধুমাত্র দেখার জন্য QR রিপোর্ট ড্যাশবোর্ড")}
             </span>
             <button
               onClick={() => setLanguage(lang === "bn" ? "en" : "bn")}
@@ -1801,6 +2512,31 @@ export function PublicHealthPass() {
               </div>
             </div>
 
+            {/* ═══ RECENT VITALS TELEMETRY (IF RECORDED) ═══ */}
+            {landing.recentVitals && landing.recentVitals.length > 0 && (
+              <div style={{ marginBottom: "20px", background: "#ffffff", border: "1.5px solid #e2e8f0", borderRadius: "16px", padding: "16px 18px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+                  <HeartPulse size={17} color="#0d7c6e" />
+                  <h4 style={{ margin: 0, fontSize: "0.95rem", fontWeight: 800, color: "#0f172a" }}>
+                    {c("Recorded Vital Signs History", "রোগীর সাম্প্রতিক ভাইটালস তথ্য")}
+                  </h4>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px" }}>
+                  {landing.recentVitals.map((v, i) => (
+                    <div key={v._id || i} style={{ background: "#f8fafc", borderRadius: "10px", padding: "10px 12px", border: "1px solid #e2e8f0" }}>
+                      <div style={{ fontSize: "0.7rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>{v.kind}</div>
+                      <div style={{ fontSize: "0.96rem", fontWeight: 800, color: "#0f172a", marginTop: "2px" }}>
+                        {v.value} {v.unit}
+                      </div>
+                      <div style={{ fontSize: "0.68rem", color: "#64748b", marginTop: "2px" }}>
+                        {date(v.measuredAt || v.createdAt)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* ═══ ATTACHED MEDICAL REPORTS & LAB RESULTS SECTION ═══ */}
             <div style={{ marginBottom: "26px" }}>
               <div
@@ -1826,32 +2562,52 @@ export function PublicHealthPass() {
                     }}
                   >
                     <FileText size={18} color="#0d7c6e" />
-                    <span>{c("Attached Medical Reports & Lab Results", "সংযুক্ত মেডিকেল রিপোর্ট ও ল্যাব ফলাফল")}</span>
+                    <span>{c("Patient Health Reports & Captured Scans", "রোগীর মেডিকেল রিপোর্ট ও ক্যামেরায় তোলা ডকুমেন্ট")}</span>
                   </h3>
                   <span style={{ fontSize: "0.78rem", color: "#64748b" }}>
                     {c(
-                      `Patient included ${landing.records?.length || 0} diagnostic records in this QR passport`,
-                      `রোগী এই কিউআর পাসপোর্টের সাথে ${landing.records?.length || 0}টি রিপোর্ট যুক্ত করেছেন`
+                      `${landing.records?.length || 0} reports accessible strictly via this Health Passport QR`,
+                      `শুধুমাত্র এই QR পাসপোর্টের মাধ্যমে ${landing.records?.length || 0}টি রিপোর্ট দেখা যাচ্ছে`
                     )}
                   </span>
                 </div>
-                <span
-                  style={{
-                    background: "#e6f5f3",
-                    color: "#0d7c6e",
-                    fontSize: "0.75rem",
-                    fontWeight: 800,
-                    padding: "3px 10px",
-                    borderRadius: "999px",
-                  }}
-                >
-                  {landing.records?.length || 0} {c("Reports", "টি রিপোর্ট")}
-                </span>
+                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                  {[
+                    ["all", c("All", "সব")],
+                    ["photos", c("Camera Photos", "ক্যামেরা ছবি")],
+                    ["labs", c("Lab Reports", "ল্যাব রিপোর্ট")],
+                  ].map(([fKey, fLabel]) => (
+                    <button
+                      key={fKey}
+                      type="button"
+                      onClick={() => setReportFilter(fKey)}
+                      style={{
+                        padding: "5px 11px",
+                        borderRadius: "999px",
+                        fontSize: "0.74rem",
+                        fontWeight: 800,
+                        border: `1px solid ${reportFilter === fKey ? "#0d7c6e" : "#cbd5e1"}`,
+                        background: reportFilter === fKey ? "#0d7c6e" : "#ffffff",
+                        color: reportFilter === fKey ? "#ffffff" : "#475569",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {fLabel}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {landing.records && landing.records.length > 0 ? (
+              {(() => {
+                const allRecs = landing.records || [];
+                const filteredRecs = allRecs.filter((rec) => {
+                  if (reportFilter === "photos") return !!(rec.mime && rec.mime.startsWith("image/"));
+                  if (reportFilter === "labs") return !(rec.mime && rec.mime.startsWith("image/"));
+                  return true;
+                });
+                return filteredRecs.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                  {landing.records.map((r) => (
+                  {filteredRecs.map((r) => (
                     <div
                       key={r.publicId}
                       style={{
@@ -1884,14 +2640,14 @@ export function PublicHealthPass() {
                             style={{
                               fontSize: "0.7rem",
                               fontWeight: 800,
-                              color: "#059669",
-                              background: "#ecfdf5",
-                              border: "1px solid #a7f3d0",
+                              color: r.mime?.startsWith("image/") ? "#0369a1" : "#059669",
+                              background: r.mime?.startsWith("image/") ? "#e0f2fe" : "#ecfdf5",
+                              border: `1px solid ${r.mime?.startsWith("image/") ? "#bae6fd" : "#a7f3d0"}`,
                               padding: "2px 8px",
                               borderRadius: "999px",
                             }}
                           >
-                            ✓ {c("Lab Verified", "ল্যাব যাচাইকৃত")}
+                            {r.mime?.startsWith("image/") ? `📷 ${c("Captured Photo", "ক্যামেরা স্ক্যান")}` : `✓ ${c("Clinical Report", "ক্লিনিক্যাল রিপোর্ট")}`}
                           </span>
                         </div>
                         <div
@@ -1939,7 +2695,7 @@ export function PublicHealthPass() {
                       <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                         <button
                           type="button"
-                          onClick={() => setPreviewRecord(r)}
+                          onClick={() => handleOpenPreview(r)}
                           style={{
                             background: "#f0fdfa",
                             color: "#0d7c6e",
@@ -1980,14 +2736,14 @@ export function PublicHealthPass() {
                           <span>
                             {downloadingId === r.publicId
                               ? c("Downloading...", "ডাউনলোড হচ্ছে...")
-                              : c("Download PDF", "পিডিএফ ডাউনলোড")}
+                              : c("Download", "ডাউনলোড")}
                           </span>
                         </button>
                       </div>
                     </div>
                   ))}
                 </div>
-              ) : (
+                ) : (
                 <div
                   style={{
                     background: "#f8fafc",
@@ -2001,12 +2757,13 @@ export function PublicHealthPass() {
                   <FileText size={32} color="#94a3b8" style={{ margin: "0 auto 8px" }} />
                   <p style={{ margin: 0, fontSize: "0.88rem" }}>
                     {c(
-                      "No individual lab reports were attached to this QR pass.",
-                      "এই কিউআর পাসে কোনো পৃথক ল্যাব রিপোর্ট সংযুক্ত করা হয়নি।"
+                      "No reports matched this filter in this Health Passport.",
+                      "এই হেলথ পাসপোর্টে কোনো রিপোর্ট পাওয়া যায়নি।"
                     )}
                   </p>
                 </div>
-              )}
+                );
+              })()}
             </div>
 
             {/* ═══ ATTACHED PRESCRIPTIONS (IF ANY) ═══ */}
@@ -2103,7 +2860,11 @@ export function PublicHealthPass() {
         <DiagnosticReportModal
           record={previewRecord}
           patient={landing?.patient}
-          onClose={() => setPreviewRecord(null)}
+          inlineFileUrl={previewImageUrl}
+          onClose={() => {
+            setPreviewRecord(null);
+            setPreviewImageUrl(null);
+          }}
           onDownload={() => handleDownloadRecord(previewRecord)}
         />
       )}

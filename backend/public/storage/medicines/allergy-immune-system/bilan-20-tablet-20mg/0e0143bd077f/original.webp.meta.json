@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/bilan-20-tablet-20mg/0e0143bd077f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0e0143bd077fecd8837e3bca61c9cf4582622b62c2cb55947adce3bf029b70b6",
-  "size": 15116,
+  "checksumSha256": "f7566a50cbab3d6228588f8d24e8ab223baf2e82cbe58ca66ee1b0a189bca13b",
+  "size": 13538,
   "uploadedAt": "2026-10-28T08:03:20.422Z",
   "medicineSlug": "bilan-20-tablet-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:01.364Z"
 }

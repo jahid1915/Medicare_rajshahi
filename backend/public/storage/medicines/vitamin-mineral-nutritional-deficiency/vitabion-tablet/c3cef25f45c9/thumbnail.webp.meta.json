@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitabion-tablet/c3cef25f45c9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bd12da6d73697717a9e410dd4719cc42897706fd50bfb55b67d927de2d6f196d",
-  "size": 4626,
+  "checksumSha256": "ab130d6d85b41cb6058037da1b6199d2fad820232c36f1e0070109c4a0c0b21f",
+  "size": 7464,
   "uploadedAt": "2026-10-28T08:02:24.822Z",
   "medicineSlug": "vitabion-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.509Z"
 }

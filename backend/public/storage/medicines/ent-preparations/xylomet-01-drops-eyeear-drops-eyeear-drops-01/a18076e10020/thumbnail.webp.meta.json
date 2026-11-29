@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/xylomet-01-drops-eyeear-drops-eyeear-drops-01/a18076e10020/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5b40f690080879baa5276aa6e4d10f0fc1c8c0ac5b0932d8f5c224eabf10018c",
-  "size": 4386,
+  "checksumSha256": "4a9f236cd08aad1667e0dfd4458bcc2300e6c48f7788a62b797b563d07166806",
+  "size": 7698,
   "uploadedAt": "2026-10-28T07:58:11.532Z",
   "medicineSlug": "xylomet-01-drops-eyeear-drops-eyeear-drops-01",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:28.631Z"
 }

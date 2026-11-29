@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/drylief-drop-eyeear-drops-eyeear-drops-1/831ccf2de288/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "41f1a7b23918928b744270980fa1eb172a787a96f1d220bd472d3d56b124941c",
-  "size": 3608,
+  "checksumSha256": "975c6e59864a7479bef6a5de6b4c4883496962918d87f001b5b94c989353e786",
+  "size": 7950,
   "uploadedAt": "2026-10-28T07:57:03.302Z",
   "medicineSlug": "drylief-drop-eyeear-drops-eyeear-drops-1",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:29.925Z"
 }

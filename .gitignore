@@ -85,3 +85,4 @@ backend-log.txt
 frontend-log.txt
 test_output.pdf
 report_reference/
+generated_reports/

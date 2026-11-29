@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/artica-10-tablet-10mg/0a7357ef9fb0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8c2e488c65a0d6b11c5f822e37cf028b975ab6fa7b71cf5890720d5fca41d8fe",
-  "size": 14656,
+  "checksumSha256": "ca2398ae643e6ff2141d619fe3dca7e65b070eb26722945c03ecc7d3629c5791",
+  "size": 24356,
   "uploadedAt": "2026-10-28T08:03:15.525Z",
   "medicineSlug": "artica-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:00.871Z"
 }

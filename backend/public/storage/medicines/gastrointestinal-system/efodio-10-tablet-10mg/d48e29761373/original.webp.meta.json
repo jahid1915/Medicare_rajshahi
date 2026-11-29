@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/efodio-10-tablet-10mg/d48e29761373/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d48e297613736b9735904a23ad5bbc691426b4aa92e9c8e6dafd33dab7236a3a",
-  "size": 13458,
+  "checksumSha256": "25db8a8014302896d008f734f109f2006b760d08447ade0896feec943f7475ed",
+  "size": 13848,
   "uploadedAt": "2026-10-28T08:02:41.586Z",
   "medicineSlug": "efodio-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:34.282Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/comprid-80-tablet-80mg/114e609bba44/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "114e609bba44aec86af04274ed33c0c1474ed3bbc5ab8350d6f4138ea58fe110",
-  "size": 16006,
+  "checksumSha256": "721cc39e5d97353562e2c8520de7afe8461783deab6064cdc6f71eff5766af8d",
+  "size": 16116,
   "uploadedAt": "2026-10-28T08:00:07.717Z",
   "medicineSlug": "comprid-80-tablet-80mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:23.587Z"
 }

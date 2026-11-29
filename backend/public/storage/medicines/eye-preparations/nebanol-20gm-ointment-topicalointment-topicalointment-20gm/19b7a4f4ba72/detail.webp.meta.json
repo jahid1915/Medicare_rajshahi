@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/nebanol-20gm-ointment-topicalointment-topicalointment-20gm/19b7a4f4ba72/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c5c872e95d312f164e961256c2d4f74a154030fdd71a0f6709fa30467aba4f6a",
-  "size": 12572,
+  "checksumSha256": "06ede0bc6850704c115e46431151a660bee566bdae8afd5ec49e48eb39da41c6",
+  "size": 12656,
   "uploadedAt": "2026-10-28T07:57:17.404Z",
   "medicineSlug": "nebanol-20gm-ointment-topicalointment-topicalointment-20gm",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:31.727Z"
 }

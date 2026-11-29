@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fenadin-50ml-suspension-suspension-50ml/1a980d6b7bb7/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "68653701af417c856a385367be195df476c48d440be272740fe132ab3b452530",
-  "size": 18932,
+  "checksumSha256": "94653622a91cbbb06ef8dd12dbaef03f01947aa0b3af31e577135af943417cd6",
+  "size": 29880,
   "uploadedAt": "2026-10-28T08:03:30.575Z",
   "medicineSlug": "fenadin-50ml-suspension-suspension-50ml",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:02.569Z"
 }

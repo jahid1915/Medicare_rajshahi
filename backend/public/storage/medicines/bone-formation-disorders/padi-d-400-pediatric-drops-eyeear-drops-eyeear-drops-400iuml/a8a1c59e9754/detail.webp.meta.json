@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml/a8a1c59e9754/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "86abd380c0fc04e0890289612e17d968777b1e90f90bdf557e7f7087b61c2f6b",
-  "size": 12498,
+  "checksumSha256": "b82a1eebd08fa45de927a2711144b322d33be923c812e9d8073152135588a535",
+  "size": 16696,
   "uploadedAt": "2026-10-28T08:04:53.863Z",
   "medicineSlug": "padi-d-400-pediatric-drops-eyeear-drops-eyeear-drops-400iuml",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:11.862Z"
 }

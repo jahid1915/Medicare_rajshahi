@@ -2,11 +2,12 @@ import React, { useRef } from "react";
 import { X, Printer, Download, CheckCircle2, ShieldCheck, FileText } from "lucide-react";
 import { useLanguage } from "../../i18n";
 
-export default function DiagnosticReportModal({ record, patient, onClose, onDownload }) {
+export default function DiagnosticReportModal({ record, patient, onClose, onDownload, inlineFileUrl = null }) {
   const { isBangla } = useLanguage();
   const printRef = useRef(null);
 
   if (!record) return null;
+  const isCapturedImage = !!(inlineFileUrl && record.mime && record.mime.startsWith("image/"));
 
   // Resolve diagnostic center / hospital
   const labName = (record.hospitalOrLabName || "POPULAR DIAGNOSTIC CENTER LTD, RAJSHAHI").toUpperCase();
@@ -328,7 +329,27 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
           </div>
         </div>
 
-        {/* 4. RESULTS Heading */}
+        {/* 4. RESULTS Heading OR Captured Image Preview */}
+        {isCapturedImage ? (
+          <div style={{ flex: 1, marginBottom: "18px" }}>
+            <div style={{ fontSize: "0.86rem", fontWeight: 900, color: "#0b4d68", letterSpacing: "1.4px", textTransform: "uppercase", marginBottom: "10px" }}>
+              Captured Original Medical Report Photo
+            </div>
+            <div style={{ border: "1.5px solid #cbd5e1", borderRadius: "6px", padding: "12px", background: "#f8fafc", textAlign: "center" }}>
+              <img
+                src={inlineFileUrl}
+                alt={record.title || "Captured Medical Report"}
+                style={{ maxWidth: "100%", maxHeight: "540px", objectFit: "contain", borderRadius: "4px", display: "block", margin: "0 auto" }}
+              />
+            </div>
+            {record.notes && (
+              <div style={{ marginTop: "10px", fontSize: "0.8rem", color: "#334155", background: "#f8fafc", padding: "10px 12px", borderRadius: "6px", border: "1px solid #e2e8f0" }}>
+                <strong>Report Notes:</strong> {record.notes}
+              </div>
+            )}
+          </div>
+        ) : (
+        <>
         <div style={{ fontSize: "0.88rem", fontWeight: 900, color: "#0b4d68", letterSpacing: "2px", textTransform: "uppercase", marginBottom: "8px" }}>
           R E S U L T S
         </div>
@@ -408,6 +429,8 @@ export default function DiagnosticReportModal({ record, patient, onClose, onDown
             ))}
           </div>
         </div>
+        </>
+        )}
 
         {/* 7. Doctor Review & Signature Section ("doctor check kore sign dibe shei option o raikho") */}
         <div

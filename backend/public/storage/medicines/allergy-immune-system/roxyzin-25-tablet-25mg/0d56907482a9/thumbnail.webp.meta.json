@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/roxyzin-25-tablet-25mg/0d56907482a9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fb58cc53a97d3322bba434e888f29ac5d4abfe16e61254a38a11b9cfecd94696",
-  "size": 3848,
+  "checksumSha256": "3410d2dd901ebc5c5f611c7bcace618ba8c984c12e3da0d26201b973be5c20d1",
+  "size": 8858,
   "uploadedAt": "2026-10-28T08:03:38.047Z",
   "medicineSlug": "roxyzin-25-tablet-25mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:03.479Z"
 }

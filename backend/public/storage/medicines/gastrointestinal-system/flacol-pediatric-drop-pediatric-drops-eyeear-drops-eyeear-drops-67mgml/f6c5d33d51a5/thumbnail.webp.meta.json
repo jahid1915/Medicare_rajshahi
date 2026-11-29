@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml/f6c5d33d51a5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "40b688f0080625cd99c7a5f5062689c18cca45095f95cb614b8e06066c606112",
-  "size": 3480,
+  "checksumSha256": "a301f3bfb39e18fbd192bf134d0b8ec30f4aa5303ef13d2cc35130542b92dc18",
+  "size": 4006,
   "uploadedAt": "2026-10-28T08:02:50.119Z",
   "medicineSlug": "flacol-pediatric-drop-pediatric-drops-eyeear-drops-eyeear-drops-67mgml",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:34.781Z"
 }

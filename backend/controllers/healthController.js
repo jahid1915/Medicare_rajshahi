@@ -7,7 +7,95 @@ const HealthShare = require("../models/HealthShare");
 const HealthAccess = require("../models/HealthAccess");
 const Measurement = require("../models/HealthMeasurement");
 const User = require("../models/User");
+const Doctor = require("../models/Doctor");
 const Prescription = require("../models/Prescription");
+
+function parseDeviceLabel(ua = "") {
+  const s = String(ua || "");
+  if (!s) return "QR Web Scanner";
+  const osName = /android/i.test(s) ? "Android" : /iphone|ipad|ios/i.test(s) ? "iPhone / iOS" : /windows/i.test(s) ? "Windows" : /mac os|macintosh/i.test(s) ? "macOS" : /linux/i.test(s) ? "Linux" : "Device";
+  const browserName = /edg/i.test(s) ? "Edge" : /chrome|crios/i.test(s) ? "Chrome" : /safari/i.test(s) && !/chrome/i.test(s) ? "Safari" : /firefox/i.test(s) ? "Firefox" : "Browser";
+  return `${osName} · ${browserName}`;
+}
+
+function maskIp(ip = "") {
+  const s = String(ip || "").split(",")[0].trim();
+  if (!s) return "";
+  if (s.includes(".")) {
+    const parts = s.split(".");
+    if (parts.length === 4) return `${parts[0]}.${parts[1]}.xxx.${parts[3]}`;
+  }
+  return s.slice(0, 12) + "***";
+}
+
+async function enrichAccessLogs(rows = []) {
+  const doctorUserIds = [];
+  const doctorNames = [];
+  for (const r of rows) {
+    const v = r.viewer;
+    if (v && (v.role === "doctor" || v.role === "specialist_doctor")) {
+      doctorUserIds.push(v._id);
+      if (v.name) doctorNames.push(v.name.toLowerCase().trim());
+    }
+  }
+
+  const doctorMapByUser = new Map();
+  const doctorMapByName = new Map();
+  if (doctorUserIds.length > 0) {
+    const docs = await Doctor.find({
+      $or: [
+        { user_id: { $in: doctorUserIds } },
+        ...(doctorNames.length ? [{ normalized_name: { $in: doctorNames } }] : [])
+      ]
+    })
+      .select("_id slug name normalized_name specialty qualifications designation workplace bmdcRegistration imageUrl verified user_id")
+      .lean();
+
+    for (const d of docs) {
+      const profile = {
+        doctorId: String(d._id),
+        slug: d.slug,
+        name: d.name,
+        specialty: d.specialty || "General Physician",
+        qualifications: d.qualifications || "MBBS",
+        designation: d.designation || "Consultant Physician",
+        workplace: d.workplace || "Niramoy Healthcare Network",
+        bmdcRegistration: d.bmdcRegistration || "",
+        imageUrl: d.imageUrl || null,
+        verified: !!d.verified
+      };
+      if (d.user_id) doctorMapByUser.set(String(d.user_id), profile);
+      if (d.normalized_name) doctorMapByName.set(d.normalized_name, profile);
+    }
+  }
+
+  return rows.map((r) => {
+    const v = r.viewer;
+    let doctorProfile = null;
+    if (v && (v.role === "doctor" || v.role === "specialist_doctor")) {
+      doctorProfile =
+        doctorMapByUser.get(String(v._id)) ||
+        doctorMapByName.get((v.name || "").toLowerCase().trim()) || {
+          doctorId: null,
+          slug: null,
+          name: v.name,
+          specialty: "Registered Physician",
+          qualifications: "MBBS",
+          designation: "Medical Practitioner",
+          workplace: "Niramoy Healthcare Network",
+          bmdcRegistration: "",
+          imageUrl: v.profile_picture || v.avatar || null,
+          verified: true
+        };
+    }
+    return {
+      ...r,
+      deviceLabel: parseDeviceLabel(r.userAgent),
+      maskedIp: maskIp(r.ipAddress),
+      doctorProfile
+    };
+  });
+}
 const {
   fail,
   text,
@@ -194,8 +282,8 @@ exports.records = wrap(async (req, res) => {
 exports.createRecord = wrap(async (req, res) => {
   const mime = inspectFile(req.file),
     date = new Date(req.body.eventDate || Date.now());
-  if (!Number.isFinite(date.getTime()) || date > new Date())
-    throw fail("Record date must be valid and in the past");
+  if (!Number.isFinite(date.getTime()) || date > new Date(Date.now() + 86400000))
+    throw fail("Record date must be valid and not in the future");
   const data = {
     patient: req.user._id,
     publicId: crypto.randomUUID(),
@@ -240,7 +328,36 @@ exports.createRecord = wrap(async (req, res) => {
       });
     }
     await record.save();
-    successResponse(res, { publicId: record.publicId }, "Record saved", 201);
+
+    let addedToPassport = false;
+    if (req.body.addToPassport === "true" || req.body.addToPassport === true) {
+      const updateRes = await HealthShare.updateMany(
+        { patient: req.user._id, isPrimaryPersonalQR: true, revokedAt: null },
+        { $addToSet: { recordIds: record.publicId } }
+      );
+      if (updateRes.matchedCount > 0) {
+        addedToPassport = true;
+      } else {
+        const rawToken = crypto.randomBytes(32).toString("base64url");
+        const existingRecordIds = await HealthRecord.find({ patient: req.user._id, deletedAt: null }).distinct("publicId");
+        await HealthShare.create({
+          publicId: crypto.randomUUID(),
+          patient: req.user._id,
+          rawToken,
+          tokenHash: hash(rawToken),
+          label: "Personal Medical Health Passport",
+          isPrimaryPersonalQR: true,
+          accessModePolicy: "doctor_approval_required",
+          allowEmergencyRequests: true,
+          recordIds: [...new Set([...existingRecordIds, record.publicId])],
+          fields: FIELDS,
+          expiresAt: new Date(Date.now() + 365 * 24 * 3600000)
+        });
+        addedToPassport = true;
+      }
+    }
+
+    successResponse(res, { publicId: record.publicId, addedToPassport, mime: record.mime, fileName: record.fileName }, "Record saved", 201);
   } catch (error) {
     if (fileId)
       await bucket()
@@ -260,7 +377,7 @@ exports.deleteRecord = wrap(async (req, res) => {
   await record.save(); // Retained privately for recovery; immediately excluded from grants/downloads.
   successResponse(res, { deleted: true });
 });
-async function sendFile(record, res) {
+async function sendFile(record, res, inline = false) {
   if (!record) throw fail("Medical record not found", 404);
 
   if (record.fileId) {
@@ -279,10 +396,11 @@ async function sendFile(record, res) {
           decipher.update(Buffer.concat(parts)),
           decipher.final(),
         ]);
+        const dispositionType = inline ? "inline" : "attachment";
         res.set({
           "Cache-Control": "no-store",
           "Content-Type": record.mime || "application/pdf",
-          "Content-Disposition": `attachment; filename="${record.fileName || `health-document.${record.mime === "application/pdf" ? "pdf" : record.mime === "image/png" ? "png" : "jpg"}`}"`,
+          "Content-Disposition": `${dispositionType}; filename="${record.fileName || `health-document.${record.mime === "application/pdf" ? "pdf" : record.mime === "image/png" ? "png" : "jpg"}`}"`,
           "X-Content-Type-Options": "nosniff",
         });
         return res.send(bytes);
@@ -316,7 +434,66 @@ exports.download = wrap(async (req, res) => {
     patient: req.user._id,
     deletedAt: null,
   }).select("+fileId +iv +tag");
-  await sendFile(record, res);
+  await sendFile(record, res, req.query.inline === "1");
+});
+
+// GET /api/health/summary/pdf
+exports.downloadHealthSummaryPdf = wrap(async (req, res) => {
+  const [patient, measurements, prescriptions, labRecords] = await Promise.all([
+    User.findById(req.user._id).lean(),
+    Measurement.find({ patient: req.user._id }).sort({ recordedAt: -1 }).limit(10).lean(),
+    Prescription.find({ patient_id: req.user._id }).sort({ createdAt: -1 }).limit(3).populate("doctor_id", "name").lean(),
+    HealthRecord.find({ patient: req.user._id, deletedAt: null }).sort({ eventDate: -1 }).limit(5).lean()
+  ]);
+
+  const latestByKind = {};
+  measurements.forEach(m => {
+    if (m.kind && !latestByKind[m.kind]) latestByKind[m.kind] = m;
+  });
+
+  const activeMeds = [];
+  prescriptions.forEach(rx => {
+    (rx.medicines || []).forEach(m => {
+      if (activeMeds.length < 6) {
+        activeMeds.push({ name: m.medicine_name, generic: m.generic_name, dosage: m.dosage, note: `${m.timing || "As advised"} (${m.duration || "Active"})` });
+      }
+    });
+  });
+
+  const labHighlights = [];
+  labRecords.forEach(rec => {
+    (rec.ocrData?.extractedParameters || []).forEach(p => {
+      if (labHighlights.length < 6) {
+        labHighlights.push({ name: p.name, value: `${p.value} ${p.unit || ""}`.trim(), ref: p.referenceRange || "-", flag: p.status || "NORMAL" });
+      }
+    });
+  });
+
+  const { generateHealthReportPdf } = require("../services/pdfService");
+  const pdfBuffer = await generateHealthReportPdf({
+    allergies: patient?.allergies || [],
+    conditions: patient?.existing_conditions || [],
+    vitals: {
+      bp: latestByKind.blood_pressure?.value || latestByKind.bp?.value,
+      pulse: latestByKind.heart_rate?.value || latestByKind.pulse?.value,
+      spo2: latestByKind.spo2?.value,
+      temp: latestByKind.temperature?.value,
+      weight: latestByKind.weight?.value,
+      bmi: latestByKind.bmi?.value
+    },
+    medications: activeMeds,
+    labHighlights,
+    primaryPhysician: prescriptions[0]?.doctor_name || prescriptions[0]?.doctor_id?.name
+  }, patient);
+
+  res.set({
+    "Cache-Control": "no-store",
+    "Content-Type": "application/pdf",
+    "Content-Disposition": `attachment; filename="Niramoy-Health-Report-${patient?.patient_id || "Summary"}.pdf"`,
+    "Content-Length": pdfBuffer.length,
+    "X-Content-Type-Options": "nosniff"
+  });
+  return res.end(pdfBuffer);
 });
 exports.measurements = wrap(async (req, res) => {
   const { page, limit, skip } = paging(req.query),
@@ -435,9 +612,9 @@ exports.revoke = wrap(async (req, res) => {
 exports.accessLogs = wrap(async (req, res) => {
   const { page, limit, skip } = paging(req.query),
     filter = { patient: req.user._id };
-  const [rows, total] = await Promise.all([
+  const [rawRows, total] = await Promise.all([
     HealthAccess.find(filter)
-      .populate("viewer", "name role")
+      .populate("viewer", "name role profile_picture avatar")
       .populate("share", "publicId label expiresAt revokedAt")
       .sort({ createdAt: -1 })
       .skip(skip)
@@ -445,6 +622,7 @@ exports.accessLogs = wrap(async (req, res) => {
       .lean(),
     HealthAccess.countDocuments(filter),
   ]);
+  const rows = await enrichAccessLogs(rawRows);
   successResponse(res, { rows, total, page, limit });
 });
 exports.resolveRequest = wrap(async (req, res) => {
@@ -512,10 +690,16 @@ exports.getNetworkInfo = wrap(async (req, res) => {
 exports.landing = wrap(async (req, res) => {
   const token = req.body?.token || req.query?.token;
   const share = await shareFor(token);
+  const ua = req.headers["user-agent"] || "";
+  const isDoctorUser = req.user && (req.user.role === "doctor" || req.user.role === "specialist_doctor");
 
   await audit(share, req.user || null, "landing", {
-    ip: req.ip || req.headers["x-forwarded-for"] || "",
-    userAgent: req.headers["user-agent"] || "",
+    ipAddress: req.ip || req.headers["x-forwarded-for"] || "",
+    userAgent: ua,
+    accessMode: isDoctorUser ? "doctor_authorized" : "emergency_responder",
+    reason: isDoctorUser
+      ? `Scanned by Doctor (${req.user.name})`
+      : `Scanned via QR (${parseDeviceLabel(ua)})`
   });
 
   // Increment access count
@@ -524,39 +708,56 @@ exports.landing = wrap(async (req, res) => {
     { $inc: { accessCount: 1 }, $set: { lastAccessedAt: new Date() } }
   );
 
+  // Scoped temporary shares require explicit provider approval before revealing patient details
+  if (!share.isPrimaryPersonalQR) {
+    return successResponse(res, {
+      valid: true,
+      label: share.label,
+      expiresAt: share.expiresAt,
+      allowEmergencyRequests: share.allowEmergencyRequests,
+      isPrimaryPersonalQR: false,
+    });
+  }
+
   const patient = await User.findById(share.patient)
-    .select("name patient_id blood_group phone email date_of_birth gender address allergies existing_conditions current_medications emergency_contact emergency_contact_name emergency_contact_phone emergency_contact_relation profile_picture")
+    .select("name patient_id blood_group phone email date_of_birth gender address allergies existing_conditions current_medications medical_history previous_surgeries emergency_contact emergency_contact_name emergency_contact_phone emergency_contact_relation profile_picture")
     .lean();
 
   if (!patient) throw fail("Patient identity unavailable", 404);
 
   // Fetch the specific records attached to this pass
   const recordIds = Array.isArray(share.recordIds) ? share.recordIds : [];
-  const records = recordIds.length
-    ? await HealthRecord.find({
-        patient: share.patient,
-        publicId: { $in: recordIds },
-        deletedAt: null,
-      })
-        .select("publicId title kind notes eventDate verification fileName mime hospitalOrLabName")
-        .sort({ eventDate: -1 })
-        .lean()
-    : [];
-
-  // Fetch the specific prescriptions attached to this pass
   const prescriptionIds = Array.isArray(share.prescriptionIds) ? share.prescriptionIds : [];
-  const prescriptions = prescriptionIds.length
-    ? await Prescription.find({
-        patient_id: share.patient,
-        _id: { $in: prescriptionIds },
-      })
-        .select("prescription_number doctor_name diagnosis medicines tests_advised advice follow_up_date is_verified createdAt")
-        .sort({ createdAt: -1 })
-        .lean()
-    : [];
+
+  const [records, prescriptions, recentVitals] = await Promise.all([
+    recordIds.length
+      ? HealthRecord.find({
+          patient: share.patient,
+          publicId: { $in: recordIds },
+          deletedAt: null,
+        })
+          .select("publicId title kind categoryLabel notes eventDate reportDate verification fileName mime hospitalOrLabName ocrStatus ocrData")
+          .sort({ eventDate: -1 })
+          .lean()
+      : Promise.resolve([]),
+    prescriptionIds.length
+      ? Prescription.find({
+          patient_id: share.patient,
+          _id: { $in: prescriptionIds },
+        })
+          .select("prescription_number doctor_name diagnosis medicines tests_advised advice follow_up_date is_verified createdAt")
+          .sort({ createdAt: -1 })
+          .lean()
+      : Promise.resolve([]),
+    Measurement.find({ patient: share.patient })
+      .sort({ measuredAt: -1 })
+      .limit(6)
+      .lean()
+  ]);
 
   successResponse(res, {
     valid: true,
+    readOnly: true,
     label: share.label,
     expiresAt: share.expiresAt,
     allowEmergencyRequests: share.allowEmergencyRequests,
@@ -572,6 +773,8 @@ exports.landing = wrap(async (req, res) => {
       allergies: patient.allergies,
       existing_conditions: patient.existing_conditions,
       current_medications: patient.current_medications,
+      medical_history: patient.medical_history,
+      previous_surgeries: patient.previous_surgeries,
       emergency_contact: {
         name: patient.emergency_contact_name || patient.emergency_contact,
         phone: patient.emergency_contact_phone,
@@ -580,6 +783,7 @@ exports.landing = wrap(async (req, res) => {
     },
     records,
     prescriptions,
+    recentVitals
   });
 });
 exports.requestAccess = wrap(async (req, res) => {
@@ -662,12 +866,12 @@ exports.sharedDownload = wrap(async (req, res) => {
   if (!record) throw fail("Medical record not found", 404);
 
   await audit(share, req.user || null, "download", {
-    ip: req.ip || req.headers["x-forwarded-for"] || "",
+    ipAddress: req.ip || req.headers["x-forwarded-for"] || "",
     userAgent: req.headers["user-agent"] || "",
-    recordId: req.params.recordId,
+    reason: req.user?.role?.includes("doctor") ? `Report opened by Doctor (${req.user.name})` : `Report opened via QR (${parseDeviceLabel(req.headers["user-agent"])})`,
   });
 
-  await sendFile(record, res);
+  await sendFile(record, res, req.query.inline === "1");
 });
 exports.providerRecords = wrap(async (req, res) => {
   await doctorFor(req.user);
@@ -810,6 +1014,10 @@ exports.passport = wrap(async (req, res) => {
       primaryShare.expiresAt = new Date(Date.now() + 365 * 24 * 3600000);
       await primaryShare.save();
     } else {
+      const [allRecordIds, allRxIds] = await Promise.all([
+        HealthRecord.find({ patient: user._id, deletedAt: null }).distinct("publicId"),
+        Prescription.find({ patient_id: user._id }).distinct("_id")
+      ]);
       primaryShare = await HealthShare.create({
         publicId: crypto.randomUUID(),
         patient: user._id,
@@ -819,6 +1027,8 @@ exports.passport = wrap(async (req, res) => {
         isPrimaryPersonalQR: true,
         accessModePolicy: "doctor_approval_required",
         allowEmergencyRequests: true,
+        recordIds: allRecordIds,
+        prescriptionIds: allRxIds,
         fields: FIELDS,
         expiresAt: new Date(Date.now() + 365 * 24 * 3600000) // 1 year auto-renewing
       });
@@ -826,17 +1036,18 @@ exports.passport = wrap(async (req, res) => {
   }
 
   // 3. Aggregate Patient Clinical Overview
-  const [recordsCount, prescriptionsCount, appointmentsCount, recentVitals, recentAuditLogs] = await Promise.all([
+  const [recordsCount, prescriptionsCount, appointmentsCount, recentVitals, rawAuditLogs] = await Promise.all([
     HealthRecord.countDocuments({ patient: user._id, deletedAt: null }),
     Prescription.countDocuments({ patient_id: user._id }),
     require("../models/Appointment").countDocuments({ patientId: user._id }),
     Measurement.find({ patient: user._id }).sort({ measuredAt: -1 }).limit(6).lean(),
     HealthAccess.find({ patient: user._id })
-      .populate("viewer", "name role")
+      .populate("viewer", "name role profile_picture avatar")
       .sort({ createdAt: -1 })
-      .limit(10)
+      .limit(15)
       .lean()
   ]);
+  const recentAuditLogs = await enrichAccessLogs(rawAuditLogs);
 
   const passportData = {
     patient_id: user.patient_id,

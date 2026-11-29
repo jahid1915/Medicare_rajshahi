@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/linax-plus-500-tablet-25mg500mg/3c5b75bd9260/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "94bd02b3e555f02efddd1215a4985c051b4c3defc18f685bb8e5ab62c177da86",
-  "size": 16118,
+  "checksumSha256": "0773f9c071e5b0e6a449a833340413dcfbf3c6b3fbc6a3b3d1d8c1964c69d4e2",
+  "size": 25672,
   "uploadedAt": "2026-10-28T08:00:27.969Z",
   "medicineSlug": "linax-plus-500-tablet-25mg500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:25.022Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/radivit-d-2000-tablet-2000iu/9faaf1bab2be/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c25fbf851129a17b764c8bbd6608ff31ff5ed2579f3e0ceca22e733feb9378d1",
-  "size": 12240,
+  "checksumSha256": "dad8f280debf41f12e782e80aff911973f8bfe6c16f336ee50fc421c5b51a0a2",
+  "size": 12784,
   "uploadedAt": "2026-10-28T08:04:54.762Z",
   "medicineSlug": "radivit-d-2000-tablet-2000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:11.916Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/caryon-10-tablet-10mg/91ff89177d28/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "df35c88968de3fa0bdeb5ade28e712c99b42c970655b9a25388abf9956f19a3d",
-  "size": 5298,
+  "checksumSha256": "1220e2c0207da07d98be12557e36f225a87935ea3bfee299c311d5e7ab47e608",
+  "size": 11550,
   "uploadedAt": "2026-10-28T08:00:03.872Z",
   "medicineSlug": "caryon-10-tablet-10mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:23.351Z"
 }

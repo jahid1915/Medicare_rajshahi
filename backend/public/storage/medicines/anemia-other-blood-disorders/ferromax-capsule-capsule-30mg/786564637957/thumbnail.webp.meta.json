@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/ferromax-capsule-capsule-30mg/786564637957/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ece74ff599b6130d3fb11f1ac3677d8c3e3f751e21433ffbc4448d7ef0e65d48",
-  "size": 2932,
+  "checksumSha256": "ba2eb007b226962b4c107b03fb83fe7da80da6c4efa648b031172a2ce3e9bd08",
+  "size": 6644,
   "uploadedAt": "2026-10-28T07:56:22.111Z",
   "medicineSlug": "ferromax-capsule-capsule-30mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.264Z"
 }

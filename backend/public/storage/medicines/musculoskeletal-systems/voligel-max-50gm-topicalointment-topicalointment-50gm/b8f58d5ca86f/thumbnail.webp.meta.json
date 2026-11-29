@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/voligel-max-50gm-topicalointment-topicalointment-50gm/b8f58d5ca86f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2b45f5630d37f10fd19ddefafba8dc98c98ab357acf9d6750430fdf1f49f6fdd",
-  "size": 5234,
+  "checksumSha256": "83a7c40b87ff996e5e126377da2f457cbe6ec729c23202e499edd2af06a4f2f8",
+  "size": 8004,
   "uploadedAt": "2026-10-28T07:59:29.500Z",
   "medicineSlug": "voligel-max-50gm-topicalointment-topicalointment-50gm",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:43.123Z"
 }

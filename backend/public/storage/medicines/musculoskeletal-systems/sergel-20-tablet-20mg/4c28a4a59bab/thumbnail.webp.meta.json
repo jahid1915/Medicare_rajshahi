@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/sergel-20-tablet-20mg/4c28a4a59bab/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b7b0ab56bcef1b7c94283300c5bef477ca5cf4d8ff0f556d031c031a5bfe452a",
-  "size": 4122,
+  "checksumSha256": "da5bbd17be4d27f317cd1f6cc7615b5aaab82dc22c1e6ae4e66b4460687bdeb7",
+  "size": 5764,
   "uploadedAt": "2026-10-28T07:59:28.609Z",
   "medicineSlug": "sergel-20-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:43.066Z"
 }

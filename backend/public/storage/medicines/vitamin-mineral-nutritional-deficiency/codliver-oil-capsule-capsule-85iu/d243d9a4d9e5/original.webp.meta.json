@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/codliver-oil-capsule-capsule-85iu/d243d9a4d9e5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d243d9a4d9e51e389c6345238390e186ffcfb1d8a75af9cd32c24fbd77e228a3",
-  "size": 18198,
+  "checksumSha256": "a4744c3fe1438db933977c85db2d6932ba6d6bafa92fd22285d5aec83381a2a7",
+  "size": 12590,
   "uploadedAt": "2026-10-28T08:01:57.594Z",
   "medicineSlug": "codliver-oil-capsule-capsule-85iu",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:46.813Z"
 }

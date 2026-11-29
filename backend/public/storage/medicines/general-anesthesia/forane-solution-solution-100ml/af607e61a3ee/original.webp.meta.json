@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/forane-solution-solution-100ml/af607e61a3ee/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "af607e61a3ee356049359058cada3c683391158594b6021cedd8ed94291dafc5",
-  "size": 18958,
+  "checksumSha256": "15c865f9b004b5da9daf59a22c643115fb1c1dfac312455a2d49a49221b8591c",
+  "size": 14680,
   "uploadedAt": "2026-10-28T08:05:34.433Z",
   "medicineSlug": "forane-solution-solution-100ml",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:36.837Z"
 }

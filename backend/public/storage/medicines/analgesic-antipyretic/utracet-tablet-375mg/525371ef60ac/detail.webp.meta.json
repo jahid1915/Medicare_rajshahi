@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/utracet-tablet-375mg/525371ef60ac/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a1f93945d32582df0a524e829d2e3ab0c4461e699315a90f7d2c29666a4d0abf",
-  "size": 15110,
+  "checksumSha256": "78a54862db3e9eedef76f6885c64c0adaeaa07f34fdd305aebc169ab56bebebe",
+  "size": 24494,
   "uploadedAt": "2026-10-28T08:01:42.845Z",
   "medicineSlug": "utracet-tablet-375mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:06.044Z"
 }

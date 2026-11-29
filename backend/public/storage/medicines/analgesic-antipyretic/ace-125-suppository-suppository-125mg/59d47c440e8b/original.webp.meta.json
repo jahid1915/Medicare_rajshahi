@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/ace-125-suppository-suppository-125mg/59d47c440e8b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "59d47c440e8bcd5596727857db70baeabc43d9f6668c64142c551d9f461963d5",
-  "size": 13084,
+  "checksumSha256": "a26de8149110bc4531a93e9527064e7ea11095cf9d9c3bf05c095abe425ce24b",
+  "size": 13434,
   "uploadedAt": "2026-10-28T08:01:19.656Z",
   "medicineSlug": "ace-125-suppository-suppository-125mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:04.107Z"
 }

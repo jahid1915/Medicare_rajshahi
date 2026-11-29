@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/xofyl-200-tablet-200mg/0cf5411b6da0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0cf5411b6da0d6a54990d860774924da357e80c91f05e7ea882f4d9aac9873c8",
-  "size": 15176,
+  "checksumSha256": "0ef8bcd58606fd11a72a6a6d6cc4135697a646a78ee7f0bb9b11533637c4d489",
+  "size": 15102,
   "uploadedAt": "2026-10-28T08:04:15.861Z",
   "medicineSlug": "xofyl-200-tablet-200mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:45.940Z"
 }

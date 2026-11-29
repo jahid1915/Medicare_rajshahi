@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/febustat-40-tablet-40mg/23971ebb2a43/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "23971ebb2a436ed89a36a9eba74e3d80bfdbe54ccf87335d76ff16d270ff984b",
-  "size": 13242,
+  "checksumSha256": "25ceb5152804bc12278363d348e1d1d93756a76d9f61a263643940eb293bfba6",
+  "size": 13776,
   "uploadedAt": "2026-10-28T07:59:03.635Z",
   "medicineSlug": "febustat-40-tablet-40mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:41.535Z"
 }

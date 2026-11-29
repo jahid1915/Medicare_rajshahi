@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/montair-10-tablet-10mg/b6bbf83a0828/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "83f88d296dc7e71d46b1e5a782616d9afeb67e82b165c309e8bdde7c821688bf",
-  "size": 4516,
+  "checksumSha256": "46c2c9d18b1725e64dd3cd12e616211c08aff1a7f2edadabf4577922cac6c8fb",
+  "size": 9622,
   "uploadedAt": "2026-10-28T08:03:57.940Z",
   "medicineSlug": "montair-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.440Z"
 }

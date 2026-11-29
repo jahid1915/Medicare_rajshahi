@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/xorel-20-capsule-capsule-20mg/a43127fb2caf/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a43127fb2cafe193a04c8fd74ea6a17be1a3202ce04974fa549dd321f16272cc",
-  "size": 21158,
+  "checksumSha256": "3759090618f615b88d24159b2b907b1c223718157db383bc3086743a88751bff",
+  "size": 20736,
   "uploadedAt": "2026-10-28T08:03:09.376Z",
   "medicineSlug": "xorel-20-capsule-capsule-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:36.343Z"
 }

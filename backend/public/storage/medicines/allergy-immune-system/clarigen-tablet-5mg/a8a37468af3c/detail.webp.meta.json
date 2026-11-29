@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/clarigen-tablet-5mg/a8a37468af3c/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "36e95903e811f5237d48e75ed129cdb6b48a75a6458fdf2ea96c52c10a8173a6",
-  "size": 12866,
+  "checksumSha256": "74ed1b641c06eefc8b6e09f1ed53c196fc0fe565c2f9307906a7c42929ff8c92",
+  "size": 21602,
   "uploadedAt": "2026-10-28T08:03:24.067Z",
   "medicineSlug": "clarigen-tablet-5mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:01.856Z"
 }

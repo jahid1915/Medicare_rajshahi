@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/calypsol-injection-injection-500mg/1c98105d6f5d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1c98105d6f5dacbdefce476777123c173ba1a38bfb2a38b024a63ce44a743703",
-  "size": 7320,
+  "checksumSha256": "be58a3719990d9cb332ee153442410840ddf8c4cf61fe3a4b9f71dbdc71c19f6",
+  "size": 5118,
   "uploadedAt": "2026-10-28T08:05:30.989Z",
   "medicineSlug": "calypsol-injection-injection-500mg",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:36.590Z"
 }

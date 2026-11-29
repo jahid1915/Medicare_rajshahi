@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/benzac-cream-topicalointment-topicalointment-4/9f1fc751cc10/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cfb49929ecb2593d239749690d13c60c5eadd178d677849472569254cd976bdb",
-  "size": 10298,
+  "checksumSha256": "047931fab79599126930e4d130cf9ca6d5c7a21dfd80d13502849ce341996079",
+  "size": 16510,
   "uploadedAt": "2026-10-28T08:00:46.131Z",
   "medicineSlug": "benzac-cream-topicalointment-topicalointment-4",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:20.741Z"
 }

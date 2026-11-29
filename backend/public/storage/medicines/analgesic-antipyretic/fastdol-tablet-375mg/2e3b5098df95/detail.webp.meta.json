@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/fastdol-tablet-375mg/2e3b5098df95/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f3625e4cb538a2be15ab6d859574748e57eba79ea92620f3e86769f9cb5ea644",
-  "size": 17588,
+  "checksumSha256": "28be1e8fcd8fd3f049411f0ee427e24f6a548f15c10227bee3a3c942a848636f",
+  "size": 27754,
   "uploadedAt": "2026-10-28T08:01:27.071Z",
   "medicineSlug": "fastdol-tablet-375mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:04.852Z"
 }

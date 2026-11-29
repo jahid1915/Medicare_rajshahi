@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/cinkara-450ml-syrup-syrup-450ml/85ae246ea276/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7b46cff584dccf4fb3dac3ec1135e974c8cb7d97f4afdaf70c68ca2a6c0d061b",
-  "size": 15416,
+  "checksumSha256": "7d4881505549e68fb571f17a2cbf42de5f6c4f228f13a9af807710834a809c09",
+  "size": 22230,
   "uploadedAt": "2026-10-28T07:55:31.639Z",
   "medicineSlug": "cinkara-450ml-syrup-syrup-450ml",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.948Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/sulprex-nebuliser-solution-solution-25mg3ml/db3753609b18/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "834130cb01a745decd94ddfcacc0e1adac3c6105188554402ca2ddb8796304ef",
-  "size": 13864,
+  "checksumSha256": "641db9e26ec01ae9fcc236948a2b334545c74688758bf03b83d4b3014788b00e",
+  "size": 22996,
   "uploadedAt": "2026-10-28T08:04:08.809Z",
   "medicineSlug": "sulprex-nebuliser-solution-solution-25mg3ml",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.310Z"
 }

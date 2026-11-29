@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/filmet-400-tablet-400mg/35379661b07b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2178983bb1f692f5278a2deaef2131980696e6142707a46a27db21ff5ce09a64",
-  "size": 11254,
+  "checksumSha256": "b5348651ee7746edb236606ba6bb93b86159bf7df9e62f151c9357c12dcfe766",
+  "size": 18898,
   "uploadedAt": "2026-10-28T08:02:47.107Z",
   "medicineSlug": "filmet-400-tablet-400mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:34.624Z"
 }

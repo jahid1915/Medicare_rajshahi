@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/oasis-eye-gel-topicalointment-topicalointment/f69c554ec1b8/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bbb4afa551a7c58224d76e263487100d3a28f1e64968a595b7df3b2513b9f5f4",
-  "size": 12646,
+  "checksumSha256": "5ea97562e9ea6dac9229dcfb0a488565585c6ebc67737b9aa3c7c0dbb0002899",
+  "size": 18668,
   "uploadedAt": "2026-10-28T07:57:20.267Z",
   "medicineSlug": "oasis-eye-gel-topicalointment-topicalointment",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:32.024Z"
 }

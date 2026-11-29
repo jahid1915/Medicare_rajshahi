@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/reset-500-tablet-500mg/dd665009671c/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dd665009671cb9487f13797190357b69bc393e0449266151f187809377211d9e",
-  "size": 12808,
+  "checksumSha256": "3bd06907f3471d50d6fd9d6f22bde7b0e0bbc7ed13b2288f836ecd21c5bf1d44",
+  "size": 12582,
   "uploadedAt": "2026-10-28T08:01:40.589Z",
   "medicineSlug": "reset-500-tablet-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:05.905Z"
 }

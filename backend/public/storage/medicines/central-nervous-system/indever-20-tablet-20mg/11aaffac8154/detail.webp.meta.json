@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/indever-20-tablet-20mg/11aaffac8154/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1712a2325f35dffd5ca4ca2273c054ea734eaac01511157c3f998ca00cad4060",
-  "size": 21296,
+  "checksumSha256": "a87693f921e586f50c857889182ccb50dfa541bf894e238a217f705113d41722",
+  "size": 37828,
   "uploadedAt": "2026-10-28T07:59:40.322Z",
   "medicineSlug": "indever-20-tablet-20mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:12.944Z"
 }

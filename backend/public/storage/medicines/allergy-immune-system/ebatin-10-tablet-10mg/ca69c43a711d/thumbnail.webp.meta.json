@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/ebatin-10-tablet-10mg/ca69c43a711d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e36074fe820be0c6274ea22da51dce6db4fc7e2b4e4769b28b9d6318354dda6b",
-  "size": 4648,
+  "checksumSha256": "c02c03127d5f4bae722e16422d5da7cdc8d8deb7ce79d01fc7402688f4b49207",
+  "size": 9662,
   "uploadedAt": "2026-10-28T08:03:28.086Z",
   "medicineSlug": "ebatin-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:02.231Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/histal-tablet-4mg/968799c48207/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "968799c482079ed7d192abe8b03ecc08ab73fec6547b31575bc5e82c822ad536",
-  "size": 22002,
+  "checksumSha256": "1ee73866cdb1275e1b7fa46ed35cbf09fcad7cdffe87d3922861d82ff2911783",
+  "size": 21664,
   "uploadedAt": "2026-10-28T08:03:34.608Z",
   "medicineSlug": "histal-tablet-4mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 331
+  "height": 331,
+  "updatedAt": "2026-11-29T00:59:03.067Z"
 }

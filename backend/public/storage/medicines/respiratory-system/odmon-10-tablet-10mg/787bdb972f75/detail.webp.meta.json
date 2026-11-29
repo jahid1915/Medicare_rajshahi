@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/odmon-10-tablet-10mg/787bdb972f75/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6dafd3402ec00779fddbfe66f7a72f3a81638bf281e0d6b2886b3266fcfd112b",
-  "size": 13664,
+  "checksumSha256": "449000b64363a9f6a06eba473cc49546e1b9776507125baa8587cf4d7abc0cc7",
+  "size": 22092,
   "uploadedAt": "2026-10-28T08:04:04.278Z",
   "medicineSlug": "odmon-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:44.940Z"
 }

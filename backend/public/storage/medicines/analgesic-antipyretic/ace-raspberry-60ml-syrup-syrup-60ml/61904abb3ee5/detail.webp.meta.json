@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/ace-raspberry-60ml-syrup-syrup-60ml/61904abb3ee5/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "53fd5f13223e46ea6ac644e48fd1ba2c53c386bfdcf867bc04dc26394a138271",
-  "size": 19930,
+  "checksumSha256": "0b54969b2891d44e30695e62682e97883ca6b6761cadb53a206de56da749dd20",
+  "size": 38984,
   "uploadedAt": "2026-10-28T08:01:23.478Z",
   "medicineSlug": "ace-raspberry-60ml-syrup-syrup-60ml",
   "categorySlug": "analgesic-antipyretic",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:04.504Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/ginton-30capsules-capsule/d0f2c8f3dc16/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d0f2c8f3dc16667c86885b45c264c88207c9927b7cd42ce1ba28ecbb8dfa9be3",
-  "size": 19838,
+  "checksumSha256": "8d20dab865fc9c7a227e811f340b2a79324b6246c2e15f83f6e65700e1874dd0",
+  "size": 14662,
   "uploadedAt": "2026-10-28T07:55:48.145Z",
   "medicineSlug": "ginton-30capsules-capsule",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 336
+  "height": 336,
+  "updatedAt": "2026-11-29T00:59:39.830Z"
 }

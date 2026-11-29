@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/renon-10-tablet-10mg/745725e86c5d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4cae1e2793ad00d41802296579fe3bd5abf72d470b79d7c905f1dd282e5d5896",
-  "size": 8770,
+  "checksumSha256": "58ddbadcf1d02d466acaf8a727945137629e3a4364d4848a2c38886ff6ac32f1",
+  "size": 13942,
   "uploadedAt": "2026-10-28T07:58:49.825Z",
   "medicineSlug": "renon-10-tablet-10mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:20.132Z"
 }

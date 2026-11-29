@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/deflux-10-tablet-10mg/2b43396030f1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "851aa570b46fa6403bfc06b7288c3c743c162a663a7dbe59b0a4bc142b648a51",
-  "size": 5216,
+  "checksumSha256": "3f8de304c6a1ca8de63bbf88ee37d487a9e665e520038a753949bf9cb85f6181",
+  "size": 12408,
   "uploadedAt": "2026-10-28T08:02:34.121Z",
   "medicineSlug": "deflux-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:33.764Z"
 }

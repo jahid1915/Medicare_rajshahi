@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/telma-80-tablet-80mg/92aa6f3a9b33/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a8c3d974c3b53ae5cd5f5c89d3019506ae2518d8e210bc51423ee3e458bb50ea",
-  "size": 13246,
+  "checksumSha256": "14c16844d05bd05723e0b90cda2e7023e5e0191b83ff07ca294e94f6c339adc4",
+  "size": 22772,
   "uploadedAt": "2026-10-28T07:55:16.913Z",
   "medicineSlug": "telma-80-tablet-80mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:17.022Z"
 }

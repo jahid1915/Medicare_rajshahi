@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/anestho-iv-1gm-injection-injection-1gm/7262dd6a5bac/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7262dd6a5bac83089c37e0fbc9e10136cd08779d6ccf65fe259fcd6690c40e6c",
-  "size": 4648,
+  "checksumSha256": "0fc8ed9deaf5c07c9cf6234ff9742a3a65f765dbce78d7e9680f1c9a9b864119",
+  "size": 4022,
   "uploadedAt": "2026-10-28T08:05:30.047Z",
   "medicineSlug": "anestho-iv-1gm-injection-injection-1gm",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:36.529Z"
 }

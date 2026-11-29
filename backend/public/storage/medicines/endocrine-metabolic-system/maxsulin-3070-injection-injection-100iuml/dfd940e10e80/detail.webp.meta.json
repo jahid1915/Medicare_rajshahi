@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/maxsulin-3070-injection-injection-100iuml/dfd940e10e80/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dd0fdcbfa4c896880cd1fd90327a32644c6cd6301cabec331c98c8766844c6b8",
-  "size": 19032,
+  "checksumSha256": "b6f6cd2bb917bc5babe21176e89cdc30302d5accaab98f9d55874e7f6b3e9e59",
+  "size": 27354,
   "uploadedAt": "2026-10-28T08:00:28.860Z",
   "medicineSlug": "maxsulin-3070-injection-injection-100iuml",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:25.084Z"
 }

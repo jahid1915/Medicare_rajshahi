@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/filfresh-3-tablet-3mg/f4735c6bba5d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "77ff3acc8a9f45cd842d0a50403a8f60e7ad30a26cf6f103cb3e962e45fb3e4a",
-  "size": 9702,
+  "checksumSha256": "69bd0a239edb6576d9a0526fd384b29320a89839ca537d490785cf51383b2a7f",
+  "size": 14606,
   "uploadedAt": "2026-10-28T08:02:06.296Z",
   "medicineSlug": "filfresh-3-tablet-3mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.345Z"
 }

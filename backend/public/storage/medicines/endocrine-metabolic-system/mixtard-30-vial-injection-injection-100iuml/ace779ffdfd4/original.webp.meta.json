@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/mixtard-30-vial-injection-injection-100iuml/ace779ffdfd4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ace779ffdfd4e4258e7c7feb09690e5fc7e961acb831cbf4579133b515b3b8f6",
-  "size": 13966,
+  "checksumSha256": "699a8699c33ce9ec160032b96d41d8194e1fa28e5f2548b425ffdb7db5440a2a",
+  "size": 9296,
   "uploadedAt": "2026-10-28T08:00:30.760Z",
   "medicineSlug": "mixtard-30-vial-injection-injection-100iuml",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:25.208Z"
 }

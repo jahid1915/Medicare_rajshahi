@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/rhinomist-nasal-spray-other-other-275megspray/d206d897cc7a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d206d897cc7ae814672b28563c39f16f91ca82a6293ff1bf481a72de67fa2d3a",
-  "size": 10314,
+  "checksumSha256": "00f7a416e67e34784f5916e5edafbdff2425090696424a26b90ea15848bccec8",
+  "size": 10428,
   "uploadedAt": "2026-10-28T07:58:03.773Z",
   "medicineSlug": "rhinomist-nasal-spray-other-other-275megspray",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:28.006Z"
 }

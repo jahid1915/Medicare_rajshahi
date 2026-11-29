@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/othera-20-tablet-20mg-medicine-medicine-20mg/21223a959233/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "21223a9592338823afffd0c05032e57da8c0e1536c9e46e4f32b99342070a8c9",
-  "size": 19516,
+  "checksumSha256": "c474cc0441925b0b77219389badd95f3eae8351ebd44a7c8d54614e82ac01156",
+  "size": 19486,
   "uploadedAt": "2026-10-28T07:59:23.831Z",
   "medicineSlug": "othera-20-tablet-20mg-medicine-medicine-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:42.667Z"
 }

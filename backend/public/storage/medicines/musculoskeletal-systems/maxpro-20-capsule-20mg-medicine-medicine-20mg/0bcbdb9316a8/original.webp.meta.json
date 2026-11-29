@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/maxpro-20-capsule-20mg-medicine-medicine-20mg/0bcbdb9316a8/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0bcbdb9316a83341e8eba999b5043ffaa6c9387be4744453eceeea9264b3c7fc",
-  "size": 18536,
+  "checksumSha256": "436e64f95ad28f450d5beb410d3a9eacda1b8e3d483dddd48e08aed271475b17",
+  "size": 18204,
   "uploadedAt": "2026-10-28T07:59:11.105Z",
   "medicineSlug": "maxpro-20-capsule-20mg-medicine-medicine-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 326
+  "height": 326,
+  "updatedAt": "2026-11-29T00:59:41.993Z"
 }

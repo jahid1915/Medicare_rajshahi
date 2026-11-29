@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/abetis-10-tablet-10mg/9ef24a11dcb9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "42bd31061f0f6f2ebc4bdaaecc9edd997b43ab40d7fb7b28e7ccc96c4d71a413",
-  "size": 4192,
+  "checksumSha256": "18e91fa50a63a16deb109fe8a8eb992e8bbde69e93ee822f281169ae836795dd",
+  "size": 8974,
   "uploadedAt": "2026-10-28T07:54:34.257Z",
   "medicineSlug": "abetis-10-tablet-10mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:14.378Z"
 }

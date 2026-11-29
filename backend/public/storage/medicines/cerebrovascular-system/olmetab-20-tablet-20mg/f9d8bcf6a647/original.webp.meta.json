@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/olmetab-20-tablet-20mg/f9d8bcf6a647/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f9d8bcf6a64775d89d68a0de4ba661acd6424609bbc40bb2c329f9232003f2d3",
-  "size": 12906,
+  "checksumSha256": "e3ed4b952df056de71e1d3737d9ac3fa4f8c6cf0f47571b83a31e8c8c9e712b0",
+  "size": 13548,
   "uploadedAt": "2026-10-28T07:55:02.693Z",
   "medicineSlug": "olmetab-20-tablet-20mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:16.155Z"
 }

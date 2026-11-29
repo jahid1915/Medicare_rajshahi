@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/5620bfeec4fa/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "709ca641ad9e5bf53189835e6adb19e90969e6d10308a898f59fa6e77dda840d",
-  "size": 4204,
+  "checksumSha256": "9ea01767102a619e84c50c8dba5bd4a3e99dae9b2a4dd877ee4daa39903bcdb8",
+  "size": 10060,
   "uploadedAt": "2026-10-28T08:01:33.074Z",
   "medicineSlug": "napa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:05.298Z"
 }

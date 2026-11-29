@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/bexitrol-f-50250-bexicap-capsule-capsule-250mcg/7447ab451a84/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "34fe15d465ecc45d8cedec54c3a9e5dbe1e1a6e40488d1b01756c57b4f9dba6f",
-  "size": 4728,
+  "checksumSha256": "6c7319e8d8c89d85fff34ba9cee4a2c80ab59e7594d605d3be91ea524ab1a603",
+  "size": 9394,
   "uploadedAt": "2026-10-28T08:03:47.604Z",
   "medicineSlug": "bexitrol-f-50250-bexicap-capsule-capsule-250mcg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:43.557Z"
 }

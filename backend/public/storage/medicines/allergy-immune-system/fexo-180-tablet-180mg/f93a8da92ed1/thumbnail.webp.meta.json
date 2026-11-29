@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fexo-180-tablet-180mg/f93a8da92ed1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "759f1dce0f32603ba4d85f8dfc246216d191fa21122c5f5c7807c7dfe07fab70",
-  "size": 4392,
+  "checksumSha256": "b164b4d7ef596099cfa9177b0892dca4df17cee41cba69db1c77ab092c9d2e9f",
+  "size": 5946,
   "uploadedAt": "2026-10-28T08:03:31.813Z",
   "medicineSlug": "fexo-180-tablet-180mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:02.739Z"
 }

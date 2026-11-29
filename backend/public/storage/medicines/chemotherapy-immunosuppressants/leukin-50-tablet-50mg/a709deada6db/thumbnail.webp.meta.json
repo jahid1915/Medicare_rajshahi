@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/leukin-50-tablet-50mg/a709deada6db/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "81f234910079c7571dc306a2d56b8cf3555d1359b40f4c85ea90656be1c13ae9",
-  "size": 5406,
+  "checksumSha256": "1c1d25060bb05667629c4935b9a7e474fe0d585a94a7f4ac8753b4b64d1a35a7",
+  "size": 10082,
   "uploadedAt": "2026-10-28T07:58:36.939Z",
   "medicineSlug": "leukin-50-tablet-50mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:19.049Z"
 }

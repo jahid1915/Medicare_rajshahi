@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/remmo-20-tablet-20mg/119e238ce6bc/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a6a1244635f4db1076a72fb22aebdb5d79f89568618ece34e6d8308c30237d68",
-  "size": 21734,
+  "checksumSha256": "9cf790685fa27814f42a783033013556ba87fd5948dd4f4718f6a29967804693",
+  "size": 41884,
   "uploadedAt": "2026-10-28T07:59:27.127Z",
   "medicineSlug": "remmo-20-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:42.945Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/brimopres-drops-eyeear-drops-eyeear-drops/c3469556dc20/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c3469556dc206079c19850f6afbbb42f78b1462b299fc70435a54f01a99d1094",
-  "size": 14904,
+  "checksumSha256": "275f3f747a6309090ca525f0624542461c6e1b8a15dc802b132cd40ae287c5f0",
+  "size": 14718,
   "uploadedAt": "2026-10-28T07:56:59.880Z",
   "medicineSlug": "brimopres-drops-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:29.421Z"
 }

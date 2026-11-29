@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/lotepred-gel-topicalointment-topicalointment-050/70b3786697e3/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "765392fc69db031a479a16ee6ef2722ab76e28078095b14abb214e7812322103",
-  "size": 8846,
+  "checksumSha256": "eca000b1cb91134aae0f759edff56b59a4a837f826c531916f471168911fd792",
+  "size": 15034,
   "uploadedAt": "2026-10-28T07:57:10.991Z",
   "medicineSlug": "lotepred-gel-topicalointment-topicalointment-050",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:30.985Z"
 }

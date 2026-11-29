@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/symbion-6200-bexicap-capsule-capsule-6mcg/2a19d291fbdc/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "53aeeb47bfd680a265d594d134bdcc7ab444584ab8da3f67bc943fb3f68a5ebf",
-  "size": 4260,
+  "checksumSha256": "d9ce94c1c857f72f432e6b4f646f08c2106813b5a9758222d744345cc71ccf3e",
+  "size": 9342,
   "uploadedAt": "2026-10-28T08:04:09.485Z",
   "medicineSlug": "symbion-6200-bexicap-capsule-capsule-6mcg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:45.377Z"
 }

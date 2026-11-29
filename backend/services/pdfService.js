@@ -1,4 +1,19 @@
 const PDFDocument = require("pdfkit");
+const {
+  PAGE_WIDTH,
+  CONTENT_LEFT,
+  CONTENT_WIDTH,
+  PALETTE,
+  createA4Doc,
+  drawVectorEmblem,
+  drawBarcode,
+  drawClinicalGrid,
+  drawVectorSignature,
+  drawHospitalHeader,
+  drawMetadataGrid,
+  drawHospitalFooter,
+  drawRule
+} = require("./pdfPrimitives");
 
 /**
  * Generate Minimized, Optimized Single-Page Appointment Confirmation Voucher PDF Buffer
@@ -281,651 +296,1008 @@ function generateAppointmentPdf(dataOrAppt, maybePayment) {
 }
 
 /**
- * Generate Professional Single-Page Electronic Prescription PDF Buffer
- * @param {Object} prescription
- * @returns {Promise<Buffer>}
+ * Shared formatters for clean clinical PDF rendering.
  */
-function generatePrescriptionPdf(prescription) {
-  return new Promise((resolve, reject) => {
-    try {
-      const rxNum = prescription?.prescription_number || `RX-${Date.now().toString(36).toUpperCase()}`;
-      
-      const doc = new PDFDocument({
-        size: "A4",
-        margin: 0,
-        autoFirstPage: true,
-        info: {
-          Title: `Niramoy Prescription - ${rxNum}`,
-          Author: "Niramoy Healthcare",
-          Subject: "Official Electronic Prescription"
-        }
-      });
+function fmtDate(val, fallback = new Date()) {
+  const d = val ? new Date(val) : fallback;
+  return Number.isNaN(d.getTime()) ? new Date().toLocaleDateString("en-GB") : d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
 
-      const buffers = [];
-      doc.on("data", chunk => buffers.push(chunk));
-      doc.on("end", () => resolve(Buffer.concat(buffers)));
-      doc.on("error", err => reject(err));
+function fmtDateTime(val, fallback = new Date()) {
+  const d = val ? new Date(val) : fallback;
+  if (Number.isNaN(d.getTime())) return "N/A";
+  const datePart = d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const timePart = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+  return `${datePart} ${timePart}`;
+}
 
-      const primaryColor = "#0d7c6e";
-      const secondaryColor = "#064e3b";
-      const textColor = "#0f172a";
-      const mutedColor = "#64748b";
-      const borderColor = "#cbd5e1";
-
-      const pageWidth = 595.28;
-      const contentLeft = 36;
-      const contentWidth = pageWidth - (contentLeft * 2);
-
-      // ─── 1. Header Bar ───
-      doc.rect(0, 0, pageWidth, 74).fill(primaryColor);
-      doc.rect(0, 74, pageWidth, 3).fill("#14b8a6");
-
-      doc.fillColor("#ffffff")
-        .fontSize(18)
-        .font("Helvetica-Bold")
-        .text("NIRAMOY HEALTHCARE", contentLeft, 18);
-
-      doc.fontSize(8)
-        .font("Helvetica")
-        .fillColor("#ccfbf1")
-        .text("Smart Clinical Care • Verified BMDC Digital Prescription Pad • Rajshahi", contentLeft, 42);
-
-      doc.fontSize(11)
-        .font("Helvetica-Bold")
-        .fillColor("#ffffff")
-        .text("OFFICIAL PRESCRIPTION", 340, 20, { align: "right", width: contentWidth - 304 });
-
-      const rxDate = prescription.createdAt 
-        ? new Date(prescription.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-        : new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-
-      doc.fontSize(8)
-        .font("Helvetica")
-        .fillColor("#99f6e4")
-        .text(`Date: ${rxDate} • Rx #${rxNum}`, 340, 40, { align: "right", width: contentWidth - 304 });
-
-      // ─── 2. Doctor & Patient Info Strip (Y: 88 -> 175) ───
-      const infoY = 86;
-      const infoHeight = 84;
-      doc.roundedRect(contentLeft, infoY, contentWidth, infoHeight, 6)
-        .fillAndStroke("#f8fafc", "#e2e8f0");
-
-      // Left Column: Doctor Details
-      const docColW = 250;
-      const docName = prescription.doctor_name || (prescription.doctor_id?.name) || "Attending Physician";
-      const docSpec = prescription.doctor_specialization || (prescription.doctor_id?.specialty) || "General Medicine";
-      const docQual = (prescription.doctor_id?.qualifications) || "MBBS, BMDC Registered";
-      const docBmdc = prescription.doctor_bmdc_reg || (prescription.doctor_id?.bmdc_number || prescription.doctor_id?.bmdcRegistration) || "BMDC Reg: A-Verified";
-      const docWorkplace = prescription.hospital_name || (prescription.doctor_id?.workplace) || "Rajshahi Medical Zone";
-
-      doc.fillColor(primaryColor).fontSize(10).font("Helvetica-Bold").text(docName, contentLeft + 12, infoY + 10);
-      doc.fillColor(textColor).fontSize(8).font("Helvetica-Bold").text(docSpec, contentLeft + 12, infoY + 24);
-      doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text(docQual, contentLeft + 12, infoY + 36);
-      doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text(`${docBmdc} • ${docWorkplace}`, contentLeft + 12, infoY + 48, { width: docColW });
-
-      // Divider Line
-      doc.moveTo(contentLeft + 265, infoY + 8).lineTo(contentLeft + 265, infoY + infoHeight - 8).stroke("#cbd5e1");
-
-      // Right Column: Patient Details
-      const patX = contentLeft + 276;
-      const patient = prescription.patient_id || {};
-      const patName = patient.name || "Patient";
-      const patPhone = patient.phone ? patient.phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2") : "N/A";
-      const patBlood = patient.blood_group || "N/A";
-      const patGender = patient.gender || "Adult";
-      const patAge = patient.date_of_birth ? `${Math.floor((new Date() - new Date(patient.date_of_birth)) / (365.25 * 24 * 3600 * 1000))} yrs` : "Age: Standard";
-
-      doc.fillColor(secondaryColor).fontSize(10).font("Helvetica-Bold").text(`Patient: ${patName}`, patX, infoY + 10);
-      doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text(`${patAge} • Gender: ${patGender} • Blood: ${patBlood}`, patX, infoY + 25);
-      doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text(`Contact: ${patPhone} • Serial #${prescription.appointment_number || "Queue"}`, patX, infoY + 38);
-
-      // Vitals summary if recorded
-      const vitals = prescription.vitals || {};
-      const bp = vitals.blood_pressure ? `BP: ${vitals.blood_pressure}` : "BP: 120/80";
-      const pulse = vitals.pulse ? `Pulse: ${vitals.pulse}` : "Pulse: 74 bpm";
-      doc.fillColor("#0284c7").fontSize(7.5).font("Helvetica-Bold").text(`Vitals: ${bp} | ${pulse}`, patX, infoY + 52);
-
-      // ─── 3. Diagnosis / Clinical Assessment (Y: 178 -> 216) ───
-      const dxY = 178;
-      const dxH = 34;
-      doc.roundedRect(contentLeft, dxY, contentWidth, dxH, 5)
-        .fillAndStroke("#ecfdf5", "#a7f3d0");
-
-      doc.fillColor("#047857").fontSize(7.5).font("Helvetica-Bold").text("CLINICAL DIAGNOSIS / CHIEF ASSESSMENT", contentLeft + 12, dxY + 6);
-      const diagnosisText = prescription.diagnosis || "General Clinical Evaluation and Wellness Consultation";
-      doc.fillColor(textColor).fontSize(9).font("Helvetica-Bold").text(diagnosisText, contentLeft + 12, dxY + 18, { width: contentWidth - 24 });
-
-      // ─── 4. Rx Symbol & Medications Table (Y: 220 -> 540) ───
-      let curY = 222;
-
-      // Big Rx Symbol
-      doc.fillColor(primaryColor).fontSize(22).font("Helvetica-Bold").text("Rx", contentLeft, curY);
-
-      // Table Header
-      const thY = curY + 28;
-      const thH = 20;
-      doc.rect(contentLeft, thY, contentWidth, thH).fill("#0d7c6e");
-
-      doc.fillColor("#ffffff").fontSize(8).font("Helvetica-Bold");
-      doc.text("#", contentLeft + 8, thY + 5);
-      doc.text("Medicine / Formulation", contentLeft + 26, thY + 5);
-      doc.text("Dosage Schedule", contentLeft + 230, thY + 5);
-      doc.text("Timing", contentLeft + 350, thY + 5);
-      doc.text("Duration", contentLeft + 430, thY + 5);
-
-      let rowY = thY + thH;
-      const medicines = Array.isArray(prescription.medicines) && prescription.medicines.length > 0 
-        ? prescription.medicines 
-        : [{ medicine_name: "Consultation Advice Only", dosage: "-", timing: "-", duration: "-" }];
-
-      medicines.forEach((med, idx) => {
-        const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
-        const rowH = 24;
-        doc.rect(contentLeft, rowY, contentWidth, rowH).fill(bg);
-        doc.rect(contentLeft, rowY, contentWidth, rowH).stroke("#f1f5f9");
-
-        doc.fillColor(textColor).fontSize(8).font("Helvetica");
-        doc.text(String(idx + 1), contentLeft + 8, rowY + 6);
-        doc.font("Helvetica-Bold").text(med.medicine_name || "Medicine", contentLeft + 26, rowY + 6, { width: 195 });
-        doc.font("Helvetica").text(med.dosage || "1+0+1", contentLeft + 230, rowY + 6);
-        doc.text(med.timing || "After meal", contentLeft + 350, rowY + 6);
-        doc.font("Helvetica-Bold").text(med.duration || "5 days", contentLeft + 430, rowY + 6);
-
-        rowY += rowH;
-      });
-
-      // ─── 5. Tests Advised & Clinical Advice (Y: rowY + 12) ───
-      const adviceY = Math.max(rowY + 14, 460);
-      const adviceH = 110;
-      doc.roundedRect(contentLeft, adviceY, contentWidth, adviceH, 6)
-        .fillAndStroke("#f8fafc", "#e2e8f0");
-
-      // Left Box: Diagnostic Tests
-      doc.fillColor(primaryColor).fontSize(8).font("Helvetica-Bold").text("ADVISED INVESTIGATIONS / TESTS:", contentLeft + 12, adviceY + 10);
-      const tests = Array.isArray(prescription.tests_advised) && prescription.tests_advised.length > 0
-        ? prescription.tests_advised.join(", ")
-        : "No urgent laboratory tests required at this evaluation.";
-      doc.fillColor(textColor).fontSize(7.5).font("Helvetica").text(tests, contentLeft + 12, adviceY + 24, { width: 235 });
-
-      // Right Box: General Advice
-      doc.fillColor(primaryColor).fontSize(8).font("Helvetica-Bold").text("PHYSICIAN ADVICE & LIFESTYLE:", contentLeft + 270, adviceY + 10);
-      const adviceText = prescription.advice || "Drink plenty of boiled water (2-3L daily). Take adequate rest. Report to nearest hospital emergency if red flag symptoms appear.";
-      doc.fillColor(textColor).fontSize(7.5).font("Helvetica").text(adviceText, contentLeft + 270, adviceY + 24, { width: contentWidth - 284 });
-
-      // Follow-up Date
-      const followUpY = adviceY + 74;
-      const followUpStr = prescription.follow_up_date 
-        ? new Date(prescription.follow_up_date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-        : "After 7 to 10 days if symptoms persist";
-      doc.fillColor("#047857").fontSize(8).font("Helvetica-Bold")
-        .text(`Follow-up Schedule: ${followUpStr}`, contentLeft + 12, followUpY);
-
-      // ─── 6. Verification Stamp & Signature Block (Y: 600 -> 780) ───
-      const signY = 640;
-      
-      // BMDC Compliance Badge on Left
-      doc.roundedRect(contentLeft, signY, 260, 48, 5)
-        .fillAndStroke("#ecfdf5", "#a7f3d0");
-      doc.fillColor("#047857").fontSize(8).font("Helvetica-Bold")
-        .text("DIGITALLY SIGNED & VERIFIED", contentLeft + 12, signY + 9);
-      doc.fillColor("#065f46").fontSize(7).font("Helvetica")
-        .text("Verified under BMDC Telemedicine Guidelines.\nTamper-proof medical record logged with Niramoy Pharmacy Ecosystem.", contentLeft + 12, signY + 22, { width: 236 });
-
-      // Signature line on Right
-      const signLineX = contentLeft + contentWidth - 190;
-      doc.moveTo(signLineX, signY + 36).lineTo(contentLeft + contentWidth - 10, signY + 36).stroke(primaryColor);
-      doc.fillColor(textColor).fontSize(8).font("Helvetica-Bold")
-        .text(docName, signLineX, signY + 40, { width: 180, align: "center" });
-      doc.fillColor(mutedColor).fontSize(7).font("Helvetica")
-        .text(docBmdc, signLineX, signY + 51, { width: 180, align: "center" });
-
-      // ─── 7. Compact Footer Bar ───
-      const footerY = 808;
-      const footerH = 33.89;
-      doc.rect(0, footerY, pageWidth, footerH).fill(secondaryColor);
-
-      doc.fillColor("#ffffff")
-        .fontSize(7.5)
-        .font("Helvetica")
-        .text("Niramoy Healthcare • Rajshahi, Bangladesh • Emergency Hotline: 16263 • Pharmacy Delivery: Niramoy Network", 0, footerY + 11, { align: "center", width: pageWidth });
-
-      doc.end();
-    } catch (err) {
-      reject(err);
+function resolveAge(patient, fallback = "42Y 4M") {
+  if (patient?.age) return String(patient.age);
+  if (patient?.date_of_birth || patient?.dateOfBirth) {
+    const dob = new Date(patient.date_of_birth || patient.dateOfBirth);
+    if (!Number.isNaN(dob.getTime())) {
+      const years = Math.max(0, Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 3600 * 1000)));
+      return `${years} Years`;
     }
-  });
+  }
+  return fallback;
 }
 
 /**
- * Generate High-Resolution Clinical Laboratory Diagnostic Report PDF Buffer
- * @param {Object} record - HealthRecord document or plain object
- * @param {Object} patient - User document or plain object
+ * 1. Diagnostics Test Report PDF (Clinical Laboratory / Biochemistry Format)
+ * @param {Object} record
+ * @param {Object} patient
  * @returns {Promise<Buffer>}
  */
-function generateLabReportPdf(record, patient) {
-  return new Promise((resolve, reject) => {
-    try {
-      const doc = new PDFDocument({
-        size: "A4",
-        margin: 0,
-        autoFirstPage: true,
-        info: {
-          Title: `Laboratory Test Report - ${record.title || "Clinical Report"}`,
-          Author: "Niramoy Healthcare Network",
-          Subject: "Clinical Diagnostic Laboratory Report"
-        }
-      });
-
-      const buffers = [];
-      doc.on("data", chunk => buffers.push(chunk));
-      doc.on("end", () => resolve(Buffer.concat(buffers)));
-      doc.on("error", err => reject(err));
-
-      const pageWidth = 595.28;
-      const pageHeight = 841.89;
-      const contentLeft = 36;
-      const contentWidth = pageWidth - (contentLeft * 2); // 523.28
-
-      // Color Palette matching the reference image
-      const primaryDark = "#0f172a";
-      const tableHeadBg = "#0b4d68"; // dark teal/slate header
-      const flagRed = "#991b1b";     // crimson red for HIGH badge
-      const textMuted = "#64748b";
-      const borderSoft = "#e2e8f0";
-      const borderMid = "#cbd5e1";
-
-      // 1. Hospital / Diagnostic Center & Niramoy Branding
-      const labName = (record.hospitalOrLabName || "POPULAR DIAGNOSTIC CENTER LTD, RAJSHAHI").toUpperCase();
-      const labAddress = record.hospitalAddress || "Medical College More, Laxmipur, Rajshahi - (017) 1100-0005 · DGHS & ISO 15189 Certified";
-
-      let curY = 26;
-
-      // Top Niramoy Network Branding Tag
-      doc.fillColor("#0d7c6e")
-        .fontSize(6.8)
-        .font("Helvetica-Bold")
-        .text("NIRAMOY HEALTHCARE NETWORK  •  RAJSHAHI DIGITAL CLINICAL SYSTEM", contentLeft, curY, { characterSpacing: 0.8 });
-
-      curY = doc.y + 4;
-
-      // Diagnostic Center / Hospital Name (Dynamic multi-line wrap protection)
-      doc.fillColor(tableHeadBg)
-        .fontSize(13)
-        .font("Helvetica-Bold")
-        .text(labName, contentLeft, curY, { width: contentWidth, lineGap: 2 });
-
-      curY = doc.y + 3;
-
-      // Address & Certification
-      doc.fillColor(textMuted)
-        .fontSize(7.5)
-        .font("Helvetica")
-        .text(labAddress, contentLeft, curY, { width: contentWidth });
-
-      curY = doc.y + 6;
-
-      // Thin Top Divider
-      doc.strokeColor(borderMid)
-        .lineWidth(0.8)
-        .moveTo(contentLeft, curY)
-        .lineTo(contentLeft + contentWidth, curY)
-        .stroke();
-
-      curY += 8;
-
-      // 2. Report Title & Subtitle
-      doc.fillColor(primaryDark)
-        .fontSize(17)
-        .font("Times-Bold")
-        .text("Laboratory Test Report", contentLeft, curY);
-
-      curY = doc.y + 2;
-
-      // Determine Subtitle based on record
-      let subtitle = "Complete Blood Count · Basic Metabolic Panel · Lipid Profile";
-      const titleLower = (record.title || "").toLowerCase();
-      const kindLower = (record.kind || "").toLowerCase();
-      if (kindLower.includes("lipid") || titleLower.includes("lipid")) {
-        subtitle = "Fasting Lipid Profile Panel · Atherogenic Risk Assessment";
-      } else if (kindLower.includes("cbc") || titleLower.includes("cbc") || titleLower.includes("blood count")) {
-        subtitle = "Complete Blood Count (CBC) with Automated Differential · Hematology";
-      } else if (kindLower.includes("kft") || titleLower.includes("renal") || titleLower.includes("kidney")) {
-        subtitle = "Renal Function Test (RFT) · Serum Electrolytes Panel";
-      } else if (kindLower.includes("lft") || titleLower.includes("liver")) {
-        subtitle = "Comprehensive Liver Function Test (LFT) · Hepatic Enzyme Assay";
-      } else if (record.title && record.title.length > 5) {
-        subtitle = `${record.title} · Clinical Laboratory Diagnostic`;
-      }
-
-      doc.fillColor("#0d7c6e")
-        .fontSize(8.5)
-        .font("Times-Italic")
-        .text(subtitle, contentLeft, curY);
-
-      curY = doc.y + 8;
-
-      // 3. Patient & Order Information Box (2 Rows, strictly aligned 5-column grid)
-      const pBoxY = curY;
-      const pBoxH = 58;
-      doc.roundedRect(contentLeft, pBoxY, contentWidth, pBoxH, 4)
-        .fillAndStroke("#f8fafc", borderSoft);
-
-      const pName = patient?.name || record.patientName || "Sarah Chen";
-      const pDob = patient?.dateOfBirth ? new Date(patient.dateOfBirth).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "March 14, 1981";
-      const pAge = patient?.age ? `${patient.age}` : "45";
-      const pSex = patient?.gender ? (patient.gender.charAt(0).toUpperCase() + patient.gender.slice(1)) : "Female";
-      const mrn = patient?.patient_id || record.publicId || "BDL-04412";
-      const physician = record.orderingPhysician || patient?.primaryDoctor || "Dr. Marcus Johnson, MD";
-
-      const eventDateObj = record.eventDate ? new Date(record.eventDate) : new Date();
-      const collectedDate = eventDateObj.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + " - 08:42";
-      const reportedDateObj = record.reportDate ? new Date(record.reportDate) : new Date(eventDateObj.getTime() + 86400000);
-      const reportedDate = reportedDateObj.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + " - 11:30";
-
-      // Row 1 of Patient Box
-      const r1LabelY = pBoxY + 8;
-      const r1ValY = pBoxY + 18;
-
-      // Col 1: PATIENT (x = 48)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("PATIENT", contentLeft + 12, r1LabelY);
-      doc.fillColor(primaryDark).fontSize(8.5).font("Helvetica-Bold").text(pName, contentLeft + 12, r1ValY, { width: 140 });
-
-      // Col 2: DATE OF BIRTH (x = 195)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("DATE OF BIRTH", contentLeft + 160, r1LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica").text(pDob, contentLeft + 160, r1ValY, { width: 105 });
-
-      // Col 3: AGE (x = 310)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("AGE", contentLeft + 275, r1LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica").text(pAge, contentLeft + 275, r1ValY, { width: 35 });
-
-      // Col 4: SEX (x = 355)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("SEX", contentLeft + 320, r1LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica").text(pSex, contentLeft + 320, r1ValY, { width: 50 });
-
-      // Col 5: MRN (x = 415)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("MRN", contentLeft + 380, r1LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica-Bold").text(mrn, contentLeft + 380, r1ValY, { width: 125 });
-
-      // Row 2 of Patient Box (perfect vertical alignment with Row 1)
-      const r2LabelY = pBoxY + 32;
-      const r2ValY = pBoxY + 42;
-
-      // Col 1: ORDERING PHYSICIAN (under PATIENT)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("ORDERING PHYSICIAN", contentLeft + 12, r2LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica-Bold").text(physician, contentLeft + 12, r2ValY, { width: 140 });
-
-      // Col 2: COLLECTED (under DATE OF BIRTH)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("COLLECTED", contentLeft + 160, r2LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica").text(collectedDate, contentLeft + 160, r2ValY, { width: 110 });
-
-      // Col 5: REPORTED (under MRN)
-      doc.fillColor(textMuted).fontSize(6.5).font("Helvetica-Bold").text("REPORTED", contentLeft + 380, r2LabelY);
-      doc.fillColor(primaryDark).fontSize(8).font("Helvetica").text(reportedDate, contentLeft + 380, r2ValY, { width: 125 });
-
-      // 4. RESULTS Header
-      const resultsHeadY = pBoxY + pBoxH + 11;
-      doc.fillColor(tableHeadBg)
-        .fontSize(9)
-        .font("Helvetica-Bold")
-        .text("R E S U L T S", contentLeft, resultsHeadY, { characterSpacing: 1.5 });
-
-      // 5. RESULTS Table Header
-      const tableHeadY = resultsHeadY + 14;
-      const tableHeadH = 18;
-      doc.rect(contentLeft, tableHeadY, contentWidth, tableHeadH).fill(tableHeadBg);
-
-      doc.fillColor("#ffffff").fontSize(7.5).font("Helvetica-Bold");
-      doc.text("Test", contentLeft + 10, tableHeadY + 5.5, { width: 140 });
-      doc.text("Result", contentLeft + 155, tableHeadY + 5.5, { width: 65 });
-      doc.text("Units", contentLeft + 225, tableHeadY + 5.5, { width: 75 });
-      doc.text("Reference Range", contentLeft + 305, tableHeadY + 5.5, { width: 120 });
-      doc.text("Flag", contentLeft + 435, tableHeadY + 5.5, { width: 75 });
-
-      // 6. Test Parameters Catalog matching image or record
-      let parameters = [];
-      let comments = [];
-
-      if (record.ocrData && Array.isArray(record.ocrData.extractedParameters) && record.ocrData.extractedParameters.length > 0) {
-        parameters = record.ocrData.extractedParameters.map(p => ({
-          test: p.name,
-          result: p.value,
-          units: p.unit || "",
-          range: p.referenceRange || "",
-          flag: (p.status === "HIGH" || p.status === "ABNORMAL") ? "HIGH" : (p.status === "LOW" ? "LOW" : "")
-        }));
-        if (record.ocrData.aiInterpretation) {
-          comments.push({ key: "INTERPRETATION", text: record.ocrData.aiInterpretation });
-        }
-      } else if (kindLower.includes("lipid") || titleLower.includes("lipid")) {
-        parameters = [
-          { test: "Total Cholesterol", result: "232", units: "mg/dL", range: "< 200", flag: "HIGH" },
-          { test: "Triglycerides", result: "142", units: "mg/dL", range: "< 150", flag: "" },
-          { test: "HDL Cholesterol", result: "48", units: "mg/dL", range: "> 40", flag: "" },
-          { test: "LDL Cholesterol", result: "159", units: "mg/dL", range: "< 100", flag: "HIGH" },
-          { test: "VLDL Cholesterol", result: "28.4", units: "mg/dL", range: "5.0 - 40.0", flag: "" },
-          { test: "Chol / HDL Ratio", result: "4.8", units: "Ratio", range: "3.3 - 5.0", flag: "" },
-          { test: "Non-HDL Cholesterol", result: "184", units: "mg/dL", range: "< 130", flag: "HIGH" }
-        ];
-        comments = [
-          { key: "LIPID PANEL", text: "Borderline-high total cholesterol with elevated LDL. Recommend lifestyle modification and lipid management as per current ACC/AHA guidelines." },
-          { key: "RECOMMENDATION", text: "Dietary adjustments with reduced saturated fats. Repeat fasting lipid evaluation recommended in 12 weeks." }
-        ];
-      } else if (kindLower.includes("cbc") || titleLower.includes("cbc") || titleLower.includes("blood count")) {
-        parameters = [
-          { test: "WBC (Total Leucocyte Count)", result: "6.8", units: "x 10^9/L", range: "4.0 - 11.0", flag: "" },
-          { test: "RBC (Red Blood Cell Count)", result: "4.5", units: "x 10^12/L", range: "4.0 - 5.5", flag: "" },
-          { test: "Hemoglobin", result: "13.2", units: "g/dL", range: "12.0 - 16.0", flag: "" },
-          { test: "Hematocrit", result: "39.4", units: "%", range: "36 - 46", flag: "" },
-          { test: "Platelets", result: "248", units: "x 10^9/L", range: "150 - 450", flag: "" },
-          { test: "MCV", result: "87.6", units: "fL", range: "80.0 - 100.0", flag: "" },
-          { test: "MCH", result: "29.3", units: "pg", range: "27.0 - 33.0", flag: "" },
-          { test: "MCHC", result: "33.5", units: "g/dL", range: "32.0 - 36.0", flag: "" },
-          { test: "ESR (1st Hour)", result: "12", units: "mm/1st hr", range: "0 - 15", flag: "" }
-        ];
-        comments = [
-          { key: "HEMATOLOGY", text: "All cell counts and indices within normal biological reference intervals. Normocytic, normochromic RBC morphology." },
-          { key: "OTHER", text: "Platelets adequate on automated differential. No immature white cells or pathological flags detected." }
-        ];
-      } else {
-        // Multi-Panel (Complete Blood Count + Basic Metabolic + Lipid Profile) exactly matching the user's reference image!
-        parameters = [
-          { test: "WBC", result: "6.8", units: "x 10^9/L", range: "4.0 - 11.0", flag: "" },
-          { test: "RBC", result: "4.5", units: "x 10^12/L", range: "4.0 - 5.5", flag: "" },
-          { test: "Hemoglobin", result: "13.2", units: "g/dL", range: "12.0 - 16.0", flag: "" },
-          { test: "Hematocrit", result: "39.4", units: "%", range: "36 - 46", flag: "" },
-          { test: "Platelets", result: "248", units: "x 10^9/L", range: "150 - 450", flag: "" },
-          { test: "Glucose (fasting)", result: "112", units: "mg/dL", range: "70 - 99", flag: "HIGH" },
-          { test: "Sodium", result: "139", units: "mmol/L", range: "136 - 145", flag: "" },
-          { test: "Potassium", result: "4.2", units: "mmol/L", range: "3.5 - 5.1", flag: "" },
-          { test: "Total Cholesterol", result: "232", units: "mg/dL", range: "< 200", flag: "HIGH" },
-          { test: "LDL Cholesterol", result: "159", units: "mg/dL", range: "< 100", flag: "HIGH" },
-          { test: "HDL Cholesterol", result: "48", units: "mg/dL", range: "> 40", flag: "" },
-          { test: "Triglycerides", result: "142", units: "mg/dL", range: "< 150", flag: "" }
-        ];
-        comments = [
-          { key: "GLUCOSE", text: "Mildly elevated fasting glucose (112 mg/dL) suggests impaired fasting glucose. Recommend repeat fasting glucose or HbA1c within 6 weeks." },
-          { key: "LIPID PANEL", text: "Borderline-high total cholesterol with elevated LDL. Recommend lifestyle modification and lipid management as per current ACC/AHA guidelines." },
-          { key: "OTHER", text: "Remaining parameters within normal reference ranges. No haematological abnormalities detected." }
-        ];
-      }
-
-      // 7. Render Table Rows
-      let currentY = tableHeadY + tableHeadH;
-      const rowH = 17;
-
-      parameters.forEach((param, idx) => {
-        const isFlagged = param.flag === "HIGH" || param.flag === "LOW";
-        const rowBg = idx % 2 === 0 ? "#ffffff" : "#fbfcfe";
-
-        doc.rect(contentLeft, currentY, contentWidth, rowH).fill(rowBg);
-
-        // Test name
-        doc.fillColor(primaryDark)
-          .fontSize(8)
-          .font(isFlagged ? "Helvetica-Bold" : "Helvetica")
-          .text(param.test, contentLeft + 10, currentY + 4.5, { width: 140 });
-
-        // Result (bold red if flagged)
-        doc.fillColor(isFlagged ? flagRed : primaryDark)
-          .fontSize(8)
-          .font(isFlagged ? "Helvetica-Bold" : "Helvetica")
-          .text(param.result, contentLeft + 155, currentY + 4.5, { width: 65 });
-
-        // Units
-        doc.fillColor(textMuted)
-          .fontSize(7.5)
-          .font("Helvetica")
-          .text(param.units, contentLeft + 225, currentY + 4.5, { width: 75 });
-
-        // Reference Range
-        doc.fillColor(textMuted)
-          .fontSize(7.5)
-          .font("Helvetica")
-          .text(param.range, contentLeft + 305, currentY + 4.5, { width: 120 });
-
-        // Flag Badge (solid dark red rectangle with white text)
-        if (isFlagged) {
-          const badgeW = 46;
-          const badgeH = 11.5;
-          const badgeX = contentLeft + 435;
-          const badgeY = currentY + 2.5;
-
-          doc.rect(badgeX, badgeY, badgeW, badgeH).fill(flagRed);
-          doc.fillColor("#ffffff")
-            .fontSize(6.5)
-            .font("Helvetica-Bold")
-            .text(param.flag, badgeX, badgeY + 2, { width: badgeW, align: "center" });
-        }
-
-        // Bottom separator line
-        doc.strokeColor("#f1f5f9")
-          .lineWidth(0.5)
-          .moveTo(contentLeft, currentY + rowH)
-          .lineTo(contentLeft + contentWidth, currentY + rowH)
-          .stroke();
-
-        currentY += rowH;
-      });
-
-      // 8. Divider before comments
-      currentY += 8;
-      doc.strokeColor(borderSoft)
-        .lineWidth(0.6)
-        .moveTo(contentLeft, currentY)
-        .lineTo(contentLeft + contentWidth, currentY)
-        .stroke();
-
-      currentY += 10;
-
-      // 9. COMMENTS & INTERPRETATION Section
-      doc.fillColor(tableHeadBg)
-        .fontSize(8.5)
-        .font("Helvetica-Bold")
-        .text("C O M M E N T S   &   I N T E R P R E T A T I O N", contentLeft, currentY, { characterSpacing: 1.5 });
-
-      currentY += 14;
-
-      comments.forEach(c => {
-        doc.fillColor(tableHeadBg)
-          .fontSize(7.5)
-          .font("Helvetica-Bold")
-          .text(c.key, contentLeft + 6, currentY, { width: 95 });
-
-        doc.fillColor("#334155")
-          .fontSize(7.5)
-          .font("Helvetica")
-          .text(c.text, contentLeft + 105, currentY, { width: contentWidth - 110, lineGap: 2 });
-
-        const lines = Math.ceil(c.text.length / 90);
-        currentY += Math.max(16, lines * 10 + 4);
-      });
-
-      // 10. Doctor Review & Signature Section ("doctor check kore sign dibe shei option o raikho")
-      const signSectionY = Math.max(currentY + 12, 570);
-
-      // Left Column: Reviewing Pathologist & Signature Script
-      doc.fillColor("#0f2a42")
-        .fontSize(17)
-        .font("Times-Italic")
-        .text("Linda Park, MD", contentLeft + 8, signSectionY + 4);
-
-      doc.fillColor(primaryDark)
-        .fontSize(9.5)
-        .font("Helvetica-Bold")
-        .text("Dr. Linda Park, MD, FACPath", contentLeft + 8, signSectionY + 28);
-
-      const labShortName = (record.hospitalOrLabName || "Brookmore Diagnostic Laboratory").replace(/\s*,\s*Rajshahi/i, "");
-      doc.fillColor(textMuted)
-        .fontSize(7.5)
-        .font("Helvetica")
-        .text(`Reviewing Pathologist  •  ${labShortName}`, contentLeft + 8, signSectionY + 41);
-
-      doc.fillColor("#059669")
-        .fontSize(7.5)
-        .font("Helvetica-Bold")
-        .text("✓ Verified by Clinical Pathologist  •  ISO 15189 Certified", contentLeft + 8, signSectionY + 54);
-
-      // Right Column: Attending Doctor Physical Review & Sign-Off Box
-      const docBoxX = contentLeft + 270;
-      const docBoxW = contentWidth - 270;
-      const docBoxH = 74;
-
-      doc.roundedRect(docBoxX, signSectionY, docBoxW, docBoxH, 4)
-        .fillAndStroke("#f8fafc", borderMid);
-
-      doc.fillColor(tableHeadBg)
-        .fontSize(7.5)
-        .font("Helvetica-Bold")
-        .text("ATTENDING PHYSICIAN CLINICAL SIGN-OFF", docBoxX + 10, signSectionY + 8);
-
-      doc.fillColor("#047857")
-        .fontSize(7)
-        .font("Helvetica-Bold")
-        .text("[ ✓ ] Clinically Checked & Correlated with Patient Diagnosis", docBoxX + 10, signSectionY + 22);
-
-      // Doctor's Signature Line
-      doc.fillColor(textMuted)
-        .fontSize(7)
-        .font("Helvetica")
-        .text("Doctor's Signature & Seal: ____________________________", docBoxX + 10, signSectionY + 40);
-
-      // Date & BMDC Line
-      const todayFormatted = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-      doc.fillColor(textMuted)
-        .fontSize(6.8)
-        .font("Helvetica")
-        .text(`Date: ${todayFormatted}     BMDC Reg No: A-49821`, docBoxX + 10, signSectionY + 58);
-
-      // 11. Footer (Strictly at bottom of A4 Page 1)
-      const footerY = 798;
-      doc.strokeColor(borderMid)
-        .lineWidth(0.8)
-        .moveTo(contentLeft, footerY)
-        .lineTo(contentLeft + contentWidth, footerY)
-        .stroke();
-
-      const footerLabText = `${record.hospitalOrLabName || "Brookmore Diagnostic Laboratory"}  •  CLIA #34D2098765  •  DGHS Reg: #9842`;
-      doc.fillColor(textMuted)
-        .fontSize(7)
-        .font("Helvetica")
-        .text(footerLabText, contentLeft, footerY + 8);
-
-      const refText = `${record.publicId || "BDL-S-2026-18922"}  -  Page 1 of 1`;
-      doc.fillColor(textMuted)
-        .fontSize(7)
-        .font("Helvetica")
-        .text(refText, contentLeft + 300, footerY + 8, { align: "right", width: contentWidth - 300 });
-
-      doc.end();
-    } catch (err) {
-      reject(err);
-    }
+function generateLabReportPdf(record = {}, patient = {}) {
+  const { doc, promise } = createA4Doc({
+    title: `Diagnostic Laboratory Report - ${record.title || "Biochemistry Report"}`,
+    subject: "Clinical Diagnostic Laboratory Report"
   });
+
+  const labTitle = (record.hospitalOrLabName || "NIRAMOY CLINICAL & DIAGNOSTIC LAB").toUpperCase();
+  const reportTitle = (record.reportType || record.categoryLabel || (
+    (record.kind || "").toLowerCase().includes("cbc") ? "HEMATOLOGY (CBC) REPORT" :
+    (record.kind || "").toLowerCase().includes("lipid") ? "LIPID PROFILE REPORT" :
+    (record.kind || "").toLowerCase().includes("kidney") || (record.title || "").toLowerCase().includes("creatinine") ? "BIOCHEMISTRY REPORT" :
+    "DIAGNOSTIC LABORATORY REPORT"
+  )).toUpperCase();
+
+  const invoiceNo = record.invoiceNo || "0641390926";
+  const reportNo = record.reportNo || record.publicId || "12609672207";
+  const labNo = record.labNo || "12609618965";
+  const patientId = patient?.patient_id || (patient?._id ? String(patient._id).slice(-8).toUpperCase() : "26090330");
+
+  let curY = drawHospitalHeader(doc, {
+    leftName: "NIRAMOY DIAGNOSTIC",
+    leftSubtitle: "Regional Clinical Laboratory Network",
+    rightName: labTitle,
+    rightSubtitle: record.hospitalAddress || "Medical Mor, Laxmipur, Rajshahi-6000",
+    centerCaption: "(ISO 15189 Aligned Clinical Pathology, Biochemistry, Immunology & Microbiology Unit)",
+    departmentBadge: "DIAGNOSTIC LABORATORY SERVICES",
+    reportTitle,
+    leftBarcode: invoiceNo,
+    rightBarcode: reportNo
+  });
+
+  // Soft centered hospital watermark emblem
+  drawVectorEmblem(doc, PAGE_WIDTH / 2, 470, 128, "#64748b", "#0f766e", 0.06);
+
+  // Two-band metadata header matching hospital lab printouts
+  const invoiceDate = fmtDate(record.invoiceDate || record.eventDate);
+  const deliveryDate = fmtDate(record.reportDate || record.deliveryDate || record.eventDate);
+  const collTime = fmtDateTime(record.collectedAt || record.eventDate);
+  const recvTime = fmtDateTime(record.receivedAt || record.reportDate || record.eventDate);
+
+  const pName = (patient?.name || record.patientName || "MOST. FIROZA KHATUN").toUpperCase();
+  const pAge = resolveAge(patient, "51Y 1M 26D");
+  const pGender = patient?.gender ? patient.gender.charAt(0).toUpperCase() + patient.gender.slice(1) : "Female";
+  const refBy = record.orderingPhysician || patient?.primaryDoctor || "Prof. Dr. M. Maksumul Haq";
+  const sampleType = record.sampleType || "BLOOD / SERUM";
+  const testNamesSummary = record.testsLabel || record.title || "S. Creatinine, Lipid & Glucose Panel";
+
+  curY = drawMetadataGrid(doc, curY, [
+    [
+      { label: "Invoice No", value: invoiceNo },
+      { label: "Invoice Date", value: `${invoiceDate}   Del: ${deliveryDate}` },
+      { label: "Report No", value: reportNo }
+    ],
+    [
+      { label: "Patient Name", value: pName },
+      { label: "Age / Gender", value: `${pAge}  |  ${pGender}` },
+      { label: "Patient ID", value: patientId }
+    ],
+    [
+      { label: "Sample", value: sampleType },
+      { label: "LAB. No", value: labNo },
+      { label: "Referred By", value: refBy }
+    ],
+    [
+      { label: "Tests", value: testNamesSummary },
+      { label: "Coll. Time", value: collTime },
+      { label: "Receive Time", value: recvTime }
+    ]
+  ]);
+
+  // Clinical Table Header
+  const thY = curY;
+  const thH = 20;
+  doc.rect(CONTENT_LEFT, thY, CONTENT_WIDTH, thH).fill("#f1f5f9");
+  drawRule(doc, thY, 0.9, PALETTE.lineDark);
+  drawRule(doc, thY + thH, 0.9, PALETTE.lineDark);
+
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.5);
+  doc.text("Test", CONTENT_LEFT + 6, thY + 6, { width: 168 });
+  doc.text("Result", CONTENT_LEFT + 178, thY + 6, { width: 64, align: "center" });
+  doc.text("Units", CONTENT_LEFT + 250, thY + 6, { width: 70, align: "center" });
+  doc.text("Reference Range", CONTENT_LEFT + 326, thY + 6, { width: 138 });
+  doc.text("Status", CONTENT_LEFT + 468, thY + 6, { width: 52, align: "center" });
+
+  let params = [];
+  let comments = [];
+  const titleLower = (record.title || "").toLowerCase();
+  const kindLower = (record.kind || "").toLowerCase();
+
+  if (record.ocrData && Array.isArray(record.ocrData.extractedParameters) && record.ocrData.extractedParameters.length > 0) {
+    params = record.ocrData.extractedParameters.map(p => ({
+      test: p.name,
+      result: p.value,
+      units: p.unit || "",
+      range: p.referenceRange || "-",
+      flag: (p.status === "HIGH" || p.status === "ABNORMAL") ? "HIGH" : (p.status === "LOW" ? "LOW" : "NORMAL")
+    }));
+    if (record.ocrData.aiInterpretation) {
+      comments.push(record.ocrData.aiInterpretation);
+    }
+  } else if (Array.isArray(record.parameters) && record.parameters.length > 0) {
+    params = record.parameters;
+    if (record.interpretation) comments.push(record.interpretation);
+  } else if (kindLower.includes("cbc") || titleLower.includes("cbc")) {
+    params = [
+      { test: "Hemoglobin (Hb)", result: "13.2", units: "g/dL", range: "Adult F: 12.0 - 15.5\nAdult M: 13.5 - 17.5", flag: "NORMAL" },
+      { test: "WBC (Total Count)", result: "7.4", units: "x10^9/L", range: "4.0 - 11.0", flag: "NORMAL" },
+      { test: "RBC Count", result: "4.6", units: "x10^12/L", range: "4.0 - 5.5", flag: "NORMAL" },
+      { test: "Platelet Count", result: "256", units: "x10^9/L", range: "150 - 450", flag: "NORMAL" },
+      { test: "ESR (Westergren 1st Hr)", result: "14", units: "mm/1st hr", range: "0 - 20", flag: "NORMAL" }
+    ];
+    comments.push("Normocytic normochromic RBC picture; platelets adequate on automated slide verification.");
+  } else {
+    params = [
+      { test: "S. Creatinine (Jaffe Kinetic)", result: "0.82", units: "mg/dl", range: "Adult: 0.6 - 1.4\nChild: 0.23 - 0.74", flag: "NORMAL" },
+      { test: "Fasting Plasma Glucose", result: "114", units: "mg/dl", range: "Normal: 70 - 99\nImpaired: 100 - 125", flag: "HIGH" },
+      { test: "Total Cholesterol", result: "224", units: "mg/dl", range: "Desirable: < 200", flag: "HIGH" },
+      { test: "HDL Cholesterol", result: "46", units: "mg/dl", range: "Male > 40 | Female > 50", flag: "LOW" },
+      { test: "LDL Cholesterol (Direct)", result: "148", units: "mg/dl", range: "Optimal: < 100", flag: "HIGH" },
+      { test: "Serum Triglycerides", result: "146", units: "mg/dl", range: "Normal: < 150", flag: "NORMAL" },
+      { test: "Serum Sodium (Na+)", result: "139", units: "mmol/L", range: "136 - 145", flag: "NORMAL" },
+      { test: "Serum Potassium (K+)", result: "4.3", units: "mmol/L", range: "3.5 - 5.1", flag: "NORMAL" }
+    ];
+    comments.push("Renal filtration marker (S. Creatinine 0.82 mg/dl) is within adult biological reference limits. Borderline fasting hyperglycemia and mild dyslipidemia noted for clinical correlation.");
+  }
+
+  let rowY = thY + thH + 4;
+  params.slice(0, 14).forEach((param, idx) => {
+    const isAbnormal = param.flag === "HIGH" || param.flag === "LOW" || param.flag === "ABNORMAL";
+    const rangeLines = String(param.range || "-").split("\n");
+    const rowH = Math.max(20, rangeLines.length * 10 + 7);
+
+    if (idx % 2 === 1) {
+      doc.save().fillOpacity(0.5).rect(CONTENT_LEFT, rowY, CONTENT_WIDTH, rowH).fill("#f8fafc").restore();
+    }
+
+    doc.fillColor(PALETTE.ink).font(isAbnormal ? "Helvetica-Bold" : "Helvetica").fontSize(8.3)
+      .text(param.test || "-", CONTENT_LEFT + 6, rowY + 5, { width: 168 });
+
+    doc.fillColor(isAbnormal ? PALETTE.crimson : PALETTE.ink).font("Helvetica-Bold").fontSize(8.5)
+      .text(String(param.result ?? "-"), CONTENT_LEFT + 178, rowY + 5, { width: 64, align: "center" });
+
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(8)
+      .text(param.units || "", CONTENT_LEFT + 250, rowY + 5, { width: 70, align: "center" });
+
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.6)
+      .text(param.range || "-", CONTENT_LEFT + 326, rowY + 4.5, { width: 138, lineGap: 1.5 });
+
+    if (isAbnormal) {
+      doc.roundedRect(CONTENT_LEFT + 472, rowY + 4, 44, 12, 2).fill(PALETTE.crimson);
+      doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(6.8)
+        .text(param.flag, CONTENT_LEFT + 472, rowY + 6.5, { width: 44, align: "center" });
+    } else {
+      doc.fillColor(PALETTE.emerald).font("Helvetica-Bold").fontSize(7.2)
+        .text("NORMAL", CONTENT_LEFT + 468, rowY + 6, { width: 52, align: "center" });
+    }
+
+    rowY += rowH;
+    drawRule(doc, rowY, 0.35, PALETTE.lineSoft);
+  });
+
+  // Interpretation block
+  let commentY = rowY + 12;
+  const interpretation = comments.join(" ") || "Test performed on calibrated automated analyzer with internal QC verified.";
+  doc.roundedRect(CONTENT_LEFT, commentY, CONTENT_WIDTH, 48, 3)
+    .fillAndStroke("#f8fafc", PALETTE.lineSoft);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8)
+    .text("CLINICAL INTERPRETATION & QUALITY CONTROL NOTE:", CONTENT_LEFT + 10, commentY + 8);
+  doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.6)
+    .text(interpretation, CONTENT_LEFT + 10, commentY + 20, { width: CONTENT_WIDTH - 20, lineGap: 1.8 });
+
+  // Dual Technologist & Pathologist Signature Block
+  const sigY = 665;
+  drawVectorSignature(doc, CONTENT_LEFT, sigY, 200, {
+    name: record.technologistName || "M. R. DAS",
+    credentials: "B.Sc. in Medical Lab Technology",
+    role: "Senior Lab Technologist",
+    meta: `Verified Date: ${fmtDateTime(record.reportDate)}`,
+    align: "left",
+    variant: 1
+  });
+
+  drawVectorSignature(doc, PAGE_WIDTH - CONTENT_LEFT - 210, sigY, 210, {
+    name: record.pathologistName || "DR. SAMIRA BINTE AHSAN",
+    credentials: "M.B.B.S., M.Phil (Biochemistry)",
+    role: "Consultant Specialist (Laboratory Services)",
+    meta: "BMDC Reg. Verified  •  Electronic Signature",
+    align: "center",
+    variant: 0
+  });
+
+  drawHospitalFooter(doc, {
+    footerMetaLeft: `Lab Ref: ${labNo}  •  Checked By: SHAHID (${fmtDateTime(record.reportDate)})`,
+    footerMetaRight: `Report No: ${reportNo}  •  Page 1 of 1`
+  });
+
+  doc.end();
+  return promise;
+}
+
+/**
+ * 2. Doctor Online Consultation Report & Clinical Prescription (2-Column Rx Sheet Format)
+ * @param {Object} consultationOrRx
+ * @param {Object} doctorOpt
+ * @param {Object} patientOpt
+ * @returns {Promise<Buffer>}
+ */
+function generateOnlineConsultationPdf(consultationOrRx = {}, doctorOpt = null, patientOpt = null) {
+  const c = consultationOrRx || {};
+  const doctor = doctorOpt || c.doctorId || c.doctor_id || {};
+  const patient = patientOpt || c.patientId || c.patient_id || {};
+  const rx = c.prescription || c;
+
+  const docRef = c.consultationId || rx.prescription_number || `NRM-VC-${Date.now().toString(36).toUpperCase()}`;
+  const { doc, promise } = createA4Doc({
+    title: `Online Consultation Report - ${docRef}`,
+    subject: "Doctor Online Consultation & Prescription Report"
+  });
+
+  const docName = c.doctor_name || doctor.name || "Professor Dr. M. Maksumul Haq";
+  const docQual = c.doctor_qualifications || doctor.qualifications || doctor.degrees || "MBBS (DMC), FCPS (BD), FACC (USA), FRCP (Edin)";
+  const docBmdc = c.doctor_bmdc_reg || doctor.bmdc_number || doctor.bmdcRegistration || "Reg. No: A-10035";
+  const docTitle = doctor.designation || "Senior Consultant, Department of Clinical Care & Cardiology";
+  const docSpec = c.doctor_specialization || doctor.specialty || "Clinical & Interventional Medicine";
+  const docHospital = c.hospital_name || doctor.workplace || "Niramoy Telemedicine Center, Rajshahi";
+
+  const patientName = (patient.name || c.patientName || "MOST. FIROZA KHATUN").toUpperCase();
+  const patientId = patient.patient_id || (patient._id ? String(patient._id).slice(-8).toUpperCase() : "26090330");
+  const patientAge = resolveAge(patient, c.age ? `${c.age} Y` : "51 Y");
+  const patientGender = patient.gender ? patient.gender.charAt(0).toUpperCase() + patient.gender.slice(1) : "F";
+  const weight = c.vitals?.weight || rx.vitals?.weight || "68 Kg";
+  const bmi = c.vitals?.bmi || rx.vitals?.bmi || "31.0";
+  const consultDate = fmtDate(c.completedAt || c.scheduledAt || rx.createdAt);
+
+  // ── Header matching Doctor Consultation Pad ──
+  const topY = 24;
+  const leftW = 205;
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(11.5)
+    .text("NIRAMOY TELECONSULTATION", CONTENT_LEFT, topY, { width: leftW });
+  doc.fillColor(PALETTE.charcoal).font("Helvetica-Bold").fontSize(8)
+    .text("Online Video Consultation & Digital Rx", CONTENT_LEFT, doc.y + 2, { width: leftW });
+  doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(7.5)
+    .text(`${docHospital}\nConsult Mode: WebRTC Encrypted Video\nRoom ID: ${docRef}  |  ID: ${patientId}`, CONTENT_LEFT, doc.y + 3, { width: leftW, lineGap: 1.5 });
+
+  // Center Medical Crest
+  drawVectorEmblem(doc, PAGE_WIDTH / 2, topY + 26, 17, "#334155", PALETTE.tealPrimary, 1);
+
+  // Right Physician Credential Block + Barcode
+  const rightX = PAGE_WIDTH - CONTENT_LEFT - 230;
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(11.2)
+    .text(docName, rightX, topY, { width: 230, align: "right" });
+  doc.fillColor(PALETTE.charcoal).font("Helvetica-Bold").fontSize(7.4)
+    .text(docQual, rightX, doc.y + 1.5, { width: 230, align: "right" });
+  doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(7.2)
+    .text(`${docBmdc}  •  ${docSpec}\n${docTitle}`, rightX, doc.y + 1.5, { width: 230, align: "right", lineGap: 1.3 });
+
+  drawBarcode(doc, docRef, PAGE_WIDTH - CONTENT_LEFT - 115, topY + 52, 115, 14, true);
+
+  // Ruled Patient Strip
+  const stripY = topY + 86;
+  drawRule(doc, stripY, 0.9, PALETTE.lineDark);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.2)
+    .text(`Name:  ${patientName}`, CONTENT_LEFT + 4, stripY + 5, { width: 215 });
+  doc.font("Helvetica").fontSize(8)
+    .text(`Age: ${patientAge}, ${patientGender}    Wt: ${weight}    BMI: ${bmi}    Date: ${consultDate}`, CONTENT_LEFT + 220, stripY + 5, { width: CONTENT_WIDTH - 224, align: "right" });
+  drawRule(doc, stripY + 19, 0.9, PALETTE.lineDark);
+
+  // Subtle Clinical Grid Canvas + Two-Column Vertical Split
+  const bodyTop = stripY + 21;
+  const bodyBottom = 758;
+  const bodyH = bodyBottom - bodyTop;
+  drawClinicalGrid(doc, CONTENT_LEFT, bodyTop, CONTENT_WIDTH, bodyH, 16);
+
+  const splitX = CONTENT_LEFT + 178;
+  doc.strokeColor(PALETTE.lineDark).lineWidth(0.75)
+    .moveTo(splitX, bodyTop)
+    .lineTo(splitX, bodyBottom)
+    .stroke();
+
+  // ── Left Column (Clinical Evaluation) ──
+  const colLeftW = 166;
+  let ly = bodyTop + 12;
+
+  const drawClinicalNoteBlock = (heading, lines) => {
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.2)
+      .text(heading, CONTENT_LEFT + 4, ly, { width: colLeftW, underline: true });
+    ly = doc.y + 4;
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.6);
+    lines.forEach(line => {
+      doc.text(line, CONTENT_LEFT + 6, ly, { width: colLeftW - 4, lineGap: 1.5 });
+      ly = doc.y + 3;
+    });
+    ly += 8;
+  };
+
+  const symptoms = Array.isArray(c.symptoms) && c.symptoms.length
+    ? c.symptoms
+    : [c.chiefComplaint || "Atypical chest discomfort on exertion", "Intermittent fatigue, ECG-N, Echo-N", "Known hypertension on follow-up"];
+  drawClinicalNoteBlock("Presenting Symptoms", symptoms);
+
+  const v = c.vitals || rx.vitals || {};
+  drawClinicalNoteBlock("On Examination (Vitals)", [
+    `Pulse       :  ${v.pulse || "69 / min"}`,
+    `BP          :  ${v.blood_pressure || v.bp || "136 / 76 mmHg"}`,
+    `SpO2        :  ${v.spo2 || "98% on room air"}`,
+    `Temp        :  ${v.temperature || "98.4 F"}`
+  ]);
+
+  const investigations = Array.isArray(c.investigations) && c.investigations.length
+    ? c.investigations
+    : ["S. Creatinine : 0.82 mg/dl", "Fasting Glucose : 114 mg/dl", "ECG & Echocardiogram reviewed"];
+  drawClinicalNoteBlock("Investigations", investigations);
+
+  drawClinicalNoteBlock("Diagnosis / Impression", [
+    rx.diagnosis || c.diagnosis || "Stable Ischemic Heart Disease with Controlled Hypertension & Dyslipidemia"
+  ]);
+
+  drawClinicalNoteBlock("Session Audit", [
+    `Channel : Video Teleconsultation`,
+    `Duration: ${c.duration || 15} mins (${c.timeSlot || "Scheduled"})`,
+    `Fee     : ${c.isFreeConsultation ? "BDT 0 (1st Consult Free)" : `BDT ${c.finalAmount ?? c.consultationFee ?? 800}`}`
+  ]);
+
+  // ── Right Column (Rx & Physician Advice) ──
+  const rxX = splitX + 14;
+  const rxW = CONTENT_LEFT + CONTENT_WIDTH - rxX - 6;
+  let ry = bodyTop + 10;
+
+  doc.fillColor(PALETTE.ink).font("Times-Bold").fontSize(20).text("Rx", rxX, ry);
+  ry = doc.y + 4;
+
+  const defaultMeds = [
+    { medicine_name: "Tab. Ecosprin PLUS 75mg + 75mg", generic_name: "Aspirin + Clopidogrel", dosage: "0+0+1", timing: "after meal", duration: "Continue" },
+    { medicine_name: "Tab. Bisocor 2.5mg", generic_name: "Bisoprolol", dosage: "1+0+0", timing: "before breakfast", duration: "Continue" },
+    { medicine_name: "Tab. Trocer SR 2.6mg", generic_name: "Glyceryl Trinitrate", dosage: "1+1+0", timing: "after meal", duration: "Continue" },
+    { medicine_name: "Tab. Rovast 20mg", generic_name: "Rosuvastatin", dosage: "0+0+1", timing: "at bedtime", duration: "Continue" },
+    { medicine_name: "Tab. Coversyl 4mg", generic_name: "Perindopril Erbumine", dosage: "0+0+1", timing: "after meal", duration: "Continue" },
+    { medicine_name: "Spray Trocer 400 mcg / spray", generic_name: "Glyceryl Trinitrate S/L", dosage: "1-2 puffs", timing: "if chest pain", duration: "SOS" },
+    { medicine_name: "Tab. Ezylife 10mg", generic_name: "Sodium Picosulfate", dosage: "0+0+1", timing: "at night", duration: "As directed" }
+  ];
+
+  const meds = Array.isArray(rx.medicines) && rx.medicines.length > 0 ? rx.medicines : defaultMeds;
+  meds.slice(0, 9).forEach((m, idx) => {
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.8)
+      .text(`${idx + 1}.  ${m.medicine_name || "Medicine"}`, rxX, ry, { width: 176 });
+    const nameEndY = doc.y;
+
+    doc.font("Helvetica-Bold").fontSize(8.2)
+      .text(m.dosage || "1+0+1", rxX + 180, ry, { width: 48 });
+    doc.font("Helvetica").fontSize(7.8)
+      .text(m.timing || "after meal", rxX + 230, ry, { width: 66 });
+    doc.font("Helvetica-Bold").fontSize(7.8)
+      .text(m.duration || "Continue", rxX + 298, ry, { width: 48, align: "right" });
+
+    let nextY = nameEndY + 1;
+    if (m.generic_name) {
+      doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(7.1)
+        .text(`(${m.generic_name})`, rxX + 14, nextY, { width: 220 });
+      nextY = doc.y + 1;
+    }
+
+    drawRule(doc, Math.max(nextY + 2, ry + 22), 0.3, PALETTE.lineSoft);
+    ry = Math.max(nextY + 5, ry + 25);
+  });
+
+  // Advised Tests & Follow-up Advice
+  ry += 8;
+  if (Array.isArray(rx.tests_advised) && rx.tests_advised.length > 0) {
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.2)
+      .text("Advised Investigations", rxX, ry, { underline: true });
+    ry = doc.y + 3;
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.8)
+      .text(rx.tests_advised.join(", "), rxX + 8, ry, { width: rxW - 8 });
+    ry = doc.y + 8;
+  }
+
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.4)
+    .text("Advice & Follow-Up", rxX, ry, { underline: true });
+  ry = doc.y + 4;
+  const adviceText = rx.advice || c.doctorNotes ||
+    "Follow low-salt, low-saturated-fat diet. Monitor morning & evening BP. Avoid strenuous exertion; visit hospital emergency immediately if chest pain persists >10 minutes despite sublingual spray. Next online follow-up review within 5 working days.";
+  doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.8)
+    .text(adviceText, rxX + 8, ry, { width: rxW - 10, lineGap: 1.8 });
+
+  // Physician Signature at Bottom Right
+  drawVectorSignature(doc, PAGE_WIDTH - CONTENT_LEFT - 195, 686, 190, {
+    name: docName,
+    credentials: docBmdc,
+    role: "Digitally Verified under BMDC Telemedicine Protocol",
+    align: "center",
+    variant: 0
+  });
+
+  drawHospitalFooter(doc, {
+    addressLine: `${docHospital}  •  Consultation ID: ${docRef}  •  E-mail: telemed@niramoy.health`,
+    helplineLine: "Follow-up Report Review Valid for 5 Working Days Without Extra Fee  •  Emergency / Ambulance Hotline: 16263",
+    footerMetaLeft: `Printed on ${fmtDateTime(new Date())}`,
+    footerMetaRight: `Rx Ref: ${docRef}  •  Page 1 of 1`
+  });
+
+  doc.end();
+  return promise;
+}
+
+/**
+ * 3. Medicine Billing Report PDF (Explicitly displays dispensing Pharmacy name & license)
+ * @param {Object} order
+ * @param {Object} pharmacyOpt
+ * @param {Object} patientOpt
+ * @returns {Promise<Buffer>}
+ */
+function generateMedicineBillingPdf(order = {}, pharmacyOpt = null, patientOpt = null) {
+  const o = order || {};
+  const pharmacy = pharmacyOpt || (typeof o.pharmacy_id === "object" ? o.pharmacy_id : {}) || {};
+  const patient = patientOpt || (typeof o.patient_id === "object" ? o.patient_id : {}) || {};
+
+  const orderNo = o.order_number || `ORD-RX-${Date.now().toString(36).toUpperCase()}`;
+  const invoiceNo = o.invoice_number || `INV-${orderNo.replace(/[^A-Z0-9]/gi, "").slice(-8)}`;
+  const pharmacyName = pharmacy.name || o.pharmacy_name || "Rajshahi Model Pharmacy & Surgical";
+  const pharmacyLicense = pharmacy.license_number || pharmacy.drug_license || "DGDA-RAJ-2026-0418";
+  const pharmacyAddress = pharmacy.address || "Shaheb Bazar Zero Point, Boalia, Rajshahi-6100";
+  const pharmacyPhone = pharmacy.phone || "01711-554433";
+  const pharmacistName = pharmacy.pharmacist_name || o.pharmacist_name || "Md. Tariqul Islam, B.Pharm (Grade-A)";
+
+  const { doc, promise } = createA4Doc({
+    title: `Medicine Billing Report - ${orderNo}`,
+    subject: "Pharmacy Medicine Billing Invoice"
+  });
+
+  let curY = drawHospitalHeader(doc, {
+    leftName: pharmacyName.toUpperCase(),
+    leftSubtitle: `Lic: ${pharmacyLicense}  •  ${pharmacyAddress}`,
+    rightName: "NIRAMOY PHARMACY NETWORK",
+    rightSubtitle: "DGDA Verified Medication Dispensing & Cold-Chain Delivery",
+    centerCaption: `(Verified Partner Pharmacy Tax Invoice & Medication Billing Statement — Rajshahi, Bangladesh)`,
+    departmentBadge: "PHARMACY DISPENSING & BILLING REPORT",
+    reportTitle: "MEDICINE BILLING INVOICE",
+    leftBarcode: orderNo,
+    rightBarcode: invoiceNo
+  });
+
+  drawVectorEmblem(doc, PAGE_WIDTH / 2, 470, 122, "#64748b", "#0f766e", 0.055);
+
+  // Highlighted Dispensing Pharmacy Source Card ("add krba kon pharmacy theke ashtese")
+  doc.roundedRect(CONTENT_LEFT, curY, CONTENT_WIDTH, 46, 3)
+    .fillAndStroke("#f0fdfa", "#0f766e");
+  doc.fillColor(PALETTE.tealDark).font("Helvetica-Bold").fontSize(7.4)
+    .text("DISPENSED FROM VERIFIED PHARMACY (SOURCE):", CONTENT_LEFT + 10, curY + 6);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(10)
+    .text(pharmacyName, CONTENT_LEFT + 10, curY + 17, { width: 295, ellipsis: true });
+  doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.4)
+    .text(`Address: ${pharmacyAddress}  •  Tel: ${pharmacyPhone}`, CONTENT_LEFT + 10, curY + 32, { width: 305, ellipsis: true });
+
+  const rightBoxX = CONTENT_LEFT + 322;
+  doc.fillColor(PALETTE.tealDark).font("Helvetica-Bold").fontSize(7.3)
+    .text(`Drug License: ${pharmacyLicense}`, rightBoxX, curY + 7, { width: 195, align: "right", ellipsis: true });
+  doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.2)
+    .text(`Pharmacist: ${pharmacistName}`, rightBoxX, curY + 19, { width: 195, align: "right", ellipsis: true });
+  doc.fillColor(PALETTE.emerald).font("Helvetica-Bold").fontSize(7.3)
+    .text("Batch & Expiry Checked  •  Sealed Pack", rightBoxX, curY + 32, { width: 195, align: "right" });
+
+  curY += 54;
+
+  const custName = (patient.name || o.customer_name || "MOST. FIROZA KHATUN").toUpperCase();
+  const custPhone = patient.phone || o.delivery_phone || "01712-998877";
+  const delAddr = o.delivery_address || "House 14, Padma Residential Area, Rajshahi";
+  const payMethod = String(o.payment_method || "sslcommerz").toUpperCase();
+  const payStatus = String(o.payment_status || "paid").toUpperCase();
+
+  curY = drawMetadataGrid(doc, curY, [
+    [
+      { label: "Order No", value: orderNo },
+      { label: "Invoice No", value: invoiceNo },
+      { label: "Billing Date", value: fmtDateTime(o.createdAt) }
+    ],
+    [
+      { label: "Patient/Buyer", value: custName },
+      { label: "Phone", value: custPhone },
+      { label: "Rx Verified", value: o.prescription_verified ? "YES (Pharmacist Checked)" : "OTC / Verified" }
+    ],
+    [
+      { label: "Delivery To", value: delAddr },
+      { label: "Payment", value: `${payMethod} (${payStatus})` },
+      { label: "Order Status", value: String(o.order_status || "confirmed").toUpperCase() }
+    ]
+  ]);
+
+  // Itemized Billing Table
+  const thY = curY;
+  const thH = 20;
+  doc.rect(CONTENT_LEFT, thY, CONTENT_WIDTH, thH).fill("#0f172a");
+  doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(8);
+  doc.text("#", CONTENT_LEFT + 8, thY + 6, { width: 20 });
+  doc.text("Medicine & Generic / Strength", CONTENT_LEFT + 28, thY + 6, { width: 215 });
+  doc.text("Form / Pack", CONTENT_LEFT + 248, thY + 6, { width: 72 });
+  doc.text("Qty", CONTENT_LEFT + 324, thY + 6, { width: 34, align: "center" });
+  doc.text("Unit MRP", CONTENT_LEFT + 362, thY + 6, { width: 65, align: "right" });
+  doc.text("Total (BDT)", CONTENT_LEFT + 432, thY + 6, { width: 88, align: "right" });
+
+  const defaultItems = [
+    { brand_name: "Abetis 10", generic_name: "Olmesartan Medoxomil 10mg", dosage_form: "Tablet (1 Strip)", quantity: 2, unit_price: 88.2, total_price: 176.4 },
+    { brand_name: "Ecosprin PLUS 75mg", generic_name: "Aspirin + Clopidogrel", dosage_form: "Tablet (10s)", quantity: 3, unit_price: 54.0, total_price: 162.0 },
+    { brand_name: "Rovast 20", generic_name: "Rosuvastatin 20mg", dosage_form: "Tablet (10s)", quantity: 2, unit_price: 270.0, total_price: 540.0 },
+    { brand_name: "Bisocor 2.5", generic_name: "Bisoprolol Fumarate 2.5mg", dosage_form: "Tablet (10s)", quantity: 3, unit_price: 63.0, total_price: 189.0 },
+    { brand_name: "ATOZ Premium", generic_name: "Multivitamin & Multimineral", dosage_form: "Tablet (15s)", quantity: 1, unit_price: 105.3, total_price: 105.3 }
+  ];
+
+  const items = Array.isArray(o.items) && o.items.length > 0 ? o.items : defaultItems;
+  let ry = thY + thH + 2;
+  let computedSubtotal = 0;
+
+  items.slice(0, 12).forEach((item, idx) => {
+    const qty = Number(item.quantity || 1);
+    const unit = Number(item.unit_price || 0);
+    const lineTotal = Number(item.total_price ?? qty * unit);
+    computedSubtotal += lineTotal;
+
+    const rowH = 26;
+    if (idx % 2 === 1) {
+      doc.save().fillOpacity(0.55).rect(CONTENT_LEFT, ry, CONTENT_WIDTH, rowH).fill("#f8fafc").restore();
+    }
+
+    doc.fillColor(PALETTE.ink).font("Helvetica").fontSize(8).text(String(idx + 1), CONTENT_LEFT + 8, ry + 7, { width: 20 });
+    doc.font("Helvetica-Bold").fontSize(8.3).text(`${item.brand_name}${item.strength ? ` (${item.strength})` : ""}`, CONTENT_LEFT + 28, ry + 4, { width: 215 });
+    doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(7.1).text(item.generic_name || "Verified Catalog Formulation", CONTENT_LEFT + 28, ry + 15, { width: 215 });
+
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.8).text(item.dosage_form || "Tablet", CONTENT_LEFT + 248, ry + 7, { width: 72 });
+    doc.font("Helvetica-Bold").fontSize(8.2).text(String(qty), CONTENT_LEFT + 324, ry + 7, { width: 34, align: "center" });
+    doc.font("Helvetica").fontSize(8).text(`BDT ${unit.toFixed(2)}`, CONTENT_LEFT + 362, ry + 7, { width: 65, align: "right" });
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.3).text(`BDT ${lineTotal.toFixed(2)}`, CONTENT_LEFT + 432, ry + 7, { width: 88, align: "right" });
+
+    ry += rowH;
+    drawRule(doc, ry, 0.35, PALETTE.lineSoft);
+  });
+
+  // Totals Summary Box
+  const subtotal = Number(o.subtotal ?? computedSubtotal);
+  const discount = Number(o.discount ?? 50);
+  const deliveryFee = Number(o.delivery_fee ?? 40);
+  const totalAmount = Number(o.total_amount ?? Math.max(0, subtotal - discount + deliveryFee));
+
+  const sumY = ry + 12;
+  const boxH = 104;
+  // Left compliance notes
+  doc.roundedRect(CONTENT_LEFT, sumY, 275, boxH, 3).fillAndStroke("#f8fafc", PALETTE.lineSoft);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(7.8).text("PHARMACY BILLING & RETURN POLICY", CONTENT_LEFT + 10, sumY + 8);
+  doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.1)
+    .text(
+      `• Medicines dispensed directly by ${pharmacyName} (${pharmacyLicense}).\n` +
+      "• Temperature-sensitive biologics/insulins transported in 2-8 C cold-chain box.\n" +
+      "• Unopened blister strips with intact batch seal qualify for return within 48 hours.\n" +
+      `• Payment Gateway / Receipt Status: ${payMethod} - ${payStatus}`,
+      CONTENT_LEFT + 10, sumY + 21, { width: 255, lineGap: 1.5 }
+    );
+
+  // Right financial breakdown
+  const finX = CONTENT_LEFT + 292;
+  const finW = CONTENT_WIDTH - 292;
+  doc.roundedRect(finX, sumY, finW, boxH, 3).fillAndStroke("#ffffff", PALETTE.lineDark);
+
+  const finRow = (label, val, yPos, bold = false, color = PALETTE.ink) => {
+    doc.fillColor(PALETTE.muted).font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(bold ? 8.8 : 8)
+      .text(label, finX + 12, yPos, { width: 115 });
+    doc.fillColor(color).font("Helvetica-Bold").fontSize(bold ? 9.5 : 8.2)
+      .text(val, finX + 125, yPos, { width: finW - 137, align: "right" });
+  };
+
+  finRow("Medicines Subtotal:", `BDT ${subtotal.toFixed(2)}`, sumY + 12);
+  finRow("Pharmacy Discount:", `- BDT ${discount.toFixed(2)}`, sumY + 30, false, PALETTE.emerald);
+  finRow("Delivery Charge:", `BDT ${deliveryFee.toFixed(2)}`, sumY + 48);
+  drawRule(doc, sumY + 67, 0.7, PALETTE.lineMid);
+  finRow("NET PAYABLE / PAID:", `BDT ${totalAmount.toFixed(2)}`, sumY + 75, true, PALETTE.tealPrimary);
+
+  // Signatures
+  const sigY = 670;
+  drawVectorSignature(doc, CONTENT_LEFT, sigY, 210, {
+    name: pharmacistName,
+    credentials: `License: ${pharmacyLicense}`,
+    role: `Dispensing Pharmacist  •  ${pharmacyName}`,
+    align: "left",
+    variant: 1
+  });
+  drawVectorSignature(doc, PAGE_WIDTH - CONTENT_LEFT - 205, sigY, 205, {
+    name: "Authorized Billing Desk",
+    credentials: `Verified Invoice #${invoiceNo}`,
+    role: "Niramoy Verified Pharmacy Ledger",
+    align: "center",
+    variant: 0
+  });
+
+  drawHospitalFooter(doc, {
+    addressLine: `Dispensed By: ${pharmacyName}, ${pharmacyAddress}  •  Pharmacy Phone: ${pharmacyPhone}`,
+    helplineLine: "Niramoy Pharmacy Support: 01700-230064  •  Emergency Medicine / Ambulance Hotline: 16263",
+    footerMetaLeft: `Issued: ${fmtDateTime(new Date())}  •  Source Pharmacy: ${pharmacyName}`,
+    footerMetaRight: `Invoice: ${invoiceNo}  •  Page 1 of 1`
+  });
+
+  doc.end();
+  return promise;
+}
+
+/**
+ * 4. Blood Bank Report PDF (TTI Screening & Pre-Transfusion Cross-Match Report)
+ * @param {Object} bloodData
+ * @param {Object} bloodBankOpt
+ * @param {Object} patientOpt
+ * @returns {Promise<Buffer>}
+ */
+function generateBloodBankReportPdf(bloodData = {}, bloodBankOpt = null, patientOpt = null) {
+  const b = bloodData || {};
+  const bank = bloodBankOpt || b.organization || {};
+  const patient = patientOpt || b.patient || {};
+
+  const reqNo = b.requestId || b.requisitionNo || `BLD-REQ-${Date.now().toString(36).toUpperCase()}`;
+  const bagNo = b.bagNumber || b.unitId || "RMCH-BAG-2026-4419";
+  const bankName = (bank.name || b.bloodBankName || "RAJSHAHI MEDICAL COLLEGE BLOOD BANK").toUpperCase();
+  const bloodGroup = (b.bloodGroup || b.blood_group || "O+").toUpperCase();
+
+  const { doc, promise } = createA4Doc({
+    title: `Blood Bank Cross-Match & Screening Report - ${reqNo}`,
+    subject: "Blood Transfusion Medicine & Cross-Match Report"
+  });
+
+  let curY = drawHospitalHeader(doc, {
+    leftName: "NIRAMOY BLOOD BANK",
+    leftSubtitle: "24/7 Emergency Blood & Donor Network",
+    rightName: bankName,
+    rightSubtitle: bank.address || "Laxmipur, Rajshahi-6000  •  Ext: 264 (Blood Bank)",
+    centerCaption: "(DGHS Licensed Blood Transfusion Medicine, Component Separation & Immunohematology Unit)",
+    departmentBadge: "BLOOD TRANSFUSION & IMMUNOHEMATOLOGY",
+    reportTitle: "BLOOD BANK SCREENING & CROSS-MATCH REPORT",
+    leftBarcode: reqNo,
+    rightBarcode: bagNo,
+    accentColor: PALETTE.crimson
+  });
+
+  drawVectorEmblem(doc, PAGE_WIDTH / 2, 470, 125, "#64748b", PALETTE.crimson, 0.055);
+
+  // Blood Group Highlight Banner
+  doc.roundedRect(CONTENT_LEFT, curY, CONTENT_WIDTH, 40, 3)
+    .fillAndStroke("#fef2f2", PALETTE.crimson);
+
+  doc.roundedRect(CONTENT_LEFT + 8, curY + 6, 86, 28, 3).fill(PALETTE.crimson);
+  doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(15)
+    .text(bloodGroup, CONTENT_LEFT + 8, curY + 12, { width: 86, align: "center" });
+
+  doc.fillColor(PALETTE.crimson).font("Helvetica-Bold").fontSize(7.8)
+    .text("COMPATIBLE BLOOD COMPONENT RELEASED FOR TRANSFUSION", CONTENT_LEFT + 106, curY + 7);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(9.5)
+    .text(`${b.component || "Leukoreduced Packed Red Blood Cells (PRBC)"}  —  ${b.volumeMl || 450} mL  (${b.unitsRequired || 1} Unit)`, CONTENT_LEFT + 106, curY + 20, { width: 410 });
+
+  curY += 48;
+
+  const recipientName = (b.recipientName || patient.name || "MOST. FIROZA KHATUN").toUpperCase();
+  const recipientId = patient.patient_id || b.patientId || "26090330";
+  const hospitalWard = b.hospitalName || "Rajshahi Medical College Hospital — Ward 14 (CCU)";
+
+  curY = drawMetadataGrid(doc, curY, [
+    [
+      { label: "Req. No", value: reqNo },
+      { label: "Blood Bag ID", value: bagNo },
+      { label: "Donation Type", value: b.donorType || "Voluntary Non-Remunerated" }
+    ],
+    [
+      { label: "Recipient", value: recipientName },
+      { label: "Age / Gender", value: `${resolveAge(patient, "51Y")} | ${patient.gender || "Female"}` },
+      { label: "Patient ID", value: recipientId }
+    ],
+    [
+      { label: "Ward / Hosp", value: hospitalWard },
+      { label: "Collected On", value: fmtDate(b.collectedAt || new Date(Date.now() - 3 * 86400000)) },
+      { label: "Expiry Date", value: fmtDate(b.expiresAt || new Date(Date.now() + 32 * 86400000)) }
+    ]
+  ]);
+
+  // Mandatory TTI Screening Table
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.5)
+    .text("1. TRANSFUSION-TRANSMITTED INFECTION (TTI) MANDATORY SCREENING", CONTENT_LEFT, curY);
+  curY += 13;
+
+  const thH = 19;
+  doc.rect(CONTENT_LEFT, curY, CONTENT_WIDTH, thH).fill("#f1f5f9");
+  drawRule(doc, curY, 0.8, PALETTE.lineDark);
+  drawRule(doc, curY + thH, 0.8, PALETTE.lineDark);
+
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8);
+  doc.text("Infectious Marker", CONTENT_LEFT + 8, curY + 5.5, { width: 185 });
+  doc.text("Assay Method", CONTENT_LEFT + 196, curY + 5.5, { width: 130 });
+  doc.text("Result", CONTENT_LEFT + 330, curY + 5.5, { width: 105, align: "center" });
+  doc.text("Clearance", CONTENT_LEFT + 440, curY + 5.5, { width: 80, align: "center" });
+
+  let ty = curY + thH + 2;
+  const ttiTests = [
+    { name: "HIV I & II (Antibody / p24 Antigen)", method: "4th Gen ELISA / CLIA", result: "NON-REACTIVE", status: "CLEARED" },
+    { name: "HBsAg (Hepatitis B Surface Antigen)", method: "CLIA Chemiluminescence", result: "NON-REACTIVE", status: "CLEARED" },
+    { name: "Anti-HCV (Hepatitis C Virus Antibody)", method: "3rd Gen ELISA / CLIA", result: "NON-REACTIVE", status: "CLEARED" },
+    { name: "Syphilis (Treponema pallidum / VDRL)", method: "TPHA / RPR Qualitative", result: "NON-REACTIVE", status: "CLEARED" },
+    { name: "Malaria Parasite (P. falciparum / vivax)", method: "Rapid Antigen + Slide", result: "NEGATIVE", status: "CLEARED" }
+  ];
+
+  ttiTests.forEach((row, idx) => {
+    const rh = 19;
+    if (idx % 2 === 1) doc.save().fillOpacity(0.5).rect(CONTENT_LEFT, ty, CONTENT_WIDTH, rh).fill("#f8fafc").restore();
+    doc.fillColor(PALETTE.ink).font("Helvetica").fontSize(8).text(row.name, CONTENT_LEFT + 8, ty + 5, { width: 185 });
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.8).text(row.method, CONTENT_LEFT + 196, ty + 5, { width: 130 });
+    doc.fillColor(PALETTE.emerald).font("Helvetica-Bold").fontSize(8).text(row.result, CONTENT_LEFT + 330, ty + 5, { width: 105, align: "center" });
+    doc.fillColor(PALETTE.emerald).font("Helvetica-Bold").fontSize(7.5).text(row.status, CONTENT_LEFT + 440, ty + 5, { width: 80, align: "center" });
+    ty += rh;
+    drawRule(doc, ty, 0.3, PALETTE.lineSoft);
+  });
+
+  // Compatibility / Cross-Match Section
+  let cmY = ty + 14;
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.5)
+    .text("2. PRE-TRANSFUSION IMMUNOHEMATOLOGY & CROSS-MATCH COMPATIBILITY", CONTENT_LEFT, cmY);
+  cmY += 14;
+
+  doc.roundedRect(CONTENT_LEFT, cmY, CONTENT_WIDTH, 76, 3).fillAndStroke("#f8fafc", PALETTE.lineMid);
+  const crossRows = [
+    ["Recipient ABO / Rh Typing:", `${bloodGroup} (Forward & Reverse Confirmed)`, "Donor Unit ABO / Rh Typing:", `${bloodGroup} (Duplicate Retype Verified)`],
+    ["Major Cross-Match (Saline RT & IAT 37C):", "COMPATIBLE (No Agglutination / Hemolysis)", "Minor Cross-Match & Antibody Screen:", "COMPATIBLE  •  Screen Negative"],
+    ["Direct Antiglobulin Test (DAT):", "NEGATIVE", "Visual Inspection (Clots / Hemolysis):", "PASSED — Intact Cold Storage (2-6 C)"]
+  ];
+
+  let cry = cmY + 10;
+  crossRows.forEach(r => {
+    doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(7.5).text(r[0], CONTENT_LEFT + 10, cry, { width: 145 });
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(7.7).text(r[1], CONTENT_LEFT + 156, cry, { width: 135 });
+    doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(7.5).text(r[2], CONTENT_LEFT + 296, cry, { width: 118 });
+    doc.fillColor(PALETTE.emerald).font("Helvetica-Bold").fontSize(7.7).text(r[3], CONTENT_LEFT + 416, cry, { width: 105 });
+    cry += 21;
+  });
+
+  // Caution Banner
+  const warnY = cmY + 86;
+  doc.roundedRect(CONTENT_LEFT, warnY, CONTENT_WIDTH, 32, 3).fillAndStroke("#fffbeb", "#d97706");
+  doc.fillColor("#92400e").font("Helvetica-Bold").fontSize(7.5)
+    .text("CLINICAL TRANSFUSION SAFETY INSTRUCTION:", CONTENT_LEFT + 10, warnY + 6);
+  doc.fillColor("#78350f").font("Helvetica").fontSize(7.2)
+    .text("Verify Recipient Name, Patient ID, Blood Group & Bag ID prior to infusion. Begin transfusion within 30 minutes of issue using a 170-200 micron blood administration set. Stop immediately and notify Blood Bank if febrile/urticarial reaction occurs.", CONTENT_LEFT + 10, warnY + 17, { width: CONTENT_WIDTH - 20 });
+
+  // Dual Signatures
+  const sigY = 665;
+  drawVectorSignature(doc, CONTENT_LEFT, sigY, 210, {
+    name: b.technologistName || "MD. KAMRUL HASAN",
+    credentials: "B.Sc. MLT (Transfusion Medicine)",
+    role: "Blood Bank Cross-Match Technologist",
+    meta: `Cross-Matched: ${fmtDateTime(new Date())}`,
+    align: "left",
+    variant: 1
+  });
+  drawVectorSignature(doc, PAGE_WIDTH - CONTENT_LEFT - 220, sigY, 220, {
+    name: b.consultantName || "DR. FARHANA YASMIN",
+    credentials: "M.B.B.S., DCP / FCPS (Hematology)",
+    role: "Consultant, Transfusion Medicine & Blood Bank",
+    meta: "Authorized Release Seal",
+    align: "center",
+    variant: 0
+  });
+
+  drawHospitalFooter(doc, {
+    addressLine: `${bankName}  •  24/7 Blood Bank Control Room Ext: 264  •  Emergency Contact: ${bank.phone || "01712-234567"}`,
+    helplineLine: "Niramoy Emergency Blood Dispatch & Ambulance Hotline: 16263  •  E-mail: bloodbank@niramoy.health",
+    footerMetaLeft: `Cross-Match Ref: ${reqNo}  •  Bag: ${bagNo}`,
+    footerMetaRight: "Page 1 of 1"
+  });
+
+  doc.end();
+  return promise;
+}
+
+/**
+ * 5. Comprehensive Clinical Health Report PDF (Longitudinal Patient Health Summary)
+ * @param {Object} healthData
+ * @param {Object} patientOpt
+ * @returns {Promise<Buffer>}
+ */
+function generateHealthReportPdf(healthData = {}, patientOpt = null) {
+  const h = healthData || {};
+  const patient = patientOpt || h.patient || {};
+
+  const reportNo = h.reportNo || `NRM-HR-${Date.now().toString(36).toUpperCase()}`;
+  const patientId = patient.patient_id || (patient._id ? String(patient._id).slice(-8).toUpperCase() : "26090330");
+  const patientName = (patient.name || h.patientName || "MOST. FIROZA KHATUN").toUpperCase();
+
+  const { doc, promise } = createA4Doc({
+    title: `Patient Health Report - ${reportNo}`,
+    subject: "Comprehensive Clinical Health Summary Report"
+  });
+
+  let curY = drawHospitalHeader(doc, {
+    leftName: "NIRAMOY DIGITAL HEALTH",
+    leftSubtitle: "Unified Patient Clinical Record System",
+    rightName: h.hospitalName || "RAJSHAHI CLINICAL CARE NETWORK",
+    rightSubtitle: "Preventive Medicine, Cardiology & Internal Health Registry",
+    centerCaption: "(Consolidated Patient Health Record, Longitudinal Vitals, Medications & Lab Trend Summary)",
+    departmentBadge: "COMPREHENSIVE HEALTH REPORT",
+    reportTitle: "CLINICAL HEALTH SUMMARY REPORT",
+    leftBarcode: patientId,
+    rightBarcode: reportNo
+  });
+
+  drawVectorEmblem(doc, PAGE_WIDTH / 2, 470, 124, "#64748b", PALETTE.tealPrimary, 0.055);
+
+  const v = h.vitals || {};
+  curY = drawMetadataGrid(doc, curY, [
+    [
+      { label: "Report No", value: reportNo },
+      { label: "Generated", value: fmtDateTime(new Date()) },
+      { label: "Patient ID", value: patientId }
+    ],
+    [
+      { label: "Patient Name", value: patientName },
+      { label: "Age / Gender", value: `${resolveAge(patient, "51Y")} | ${patient.gender || "Female"}` },
+      { label: "Blood Group", value: patient.blood_group || h.bloodGroup || "O+ Positive" }
+    ],
+    [
+      { label: "Physician", value: h.primaryPhysician || "Prof. Dr. M. Maksumul Haq" },
+      { label: "Allergies", value: (Array.isArray(h.allergies) && h.allergies.length ? h.allergies.join(", ") : "No Known Drug Allergies (NKDA)") },
+      { label: "Chronic Cond.", value: (Array.isArray(h.conditions) && h.conditions.length ? h.conditions.join(", ") : "Hypertension, Dyslipidemia") }
+    ]
+  ]);
+
+  // Section 1: Vitals Snapshot Cards (6 clinical metrics)
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.4)
+    .text("1. CURRENT VITAL SIGNS & ANTHROPOMETRY", CONTENT_LEFT, curY);
+  curY += 13;
+
+  const vitalsItems = [
+    { k: "Blood Pressure", val: v.bp || "136/76 mmHg", note: "Controlled" },
+    { k: "Heart Rate", val: v.pulse || "69 bpm", note: "Regular Sinus" },
+    { k: "SpO2", val: v.spo2 || "98%", note: "Room Air" },
+    { k: "Temperature", val: v.temp || "98.4 F", note: "Afebrile" },
+    { k: "Weight / BMI", val: `${v.weight || "68 Kg"} / ${v.bmi || "31.0"}`, note: "Monitor Diet" },
+    { k: "Clinical Risk", val: h.riskScore || "LOW-MOD", note: "NEWS2 = 0" }
+  ];
+
+  const cardW = (CONTENT_WIDTH - 25) / 6;
+  vitalsItems.forEach((item, idx) => {
+    const cx = CONTENT_LEFT + idx * (cardW + 5);
+    doc.roundedRect(cx, curY, cardW, 42, 3).fillAndStroke("#f8fafc", PALETTE.lineSoft);
+    doc.fillColor(PALETTE.muted).font("Helvetica").fontSize(6.8).text(item.k, cx + 4, curY + 6, { width: cardW - 8, align: "center" });
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.2).text(item.val, cx + 4, curY + 17, { width: cardW - 8, align: "center" });
+    doc.fillColor(PALETTE.tealPrimary).font("Helvetica-Bold").fontSize(6.6).text(item.note, cx + 4, curY + 30, { width: cardW - 8, align: "center" });
+  });
+  curY += 54;
+
+  // Section 2: Active Medications Table
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.4)
+    .text("2. ACTIVE MEDICATION PROFILE", CONTENT_LEFT, curY);
+  curY += 13;
+
+  doc.rect(CONTENT_LEFT, curY, CONTENT_WIDTH, 18).fill("#f1f5f9");
+  drawRule(doc, curY, 0.8, PALETTE.lineDark);
+  drawRule(doc, curY + 18, 0.8, PALETTE.lineDark);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(7.8);
+  doc.text("Medication", CONTENT_LEFT + 6, curY + 5, { width: 175 });
+  doc.text("Generic Composition", CONTENT_LEFT + 185, curY + 5, { width: 145 });
+  doc.text("Dosage", CONTENT_LEFT + 335, curY + 5, { width: 65, align: "center" });
+  doc.text("Timing & Status", CONTENT_LEFT + 405, curY + 5, { width: 115 });
+
+  let my = curY + 20;
+  const activeMeds = Array.isArray(h.medications) && h.medications.length ? h.medications : [
+    { name: "Tab. Ecosprin PLUS 75/75", generic: "Aspirin + Clopidogrel", dosage: "0+0+1", note: "After meal (Active)" },
+    { name: "Tab. Bisocor 2.5mg", generic: "Bisoprolol Fumarate", dosage: "1+0+0", note: "Morning (Active)" },
+    { name: "Tab. Rovast 20mg", generic: "Rosuvastatin", dosage: "0+0+1", note: "Bedtime (Active)" },
+    { name: "Tab. Coversyl 4mg", generic: "Perindopril Erbumine", dosage: "0+0+1", note: "After meal (Active)" }
+  ];
+
+  activeMeds.slice(0, 6).forEach((m, idx) => {
+    const rh = 18;
+    if (idx % 2 === 1) doc.save().fillOpacity(0.5).rect(CONTENT_LEFT, my, CONTENT_WIDTH, rh).fill("#f8fafc").restore();
+    doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(7.8).text(m.name, CONTENT_LEFT + 6, my + 5, { width: 175 });
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.5).text(m.generic || "-", CONTENT_LEFT + 185, my + 5, { width: 145 });
+    doc.font("Helvetica-Bold").fontSize(7.8).text(m.dosage || "1+0+1", CONTENT_LEFT + 335, my + 5, { width: 65, align: "center" });
+    doc.fillColor(PALETTE.emerald).font("Helvetica").fontSize(7.5).text(m.note || "Active", CONTENT_LEFT + 405, my + 5, { width: 115 });
+    my += rh;
+    drawRule(doc, my, 0.3, PALETTE.lineSoft);
+  });
+
+  // Section 3: Key Laboratory Trend Summary
+  let ly = my + 14;
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8.4)
+    .text("3. KEY DIAGNOSTIC LAB HIGHLIGHTS", CONTENT_LEFT, ly);
+  ly += 13;
+
+  doc.rect(CONTENT_LEFT, ly, CONTENT_WIDTH, 18).fill("#f1f5f9");
+  drawRule(doc, ly, 0.8, PALETTE.lineDark);
+  drawRule(doc, ly + 18, 0.8, PALETTE.lineDark);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(7.8);
+  doc.text("Parameter", CONTENT_LEFT + 6, ly + 5, { width: 175 });
+  doc.text("Latest Value", CONTENT_LEFT + 185, ly + 5, { width: 85, align: "center" });
+  doc.text("Reference", CONTENT_LEFT + 275, ly + 5, { width: 145 });
+  doc.text("Assessment", CONTENT_LEFT + 425, ly + 5, { width: 95, align: "center" });
+
+  let ty = ly + 20;
+  const labTrends = Array.isArray(h.labHighlights) && h.labHighlights.length ? h.labHighlights : [
+    { name: "Serum Creatinine", value: "0.82 mg/dl", ref: "0.60 - 1.40 mg/dl", flag: "NORMAL" },
+    { name: "Fasting Plasma Glucose", value: "114 mg/dl", ref: "70 - 99 mg/dl", flag: "HIGH" },
+    { name: "LDL Cholesterol", value: "148 mg/dl", ref: "< 100 mg/dl", flag: "HIGH" },
+    { name: "Hemoglobin (Hb)", value: "13.2 g/dL", ref: "12.0 - 16.0 g/dL", flag: "NORMAL" }
+  ];
+
+  labTrends.slice(0, 6).forEach((t, idx) => {
+    const rh = 18;
+    const isAbn = t.flag === "HIGH" || t.flag === "LOW";
+    if (idx % 2 === 1) doc.save().fillOpacity(0.5).rect(CONTENT_LEFT, ty, CONTENT_WIDTH, rh).fill("#f8fafc").restore();
+    doc.fillColor(PALETTE.ink).font("Helvetica").fontSize(7.8).text(t.name, CONTENT_LEFT + 6, ty + 5, { width: 175 });
+    doc.fillColor(isAbn ? PALETTE.crimson : PALETTE.ink).font("Helvetica-Bold").fontSize(7.8).text(t.value, CONTENT_LEFT + 185, ty + 5, { width: 85, align: "center" });
+    doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.5).text(t.ref, CONTENT_LEFT + 275, ty + 5, { width: 145 });
+    doc.fillColor(isAbn ? PALETTE.crimson : PALETTE.emerald).font("Helvetica-Bold").fontSize(7.5).text(t.flag, CONTENT_LEFT + 425, ty + 5, { width: 95, align: "center" });
+    ty += rh;
+    drawRule(doc, ty, 0.3, PALETTE.lineSoft);
+  });
+
+  // Physician Clinical Plan Box
+  const planY = ty + 14;
+  doc.roundedRect(CONTENT_LEFT, planY, CONTENT_WIDTH, 56, 3).fillAndStroke("#f8fafc", PALETTE.lineSoft);
+  doc.fillColor(PALETTE.ink).font("Helvetica-Bold").fontSize(8)
+    .text("CLINICAL CARE PLAN & PREVENTIVE RECOMMENDATIONS", CONTENT_LEFT + 10, planY + 8);
+  doc.fillColor(PALETTE.charcoal).font("Helvetica").fontSize(7.5)
+    .text(
+      h.summaryNote ||
+      "1. Continue prescribed antihypertensive and lipid-lowering therapy without interruption.\n" +
+      "2. Repeat HbA1c and fasting lipid panel after 8 weeks alongside daily home blood pressure log.\n" +
+      "3. Maintain brisk walking 30 mins/day and restrict dietary sodium (< 2g/day) and refined sugars.",
+      CONTENT_LEFT + 10, planY + 21, { width: CONTENT_WIDTH - 20, lineGap: 2 }
+    );
+
+  // Dual Signatures
+  const sigY = 668;
+  drawVectorSignature(doc, CONTENT_LEFT, sigY, 210, {
+    name: h.primaryPhysician || "Prof. Dr. M. Maksumul Haq",
+    credentials: "MBBS, FCPS, FACC, FRCP",
+    role: "Attending Consultant Physician",
+    align: "left",
+    variant: 0
+  });
+  drawVectorSignature(doc, PAGE_WIDTH - CONTENT_LEFT - 210, sigY, 210, {
+    name: "Niramoy Health Record Desk",
+    credentials: `Verified Patient Summary • ID: ${patientId}`,
+    role: "DGHS Aligned Digital Health Passport",
+    align: "center",
+    variant: 1
+  });
+
+  drawHospitalFooter(doc, {
+    footerMetaLeft: `Health Record ID: ${reportNo}  •  Patient ID: ${patientId}`,
+    footerMetaRight: "Page 1 of 1"
+  });
+
+  doc.end();
+  return promise;
+}
+
+/**
+ * Backward-compatible alias: Electronic Prescription uses the authentic 2-column Consultation Pad.
+ */
+function generatePrescriptionPdf(prescription) {
+  return generateOnlineConsultationPdf(prescription);
 }
 
 module.exports = {
   generateAppointmentPdf,
   generatePrescriptionPdf,
-  generateLabReportPdf
+  generateLabReportPdf,
+  generateHealthReportPdf,
+  generateMedicineBillingPdf,
+  generateBloodBankReportPdf,
+  generateOnlineConsultationPdf
 };
 

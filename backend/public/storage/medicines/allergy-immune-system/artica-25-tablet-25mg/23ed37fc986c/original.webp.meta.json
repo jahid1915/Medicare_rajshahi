@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/artica-25-tablet-25mg/23ed37fc986c/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "23ed37fc986c7d3a9dac8ea2ba3d5a40b379eb673653b590040a7e4111d5b29e",
-  "size": 11050,
+  "checksumSha256": "a9ecf4646efcb1d3a48465849c553e546ed777e20898ac35a1659ce444831756",
+  "size": 10924,
   "uploadedAt": "2026-10-28T08:03:16.359Z",
   "medicineSlug": "artica-25-tablet-25mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 332
+  "height": 332,
+  "updatedAt": "2026-11-29T00:59:00.940Z"
 }

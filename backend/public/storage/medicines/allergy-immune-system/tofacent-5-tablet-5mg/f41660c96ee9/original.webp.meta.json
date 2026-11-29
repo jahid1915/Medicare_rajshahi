@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/tofacent-5-tablet-5mg/f41660c96ee9/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f41660c96ee9b59b82380cb8fad9aad6c3b1a09fec1fb3c09c8119e91f604e51",
-  "size": 15328,
+  "checksumSha256": "2c2829b740194cb98502948b6ef8446959fcc37c7ce3ba065ef5860a851e3422",
+  "size": 15220,
   "uploadedAt": "2026-10-28T08:03:40.905Z",
   "medicineSlug": "tofacent-5-tablet-5mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 349
+  "height": 349,
+  "updatedAt": "2026-11-29T00:59:03.795Z"
 }

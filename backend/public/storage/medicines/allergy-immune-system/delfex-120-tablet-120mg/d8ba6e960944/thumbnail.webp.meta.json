@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/delfex-120-tablet-120mg/d8ba6e960944/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ad2d45b6e19b6dfa35ab9cf7e0e0057749c29654b71d13bc9255b258b339a32e",
-  "size": 5198,
+  "checksumSha256": "6b05bf1b2274f0ac744854fd4873e9448e3e7d975475c239b2d7315a4f6491b2",
+  "size": 8010,
   "uploadedAt": "2026-10-28T08:03:24.788Z",
   "medicineSlug": "delfex-120-tablet-120mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:01.927Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/biltin-20-tablet-20mg-medicine-medicine-20mg/bf90a71f327d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bf90a71f327dd06b9e116e13643f71dd034678293ff775c164775f8a33b9f4ad",
-  "size": 27978,
+  "checksumSha256": "16145ab1f5001b8cf2d0acb5d87381803c9961dc3b3d99227d58001ca56645ee",
+  "size": 24546,
   "uploadedAt": "2026-10-28T08:03:23.591Z",
   "medicineSlug": "biltin-20-tablet-20mg-medicine-medicine-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:01.783Z"
 }

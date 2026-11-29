@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/alkuli-450ml-other-other-450ml/f95f5945125f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ffbd45fdd071c09c99bd879ec370d4241e502c9c5a15c9846957ce4b54d3a657",
-  "size": 6430,
+  "checksumSha256": "d455ab525d6425bd286a33173ab48f7ddb9c28584ec4ea8ee651586e3e5c494e",
+  "size": 11430,
   "uploadedAt": "2026-10-28T07:55:25.261Z",
   "medicineSlug": "alkuli-450ml-other-other-450ml",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:38.610Z"
 }

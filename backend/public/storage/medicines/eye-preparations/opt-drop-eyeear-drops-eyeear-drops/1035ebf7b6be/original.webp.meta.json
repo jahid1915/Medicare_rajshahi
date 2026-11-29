@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/opt-drop-eyeear-drops-eyeear-drops/1035ebf7b6be/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1035ebf7b6be92dd39a9e3c55d88ab77fc1c4589da8e0d85cdccc1badc334a54",
-  "size": 10448,
+  "checksumSha256": "ccb695912c8ab9d6a463a5c19e598a986731ef713e43a569c80402a395068cde",
+  "size": 10774,
   "uploadedAt": "2026-10-28T07:57:23.260Z",
   "medicineSlug": "opt-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:32.322Z"
 }

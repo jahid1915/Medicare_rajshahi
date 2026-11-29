@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/sun-d-40000iu-capsule-capsule-40000iu/131f2356f9d2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8cda73c5c08f02c0251743abd674a49c1e26c23d464e33a23fb93303cb779d19",
-  "size": 5572,
+  "checksumSha256": "ce35513aa4174cb76b43ea19dfe69e3f39e40babccaf0426d90b13dd4e9599e5",
+  "size": 9244,
   "uploadedAt": "2026-10-28T08:04:57.741Z",
   "medicineSlug": "sun-d-40000iu-capsule-capsule-40000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.107Z"
 }

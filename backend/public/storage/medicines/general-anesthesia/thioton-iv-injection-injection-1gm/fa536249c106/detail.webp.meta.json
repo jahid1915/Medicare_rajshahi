@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/thioton-iv-injection-injection-1gm/fa536249c106/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "61d1e5175ec56060acf76268246d09a5d151d5a6d03213c495d741165a625659",
-  "size": 8660,
+  "checksumSha256": "8549af87a2c65ff8f4f24b81cb83f6eaa71c0f26af01eaed7f02009f9ba5c2ec",
+  "size": 5748,
   "uploadedAt": "2026-10-28T08:05:51.421Z",
   "medicineSlug": "thioton-iv-injection-injection-1gm",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.041Z"
 }

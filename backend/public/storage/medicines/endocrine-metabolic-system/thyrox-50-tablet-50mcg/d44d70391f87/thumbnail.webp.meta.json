@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/thyrox-50-tablet-50mcg/d44d70391f87/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bb0bdbab6eb5932288a87cd82b828a092ade5bfbc08d677f690f8bc4c24002e5",
-  "size": 5260,
+  "checksumSha256": "81eb913589aad199ce2f0b19f9142732b53db6f281811c1c00997c903fba6463",
+  "size": 10634,
   "uploadedAt": "2026-10-28T08:00:42.911Z",
   "medicineSlug": "thyrox-50-tablet-50mcg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:25.965Z"
 }

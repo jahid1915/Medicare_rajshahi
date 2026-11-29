@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/angilock-25-tablet-25mg/db983c6b1695/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1a38a6c6d71a8c704f966736052936dd558dd26b59736e46fe7b8c3ad46f90bb",
-  "size": 15016,
+  "checksumSha256": "11027382d8a9759d907aa4fb9ab3f25a801662204479b77f405c3800a629839e",
+  "size": 23780,
   "uploadedAt": "2026-10-28T07:54:39.398Z",
   "medicineSlug": "angilock-25-tablet-25mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:14.634Z"
 }

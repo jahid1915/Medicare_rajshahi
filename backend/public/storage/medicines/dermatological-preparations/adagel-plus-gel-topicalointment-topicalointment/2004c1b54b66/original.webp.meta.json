@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/adagel-plus-gel-topicalointment-topicalointment/2004c1b54b66/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2004c1b54b66ff74482bdfd779809a228d337a090b5ab253077f472a60555d6e",
-  "size": 9808,
+  "checksumSha256": "780634e339dabb0a6b6ab436e20d69ca499528da9b0bfdf5a6459f4b6db0552f",
+  "size": 9788,
   "uploadedAt": "2026-10-28T08:00:43.975Z",
   "medicineSlug": "adagel-plus-gel-topicalointment-topicalointment",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 306
+  "height": 306,
+  "updatedAt": "2026-11-29T00:59:20.577Z"
 }

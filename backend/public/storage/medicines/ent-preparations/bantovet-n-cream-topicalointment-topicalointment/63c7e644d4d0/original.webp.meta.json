@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/bantovet-n-cream-topicalointment-topicalointment/63c7e644d4d0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "63c7e644d4d050e1671e802c81b6aeded817de5784badb95ac64e7d629d814a8",
-  "size": 14630,
+  "checksumSha256": "66384960faf0a5f1d1910a70979b98e5fbd96e272806e5d42e63f3a8c7cb6b23",
+  "size": 14570,
   "uploadedAt": "2026-10-28T07:57:39.118Z",
   "medicineSlug": "bantovet-n-cream-topicalointment-topicalointment",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:26.448Z"
 }

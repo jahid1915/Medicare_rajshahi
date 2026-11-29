@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/mexlo-drops-eyeear-drops-eyeear-drops-030/fae19e50465e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "12ece2f9f0317164285c3b310b50200a7db67098f12e49d3e0ba557f4a4b7cd4",
-  "size": 10440,
+  "checksumSha256": "f55dbbb667122c91a371b8db69f87af095a27cb0de602b7a84ffcc74d8ce7c87",
+  "size": 19912,
   "uploadedAt": "2026-10-28T07:57:13.177Z",
   "medicineSlug": "mexlo-drops-eyeear-drops-eyeear-drops-030",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:31.167Z"
 }

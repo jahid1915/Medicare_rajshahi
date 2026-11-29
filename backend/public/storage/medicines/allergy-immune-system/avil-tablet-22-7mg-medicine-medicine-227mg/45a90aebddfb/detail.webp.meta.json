@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/avil-tablet-22-7mg-medicine-medicine-227mg/45a90aebddfb/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "59ea0c7398749b703a63a05de1c2697c1090a3eff668bf9edeef70c1e87e3588",
-  "size": 15506,
+  "checksumSha256": "5e48fcbfb7fa7898a7a07c8a0668542bdcd0c242d761f2739fbc3754ff281d81",
+  "size": 24542,
   "uploadedAt": "2026-10-28T08:03:17.985Z",
   "medicineSlug": "avil-tablet-22-7mg-medicine-medicine-227mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:01.084Z"
 }

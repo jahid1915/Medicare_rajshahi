@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/safi-450ml-other-other-450ml/04283e780617/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c81e7d828966af43b5d209fdb15b2828b811aea083422b89482c516d40ccb902",
-  "size": 7000,
+  "checksumSha256": "9e0a0f536029ad33e2b0e5aeca1984dd295da167323fbac8b44b0fc8d492ccce",
+  "size": 15060,
   "uploadedAt": "2026-10-28T07:56:01.238Z",
   "medicineSlug": "safi-450ml-other-other-450ml",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:40.642Z"
 }

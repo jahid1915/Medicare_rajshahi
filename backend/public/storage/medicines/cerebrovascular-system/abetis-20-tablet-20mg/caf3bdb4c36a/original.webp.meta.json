@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/abetis-20-tablet-20mg/caf3bdb4c36a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "caf3bdb4c36abc57c8fbf9e14c3854695da7b14d0995f31070c95d466013c3d6",
-  "size": 18070,
+  "checksumSha256": "f697bb420ee1fef5c17b760f5f83a47d580ccb40351b7c71a9ec0df0e99a0c1a",
+  "size": 17410,
   "uploadedAt": "2026-10-28T07:54:36.089Z",
   "medicineSlug": "abetis-20-tablet-20mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:14.447Z"
 }

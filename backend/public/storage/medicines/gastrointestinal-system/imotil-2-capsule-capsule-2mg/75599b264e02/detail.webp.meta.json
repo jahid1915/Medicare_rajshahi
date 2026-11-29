@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/imotil-2-capsule-capsule-2mg/75599b264e02/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d7ac10efa04b0b428dfa401287852b81d9f091ab2c6994a68ece74cbe536d51f",
-  "size": 9082,
+  "checksumSha256": "0f2e26a7e7a32d3e2fae1bbfdb6acf0965f800382b66a8300e7b9f765c82f4b4",
+  "size": 15730,
   "uploadedAt": "2026-10-28T08:02:53.086Z",
   "medicineSlug": "imotil-2-capsule-capsule-2mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:34.962Z"
 }

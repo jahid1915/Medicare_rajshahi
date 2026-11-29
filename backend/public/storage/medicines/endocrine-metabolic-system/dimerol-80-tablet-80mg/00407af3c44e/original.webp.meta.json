@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/dimerol-80-tablet-80mg/00407af3c44e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "00407af3c44ea6e56b39d69a3c7cc8a6e49d8cfbf891f6846ee2007f92c8a3a3",
-  "size": 13136,
+  "checksumSha256": "817e3369c9f3cbd8b760a51b2a097f2813a4d36d911eeaea9cb256bca60bd2b3",
+  "size": 14176,
   "uploadedAt": "2026-10-28T08:00:12.742Z",
   "medicineSlug": "dimerol-80-tablet-80mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 336
+  "height": 336,
+  "updatedAt": "2026-11-29T00:59:23.974Z"
 }

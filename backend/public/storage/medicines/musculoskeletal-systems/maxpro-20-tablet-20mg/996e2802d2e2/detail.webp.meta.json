@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/maxpro-20-tablet-20mg/996e2802d2e2/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0caedf53cb7b8876f79a2300c6bb16b1308e48216750dce6b7eca886b5e1d728",
-  "size": 12754,
+  "checksumSha256": "f3600355d1153e2bf39adb19f47d76cb3823c560dfdd22fb7659ecc44347d51a",
+  "size": 20674,
   "uploadedAt": "2026-10-28T07:59:11.940Z",
   "medicineSlug": "maxpro-20-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:42.047Z"
 }

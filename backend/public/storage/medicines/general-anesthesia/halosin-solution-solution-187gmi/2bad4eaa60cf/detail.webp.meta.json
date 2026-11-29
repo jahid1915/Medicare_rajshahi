@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/halosin-solution-solution-187gmi/2bad4eaa60cf/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4a2399a87ef39c2658dacc8ba53d7da993f352b0b3081921446268421f57ed80",
-  "size": 8824,
+  "checksumSha256": "552889b71bb80473f2d1eee9436d2299e18ebfae0171ae628b59b7225250369e",
+  "size": 8640,
   "uploadedAt": "2026-10-28T08:05:40.414Z",
   "medicineSlug": "halosin-solution-solution-187gmi",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:37.152Z"
 }

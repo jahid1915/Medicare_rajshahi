@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/r-apelon-450ml-syrup-syrup-450ml/f20c4e674160/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f20c4e674160ab8cd44792dda7e16beee1fedd53c0998067aa62f970cb834c39",
-  "size": 22062,
+  "checksumSha256": "6e0d697dc7f767b904e7858c915ae2d398addbd464d29ac37517f27dadc373e4",
+  "size": 17160,
   "uploadedAt": "2026-10-28T07:55:58.317Z",
   "medicineSlug": "r-apelon-450ml-syrup-syrup-450ml",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:40.452Z"
 }

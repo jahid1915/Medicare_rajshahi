@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-200-capsule-capsule-200mg/7c3ce9f011ef/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ccb53c3dc64dc4214840abd0b7c1157e90f67273a0aca61780f6929a62c02c53",
-  "size": 16426,
+  "checksumSha256": "c1904a01601e7c185c061fe9599d0019cc4f52b447a5ac449fe4fd3c50996984",
+  "size": 19618,
   "uploadedAt": "2026-10-28T08:02:01.765Z",
   "medicineSlug": "e-cap-200-capsule-capsule-200mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.060Z"
 }

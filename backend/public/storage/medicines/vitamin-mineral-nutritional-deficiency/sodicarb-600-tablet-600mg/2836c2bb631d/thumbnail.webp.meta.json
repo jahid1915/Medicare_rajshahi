@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/sodicarb-600-tablet-600mg/2836c2bb631d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "75f13c714e151cd6695f8a554315d268d12d732f6db6a26341525d8c94c76ba7",
-  "size": 4762,
+  "checksumSha256": "220a5b81c40a90ee014384bc7328e2936aa2c5fee974cc0a97ca76a6fcfa576b",
+  "size": 7284,
   "uploadedAt": "2026-10-28T08:02:22.726Z",
   "medicineSlug": "sodicarb-600-tablet-600mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.375Z"
 }

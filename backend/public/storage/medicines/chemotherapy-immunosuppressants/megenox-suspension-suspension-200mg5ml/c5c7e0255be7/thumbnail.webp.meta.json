@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/megenox-suspension-suspension-200mg5ml/c5c7e0255be7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7cb60a3af676bd0cbe348f3c14014b7eb4a50ad6355cc9e753ac4529dc7dd1a9",
-  "size": 3078,
+  "checksumSha256": "69807976181ee8bd320fea93a5eef2ce48343ffd08a843f3ff37d7aabc2de394",
+  "size": 7134,
   "uploadedAt": "2026-10-28T07:58:40.181Z",
   "medicineSlug": "megenox-suspension-suspension-200mg5ml",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:19.283Z"
 }

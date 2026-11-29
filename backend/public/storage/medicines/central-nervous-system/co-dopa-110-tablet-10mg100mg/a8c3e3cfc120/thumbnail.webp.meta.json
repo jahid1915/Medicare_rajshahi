@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/co-dopa-110-tablet-10mg100mg/a8c3e3cfc120/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "51ba94397dbd9a5940394649c031001509328b60fc20361b53a16debc1b510b2",
-  "size": 3648,
+  "checksumSha256": "50bc2a2b8c79ae91d0aad8c27ebd3d3c3f48e3e3b72b9d687f0afd35e3bcff98",
+  "size": 7956,
   "uploadedAt": "2026-10-28T07:59:32.537Z",
   "medicineSlug": "co-dopa-110-tablet-10mg100mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.397Z"
 }

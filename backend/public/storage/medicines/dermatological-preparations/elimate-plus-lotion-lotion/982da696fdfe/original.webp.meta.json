@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/elimate-plus-lotion-lotion/982da696fdfe/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "982da696fdfeaf4e06d7eaccdcdea7549afb7c9c2134846e179e56f2c6b3331b",
-  "size": 7138,
+  "checksumSha256": "87de721483ed1f8c7ea37ccce555adbfa66ef07889cd8aa1d1c78356e06e9324",
+  "size": 6814,
   "uploadedAt": "2026-10-28T08:00:53.147Z",
   "medicineSlug": "elimate-plus-lotion-lotion",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:21.180Z"
 }

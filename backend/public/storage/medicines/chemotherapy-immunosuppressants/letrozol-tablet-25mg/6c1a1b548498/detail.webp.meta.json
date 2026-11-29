@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/letrozol-tablet-25mg/6c1a1b548498/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c0bf215718001a2ca59f5c98029cc0d5c78a113b22c87d2eb958d169f6ecc38e",
-  "size": 13756,
+  "checksumSha256": "995cf9380c752c9136f6350b52f5d1c0630cea85fb48a6095f13a47034984cc2",
+  "size": 23176,
   "uploadedAt": "2026-10-28T07:58:35.967Z",
   "medicineSlug": "letrozol-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:18.960Z"
 }

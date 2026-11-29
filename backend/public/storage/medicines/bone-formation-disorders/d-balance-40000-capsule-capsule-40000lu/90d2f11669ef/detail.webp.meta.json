@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-balance-40000-capsule-capsule-40000lu/90d2f11669ef/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e1504ec0bd308a28bd043dcdeef4c080826012b87ca8ca66820f61bf8b95d0cf",
-  "size": 14932,
+  "checksumSha256": "5be59e919e91bb822ffb25005616f6a6f5ff5465f636780782af351ffc41eb43",
+  "size": 16406,
   "uploadedAt": "2026-10-28T08:04:28.895Z",
   "medicineSlug": "d-balance-40000-capsule-capsule-40000lu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.116Z"
 }

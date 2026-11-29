@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/lindac-200-tablet-200mg/9a3d9ad39009/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8e083a9b3fc0395e548b5e13911c3da412e6b8f5ea8273f1e2e1ccf577d2040e",
-  "size": 5390,
+  "checksumSha256": "41cf80fce9c564d912855894b0e446e1ed466e722e11cc4bb79ac620ad2ed2c7",
+  "size": 8032,
   "uploadedAt": "2026-10-28T08:04:49.579Z",
   "medicineSlug": "lindac-200-tablet-200mg",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:11.526Z"
 }

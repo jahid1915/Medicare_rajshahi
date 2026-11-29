@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml/a02ba42bd026/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c5431ab2b2fb981d866024102c1d44585ca9eb441b2da0b68507e44919e41846",
-  "size": 16280,
+  "checksumSha256": "0abf8d1e04dc23f74d782ba097469951a68f32653e82df5f0781babf7ef338e0",
+  "size": 24312,
   "uploadedAt": "2026-10-28T07:56:55.915Z",
   "medicineSlug": "aquafresh-10ml-drop-eyeear-drops-eyeear-drops-10ml",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:28.890Z"
 }

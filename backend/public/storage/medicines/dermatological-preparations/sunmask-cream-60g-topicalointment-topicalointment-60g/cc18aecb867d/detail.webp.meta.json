@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/sunmask-cream-60g-topicalointment-topicalointment-60g/cc18aecb867d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "244edc092b6b618cb6d12cc62b25e84f20242821ea5631430591183bf3bb06ad",
-  "size": 23500,
+  "checksumSha256": "f6067f20eb649656a173f3bbfe8769b83dcd1a19352bed8fe38e216afa127a6e",
+  "size": 27788,
   "uploadedAt": "2026-10-28T08:01:12.366Z",
   "medicineSlug": "sunmask-cream-60g-topicalointment-topicalointment-60g",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:22.635Z"
 }

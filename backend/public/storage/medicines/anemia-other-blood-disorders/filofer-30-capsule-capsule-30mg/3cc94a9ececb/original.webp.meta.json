@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/filofer-30-capsule-capsule-30mg/3cc94a9ececb/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3cc94a9ececbc42850c22929809e78c9deb73be0520850c0ec87f9324e134beb",
-  "size": 16526,
+  "checksumSha256": "98462e2f54da9235f81819d040b0dabc8c6de618e31032422bc8a795a13af298",
+  "size": 16550,
   "uploadedAt": "2026-10-28T07:56:25.251Z",
   "medicineSlug": "filofer-30-capsule-capsule-30mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:07.467Z"
 }

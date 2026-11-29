@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/lorix-plus-lotion-lotion-10/66b8dc4d0cf3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "66b8dc4d0cf3bac6ee69f32bbb7caf0d67ba904ef16f41bfae589e8594eb2c46",
-  "size": 20256,
+  "checksumSha256": "e790503caa986ea6bc059748c670ba54375760f289aab6ae8a25a7e49434fd4a",
+  "size": 18044,
   "uploadedAt": "2026-10-28T08:01:04.695Z",
   "medicineSlug": "lorix-plus-lotion-lotion-10",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:22.082Z"
 }

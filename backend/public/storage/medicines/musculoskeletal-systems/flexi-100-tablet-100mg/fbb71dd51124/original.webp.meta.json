@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/flexi-100-tablet-100mg/fbb71dd51124/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fbb71dd511249c03d489230645ce52c19b98a3ac6454a353bf6bef13a7ac5852",
-  "size": 13448,
+  "checksumSha256": "d816b43d47716b04a881c725eb568a5479755ae81ce5b1cc6534004ec93d0e87",
+  "size": 14262,
   "uploadedAt": "2026-10-28T07:59:05.733Z",
   "medicineSlug": "flexi-100-tablet-100mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 336
+  "height": 336,
+  "updatedAt": "2026-11-29T00:59:41.663Z"
 }

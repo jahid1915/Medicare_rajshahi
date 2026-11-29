@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/defaz-ci-capsule-capsule/1e9b1a1dc8a5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1e9b1a1dc8a5f1b53287f1db595270ee0c95caa0809dea49c6961594050023b1",
-  "size": 18632,
+  "checksumSha256": "029aae5a35be63027ba24f3eb75eae5ce255841a1967da077e5450d09f2e90ad",
+  "size": 13864,
   "uploadedAt": "2026-10-28T07:56:15.526Z",
   "medicineSlug": "defaz-ci-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:06.794Z"
 }

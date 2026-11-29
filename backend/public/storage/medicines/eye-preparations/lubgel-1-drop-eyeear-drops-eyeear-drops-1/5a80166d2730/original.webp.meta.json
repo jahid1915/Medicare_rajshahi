@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/lubgel-1-drop-eyeear-drops-eyeear-drops-1/5a80166d2730/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5a80166d27300bc17053b44f3569389c3072d9d68b7ecda3d6035ea08f786b90",
-  "size": 16518,
+  "checksumSha256": "32d8d06bb711968c1f2116597f91010dd2ff9aef2f2770d74786292e768eaf8d",
+  "size": 11692,
   "uploadedAt": "2026-10-28T07:57:12.037Z",
   "medicineSlug": "lubgel-1-drop-eyeear-drops-eyeear-drops-1",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:31.043Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/olmesan-10-tablet-10mg/2a6a3e7c54d6/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "89e6c254c77994b2903aad275a94f128d5d5b5458610b9d80637c216af6baaaf",
-  "size": 14968,
+  "checksumSha256": "bfd1d8b186b2a285060a39bef10f97c7694e51f077c67f3c80f006d0d9197218",
+  "size": 24644,
   "uploadedAt": "2026-10-28T07:54:59.213Z",
   "medicineSlug": "olmesan-10-tablet-10mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:15.964Z"
 }

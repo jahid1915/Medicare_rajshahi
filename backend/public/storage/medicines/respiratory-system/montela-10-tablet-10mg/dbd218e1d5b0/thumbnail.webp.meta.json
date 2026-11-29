@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/montela-10-tablet-10mg/dbd218e1d5b0/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "76f36f2d7476924c59e767b11aecffcc663ab4609eb04f5589d038d111ad1fd5",
-  "size": 4816,
+  "checksumSha256": "9f4e5ca32b00f980747350f2c0e27785df8d5a481e44ddea600d7f0bcb07481b",
+  "size": 9812,
   "uploadedAt": "2026-10-28T08:03:59.851Z",
   "medicineSlug": "montela-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.571Z"
 }

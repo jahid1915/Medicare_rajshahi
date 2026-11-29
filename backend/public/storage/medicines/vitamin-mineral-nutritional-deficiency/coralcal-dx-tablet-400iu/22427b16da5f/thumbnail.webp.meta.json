@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/coralcal-dx-tablet-400iu/22427b16da5f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "deb4c3635615717ca1d22aca7c5e3a8b939acc6fe4703d3105da39ca52ba5dcb",
-  "size": 5762,
+  "checksumSha256": "76b5f48f9a639b10652eb0193bbbdc20bbb7b5f9d448f447fc939eac350703a6",
+  "size": 7516,
   "uploadedAt": "2026-10-28T08:02:00.038Z",
   "medicineSlug": "coralcal-dx-tablet-400iu",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:46.948Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/ticamet-250-cozycap-capsule-capsule-250mcg/b2a046051317/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1715d5f32d1be7cc43f017bd9828c03d19daa253337c483f1ec37f1d4e156c28",
-  "size": 4650,
+  "checksumSha256": "3fb1b869e0bdc76148c5e9b381d6249880287cd7e8795d6cd8084363c1d72521",
+  "size": 8186,
   "uploadedAt": "2026-10-28T08:04:10.188Z",
   "medicineSlug": "ticamet-250-cozycap-capsule-capsule-250mcg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:45.447Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/nizoder-shampoo-120ml-other-other-120ml/007c634a0e02/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "96121f72c550ac9fce629daaff851fe2c48271109495a6727178ee321b66f86d",
-  "size": 8226,
+  "checksumSha256": "4f7b5ae77e5c108dff8347629db0cfdd42e929eaaebb2625415e0be6579a008c",
+  "size": 12100,
   "uploadedAt": "2026-10-28T08:01:06.938Z",
   "medicineSlug": "nizoder-shampoo-120ml-other-other-120ml",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.278Z"
 }

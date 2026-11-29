@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/multivit-plus-tablet/c6c757ac5005/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a33b0a2e39d21aef8a7b07925e4719a08cd8f30e5b0be31be7aa1ee8f8a1de66",
-  "size": 5262,
+  "checksumSha256": "d456ce82eacb23676d1d0d9262c2cd86cb662fc89041df6eacb9fb4a5ceb2c3c",
+  "size": 9820,
   "uploadedAt": "2026-10-28T07:56:36.335Z",
   "medicineSlug": "multivit-plus-tablet",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:08.160Z"
 }

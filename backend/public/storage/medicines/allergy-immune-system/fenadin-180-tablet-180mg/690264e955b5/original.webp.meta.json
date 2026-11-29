@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fenadin-180-tablet-180mg/690264e955b5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "690264e955b54309d438f30d0cd06e29531cb71c32293be0dbdfe0b6d53d36e9",
-  "size": 19696,
+  "checksumSha256": "8a24aae2687b2b860eafb4808a3f683c86846c82f3c6c6136b0df29378e2b47f",
+  "size": 14716,
   "uploadedAt": "2026-10-28T08:03:29.892Z",
   "medicineSlug": "fenadin-180-tablet-180mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 347
+  "height": 347,
+  "updatedAt": "2026-11-29T00:59:02.479Z"
 }

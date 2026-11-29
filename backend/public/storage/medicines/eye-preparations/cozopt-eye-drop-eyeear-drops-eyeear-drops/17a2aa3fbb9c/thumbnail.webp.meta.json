@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/cozopt-eye-drop-eyeear-drops-eyeear-drops/17a2aa3fbb9c/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0dc9ddb5c067b449925092f1b497db1206fc06683f83b34adf72b38235e5e009",
-  "size": 2766,
+  "checksumSha256": "ee060fd02b02da89bdec1b53571aefc743538a8577cda6250496be549f49527e",
+  "size": 5970,
   "uploadedAt": "2026-10-28T07:57:02.360Z",
   "medicineSlug": "cozopt-eye-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:29.866Z"
 }

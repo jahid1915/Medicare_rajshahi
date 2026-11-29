@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/afrin-0025-drops-eyeear-drops-eyeear-drops-0025/ee27e9c36fab/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4ff27c373de4d85f1c6b1103ac4d176d63772624c53aaa1b80cf7c4d1ecb7e5e",
-  "size": 3490,
+  "checksumSha256": "446187433015fff3ed042909b2277478e30606ba58eeda8f427b0181584a16ef",
+  "size": 6916,
   "uploadedAt": "2026-10-28T07:57:32.508Z",
   "medicineSlug": "afrin-0025-drops-eyeear-drops-eyeear-drops-0025",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:26.027Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/amilin-10-tablet-10mg/ae68e799774b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "89ae1bca56971bcfb52a7b11394c8bd5d9be036128dbd570385da346ad5119e2",
-  "size": 3406,
+  "checksumSha256": "de716c4a180e3f04361288e97423ba061e2d623fc439363c5c4ff7d74be5f0b6",
+  "size": 5916,
   "uploadedAt": "2026-10-28T07:59:31.546Z",
   "medicineSlug": "amilin-10-tablet-10mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.321Z"
 }

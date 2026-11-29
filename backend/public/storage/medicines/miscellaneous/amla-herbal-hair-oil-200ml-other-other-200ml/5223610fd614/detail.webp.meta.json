@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/amla-herbal-hair-oil-200ml-other-other-200ml/5223610fd614/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4482955371abdec7e7d90bd4fd4771c3366dc42bcdcc83f00e26fbd41ff9c6bf",
-  "size": 16370,
+  "checksumSha256": "f769972982cd9dd5d9ca3e5e74210d8410791efd39af1f4fd2ece76f9f540ddf",
+  "size": 24938,
   "uploadedAt": "2026-10-28T07:55:26.434Z",
   "medicineSlug": "amla-herbal-hair-oil-200ml-other-other-200ml",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.667Z"
 }

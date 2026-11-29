@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/oxynex-005-drop-eyeear-drops-eyeear-drops-005/237c35ddab22/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "237c35ddab227525d3cdea8fe0617dfab43c76b1cf3f4c05af0ba18417f9db28",
-  "size": 13412,
+  "checksumSha256": "62bf5dc81255b93042fae889e932456b2352e893af7f72763b90f33337799cf8",
+  "size": 13832,
   "uploadedAt": "2026-10-28T07:58:02.971Z",
   "medicineSlug": "oxynex-005-drop-eyeear-drops-eyeear-drops-005",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:27.949Z"
 }

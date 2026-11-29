@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/47cef12ee9e3/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9795f927ce7906c84b3423f7529842b63feb6c68bf240526ebe8e0cf8c1ae3c3",
-  "size": 22836,
+  "checksumSha256": "68543decf883fa0d32187d25e01dcb67e3fe1431779bfde476046522c7c0ccef",
+  "size": 45336,
   "uploadedAt": "2026-10-28T08:01:44.594Z",
   "medicineSlug": "xpa-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
   "categorySlug": "analgesic-antipyretic",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:06.188Z"
 }

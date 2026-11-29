@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml/9ec6dd1d1fd1/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9ec6dd1d1fd1352acbdafaa4e51175d7d6debbdd1bbdee5305b4857c10e72abd",
-  "size": 14822,
+  "checksumSha256": "173c4b56652a2f6eb7af3765b89a233afec5554b91a17c66d3687ef114e45fd9",
+  "size": 9546,
   "uploadedAt": "2026-10-28T07:57:26.181Z",
   "medicineSlug": "sinafresh-liquigel-solution-topicalointment-topicalointment-10mgml",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:32.702Z"
 }

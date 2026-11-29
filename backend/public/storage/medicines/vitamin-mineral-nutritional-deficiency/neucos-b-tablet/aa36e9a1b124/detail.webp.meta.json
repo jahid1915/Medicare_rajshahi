@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neucos-b-tablet/aa36e9a1b124/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3b5e4f0a94d654e66221f2c4aa574d8e110adda50b9c66c55516c75a7715d613",
-  "size": 11694,
+  "checksumSha256": "1a7c23eeee3a79a9d2d93994bb759a73d832eae6a6efa2c3694f36b681e840f6",
+  "size": 11876,
   "uploadedAt": "2026-10-28T08:02:13.200Z",
   "medicineSlug": "neucos-b-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.742Z"
 }

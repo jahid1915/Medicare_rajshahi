@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/candistin-drop-eyeear-drops-eyeear-drops/907aa7e9ea9e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "69f8a083a96d89a894fb368ecade32eb90b2d6d38c5629b87c6f36542cd1325d",
-  "size": 5060,
+  "checksumSha256": "565934ff48eff235c0c89f4814c281bb77d36f3d590f18877f1c0ffd2aa7fe55",
+  "size": 10048,
   "uploadedAt": "2026-10-28T07:57:45.817Z",
   "medicineSlug": "candistin-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:26.856Z"
 }

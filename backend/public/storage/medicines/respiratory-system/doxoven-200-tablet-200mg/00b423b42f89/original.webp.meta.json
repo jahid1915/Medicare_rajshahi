@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/doxoven-200-tablet-200mg/00b423b42f89/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "00b423b42f8974591aa45d750a23943955c6da1834600b3b7d0e3eb54afcc183",
-  "size": 14800,
+  "checksumSha256": "417a76ef4ba30bc419fbdf272c64c593132c3566b15221f9b275c27bede569af",
+  "size": 15264,
   "uploadedAt": "2026-10-28T08:03:51.020Z",
   "medicineSlug": "doxoven-200-tablet-200mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:43.884Z"
 }

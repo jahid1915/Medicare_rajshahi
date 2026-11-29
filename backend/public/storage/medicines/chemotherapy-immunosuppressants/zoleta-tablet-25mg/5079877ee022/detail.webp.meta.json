@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/zoleta-tablet-25mg/5079877ee022/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "55b1deb052b4ea65da2426dc5b93ee1ef0cc5e210e2cce6e4fc7096b20e64c75",
-  "size": 13424,
+  "checksumSha256": "7013beb288addda22d2c91c77360dd10f1e80b6cee2dfc9626e6832a7324d473",
+  "size": 22152,
   "uploadedAt": "2026-10-28T07:58:54.643Z",
   "medicineSlug": "zoleta-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:20.520Z"
 }

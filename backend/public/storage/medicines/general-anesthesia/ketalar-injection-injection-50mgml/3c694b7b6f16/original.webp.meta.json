@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/ketalar-injection-injection-50mgml/3c694b7b6f16/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3c694b7b6f1609a25e794b38c044cb02bee4c5c6f6321bba40e85e31f666b192",
-  "size": 9434,
+  "checksumSha256": "e5deaacb4119d402f88c6bfbb3cdf9d4e8d687b639c9628a1877de68e5e9d005",
+  "size": 9690,
   "uploadedAt": "2026-10-28T08:05:42.989Z",
   "medicineSlug": "ketalar-injection-injection-50mgml",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 332
+  "height": 332,
+  "updatedAt": "2026-11-29T00:59:37.401Z"
 }

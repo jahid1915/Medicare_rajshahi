@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/nebita-25-tablet-25mg/583471fff6d0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0760c7881c07218e243f3af8bd241f7c4e3738b4f7e98e0f7cfa036afb4c648a",
-  "size": 13122,
+  "checksumSha256": "3b072b3965fe6f23044f4689b6bac2cd4e56111a3a93aa887e82df78b397d9bc",
+  "size": 21278,
   "uploadedAt": "2026-10-28T07:59:44.054Z",
   "medicineSlug": "nebita-25-tablet-25mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:13.209Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ostocal-d-tablet/24bd9943f7cb/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b3d0711a5fdb09bcce05fb2e5f6209dbddbc1a6de0d0ee37800c0ca713f0bb2e",
-  "size": 5660,
+  "checksumSha256": "50fe12a263f6fdd5494a440c27620c300c5e3e3cab7dcd566a4d13fa896dc7a8",
+  "size": 9532,
   "uploadedAt": "2026-10-28T08:02:19.001Z",
   "medicineSlug": "ostocal-d-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.088Z"
 }

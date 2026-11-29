@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/lenor-tablet-25mg/88e6b28cad5f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3946060a866d184737fdd5a0f7c5913a22d76ba31a37cb7978dbd9bf6477c2e1",
-  "size": 11976,
+  "checksumSha256": "ae84c9334fad89577d88e323a39cae86a67e9999eee74beb8fbe5674eaea902d",
+  "size": 19438,
   "uploadedAt": "2026-10-28T07:58:32.956Z",
   "medicineSlug": "lenor-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:18.711Z"
 }

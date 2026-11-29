@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/rynex-spray-other-other-005/c20a6c74ac56/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9f6c01c6893caa74b6f09e11b3c686af6dbd74a9db271437992a103ad6db10f5",
-  "size": 3008,
+  "checksumSha256": "0f44a38c1db9ba06532ac8b5791ec7f9a832d729d352f557d20b45050a30ca86",
+  "size": 6702,
   "uploadedAt": "2026-10-28T07:58:08.211Z",
   "medicineSlug": "rynex-spray-other-other-005",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:28.374Z"
 }

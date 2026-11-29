@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml/e6390c82097a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e6390c82097a3f184ba44f39cee3bc092984f3debc083c87ab617024a7bd96ff",
-  "size": 14932,
+  "checksumSha256": "4bbfa793307566ee301dbb55f29ad6ad2db741d73bbe5d0b82b5607dab089885",
+  "size": 14274,
   "uploadedAt": "2026-10-28T07:56:13.395Z",
   "medicineSlug": "compiron-drops-pediatric-drops-eyeear-drops-eyeear-drops-50mgml",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 328
+  "height": 328,
+  "updatedAt": "2026-11-29T00:59:06.662Z"
 }

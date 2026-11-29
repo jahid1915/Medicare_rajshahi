@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/timex-25-tablet-25mg/3acc84a108b2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0119f1fba57d4e25b110c0f6cc6d01ecfeb459f3b47365de70368edc0f28692a",
-  "size": 4730,
+  "checksumSha256": "ab2ee401c402ee4642ba3d94f493d9f1b0b8c62a32488e0d07111012d54d7c17",
+  "size": 10238,
   "uploadedAt": "2026-10-28T07:59:55.814Z",
   "medicineSlug": "timex-25-tablet-25mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:14.042Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/zepiron-plus-capsule-capsule/d0658cc965a5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d0658cc965a595ce89bd45077bd01ea018cae8ec760a57f08671b522ca28161d",
-  "size": 15550,
+  "checksumSha256": "5d40645b354a175fb16e592c6bca336371414795933773ebd53b2dd6eb748e0f",
+  "size": 11146,
   "uploadedAt": "2026-10-28T07:56:49.213Z",
   "medicineSlug": "zepiron-plus-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:08.916Z"
 }

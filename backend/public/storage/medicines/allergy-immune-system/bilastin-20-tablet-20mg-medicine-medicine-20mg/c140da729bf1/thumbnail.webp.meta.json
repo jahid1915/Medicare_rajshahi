@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/bilastin-20-tablet-20mg-medicine-medicine-20mg/c140da729bf1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7d65dabdc6d3ed56da1f73be28a9ceec1c83b97247bc1b7e8681e23cbdf93e2f",
-  "size": 3938,
+  "checksumSha256": "f0fa486864d427d02f4e7cedd006232e864f7281e4f474e9d5c299a42e5bfc21",
+  "size": 6876,
   "uploadedAt": "2026-10-28T08:03:21.113Z",
   "medicineSlug": "bilastin-20-tablet-20mg-medicine-medicine-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:01.459Z"
 }

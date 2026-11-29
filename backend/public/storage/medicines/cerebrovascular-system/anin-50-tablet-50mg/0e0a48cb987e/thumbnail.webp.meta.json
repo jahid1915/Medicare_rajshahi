@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/anin-50-tablet-50mg/0e0a48cb987e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0e7d2053521837e4a5c50d42be15f9fd272d0b222edec20a37a77125b8f740bd",
-  "size": 4548,
+  "checksumSha256": "82eb4b77984ba162a397733c88af7877d56f51d3c4c0fe0c33f3480e45b0e2a5",
+  "size": 9358,
   "uploadedAt": "2026-10-28T07:54:41.235Z",
   "medicineSlug": "anin-50-tablet-50mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:14.765Z"
 }

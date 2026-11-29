@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-400-capsule-capsule-400mg/01c4c2c227e6/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "01c4c2c227e6964c3b8ab0122cb3532731b430a1b5680b11a94a9e56f9fb23af",
-  "size": 19366,
+  "checksumSha256": "03f448124439a33336c00ebd6c35e984019da5c3f3ef68a4f198f43b17ca341b",
+  "size": 14292,
   "uploadedAt": "2026-10-28T08:02:02.829Z",
   "medicineSlug": "e-cap-400-capsule-capsule-400mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:47.116Z"
 }

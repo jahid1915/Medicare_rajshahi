@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/myolax-50-tablet-50mg/9bcf4d445915/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "91debf3c93bc7161efad00f044b202a3fb64d50e7ada4a7e1582a16342ec37ea",
-  "size": 3964,
+  "checksumSha256": "739248bd6a61b69b4e7c3a1e00247225256e6555eaa84cf80bd7f21b61b95fa4",
+  "size": 8522,
   "uploadedAt": "2026-10-28T07:59:17.438Z",
   "medicineSlug": "myolax-50-tablet-50mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:42.290Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/hypomer-gel-topicalointment-topicalointment-030/235bfbed33b7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9d26c22256a55035e09de892af12bc87bb7a9a7d35059b881d930a897886f56c",
-  "size": 3986,
+  "checksumSha256": "8339743eee5e5ca01b0d2effd172de29f54b06735c5b4085755d1db20d951310",
+  "size": 7202,
   "uploadedAt": "2026-10-28T07:57:06.446Z",
   "medicineSlug": "hypomer-gel-topicalointment-topicalointment-030",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:30.387Z"
 }

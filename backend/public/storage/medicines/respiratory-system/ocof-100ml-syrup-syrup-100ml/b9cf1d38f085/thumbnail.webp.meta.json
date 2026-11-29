@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/ocof-100ml-syrup-syrup-100ml/b9cf1d38f085/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ec4fdcaf2466e412e0cb16d41a51eb35f5a3a76a914e797ef70b30991f1adba4",
-  "size": 4814,
+  "checksumSha256": "f0e3d624b1aac41238d2c7e3063840da87a7225fee4652c39d77721e82d85d4c",
+  "size": 8070,
   "uploadedAt": "2026-10-28T08:04:03.550Z",
   "medicineSlug": "ocof-100ml-syrup-syrup-100ml",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.880Z"
 }

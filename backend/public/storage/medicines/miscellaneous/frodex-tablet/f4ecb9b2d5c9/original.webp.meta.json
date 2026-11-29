@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/frodex-tablet/f4ecb9b2d5c9/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f4ecb9b2d5c945a692fb4d494caaa2900998c6d1d64e4234218c5e8bcf57f604",
-  "size": 19330,
+  "checksumSha256": "98e015ecaf82773bfd4da3eab221552129c5debc41c37bf76b28556fe80a12e4",
+  "size": 13378,
   "uploadedAt": "2026-10-28T07:55:45.251Z",
   "medicineSlug": "frodex-tablet",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:39.652Z"
 }

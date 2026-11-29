@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/anadol-plus-tablet-375mg/73a00c5650c9/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "73a00c5650c9b6253d10d8e076af593e5bd86d9669719b2dae90932044d50a9d",
-  "size": 11730,
+  "checksumSha256": "4ddad4250bf071efaaddd0a948edc827eec814166d8a12251edb378ab8652797",
+  "size": 12158,
   "uploadedAt": "2026-10-28T08:01:24.282Z",
   "medicineSlug": "anadol-plus-tablet-375mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:04.576Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/hemofix-fz-tablet-225mg/935a6937fd3b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "102f517617713eb3a0895e17bbd72a35e1f4fcbeb1f93b3cd9c1fcf37fcc7bc5",
-  "size": 5758,
+  "checksumSha256": "e45ac40d0a659020e75d3aa9711b099428c0545e3941c58fd3c8c7eb7ae44a49",
+  "size": 10018,
   "uploadedAt": "2026-10-28T07:56:27.061Z",
   "medicineSlug": "hemofix-fz-tablet-225mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.615Z"
 }

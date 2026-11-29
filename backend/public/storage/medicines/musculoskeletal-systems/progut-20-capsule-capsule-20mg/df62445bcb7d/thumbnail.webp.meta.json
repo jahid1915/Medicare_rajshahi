@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/progut-20-capsule-capsule-20mg/df62445bcb7d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c878a9b74f82f143c05278a1cad2e1dce45b923e158b080e99bcd2c98c224e8b",
-  "size": 4570,
+  "checksumSha256": "b9a6d761333414d99c940d8d8d2d1a2da27874f17af43578438d2a250c1592bd",
+  "size": 9416,
   "uploadedAt": "2026-10-28T07:59:24.550Z",
   "medicineSlug": "progut-20-capsule-capsule-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:42.736Z"
 }

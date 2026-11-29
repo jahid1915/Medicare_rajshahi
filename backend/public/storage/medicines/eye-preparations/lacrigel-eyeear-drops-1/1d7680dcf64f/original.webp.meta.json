@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/lacrigel-eyeear-drops-1/1d7680dcf64f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1d7680dcf64f0817ce1ecd88e8e9f094e1838affc1a4f64a624a4aa4e00e7a69",
-  "size": 23438,
+  "checksumSha256": "610668f980fac2820722441fe94d0b3c60f346127380619f488b6aa67efd0ec3",
+  "size": 18534,
   "uploadedAt": "2026-10-28T06:00:34.126Z",
   "medicineSlug": "lacrigel-eyeear-drops-1",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 472,
-  "height": 469
+  "height": 469,
+  "updatedAt": "2026-11-29T00:59:30.637Z"
 }

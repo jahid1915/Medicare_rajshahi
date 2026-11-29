@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/epomax-5000-injection-injection-05ml/53174cdafe2b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "be5533d0184ee09c03b7ea3ae8d5d7e2476b2d15a9c77b205c6fac0a55b8cd1d",
-  "size": 3018,
+  "checksumSha256": "e9fd0b64658cdf94341d165fa52e1dd7c6d7ae6db41febd37b25e34a430e56c7",
+  "size": 5896,
   "uploadedAt": "2026-10-28T07:56:16.792Z",
   "medicineSlug": "epomax-5000-injection-injection-05ml",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.864Z"
 }

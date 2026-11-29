@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/alneed-gold-capsule-capsule/1b2810538ae7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1192cb1b5a077c2cef7c55f06a275c94fcc8c3e3a235d6f833472fa8619bf6f4",
-  "size": 5468,
+  "checksumSha256": "d2124c6a7dcb498a4ac768819286cde2ce087b583375f6200b7be61f8f525e5f",
+  "size": 8468,
   "uploadedAt": "2026-10-28T07:56:07.973Z",
   "medicineSlug": "alneed-gold-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.327Z"
 }

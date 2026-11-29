@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/omidon-60ml-syrup-syrup-60ml/d9ae6e1bc5b7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "683007016e14009a0d53b91aad3371e84cf2a5077a8a4a26c48686eb68007429",
-  "size": 4200,
+  "checksumSha256": "2b43466d3d9de2815d4958f8aaa1ace73ae2204bf0ffc8ab4f75e17bb78723d6",
+  "size": 10236,
   "uploadedAt": "2026-10-28T08:02:59.748Z",
   "medicineSlug": "omidon-60ml-syrup-syrup-60ml",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.488Z"
 }

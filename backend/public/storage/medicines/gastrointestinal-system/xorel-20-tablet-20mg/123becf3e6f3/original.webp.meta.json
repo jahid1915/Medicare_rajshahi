@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/xorel-20-tablet-20mg/123becf3e6f3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "123becf3e6f384861351d0bf66933503b6720d160b9b6b3fd82d0a810894521b",
-  "size": 17754,
+  "checksumSha256": "1087bc6117b39dc815dc8fa923cb0522b3a1ac9acf334b9bb595c3843cdbe3fe",
+  "size": 18112,
   "uploadedAt": "2026-10-28T08:03:10.251Z",
   "medicineSlug": "xorel-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:36.421Z"
 }

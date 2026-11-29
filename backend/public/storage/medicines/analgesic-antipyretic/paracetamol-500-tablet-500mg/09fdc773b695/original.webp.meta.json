@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/paracetamol-500-tablet-500mg/09fdc773b695/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "09fdc773b695b76f8d5f88d28ac78e43cbd5994c4589511974ba555e8ea05fbd",
-  "size": 18676,
+  "checksumSha256": "5230b20b7a85026a12b5da2e4ccb6259469b9bf788d89168bcdbe14839fae786",
+  "size": 18970,
   "uploadedAt": "2026-10-28T08:01:36.717Z",
   "medicineSlug": "paracetamol-500-tablet-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:05.599Z"
 }

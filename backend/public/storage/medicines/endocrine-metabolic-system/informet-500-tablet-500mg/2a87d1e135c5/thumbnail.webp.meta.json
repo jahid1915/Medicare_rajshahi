@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/informet-500-tablet-500mg/2a87d1e135c5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "894e1d77ca0e5215fa75382e03325602c226812ecb06d1cf8b1c64e0c00e27c4",
-  "size": 4070,
+  "checksumSha256": "8cd0f300f1c5e8486a5e5ae3b93786a78d45eacd756bc6c3417dd35ffca923ac",
+  "size": 8896,
   "uploadedAt": "2026-10-28T08:00:18.986Z",
   "medicineSlug": "informet-500-tablet-500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:24.410Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/rolac-10-tablet-10mg/a2735d64230a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a2735d64230a680da07b5cff7cbd0d1dccb9bac37192a93843768c5a831a44dc",
-  "size": 16236,
+  "checksumSha256": "b276e2042bf2dad95d3b4050980c6c246a414c32544cba666829c9bf163e6ef7",
+  "size": 10346,
   "uploadedAt": "2026-10-28T07:59:27.934Z",
   "medicineSlug": "rolac-10-tablet-10mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 349
+  "height": 349,
+  "updatedAt": "2026-11-29T00:59:42.999Z"
 }

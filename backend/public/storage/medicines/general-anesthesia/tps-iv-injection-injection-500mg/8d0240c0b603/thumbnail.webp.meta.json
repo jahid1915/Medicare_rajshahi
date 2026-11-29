@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/tps-iv-injection-injection-500mg/8d0240c0b603/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9f4f8a0ab00381d588afc1c8b66f16bd4200e3f1638027779aa5f6ad6224d3c7",
-  "size": 3176,
+  "checksumSha256": "6b8d7a2f4b24d332d0db4d4d89d519e5665d7999ad7202878b2187dd9fed9271",
+  "size": 7020,
   "uploadedAt": "2026-10-28T08:05:54.594Z",
   "medicineSlug": "tps-iv-injection-injection-500mg",
   "categorySlug": "general-anesthesia",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:38.211Z"
 }

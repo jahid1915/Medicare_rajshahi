@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/noclog-75-tablet-75mg/f4070f49638a/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "361ace41648b7e28237b6e350b1f561d9c8245da26153cdb14dd0370e0fae54d",
-  "size": 4686,
+  "checksumSha256": "3a4012887c7003e565fe1be5fe66e96421f89e0eeeb46a5d879f2608b4646bf1",
+  "size": 8058,
   "uploadedAt": "2026-10-28T07:54:55.111Z",
   "medicineSlug": "noclog-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.697Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/b126-tablet/162d22dcc250/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9d5c68cb8a1ae7453b20f0d3ceee9a3e1f49fc97153bc9f001282c3e43566d01",
-  "size": 4490,
+  "checksumSha256": "e24ebe73939aa0d016b8f0b9c9f27a8d884025941c37337b4721f1064d7120ed",
+  "size": 5660,
   "uploadedAt": "2026-10-28T08:01:48.412Z",
   "medicineSlug": "b126-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:46.176Z"
 }

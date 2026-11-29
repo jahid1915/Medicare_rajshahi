@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/thiopen-500-injection-injection-500mg/db46708d4b40/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7cf9164bf15498f289a3e30ac2100a504bc548839c58954c1057e8019865e9f7",
-  "size": 2026,
+  "checksumSha256": "a979c8025862034aced971316a6c974681a47e547553d7121e1d4697be9ac6ac",
+  "size": 2756,
   "uploadedAt": "2026-10-28T08:05:50.215Z",
   "medicineSlug": "thiopen-500-injection-injection-500mg",
   "categorySlug": "general-anesthesia",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:37.926Z"
 }

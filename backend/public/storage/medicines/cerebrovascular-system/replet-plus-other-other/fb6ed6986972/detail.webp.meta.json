@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/replet-plus-other-other/fb6ed6986972/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "63497e109c88f5d6fbab035a299453dce5ff085bd1a9871a0d475e8dacec8aef",
-  "size": 13130,
+  "checksumSha256": "acac37a60bdf202f5542bbc554a35a5511524e104b51e4e30f69150bcb96d56f",
+  "size": 21424,
   "uploadedAt": "2026-10-28T07:55:12.454Z",
   "medicineSlug": "replet-plus-other-other",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:16.753Z"
 }

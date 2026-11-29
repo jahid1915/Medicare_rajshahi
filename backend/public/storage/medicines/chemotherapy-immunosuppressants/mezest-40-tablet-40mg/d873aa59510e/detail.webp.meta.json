@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/mezest-40-tablet-40mg/d873aa59510e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9d28bb620da130ca9603d1bc141ac173d9e728d59585769e1954d93d6849895c",
-  "size": 14604,
+  "checksumSha256": "9f7789b2359b5a0d8ed836561bc60d9a426eab9b06a6a418aad0b9dbf9e32fd6",
+  "size": 22802,
   "uploadedAt": "2026-10-28T07:58:45.337Z",
   "medicineSlug": "mezest-40-tablet-40mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:19.668Z"
 }

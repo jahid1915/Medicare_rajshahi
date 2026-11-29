@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/acifix-20-tablet-20mg/e8bcbf157f52/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3aad7a0acd15e733a9ceb27c2a0946311c08c1fad23033ac242ecbd7a3e5ca2d",
-  "size": 9444,
+  "checksumSha256": "663bdd7d48a58bf1a946e1ba15cf8e453a8c37db7fae3bafc2f1396889ba2ebd",
+  "size": 15014,
   "uploadedAt": "2026-10-28T08:02:29.586Z",
   "medicineSlug": "acifix-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:33.451Z"
 }

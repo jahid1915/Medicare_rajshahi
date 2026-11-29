@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/gelora-gel-topicalointment-topicalointment-2/0fd507ed3e82/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0fd507ed3e827e5b5278fcf5c93c239fc2f853b7ab962c14013ca4485f9fd840",
-  "size": 10716,
+  "checksumSha256": "158a47ec367520806e1f9a94db701fd8db2205b6debf6ca5304f47f139f38b55",
+  "size": 10422,
   "uploadedAt": "2026-10-28T07:57:51.348Z",
   "medicineSlug": "gelora-gel-topicalointment-topicalointment-2",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 310
+  "height": 310,
+  "updatedAt": "2026-11-29T00:59:27.175Z"
 }

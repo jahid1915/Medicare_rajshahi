@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/exium-mups-20-tablet-20mg/8a997316115c/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "31c2fbe0a4b014ffe1257908c003464934d3930c922f00aa6e44a2be539b031d",
-  "size": 14148,
+  "checksumSha256": "dad8de82fdd7a7765b630d96307227d76a8ed9a5cf2126bc426d547947c436ac",
+  "size": 23468,
   "uploadedAt": "2026-10-28T07:59:01.459Z",
   "medicineSlug": "exium-mups-20-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:41.414Z"
 }

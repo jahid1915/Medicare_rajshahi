@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/supravit-m-capsule-capsule/d06170e7fdf1/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d06170e7fdf150ed0b5d52ca352f3c1cb9da392c56ec88df293b326748b4a590",
-  "size": 18108,
+  "checksumSha256": "5dec018a8b89de69b259c3640daf5ce851c8c6b994a6e4c3bac8c3465a14e71a",
+  "size": 13416,
   "uploadedAt": "2026-10-28T07:56:47.415Z",
   "medicineSlug": "supravit-m-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:08.786Z"
 }

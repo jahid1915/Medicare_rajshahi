@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/dialiptin-m-500-tablet-500mg50mg/3e4973542227/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3e49735422273bcc329bd23059ad90e6ce35dc1d07f8f6d9f6290b4630641951",
-  "size": 12194,
+  "checksumSha256": "b22d0d8565857c4730e992ae04417922a6cacfd5f137517b40e5f879ac68e572",
+  "size": 12340,
   "uploadedAt": "2026-10-28T08:00:10.532Z",
   "medicineSlug": "dialiptin-m-500-tablet-500mg50mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 346
+  "height": 346,
+  "updatedAt": "2026-11-29T00:59:23.785Z"
 }

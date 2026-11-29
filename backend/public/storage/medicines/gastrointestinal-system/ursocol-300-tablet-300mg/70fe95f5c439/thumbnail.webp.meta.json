@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/ursocol-300-tablet-300mg/70fe95f5c439/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "444f6ff3a68dc98dbf78402f0f08389e425adacaf97f401605220b8b0982f620",
-  "size": 5740,
+  "checksumSha256": "58e810e74465e6dc408106f4e2d3fba4940e8b6e9d74bb3431d3b0d13942d8f6",
+  "size": 11508,
   "uploadedAt": "2026-10-28T08:03:07.583Z",
   "medicineSlug": "ursocol-300-tablet-300mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:36.197Z"
 }

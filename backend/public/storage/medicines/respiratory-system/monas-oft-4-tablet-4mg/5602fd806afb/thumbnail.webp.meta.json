@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/monas-oft-4-tablet-4mg/5602fd806afb/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "887e42d1e89d902281e57a93d0bab57e7c03ea44f1cd947e2e07c273501c0ecd",
-  "size": 3814,
+  "checksumSha256": "c8b5aa861b1c1647ec7d1a3b0283754992737604de5ae461d9dc916c3df7d459",
+  "size": 8568,
   "uploadedAt": "2026-10-28T08:03:55.899Z",
   "medicineSlug": "monas-oft-4-tablet-4mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.311Z"
 }

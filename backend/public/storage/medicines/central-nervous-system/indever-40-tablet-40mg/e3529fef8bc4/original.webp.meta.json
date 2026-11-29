@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/indever-40-tablet-40mg/e3529fef8bc4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e3529fef8bc4858735f32156a26860428a79fcf21dbd56db3e4b3755488d2e0a",
-  "size": 16430,
+  "checksumSha256": "d2ea3e254175136103aa3abede51668694b574a1d6dc0a492c4e6cfe287a0c65",
+  "size": 16142,
   "uploadedAt": "2026-10-28T07:59:41.290Z",
   "medicineSlug": "indever-40-tablet-40mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:13.009Z"
 }

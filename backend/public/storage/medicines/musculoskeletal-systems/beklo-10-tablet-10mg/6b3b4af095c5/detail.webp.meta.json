@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/beklo-10-tablet-10mg/6b3b4af095c5/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6a24c288817eb63cdbdab761a319971981ad6524fb67891051e13238c37eb8a4",
-  "size": 16556,
+  "checksumSha256": "839107d582ec9140feab0673cc2277f8c6ba03124d0f37a84dbded057596dd7c",
+  "size": 25850,
   "uploadedAt": "2026-10-28T07:58:55.749Z",
   "medicineSlug": "beklo-10-tablet-10mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:41.042Z"
 }

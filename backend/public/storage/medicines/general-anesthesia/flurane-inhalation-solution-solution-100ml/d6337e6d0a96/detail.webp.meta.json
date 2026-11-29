@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/flurane-inhalation-solution-solution-100ml/d6337e6d0a96/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3f6a0c68c64c84a53fb0fcbfae73c2d63567964c95353d5de7c66c243faf752d",
-  "size": 8628,
+  "checksumSha256": "2577935a5ae9985fe1ac9f86a5cf9e55dfc5fef3827623f09ec81c87df075deb",
+  "size": 5552,
   "uploadedAt": "2026-10-28T08:05:33.514Z",
   "medicineSlug": "flurane-inhalation-solution-solution-100ml",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:36.756Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/mecolagin-05-tablet-05mg/7f4cc91bf3f3/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6e606be40bdb8ca0828407cacc9103b69005f0cc7d5ed2e858c82984d5264404",
-  "size": 6026,
+  "checksumSha256": "29c49dc64c0bf8a3d7f3a188a8dcb8f11f2e1f3408afc6448b8be49e35b6558c",
+  "size": 9474,
   "uploadedAt": "2026-10-28T07:56:33.781Z",
   "medicineSlug": "mecolagin-05-tablet-05mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.978Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/afrodic-tablet/fda35db78265/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "da616223fabf7a034e899b77dd174fca5d4af9686cd1dcf166daf6612fa1312e",
-  "size": 4226,
+  "checksumSha256": "e43f86ec8acc144984e3cd482758beb9be8e044c13737f246f6e2aec88125a81",
+  "size": 6638,
   "uploadedAt": "2026-10-28T07:55:24.201Z",
   "medicineSlug": "afrodic-tablet",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:38.547Z"
 }

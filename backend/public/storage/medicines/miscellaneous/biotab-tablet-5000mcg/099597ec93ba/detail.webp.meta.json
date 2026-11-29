@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/biotab-tablet-5000mcg/099597ec93ba/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5f46009615b38f2c53590a00d2e91829e3909aba52e0c10c5fccf66cd943076a",
-  "size": 13742,
+  "checksumSha256": "53c806f51db6d4832ed04b1da8105ea63cfc11cc8f6b1082a5e2012cadcc03b8",
+  "size": 14798,
   "uploadedAt": "2026-10-28T07:55:28.410Z",
   "medicineSlug": "biotab-tablet-5000mcg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:38.781Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/pevisone-10gm-cream-topicalointment-topicalointment-10gm/d4c4e4c1e181/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d4c4e4c1e181b39de01fae347814319dfb57a996abe4331b4f6bfec2e7e7733d",
-  "size": 20398,
+  "checksumSha256": "087bcbf420468730073919fa01a80df21ec978fc85874f9fd698076d0a0a4dcc",
+  "size": 15250,
   "uploadedAt": "2026-10-28T08:01:07.807Z",
   "medicineSlug": "pevisone-10gm-cream-topicalointment-topicalointment-10gm",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:22.334Z"
 }

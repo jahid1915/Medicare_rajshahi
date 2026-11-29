@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/zif-forte-capsule-capsule/509a932a5da7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "509a932a5da777cbcf43147f792d2a95796056640159468d5b81ce94e39b93de",
-  "size": 16046,
+  "checksumSha256": "8d78f287e29942ab420950c29d14084bbcb6f088962040b7029e8485c439a1f5",
+  "size": 11628,
   "uploadedAt": "2026-10-28T07:56:53.335Z",
   "medicineSlug": "zif-forte-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 345
+  "height": 345,
+  "updatedAt": "2026-11-29T00:59:09.159Z"
 }

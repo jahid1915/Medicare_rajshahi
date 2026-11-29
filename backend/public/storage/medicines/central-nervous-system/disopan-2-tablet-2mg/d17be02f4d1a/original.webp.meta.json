@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/disopan-2-tablet-2mg/d17be02f4d1a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d17be02f4d1ab3ab035ac2bea78f8d52572b6c59009bb5bdaf1233506e5cd2d3",
-  "size": 19648,
+  "checksumSha256": "2f73b09a0f6ffcb37344ff2291efd47da13d7db37177c805ea1b3f767514e55c",
+  "size": 19520,
   "uploadedAt": "2026-10-28T07:59:35.395Z",
   "medicineSlug": "disopan-2-tablet-2mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:12.586Z"
 }

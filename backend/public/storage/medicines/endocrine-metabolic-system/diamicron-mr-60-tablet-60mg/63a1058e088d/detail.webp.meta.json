@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/diamicron-mr-60-tablet-60mg/63a1058e088d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e06b2a0b16c5146179e623bd44b36aa19c08945c2e084302829516423ad7af40",
-  "size": 17366,
+  "checksumSha256": "1338a77730663c9e9b883a62cc46c1910962e7bc99c65219174fb79233acc261",
+  "size": 28254,
   "uploadedAt": "2026-10-28T08:00:12.166Z",
   "medicineSlug": "diamicron-mr-60-tablet-60mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:23.918Z"
 }

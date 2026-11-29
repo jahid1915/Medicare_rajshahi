@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/diamicron-mr-30-tablet-30mg/8e17da1dec3e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8e17da1dec3e0d9ea61a284c0dbe705cbd19a4b20c5a4e3eb327b2bd83ac34d6",
-  "size": 17590,
+  "checksumSha256": "045c279a9b36c5178bff6f35c4162920823e4594f76f85c2cd2400c34bd01793",
+  "size": 16098,
   "uploadedAt": "2026-10-28T08:00:11.376Z",
   "medicineSlug": "diamicron-mr-30-tablet-30mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:23.854Z"
 }

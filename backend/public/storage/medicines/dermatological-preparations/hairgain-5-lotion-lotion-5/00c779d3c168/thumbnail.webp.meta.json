@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/hairgain-5-lotion-lotion-5/00c779d3c168/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "60bf2506c2f6c8bd8414310af73bcfbdc82379b42325d9a1fb7844ddadae26df",
-  "size": 5266,
+  "checksumSha256": "b7a0ae92d556c76a92c8e245fa330133e7912bff13b35c31753df3ef34c0b722",
+  "size": 11600,
   "uploadedAt": "2026-10-28T08:00:57.991Z",
   "medicineSlug": "hairgain-5-lotion-lotion-5",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:21.529Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/bestfresh-drop-eyeear-drops-eyeear-drops/e551063cf6c6/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e551063cf6c6bbaf3c9727c060871e7d33b778731a5f133511538c51a9c5c583",
-  "size": 16072,
+  "checksumSha256": "625c0e3f64b56e81ac8d3097fc2d55014296fc08473b155498e4ce90f9227987",
+  "size": 11364,
   "uploadedAt": "2026-10-28T07:56:58.995Z",
   "medicineSlug": "bestfresh-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:29.290Z"
 }

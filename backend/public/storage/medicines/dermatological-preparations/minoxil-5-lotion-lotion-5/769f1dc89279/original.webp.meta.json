@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/minoxil-5-lotion-lotion-5/769f1dc89279/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "769f1dc8927983731e66541084e9ce67dca300ccd8e7451438d8fc09572173de",
-  "size": 17720,
+  "checksumSha256": "66484daab305577201583595e239a68fa5c93bdd16f559e2dccf3540a1118e54",
+  "size": 17650,
   "uploadedAt": "2026-10-28T08:01:05.962Z",
   "medicineSlug": "minoxil-5-lotion-lotion-5",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:22.206Z"
 }

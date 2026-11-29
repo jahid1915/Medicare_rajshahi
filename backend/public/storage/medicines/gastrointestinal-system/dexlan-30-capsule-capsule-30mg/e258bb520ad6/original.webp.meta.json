@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/dexlan-30-capsule-capsule-30mg/e258bb520ad6/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e258bb520ad64947f64f6d82140b74e4b3a55222fd6f3d6c6030ab19b568e665",
-  "size": 17098,
+  "checksumSha256": "de22d8c44cc0ac3d5a02495eca1ece730ddf3102e40887c9765a389e8731d761",
+  "size": 17590,
   "uploadedAt": "2026-10-28T08:02:37.041Z",
   "medicineSlug": "dexlan-30-capsule-capsule-30mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 345
+  "height": 345,
+  "updatedAt": "2026-11-29T00:59:33.956Z"
 }

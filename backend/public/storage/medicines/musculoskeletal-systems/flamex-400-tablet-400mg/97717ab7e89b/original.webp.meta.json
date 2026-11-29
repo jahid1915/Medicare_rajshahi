@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/flamex-400-tablet-400mg/97717ab7e89b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "97717ab7e89b2798a67b33bbad51fa924439b6ced9df815b007211589515e3a5",
-  "size": 19850,
+  "checksumSha256": "474cd6d2349069b85d472fb2df818596d0395a9dcef5843f21123fbd904b9eb6",
+  "size": 19336,
   "uploadedAt": "2026-10-28T07:59:04.833Z",
   "medicineSlug": "flamex-400-tablet-400mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:41.600Z"
 }

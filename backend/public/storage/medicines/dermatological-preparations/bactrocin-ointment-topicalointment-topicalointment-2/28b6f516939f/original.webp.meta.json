@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/bactrocin-ointment-topicalointment-topicalointment-2/28b6f516939f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "28b6f516939f8b68f5028a15e85a09950b4071eff3a5327c8f29815dbffd059e",
-  "size": 12158,
+  "checksumSha256": "9b9ec2bda68c701857b1e4cfbb278f31131b225de1a34bedafbc9b4055c104dc",
+  "size": 11722,
   "uploadedAt": "2026-10-28T08:00:45.304Z",
   "medicineSlug": "bactrocin-ointment-topicalointment-topicalointment-2",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 328
+  "height": 328,
+  "updatedAt": "2026-11-29T00:59:20.688Z"
 }

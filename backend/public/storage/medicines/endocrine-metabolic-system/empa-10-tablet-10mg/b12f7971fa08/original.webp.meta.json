@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/empa-10-tablet-10mg/b12f7971fa08/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b12f7971fa08f33d7824df1e737863eb6230b3c82da8887fb4836130d32660a8",
-  "size": 19152,
+  "checksumSha256": "39183d09054729172725cc1d540d3c9f3d7c95079579060e89f4f902ba1ccfa1",
+  "size": 18844,
   "uploadedAt": "2026-10-28T08:00:14.335Z",
   "medicineSlug": "empa-10-tablet-10mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:24.106Z"
 }

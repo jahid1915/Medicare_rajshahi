@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/volinac-gel-topicalointment-topicalointment-50gm/119c5abeac64/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "119c5abeac6471d9489875cb88f43b46f686a7274554f9968d35bdca0afa83c5",
-  "size": 18266,
+  "checksumSha256": "dfa6af902b146cac5838763863753fb21fb25fc27ae8660f586bde90dea7efc0",
+  "size": 12220,
   "uploadedAt": "2026-10-28T07:59:30.324Z",
   "medicineSlug": "volinac-gel-topicalointment-topicalointment-50gm",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:43.176Z"
 }

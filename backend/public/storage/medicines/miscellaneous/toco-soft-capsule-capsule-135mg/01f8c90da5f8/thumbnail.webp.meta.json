@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/toco-soft-capsule-capsule-135mg/01f8c90da5f8/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a5e447b54eb4cc19348a20d6dda1ba3706b66068d157e0c5ecc568d663dfb481",
-  "size": 4016,
+  "checksumSha256": "19dbaebebb8df44c2e37b444d8b2ae8656a751e1cdc0ef07080eeecddceebfab",
+  "size": 4472,
   "uploadedAt": "2026-10-28T07:56:06.829Z",
   "medicineSlug": "toco-soft-capsule-capsule-135mg",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:40.984Z"
 }

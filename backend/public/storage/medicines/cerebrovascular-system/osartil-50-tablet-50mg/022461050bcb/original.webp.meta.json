@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/osartil-50-tablet-50mg/022461050bcb/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "022461050bcb4e65288fd6350e5ba93398aa3a855b036e1fc5a31791b55f3648",
-  "size": 20678,
+  "checksumSha256": "eabc1c95252f9b6339111d04d8714df5332b4d744e2c9d87fc813f1e4d225366",
+  "size": 20466,
   "uploadedAt": "2026-10-28T07:55:06.332Z",
   "medicineSlug": "osartil-50-tablet-50mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:16.361Z"
 }

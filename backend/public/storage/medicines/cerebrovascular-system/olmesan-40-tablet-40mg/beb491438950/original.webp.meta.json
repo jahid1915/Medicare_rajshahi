@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/olmesan-40-tablet-40mg/beb491438950/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "beb491438950d04a186e1adc58a8412e4bb77ed25324a5846a6a395d74423f84",
-  "size": 17692,
+  "checksumSha256": "89e2ece109adfa1837122826a482f66bbfeead27349a943bfe4ef5ec98fbd4ba",
+  "size": 17968,
   "uploadedAt": "2026-10-28T07:55:01.433Z",
   "medicineSlug": "olmesan-40-tablet-40mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:16.099Z"
 }

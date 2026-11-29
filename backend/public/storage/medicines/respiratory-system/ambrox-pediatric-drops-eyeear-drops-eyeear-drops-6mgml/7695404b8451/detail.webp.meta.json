@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml/7695404b8451/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "42f400257e2bf11280ee0ed24b209f3fd49f5f5f6353801bcd4f367ef20b192f",
-  "size": 10972,
+  "checksumSha256": "a22dd7662d942c2237373b12cbd927b31c4254f061c662724ea8d65c14d00aaa",
+  "size": 19554,
   "uploadedAt": "2026-10-28T08:03:43.917Z",
   "medicineSlug": "ambrox-pediatric-drops-eyeear-drops-eyeear-drops-6mgml",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:43.236Z"
 }

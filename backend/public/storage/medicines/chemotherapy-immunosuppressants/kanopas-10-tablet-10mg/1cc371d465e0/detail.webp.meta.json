@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/kanopas-10-tablet-10mg/1cc371d465e0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d28f44dd70325b4fe582fcc9af1c4a176a6d8bfb2cfc25162d6d36475736f9e1",
-  "size": 10750,
+  "checksumSha256": "b80fcfaee4c4e614bd017d59afabf333d53154ded411685a4493b2f3d96af300",
+  "size": 16226,
   "uploadedAt": "2026-10-28T07:58:31.955Z",
   "medicineSlug": "kanopas-10-tablet-10mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:18.644Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/tryptin-10-tablet-10mg/47f69ea837ef/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "47f69ea837ef38d4012f732e8e221f8f09377a024c346d5ce1011e8ec19feb66",
-  "size": 13994,
+  "checksumSha256": "a88928ccd2e7a48e2be0c1020f38234b3f4dfca2fb1b0922284ba8cfceeea024",
+  "size": 14778,
   "uploadedAt": "2026-10-28T07:59:56.800Z",
   "medicineSlug": "tryptin-10-tablet-10mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 341
+  "height": 341,
+  "updatedAt": "2026-11-29T00:59:14.101Z"
 }

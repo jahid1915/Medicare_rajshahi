@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/montril-10-tablet-10mg/2809429347c5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a635b0a682538ba8b7f00f0ca6395a58f9586e5cb450c37d07836ac0491f91ac",
-  "size": 3652,
+  "checksumSha256": "d6c6a7500e2c04a60dd0b8202a24da4b26495f0a840047a6b25f1eba30968f48",
+  "size": 7532,
   "uploadedAt": "2026-10-28T08:04:02.122Z",
   "medicineSlug": "montril-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.751Z"
 }

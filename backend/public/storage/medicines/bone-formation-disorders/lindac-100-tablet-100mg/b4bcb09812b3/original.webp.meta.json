@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/lindac-100-tablet-100mg/b4bcb09812b3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b4bcb09812b377800194c407da4c52235ea04cee2ad57daecaa3dada6c00f940",
-  "size": 17526,
+  "checksumSha256": "cf8806c05f49caee0586410f6ed62db535339c85e674e13109128a39776e0f3a",
+  "size": 12830,
   "uploadedAt": "2026-10-28T08:04:48.860Z",
   "medicineSlug": "lindac-100-tablet-100mg",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:11.453Z"
 }

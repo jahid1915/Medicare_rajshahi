@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/viodin-10-15ml-solution-solution-10/313153ed6556/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2fa09ec63870303f8f2b81103b877979adc9361b28018e857a5919dd962f91cc",
-  "size": 3838,
+  "checksumSha256": "12b0c7a6d0253e08d75e0b7b7ccedb374cc1a5760d52aee59733d1a01b92f164",
+  "size": 6774,
   "uploadedAt": "2026-10-28T08:01:16.649Z",
   "medicineSlug": "viodin-10-15ml-solution-solution-10",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.998Z"
 }

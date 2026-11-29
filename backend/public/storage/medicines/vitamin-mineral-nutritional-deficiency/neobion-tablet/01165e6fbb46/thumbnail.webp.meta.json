@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neobion-tablet/01165e6fbb46/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1dea910fd04f5bcbff6cf9e79ab1c96dfd5d6a8d8af7bbc88fc127ebe350c416",
-  "size": 4284,
+  "checksumSha256": "2310f7071a80f352eebe0e04b0189487442512e26a79ef64d53a80a8bbf4671b",
+  "size": 6704,
   "uploadedAt": "2026-10-28T08:02:12.291Z",
   "medicineSlug": "neobion-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:47.694Z"
 }

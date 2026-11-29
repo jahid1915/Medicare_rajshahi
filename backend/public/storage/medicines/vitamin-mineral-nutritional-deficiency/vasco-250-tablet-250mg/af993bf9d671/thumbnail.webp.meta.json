@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vasco-250-tablet-250mg/af993bf9d671/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1baa43a5c9cc26f8aafb47ee57f7be9949a0d813d7ebde7ff12930101c0b5ce8",
-  "size": 4948,
+  "checksumSha256": "cd8a6055c4a5d2baf599ced88995746edaa1a291fe3764bb2d85d3481626013f",
+  "size": 6658,
   "uploadedAt": "2026-10-28T08:02:23.578Z",
   "medicineSlug": "vasco-250-tablet-250mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.437Z"
 }

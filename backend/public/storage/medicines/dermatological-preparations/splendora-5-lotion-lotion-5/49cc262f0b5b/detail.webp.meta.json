@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/splendora-5-lotion-lotion-5/49cc262f0b5b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "36f32cceb625f96937b6edf52b6377c79f900f3019dfebbb4806279c4d46ae88",
-  "size": 11346,
+  "checksumSha256": "5807543ba873ce68f268996c7df94adb8ebc33f6a71ab8cdb475f4b5d2455e79",
+  "size": 22034,
   "uploadedAt": "2026-10-28T08:01:10.683Z",
   "medicineSlug": "splendora-5-lotion-lotion-5",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:22.509Z"
 }

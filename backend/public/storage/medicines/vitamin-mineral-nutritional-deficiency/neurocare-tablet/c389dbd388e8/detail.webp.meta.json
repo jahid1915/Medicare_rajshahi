@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neurocare-tablet/c389dbd388e8/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a9197cf00c330f6f061bc8213078f17642d15cb0864e8300336b525f1881b521",
-  "size": 12808,
+  "checksumSha256": "cbfb20994367ff7f40247db8db23c1abfdef2942b5d3e000b6296c1f67b68462",
+  "size": 20058,
   "uploadedAt": "2026-10-28T08:02:16.250Z",
   "medicineSlug": "neurocare-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.897Z"
 }

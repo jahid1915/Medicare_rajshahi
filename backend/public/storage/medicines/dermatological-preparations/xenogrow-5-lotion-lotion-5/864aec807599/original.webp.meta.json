@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/xenogrow-5-lotion-lotion-5/864aec807599/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "864aec807599b053f9f885e21f6788b4284e684dc4dd1d7c89bdc3f0cd79f37d",
-  "size": 13390,
+  "checksumSha256": "8f841b0c5a2fb9d6d7311d010c7bf2a10a99a508231a5c008e76afd86eed07de",
+  "size": 13300,
   "uploadedAt": "2026-10-28T08:01:18.049Z",
   "medicineSlug": "xenogrow-5-lotion-lotion-5",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:23.121Z"
 }

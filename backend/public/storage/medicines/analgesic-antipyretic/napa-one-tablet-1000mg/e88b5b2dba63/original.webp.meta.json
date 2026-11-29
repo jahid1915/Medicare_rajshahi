@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/napa-one-tablet-1000mg/e88b5b2dba63/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e88b5b2dba633a017822d5f052de620007a6426f7cbd2481418e0c58a5b001dd",
-  "size": 12270,
+  "checksumSha256": "e8fd8611633136e1bb6f6b38cc0944fe7a209962801a715dc34ca795aa591ed4",
+  "size": 12066,
   "uploadedAt": "2026-10-28T08:01:31.948Z",
   "medicineSlug": "napa-one-tablet-1000mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:05.217Z"
 }

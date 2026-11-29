@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff/a21da7d48d4e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a21da7d48d4edfe50426c0b1f65b386635b787ec2310bda3db1cf2f96e54ed8e",
-  "size": 14772,
+  "checksumSha256": "e79665abbed249f4fc75b399d57b573d3ed7a25f7a8cf32af067c36f9bbd69b1",
+  "size": 14130,
   "uploadedAt": "2026-10-28T08:03:46.830Z",
   "medicineSlug": "bexitrol-f-25250-hfa-inhaler-inhaler-250mcgpuff",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:43.490Z"
 }

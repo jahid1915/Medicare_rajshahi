@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/feviz-plus-capsule-capsule/38441679e325/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "97fe27a9c23b825997f92f222d252567522758325c4b441edb6221da83116b3c",
-  "size": 4750,
+  "checksumSha256": "7c4d666d87f9b801d1f2828d32d809742c54d3610833c734bafe2b08efa703d6",
+  "size": 6048,
   "uploadedAt": "2026-10-28T07:56:24.362Z",
   "medicineSlug": "feviz-plus-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.401Z"
 }

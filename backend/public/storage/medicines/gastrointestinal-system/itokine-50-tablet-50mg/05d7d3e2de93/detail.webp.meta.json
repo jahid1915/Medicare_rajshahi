@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/itokine-50-tablet-50mg/05d7d3e2de93/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "152d6cd953e08f9dae73591f7eac5b7bdb2f8b1df7b8dfa7af6f895c89866f47",
-  "size": 15478,
+  "checksumSha256": "7c5d344030bbb8d500d63492e1e71dd24a77634d3a00f233eae5b3ddccd3b0f1",
+  "size": 21492,
   "uploadedAt": "2026-10-28T08:02:53.976Z",
   "medicineSlug": "itokine-50-tablet-50mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:35.023Z"
 }

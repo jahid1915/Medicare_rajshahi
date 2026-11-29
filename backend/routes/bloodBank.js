@@ -1239,4 +1239,41 @@ router.patch('/inventory/update', async (req, res) => {
   }
 });
 
+// GET /api/blood/requests/:id/pdf - Download Blood Bank Screening & Cross-Match PDF Report
+router.get('/requests/:id/pdf', protect, async (req, res) => {
+  try {
+    const idParam = req.params.id;
+    const mongoose = require('mongoose');
+    let reqDoc = null;
+    if (mongoose.isValidObjectId(idParam)) {
+      reqDoc = await BloodRequest.findById(idParam).lean();
+    }
+    if (!reqDoc) {
+      reqDoc = await BloodRequest.findOne({ requestId: idParam }).lean();
+    }
+    if (!reqDoc && memoryRequests.has(idParam)) {
+      reqDoc = memoryRequests.get(idParam);
+    }
+    if (!reqDoc) {
+      return res.status(404).json({ success: false, message: 'Blood request not found' });
+    }
+
+    const { generateBloodBankReportPdf } = require('../services/pdfService');
+    const org = reqDoc.organizationId ? await BloodOrganization.findById(reqDoc.organizationId).lean().catch(() => null) : null;
+    const pdfBuffer = await generateBloodBankReportPdf(reqDoc, org, req.user);
+
+    res.set({
+      'Cache-Control': 'no-store',
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="Blood-Bank-Report-${reqDoc.requestId || reqDoc._id}.pdf"`,
+      'Content-Length': pdfBuffer.length,
+      'X-Content-Type-Options': 'nosniff'
+    });
+    return res.end(pdfBuffer);
+  } catch (error) {
+    console.error('Error generating blood bank report PDF:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
 module.exports = router;

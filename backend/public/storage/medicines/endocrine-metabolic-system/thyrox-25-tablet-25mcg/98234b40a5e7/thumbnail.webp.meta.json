@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/thyrox-25-tablet-25mcg/98234b40a5e7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d92c7fd8122ee5b48c57ff5086d0781a4be50c0e71fc659c439992e20737d93d",
-  "size": 4998,
+  "checksumSha256": "5f196c704a62709021d9eb0d595f38652c90f18a9cd4790950ae7bb9c8a41bbe",
+  "size": 10592,
   "uploadedAt": "2026-10-28T08:00:41.978Z",
   "medicineSlug": "thyrox-25-tablet-25mcg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:25.902Z"
 }

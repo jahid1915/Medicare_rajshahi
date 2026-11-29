@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/fitvit-capsule-capsule/cf6077fbaa6d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cf6077fbaa6d3d419732b0db970032d20176c157154b84aaec2001062876eb90",
-  "size": 14050,
+  "checksumSha256": "30eeb1214909993254f242115500dc578a5ea242d0665d8ca86f196e4170fcd2",
+  "size": 9562,
   "uploadedAt": "2026-10-28T07:55:42.439Z",
   "medicineSlug": "fitvit-capsule-capsule",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:39.460Z"
 }

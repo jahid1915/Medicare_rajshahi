@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/dicaltrol-plus-tablet-025mcg252mg/3c3b797924f5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3c3b797924f5820954a82e2131de858085e95454988797dc7c7b70982d7bd24e",
-  "size": 16798,
+  "checksumSha256": "be760a8f937b99e3359d0ae6e551c5993b128d1c56117de801e6c8e445c89d15",
+  "size": 12010,
   "uploadedAt": "2026-10-28T08:02:00.901Z",
   "medicineSlug": "dicaltrol-plus-tablet-025mcg252mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:47.004Z"
 }

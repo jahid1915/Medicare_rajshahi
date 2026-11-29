@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/max-d-1000-tablet-1000iu/6baf1764f48f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6baf1764f48fb22c9bd710c3f0a74854d980999f2af8de4f13eb7287e4a24030",
-  "size": 17396,
+  "checksumSha256": "d62a385327339bbe2112175fa84bf5bf8a0fe7660ad77718665993d72c0ec914",
+  "size": 12934,
   "uploadedAt": "2026-10-28T08:04:51.288Z",
   "medicineSlug": "max-d-1000-tablet-1000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 345
+  "height": 345,
+  "updatedAt": "2026-11-29T00:59:11.672Z"
 }

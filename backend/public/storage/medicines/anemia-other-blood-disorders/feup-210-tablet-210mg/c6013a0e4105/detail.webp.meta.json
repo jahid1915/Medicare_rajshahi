@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/feup-210-tablet-210mg/c6013a0e4105/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d704b3418928e9f996fcf3ab2b8a9f5d9aafe4fd33236a1592af5ea6b2285df8",
-  "size": 18524,
+  "checksumSha256": "227320f1a5cb807481cccd3bb855c1fa0a041bc7a78cff44cfd3c3c4864b5252",
+  "size": 23418,
   "uploadedAt": "2026-10-28T07:56:23.221Z",
   "medicineSlug": "feup-210-tablet-210mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:07.337Z"
 }

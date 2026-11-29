@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/apit-40-tablet-40mg/9ef7d6daf97b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e955f432344d0e786b19bfb56b505b36f5c5b43d7c8b22cda191ff66ad44d7b5",
-  "size": 3624,
+  "checksumSha256": "1d3b39d5d358a75f0b0eb63346e0a32b85df55b9b3e6c85972667bbd0ea75f01",
+  "size": 7960,
   "uploadedAt": "2026-10-28T07:58:17.298Z",
   "medicineSlug": "apit-40-tablet-40mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.607Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/zolium-05-tablet-05mg/60cadce68b9f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "60cadce68b9f4c31e7349c9c0b53ccbd5e9cdb960303b9b6369ce9f0988eed8b",
-  "size": 14158,
+  "checksumSha256": "3ce2ad81caa410600147290e1d1d177eea3d3c91d31878dc8a3231c97ed114f4",
+  "size": 14774,
   "uploadedAt": "2026-10-28T07:59:59.786Z",
   "medicineSlug": "zolium-05-tablet-05mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:14.304Z"
 }

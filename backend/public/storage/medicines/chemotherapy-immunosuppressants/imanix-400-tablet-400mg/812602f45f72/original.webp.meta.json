@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/imanix-400-tablet-400mg/812602f45f72/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "812602f45f726293d07dc30c6f8aa122d8cc0b12527c77359346fce55012236e",
-  "size": 9106,
+  "checksumSha256": "90796ef98dc881d12c5f258381b0f95aa3395b162dcb058fc5c92f485b567f08",
+  "size": 9410,
   "uploadedAt": "2026-10-28T07:58:30.217Z",
   "medicineSlug": "imanix-400-tablet-400mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 349
+  "height": 349,
+  "updatedAt": "2026-11-29T00:59:18.510Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/biofol-5-tablet-5mg/eb9cf258a729/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "829b211495dfc0348757dcff26e94e9bff23fdf96432ed410ccad964d60d8782",
-  "size": 14910,
+  "checksumSha256": "bc3dba33027533bb04bace8a906abce530276c290a595e3375bf2930d25be8a9",
+  "size": 16826,
   "uploadedAt": "2026-10-28T08:01:51.075Z",
   "medicineSlug": "biofol-5-tablet-5mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:46.397Z"
 }

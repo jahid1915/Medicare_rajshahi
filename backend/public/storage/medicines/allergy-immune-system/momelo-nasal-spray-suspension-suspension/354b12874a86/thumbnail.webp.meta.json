@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/momelo-nasal-spray-suspension-suspension/354b12874a86/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d02650b668ada755128b9854fb02f49d9caef2d3d7938c7afa7cfc14a5c23bef",
-  "size": 3774,
+  "checksumSha256": "b1395e3bc5e35da04ec65b72ce86033aed64ada9a13ab04852af67d6ae8da176",
+  "size": 6630,
   "uploadedAt": "2026-10-28T08:03:36.682Z",
   "medicineSlug": "momelo-nasal-spray-suspension-suspension",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:03.302Z"
 }

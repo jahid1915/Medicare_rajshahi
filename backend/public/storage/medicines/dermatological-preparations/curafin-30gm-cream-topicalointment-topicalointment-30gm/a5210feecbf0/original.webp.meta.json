@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/curafin-30gm-cream-topicalointment-topicalointment-30gm/a5210feecbf0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a5210feecbf09f4d64f118d7c006f496412e46ad933829f85ea6b678057ce145",
-  "size": 14152,
+  "checksumSha256": "2f8f549ec9d223f78ad3174922775ea42dbe9a5f8831c910873280473a884a1c",
+  "size": 14400,
   "uploadedAt": "2026-10-28T08:00:48.636Z",
   "medicineSlug": "curafin-30gm-cream-topicalointment-topicalointment-30gm",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 324
+  "height": 324,
+  "updatedAt": "2026-11-29T00:59:20.917Z"
 }

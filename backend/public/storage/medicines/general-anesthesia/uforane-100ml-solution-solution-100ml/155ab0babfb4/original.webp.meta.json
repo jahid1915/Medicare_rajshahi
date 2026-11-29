@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/uforane-100ml-solution-solution-100ml/155ab0babfb4/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "155ab0babfb45ea8d80d769e30998694e9ff186eae8a736f278bb1a51ddcf20d",
-  "size": 17274,
+  "checksumSha256": "2c48c6f5fd23e397342533dd3f5ca0d3d471af35d27ae9235034092865b40114",
+  "size": 12356,
   "uploadedAt": "2026-10-28T08:05:55.966Z",
   "medicineSlug": "uforane-100ml-solution-solution-100ml",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:38.328Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/rivotril-05-tablet-05mg/9026c9306d11/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cbcfc87c78dba0df4e6c8660cd5f899dcf5126493d6e36bed2deaf90c3e647e7",
-  "size": 10040,
+  "checksumSha256": "5bb893ae76d3148d3db21fa12265bed7b00edef03537d048f35576a06e9ef376",
+  "size": 17192,
   "uploadedAt": "2026-10-28T07:59:51.376Z",
   "medicineSlug": "rivotril-05-tablet-05mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:13.676Z"
 }

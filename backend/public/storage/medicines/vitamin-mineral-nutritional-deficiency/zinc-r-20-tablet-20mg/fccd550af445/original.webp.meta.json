@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/zinc-r-20-tablet-20mg/fccd550af445/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fccd550af445ccd45e7d13eb443bf24f65d9737c93367b6ca3e73434450a9431",
-  "size": 19132,
+  "checksumSha256": "8afae9fc674266f9999a8ba2ba8735d2868c099f0e45fb6e7090d73a80b7f9f5",
+  "size": 13080,
   "uploadedAt": "2026-10-28T08:02:28.424Z",
   "medicineSlug": "zinc-r-20-tablet-20mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:48.788Z"
 }

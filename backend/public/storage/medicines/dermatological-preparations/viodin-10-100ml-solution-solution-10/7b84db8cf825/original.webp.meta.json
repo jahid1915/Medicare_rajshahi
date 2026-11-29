@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/viodin-10-100ml-solution-solution-10/7b84db8cf825/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7b84db8cf825e0d8214071793fc01cbb10cb32b31fb56967a08bee29529b7d9a",
-  "size": 13876,
+  "checksumSha256": "56e09e094eb8d3cc1ea0f196122c4437ae0afbbb83c5a9124ca9425a5d752fb7",
+  "size": 11892,
   "uploadedAt": "2026-10-28T08:01:15.973Z",
   "medicineSlug": "viodin-10-100ml-solution-solution-10",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:22.943Z"
 }

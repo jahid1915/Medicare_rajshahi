@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/defrol-1000-tablet-1000iu/e8f7ecd12150/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6c12f12de74cc266bf931a3f76b5f2fd64ae7f9a79f90512b3c4c6a29951ba5b",
-  "size": 4414,
+  "checksumSha256": "34f4f710c5e468de4959d21d39d8fc66d7cc6d6da733c8c6139dfcb3f81d6ad6",
+  "size": 6364,
   "uploadedAt": "2026-10-28T08:04:42.775Z",
   "medicineSlug": "defrol-1000-tablet-1000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:11.042Z"
 }

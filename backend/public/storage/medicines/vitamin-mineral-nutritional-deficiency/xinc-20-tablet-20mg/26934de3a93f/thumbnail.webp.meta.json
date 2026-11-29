@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/xinc-20-tablet-20mg/26934de3a93f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d4a4ee04440d16f30ef7b45db5fa2db68efbc48899b22d8d940827441b57b8fe",
-  "size": 5108,
+  "checksumSha256": "7415112f6414c56389c0da5a226c9e7004e2f2f08d0dd6e843b58acbd4005db9",
+  "size": 7360,
   "uploadedAt": "2026-10-28T08:02:26.582Z",
   "medicineSlug": "xinc-20-tablet-20mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.655Z"
 }

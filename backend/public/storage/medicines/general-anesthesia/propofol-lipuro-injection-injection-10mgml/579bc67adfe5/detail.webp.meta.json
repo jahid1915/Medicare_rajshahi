@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/propofol-lipuro-injection-injection-10mgml/579bc67adfe5/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "bb5ced75588404f4019eac086acada1f703f28e391e7b7d27ad2d3cca8295d42",
-  "size": 8816,
+  "checksumSha256": "0a513369936678a2a9537ee8e6f397d233680779d16751ffd29d01ce8f64fdf0",
+  "size": 9520,
   "uploadedAt": "2026-10-28T08:05:47.374Z",
   "medicineSlug": "propofol-lipuro-injection-injection-10mgml",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:37.694Z"
 }

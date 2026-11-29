@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/carva-75-tablet-75mg/feab074a477c/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "feab074a477c850b0e0cb710ba0bad8bf9164662df3f59f622f2874babb73d71",
-  "size": 15120,
+  "checksumSha256": "8b84f360f6671ebe4e63e4db13d42aa6881f11e0acd177a8afe0ae0b9a27ca33",
+  "size": 15502,
   "uploadedAt": "2026-10-28T07:54:43.008Z",
   "medicineSlug": "carva-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:14.899Z"
 }

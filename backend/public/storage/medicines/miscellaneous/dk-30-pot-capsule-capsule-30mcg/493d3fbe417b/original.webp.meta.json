@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/dk-30-pot-capsule-capsule-30mcg/493d3fbe417b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "493d3fbe417b1c58be18cb25f65becdf15dc656017c3f2f94bf3eac2046f25ac",
-  "size": 19910,
+  "checksumSha256": "a175949714d1ef989a5f5fdfef5c7b14423b2472363c03baf76fa2441a1d1789",
+  "size": 14066,
   "uploadedAt": "2026-10-28T07:55:39.666Z",
   "medicineSlug": "dk-30-pot-capsule-capsule-30mcg",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:39.341Z"
 }

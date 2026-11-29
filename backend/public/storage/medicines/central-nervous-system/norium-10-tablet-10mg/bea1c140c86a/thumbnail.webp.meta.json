@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/norium-10-tablet-10mg/bea1c140c86a/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "950d08e61707f6e541203cadc6c0e72c5afe715a630c47abb36f5084380ada85",
-  "size": 4570,
+  "checksumSha256": "c4f6182a438450b75bd6272b807c85f51cbf1452ed185486b6884192d7b29478",
+  "size": 10118,
   "uploadedAt": "2026-10-28T07:59:45.012Z",
   "medicineSlug": "norium-10-tablet-10mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:13.280Z"
 }

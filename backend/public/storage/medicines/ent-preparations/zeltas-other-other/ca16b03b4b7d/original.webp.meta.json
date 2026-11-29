@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/zeltas-other-other/ca16b03b4b7d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ca16b03b4b7dd0d9025e80a1f16c0ef30f78d3d58f3bce1c81fca30b97d6a526",
-  "size": 13192,
+  "checksumSha256": "3d1d048f353ef5324d64dbd78c35078f6ca7d50d12573a489b4590938ade0397",
+  "size": 13056,
   "uploadedAt": "2026-10-28T07:58:12.484Z",
   "medicineSlug": "zeltas-other-other",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 341
+  "height": 341,
+  "updatedAt": "2026-11-29T00:59:28.686Z"
 }

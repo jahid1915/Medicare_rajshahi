@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/imax-20-capsule-capsule-20mg/a9d7bc5a481b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "84673e38b3aba098e79680dbe9d5b1a749c210209d1f9c8095d1ef637adcd9a2",
-  "size": 4448,
+  "checksumSha256": "fb9485748c596388fb2cf2bcce27f410c4920c69210b82a581352472b7179468",
+  "size": 8430,
   "uploadedAt": "2026-10-28T07:59:08.917Z",
   "medicineSlug": "imax-20-capsule-capsule-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:41.871Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/alcet-solution-solution-25mg5ml/1271807379ae/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9c5c3a85cfc6c5d4ce804bea7a4276a527122504a51031c33e647446d009c4e9",
-  "size": 4008,
+  "checksumSha256": "df9cf8698d9ed48b5a30d9567eb2b98ae2e3a3dec143be1b9e923e1f1b11be4a",
+  "size": 8928,
   "uploadedAt": "2026-10-28T08:03:14.424Z",
   "medicineSlug": "alcet-solution-solution-25mg5ml",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:00.795Z"
 }

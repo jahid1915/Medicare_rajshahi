@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/beuflox-d-drops-eyeear-drops-eyeear-drops/f3fbbc8806b2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ec430bbf4e733bf77f59f1d0a997b591ca1a6b40a60744af742c3cf96128c751",
-  "size": 2922,
+  "checksumSha256": "1dbf25456148b61511afdae34b1c4a22def20c52964324c4b90c9927c4a27d49",
+  "size": 6046,
   "uploadedAt": "2026-10-28T07:57:43.991Z",
   "medicineSlug": "beuflox-d-drops-eyeear-drops-eyeear-drops",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:26.733Z"
 }

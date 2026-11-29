@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/refresh-tear-india-drop-eyeear-drops-eyeear-drops-05/739d0667b173/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "739d0667b173c1e340c9c6ed0bf10cdb184042049073f82689d203e78dc87eeb",
-  "size": 17878,
+  "checksumSha256": "7e5cbb60f3622ca59a5cbcd585b45f6c4f5b4b91ae36447a33c01e92448d8288",
+  "size": 12572,
   "uploadedAt": "2026-10-28T07:57:25.364Z",
   "medicineSlug": "refresh-tear-india-drop-eyeear-drops-eyeear-drops-05",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:32.574Z"
 }

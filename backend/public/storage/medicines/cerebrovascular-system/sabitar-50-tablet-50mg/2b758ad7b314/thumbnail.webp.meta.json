@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/sabitar-50-tablet-50mg/2b758ad7b314/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "592d40a72dff8286363c6f8946541875dfcba1317aa3c13ab21ecc980e4a13ba",
-  "size": 4696,
+  "checksumSha256": "e33cf0e36bbbc2a5d00bb1e005e18cd6c73b25f1d6a044ce5e164c04a1ec9cab",
+  "size": 9484,
   "uploadedAt": "2026-10-28T07:55:13.381Z",
   "medicineSlug": "sabitar-50-tablet-50mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:16.822Z"
 }

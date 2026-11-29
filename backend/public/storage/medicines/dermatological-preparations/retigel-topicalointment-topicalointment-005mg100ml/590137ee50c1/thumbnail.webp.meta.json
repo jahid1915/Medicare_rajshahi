@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/retigel-topicalointment-topicalointment-005mg100ml/590137ee50c1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7e1d9d7ca63b720d21a10040e0e6088b8cf70e4d377fdb743cf5793d158740cf",
-  "size": 3592,
+  "checksumSha256": "d22a2fe8189cbcb66804e46b71dba3e6da182c3a08c86422f85bdce9e17a0f13",
+  "size": 7084,
   "uploadedAt": "2026-10-28T08:01:09.727Z",
   "medicineSlug": "retigel-topicalointment-topicalointment-005mg100ml",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:22.447Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/galvus-met-850-tablet-850mg50mg/53d5b47b878d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "659b73b6a94b8bbdbea379c2e6222b730d93c91cb5d9a77e3dac502c51f5affb",
-  "size": 7138,
+  "checksumSha256": "f5686deb42801c7aa23fb2f79b1b7e711320282900e60520f0b05e439a3f03cc",
+  "size": 16890,
   "uploadedAt": "2026-10-28T08:00:18.290Z",
   "medicineSlug": "galvus-met-850-tablet-850mg50mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:24.347Z"
 }

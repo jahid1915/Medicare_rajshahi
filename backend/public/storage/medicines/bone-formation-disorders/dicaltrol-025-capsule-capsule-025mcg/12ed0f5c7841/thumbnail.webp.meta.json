@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/dicaltrol-025-capsule-capsule-025mcg/12ed0f5c7841/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4f69c2a3e61d3297d240e6d73f1d60b87650abb7095366315b4c006cd60cfa21",
-  "size": 3502,
+  "checksumSha256": "73734b824da6c76cf62ef23adcc25455fcba42402983ed88dafdbe95bce05c70",
+  "size": 7464,
   "uploadedAt": "2026-10-28T08:04:43.869Z",
   "medicineSlug": "dicaltrol-025-capsule-capsule-025mcg",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:11.112Z"
 }

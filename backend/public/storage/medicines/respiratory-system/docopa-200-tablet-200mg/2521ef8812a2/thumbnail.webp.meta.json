@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/docopa-200-tablet-200mg/2521ef8812a2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e9d87b50cc07c6178e90127b2bad89145c58c618847b142d6705ae64ed29d758",
-  "size": 4064,
+  "checksumSha256": "9f30a954daf153bac03909f7d0085698d7b5c8af915c224c5ed67a5f14d5c7c6",
+  "size": 8500,
   "uploadedAt": "2026-10-28T08:03:49.659Z",
   "medicineSlug": "docopa-200-tablet-200mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:43.752Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/lumona-10-tablet-10mg/6197d6e9a80b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6197d6e9a80b5ad67ab0231007f7e78a5a8701b9fe25ea813711e818b87bdda3",
-  "size": 16158,
+  "checksumSha256": "87a9d815de544da4f562051e17547c2286d3f392956fddc9ffeeeb750429b116",
+  "size": 15524,
   "uploadedAt": "2026-10-28T08:03:51.703Z",
   "medicineSlug": "lumona-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:43.938Z"
 }

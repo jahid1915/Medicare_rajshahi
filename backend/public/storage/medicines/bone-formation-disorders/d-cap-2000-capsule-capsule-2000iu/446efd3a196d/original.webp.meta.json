@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-cap-2000-capsule-capsule-2000iu/446efd3a196d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "446efd3a196db2105b904412d7dd4400f319db3393c94ca3dd893d07399aff9b",
-  "size": 15384,
+  "checksumSha256": "0c4b777420886b11ac2e1b57d130951e23ab01b9c72d49a4f5556b5b98241d45",
+  "size": 10274,
   "uploadedAt": "2026-10-28T08:04:32.321Z",
   "medicineSlug": "d-cap-2000-capsule-capsule-2000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 345
+  "height": 345,
+  "updatedAt": "2026-11-29T00:59:10.402Z"
 }

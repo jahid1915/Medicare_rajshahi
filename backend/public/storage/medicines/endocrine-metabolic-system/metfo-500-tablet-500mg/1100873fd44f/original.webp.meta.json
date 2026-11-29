@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/metfo-500-tablet-500mg/1100873fd44f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1100873fd44f732054549f3cb4bcb6de5855f94ea80d32acdd1a3e42b084e030",
-  "size": 23264,
+  "checksumSha256": "f702c02c994d8b3a9fa1e855d2083bc71c3ce962415e646866d48c923043778c",
+  "size": 23122,
   "uploadedAt": "2026-10-28T08:00:29.621Z",
   "medicineSlug": "metfo-500-tablet-500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 346
+  "height": 346,
+  "updatedAt": "2026-11-29T00:59:25.152Z"
 }

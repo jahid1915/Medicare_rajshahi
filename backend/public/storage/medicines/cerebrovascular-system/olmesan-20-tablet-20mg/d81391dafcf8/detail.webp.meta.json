@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/olmesan-20-tablet-20mg/d81391dafcf8/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "80abbe4b94b1c0544b221851faadf4980000f68a688393ce0c5ff4d4d6a2569c",
-  "size": 17572,
+  "checksumSha256": "449de159acede33dda466ca021f20f58604415fb0832f6cd2a461e768f29f1dd",
+  "size": 30396,
   "uploadedAt": "2026-10-28T07:55:00.278Z",
   "medicineSlug": "olmesan-20-tablet-20mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:16.033Z"
 }

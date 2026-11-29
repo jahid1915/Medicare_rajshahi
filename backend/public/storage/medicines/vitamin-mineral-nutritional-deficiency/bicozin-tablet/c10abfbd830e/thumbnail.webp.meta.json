@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bicozin-tablet/c10abfbd830e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "626d6bc67761723d9ab0d3402a98c1e4039fbe7331709aba55f59066acf4c43f",
-  "size": 4262,
+  "checksumSha256": "819a4f83cb4980b21f6e4404d6646de84ab86aa8dd9588575ef2da51ee4a1d06",
+  "size": 6460,
   "uploadedAt": "2026-10-28T08:01:50.186Z",
   "medicineSlug": "bicozin-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:46.326Z"
 }

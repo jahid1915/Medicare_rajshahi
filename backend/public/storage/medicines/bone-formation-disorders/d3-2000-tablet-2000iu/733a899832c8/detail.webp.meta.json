@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d3-2000-tablet-2000iu/733a899832c8/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "27967d936e3c27ca0ce58539784916b88ba7b0e078e2cb20f3968c73548f1009",
-  "size": 12540,
+  "checksumSha256": "e3874589b29d6bcd38c3841cfe78084a03dba05ad1f0bb9c2b1a2ae691944e41",
+  "size": 14138,
   "uploadedAt": "2026-10-28T08:04:40.556Z",
   "medicineSlug": "d3-2000-tablet-2000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.924Z"
 }

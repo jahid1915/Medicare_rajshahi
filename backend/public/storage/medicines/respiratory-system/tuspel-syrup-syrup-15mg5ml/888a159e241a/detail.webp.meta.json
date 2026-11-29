@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/tuspel-syrup-syrup-15mg5ml/888a159e241a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "09b0c4754be5e105a5cfe8b943a4be79e61bffefc48af1e8b6f13800caeca868",
-  "size": 15836,
+  "checksumSha256": "bbdf945718214d6d86e6efe9f96ee168e8a529ab462e3f52bd953ef03c22cb0f",
+  "size": 22264,
   "uploadedAt": "2026-10-28T08:04:14.358Z",
   "medicineSlug": "tuspel-syrup-syrup-15mg5ml",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.817Z"
 }

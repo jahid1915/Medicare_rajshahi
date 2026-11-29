@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/provair-10-tablet-10mg/1a455145f04b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1a455145f04b8793d20938295d4dce7b2f9d4a204253e840c8062084bab01c76",
-  "size": 11994,
+  "checksumSha256": "c11d52781cd8e07fe59bad97574b8bc88a6f4af970840d340366e3dfd4bcd774",
+  "size": 12236,
   "uploadedAt": "2026-10-28T08:04:06.629Z",
   "medicineSlug": "provair-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 319
+  "height": 319,
+  "updatedAt": "2026-11-29T00:59:45.113Z"
 }

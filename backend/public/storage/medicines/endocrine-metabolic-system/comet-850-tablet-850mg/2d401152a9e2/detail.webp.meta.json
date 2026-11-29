@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/comet-850-tablet-850mg/2d401152a9e2/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e96a761524f4c9c0b32217124dd154922277f3db9e9c5fde0d8860d6c90f47f7",
-  "size": 15464,
+  "checksumSha256": "b74f3d0c01cbcb29fd2056b619d91b3b17f7fb656793d6a3a804fe20b229dcfd",
+  "size": 25654,
   "uploadedAt": "2026-10-28T08:00:05.972Z",
   "medicineSlug": "comet-850-tablet-850mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:23.470Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/syndopa-110-tablet-10mg100mg/3dca548a82bc/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3dca548a82bc80466588b80133d007560170dbaf3b4e486fe23e31fcfb0d5a99",
-  "size": 17236,
+  "checksumSha256": "ff41403a639b5952589c16a034204d2a33303f57a036e067dd29bca51d352a9f",
+  "size": 17190,
   "uploadedAt": "2026-10-28T07:59:54.830Z",
   "medicineSlug": "syndopa-110-tablet-10mg100mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:13.974Z"
 }

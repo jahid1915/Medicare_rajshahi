@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/replet-75-tablet-75mg/d6b621d2c8d7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d6b621d2c8d73cd45b139c10c2544584064af0f5da1b7e0f35dc14c6de635f77",
-  "size": 15874,
+  "checksumSha256": "1dc79b7cd18bcc2f534752d6896b6ef688dd4c9e80e18e0cffefa190b0d2f3c0",
+  "size": 16116,
   "uploadedAt": "2026-10-28T07:55:11.247Z",
   "medicineSlug": "replet-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:16.689Z"
 }

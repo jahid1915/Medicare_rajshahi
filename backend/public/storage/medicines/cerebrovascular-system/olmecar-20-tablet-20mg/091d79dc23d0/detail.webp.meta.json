@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/olmecar-20-tablet-20mg/091d79dc23d0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c817620fbd5f711f93993ce1acdd03ba97d05b8a6b4d8f7d2c29367f69106de0",
-  "size": 10058,
+  "checksumSha256": "c24d562219bbe5011ab00a505aaeb342bcbb84a087d16ab521138cad03823488",
+  "size": 16632,
   "uploadedAt": "2026-10-28T07:54:58.272Z",
   "medicineSlug": "olmecar-20-tablet-20mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:15.891Z"
 }

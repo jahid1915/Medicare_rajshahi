@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/opton-20-tablet-tablet-20mg/b4bbc71274d3/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3b3af535b9c3ca1f926fd124eabe1a0f8ed8b8d81b3da5831a15f2ffa7650e82",
-  "size": 5670,
+  "checksumSha256": "102d17c77aa942767f51100c7eadd8e1a9748d5b6789c410fcac2f9dc28605ff",
+  "size": 10792,
   "uploadedAt": "2026-10-28T07:59:22.817Z",
   "medicineSlug": "opton-20-tablet-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:42.605Z"
 }

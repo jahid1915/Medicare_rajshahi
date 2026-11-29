@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/brezofil-200-tablet-200mg/319e77f6b405/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d7c8fa941fec69cc914cba6a262c10a57961be88557d067ef6d31f47411556c4",
-  "size": 14904,
+  "checksumSha256": "e03dc2502999125c28dd335eaa67c74344f9f0a72f14e969059008550b3af9c9",
+  "size": 23408,
   "uploadedAt": "2026-10-28T08:03:48.291Z",
   "medicineSlug": "brezofil-200-tablet-200mg",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:43.618Z"
 }

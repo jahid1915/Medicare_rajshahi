@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/comet-xr-500-tablet-500mg/da74b9b9e3a6/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b67d92f419d2b898b337fe5459892ff7b238e8d49c502051e6db66a3a5f90af2",
-  "size": 13114,
+  "checksumSha256": "15c5da6fba71b149c793f22554c2b30523cd440c215be58b3bffdc81a2301552",
+  "size": 22092,
   "uploadedAt": "2026-10-28T08:00:06.886Z",
   "medicineSlug": "comet-xr-500-tablet-500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:23.529Z"
 }

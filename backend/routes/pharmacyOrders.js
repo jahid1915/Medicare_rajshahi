@@ -7,7 +7,8 @@ const {
   getOrderById,
   updateOrderStatus,
   verifyPrescription,
-  cancelOrder
+  cancelOrder,
+  downloadOrderBillingPdf
 } = require("../controllers/pharmacyOrderController");
 const { protect, authorize } = require("../middleware/auth");
 
@@ -23,6 +24,7 @@ router.patch("/:id/status", authorize("pharmacy_owner", "pharmacist", "super_adm
 router.patch("/:id/verify-prescription", authorize("pharmacy_owner", "pharmacist", "super_admin"), verifyPrescription);
 
 // Shared
+router.get("/:id/pdf", downloadOrderBillingPdf);
 router.get("/:id", getOrderById);
 router.patch("/:id/cancel", cancelOrder);
 

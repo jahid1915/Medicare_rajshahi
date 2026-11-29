@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/sedil-5-tablet-5mg/19a6d40bca67/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "19a6d40bca67c958690b19092ad3bf3392a4e239c285089b4b69fc573f712247",
-  "size": 15268,
+  "checksumSha256": "7e9426503a79ed31886346072794d7fd0b2cadadfe515a4b326052548b10a50f",
+  "size": 15070,
   "uploadedAt": "2026-10-28T07:59:53.941Z",
   "medicineSlug": "sedil-5-tablet-5mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:13.910Z"
 }

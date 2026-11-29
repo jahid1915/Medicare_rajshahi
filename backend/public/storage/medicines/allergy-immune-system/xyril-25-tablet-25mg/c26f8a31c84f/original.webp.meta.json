@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/xyril-25-tablet-25mg/c26f8a31c84f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c26f8a31c84fed5c981706cac9130882b8894ae929e068a8f7fc45c24360e996",
-  "size": 21746,
+  "checksumSha256": "55b34b1b522c9ce53d1d0304446460830ae07e3eb4bf869c5656040ef465de71",
+  "size": 21602,
   "uploadedAt": "2026-10-28T08:03:42.936Z",
   "medicineSlug": "xyril-25-tablet-25mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 341
+  "height": 341,
+  "updatedAt": "2026-11-29T00:59:04.028Z"
 }

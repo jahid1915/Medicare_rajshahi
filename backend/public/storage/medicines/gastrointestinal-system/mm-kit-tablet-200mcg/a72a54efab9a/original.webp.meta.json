@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/mm-kit-tablet-200mcg/a72a54efab9a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a72a54efab9a8a938cfa77af933454f12cfe5790d8b9e2ea4ceed370be0b68e7",
-  "size": 11474,
+  "checksumSha256": "a400d5994a63309d0f4f55a60fbc523b66b3751548dd2339b2e50d42b9e2329c",
+  "size": 11232,
   "uploadedAt": "2026-10-28T08:02:56.708Z",
   "medicineSlug": "mm-kit-tablet-200mcg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 340
+  "height": 340,
+  "updatedAt": "2026-11-29T00:59:35.233Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/betaderm-n-ointment-topicalointment-topicalointment/d37ff7f8aa3d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cfc0a8fda2c1816fcbc81dfa873e28375b58475aab8408cb87452e00c3437a21",
-  "size": 10948,
+  "checksumSha256": "9177c90d78c0e8baa5d7af6fe09b3f07e78f9fcd9a41d557f05972e88f8fafc8",
+  "size": 18512,
   "uploadedAt": "2026-10-28T07:57:40.290Z",
   "medicineSlug": "betaderm-n-ointment-topicalointment-topicalointment",
   "categorySlug": "ent-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:26.504Z"
 }

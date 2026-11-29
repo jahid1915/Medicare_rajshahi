@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/maximilk-capsule-capsule/152916350f74/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "87c8022d2bdd080758c5de0c59b0900c196aa88c3159ecf86b140ec2448e3ff2",
-  "size": 4006,
+  "checksumSha256": "427622a618bfe60520c3607cdd0acc266260d248344cedfb00fedb76ddc9c5ef",
+  "size": 5206,
   "uploadedAt": "2026-10-28T07:55:49.749Z",
   "medicineSlug": "maximilk-capsule-capsule",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:39.936Z"
 }

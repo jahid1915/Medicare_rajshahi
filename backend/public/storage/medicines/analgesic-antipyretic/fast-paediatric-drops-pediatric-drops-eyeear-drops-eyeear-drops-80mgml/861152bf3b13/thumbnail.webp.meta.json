@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml/861152bf3b13/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fbdfa065eb734c18d402f9ea538fb150c98c01c5e987a072de976423211177bd",
-  "size": 4518,
+  "checksumSha256": "9689ef18c28a6c5716f32fe55e783798b00e9c1f68c55c459b1021d2d3ca1a98",
+  "size": 8734,
   "uploadedAt": "2026-10-28T08:01:26.137Z",
   "medicineSlug": "fast-paediatric-drops-pediatric-drops-eyeear-drops-eyeear-drops-80mgml",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:04.779Z"
 }

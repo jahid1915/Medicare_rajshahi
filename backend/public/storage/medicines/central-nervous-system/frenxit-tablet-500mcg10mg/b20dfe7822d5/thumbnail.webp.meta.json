@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/frenxit-tablet-500mcg10mg/b20dfe7822d5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "27aab74642382255b635b44098eaa4f82d7db96488511bc1f941513910af6628",
-  "size": 3908,
+  "checksumSha256": "20a74ac539cf19cff0a6321d93cccc6a0149528572105b7e11e102735b1734d3",
+  "size": 8820,
   "uploadedAt": "2026-10-28T07:59:37.489Z",
   "medicineSlug": "frenxit-tablet-500mcg10mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.723Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/ace-mango-flavour-100ml-syrup-syrup-100ml/5f59ff1f56a3/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7a2f1300bc3fc36782b6c8b25a0f3d47b8751e62bd52b8f7ecc8cf2526411048",
-  "size": 3176,
+  "checksumSha256": "0afbecf27ca0ddfcf19e7b7639002c0aee4bd21e29a0f4d416eef035976101dd",
+  "size": 7232,
   "uploadedAt": "2026-10-28T08:01:21.829Z",
   "medicineSlug": "ace-mango-flavour-100ml-syrup-syrup-100ml",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:04.349Z"
 }

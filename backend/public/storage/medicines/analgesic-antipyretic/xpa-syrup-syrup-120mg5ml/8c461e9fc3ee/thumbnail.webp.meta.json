@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/xpa-syrup-syrup-120mg5ml/8c461e9fc3ee/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b4d8e4a4b1a4d8dc43c79dfa5c759ed088d911e11610df21826f84e0332c8a2d",
-  "size": 4438,
+  "checksumSha256": "6d63afdc8b5ef60935ce2ddd50a1b1192dfa59365a4b9eaabf9891c0a5189d37",
+  "size": 12064,
   "uploadedAt": "2026-10-28T08:01:45.394Z",
   "medicineSlug": "xpa-syrup-syrup-120mg5ml",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.257Z"
 }

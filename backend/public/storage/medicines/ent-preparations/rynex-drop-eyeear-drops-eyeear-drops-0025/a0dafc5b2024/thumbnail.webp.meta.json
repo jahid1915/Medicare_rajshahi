@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/rynex-drop-eyeear-drops-eyeear-drops-0025/a0dafc5b2024/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ca2e90de15a8e5d52ab785f9cd11cb81e051df6aa0f6819a7786ddef75ae1d10",
-  "size": 3068,
+  "checksumSha256": "d893e3535edba060afda4f9e922e93a546b77cc2f906ab308ae0af9860ce2316",
+  "size": 6552,
   "uploadedAt": "2026-10-28T07:58:06.605Z",
   "medicineSlug": "rynex-drop-eyeear-drops-eyeear-drops-0025",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:28.218Z"
 }

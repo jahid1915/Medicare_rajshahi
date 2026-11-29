@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/indever-10-tablet-10mg/5f32ca4ce4ac/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "619086f42a2edcf650aaaa875e8d26cc50dcc11968f440afcc8628b7b2bd796c",
-  "size": 17076,
+  "checksumSha256": "7e4fffc32af20482482262c941b718fda4e3968a5a5c74825c49812955220a24",
+  "size": 29100,
   "uploadedAt": "2026-10-28T07:59:39.224Z",
   "medicineSlug": "indever-10-tablet-10mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:12.867Z"
 }

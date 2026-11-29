@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/carticel-ts-tablet-600mg750mg/f1a964dc9dc0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c19e853727165bd1b2eda858b31e44585981444b3238cd05cfa64bd7fdcc09ca",
-  "size": 14222,
+  "checksumSha256": "499385854cc4786701fb1ce94d34faa0297300a97bcfbc5de8dee441db91c2a0",
+  "size": 22546,
   "uploadedAt": "2026-10-28T08:04:23.300Z",
   "medicineSlug": "carticel-ts-tablet-600mg750mg",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:09.767Z"
 }

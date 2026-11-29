@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/azmasol-hfa-inhaler-inhaler-100mcgpuff/54f3c94833f7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "54f3c94833f7aeed49db28054f3d90ce2cfb99b4bb4eeac7f7f62875d4e29343",
-  "size": 14198,
+  "checksumSha256": "675d731be11b2d82fb44d4158bf337da99d84b8c198f4bfb590d195a858d4e4e",
+  "size": 13362,
   "uploadedAt": "2026-10-28T08:03:45.361Z",
   "medicineSlug": "azmasol-hfa-inhaler-inhaler-100mcgpuff",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:43.368Z"
 }

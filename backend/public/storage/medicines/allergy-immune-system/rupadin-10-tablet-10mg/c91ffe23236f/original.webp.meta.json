@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/rupadin-10-tablet-10mg/c91ffe23236f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c91ffe23236f688c65c9d81eb38e73241ad525367b89ee5b8a1ee3f54f1e558d",
-  "size": 13648,
+  "checksumSha256": "b11fe32bd6535c64423e00282eebb4819b3f39ca3fa4ec0ba6fc7e69e2c6fe4e",
+  "size": 14052,
   "uploadedAt": "2026-10-28T08:03:39.543Z",
   "medicineSlug": "rupadin-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:03.633Z"
 }

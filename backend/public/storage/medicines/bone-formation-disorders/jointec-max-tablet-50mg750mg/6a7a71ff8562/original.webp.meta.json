@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/jointec-max-tablet-50mg750mg/6a7a71ff8562/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6a7a71ff85621f98d858bd25f55d9c4fe3eeb4267a23e95a23aee2c7f484f5e3",
-  "size": 18488,
+  "checksumSha256": "7856ac553a2b6c9aed2e696d09a39e2bc53955859f423c67dd0ff1da14e532fd",
+  "size": 13306,
   "uploadedAt": "2026-10-28T08:04:47.710Z",
   "medicineSlug": "jointec-max-tablet-50mg750mg",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:11.386Z"
 }

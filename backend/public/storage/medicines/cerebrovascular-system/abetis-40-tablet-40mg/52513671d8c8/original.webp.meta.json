@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/abetis-40-tablet-40mg/52513671d8c8/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "52513671d8c838b3b37b992af3e2b0c7ff132240569f5ad07ab2ffc1182ca48a",
-  "size": 13680,
+  "checksumSha256": "dcf6b99286c78995ec32a2ec5bb57fa407ece0d114bcf3646692b1f48c6bd514",
+  "size": 14098,
   "uploadedAt": "2026-10-28T07:54:37.480Z",
   "medicineSlug": "abetis-40-tablet-40mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 320
+  "height": 320,
+  "updatedAt": "2026-11-29T00:59:14.507Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/bondrova-tablet-150mg/11ac0560cf3e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "89fbf7ba54638a9ca8f7525caa1f06bffd894f055bfd11c87eaba31443a149b7",
-  "size": 4228,
+  "checksumSha256": "4132afa5a66d0257b2228057d40fd726a2d6a0e4a496be1ad1d38bd07b240647",
+  "size": 5540,
   "uploadedAt": "2026-10-28T08:04:19.677Z",
   "medicineSlug": "bondrova-tablet-150mg",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:09.419Z"
 }

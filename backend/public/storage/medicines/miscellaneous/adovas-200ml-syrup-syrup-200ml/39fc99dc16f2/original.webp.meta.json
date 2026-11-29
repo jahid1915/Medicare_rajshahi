@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/adovas-200ml-syrup-syrup-200ml/39fc99dc16f2/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "39fc99dc16f2530480420a9d4543e7e59e3329daa730bfc26402bf03d1ffa7d4",
-  "size": 19300,
+  "checksumSha256": "7cf051356afa9189c24facc3870a9590a1c9743fd3fcdde3668614d6e0609674",
+  "size": 13756,
   "uploadedAt": "2026-10-28T07:55:23.067Z",
   "medicineSlug": "adovas-200ml-syrup-syrup-200ml",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:38.496Z"
 }

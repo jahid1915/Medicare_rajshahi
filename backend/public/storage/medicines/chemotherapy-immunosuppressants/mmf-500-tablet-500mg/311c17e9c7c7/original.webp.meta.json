@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/mmf-500-tablet-500mg/311c17e9c7c7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "311c17e9c7c77f8129b9a0c7145751eb3e96b343fb366a911d4c55ae2fea4b41",
-  "size": 14562,
+  "checksumSha256": "c3a02150f3f3ca822ac7455b2915a015c14dbd76d80bcc24c3f44f429448da72",
+  "size": 15188,
   "uploadedAt": "2026-10-28T07:58:46.314Z",
   "medicineSlug": "mmf-500-tablet-500mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 343
+  "height": 343,
+  "updatedAt": "2026-11-29T00:59:19.784Z"
 }

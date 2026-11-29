@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/axodin-120-tablet-120mg/65f33ff41b58/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "65f33ff41b58d4fd5d96288f1a9508ff494d2500668d6d2b4696e34ed426b067",
-  "size": 16528,
+  "checksumSha256": "4fac8c932b001e5ff1a8234aa0828d5293403ff797bcc69fd4d78619edd96acc",
+  "size": 11320,
   "uploadedAt": "2026-10-28T08:03:18.466Z",
   "medicineSlug": "axodin-120-tablet-120mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 347
+  "height": 347,
+  "updatedAt": "2026-11-29T00:59:01.145Z"
 }

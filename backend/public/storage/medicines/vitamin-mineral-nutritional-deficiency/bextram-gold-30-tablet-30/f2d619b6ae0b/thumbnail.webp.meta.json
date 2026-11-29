@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/bextram-gold-30-tablet-30/f2d619b6ae0b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1326cef5d0a6009b3469330c971bab13e5f1ac94b8db2d29228f3c1b58e12d6d",
-  "size": 6284,
+  "checksumSha256": "c883c2a94530dbd22b3c8ff3b71bd1cbb02929a79ea5ebc64560a0dce9551437",
+  "size": 8696,
   "uploadedAt": "2026-10-28T08:01:49.302Z",
   "medicineSlug": "bextram-gold-30-tablet-30",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:46.248Z"
 }

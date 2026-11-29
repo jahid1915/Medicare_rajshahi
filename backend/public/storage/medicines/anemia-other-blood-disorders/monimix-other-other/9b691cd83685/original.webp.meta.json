@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/monimix-other-other/9b691cd83685/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9b691cd836858ce9060601040bbadf60c78fa0f5664a5cccb66968fe156a3163",
-  "size": 21480,
+  "checksumSha256": "925164a49705a1ffe3242bea3d4e6df1559e02551c7de4d0271a23fd99bf396e",
+  "size": 16132,
   "uploadedAt": "2026-10-28T07:56:35.432Z",
   "medicineSlug": "monimix-other-other",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 347
+  "height": 347,
+  "updatedAt": "2026-11-29T00:59:08.094Z"
 }

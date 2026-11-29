@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/dexpoten-plus-syrup-syrup-25mg5ml/f02299805fe9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5d29fa4367ef81d60d3c6edf70a406ecde9015672fdbec5b961876c993ba14fb",
-  "size": 5378,
+  "checksumSha256": "2b2fe39aed3545e398a5f428316d993f0ae43e1f145a26390112ac376d6440bf",
+  "size": 10888,
   "uploadedAt": "2026-10-28T08:03:48.973Z",
   "medicineSlug": "dexpoten-plus-syrup-syrup-25mg5ml",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:43.682Z"
 }

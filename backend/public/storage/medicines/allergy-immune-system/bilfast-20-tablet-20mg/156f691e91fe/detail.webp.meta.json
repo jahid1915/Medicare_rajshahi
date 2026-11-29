@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/bilfast-20-tablet-20mg/156f691e91fe/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3011a07d10327e924a556ef3ad89828df7bd9dc3c6c5e7ff2c5e7a7a98d8f0ed",
-  "size": 16084,
+  "checksumSha256": "fce0d39c886493cdf4df0329ce2785e5f3f085f64009cbbe3544adcfd5b85b23",
+  "size": 23182,
   "uploadedAt": "2026-10-28T08:03:21.599Z",
   "medicineSlug": "bilfast-20-tablet-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:01.538Z"
 }

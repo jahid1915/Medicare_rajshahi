@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/pofol-iv-injection-injection-10mgml/48494fcd537d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "92f29ae105de756d6f617ea3807a69a6f71b86c812f8c5db29a2fe0b18fb862e",
-  "size": 8938,
+  "checksumSha256": "a6871f572d72602c95a6bc9375fb597188326902d6431ac07049c2ef6dbc02ad",
+  "size": 15948,
   "uploadedAt": "2026-10-28T08:05:46.384Z",
   "medicineSlug": "pofol-iv-injection-injection-10mgml",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:37.644Z"
 }

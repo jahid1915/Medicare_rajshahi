@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/clinface-gel-15gm-topicalointment-topicalointment-15gm/394efb637d90/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "394efb637d907265f14ea060e0e2a1d5247a7ac8e547329e10bd9c02d2f62e2d",
-  "size": 11692,
+  "checksumSha256": "030ae8751aeb9b67fb19398e1471c8381b19600a1731c74eab653e909602e7fa",
+  "size": 11628,
   "uploadedAt": "2026-10-28T08:00:46.856Z",
   "medicineSlug": "clinface-gel-15gm-topicalointment-topicalointment-15gm",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 315
+  "height": 315,
+  "updatedAt": "2026-11-29T00:59:20.799Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/olmezest-20-tablet-20mg/fd75ef8d08ff/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "52e02d59fc9971d7e0e0f834f32c7904cc9321410bbb32c9e3485dfa21a04baf",
-  "size": 15410,
+  "checksumSha256": "e993be95c195cee75c209b7564e9dd4fc1d93ffcaaf4ede8f22231f7ae5f53c2",
+  "size": 24990,
   "uploadedAt": "2026-10-28T07:55:04.210Z",
   "medicineSlug": "olmezest-20-tablet-20mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:16.221Z"
 }

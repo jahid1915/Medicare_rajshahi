@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/esoprol-20-capsule-capsule-20mg/b7bd4bed38a0/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "438a0858c7cd952749820e1fb1c9aa74b357b38346390f798b20d09d64a53812",
-  "size": 4786,
+  "checksumSha256": "60030208abec22dfe7d45b4c17ed3aec89c7c4e7dbae20f5667ad6848f2b3767",
+  "size": 8416,
   "uploadedAt": "2026-10-28T07:58:57.555Z",
   "medicineSlug": "esoprol-20-capsule-capsule-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:41.163Z"
 }

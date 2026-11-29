@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/orsaline-smc-other-other-105gm/c119b5ff7bf0/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c119b5ff7bf09e1816e10a0f156b7c2904e0924a64178a6c90e6db311476e419",
-  "size": 20390,
+  "checksumSha256": "e3f54fbf4f1979cd5d22323b54914334ab97fbf431404d4ccfd7dc70a2e74141",
+  "size": 14602,
   "uploadedAt": "2026-10-28T08:02:18.098Z",
   "medicineSlug": "orsaline-smc-other-other-105gm",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:48.010Z"
 }

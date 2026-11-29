@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/calboral-dx-tablet/ee3f4460813d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f3fcc346097892426a9e132316c709ad379d5431972bd6fc791d3965dfaabfbc",
-  "size": 12938,
+  "checksumSha256": "217545530a34bc2597cbe1e64a531bcaa8231586a7adef1098bd96a492f3004e",
+  "size": 19048,
   "uploadedAt": "2026-10-28T08:01:54.759Z",
   "medicineSlug": "calboral-dx-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:46.648Z"
 }

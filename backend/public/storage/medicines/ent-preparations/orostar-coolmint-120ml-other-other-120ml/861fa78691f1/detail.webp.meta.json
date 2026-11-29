@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/orostar-coolmint-120ml-other-other-120ml/861fa78691f1/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cd79f0f71385b088072400419bda3d5e656bc8c72cc5559b45fb9aa8b5b5ff0e",
-  "size": 8508,
+  "checksumSha256": "fd44a5bb68c25158aacba06fbba7c686b8db295900d8d40c46ffd5462004aaa4",
+  "size": 11428,
   "uploadedAt": "2026-10-28T07:58:00.410Z",
   "medicineSlug": "orostar-coolmint-120ml-other-other-120ml",
   "categorySlug": "ent-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:27.748Z"
 }

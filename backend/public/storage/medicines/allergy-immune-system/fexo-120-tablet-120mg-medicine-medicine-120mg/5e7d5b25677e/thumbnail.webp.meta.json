@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fexo-120-tablet-120mg-medicine-medicine-120mg/5e7d5b25677e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "086dcd9556c892f7c6c875e4aee2d66b57948611020c8839e926af9fcec5784d",
-  "size": 5540,
+  "checksumSha256": "73bd75d82d135ddb289693f3cc1cc24d84a0335f699316026d88546424fcd940",
+  "size": 9302,
   "uploadedAt": "2026-10-28T08:03:31.352Z",
   "medicineSlug": "fexo-120-tablet-120mg-medicine-medicine-120mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:02.662Z"
 }

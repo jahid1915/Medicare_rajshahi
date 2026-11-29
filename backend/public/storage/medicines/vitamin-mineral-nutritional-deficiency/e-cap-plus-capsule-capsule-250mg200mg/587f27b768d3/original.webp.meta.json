@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/e-cap-plus-capsule-capsule-250mg200mg/587f27b768d3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "587f27b768d3eb384d1203cf94413a08b8f93312e21631b7daab4d09f070b7e5",
-  "size": 20458,
+  "checksumSha256": "6b2cd842a656cb9fe7fedd4d3919092a986e4db44eeff5e599b760e413b07395",
+  "size": 14904,
   "uploadedAt": "2026-10-28T08:02:04.568Z",
   "medicineSlug": "e-cap-plus-capsule-capsule-250mg200mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:47.231Z"
 }

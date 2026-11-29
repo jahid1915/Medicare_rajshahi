@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/nabumet-500-tablet-500mg/a00c757076fe/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a3c4f0d77d0a33a6436e3e45a58c1b36adba19e4662f187b18d177fda5dc05ff",
-  "size": 11898,
+  "checksumSha256": "fb8a4803fd7ee7b8dd026224f41f98300347da378e2561250df65f127708b222",
+  "size": 19018,
   "uploadedAt": "2026-10-28T07:59:18.503Z",
   "medicineSlug": "nabumet-500-tablet-500mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:42.348Z"
 }

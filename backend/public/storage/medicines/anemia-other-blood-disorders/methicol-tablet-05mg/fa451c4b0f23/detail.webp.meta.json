@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/methicol-tablet-05mg/fa451c4b0f23/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "70f3964623007a1812784401243581144447f9bbadeb5f299fd3e24edb7f0bd7",
-  "size": 13252,
+  "checksumSha256": "783dbddc61063c064c7049e7de68e67aa97739ac2b62d21043e27a9576d5f28d",
+  "size": 13282,
   "uploadedAt": "2026-10-28T07:56:34.627Z",
   "medicineSlug": "methicol-tablet-05mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:08.034Z"
 }

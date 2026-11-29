@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/telmicard-40-tablet-40mg/b957eea51d5d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3562e1f928c266ef058c926b22c2fa36a2ccd00bc6e1cf8806f700b00f61dec1",
-  "size": 4260,
+  "checksumSha256": "ce108b30dee2f4819d75813a0403ad92c5f00991b091e282a750bc8b635cc3a2",
+  "size": 9124,
   "uploadedAt": "2026-10-28T07:55:17.778Z",
   "medicineSlug": "telmicard-40-tablet-40mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.083Z"
 }

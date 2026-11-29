@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/xcel-500-tablet-500mg/24af443bacd1/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "24af443bacd1df3eeb4f2aa49f2f356c2dba63acfeaa29f41b3916d93adf7993",
-  "size": 17506,
+  "checksumSha256": "6d6793415811d1a374999cc513d22a655bb3a2b12007057e0c61aef569e83736",
+  "size": 17230,
   "uploadedAt": "2026-10-28T08:01:43.720Z",
   "medicineSlug": "xcel-500-tablet-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:06.110Z"
 }

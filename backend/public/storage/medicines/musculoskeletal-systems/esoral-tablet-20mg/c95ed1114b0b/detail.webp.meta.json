@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/esoral-tablet-20mg/c95ed1114b0b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4fa75b3561d01adb5618fbe21d7b5725689e1092a63e96df7db7a01510489457",
-  "size": 13106,
+  "checksumSha256": "4b2876186a8a6bb40b891801edfc260ac37cc863c5dee22fbe6d07fce1ed500b",
+  "size": 20428,
   "uploadedAt": "2026-10-28T07:58:59.301Z",
   "medicineSlug": "esoral-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:41.277Z"
 }

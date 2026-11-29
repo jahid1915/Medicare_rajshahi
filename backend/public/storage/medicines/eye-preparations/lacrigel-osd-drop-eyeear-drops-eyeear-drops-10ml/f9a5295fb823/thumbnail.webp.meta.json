@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml/f9a5295fb823/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "84b10f6ff536dd1cf37150c566aca4f8e799cca19303c89e336a30580fc08d6e",
-  "size": 5322,
+  "checksumSha256": "552af420eeb49a97753cb886c7db49ed294ab2289282789ea40d2c77e0e6d972",
+  "size": 11102,
   "uploadedAt": "2026-10-28T07:57:09.458Z",
   "medicineSlug": "lacrigel-osd-drop-eyeear-drops-eyeear-drops-10ml",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:30.699Z"
 }

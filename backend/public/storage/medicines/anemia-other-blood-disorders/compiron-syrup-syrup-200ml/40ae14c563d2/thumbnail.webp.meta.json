@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/compiron-syrup-syrup-200ml/40ae14c563d2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f79e09c9ed730ba58444f40ab2eedd78a10ba24eaa796fe050598afc9bfff1e5",
-  "size": 5254,
+  "checksumSha256": "2a4864e966f5a0ecce954d5a4906c5115983936b2a52636966e512698d5dc6b2",
+  "size": 11218,
   "uploadedAt": "2026-10-28T07:56:14.402Z",
   "medicineSlug": "compiron-syrup-syrup-200ml",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.733Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/pantonix-40-tablet-40mg/f99bb0152d89/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5d3b0b10c92bf549af97c20220b82a11cfdf1f9f11248b13010cfb3e4a44441c",
-  "size": 4978,
+  "checksumSha256": "b9a763c0ef99f729096ccf1d8aa9b2859b065ac4e332410878b6bf7b0bb1e300",
+  "size": 6052,
   "uploadedAt": "2026-10-28T08:03:02.773Z",
   "medicineSlug": "pantonix-40-tablet-40mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.713Z"
 }

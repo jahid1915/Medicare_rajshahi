@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/hypophos-tablet-667mg/f4d2277fc171/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "361ed1131ca655ec648a8cacc281918d48286ac85c149438f8538ed766b3129c",
-  "size": 5322,
+  "checksumSha256": "2c07066926a61d17ad5328b7da095563f8e05494e075a092efb8cd78a344cea5",
+  "size": 8020,
   "uploadedAt": "2026-10-28T08:02:09.350Z",
   "medicineSlug": "hypophos-tablet-667mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:47.526Z"
 }

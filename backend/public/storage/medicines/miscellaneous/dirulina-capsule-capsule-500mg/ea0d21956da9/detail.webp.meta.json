@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/dirulina-capsule-capsule-500mg/ea0d21956da9/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a7508510d74c0a4c72a5285784190e57e36f8ebd01fd3dc7f07771986018124f",
-  "size": 13372,
+  "checksumSha256": "970e733669cd23a551438d2095422b8b14634bcf533e28278ebe63fa445aed83",
+  "size": 14796,
   "uploadedAt": "2026-10-28T07:55:38.557Z",
   "medicineSlug": "dirulina-capsule-capsule-500mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:39.281Z"
 }

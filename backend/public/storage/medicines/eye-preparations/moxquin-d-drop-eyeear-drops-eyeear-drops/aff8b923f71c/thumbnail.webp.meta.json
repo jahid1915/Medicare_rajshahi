@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/moxquin-d-drop-eyeear-drops-eyeear-drops/aff8b923f71c/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "305de69f7fcf6eefe200f678dbe8924b76dfc12b5f4577ef64f9730c0127c414",
-  "size": 3456,
+  "checksumSha256": "30e44d3e398d1e7731756f955f81da7305e0ecd2d8b2b76fc7c5e55fab925476",
+  "size": 8240,
   "uploadedAt": "2026-10-28T07:57:14.040Z",
   "medicineSlug": "moxquin-d-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:31.292Z"
 }

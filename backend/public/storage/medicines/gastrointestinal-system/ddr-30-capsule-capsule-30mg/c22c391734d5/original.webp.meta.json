@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/ddr-30-capsule-capsule-30mg/c22c391734d5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c22c391734d58951d609e3ca21d39b2a00166fc95cde63eb4be4a866a191d868",
-  "size": 14480,
+  "checksumSha256": "aa79b3e924494467cb4396bcacc94ac01fd786d716a9dcf4695f58e8e58dd945",
+  "size": 14284,
   "uploadedAt": "2026-10-28T08:02:33.083Z",
   "medicineSlug": "ddr-30-capsule-capsule-30mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 330
+  "height": 330,
+  "updatedAt": "2026-11-29T00:59:33.696Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/perkinil-5-tablet-5mg/ef902918b234/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5566f324bb1f5aa04ead5d892a2ef0d6946d188af9f4ed9b45baa4dd4f1b5c8e",
-  "size": 16346,
+  "checksumSha256": "1c5aa3d0ce43eb371d2dd09c724a6a90cfe910958a7cfbd6671d81acaa6ff6ef",
+  "size": 27984,
   "uploadedAt": "2026-10-28T07:59:47.178Z",
   "medicineSlug": "perkinil-5-tablet-5mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:13.426Z"
 }

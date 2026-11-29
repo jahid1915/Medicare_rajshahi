@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/hexisol-250ml-other-other-250ml/c9460ffa4115/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1baf57e545ff98745cc178e14343df9de6bb2e80a2433fef37a5747bb6218cc4",
-  "size": 3822,
+  "checksumSha256": "bc7218559a1290c3011cbe6e2e377e0b83eba7f482ae50200c5f2bfad5593fb0",
+  "size": 5378,
   "uploadedAt": "2026-10-28T08:00:58.661Z",
   "medicineSlug": "hexisol-250ml-other-other-250ml",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:21.584Z"
 }

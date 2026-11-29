@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/neobet-cream-topicalointment-topicalointment/3a69a8d543a9/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8aebfe58932005f9249566b82022bb47f4c6f4d025b5bd17c1799724e80a43d2",
-  "size": 7684,
+  "checksumSha256": "92a0095371c8221f840647d0defa9b38292993f1db412ca4c4e20847a2165d9e",
+  "size": 11762,
   "uploadedAt": "2026-10-28T07:57:56.733Z",
   "medicineSlug": "neobet-cream-topicalointment-topicalointment",
   "categorySlug": "ent-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:27.510Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/hexisol-500ml-other-other-500ml/ad3d6311d25e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "202fc743631daf2017442054f705a77af392c4b6e92e1b231336af7b93fed35e",
-  "size": 13434,
+  "checksumSha256": "b746581fd6ffbbeb3be68853496129ecb359e68ebe2a33f4b126b9edfaf3cea0",
+  "size": 12502,
   "uploadedAt": "2026-10-28T08:00:59.308Z",
   "medicineSlug": "hexisol-500ml-other-other-500ml",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:21.641Z"
 }

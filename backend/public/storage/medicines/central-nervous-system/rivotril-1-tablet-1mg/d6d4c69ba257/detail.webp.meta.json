@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/rivotril-1-tablet-1mg/d6d4c69ba257/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "026d80be8a0fab14b071b5713f933b12e929615a5e995f682abc5255bacd867c",
-  "size": 10610,
+  "checksumSha256": "cd2fcf79a2f3c9f908ec134a2bc9a1de68658474c174535f27551d1d02e2c769",
+  "size": 17838,
   "uploadedAt": "2026-10-28T07:59:52.235Z",
   "medicineSlug": "rivotril-1-tablet-1mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:13.741Z"
 }

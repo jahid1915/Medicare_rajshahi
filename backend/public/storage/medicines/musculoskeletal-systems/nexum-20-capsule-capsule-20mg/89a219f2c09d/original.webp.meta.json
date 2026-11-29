@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/nexum-20-capsule-capsule-20mg/89a219f2c09d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "89a219f2c09dc5d9de07065a3d7ac31dbd8c394bfa9e5242e07af367570114b0",
-  "size": 21794,
+  "checksumSha256": "c40aa591d1212e4b942d6b59de944ac46b42b8d1505887a492644d6a84a1547d",
+  "size": 22494,
   "uploadedAt": "2026-10-28T07:59:20.914Z",
   "medicineSlug": "nexum-20-capsule-capsule-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:42.472Z"
 }

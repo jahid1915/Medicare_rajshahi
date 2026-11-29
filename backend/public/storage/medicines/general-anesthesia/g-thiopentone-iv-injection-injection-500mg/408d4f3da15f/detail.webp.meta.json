@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/g-thiopentone-iv-injection-injection-500mg/408d4f3da15f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9e7648710be0f9d256aa1c4782c7eae8da7b4d8d07c0630826ec73a34f37d874",
-  "size": 8698,
+  "checksumSha256": "451cefa37758c19a6429063248961505da73b30ea933067810caa9f50b7e3a0f",
+  "size": 5736,
   "uploadedAt": "2026-10-28T08:05:38.438Z",
   "medicineSlug": "g-thiopentone-iv-injection-injection-500mg",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:37.094Z"
 }

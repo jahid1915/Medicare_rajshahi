@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/finmax-10-tablet-10mg/0c22bff0c508/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c9f0a64692d331e21c958c3f9e03e70e9e345c6853718be85c5d8bcadc98d877",
-  "size": 14098,
+  "checksumSha256": "7d4027d93627a87f97d9c8567afd2b0f3d29f5d58b6ca5d3016f6d43a1de08d4",
+  "size": 23280,
   "uploadedAt": "2026-10-28T07:58:24.624Z",
   "medicineSlug": "finmax-10-tablet-10mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:18.154Z"
 }

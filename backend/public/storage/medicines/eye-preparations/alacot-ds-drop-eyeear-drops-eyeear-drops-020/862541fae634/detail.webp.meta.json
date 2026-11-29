@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/alacot-ds-drop-eyeear-drops-eyeear-drops-020/862541fae634/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0fcefc7e1b120eae9ec431b250f6a1351829cec8c731e24b16008cf0bc40e2b2",
-  "size": 11096,
+  "checksumSha256": "ea3172416e30873615df39b3267a2f239540404e7f0e0caddc88bae1643d170c",
+  "size": 19204,
   "uploadedAt": "2026-10-28T07:56:54.484Z",
   "medicineSlug": "alacot-ds-drop-eyeear-drops-eyeear-drops-020",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:28.744Z"
 }

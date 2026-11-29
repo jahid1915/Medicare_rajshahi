@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/econate-plus-cream-topicalointment-topicalointment/8ef420a184ee/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8ef420a184ee7923ada83d0fbebe901c6fc370d2eefef53a58969396e4bb6792",
-  "size": 15492,
+  "checksumSha256": "6264716048c4880648bc280380d890a7179f18fc14e8701550de436e130cee78",
+  "size": 10490,
   "uploadedAt": "2026-10-28T08:00:52.489Z",
   "medicineSlug": "econate-plus-cream-topicalointment-topicalointment",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:21.133Z"
 }

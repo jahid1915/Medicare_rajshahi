@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/pase-05-tablet-05mg/f0fccf6971de/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "510601cd49a50dcd03746da7235cf5e1abfb0f2257e29e32605bc39c3124fd72",
-  "size": 21550,
+  "checksumSha256": "336a15ed9d532dc5da04901d99952a816854599c09b6e4da4b81acb3ba768b03",
+  "size": 37622,
   "uploadedAt": "2026-10-28T07:59:46.108Z",
   "medicineSlug": "pase-05-tablet-05mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:13.356Z"
 }

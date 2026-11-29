@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/fericit-tablet-210mg/e6485a20f666/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e6485a20f66648d070012600144dceb8fea7869cc98f1d1a9f1a52f8e5c256b4",
-  "size": 15526,
+  "checksumSha256": "4f48c3e0697eddb9460e09fefb2d1e1e0032a50ba2072aaaa4461a28c46a5c35",
+  "size": 10676,
   "uploadedAt": "2026-10-28T07:56:19.702Z",
   "medicineSlug": "fericit-tablet-210mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:07.072Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-rise-im-injection-injection-200000iuml/d123c990ce26/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d65dc996d13ed5ac41086610254839aebc4862e8bc72ba5fae35559b037cddf7",
-  "size": 18458,
+  "checksumSha256": "5d9eaafe0322bf3a412123f7f8d83b74aa75e217e21815b9c06f013beb3d99b5",
+  "size": 25506,
   "uploadedAt": "2026-10-28T08:04:38.617Z",
   "medicineSlug": "d-rise-im-injection-injection-200000iuml",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.797Z"
 }

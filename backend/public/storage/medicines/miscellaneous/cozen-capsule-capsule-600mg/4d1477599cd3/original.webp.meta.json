@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/cozen-capsule-capsule-600mg/4d1477599cd3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4d1477599cd3ae4b0dd4658456ee5c29a01ca26b9c26d565ac67734038439e3e",
-  "size": 14496,
+  "checksumSha256": "5e765066e3bae2ec45e139d127cd5dacd06421d3c96be6c7644661c25f7f41f1",
+  "size": 9718,
   "uploadedAt": "2026-10-28T07:55:32.675Z",
   "medicineSlug": "cozen-capsule-capsule-600mg",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:39.002Z"
 }

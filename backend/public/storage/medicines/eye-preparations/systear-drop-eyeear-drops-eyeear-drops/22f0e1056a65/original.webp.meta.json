@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/systear-drop-eyeear-drops-eyeear-drops/22f0e1056a65/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "22f0e1056a651f23187d838df265ca89127baa5bd8e6ebe81e3f9a9b5d290600",
-  "size": 22424,
+  "checksumSha256": "69e1986e4d3c4271e8af991a2c99d98f9a9b74aca6e2d6efca41be45d7894045",
+  "size": 17942,
   "uploadedAt": "2026-10-28T07:57:27.018Z",
   "medicineSlug": "systear-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:32.833Z"
 }

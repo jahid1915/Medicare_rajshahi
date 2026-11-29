@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/folic-z-tablet-5mg20mg/b18f60c23ce6/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2b81b6cc2bf4c3040b86374d56e03360cf767fe4f5ff1be4e2d95bee8bbe7343",
-  "size": 5194,
+  "checksumSha256": "88a1039d08e64fe4ce4a43317d6c40c82e195bfd991b9533e48c55675a7a606b",
+  "size": 9008,
   "uploadedAt": "2026-10-28T08:02:07.292Z",
   "medicineSlug": "folic-z-tablet-5mg20mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:47.411Z"
 }

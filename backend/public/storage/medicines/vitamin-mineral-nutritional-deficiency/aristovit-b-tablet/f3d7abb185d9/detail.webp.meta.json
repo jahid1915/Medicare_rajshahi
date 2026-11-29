@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/aristovit-b-tablet/f3d7abb185d9/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dd60323746a511af44a2cf962e1665cb4c682cae6afec755d3463121976e9f51",
-  "size": 12476,
+  "checksumSha256": "907a06262d3bff6cb73b51e7f2ed3c8dedd955a8f3203dc6661a3e3af543f761",
+  "size": 16988,
   "uploadedAt": "2026-10-28T08:01:46.595Z",
   "medicineSlug": "aristovit-b-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:46.054Z"
 }

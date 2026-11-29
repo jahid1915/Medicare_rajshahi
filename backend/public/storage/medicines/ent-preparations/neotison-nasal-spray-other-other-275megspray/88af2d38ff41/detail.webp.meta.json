@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/neotison-nasal-spray-other-other-275megspray/88af2d38ff41/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f8d84dab6bb667d05732d2a0718200d569aa63f7f1e1988fa3cb9635b127e1cf",
-  "size": 8594,
+  "checksumSha256": "4ad5132301555e2abac581c9108fa284b4cd8cf5d4e766c3253480a9e6d610f7",
+  "size": 14964,
   "uploadedAt": "2026-10-28T07:57:57.693Z",
   "medicineSlug": "neotison-nasal-spray-other-other-275megspray",
   "categorySlug": "ent-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:27.570Z"
 }

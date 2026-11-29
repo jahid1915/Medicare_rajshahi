@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/flutica-nasal-spray-other-other-275megspray/458b3eb1cf79/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "458b3eb1cf792f5099c0ee22adb1c8dfe8f3f96de566a81e074eace2488b1e4e",
-  "size": 8094,
+  "checksumSha256": "308c49e9455b0507eb63a689d7ba5fa44d4425b3a6000bc8db6a336ed6727947",
+  "size": 7984,
   "uploadedAt": "2026-10-28T07:57:49.648Z",
   "medicineSlug": "flutica-nasal-spray-other-other-275megspray",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:27.070Z"
 }

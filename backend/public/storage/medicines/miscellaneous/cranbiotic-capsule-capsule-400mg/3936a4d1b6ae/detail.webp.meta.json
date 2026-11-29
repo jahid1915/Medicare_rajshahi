@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/cranbiotic-capsule-capsule-400mg/3936a4d1b6ae/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "74bdc051df7c8606b539baa2ea8805f32f5fe254f6f592ac08e5ce6331ab4c48",
-  "size": 10476,
+  "checksumSha256": "c3de4b031b9350696e62140e70d791fc3f2b1db59db8ec6226f176fba8136b2b",
+  "size": 13034,
   "uploadedAt": "2026-10-28T07:55:34.073Z",
   "medicineSlug": "cranbiotic-capsule-capsule-400mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:39.061Z"
 }

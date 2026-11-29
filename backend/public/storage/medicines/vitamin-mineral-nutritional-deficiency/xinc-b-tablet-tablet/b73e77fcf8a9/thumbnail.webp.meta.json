@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/xinc-b-tablet-tablet/b73e77fcf8a9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ac89d906bc97d20d17ef0409a616b1535efcb4c5fba0648fdac8098eb80cc240",
-  "size": 4628,
+  "checksumSha256": "8401ccf3139462c3c252a4a2d862f62732705dbb25644c91b7e665db371c41ff",
+  "size": 9722,
   "uploadedAt": "2026-10-28T08:02:27.497Z",
   "medicineSlug": "xinc-b-tablet-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.724Z"
 }

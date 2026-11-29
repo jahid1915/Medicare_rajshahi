@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/linatab-e-510-tablet-10mg5mg/8393f2462100/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ae0c22cf78f7e6105d9955691512d25c6d537621d698e74f26d98b9e8fb9cc4d",
-  "size": 13694,
+  "checksumSha256": "0132ac005c2f190cb2a76e6710fce94a1945a10b5636ea5833603229f68aac1c",
+  "size": 16016,
   "uploadedAt": "2026-10-28T08:00:24.131Z",
   "medicineSlug": "linatab-e-510-tablet-10mg5mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.778Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/tamona-20-tablet-20mg/e0aebd77d81f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ac96136bdc1e2398979a040a259277a7307b929c8adb54637334e784e8f7edb9",
-  "size": 13782,
+  "checksumSha256": "fdf21b5a5d52f986a53313ad17700bc455b7288f5276abf415686682f1836910",
+  "size": 21670,
   "uploadedAt": "2026-10-28T07:58:52.364Z",
   "medicineSlug": "tamona-20-tablet-20mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:20.326Z"
 }

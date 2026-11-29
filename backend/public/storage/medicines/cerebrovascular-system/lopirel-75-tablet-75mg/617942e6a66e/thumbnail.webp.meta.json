@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/lopirel-75-tablet-75mg/617942e6a66e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4e9ba9ff2cb5d6a0968ea5ee7d6c521b04ed3f186872a2ece1a6b49f572cb4a2",
-  "size": 3700,
+  "checksumSha256": "5dfb95a7966f377469f1e4b36e9d1898760578050e558382cbd1b8bdd554e611",
+  "size": 8150,
   "uploadedAt": "2026-10-28T07:54:52.505Z",
   "medicineSlug": "lopirel-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.502Z"
 }

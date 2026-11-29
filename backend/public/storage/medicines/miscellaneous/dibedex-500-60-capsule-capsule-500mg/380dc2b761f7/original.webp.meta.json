@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/dibedex-500-60-capsule-capsule-500mg/380dc2b761f7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "380dc2b761f7014adbf5f7db10c6276c7ff1dc540b9c27b84974ffd081f00955",
-  "size": 16446,
+  "checksumSha256": "c96c1509bae666bd3f87c04028eb2d0e6249ff5e75640fd636c91861b05268fc",
+  "size": 11798,
   "uploadedAt": "2026-10-28T07:55:36.146Z",
   "medicineSlug": "dibedex-500-60-capsule-capsule-500mg",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:39.172Z"
 }

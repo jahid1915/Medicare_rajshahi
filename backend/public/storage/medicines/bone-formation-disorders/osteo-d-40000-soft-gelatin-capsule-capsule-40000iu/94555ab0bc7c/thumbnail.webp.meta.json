@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/osteo-d-40000-soft-gelatin-capsule-capsule-40000iu/94555ab0bc7c/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e2d2927572e563d60c3ae2a5c797c26228ffd3aceaddb2685faf95e0f5da1d3d",
-  "size": 4692,
+  "checksumSha256": "f4fbcccc1f4daa12dc7b59d6004f796178ba06bd62909657cfc6a09090c507b3",
+  "size": 6394,
   "uploadedAt": "2026-10-28T08:04:53.062Z",
   "medicineSlug": "osteo-d-40000-soft-gelatin-capsule-capsule-40000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:11.805Z"
 }

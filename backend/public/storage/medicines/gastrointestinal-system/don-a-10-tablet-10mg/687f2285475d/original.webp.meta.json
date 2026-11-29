@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/don-a-10-tablet-10mg/687f2285475d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "687f2285475d4968e8089508c4233ec669ee3dc12935afd2de3a0b0e6701a7fe",
-  "size": 14716,
+  "checksumSha256": "68cb37925104de3da62416ea37401e29a337dc907e6ccbb685e3a5cbb4ff16e5",
+  "size": 15156,
   "uploadedAt": "2026-10-28T08:02:39.779Z",
   "medicineSlug": "don-a-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:34.147Z"
 }

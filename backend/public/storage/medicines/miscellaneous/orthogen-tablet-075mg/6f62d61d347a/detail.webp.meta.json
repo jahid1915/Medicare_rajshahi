@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/orthogen-tablet-075mg/6f62d61d347a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7cbf124e488729ef37a50d44480fd54622720eb41ac867372039fc5bbdaea3c2",
-  "size": 9616,
+  "checksumSha256": "322bc2781ee0ae6e12d4f79decffc3eb42819770f4bc6249c8a2bdb75c7986b0",
+  "size": 8704,
   "uploadedAt": "2026-10-28T07:55:54.924Z",
   "medicineSlug": "orthogen-tablet-075mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.224Z"
 }

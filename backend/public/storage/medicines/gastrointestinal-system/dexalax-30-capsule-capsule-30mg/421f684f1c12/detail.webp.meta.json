@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/dexalax-30-capsule-capsule-30mg/421f684f1c12/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "06ce6dde987c30df62b8dcb2cb3de6e6521e9fe28da7e6ffc5c6578ef2e31fd0",
-  "size": 18092,
+  "checksumSha256": "1d0abd1e646e2ce0ce07cb92bce3cda6689c2419c90b1a15a13b147686eff206",
+  "size": 29826,
   "uploadedAt": "2026-10-28T08:02:35.000Z",
   "medicineSlug": "dexalax-30-capsule-capsule-30mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:33.832Z"
 }

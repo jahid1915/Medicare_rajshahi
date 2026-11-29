@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/diprivan-1-injection-injection-1/2d7d694d793d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b942d8f2312bd276d38ad366158d00f191727d032f988627246a7439e4ac08cd",
-  "size": 6982,
+  "checksumSha256": "71b18353f5d8ad87cf23cba23e2afc1e14a276f30a15471b69b69e5d38bdf007",
+  "size": 5496,
   "uploadedAt": "2026-10-28T08:05:31.776Z",
   "medicineSlug": "diprivan-1-injection-injection-1",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:36.649Z"
 }

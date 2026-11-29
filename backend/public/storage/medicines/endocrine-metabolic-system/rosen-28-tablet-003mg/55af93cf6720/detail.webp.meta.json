@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/rosen-28-tablet-003mg/55af93cf6720/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "15abe109c63b2d4c5fefb7157eb112dc40e83b36d095ea6a94e8decc9cac447b",
-  "size": 15848,
+  "checksumSha256": "f5b6a9847f7f21f35cbf96f04663218e3e88e80ac2bfeba3d9ae90295547b389",
+  "size": 25038,
   "uploadedAt": "2026-10-28T08:00:35.695Z",
   "medicineSlug": "rosen-28-tablet-003mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:25.529Z"
 }

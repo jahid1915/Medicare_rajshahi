@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/ecosprin-81-tablet-81mg/291253651697/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "44189a8ba0515bb026556511a6ee62e0b5230f64e7f80c5ba18a1e5b528e16d3",
-  "size": 15174,
+  "checksumSha256": "52ef71e45c50ac44f0e339b8aff7ca98ff18618ac781c35eee67bbca31bd3c19",
+  "size": 24194,
   "uploadedAt": "2026-10-28T07:54:49.056Z",
   "medicineSlug": "ecosprin-81-tablet-81mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:15.288Z"
 }

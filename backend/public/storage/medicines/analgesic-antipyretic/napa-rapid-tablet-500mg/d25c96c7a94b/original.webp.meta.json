@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/napa-rapid-tablet-500mg/d25c96c7a94b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d25c96c7a94b81bab0a850c9c132efe68584e0aea4b94b28651baa1da877485f",
-  "size": 14160,
+  "checksumSha256": "379ed731ff2176217e9d6a9d4e19f4664f5a2ae120f095b8fa03ee4109eb0397",
+  "size": 14016,
   "uploadedAt": "2026-10-28T08:01:34.123Z",
   "medicineSlug": "napa-rapid-tablet-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:05.371Z"
 }

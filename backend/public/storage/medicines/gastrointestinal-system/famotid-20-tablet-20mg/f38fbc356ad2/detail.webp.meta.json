@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/famotid-20-tablet-20mg/f38fbc356ad2/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "415afa522bcc29dfa6847cf3db33f00a403aa361f86dfb8b4a3a58105c1a4acf",
-  "size": 11102,
+  "checksumSha256": "101ef4d19016920e6e5bda05ea6913d2bd7bda5eae816d5bb2e93c58e8f5b013",
+  "size": 17908,
   "uploadedAt": "2026-10-28T08:02:45.992Z",
   "medicineSlug": "famotid-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:34.564Z"
 }

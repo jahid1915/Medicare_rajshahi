@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/finorex-10-tablet-10mg/65389800a618/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "332c0b2074837f7c88bca77755409c414bb6933587d2f020da58e5a131324501",
-  "size": 9210,
+  "checksumSha256": "39df4217e32c2e3d9023701a2134b96b3419dff8427713dc5a005ed54f224330",
+  "size": 14856,
   "uploadedAt": "2026-10-28T07:58:25.536Z",
   "medicineSlug": "finorex-10-tablet-10mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:18.210Z"
 }

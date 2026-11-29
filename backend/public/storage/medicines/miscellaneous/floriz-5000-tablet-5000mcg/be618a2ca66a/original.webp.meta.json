@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/floriz-5000-tablet-5000mcg/be618a2ca66a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "be618a2ca66ac6de9f7433139401cf674c8095c7438ce070c55c1fbffd28366b",
-  "size": 11112,
+  "checksumSha256": "dcd8af4d976d1f21f85d5506100d61b70d75fe451c5e54e00f16413ca8adbf2c",
+  "size": 8412,
   "uploadedAt": "2026-10-28T07:55:44.282Z",
   "medicineSlug": "floriz-5000-tablet-5000mcg",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:39.584Z"
 }

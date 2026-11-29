@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/lanso-d-30-capsule-capsule-30mg/391b9e63d49e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8eb67c35964fb5d542733d0d4677ff397d94f9025052f4a1119fa3784831c466",
-  "size": 4764,
+  "checksumSha256": "9bfbfdc12d215737fdb6136088e91e143bc210c66b26412004e98df65eb54db7",
+  "size": 9960,
   "uploadedAt": "2026-10-28T08:02:54.880Z",
   "medicineSlug": "lanso-d-30-capsule-capsule-30mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.089Z"
 }

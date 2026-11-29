@@ -145,3 +145,44 @@ exports.verifyPrescription = async (req, res, next) => {
 
 // PATCH /api/pharmacy-orders/:id/cancel
 exports.cancelOrder = require('../services/pharmacyOrderLifecycle').cancelOrder;
+
+// GET /api/pharmacy-orders/:id/pdf
+exports.downloadOrderBillingPdf = async (req, res, next) => {
+  try {
+    const order = await PharmacyOrder.findById(req.params.id)
+      .populate("pharmacy_id", "name address phone area city license_number pharmacist_name owner_id owner_user_id ownerUserId")
+      .populate("patient_id", "name email mobile phone gender date_of_birth blood_group patient_id")
+      .lean();
+
+    if (!order) return errorResponse(res, "Order not found", 404);
+
+    const isPatient = String(order.patient_id?._id || order.patient_id) === String(req.user._id);
+    const pharmacy = order.pharmacy_id;
+    const isPharmacyOwner = pharmacy && (
+      String(pharmacy.owner_id) === String(req.user._id) ||
+      String(pharmacy.owner_user_id) === String(req.user._id) ||
+      String(pharmacy.ownerUserId) === String(req.user._id) ||
+      String(pharmacy._id) === String(req.user.pharmacy_id)
+    );
+    const isAdmin = req.user.role === "super_admin";
+
+    if (!isPatient && !isPharmacyOwner && !isAdmin) {
+      return errorResponse(res, "Access denied. You are not authorized to download this billing report.", 403, "FORBIDDEN");
+    }
+
+    const { generateMedicineBillingPdf } = require("../services/pdfService");
+    const pdfBuffer = await generateMedicineBillingPdf(order, pharmacy, order.patient_id);
+    const fileName = `Medicine-Billing-${order.order_number || order._id}.pdf`;
+
+    res.set({
+      "Cache-Control": "no-store",
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="${fileName}"`,
+      "Content-Length": pdfBuffer.length,
+      "X-Content-Type-Options": "nosniff"
+    });
+    return res.end(pdfBuffer);
+  } catch (err) {
+    next(err);
+  }
+};

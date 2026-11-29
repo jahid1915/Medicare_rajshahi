@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/osartil-25-tablet-25mg/69c66bdc757d/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3f70a147cb7e936505247600033eec5d6f4ef50a332f25d115a0a1186ffb4ff4",
-  "size": 4970,
+  "checksumSha256": "d8154313414d79049e18cc02e4f9d3d77afe515653bc98d55201f7d2adbfd7ce",
+  "size": 12296,
   "uploadedAt": "2026-10-28T07:55:05.210Z",
   "medicineSlug": "osartil-25-tablet-25mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:16.295Z"
 }

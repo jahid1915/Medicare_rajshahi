@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/feofol-ci-capsule-capsule/96bb8beec318/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "64fdb452e0fa96cac69aaa63412907624f8cdc443a0a4708f2d077b607686822",
-  "size": 12198,
+  "checksumSha256": "c713b4b1987b2d0788fc1487cac6e7a3708ad607013c818b2d49e1aecf77e89c",
+  "size": 17024,
   "uploadedAt": "2026-10-28T07:56:18.811Z",
   "medicineSlug": "feofol-ci-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:07.009Z"
 }

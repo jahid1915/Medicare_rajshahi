@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/aquafresh-pf-drop-eyeear-drops-eyeear-drops/96b2769af4d7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2657f954845c7c603efc0f0a55bd7fa0e78d65a0303e557922a7de3fd0cf1773",
-  "size": 3854,
+  "checksumSha256": "ef50a199a238d000663b121e43ea73a34700e98766ec9adc150bf7eb3c4d511e",
+  "size": 7052,
   "uploadedAt": "2026-10-28T07:56:58.118Z",
   "medicineSlug": "aquafresh-pf-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:29.151Z"
 }

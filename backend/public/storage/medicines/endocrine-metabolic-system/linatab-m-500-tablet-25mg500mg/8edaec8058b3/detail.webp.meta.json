@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/linatab-m-500-tablet-25mg500mg/8edaec8058b3/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "24d3e6202e3d08123f0c32b68778dda34a9115f20c18f4c5c89bac69bc56d9c9",
-  "size": 13950,
+  "checksumSha256": "7a449cca64cfe0a7ba364319478e25040afb495e23fbe4e127872d8719e5c900",
+  "size": 22424,
   "uploadedAt": "2026-10-28T08:00:25.173Z",
   "medicineSlug": "linatab-m-500-tablet-25mg500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.840Z"
 }

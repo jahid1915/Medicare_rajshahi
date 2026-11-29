@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/combipres-eyeear-drops/ee5536b18412/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ee5536b184121a57168d8e6136cd0bbd0608dde4cb4361d9b8a853b6f8d61733",
-  "size": 21080,
+  "checksumSha256": "02b3c1258ce08a1fede2755556cdcfbc614391ae350cf9e45a44d9162de10799",
+  "size": 16038,
   "uploadedAt": "2026-10-28T06:00:05.467Z",
   "medicineSlug": "combipres-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 492,
-  "height": 469
+  "height": 469,
+  "updatedAt": "2026-11-29T00:59:29.746Z"
 }

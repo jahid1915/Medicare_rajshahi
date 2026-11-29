@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/nervex-05-tablet-tablet-05mg/858580bc6ad1/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cc3c3044b930629e8dc24c5d881eb71e710bd13e841a5f257802511de9897cec",
-  "size": 4668,
+  "checksumSha256": "d8087cd3e7ad0ec5120eb1751ff59936230a764118735fb0b4525fa9280ee907",
+  "size": 7156,
   "uploadedAt": "2026-10-28T07:56:37.481Z",
   "medicineSlug": "nervex-05-tablet-tablet-05mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:08.224Z"
 }

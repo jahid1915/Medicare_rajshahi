@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/m-kast-10-tablet-10mg/2c131c9e05fc/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2c131c9e05fca0c22d0d85e30232eabb27868956c6b83b1dc283e37985a489ef",
-  "size": 13422,
+  "checksumSha256": "68b7c4363ce1b5684d3aed46af17e7b36778e5ea5a4f5ba6f20fd629db58d6d8",
+  "size": 13862,
   "uploadedAt": "2026-10-28T08:03:52.379Z",
   "medicineSlug": "m-kast-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:43.993Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/adapel-cream-topicalointment-topicalointment-010/1c34ba53e739/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1c34ba53e739642132efc36524ebc565bea483cd8298109535c28bf80f840940",
-  "size": 8798,
+  "checksumSha256": "86fecc417e45755e2e41d42ea8ecd250ac224e3413e328839bdf4fe055433c27",
+  "size": 9240,
   "uploadedAt": "2026-10-28T08:00:44.625Z",
   "medicineSlug": "adapel-cream-topicalointment-topicalointment-010",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 309
+  "height": 309,
+  "updatedAt": "2026-11-29T00:59:20.634Z"
 }

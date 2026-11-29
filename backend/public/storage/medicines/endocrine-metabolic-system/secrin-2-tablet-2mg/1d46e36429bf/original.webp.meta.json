@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/secrin-2-tablet-2mg/1d46e36429bf/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1d46e36429bfaf0d4ff03a745cb29c04b2caa375ed5837255b046d2a88908534",
-  "size": 14470,
+  "checksumSha256": "1eb5f55efcec90cb15cf1afcdaa112d9cbb7f6f6508e9a757250d77cb0568cd0",
+  "size": 14816,
   "uploadedAt": "2026-10-28T08:00:36.520Z",
   "medicineSlug": "secrin-2-tablet-2mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 341
+  "height": 341,
+  "updatedAt": "2026-11-29T00:59:25.587Z"
 }

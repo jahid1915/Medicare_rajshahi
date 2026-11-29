@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/maxpro-40-capsule-capsule-40mg/e44a50fbbd6a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "af73fed3dbb45771dcc0095761675018ef52ff5fffadb99f13ec4c6ccb7d7a88",
-  "size": 14582,
+  "checksumSha256": "e01bd671e39de76db352e61afcad23507c54781b080c59439e98564bf36485ed",
+  "size": 21100,
   "uploadedAt": "2026-10-28T07:59:12.886Z",
   "medicineSlug": "maxpro-40-capsule-capsule-40mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:42.105Z"
 }

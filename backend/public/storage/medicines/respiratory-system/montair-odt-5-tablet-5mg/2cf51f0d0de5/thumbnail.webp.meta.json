@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/montair-odt-5-tablet-5mg/2cf51f0d0de5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "339e9115bbaa1fe867e3e83faaa335602e85fc897f1fc228d8f60dfc2052dd62",
-  "size": 4222,
+  "checksumSha256": "8c5d910fe9ad299ccc87d2064bc813cf087873d1ee4698d341f20e6f3bbb4c20",
+  "size": 8934,
   "uploadedAt": "2026-10-28T08:03:58.959Z",
   "medicineSlug": "montair-odt-5-tablet-5mg",
   "categorySlug": "respiratory-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:44.501Z"
 }

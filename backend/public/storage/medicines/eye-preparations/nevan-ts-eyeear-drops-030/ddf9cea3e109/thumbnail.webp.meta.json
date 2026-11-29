@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/nevan-ts-eyeear-drops-030/ddf9cea3e109/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "df0110b7493d5c92b1702873abad12bbbd8e832c2396b611c0840e8bdc6c9294",
-  "size": 2878,
+  "checksumSha256": "be2b3b3aa66a95c90c941ba942df6e3976bd46b07b16e19435135cbeb2afa4bc",
+  "size": 8154,
   "uploadedAt": "2026-10-28T06:01:19.235Z",
   "medicineSlug": "nevan-ts-eyeear-drops-030",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 200,
-  "height": 200
+  "height": 200,
+  "updatedAt": "2026-11-29T00:59:31.857Z"
 }

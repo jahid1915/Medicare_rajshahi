@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/metaspray-nasal-spray-other-other-50megspray/2d20ca08f973/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e75b7cb6d8b1800279a41dbeddee87f6c4d3532e79a23325f6f17fd9937a145f",
-  "size": 3638,
+  "checksumSha256": "ff54c029c1b5fdfebe6503002ac51a5f4506ff09a63f03574aef1b2b80a0d359",
+  "size": 4874,
   "uploadedAt": "2026-10-28T07:57:53.205Z",
   "medicineSlug": "metaspray-nasal-spray-other-other-50megspray",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:27.285Z"
 }

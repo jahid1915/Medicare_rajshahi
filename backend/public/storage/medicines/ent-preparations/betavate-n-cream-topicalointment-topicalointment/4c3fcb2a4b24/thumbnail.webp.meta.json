@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/betavate-n-cream-topicalointment-topicalointment/4c3fcb2a4b24/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8f03c52f4b907b98ae6bc1cba181d51c7ef35e17c04f618aa9e9e2df2a119611",
-  "size": 3912,
+  "checksumSha256": "99a890d4471a91254378ba2ea80eca51c4b6773c62a4a75ea52bf607618cd0de",
+  "size": 8206,
   "uploadedAt": "2026-10-28T07:57:42.281Z",
   "medicineSlug": "betavate-n-cream-topicalointment-topicalointment",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:26.618Z"
 }

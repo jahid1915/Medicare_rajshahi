@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/thioton-injection-injection-500mg/6ecca8932167/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0a0b90fb9e3ca8933fdeef9f4efe02c451277524787c9ff137f03276040cc031",
-  "size": 11738,
+  "checksumSha256": "b1d904c42ebefcb7a7ee8870a846f58e5f22ebe39e9f5cbeb1c53005de3e41d8",
+  "size": 18942,
   "uploadedAt": "2026-10-28T08:05:50.812Z",
   "medicineSlug": "thioton-injection-injection-500mg",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:37.988Z"
 }

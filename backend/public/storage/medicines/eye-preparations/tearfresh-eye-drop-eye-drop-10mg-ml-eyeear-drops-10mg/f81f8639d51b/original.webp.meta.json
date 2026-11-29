@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/tearfresh-eye-drop-eye-drop-10mg-ml-eyeear-drops-10mg/f81f8639d51b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f81f8639d51bcfae673e04ffdf9501650302c7148a7e5a18436155709a5a6e58",
-  "size": 1078,
+  "checksumSha256": "42ddaf3de53630b5db22457acac98554f37c7589399438ddbb4380fe3b000d26",
+  "size": 388,
   "uploadedAt": "2026-10-28T06:01:52.156Z",
   "medicineSlug": "tearfresh-eye-drop-eye-drop-10mg-ml-eyeear-drops-10mg",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 186,
-  "height": 187
+  "height": 187,
+  "updatedAt": "2026-11-29T00:59:32.939Z"
 }

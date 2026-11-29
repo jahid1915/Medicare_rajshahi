@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/amodis-400-tablet-400mg/3e07d720b7dc/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ed83c6c06ff0f755fe656e7b57d56cd430020aa0508c742e262cb8632aecaa68",
-  "size": 3868,
+  "checksumSha256": "10e44686b5cb252b3d0236c7134ef663a8b5f58214ca04899762e83c7aff92d0",
+  "size": 9518,
   "uploadedAt": "2026-10-28T08:02:31.364Z",
   "medicineSlug": "amodis-400-tablet-400mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:33.573Z"
 }

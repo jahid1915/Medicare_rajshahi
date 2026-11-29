@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/d-sefa-500-capsule-capsule-500mg/b09da716cc89/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "57dce2eaaa84da098b188a729f1f274727b449f61b905e2bdcbc2328370ba42c",
-  "size": 15696,
+  "checksumSha256": "ed2eb4b506b2653ed9374548c08cd1ca04c939e9ade2b3572b264d89666d4882",
+  "size": 18446,
   "uploadedAt": "2026-10-28T07:55:35.092Z",
   "medicineSlug": "d-sefa-500-capsule-capsule-500mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:39.116Z"
 }

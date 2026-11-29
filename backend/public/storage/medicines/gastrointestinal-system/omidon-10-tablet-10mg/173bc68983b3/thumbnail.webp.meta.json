@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/omidon-10-tablet-10mg/173bc68983b3/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1ba867c53e2ae7325549dcf472f8a03718aaa6ae3d8f08f7d7a64a8c032c7b33",
-  "size": 5326,
+  "checksumSha256": "7a24755080d548422fbe11333bbd42a289fc147784964a451b42a1aeeb46856f",
+  "size": 12022,
   "uploadedAt": "2026-10-28T08:02:58.771Z",
   "medicineSlug": "omidon-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.401Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/momvit-tablet/b5f6abe00d49/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dff2d7c9db14e3656ddb1963e30630b455769e82b2b0f104829b8ec2abbe7cb9",
-  "size": 18092,
+  "checksumSha256": "990714558535a7ec41081aeecee2c743d54f38f27542873c3b01f7aea997144c",
+  "size": 23898,
   "uploadedAt": "2026-10-28T08:02:11.373Z",
   "medicineSlug": "momvit-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.641Z"
 }

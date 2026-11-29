@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/bilista-20-tablet-20mg/359c3ce74aa9/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "359c3ce74aa9428f23e58fa55fae88d77aa4cba3671a72a2bad134cde6884cf4",
-  "size": 12566,
+  "checksumSha256": "9d30de61d7a18a1feb80e4a1982a2acc1aee678ea7aebeae2d9ce7e53d51dae2",
+  "size": 10988,
   "uploadedAt": "2026-10-28T08:03:22.263Z",
   "medicineSlug": "bilista-20-tablet-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:01.614Z"
 }

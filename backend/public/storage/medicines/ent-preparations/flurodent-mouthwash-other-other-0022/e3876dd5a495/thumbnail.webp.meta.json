@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/flurodent-mouthwash-other-other-0022/e3876dd5a495/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b48adf13686a5b527752281f9670e95daf7b2621296a27766d8b389bb9adf64f",
-  "size": 3602,
+  "checksumSha256": "e62b69e49aa269b50766bdc8e24b4721b36042b377a1ac22c6e66a801ea6e719",
+  "size": 5062,
   "uploadedAt": "2026-10-28T07:57:48.656Z",
   "medicineSlug": "flurodent-mouthwash-other-other-0022",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:27.016Z"
 }

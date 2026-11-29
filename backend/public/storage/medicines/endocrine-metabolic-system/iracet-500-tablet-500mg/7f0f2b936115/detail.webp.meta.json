@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/iracet-500-tablet-500mg/7f0f2b936115/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6c2dfdcab6cac67073ce4b89d61d259e7b6ac0ae4b0902215c913d5b1ace4b9d",
-  "size": 12206,
+  "checksumSha256": "eae018f8456eb1b443ee9d46d9d8c2376d1cf688ea27c62ad6f535ba9a4ac09a",
+  "size": 19872,
   "uploadedAt": "2026-10-28T08:00:19.822Z",
   "medicineSlug": "iracet-500-tablet-500mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:24.469Z"
 }

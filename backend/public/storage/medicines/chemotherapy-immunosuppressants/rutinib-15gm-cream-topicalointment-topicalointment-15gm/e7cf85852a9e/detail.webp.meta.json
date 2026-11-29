@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/rutinib-15gm-cream-topicalointment-topicalointment-15gm/e7cf85852a9e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "41946f87799471165f9d865a912dbe0394c51587337c639773f085a34b2b7784",
-  "size": 10358,
+  "checksumSha256": "0d7caf6fac94b4000598db0d6e39cec923c1e28706b44c7cef2f106273d6fb66",
+  "size": 10758,
   "uploadedAt": "2026-10-28T07:58:50.656Z",
   "medicineSlug": "rutinib-15gm-cream-topicalointment-topicalointment-15gm",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:20.190Z"
 }

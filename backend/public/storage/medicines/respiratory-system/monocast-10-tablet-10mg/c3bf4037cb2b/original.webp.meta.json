@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/monocast-10-tablet-10mg/c3bf4037cb2b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c3bf4037cb2bcb14af56c879c04272894da07fb9e6b526b27c8625bd4ae48741",
-  "size": 18824,
+  "checksumSha256": "c111a32e9eeaf29986d732fedcf9ba56966c5011c6e616e18bdd4bd0590176cb",
+  "size": 18906,
   "uploadedAt": "2026-10-28T08:03:56.812Z",
   "medicineSlug": "monocast-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:44.372Z"
 }

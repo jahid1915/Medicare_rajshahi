@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/vitamin-c-250-tablet-250mg/6b34766d7788/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dbeb7b4efa06785213fc9169bb28175ac1a48ea25ba0117b1328bd085c27e20c",
-  "size": 5646,
+  "checksumSha256": "13a59885d0e2ba8f892add61c7c7006fc9ed3f60f9c83a2666e899be4d108cf4",
+  "size": 7754,
   "uploadedAt": "2026-10-28T08:02:25.694Z",
   "medicineSlug": "vitamin-c-250-tablet-250mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:48.586Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/gavisol-suspension-suspension-160mg10ml/70734ceb413b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0c2010ad37782469fe59a546c4f5966a4bc7acd518206d54eb17cd253a75b469",
-  "size": 11726,
+  "checksumSha256": "af0837af467b463d24d874b00c0735d7dcb6e7b5007b5ea81ed97d32def6b669",
+  "size": 20090,
   "uploadedAt": "2026-10-28T08:02:52.285Z",
   "medicineSlug": "gavisol-suspension-suspension-160mg10ml",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:34.903Z"
 }

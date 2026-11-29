@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/sanbur-30-tablet-30mg/42972a9f36fe/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "255bca9f6c18c987485a34ff23271f87a2610aced00fc05842534d043f08b9bc",
-  "size": 5562,
+  "checksumSha256": "3a09021c52bbbd00f703ce2937247ff7874e146372d2f4450eb0961cdeace537",
+  "size": 11984,
   "uploadedAt": "2026-10-28T08:03:06.158Z",
   "medicineSlug": "sanbur-30-tablet-30mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:36.047Z"
 }

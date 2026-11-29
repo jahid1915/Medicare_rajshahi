@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/salost-dr-35-tablet-35mg/3659f3e4af8c/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "88ae1d95aac03d7aa34b83acc23a8a301dbea02b4006adab605d2813bc7a3048",
-  "size": 4848,
+  "checksumSha256": "2c158527a700c852fb2b4476530d471f962360ef7dd397d688bd751c36827f57",
+  "size": 6726,
   "uploadedAt": "2026-10-28T08:04:55.663Z",
   "medicineSlug": "salost-dr-35-tablet-35mg",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:11.981Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm/358cb5280496/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9fa5c6eb30203ff8138cde02d7856e7c0afcc3a84ee25131879928a301b7744b",
-  "size": 3020,
+  "checksumSha256": "b2c83d776a814d150b2f750bfae28ae7fc1f9bee5539f3034a688957d4817af3",
+  "size": 3608,
   "uploadedAt": "2026-10-28T07:55:29.472Z",
   "medicineSlug": "bobcare-rowghan-zeenat-20gm-cream-topicalointment-topicalointment-20gm",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:38.830Z"
 }

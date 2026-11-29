@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/fungidal-hc-cream-topicalointment-topicalointment/8b94e47e7754/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8b94e47e7754bf48bdb92e597a956159777edbf861e9adec52e8e84b7137fbf3",
-  "size": 14850,
+  "checksumSha256": "b5288bf903c65e321b71bf540c1398ece0ed68c65a425d9a86909a4952a4a281",
+  "size": 10254,
   "uploadedAt": "2026-10-28T08:00:56.481Z",
   "medicineSlug": "fungidal-hc-cream-topicalointment-topicalointment",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:21.406Z"
 }

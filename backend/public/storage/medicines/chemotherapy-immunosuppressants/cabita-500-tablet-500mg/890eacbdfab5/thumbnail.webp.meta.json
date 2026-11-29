@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/cabita-500-tablet-500mg/890eacbdfab5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d82265d2db020873cb08bb65751a34f59601c670a2dd763339fb4d962018c905",
-  "size": 5692,
+  "checksumSha256": "d49a554737ff91596dd26568484d6513365435e79da81a65c81e9adc7ae52285",
+  "size": 13408,
   "uploadedAt": "2026-10-28T07:58:19.708Z",
   "medicineSlug": "cabita-500-tablet-500mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.819Z"
 }

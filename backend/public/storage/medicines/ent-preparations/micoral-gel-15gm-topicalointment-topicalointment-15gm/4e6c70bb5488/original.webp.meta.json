@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/micoral-gel-15gm-topicalointment-topicalointment-15gm/4e6c70bb5488/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4e6c70bb54885b45746c94b1bac9fffb25823c6f46e7e3a095dfb33e8092effe",
-  "size": 12280,
+  "checksumSha256": "8948cd68439a9addd9b6df62f19e72b8302269d4a30fb33877f4e9276ebe3a96",
+  "size": 12276,
   "uploadedAt": "2026-10-28T07:57:54.049Z",
   "medicineSlug": "micoral-gel-15gm-topicalointment-topicalointment-15gm",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 322
+  "height": 322,
+  "updatedAt": "2026-11-29T00:59:27.339Z"
 }

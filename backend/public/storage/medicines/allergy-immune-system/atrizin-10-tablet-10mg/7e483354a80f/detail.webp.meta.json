@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/atrizin-10-tablet-10mg/7e483354a80f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e3fd3b68b4e597e7403de9ad317f7d4a8def0da88db4ea0708ce5919886192da",
-  "size": 15152,
+  "checksumSha256": "5d1b1b87ce8e91ba30df0442197454779a9ae4be65fd66c4e27f79dec1600df8",
+  "size": 25280,
   "uploadedAt": "2026-10-28T08:03:17.352Z",
   "medicineSlug": "atrizin-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:01.016Z"
 }

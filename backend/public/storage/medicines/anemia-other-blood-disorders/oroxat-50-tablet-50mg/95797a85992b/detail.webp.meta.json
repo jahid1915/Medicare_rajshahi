@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/oroxat-50-tablet-50mg/95797a85992b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cf7ee7231084051b4978c7bfa88460c01fff917d79a1b6d515fecad338e3f5d1",
-  "size": 11706,
+  "checksumSha256": "e07ff8aacbd174727893e95b5c61ebbb9f8cad48cc4e5367c481dc344c19c6a1",
+  "size": 13110,
   "uploadedAt": "2026-10-28T07:56:40.957Z",
   "medicineSlug": "oroxat-50-tablet-50mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:08.417Z"
 }

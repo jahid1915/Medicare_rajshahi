@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/ezylife-10-tablet-10mg/aed358ba930e/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "aed358ba930e8af4309a1ae98b72283e63d3c1e0f2b7af62d9c82cbc53f316d7",
-  "size": 17000,
+  "checksumSha256": "74e988644591a0d0a0db3b84960cebe7aa47feaaf53277e2dbcd157aa12faa1a",
+  "size": 16718,
   "uploadedAt": "2026-10-28T08:02:43.360Z",
   "medicineSlug": "ezylife-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:34.392Z"
 }

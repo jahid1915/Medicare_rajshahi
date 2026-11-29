@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/panaseng-30-capsules-capsule/199d9f512487/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f70f343150028e9cd0d60f29bb8cdc987ff6cabf675bf727b1485a06d805e8fc",
-  "size": 13410,
+  "checksumSha256": "c0fd3b374f0d3b03ab7ec233d133c620edaa4acccc2331e3702f4d1b3c35b7d6",
+  "size": 16366,
   "uploadedAt": "2026-10-28T07:55:56.817Z",
   "medicineSlug": "panaseng-30-capsules-capsule",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.332Z"
 }

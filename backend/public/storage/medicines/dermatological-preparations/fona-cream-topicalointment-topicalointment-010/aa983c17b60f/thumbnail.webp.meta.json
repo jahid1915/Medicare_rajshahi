@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/fona-cream-topicalointment-topicalointment-010/aa983c17b60f/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9ddd4dc26bca93cd60e2b1fd383e3b339bf0d0d64b91a5792045b06794f67b42",
-  "size": 4594,
+  "checksumSha256": "5efb90a0adfefbe6e4ab39af92d16c95015fe692d77cd7a3203e007fd411ca46",
+  "size": 8886,
   "uploadedAt": "2026-10-28T08:00:55.633Z",
   "medicineSlug": "fona-cream-topicalointment-topicalointment-010",
   "categorySlug": "dermatological-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:21.355Z"
 }

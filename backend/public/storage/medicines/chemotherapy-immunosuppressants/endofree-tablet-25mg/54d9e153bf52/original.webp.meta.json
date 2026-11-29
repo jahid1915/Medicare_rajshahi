@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/endofree-tablet-25mg/54d9e153bf52/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "54d9e153bf5234c9e26905f77af106d1f27b31c840876f94bfa8237e0e57bec2",
-  "size": 16208,
+  "checksumSha256": "d9d3274b309f46a6d6f912904abaa2226ad3fcefb274de33639b6c7ed23d6908",
+  "size": 15950,
   "uploadedAt": "2026-10-28T07:58:21.845Z",
   "medicineSlug": "endofree-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:17.956Z"
 }

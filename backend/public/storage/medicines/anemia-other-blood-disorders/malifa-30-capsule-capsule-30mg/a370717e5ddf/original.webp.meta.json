@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/malifa-30-capsule-capsule-30mg/a370717e5ddf/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a370717e5ddffee8fe559ecaea6f14b86dc9cda1820254e3731c747008e5757e",
-  "size": 15018,
+  "checksumSha256": "d6a3069d4f0a03f03468cabb6a8f7cfc926e0fa0e2153a690581c15593e11637",
+  "size": 14496,
   "uploadedAt": "2026-10-28T07:56:31.025Z",
   "medicineSlug": "malifa-30-capsule-capsule-30mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:07.854Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/thiopen-1g-injection-injection-1g/e98bc6fe571b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e98bc6fe571bf63a3e215e7f07a473b9cc3353e69df3ce3de72cbd9a34eb2241",
-  "size": 4398,
+  "checksumSha256": "57adebfb71c90cbc2075fbddf950d05813844293b930983c31a8b1deffc15491",
+  "size": 4090,
   "uploadedAt": "2026-10-28T08:05:49.581Z",
   "medicineSlug": "thiopen-1g-injection-injection-1g",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 336
+  "height": 336,
+  "updatedAt": "2026-11-29T00:59:37.869Z"
 }

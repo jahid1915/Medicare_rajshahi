@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/linax-5-tablet-5mg/9a592531886a/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "863318ad6aa7cf822df3036a31f03a2efeb1a7ff714763e2601e1ace0e0bcefd",
-  "size": 3052,
+  "checksumSha256": "531fb9190813ed896c35a1f87e3f226ec7dce2b23e89c0ff106a6d7bb3161e1f",
+  "size": 6042,
   "uploadedAt": "2026-10-28T08:00:26.890Z",
   "medicineSlug": "linax-5-tablet-5mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:24.965Z"
 }

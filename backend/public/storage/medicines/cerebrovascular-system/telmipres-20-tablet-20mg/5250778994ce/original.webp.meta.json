@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/telmipres-20-tablet-20mg/5250778994ce/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5250778994cedba92168d3e134f57e149748af174a5b614a4d95a6f6aaca9bfc",
-  "size": 15994,
+  "checksumSha256": "1e06eba01568dcec33490b74880ecc72deb20c50dca177733abf9512ad00667e",
+  "size": 16502,
   "uploadedAt": "2026-10-28T07:55:18.580Z",
   "medicineSlug": "telmipres-20-tablet-20mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:17.148Z"
 }

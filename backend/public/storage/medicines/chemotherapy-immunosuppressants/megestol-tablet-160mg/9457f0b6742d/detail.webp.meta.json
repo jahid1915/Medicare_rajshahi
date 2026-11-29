@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/megestol-tablet-160mg/9457f0b6742d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9c38a742cc07fdff6764363d0c37525fc201e9cafad99c1a6106858cbbbedd79",
-  "size": 11400,
+  "checksumSha256": "51eed34f0afefc2c1d1c1d1d66b60dbc92dd69cad7e5f8b3a4ccd9b596463e64",
+  "size": 18200,
   "uploadedAt": "2026-10-28T07:58:42.167Z",
   "medicineSlug": "megestol-tablet-160mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:19.448Z"
 }

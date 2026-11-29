@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/hexinor-2-tablet-2mg/29af8c1752d5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "92a90a20a27d01a732a0415b47850e0a943eff5f9018bd36bb700a91ab99ac84",
-  "size": 3540,
+  "checksumSha256": "1c4236f2942592476076eacb3ecce4ccde17a9cb22c4097d4faf4e9d20d9aa5d",
+  "size": 7376,
   "uploadedAt": "2026-10-28T07:59:38.355Z",
   "medicineSlug": "hexinor-2-tablet-2mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.797Z"
 }

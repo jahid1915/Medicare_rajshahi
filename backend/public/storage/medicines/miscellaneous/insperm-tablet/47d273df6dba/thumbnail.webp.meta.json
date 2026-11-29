@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/insperm-tablet/47d273df6dba/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "daf1d0893228081a3eadb31bc6ef4f8761b5dba3bfb680094cee47165f8f8301",
-  "size": 4250,
+  "checksumSha256": "78bb7e6813cba8430fe221819a527953ea570d8485a99a1122b87210ff47863c",
+  "size": 6348,
   "uploadedAt": "2026-10-28T07:55:48.928Z",
   "medicineSlug": "insperm-tablet",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:39.885Z"
 }

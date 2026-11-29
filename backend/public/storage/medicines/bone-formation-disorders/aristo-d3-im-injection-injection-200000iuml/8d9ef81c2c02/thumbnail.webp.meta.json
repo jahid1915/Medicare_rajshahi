@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/aristo-d3-im-injection-injection-200000iuml/8d9ef81c2c02/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1b9eae2bf0d29ac7a52e331b68befd37d50ef1740a1e28d4a453eded4cc9070f",
-  "size": 4268,
+  "checksumSha256": "e449a693d862bddf795209aba477d44e66236cc6f4762afb37f57099f928021e",
+  "size": 6702,
   "uploadedAt": "2026-10-28T08:04:17.487Z",
   "medicineSlug": "aristo-d3-im-injection-injection-200000iuml",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:09.222Z"
 }

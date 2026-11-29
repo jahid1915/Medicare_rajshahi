@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/tamen-500-tablet-500mg/64411998ac6d/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "64411998ac6df2d2ad8db6e30b58273195510dc68d11ad753ecdc166b96681da",
-  "size": 20278,
+  "checksumSha256": "f2e145d3ec371be98696167b47aa37db868f66fe0b6c8c958ecb29cd88137ecb",
+  "size": 19458,
   "uploadedAt": "2026-10-28T08:01:41.729Z",
   "medicineSlug": "tamen-500-tablet-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:05.979Z"
 }

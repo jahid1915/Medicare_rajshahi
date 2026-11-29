@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/terrell-solution-solution-100ml/280ac34ae10d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "205072e41259040535107870bf9155224951941dc3b0ed945f60b00d0a2841a1",
-  "size": 8596,
+  "checksumSha256": "f95387d40f0722329376a5039438d2b2bf57fb42a5128a214fd8a4e6960be218",
+  "size": 5518,
   "uploadedAt": "2026-10-28T08:05:48.939Z",
   "medicineSlug": "terrell-solution-solution-100ml",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:37.813Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/antazol-plus-nasal-spray-other-other/e2d83b24729f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e2d83b24729f529fa5d2e0ef5b92efada6339512358272fe6a604282b7e0772f",
-  "size": 10868,
+  "checksumSha256": "1ce97c7cc21cc102aee2e3d3af2d472ea16f887cf4175aefe190dd3b32cf95b4",
+  "size": 6078,
   "uploadedAt": "2026-10-28T07:57:36.915Z",
   "medicineSlug": "antazol-plus-nasal-spray-other-other",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 336
+  "height": 336,
+  "updatedAt": "2026-11-29T00:59:26.321Z"
 }

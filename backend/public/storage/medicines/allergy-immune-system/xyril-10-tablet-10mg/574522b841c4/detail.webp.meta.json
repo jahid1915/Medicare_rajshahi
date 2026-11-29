@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/xyril-10-tablet-10mg/574522b841c4/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6bd87eeccd6b0e67efc82f447472eb3ca144a391f1318a61802090f22d01f296",
-  "size": 17926,
+  "checksumSha256": "8f51a6fa41d0597bd58f734e63a7975c37e4a985752edc79fec050b08bd4fc03",
+  "size": 30692,
   "uploadedAt": "2026-10-28T08:03:42.266Z",
   "medicineSlug": "xyril-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:03.951Z"
 }

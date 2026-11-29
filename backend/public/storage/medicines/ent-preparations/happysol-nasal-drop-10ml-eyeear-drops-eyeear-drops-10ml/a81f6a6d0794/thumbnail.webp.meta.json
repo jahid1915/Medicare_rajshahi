@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml/a81f6a6d0794/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c97993d0fce1dfaf3c760bb0ae2866b6d20e47003e197feef0a4bdfdfec7df0a",
-  "size": 1672,
+  "checksumSha256": "5242b180fdc62f0ad220d3b371937d97a794729fd1b82232ccc36023f29dc2d2",
+  "size": 3552,
   "uploadedAt": "2026-10-28T07:57:52.229Z",
   "medicineSlug": "happysol-nasal-drop-10ml-eyeear-drops-eyeear-drops-10ml",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:27.227Z"
 }

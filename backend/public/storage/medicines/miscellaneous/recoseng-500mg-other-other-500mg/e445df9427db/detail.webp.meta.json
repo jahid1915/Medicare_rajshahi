@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/recoseng-500mg-other-other-500mg/e445df9427db/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "98985923e49c26bbb1edf328b12a8032e126a845a7a76e43ed04e19d51a340bc",
-  "size": 18458,
+  "checksumSha256": "0f6fa83a70775507014965a84ef7a9aa44ddd2daa31d9d7bdc2cf7f3b81b1429",
+  "size": 26458,
   "uploadedAt": "2026-10-28T07:56:00.458Z",
   "medicineSlug": "recoseng-500mg-other-other-500mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.572Z"
 }

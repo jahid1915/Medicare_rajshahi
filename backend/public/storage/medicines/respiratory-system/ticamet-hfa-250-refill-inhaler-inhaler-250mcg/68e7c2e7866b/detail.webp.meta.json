@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/ticamet-hfa-250-refill-inhaler-inhaler-250mcg/68e7c2e7866b/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "16a389fb26b3d4cdc044afb84c7af1eb9a49e0cab36d5f9e9fd2373e72c59064",
-  "size": 10782,
+  "checksumSha256": "6ec3a56b7b12b02b3071cda22367d0f5e18063fdeae5c928a01b4a933658a528",
+  "size": 19176,
   "uploadedAt": "2026-10-28T08:04:10.896Z",
   "medicineSlug": "ticamet-hfa-250-refill-inhaler-inhaler-250mcg",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.506Z"
 }

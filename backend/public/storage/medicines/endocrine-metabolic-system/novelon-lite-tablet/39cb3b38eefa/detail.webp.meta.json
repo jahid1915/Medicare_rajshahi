@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/novelon-lite-tablet/39cb3b38eefa/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "18949327363f931363d54849cd07cb61a99e723f114a7cc72fb8e16da3bb4e88",
-  "size": 14910,
+  "checksumSha256": "5e65b907d5a8578dc84a5d2a00be7912e762ec3ebeba60edca6c4cfaf80b3e4c",
+  "size": 24864,
   "uploadedAt": "2026-10-28T08:00:32.622Z",
   "medicineSlug": "novelon-lite-tablet",
   "categorySlug": "endocrine-metabolic-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:25.343Z"
 }

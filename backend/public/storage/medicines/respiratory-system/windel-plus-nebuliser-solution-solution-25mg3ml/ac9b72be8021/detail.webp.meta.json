@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/windel-plus-nebuliser-solution-solution-25mg3ml/ac9b72be8021/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2ff0b8aaf702ff035a0911ffee49d705d0b9abea2f31cc7e08899292312a05d4",
-  "size": 10452,
+  "checksumSha256": "257c0c43f76e86604df2a6bdc5b597e7b8593d8d69815177eaa34cf07531aeeb",
+  "size": 17136,
   "uploadedAt": "2026-10-28T08:04:15.198Z",
   "medicineSlug": "windel-plus-nebuliser-solution-solution-25mg3ml",
   "categorySlug": "respiratory-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:45.874Z"
 }

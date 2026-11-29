@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/aquafresh-15ml-eyeear-drops-15ml/7e01e724d457/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "509b8697e072e706303b0c7903b981e4aeb6b8578a551f3537e0ab5e773374c5",
-  "size": 2740,
+  "checksumSha256": "9e560d0c3c3cbfa5c75d83b8e0969abe701e62559223b9d1d1d263daba2242ae",
+  "size": 8774,
   "uploadedAt": "2026-10-28T05:59:43.200Z",
   "medicineSlug": "aquafresh-15ml-eyeear-drops-15ml",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 200,
-  "height": 200
+  "height": 200,
+  "updatedAt": "2026-11-29T00:59:29.090Z"
 }

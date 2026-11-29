@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/reelife-tablet-125mg/ebfbce5cd9ae/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "224e62a60359e8594e80060bf48c57a425f5539f2c42e73218850409341fa958",
-  "size": 6556,
+  "checksumSha256": "ad6792cb876b7fc69fc4db7952e8a6179f305c77fe6ffb47f9019162a4d7e0fc",
+  "size": 10462,
   "uploadedAt": "2026-10-28T07:59:49.346Z",
   "medicineSlug": "reelife-tablet-125mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:13.553Z"
 }

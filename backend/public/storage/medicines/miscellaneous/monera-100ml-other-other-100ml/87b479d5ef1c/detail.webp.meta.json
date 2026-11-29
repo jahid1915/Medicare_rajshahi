@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/monera-100ml-other-other-100ml/87b479d5ef1c/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9010bc8d83a786ac1348a009c8e08d597b99dbf9986244136808bc7675007400",
-  "size": 16604,
+  "checksumSha256": "93c48f2c1df3285a45cd5429473be53a51e55894aff6baa57df473862f431e07",
+  "size": 25010,
   "uploadedAt": "2026-10-28T07:55:52.917Z",
   "medicineSlug": "monera-100ml-other-other-100ml",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.119Z"
 }

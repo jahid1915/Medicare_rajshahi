@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/rabe-20-tablet-20mg/d2efe3b17a33/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "319efe7b2f34e952268997437ab6483fd824bba155ae944b6cff4300eb923b63",
-  "size": 15892,
+  "checksumSha256": "6ff2ed230df57069a14ee834adc074b726c1a623dd1592b0c09b64c962311c3d",
+  "size": 25858,
   "uploadedAt": "2026-10-28T08:03:04.538Z",
   "medicineSlug": "rabe-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:35.879Z"
 }

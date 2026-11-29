@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/billi-20-tablet-20mg/8191e1a0ad88/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b8db7c963224efccab65af872eae62d043776163c4b6f8ad80b9985fc86c8344",
-  "size": 4560,
+  "checksumSha256": "7627c74bd1616cee2ce634e0fef33a040b4dac9ad749278a5593deedb0d32111",
+  "size": 9428,
   "uploadedAt": "2026-10-28T08:03:22.945Z",
   "medicineSlug": "billi-20-tablet-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:01.697Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/letrol-25-tablet-25mg/63b5789dcc34/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "63b5789dcc3467d5491cf0eeb3f1a642f6543dfa5628b683f5ef72560f1d6d84",
-  "size": 22946,
+  "checksumSha256": "22a08be8c9c173db8e24e7233a8bd722b0ec7ce841d74cf82b4447c34abee561",
+  "size": 23150,
   "uploadedAt": "2026-10-28T07:58:35.093Z",
   "medicineSlug": "letrol-25-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:18.874Z"
 }

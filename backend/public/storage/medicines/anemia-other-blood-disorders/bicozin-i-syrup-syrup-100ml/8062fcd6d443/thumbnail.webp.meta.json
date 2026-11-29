@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/bicozin-i-syrup-syrup-100ml/8062fcd6d443/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e661b9f9a5f53a243b00fbb2447716f68224d60796f56abaccc3c33a7c4b3208",
-  "size": 4180,
+  "checksumSha256": "2bc90f52b2e150a227a0fcb3ac4890ffef5399ff91017534e4aa2c7e76244526",
+  "size": 7558,
   "uploadedAt": "2026-10-28T07:56:10.937Z",
   "medicineSlug": "bicozin-i-syrup-syrup-100ml",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:06.526Z"
 }

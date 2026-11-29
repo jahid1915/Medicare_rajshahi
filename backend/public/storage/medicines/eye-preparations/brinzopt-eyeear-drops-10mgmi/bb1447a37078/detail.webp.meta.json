@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/brinzopt-eyeear-drops-10mgmi/bb1447a37078/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f99f17a90ebcf050c8b0a6a78f510417e07f8d096a58004feae197043e2c8308",
-  "size": 12894,
+  "checksumSha256": "9669cd3f5a1be372ca9c7d38e6dd020eb45d18bae6caf3e5a106af2d6146923f",
+  "size": 19888,
   "uploadedAt": "2026-10-28T06:00:00.946Z",
   "medicineSlug": "brinzopt-eyeear-drops-10mgmi",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:29.612Z"
 }

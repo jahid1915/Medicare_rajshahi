@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/raditil-tablet-20mg/ce31f2bfdb86/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ce31f2bfdb86091d1d80785035dc427ab59cf718d93de34d65b7d011cd07a543",
-  "size": 13906,
+  "checksumSha256": "1337e740f81202bcaec3fea96fbdec265f0a6050aa833ee67f694fa66bbe2847",
+  "size": 14156,
   "uploadedAt": "2026-10-28T07:59:25.608Z",
   "medicineSlug": "raditil-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:42.794Z"
 }

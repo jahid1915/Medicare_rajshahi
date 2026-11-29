@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/azmasol-200-bexicap-capsule-capsule-200mcg/f6e5feb4a802/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f6e5feb4a80268ff3c36fb5e684393fe932ad1c178671f3b1427ae6f59381d8e",
-  "size": 20700,
+  "checksumSha256": "48c02a2b1a989c62a36a0863278d40f01fb0ec79d9a5ce3974963042b63827ee",
+  "size": 20934,
   "uploadedAt": "2026-10-28T08:03:44.620Z",
   "medicineSlug": "azmasol-200-bexicap-capsule-capsule-200mcg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:43.304Z"
 }

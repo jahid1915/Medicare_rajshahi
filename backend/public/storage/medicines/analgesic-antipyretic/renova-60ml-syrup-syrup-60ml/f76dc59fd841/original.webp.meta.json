@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/renova-60ml-syrup-syrup-60ml/f76dc59fd841/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f76dc59fd8413fd664d6b74e5a3d9c63dff42450ec3debf04962ed311e870851",
-  "size": 18746,
+  "checksumSha256": "0ae41b010799487d9a62b790cea0bafe3718e8c4dc2c5d9739ecba0e8898be74",
+  "size": 18582,
   "uploadedAt": "2026-10-28T08:01:38.382Z",
   "medicineSlug": "renova-60ml-syrup-syrup-60ml",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:05.763Z"
 }

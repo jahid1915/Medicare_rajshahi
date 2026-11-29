@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/neoclomide-50-tablet-50mg/7a2f4d1b1af7/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7a2f4d1b1af79f503cfccf3f766f10f21eac96008de4c30167f140874c0ff0ee",
-  "size": 18022,
+  "checksumSha256": "c67cca3ea0fc3a7a9e70a54622c1239040f67d1e38496f617cd2edcc06cfca0f",
+  "size": 18504,
   "uploadedAt": "2026-10-28T07:58:47.953Z",
   "medicineSlug": "neoclomide-50-tablet-50mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:19.998Z"
 }

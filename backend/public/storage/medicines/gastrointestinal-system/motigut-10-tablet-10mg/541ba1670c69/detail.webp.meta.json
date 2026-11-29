@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/motigut-10-tablet-10mg/541ba1670c69/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "99fdf5eebdd3710a1715a84e71ea388cf1fe79796305f504652da0b69eda3859",
-  "size": 13400,
+  "checksumSha256": "e0264f195f05114aac57f1df94099112cb9ef0de55e698ca32a065791b2684a4",
+  "size": 22376,
   "uploadedAt": "2026-10-28T08:02:57.656Z",
   "medicineSlug": "motigut-10-tablet-10mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:35.314Z"
 }

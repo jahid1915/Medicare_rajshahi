@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/lerozol-tablet-25mg/f7ca1455a777/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f7ca1455a77777aa230c3362af333723316247e76d37830cdf5c9c00a76675a7",
-  "size": 13682,
+  "checksumSha256": "4533d75ed163d9389552be4e47e0af36ba31d0b36e435bfd2e846429d3e9847f",
+  "size": 13770,
   "uploadedAt": "2026-10-28T07:58:34.001Z",
   "medicineSlug": "lerozol-tablet-25mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "original",
   "width": 480,
-  "height": 332
+  "height": 332,
+  "updatedAt": "2026-11-29T00:59:18.784Z"
 }

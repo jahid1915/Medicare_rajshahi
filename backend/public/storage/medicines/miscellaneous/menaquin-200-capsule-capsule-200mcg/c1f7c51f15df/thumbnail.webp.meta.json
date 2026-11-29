@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/menaquin-200-capsule-capsule-200mcg/c1f7c51f15df/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6e00629f37cbc846167da282c5d54b00ff0ff8ec30267a5f0d5ccba501103c2d",
-  "size": 4396,
+  "checksumSha256": "dd5e556362c721b5a7acd3a7aee88745c72851a9b1a814a4c088d0014146a475",
+  "size": 6428,
   "uploadedAt": "2026-10-28T07:55:50.586Z",
   "medicineSlug": "menaquin-200-capsule-capsule-200mcg",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:39.992Z"
 }

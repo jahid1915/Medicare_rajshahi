@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/ferix-v-capsule-capsule-6180mg/038fdf8c40ff/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "940c4f39ed1670e3b1fefda440c1e5f4011925a2c2b6477c3be0fe1137e90ed9",
-  "size": 4774,
+  "checksumSha256": "cad677c45cc9246efcb92c2e68a493be373a915b3990a788541fd4f6e0afeaa6",
+  "size": 7708,
   "uploadedAt": "2026-10-28T07:56:20.496Z",
   "medicineSlug": "ferix-v-capsule-capsule-6180mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:07.133Z"
 }

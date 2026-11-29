@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/clas-7575-tablet-75mg/552f9bc19a7e/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0ed3c061a6b4161f85500d05db3fe57d594815dbea21ac70630af06a9b88efae",
-  "size": 12332,
+  "checksumSha256": "e3849a6c21f3289556cbf82c59d2a3915bc1f35074dd96b46c8656b405d9d393",
+  "size": 19668,
   "uploadedAt": "2026-10-28T07:54:43.937Z",
   "medicineSlug": "clas-7575-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:14.966Z"
 }

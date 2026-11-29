@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/firendia-10-tablet-10mg/f7f1ec92ccfd/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0f5c497b47fbb806eff9fdec9c21458f83b721ab88d97b26b59158d93d7c385e",
-  "size": 3964,
+  "checksumSha256": "4ee76c9a7c125df621fbae0e9da4eb09874db347ef2f3fd2b73d85f1e9027de4",
+  "size": 8996,
   "uploadedAt": "2026-10-28T07:58:28.426Z",
   "medicineSlug": "firendia-10-tablet-10mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:18.395Z"
 }

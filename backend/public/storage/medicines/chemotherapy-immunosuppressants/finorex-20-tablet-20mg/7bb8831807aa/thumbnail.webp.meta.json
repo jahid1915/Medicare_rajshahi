@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/finorex-20-tablet-20mg/7bb8831807aa/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "01c749d30feb65b33a8772ba576059c6a5bd4785577bc85de0fcbc17f6e2fffb",
-  "size": 2316,
+  "checksumSha256": "fb0a1f886353071bb4e1d0fff215a8fa742e74e322a4622f880b31bf2df7afdf",
+  "size": 3912,
   "uploadedAt": "2026-10-28T07:58:26.462Z",
   "medicineSlug": "finorex-20-tablet-20mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:18.271Z"
 }

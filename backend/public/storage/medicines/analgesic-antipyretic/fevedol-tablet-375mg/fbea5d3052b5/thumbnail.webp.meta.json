@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/fevedol-tablet-375mg/fbea5d3052b5/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "6ea6a313c8af778d8a268be4ebfc6eb725d845608bb1a270225cf0cd3d386d8a",
-  "size": 4130,
+  "checksumSha256": "1df456f085272951bd62864b07cf69af0f51a07fdd853d260edf237277748cef",
+  "size": 8892,
   "uploadedAt": "2026-10-28T08:01:27.912Z",
   "medicineSlug": "fevedol-tablet-375mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:04.929Z"
 }

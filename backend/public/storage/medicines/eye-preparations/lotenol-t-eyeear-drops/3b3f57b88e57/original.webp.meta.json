@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/lotenol-t-eyeear-drops/3b3f57b88e57/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3b3f57b88e579c5258f41ccfc4b513e49c32bc24854bade20754c40245ae8a6d",
-  "size": 21436,
+  "checksumSha256": "9db3c9fb6feaed374b40713848a9a1bac8dc3b5c220d1af73673f4720c4d772b",
+  "size": 15524,
   "uploadedAt": "2026-10-28T06:00:43.037Z",
   "medicineSlug": "lotenol-t-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 500,
-  "height": 469
+  "height": 469,
+  "updatedAt": "2026-11-29T00:59:30.881Z"
 }

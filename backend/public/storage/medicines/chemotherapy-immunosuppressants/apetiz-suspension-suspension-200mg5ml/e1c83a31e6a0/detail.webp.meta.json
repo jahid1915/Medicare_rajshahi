@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/apetiz-suspension-suspension-200mg5ml/e1c83a31e6a0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0452fa0c04495948939f20c5ee00b704ec42b74b434503f1aad4456e904224f4",
-  "size": 12136,
+  "checksumSha256": "fe574361fa257ed260dd4b7a9c5c7ff924c1a21c1f9751924b68880fa510cdab",
+  "size": 23766,
   "uploadedAt": "2026-10-28T07:58:15.701Z",
   "medicineSlug": "apetiz-suspension-suspension-200mg5ml",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:17.474Z"
 }

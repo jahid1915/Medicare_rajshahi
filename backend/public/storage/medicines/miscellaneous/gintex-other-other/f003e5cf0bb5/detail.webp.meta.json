@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/gintex-other-other/f003e5cf0bb5/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c7a7f15fe624ecb738c80b64363a6d2c1fb6020ab018a3d746b8bef52268d838",
-  "size": 20086,
+  "checksumSha256": "429ee53df364a6f367680a734a5826b5a43c453c292ecd96d5bd75baa2552310",
+  "size": 24892,
   "uploadedAt": "2026-10-28T07:55:47.162Z",
   "medicineSlug": "gintex-other-other",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:39.774Z"
 }

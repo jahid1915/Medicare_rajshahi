@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/peritop-50-tablet-50mg/6739b4e4af93/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "65c5f756462311fa845d92c3ada52648fd74912bed04b11417ac17c1d4d86d22",
-  "size": 5412,
+  "checksumSha256": "c0edc55fe4c0ceda04e63d49ebed93e340f61e2b8b68adab6b6927f2433f4176",
+  "size": 8490,
   "uploadedAt": "2026-10-28T08:03:03.661Z",
   "medicineSlug": "peritop-50-tablet-50mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.795Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/tetrasol-30ml-solution-solution-30ml/d822a87bd75a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d822a87bd75a9b2cd827c1265c8f061256aa05b136c0f4e6c9764cf5613d950f",
-  "size": 12446,
+  "checksumSha256": "bb34d24cf71c1176d74257814d9bf3022fa9bd161992720a47763d2b9efd776d",
+  "size": 6852,
   "uploadedAt": "2026-10-28T08:01:13.117Z",
   "medicineSlug": "tetrasol-30ml-solution-solution-30ml",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:22.689Z"
 }

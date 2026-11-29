@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/pantobex-20-tablet-20mg/c0f47e22e422/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f6ceaea2090079ce02d033b9bafa2c47dae20bc89695cb48922ec061553e1d20",
-  "size": 6600,
+  "checksumSha256": "962f8fb6061323ba8bc99ee59c623a36382ceceb22589c47e3a6a1fd6c89781e",
+  "size": 11316,
   "uploadedAt": "2026-10-28T08:03:00.684Z",
   "medicineSlug": "pantobex-20-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:35.575Z"
 }

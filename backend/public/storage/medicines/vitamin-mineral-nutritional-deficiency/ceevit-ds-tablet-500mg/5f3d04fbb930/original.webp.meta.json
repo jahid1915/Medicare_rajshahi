@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ceevit-ds-tablet-500mg/5f3d04fbb930/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5f3d04fbb930e7f4117ac5251da12912ecbb7dbbefa37be7da3e6b497c8e4fcb",
-  "size": 22568,
+  "checksumSha256": "cf565d7869675e1ececc633e647782e12a82baaca56506ad81d77aeec69b70e0",
+  "size": 15722,
   "uploadedAt": "2026-10-28T08:01:56.562Z",
   "medicineSlug": "ceevit-ds-tablet-500mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:46.752Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/freshfil-drop-eyeear-drops-eyeear-drops-1/e0a16271b26c/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b6318204c5c054a2f7194fbb3e5b4c041eb9aeb9d595d1e3d431899f179c5779",
-  "size": 11988,
+  "checksumSha256": "39561100121beb805da537afd9553ff13d815ccea5d8dea7fb6d7c797c76f0b9",
+  "size": 16760,
   "uploadedAt": "2026-10-28T07:57:05.230Z",
   "medicineSlug": "freshfil-drop-eyeear-drops-eyeear-drops-1",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:30.188Z"
 }

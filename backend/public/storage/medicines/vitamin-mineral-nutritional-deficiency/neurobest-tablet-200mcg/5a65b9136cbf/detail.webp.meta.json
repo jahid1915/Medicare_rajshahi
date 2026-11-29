@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/neurobest-tablet-200mcg/5a65b9136cbf/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "18fd21e62c38e135a5fe543456d5107839be451c22b0ed58c32862dfe5f4d6ac",
-  "size": 14604,
+  "checksumSha256": "bd2c52da6afaca45bae24800085ed6e29a9cdcc279c66feb98025a6d7d97e331",
+  "size": 17482,
   "uploadedAt": "2026-10-28T08:02:15.279Z",
   "medicineSlug": "neurobest-tablet-200mcg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.841Z"
 }

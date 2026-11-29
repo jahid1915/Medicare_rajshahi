@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/napadol-tablet-375mg/0c069fc18796/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "807f2ec7abc625c9eba3c371e7e1e6ee75db71d498471ee2c5fcd0422fa6bf3d",
-  "size": 3816,
+  "checksumSha256": "3c941f61f1ec55d9d694b2af14bebf8e625e3d7deb0bedebc76d860c46aa306b",
+  "size": 9794,
   "uploadedAt": "2026-10-28T08:01:35.109Z",
   "medicineSlug": "napadol-tablet-375mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:05.452Z"
 }

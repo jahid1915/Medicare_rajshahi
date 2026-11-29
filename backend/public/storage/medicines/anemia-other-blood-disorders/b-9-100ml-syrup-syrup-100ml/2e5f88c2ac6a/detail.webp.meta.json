@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/b-9-100ml-syrup-syrup-100ml/2e5f88c2ac6a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "105d3cc7a65b2e32b2901f9725fcc3d0713cb7436797cb9d55fafd0652ea77a2",
-  "size": 14142,
+  "checksumSha256": "ea5bd972bbe792e50ec232cd442428d5c1a6c05d974770ef2bf74d02b2bcb336",
+  "size": 18188,
   "uploadedAt": "2026-10-28T07:56:09.801Z",
   "medicineSlug": "b-9-100ml-syrup-syrup-100ml",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:06.459Z"
 }

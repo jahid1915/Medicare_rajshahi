@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/telma-40-tablet-40mg/fa59063d4528/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c921fe3da1cbc47884b7727a644fa6062897062559c8a0ad36e807d913df9a22",
-  "size": 14690,
+  "checksumSha256": "386471ce5b43fe8199280b9aa5988eeda6ad4bc16c1acc870cc2862957bd39c5",
+  "size": 24814,
   "uploadedAt": "2026-10-28T07:55:15.652Z",
   "medicineSlug": "telma-40-tablet-40mg",
   "categorySlug": "cerebrovascular-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:16.950Z"
 }

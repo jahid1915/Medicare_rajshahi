@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/carticare-ts-tablet-600mg750mg/f8e01001e4ad/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "3e1eeff367c16ac412a506631cc748ac4bd543d9da7fad65f13b9883d91cfe43",
-  "size": 16006,
+  "checksumSha256": "0c5fae1ca2c129bc5849242a7ab5808642616569e5e64fccb963d97a295e8b48",
+  "size": 26176,
   "uploadedAt": "2026-10-28T08:04:22.074Z",
   "medicineSlug": "carticare-ts-tablet-600mg750mg",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:09.683Z"
 }

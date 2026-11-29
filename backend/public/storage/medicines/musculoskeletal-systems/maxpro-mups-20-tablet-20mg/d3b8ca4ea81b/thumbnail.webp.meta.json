@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/musculoskeletal-systems/maxpro-mups-20-tablet-20mg/d3b8ca4ea81b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "12edba4141eb4541d348dc0254f3194e0969b7ba44fd683199646bf1b1547fbe",
-  "size": 4446,
+  "checksumSha256": "591f5962b7cf9284673782ff96e1aaa92b471461ef12001801e1087fbbba63e9",
+  "size": 7854,
   "uploadedAt": "2026-10-28T07:59:16.272Z",
   "medicineSlug": "maxpro-mups-20-tablet-20mg",
   "categorySlug": "musculoskeletal-systems",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:42.232Z"
 }

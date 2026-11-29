@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/quiet-25-tablet-25mg/c04744eee543/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "18e0048148f7fdf5df6d113040a5c0ce5b5e27777b2bcff2e6daba2fb49b2328",
-  "size": 16218,
+  "checksumSha256": "dfa3d74b72155dfa97ad3ff9ebc339195ad25010178b2d8a81365d135ec46377",
+  "size": 25974,
   "uploadedAt": "2026-10-28T07:59:48.179Z",
   "medicineSlug": "quiet-25-tablet-25mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:13.491Z"
 }

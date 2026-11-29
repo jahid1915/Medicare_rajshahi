@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/neural-tablet-05mg/11c0819e080f/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "11c0819e080f3e26163925040af39105d23c6f869530dfb01d610ecfc66de40f",
-  "size": 16788,
+  "checksumSha256": "9b74480bbbda90e456a436965af6d8bba618375a304703f6272c5b7302fde3d5",
+  "size": 12004,
   "uploadedAt": "2026-10-28T07:56:38.580Z",
   "medicineSlug": "neural-tablet-05mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:08.282Z"
 }

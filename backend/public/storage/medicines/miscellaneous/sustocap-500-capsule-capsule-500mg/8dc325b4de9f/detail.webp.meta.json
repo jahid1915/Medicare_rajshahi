@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/sustocap-500-capsule-capsule-500mg/8dc325b4de9f/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "19f8a7c15137ff7bfbfcafb137dcacad0e80efaee8f8082a02c4a0cac7c3c1cf",
-  "size": 18378,
+  "checksumSha256": "39109bdc1ea77a0509ae4779564de70a684fdf0983bbf06a2461e456a04ed0e7",
+  "size": 24224,
   "uploadedAt": "2026-10-28T07:56:06.017Z",
   "medicineSlug": "sustocap-500-capsule-capsule-500mg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.928Z"
 }

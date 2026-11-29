@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/caripran-15-capsule-capsule-15mg/03cefd8672d6/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "141fc1a03494b218b2aa5d83c7753a3d8dbd60968a142ce7d955a5521415c916",
-  "size": 14216,
+  "checksumSha256": "17edca926743b5876db7c72d8c50a0ff7d737df71cdc82e355d1415d359ecb13",
+  "size": 16732,
   "uploadedAt": "2026-10-28T08:01:24.901Z",
   "medicineSlug": "caripran-15-capsule-capsule-15mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:04.641Z"
 }

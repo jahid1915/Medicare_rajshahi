@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/flonasin-nasal-spray-other-other/e0731ced4890/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "df17b40f437ce3cf1802d967890902edc6025c4816491b01001a746a86a15461",
-  "size": 2842,
+  "checksumSha256": "d59f39bc87e87b657a7d82ac7ff12159ccc5f01d58751f8189305ad3bd5d7aed",
+  "size": 5770,
   "uploadedAt": "2026-10-28T07:57:47.513Z",
   "medicineSlug": "flonasin-nasal-spray-other-other",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:26.966Z"
 }

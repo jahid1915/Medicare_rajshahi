@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/thyrin-50-tablet-50mcg/7a96582ac334/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7a96582ac33425d384fd277ac103be68d9102aa687b4c74df23b3c73e7da245b",
-  "size": 14388,
+  "checksumSha256": "c3736786c7c202cee2ef9bffee69a186a92c5f2534ebad142078d002fe2e453d",
+  "size": 14826,
   "uploadedAt": "2026-10-28T08:00:40.786Z",
   "medicineSlug": "thyrin-50-tablet-50mcg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:25.835Z"
 }

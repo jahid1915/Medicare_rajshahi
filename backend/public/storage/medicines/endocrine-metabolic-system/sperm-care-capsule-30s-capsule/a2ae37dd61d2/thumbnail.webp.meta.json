@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/sperm-care-capsule-30s-capsule/a2ae37dd61d2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "88226c822bab6a0fd24eb3316e47751240c83a9565280f1b184c0571986434db",
-  "size": 3940,
+  "checksumSha256": "6d4a3a7ceab49c41e02e1d9f1573d315eb2f9b0673debac636bd8b7ad1bf188e",
+  "size": 5676,
   "uploadedAt": "2026-10-28T08:00:38.658Z",
   "medicineSlug": "sperm-care-capsule-30s-capsule",
   "categorySlug": "endocrine-metabolic-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:25.711Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/phoscon-tablet-210mg/0208cb75cf91/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "1a5f38bf57daf28c4b78d5fc2c7484981941b4c41149d4a3462cbd0ab7a817b2",
-  "size": 5114,
+  "checksumSha256": "6cb37fedbf1fcf98e710d35b961ef39e1f23b0bbfee94dc2e5818a3b93a91d6b",
+  "size": 6244,
   "uploadedAt": "2026-10-28T07:56:42.702Z",
   "medicineSlug": "phoscon-tablet-210mg",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:08.529Z"
 }

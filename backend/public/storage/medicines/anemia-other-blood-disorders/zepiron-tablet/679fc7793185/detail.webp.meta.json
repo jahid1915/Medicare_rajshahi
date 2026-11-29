@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/zepiron-tablet/679fc7793185/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9517ff1c9582545a237052ee826b110b953c43da8eaf414e8abf820eb7440b7e",
-  "size": 12618,
+  "checksumSha256": "f5dcaa0f065287abe5f9b762c730836a59b5291dedbbf3a18ac6f616a6866e39",
+  "size": 15084,
   "uploadedAt": "2026-10-28T07:56:50.164Z",
   "medicineSlug": "zepiron-tablet",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:08.979Z"
 }

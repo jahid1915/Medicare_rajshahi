@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/finix-20-tablet-tablet-20mg/78ffe8952c7a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "78ffe8952c7ac203c17a9cd383b9782bddf412e112ea06b14364260efd88ae9f",
-  "size": 15446,
+  "checksumSha256": "72cbc203ec59c26401a51dc3abafb27820c81fa449019d97e08faab04cb72360",
+  "size": 15198,
   "uploadedAt": "2026-10-28T08:02:49.135Z",
   "medicineSlug": "finix-20-tablet-tablet-20mg",
   "categorySlug": "gastrointestinal-system",
   "role": "original",
   "width": 480,
-  "height": 325
+  "height": 325,
+  "updatedAt": "2026-11-29T00:59:34.728Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/pangesic-tablet-375mg/e85a49e9bece/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e85a49e9bece3d9a70434cdaca9c22bc0a33403b9d87df19a01386a62c83b885",
-  "size": 20658,
+  "checksumSha256": "f087153036413b09c16c126c67d15f11c0d7cc2efd5e2cb4fddef5ceceea0d47",
+  "size": 21074,
   "uploadedAt": "2026-10-28T08:01:35.869Z",
   "medicineSlug": "pangesic-tablet-375mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:05.519Z"
 }

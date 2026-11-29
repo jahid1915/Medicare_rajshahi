@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/zeefol-ci-capsule-capsule/dfb0577fa641/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dfb0577fa6410cb21002f4ac652ffc0ccf1dcd1e64c44a40ed512f31906f5f75",
-  "size": 23488,
+  "checksumSha256": "93276cdff4ff9964075c40674ccefe2e72d84faad1e52a63c71eed1e845450d8",
+  "size": 18050,
   "uploadedAt": "2026-10-28T07:56:48.334Z",
   "medicineSlug": "zeefol-ci-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 342
+  "height": 342,
+  "updatedAt": "2026-11-29T00:59:08.857Z"
 }

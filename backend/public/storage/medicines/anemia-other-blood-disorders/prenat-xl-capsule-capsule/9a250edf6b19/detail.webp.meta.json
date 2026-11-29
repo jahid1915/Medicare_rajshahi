@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/prenat-xl-capsule-capsule/9a250edf6b19/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "b850311118eab1eb1a6f7f90af29b0795a827d3e0845bea93169fe81c58b9e6c",
-  "size": 18798,
+  "checksumSha256": "07b0170df95eea334f161d34503d1c095506f8d83bf8d274e39ca0f8fdb43ac7",
+  "size": 23226,
   "uploadedAt": "2026-10-28T07:56:44.386Z",
   "medicineSlug": "prenat-xl-capsule-capsule",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:08.592Z"
 }

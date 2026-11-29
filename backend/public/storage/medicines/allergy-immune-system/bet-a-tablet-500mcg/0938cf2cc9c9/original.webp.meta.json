@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/bet-a-tablet-500mcg/0938cf2cc9c9/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0938cf2cc9c99a4dcc1c901828d2ecc1f722e17617b2d8d0dd898a752af065cd",
-  "size": 14624,
+  "checksumSha256": "6643ead5ad5d2487f2578d61cdbe8781f2122f6d3285e19868856bee9d74cb4d",
+  "size": 14876,
   "uploadedAt": "2026-10-28T08:03:19.092Z",
   "medicineSlug": "bet-a-tablet-500mcg",
   "categorySlug": "allergy-immune-system",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:01.210Z"
 }

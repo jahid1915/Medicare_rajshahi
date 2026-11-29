@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/lucent-capsule-capsule-025mcg/ee7a01f2bdec/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ee7a01f2bdec652a9b7ef2d63e81cb235df93912feef04c96b13c72ea0424e63",
-  "size": 19348,
+  "checksumSha256": "e2e86b1e77e9b8712c73fad075ca47cfafd524270ca50e2a9a689d9e1be80068",
+  "size": 19218,
   "uploadedAt": "2026-10-28T08:04:50.398Z",
   "medicineSlug": "lucent-capsule-capsule-025mcg",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:11.598Z"
 }

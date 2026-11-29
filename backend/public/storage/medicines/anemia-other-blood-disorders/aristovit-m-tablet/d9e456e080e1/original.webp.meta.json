@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/anemia-other-blood-disorders/aristovit-m-tablet/d9e456e080e1/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d9e456e080e155eff207e5f0ea51ccd6fc353dee41c12cdfe9f60611a7187f17",
-  "size": 12206,
+  "checksumSha256": "255f4acb6b416dd4c05fcedcad9e60cd4c57043f518d6e7ff15fbceb98c2656a",
+  "size": 6844,
   "uploadedAt": "2026-10-28T07:56:08.969Z",
   "medicineSlug": "aristovit-m-tablet",
   "categorySlug": "anemia-other-blood-disorders",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:06.388Z"
 }

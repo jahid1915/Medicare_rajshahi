@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/caripran-3-capsule-capsule-3mg/036e84c7aa0a/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "62bb049be9a106c63c89feef9a4211181b939ce6f5dde3904d999bda555f0ce7",
-  "size": 12072,
+  "checksumSha256": "32e1c2071559af9e32df90f80e1570f85f5a4ea2abd098bedbf6443f0c574bc7",
+  "size": 12508,
   "uploadedAt": "2026-10-28T08:01:25.491Z",
   "medicineSlug": "caripran-3-capsule-capsule-3mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:04.698Z"
 }

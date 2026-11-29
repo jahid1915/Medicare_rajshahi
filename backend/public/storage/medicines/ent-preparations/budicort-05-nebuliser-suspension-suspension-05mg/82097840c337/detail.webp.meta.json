@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/budicort-05-nebuliser-suspension-suspension-05mg/82097840c337/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "dd11dd4d769a935f225c2cd0368a3a0e70385d2dd019670b61784dfbdd44d7df",
-  "size": 8132,
+  "checksumSha256": "719111956341d7a50c6f74c73b1ff888fdb422e753cc9406829e3f03d0c63c9e",
+  "size": 13672,
   "uploadedAt": "2026-10-28T07:57:44.902Z",
   "medicineSlug": "budicort-05-nebuliser-suspension-suspension-05mg",
   "categorySlug": "ent-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:26.792Z"
 }

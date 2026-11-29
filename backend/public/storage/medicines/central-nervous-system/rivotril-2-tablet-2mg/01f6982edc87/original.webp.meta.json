@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/rivotril-2-tablet-2mg/01f6982edc87/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "01f6982edc8759b2fa3e24436bdedb5fd275b9835b23fa31d892b7f83545530a",
-  "size": 10810,
+  "checksumSha256": "3414e9e5f3701b79ee2f027b3b9b5da8233386a5967ec9e4ec58af94cc8683c3",
+  "size": 11532,
   "uploadedAt": "2026-10-28T07:59:53.040Z",
   "medicineSlug": "rivotril-2-tablet-2mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:13.820Z"
 }

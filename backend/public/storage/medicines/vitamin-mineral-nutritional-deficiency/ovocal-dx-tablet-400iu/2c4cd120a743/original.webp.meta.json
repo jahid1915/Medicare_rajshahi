@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/ovocal-dx-tablet-400iu/2c4cd120a743/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "2c4cd120a743982872bca7ce60d279f9a8901926df5efb531679348c0420edc8",
-  "size": 13556,
+  "checksumSha256": "fbc5cb6543c1c4e81ce1a50e951ad0e7460bee088ceec8b08d364fc807d9a61f",
+  "size": 8574,
   "uploadedAt": "2026-10-28T08:02:20.847Z",
   "medicineSlug": "ovocal-dx-tablet-400iu",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 344
+  "height": 344,
+  "updatedAt": "2026-11-29T00:59:48.216Z"
 }

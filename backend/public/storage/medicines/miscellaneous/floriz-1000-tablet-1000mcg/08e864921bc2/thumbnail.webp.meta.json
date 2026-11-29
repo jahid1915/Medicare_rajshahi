@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/floriz-1000-tablet-1000mcg/08e864921bc2/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "736af622c7395a060be660c71ec16ea6a4578260aabbde5bf01a6f93e4820e54",
-  "size": 3064,
+  "checksumSha256": "52e0ff7b22f75d96fb145dc99add37babfa7194d104a86df773e465efd6a44f9",
+  "size": 4920,
   "uploadedAt": "2026-10-28T07:55:43.271Z",
   "medicineSlug": "floriz-1000-tablet-1000mcg",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:39.523Z"
 }

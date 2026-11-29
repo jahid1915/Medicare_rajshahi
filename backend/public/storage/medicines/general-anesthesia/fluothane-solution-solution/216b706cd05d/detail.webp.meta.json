@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/fluothane-solution-solution/216b706cd05d/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "737357fb7208f9eca6a48172317117206e7407441d72971a0bf9525fcd882ced",
-  "size": 8802,
+  "checksumSha256": "0a4c27ba043a551bde3475c407591271798932cc810ede6167d106d2df0651e1",
+  "size": 5778,
   "uploadedAt": "2026-10-28T08:05:32.545Z",
   "medicineSlug": "fluothane-solution-solution",
   "categorySlug": "general-anesthesia",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:36.703Z"
 }

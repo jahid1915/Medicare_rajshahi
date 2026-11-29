@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/hydronix-capsule-capsule-500mg/97adee21d7df/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0c1a39b5ce61bea496d292260d7ba0fcfa1a693617b141746ea4f97994327d62",
-  "size": 19590,
+  "checksumSha256": "b50e635f2276d0c5519f59badf2024a2dc407acd9170bb70b9009ba973c38bfb",
+  "size": 24930,
   "uploadedAt": "2026-10-28T07:58:29.345Z",
   "medicineSlug": "hydronix-capsule-capsule-500mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:18.456Z"
 }

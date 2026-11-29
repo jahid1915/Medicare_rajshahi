@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/chiro-cyst-capsule-capsule-500mg/a4020accf377/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "667d35a2b1b301ad229c01c4cd321d3149673b27663a0e4dbbeac163879241c6",
-  "size": 3814,
+  "checksumSha256": "7a7dd8c92859ddd04f1f1059aad2e6bc443253250ea4901add6af7b8d86d5292",
+  "size": 5334,
   "uploadedAt": "2026-10-28T07:55:30.640Z",
   "medicineSlug": "chiro-cyst-capsule-capsule-500mg",
   "categorySlug": "miscellaneous",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:38.886Z"
 }

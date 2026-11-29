@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/meget-160-tablet-160mg/3dea4e55af78/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fc25d5438dd073209ac6e45632fc6c69d2a067ef21aaba7f04f135fc8d848572",
-  "size": 10660,
+  "checksumSha256": "69e1e7538cf2525cb1f72c94928ab769f20cef16910b606b1dd38d4c805a40b2",
+  "size": 16696,
   "uploadedAt": "2026-10-28T07:58:43.321Z",
   "medicineSlug": "meget-160-tablet-160mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:19.519Z"
 }

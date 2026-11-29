@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/endocrine-metabolic-system/normens-5-tablet-5mg/7b527840b1fe/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7b527840b1fe01cb7fc236a02e18eed0f725c768f0c248696ccda1fe3a8a3645",
-  "size": 22094,
+  "checksumSha256": "71040ee5c7bb8f834e4f08d819cab0a8ca31a1c5707f4c77ab7b29b04a61a801",
+  "size": 21324,
   "uploadedAt": "2026-10-28T08:00:31.760Z",
   "medicineSlug": "normens-5-tablet-5mg",
   "categorySlug": "endocrine-metabolic-system",
   "role": "original",
   "width": 480,
-  "height": 338
+  "height": 338,
+  "updatedAt": "2026-11-29T00:59:25.276Z"
 }

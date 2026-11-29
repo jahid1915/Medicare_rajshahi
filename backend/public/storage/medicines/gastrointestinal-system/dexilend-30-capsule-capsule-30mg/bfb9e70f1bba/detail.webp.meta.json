@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/dexilend-30-capsule-capsule-30mg/bfb9e70f1bba/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9a6ed3772f228314095bb370e03e7f8b9e3aa9881b16df60d38a32eb613d89b3",
-  "size": 13014,
+  "checksumSha256": "e2e69304b0511ed9281a5c1f046e7c8f7b7d2581bed6bfb385ea3630d3a97a52",
+  "size": 20316,
   "uploadedAt": "2026-10-28T08:02:36.041Z",
   "medicineSlug": "dexilend-30-capsule-capsule-30mg",
   "categorySlug": "gastrointestinal-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:33.893Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/clocard-75-tablet-75mg/d78a1ebe5fc4/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c3dcd4ede21806a735d666c3ec16a50094bfef0c02656c7ac4f34cefffc303d7",
-  "size": 3792,
+  "checksumSha256": "19fe844da5ca77a378eb2d3f941f774f128f65ab3aab585ed953ed48e0667774",
+  "size": 7320,
   "uploadedAt": "2026-10-28T07:54:44.820Z",
   "medicineSlug": "clocard-75-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.032Z"
 }

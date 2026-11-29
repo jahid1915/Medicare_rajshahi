@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/fenadin-120-tablet-120mg-medicine-medicine-120mg/076ba2201846/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "fa6d4cd7d2437fed21436646439df2240c02e16fa3b5573254fb20c288aba1e2",
-  "size": 5368,
+  "checksumSha256": "d3e936c24616c3a118ed4f9881c34af7871ca65befe1a13618d0d8504d1a0c88",
+  "size": 7970,
   "uploadedAt": "2026-10-28T08:03:29.431Z",
   "medicineSlug": "fenadin-120-tablet-120mg-medicine-medicine-120mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:02.403Z"
 }

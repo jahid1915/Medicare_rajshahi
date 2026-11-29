@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/anastrol-1-tablet-1mg/6bceed4d7ce9/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "05ee609335e9932ff3650e66d8288fb142ea6a25a97866e15b47d50dcb437e83",
-  "size": 4508,
+  "checksumSha256": "a5b20f555645060a19c826114f6649c1ad28653bd3d7fdfd9270f94a5bc9af7e",
+  "size": 8618,
   "uploadedAt": "2026-10-28T07:58:14.048Z",
   "medicineSlug": "anastrol-1-tablet-1mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.348Z"
 }

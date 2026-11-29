@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/renova-500-tablet-500mg/7ca8b04f8c20/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "7c5c62a43334fce031e81f2d51bc266155c76d92d18de5f6b0250840dcec7470",
-  "size": 4742,
+  "checksumSha256": "dca17ab55354928cdbca5bea1bcdf6f9ae918da536c11a10c3aa3f87f3cac215",
+  "size": 10734,
   "uploadedAt": "2026-10-28T08:01:37.561Z",
   "medicineSlug": "renova-500-tablet-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:05.680Z"
 }

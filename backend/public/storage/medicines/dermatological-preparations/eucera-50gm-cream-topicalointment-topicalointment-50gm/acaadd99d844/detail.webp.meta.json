@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/eucera-50gm-cream-topicalointment-topicalointment-50gm/acaadd99d844/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "365a2294f6ddd5c888e265a2fd53d525aa7aaad8b1cf7f070f0cdc642b091ede",
-  "size": 15020,
+  "checksumSha256": "1988a14681a2664c3742b5ed67ba2bf759f0bf7183778593876456a889a136d5",
+  "size": 20614,
   "uploadedAt": "2026-10-28T08:00:53.798Z",
   "medicineSlug": "eucera-50gm-cream-topicalointment-topicalointment-50gm",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:21.240Z"
 }

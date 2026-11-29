@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/tearon-drop-eyeear-drops-eyeear-drops/846c030c72c3/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "846c030c72c3f2c63e491b67e28bbab82862b2ea6a03dfbbb19254e536e9571f",
-  "size": 14492,
+  "checksumSha256": "ad380fc7d337b7a2d1d73c907f929bbe928feb48aa94fe427e957cd75aeea23b",
+  "size": 9750,
   "uploadedAt": "2026-10-28T07:57:28.709Z",
   "medicineSlug": "tearon-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "original",
   "width": 480,
-  "height": 335
+  "height": 335,
+  "updatedAt": "2026-11-29T00:59:33.044Z"
 }

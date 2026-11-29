@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/analgesic-antipyretic/ace-500-suppository-suppository-500mg/ab3835bfbb38/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d53a8e7304202ae27b31552f19f5420697fe0e283d450f0a1431e64e3d4e5a6c",
-  "size": 6276,
+  "checksumSha256": "7b66271c502d4706d066e6991942c37db9c00fcd0fdc7cff2988b2c76d42f9bc",
+  "size": 12558,
   "uploadedAt": "2026-10-28T08:01:20.419Z",
   "medicineSlug": "ace-500-suppository-suppository-500mg",
   "categorySlug": "analgesic-antipyretic",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:04.190Z"
 }

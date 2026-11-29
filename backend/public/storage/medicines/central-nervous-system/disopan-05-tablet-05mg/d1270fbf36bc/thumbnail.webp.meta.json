@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/disopan-05-tablet-05mg/d1270fbf36bc/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "e843c8a730f8fa3157d0c5e13fa80b5993d42bdf8f87afa95b291b1180d9759b",
-  "size": 5392,
+  "checksumSha256": "593f9813c710d3579f7a0bc5b18c2084a53d0892639ce4a6e5afe0865c6a7e14",
+  "size": 9694,
   "uploadedAt": "2026-10-28T07:59:34.480Z",
   "medicineSlug": "disopan-05-tablet-05mg",
   "categorySlug": "central-nervous-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.519Z"
 }

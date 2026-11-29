@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/general-anesthesia/pentothal-sodium-injection-injection/5696a9e88b8a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "5696a9e88b8ae9fc6ed34346130916ff63a51589e9558a69ea2b7a630e8e364d",
-  "size": 5532,
+  "checksumSha256": "e3c320211bce7126b4c1632e27a7cfa587174ee9fde65c3111e726b71f58098b",
+  "size": 5278,
   "uploadedAt": "2026-10-28T08:05:45.333Z",
   "medicineSlug": "pentothal-sodium-injection-injection",
   "categorySlug": "general-anesthesia",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:37.580Z"
 }

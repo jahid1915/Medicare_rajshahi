@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm/d6dec4774afc/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "75c2656bc3ae0e8c0bc9ae1d65b671c8d1a9bb74e506fe0eeca84f05de72d506",
-  "size": 14142,
+  "checksumSha256": "713638196bcdb50aa7721a1f8cc70def84647b1cf2bb0f6c6228f0fd2ae5e558",
+  "size": 16876,
   "uploadedAt": "2026-10-28T07:55:37.166Z",
   "medicineSlug": "dictamni-antibacterial-chinese-herbal-hemorrhoids-cream-20gm-topicalointment-topicalointment-20gm",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:39.224Z"
 }

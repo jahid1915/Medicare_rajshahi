@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-balance-2000iu-oral-solution-solution-2000-1u/2ab306002ac7/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "adc837c49a75ce6948e3172fac2dbb996e7e0e04adcb182585b84258fe8d99b4",
-  "size": 5310,
+  "checksumSha256": "bfebdfef7f5415a20b669b42ef288652cb93bcee6a72a4e48cbe4cb5538d96a5",
+  "size": 8028,
   "uploadedAt": "2026-10-28T08:04:27.536Z",
   "medicineSlug": "d-balance-2000iu-oral-solution-solution-2000-1u",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:10.042Z"
 }

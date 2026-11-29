@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/monas-5-tablet-5mg/0685a4865d05/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "0685a4865d059aa2f16321eed9ff71e7c5f4a4771b07b20e879917736f39139d",
-  "size": 17414,
+  "checksumSha256": "29f04d607860aa73f91d2d5922a7eaf9257e2937b00ff03a07c603e5c5035222",
+  "size": 17894,
   "uploadedAt": "2026-10-28T08:03:55.169Z",
   "medicineSlug": "monas-5-tablet-5mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:44.247Z"
 }

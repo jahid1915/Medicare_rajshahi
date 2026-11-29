@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/qfol-400-capsule-capsule-400mcg/fa07946eb066/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d005df91c74412bec79ca6b8f8d8c194649f3b85e1aa7d62eeb8ba3fe663625a",
-  "size": 14900,
+  "checksumSha256": "1282e1f86b222f26f9a3a49d403420f01650993710629c78a8d9d77a64b69344",
+  "size": 17590,
   "uploadedAt": "2026-10-28T07:55:57.597Z",
   "medicineSlug": "qfol-400-capsule-capsule-400mcg",
   "categorySlug": "miscellaneous",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:40.392Z"
 }

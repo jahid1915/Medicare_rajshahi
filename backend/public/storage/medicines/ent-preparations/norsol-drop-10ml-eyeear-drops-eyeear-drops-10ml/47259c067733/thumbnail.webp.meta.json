@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml/47259c067733/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ddee024c3e978079a764e6f1aadda25b5ecd21f1e1bffc782394e0798c92ccde",
-  "size": 1806,
+  "checksumSha256": "29af055ffd58d9805ebcfae197587171b59c8bf999fddc9d4a2528833b28f7e6",
+  "size": 4128,
   "uploadedAt": "2026-10-28T07:57:58.575Z",
   "medicineSlug": "norsol-drop-10ml-eyeear-drops-eyeear-drops-10ml",
   "categorySlug": "ent-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:27.636Z"
 }

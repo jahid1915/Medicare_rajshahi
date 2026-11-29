@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/tioriva-bexicap-capsule-capsule-18mcg/9c56bf72586b/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9c56bf72586ba865b7456b1fc6c31b959214f6dd877f9f1a49cedadca3c7f837",
-  "size": 18772,
+  "checksumSha256": "9f5a955c5ff8bdf4a7083853d5e803b452dea36e28f494d629045c897584ca21",
+  "size": 18802,
   "uploadedAt": "2026-10-28T08:04:11.591Z",
   "medicineSlug": "tioriva-bexicap-capsule-capsule-18mcg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:45.570Z"
 }

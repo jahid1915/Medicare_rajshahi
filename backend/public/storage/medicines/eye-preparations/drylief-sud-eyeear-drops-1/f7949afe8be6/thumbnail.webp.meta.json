@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/drylief-sud-eyeear-drops-1/f7949afe8be6/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "71d4c2bca0e188faee1a0becf813a2046f3d5a87b42c847413476919b4ec0d71",
-  "size": 4044,
+  "checksumSha256": "0f025ee40e7a9d8b3abf1b9b9823da5fe7a27ca6556afc51e25f9bd47e113222",
+  "size": 11614,
   "uploadedAt": "2026-10-28T06:00:17.452Z",
   "medicineSlug": "drylief-sud-eyeear-drops-1",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 200,
-  "height": 200
+  "height": 200,
+  "updatedAt": "2026-11-29T00:59:30.131Z"
 }

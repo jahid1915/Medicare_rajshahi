@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/miscellaneous/enactor-capsule-capsule/4daf42a69bee/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "4daf42a69bee60818dea8c7f258a08672f4fe08eb4c4f69b757e415af70942f0",
-  "size": 13466,
+  "checksumSha256": "3584e76c5bbbe5a1d8112610a09b17b4d609e79230044d751c9b02bbee26ec11",
+  "size": 8602,
   "uploadedAt": "2026-10-28T07:55:41.546Z",
   "medicineSlug": "enactor-capsule-capsule",
   "categorySlug": "miscellaneous",
   "role": "original",
   "width": 480,
-  "height": 346
+  "height": 346,
+  "updatedAt": "2026-11-29T00:59:39.406Z"
 }

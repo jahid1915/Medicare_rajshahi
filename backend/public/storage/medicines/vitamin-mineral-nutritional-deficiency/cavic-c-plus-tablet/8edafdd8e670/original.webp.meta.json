@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/cavic-c-plus-tablet/8edafdd8e670/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8edafdd8e6700325d4a6554ef1799584dcb790c6f28245c0c02e3d0294018d88",
-  "size": 10806,
+  "checksumSha256": "ea3524511287267e77c3d95b32b9cd9281411fe44758349056c67bcd9fa9c17c",
+  "size": 5386,
   "uploadedAt": "2026-10-28T08:01:55.700Z",
   "medicineSlug": "cavic-c-plus-tablet",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:46.691Z"
 }

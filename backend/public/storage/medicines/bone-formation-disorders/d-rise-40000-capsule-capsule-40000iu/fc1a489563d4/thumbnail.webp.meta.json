@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-rise-40000-capsule-capsule-40000iu/fc1a489563d4/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8c4350ecc031ce7ca8d8ca0defcef464c9c30ffaf26ad52fe3423280840e378c",
-  "size": 5000,
+  "checksumSha256": "ba4080dcaffdb4ba81b3ee1c78ce1da49b562fa933f260e36b32fdbd6b85cb7e",
+  "size": 8408,
   "uploadedAt": "2026-10-28T08:04:37.546Z",
   "medicineSlug": "d-rise-40000-capsule-capsule-40000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:10.730Z"
 }

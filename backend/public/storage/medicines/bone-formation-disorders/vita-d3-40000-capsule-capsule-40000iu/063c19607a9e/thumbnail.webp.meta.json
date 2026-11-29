@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/vita-d3-40000-capsule-capsule-40000iu/063c19607a9e/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d28f3cc222d2d25747374a0df81820c7a588db148b231b1836b672e8233fc3ca",
-  "size": 4580,
+  "checksumSha256": "bf702ae3a2aeb4687d74303addc53347ff68f11e111efe116c33851a9f9ae51d",
+  "size": 6202,
   "uploadedAt": "2026-10-28T08:04:58.615Z",
   "medicineSlug": "vita-d3-40000-capsule-capsule-40000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:12.179Z"
 }

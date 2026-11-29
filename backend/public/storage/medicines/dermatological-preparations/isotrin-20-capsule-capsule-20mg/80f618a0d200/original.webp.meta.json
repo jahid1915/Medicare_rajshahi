@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/isotrin-20-capsule-capsule-20mg/80f618a0d200/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "80f618a0d200d90dc352781c86ad50acc2e8b7aaa224b84acae810cce9bd460f",
-  "size": 11202,
+  "checksumSha256": "dcc7d5af9c380d790eb3fee2a6400d94e29a749d7fc100f073636fd5bed18566",
+  "size": 11424,
   "uploadedAt": "2026-10-28T08:01:01.647Z",
   "medicineSlug": "isotrin-20-capsule-capsule-20mg",
   "categorySlug": "dermatological-preparations",
   "role": "original",
   "width": 480,
-  "height": 340
+  "height": 340,
+  "updatedAt": "2026-11-29T00:59:21.813Z"
 }

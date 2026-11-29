@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/vitamin-mineral-nutritional-deficiency/folix-5-tablet-5mg/47fb8b6e30f0/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "8b49a8e8bb7cb68335c790daae785ac4ebb7af3a60f2a442bfd9681e5889a0b6",
-  "size": 14708,
+  "checksumSha256": "f400cdfe35e6be051f1cb20df881e97ad1cec87b80e115b89ec20eed317edc42",
+  "size": 16614,
   "uploadedAt": "2026-10-28T08:02:08.361Z",
   "medicineSlug": "folix-5-tablet-5mg",
   "categorySlug": "vitamin-mineral-nutritional-deficiency",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:47.466Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/renxit-tablet-500mcg10mg/f0cef524ebc5/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f0cef524ebc5f135b87cd2c1eb9c7a13b830e946728f65f7dc1f5441efb12db2",
-  "size": 15614,
+  "checksumSha256": "36abbb573d3a44a34e277d21168c54dd36fdcdfbbfd6b79f79bcfc0c25fa90f0",
+  "size": 15790,
   "uploadedAt": "2026-10-28T07:59:50.464Z",
   "medicineSlug": "renxit-tablet-500mcg10mg",
   "categorySlug": "central-nervous-system",
   "role": "original",
   "width": 480,
-  "height": 334
+  "height": 334,
+  "updatedAt": "2026-11-29T00:59:13.618Z"
 }

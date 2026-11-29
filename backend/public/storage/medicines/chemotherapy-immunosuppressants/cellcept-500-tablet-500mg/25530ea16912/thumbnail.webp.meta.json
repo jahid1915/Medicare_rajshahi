@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/chemotherapy-immunosuppressants/cellcept-500-tablet-500mg/25530ea16912/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "be177217dc42b8d818d5f0d7cce70f3d62863cd606cd0917d78fee758dc37cc9",
-  "size": 3716,
+  "checksumSha256": "b57f802a54e8d6c3c87c9d1cd86a37fa043f1df6309ba54743fa3f51b1e40863",
+  "size": 8362,
   "uploadedAt": "2026-10-28T07:58:20.818Z",
   "medicineSlug": "cellcept-500-tablet-500mg",
   "categorySlug": "chemotherapy-immunosuppressants",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:17.894Z"
 }

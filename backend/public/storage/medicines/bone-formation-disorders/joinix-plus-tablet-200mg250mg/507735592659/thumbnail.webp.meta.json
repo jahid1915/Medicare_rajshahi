@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/joinix-plus-tablet-200mg250mg/507735592659/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "70420306c71c33ca94ba92feb7a5d5a1292735b9185847e5bc6483b8562d5197",
-  "size": 3220,
+  "checksumSha256": "0976ff16d97dc8db77ace374807e6359dfbd06e1ca93b03e77d6357c55a1df27",
+  "size": 6356,
   "uploadedAt": "2026-10-28T08:04:45.806Z",
   "medicineSlug": "joinix-plus-tablet-200mg250mg",
   "categorySlug": "bone-formation-disorders",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:11.254Z"
 }

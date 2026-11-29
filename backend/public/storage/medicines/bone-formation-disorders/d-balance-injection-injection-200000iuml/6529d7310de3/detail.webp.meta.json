@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-balance-injection-injection-200000iuml/6529d7310de3/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "70688e4c2b6434e8aaf71bc943f1bb2a7e84ee3b16deaad71b2e372743408be8",
-  "size": 11670,
+  "checksumSha256": "2969f02feaf110e3205f77a388efacccd7c656fe9983fdc211eec405e83a7976",
+  "size": 11966,
   "uploadedAt": "2026-10-28T08:04:30.693Z",
   "medicineSlug": "d-balance-injection-injection-200000iuml",
   "categorySlug": "bone-formation-disorders",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:10.257Z"
 }

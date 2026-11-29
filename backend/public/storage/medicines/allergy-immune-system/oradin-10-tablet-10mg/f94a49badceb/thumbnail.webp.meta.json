@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/oradin-10-tablet-10mg/f94a49badceb/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "d096235c5a861183584b6621a8f0c305f9b402280ab7b136003645b8b1ff75ce",
-  "size": 6086,
+  "checksumSha256": "82ec743312c0bf25f21785bab7310317bb0486d94babe67af8d9716d7dd309e0",
+  "size": 10112,
   "uploadedAt": "2026-10-28T08:03:37.299Z",
   "medicineSlug": "oradin-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:03.383Z"
 }

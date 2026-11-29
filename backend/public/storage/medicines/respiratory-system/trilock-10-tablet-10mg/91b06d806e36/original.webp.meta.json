@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/respiratory-system/trilock-10-tablet-10mg/91b06d806e36/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "91b06d806e36df59dd5f519cd156f72265e97331a13e0cf8c622cf11b04e1bf4",
-  "size": 20416,
+  "checksumSha256": "b32949b07cd2d35e10b17bbda6075cccbd6e174a1a93230c36a773c7f7f54ed6",
+  "size": 20148,
   "uploadedAt": "2026-10-28T08:04:13.603Z",
   "medicineSlug": "trilock-10-tablet-10mg",
   "categorySlug": "respiratory-system",
   "role": "original",
   "width": 480,
-  "height": 339
+  "height": 339,
+  "updatedAt": "2026-11-29T00:59:45.759Z"
 }

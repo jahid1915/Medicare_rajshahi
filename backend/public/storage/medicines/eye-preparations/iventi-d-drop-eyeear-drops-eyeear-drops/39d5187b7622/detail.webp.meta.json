@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/iventi-d-drop-eyeear-drops-eyeear-drops/39d5187b7622/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "c7a1729a876bea6c55397ead39e2002ad30612ad718bbcfb6f7695dd24a7f958",
-  "size": 11914,
+  "checksumSha256": "9ecc10948011f2b40e1c357f7030c5eeb1a6d07095b6de2ba31932f7f8e6f28d",
+  "size": 22460,
   "uploadedAt": "2026-10-28T07:57:07.616Z",
   "medicineSlug": "iventi-d-drop-eyeear-drops-eyeear-drops",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:30.445Z"
 }

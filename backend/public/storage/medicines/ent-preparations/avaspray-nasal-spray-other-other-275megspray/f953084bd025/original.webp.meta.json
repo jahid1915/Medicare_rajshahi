@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/avaspray-nasal-spray-other-other-275megspray/f953084bd025/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "f953084bd02556f2df945499c33fb18bdd5c2dfa5edcf2b569f661980d7ac096",
-  "size": 6662,
+  "checksumSha256": "7eba7d3799540fa890a3743c048ea723b8341a8b777d58e4e1f4ca360cc23d42",
+  "size": 6794,
   "uploadedAt": "2026-10-28T07:57:37.942Z",
   "medicineSlug": "avaspray-nasal-spray-other-other-275megspray",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 333
+  "height": 333,
+  "updatedAt": "2026-11-29T00:59:26.376Z"
 }

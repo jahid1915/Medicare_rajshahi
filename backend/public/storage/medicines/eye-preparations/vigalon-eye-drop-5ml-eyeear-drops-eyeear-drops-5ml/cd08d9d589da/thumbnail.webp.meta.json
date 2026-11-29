@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/vigalon-eye-drop-5ml-eyeear-drops-eyeear-drops-5ml/cd08d9d589da/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "cdbd3e269cf9e344cdd821a3b339b417d143a304f08c501b52e58f9cd65fc5af",
-  "size": 3356,
+  "checksumSha256": "f704e605562665c38421ad2234dd24e2eac91d4dbcf961563e0fc070efdf06f3",
+  "size": 8968,
   "uploadedAt": "2026-10-28T07:57:31.295Z",
   "medicineSlug": "vigalon-eye-drop-5ml-eyeear-drops-eyeear-drops-5ml",
   "categorySlug": "eye-preparations",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:33.400Z"
 }

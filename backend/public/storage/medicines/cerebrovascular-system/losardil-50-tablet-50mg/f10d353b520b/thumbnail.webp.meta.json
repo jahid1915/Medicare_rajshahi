@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/losardil-50-tablet-50mg/f10d353b520b/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "139566826e97ccf00d0a21b37911cb819bc695ed7ca0a38d981a00329af53bb0",
-  "size": 3756,
+  "checksumSha256": "22b84dd1a69b5cad2a72c845cfcb1bde0d0fb691e51d183f033f59ff41731a4b",
+  "size": 8250,
   "uploadedAt": "2026-10-28T07:54:54.255Z",
   "medicineSlug": "losardil-50-tablet-50mg",
   "categorySlug": "cerebrovascular-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:15.634Z"
 }

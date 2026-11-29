@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/ent-preparations/n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml/45596ef22b62/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "45596ef22b621f81763001056a71b6c650bb0d235b494f1aa9a2ac5a03196e76",
-  "size": 5288,
+  "checksumSha256": "24b29ad640616e5bab57a80af81552b1dbd2e7f9f829390babfee1a2bce57fd6",
+  "size": 5232,
   "uploadedAt": "2026-10-28T07:57:55.717Z",
   "medicineSlug": "n-sol-10ml-nasal-drop-eyeear-drops-eyeear-drops-10ml",
   "categorySlug": "ent-preparations",
   "role": "original",
   "width": 480,
-  "height": 331
+  "height": 331,
+  "updatedAt": "2026-11-29T00:59:27.458Z"
 }

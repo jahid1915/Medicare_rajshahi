@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/eye-preparations/olpadin-7-drop-eyeear-drops-eyeear-drops-070/f76f689b4d64/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "56e70007237e636fdb4c8915b2fac3b367594ad58045936858cca4c8ae1a1d85",
-  "size": 8454,
+  "checksumSha256": "359e2c1314bde7aa7806881b5cb17f198ad71e3a8dc95ec166d24bce75f610be",
+  "size": 14984,
   "uploadedAt": "2026-10-28T07:57:22.322Z",
   "medicineSlug": "olpadin-7-drop-eyeear-drops-eyeear-drops-070",
   "categorySlug": "eye-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:32.200Z"
 }

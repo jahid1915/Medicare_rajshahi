@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/cerebrovascular-system/clopid-as-tablet-75mg/ca4d36635b06/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "ca4d36635b068253a88962f614d4b2f1cbc6502aec0ce3b91d6513a07cccaef0",
-  "size": 14800,
+  "checksumSha256": "38b0fda572f4c9cf44c7d3f443b89593499ac16a63e626c7af837da8ad8e4801",
+  "size": 15160,
   "uploadedAt": "2026-10-28T07:54:46.524Z",
   "medicineSlug": "clopid-as-tablet-75mg",
   "categorySlug": "cerebrovascular-system",
   "role": "original",
   "width": 480,
-  "height": 337
+  "height": 337,
+  "updatedAt": "2026-11-29T00:59:15.157Z"
 }

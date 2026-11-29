@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/central-nervous-system/dementa-5-tablet-5mg/8c84740dab41/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a9081824cc33e5f2b62f38196303ccc04e34e38b5c0f22bece2454fc1a7b690f",
-  "size": 13426,
+  "checksumSha256": "e04ade08869a1cb00fe7562492b53005aa5372359a7c3749b9beb11cf0680e35",
+  "size": 22480,
   "uploadedAt": "2026-10-28T07:59:33.454Z",
   "medicineSlug": "dementa-5-tablet-5mg",
   "categorySlug": "central-nervous-system",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:12.454Z"
 }

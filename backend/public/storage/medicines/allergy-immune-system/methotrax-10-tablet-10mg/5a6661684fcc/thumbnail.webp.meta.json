@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/methotrax-10-tablet-10mg/5a6661684fcc/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "452db8e6526af1e98d45765be5cca852ea72e23e43de36fa6e7d6d9dbef38621",
-  "size": 5080,
+  "checksumSha256": "f61e81bd9a6b4bca5c2ebbef79c178dc5dc7fb1e5ead1bb6164a0846df2e8b47",
+  "size": 8788,
   "uploadedAt": "2026-10-28T08:03:35.988Z",
   "medicineSlug": "methotrax-10-tablet-10mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:03.223Z"
 }

@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/allergy-immune-system/elargen-20-tablet-20mg/fa107a74c2ca/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "a2a4fb9155fd132759c3a8e665e146e15088fc68a485a2089cdf1e3c2d7c907c",
-  "size": 5150,
+  "checksumSha256": "5f8c462177f8ed26cd085e6b06265827a1f3f123c713fe4d6f001dc763461618",
+  "size": 7912,
   "uploadedAt": "2026-10-28T08:03:28.764Z",
   "medicineSlug": "elargen-20-tablet-20mg",
   "categorySlug": "allergy-immune-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:02.320Z"
 }

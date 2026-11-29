@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/dermatological-preparations/dermomix-cream-topicalointment-topicalointment/ea17b1065006/detail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "9add98bd0b288cee8edac1f651c2e3bc1089fa219670ba5807ba3bab9c1079b5",
-  "size": 15348,
+  "checksumSha256": "a7f1a3db0e71963f2e0a320d1ced7e5d391bd7171e99824f62e33edbce6b9099",
+  "size": 18666,
   "uploadedAt": "2026-10-28T08:00:50.697Z",
   "medicineSlug": "dermomix-cream-topicalointment-topicalointment",
   "categorySlug": "dermatological-preparations",
   "role": "detail",
   "width": 600,
-  "height": 600
+  "height": 600,
+  "updatedAt": "2026-11-29T00:59:21.029Z"
 }

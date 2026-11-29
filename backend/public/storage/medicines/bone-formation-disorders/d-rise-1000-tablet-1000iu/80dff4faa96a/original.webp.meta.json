@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/bone-formation-disorders/d-rise-1000-tablet-1000iu/80dff4faa96a/original.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "80dff4faa96a833be7420b560aa3524ab380464908080ad0e971f966f7de5e83",
-  "size": 17942,
+  "checksumSha256": "118c449d38140d6852ae02ceddd364cf661c568bf9be1593c4cc8a87d2f7c085",
+  "size": 12970,
   "uploadedAt": "2026-10-28T08:04:34.297Z",
   "medicineSlug": "d-rise-1000-tablet-1000iu",
   "categorySlug": "bone-formation-disorders",
   "role": "original",
   "width": 480,
-  "height": 350
+  "height": 350,
+  "updatedAt": "2026-11-29T00:59:10.524Z"
 }

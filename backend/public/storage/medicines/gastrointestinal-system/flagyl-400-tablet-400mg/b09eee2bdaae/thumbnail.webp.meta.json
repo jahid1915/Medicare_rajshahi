@@ -1,12 +1,13 @@
 {
   "storageKey": "medicines/gastrointestinal-system/flagyl-400-tablet-400mg/b09eee2bdaae/thumbnail.webp",
   "mimeType": "image/webp",
-  "checksumSha256": "044a30951b9d73ac97aae8792e345fbc681914b1171fc5e30e93ddd9f7977bb5",
-  "size": 6460,
+  "checksumSha256": "ded776fbc0a59f5226a4da871cf85d7a5386e867f528fdc31b4af02cd4468dbb",
+  "size": 14458,
   "uploadedAt": "2026-10-28T08:02:51.028Z",
   "medicineSlug": "flagyl-400-tablet-400mg",
   "categorySlug": "gastrointestinal-system",
   "role": "thumbnail",
   "width": 300,
-  "height": 300
+  "height": 300,
+  "updatedAt": "2026-11-29T00:59:34.846Z"
 }
