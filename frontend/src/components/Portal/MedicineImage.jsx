@@ -1,6 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Pill, Syringe, Droplets, Package, Wind } from 'lucide-react';
 import { useCopy } from './PortalUI';
+import { BASE_URL } from '../../services/api';
+
+const resolveBackendAssetUrl = (url) => {
+  if (!url || typeof url !== 'string') return '';
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url.startsWith('/api/') && /^https?:\/\//i.test(BASE_URL)) {
+    const backendOrigin = BASE_URL.replace(/\/api\/?$/, '');
+    return `${backendOrigin}${url}`;
+  }
+  return url;
+};
 
 export default function MedicineImage({ medicine = {}, className = '', priority = false, size = 'auto' }) {
   const c = useCopy();
@@ -15,20 +26,21 @@ export default function MedicineImage({ medicine = {}, className = '', priority 
 
   const images = p.images || medicine.images || {};
   // Prefer detailUrl (600x600) for crystal clarity on retina/high-DPI screens
-  let primarySrc = images.detailUrl || images.thumbnailUrl || images.primary?.url || p.image || medicine.image_url;
-  let thumbSrc = images.thumbnailUrl || primarySrc;
+  const primarySrc = images.detailUrl || images.thumbnailUrl || images.primary?.url || p.image || medicine.image_url;
+  const thumbSrc = images.thumbnailUrl || primarySrc;
 
-  // Resolve relative URLs seamlessly
-  const resolveUrl = (url) => {
-    if (!url || typeof url !== 'string') return '';
-    return url;
-  };
+  const resolvedPrimary = resolveBackendAssetUrl(primarySrc);
+  const resolvedThumb = resolveBackendAssetUrl(thumbSrc);
+  const relativeFallback = typeof primarySrc === 'string' && primarySrc.startsWith('/api/') ? primarySrc : '';
 
-  const resolvedPrimary = resolveUrl(primarySrc);
-  const resolvedThumb = resolveUrl(thumbSrc);
+  useEffect(() => {
+    setFailed(false);
+    setLoaded(false);
+    setAttemptFallback(false);
+  }, [resolvedPrimary]);
 
-  const currentSrc = attemptFallback && resolvedPrimary && !resolvedPrimary.startsWith('http')
-    ? `http://localhost:5000${resolvedPrimary}`
+  const currentSrc = attemptFallback
+    ? (resolvedThumb && resolvedThumb !== resolvedPrimary ? resolvedThumb : relativeFallback || resolvedPrimary)
     : resolvedPrimary;
 
   const safe = typeof currentSrc === 'string' && currentSrc.length > 0 && (/^https?:\/\//i.test(currentSrc) || /^\/(?!\/)/.test(currentSrc));
@@ -37,7 +49,8 @@ export default function MedicineImage({ medicine = {}, className = '', priority 
   const Icon = /injection/i.test(form) ? Syringe : /inhaler/i.test(form) ? Wind : /syrup|solution|drop|lotion|suspension/i.test(form) ? Droplets : /tablet|capsule/i.test(form) ? Pill : Package;
 
   const handleError = () => {
-    if (!attemptFallback && resolvedPrimary && !resolvedPrimary.startsWith('http')) {
+    const hasAlternate = (resolvedThumb && resolvedThumb !== resolvedPrimary) || (relativeFallback && relativeFallback !== resolvedPrimary);
+    if (!attemptFallback && hasAlternate) {
       setAttemptFallback(true);
     } else {
       setFailed(true);

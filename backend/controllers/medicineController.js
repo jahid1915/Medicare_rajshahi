@@ -5,7 +5,15 @@ const PharmacyInventory = require("../models/PharmacyInventory");
 const { successResponse, errorResponse, paginatedResponse } = require("../utils/responseHelper");
 const { paging, escaped, text } = require('../utils/portal');
 const { serialize, publicMedicine, verifiedAlternatives } = require('../services/medicineSerializer');
-const { getDefaultStorage } = require('../services/storage');
+const { getDefaultStorage, LocalStorageProvider } = require('../services/storage');
+
+let localFallbackStorage = null;
+const getLocalFallbackStorage = () => {
+  if (!localFallbackStorage) {
+    localFallbackStorage = new LocalStorageProvider();
+  }
+  return localFallbackStorage;
+};
 const identify = value => {
   const safe = text(value, 200, true);
   if (/^[a-f\d]{24}$/i.test(safe)) return { _id: safe };
@@ -206,15 +214,25 @@ exports.createMedicine = async (req, res, next) => {
 // GET /api/medicines/storage/* and /api/medicines/images/:categorySlug/:medicineSlug/:filename
 exports.serveMedicineImage = async (req, res, next) => {
   try {
-    const storage = getDefaultStorage();
+    const primaryStorage = getDefaultStorage();
+    const localFallback = getLocalFallbackStorage();
     let storageKey = req.params[0] || '';
     if (!storageKey && req.params.categorySlug && req.params.medicineSlug && req.params.filename) {
       storageKey = `medicines/${req.params.categorySlug}/${req.params.medicineSlug}/${req.params.filename}`;
     }
     storageKey = storageKey.replace(/\\/g, '/').replace(/^\/+/, '');
 
-    let exists = await storage.exists(storageKey);
-    if (!exists) {
+    // Check GridFS/S3 primary first, then fall back to bundled static packaging files on disk
+    const resolveProviderForKey = async (key) => {
+      if (await primaryStorage.exists(key)) return primaryStorage;
+      if (!(primaryStorage instanceof LocalStorageProvider) && (await localFallback.exists(key))) {
+        return localFallback;
+      }
+      return null;
+    };
+
+    let activeStorage = await resolveProviderForKey(storageKey);
+    if (!activeStorage) {
       // Look up in MedicineImage collection by medicine_slug or partial key
       const parts = storageKey.split('/');
       const lastPart = parts[parts.length - 1];
@@ -225,13 +243,16 @@ exports.serveMedicineImage = async (req, res, next) => {
         ]
       }).lean();
 
-      if (imageDoc && (await storage.exists(imageDoc.storage_key))) {
-        storageKey = imageDoc.storage_key;
-        exists = true;
+      if (imageDoc) {
+        const docStorage = await resolveProviderForKey(imageDoc.storage_key);
+        if (docStorage) {
+          storageKey = imageDoc.storage_key;
+          activeStorage = docStorage;
+        }
       }
     }
 
-    if (!exists) {
+    if (!activeStorage) {
       return res.status(404).json({
         success: false,
         message: 'Medicine packaging image not found in permanent storage',
@@ -239,8 +260,8 @@ exports.serveMedicineImage = async (req, res, next) => {
       });
     }
 
-    const buffer = await storage.get(storageKey);
-    const meta = await storage.getMetadata(storageKey).catch(() => ({}));
+    const buffer = await activeStorage.get(storageKey);
+    const meta = await activeStorage.getMetadata(storageKey).catch(() => ({}));
     const etag = `"${crypto.createHash('md5').update(buffer).digest('hex')}"`;
 
     if (req.headers['if-none-match'] === etag) {
