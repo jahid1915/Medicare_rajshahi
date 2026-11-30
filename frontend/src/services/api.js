@@ -101,7 +101,7 @@ async function request(method, path, body = null, requireAuth = false, customTtl
     }
 
     const isAiRoute = path.startsWith("/ai");
-    const timeoutDuration = isAiRoute ? 40000 : 15000;
+    const timeoutDuration = isAiRoute ? 75000 : 15000;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutDuration);
 

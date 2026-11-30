@@ -98,16 +98,16 @@ class AiProvider {
   constructor() {
     this.xaiApiKey = process.env.XAI_API_KEY || "";
     this.xaiModel = process.env.XAI_MODEL || "grok-2-latest";
-    this.n8nWebhookUrl = process.env.N8N_WEBHOOK_URL || "";
+    this.n8nWebhookUrl = process.env.N8N_WEBHOOK_URL || "https://n8n.hablu-programmer.com/webhook/niramoy-ai-chat";
     this.n8nWebhookSecret = process.env.N8N_WEBHOOK_SECRET || "niramoy_secret_key";
     this.geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_KEY || "";
     this.openaiApiKey = process.env.OPENAI_API_KEY || "";
     this.defaultModel = process.env.AI_MODEL || "gemini-1.5-flash";
-    this.timeoutMs = 45000;
+    this.timeoutMs = 7000;
   }
 
   getWebhookUrl() {
-    return process.env.N8N_WEBHOOK_URL || this.n8nWebhookUrl || "";
+    return process.env.N8N_WEBHOOK_URL || this.n8nWebhookUrl || "https://n8n.hablu-programmer.com/webhook/niramoy-ai-chat";
   }
 
   getWebhookSecret() {
@@ -296,7 +296,8 @@ ${verifiedRecordsContext}`;
     }
 
     const stableSessionId = sessionId || (user?._id ? `user_${user._id}` : (userCoordinates ? `guest_${userCoordinates.latitude}_${userCoordinates.longitude}` : `session_${Date.now()}`));
-    const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || "http://localhost:5000").replace(/\/+$/, '');
+    const isRemoteWebhook = configuredUrl && !configuredUrl.includes("localhost") && !configuredUrl.includes("127.0.0.1");
+    const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || process.env.RENDER_EXTERNAL_URL || ((isProd || isRemoteWebhook) ? "https://medicare-rajshahi.onrender.com" : "http://localhost:5000")).replace(/\/+$/, '');
 
     // Fast pre-fetch with 1.5s cap so RAG never delays n8n
     let ragContext = '';

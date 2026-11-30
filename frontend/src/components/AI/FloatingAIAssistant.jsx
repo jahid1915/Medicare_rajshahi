@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n';
-import { aiAPI } from '../../services/api';
+import { aiAPI, BASE_URL } from '../../services/api';
 import './FloatingAIAssistant.css';
 import {
   Sparkles, X, Minimize2, Maximize2, Mic, MicOff,
@@ -68,6 +68,16 @@ export default function FloatingAIAssistant() {
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const hasWarmedServerRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen && !hasWarmedServerRef.current) {
+      hasWarmedServerRef.current = true;
+      // Silently wake Render free-tier backend while the user types
+      fetch(`${BASE_URL}/ai/health`).catch(() => {});
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
