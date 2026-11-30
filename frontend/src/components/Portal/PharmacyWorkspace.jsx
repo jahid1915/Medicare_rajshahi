@@ -9,6 +9,7 @@ import {
   Store,
   Download,
 } from "lucide-react";
+import MedicineCorner from "../Pharmacy/MedicineCorner";
 import { portalRequest, downloadPrivate } from "../../services/portalApi";
 import {
   useCopy,
@@ -1141,7 +1142,7 @@ function Profile() {
 export default function PharmacyWorkspace({ section = "overview" }) {
   if (section === "overview") return <Overview />;
   if (section === "orders") return <Orders />;
-  if (section === "inventory") return <Inventory />;
+  if (section === "inventory") return <MedicineCorner />;
   if (section === "imports") return <Imports />;
   if (section === "finance") return <Finance />;
   return <Profile />;

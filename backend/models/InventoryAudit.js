@@ -7,6 +7,12 @@ const inventoryAuditSchema = new mongoose.Schema({
     required: true,
     index: true
   },
+  inventoryId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "PharmacyInventory",
+    default: null,
+    index: true
+  },
   medicineId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Medicine",
@@ -24,6 +30,10 @@ const inventoryAuditSchema = new mongoose.Schema({
       "STOCK_ADDED",
       "STOCK_REMOVED",
       "STOCK_UPDATED",
+      "STOCK_DEDUCTED",
+      "MEDICINE_UPDATED",
+      "BATCH_MERGED",
+      "AI_SCAN_ADDED",
       "EXPIRED",
       "MANUAL_ADJUSTMENT",
       "ORDER_RESERVED",

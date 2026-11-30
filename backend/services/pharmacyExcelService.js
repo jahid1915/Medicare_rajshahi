@@ -1,5 +1,8 @@
 const XLSX = require("xlsx");
 const Medicine = require("../models/Medicine");
+const PharmacyInventory = require("../models/PharmacyInventory");
+const { parseFlexibleMedicineDate, toDhakaCalendarDate } = require("../utils/expiryUtils");
+const { normalizeCategory, normalizeDosageForm } = require("./pharmacyInventoryService");
 
 /**
  * Pharmacy Excel Import & Export Service
@@ -219,6 +222,328 @@ class PharmacyExcelService {
 
     const excelBuffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
     return excelBuffer;
+  }
+
+  /**
+   * Build a downloadable .xlsx template with example rows matching Niramoy Medicine Corner columns.
+   */
+  buildInventoryTemplateWorkbook() {
+    const templateRows = [
+      {
+        "Medicine Name": "Napa 500mg",
+        "Generic Name": "Paracetamol",
+        "Manufacturer": "Beximco Pharmaceuticals Ltd.",
+        "Category": "Analgesic & Antipyretic",
+        "Dosage Form": "Tablet",
+        "Strength": "500mg",
+        "Batch": "NP101",
+        "Quantity": 200,
+        "Purchase Date": "2026-01-05",
+        "MFG Date": "2026-01-01",
+        "EXP Date": "2028-01-01",
+        "Purchase Price": 0.9,
+        "Selling Price": 1.2,
+        "Supplier Name": "Beximco Depot Rajshahi",
+        "Supplier Contact": "01700000001",
+        "Notes": "Standard 500mg strip"
+      },
+      {
+        "Medicine Name": "Seclo 20mg",
+        "Generic Name": "Omeprazole",
+        "Manufacturer": "Square Pharmaceuticals PLC",
+        "Category": "Gastrointestinal",
+        "Dosage Form": "Capsule",
+        "Strength": "20mg",
+        "Batch": "SC201",
+        "Quantity": 150,
+        "Purchase Date": "2026-03-05",
+        "MFG Date": "2026-03-01",
+        "EXP Date": "2028-03-01",
+        "Purchase Price": 4.2,
+        "Selling Price": 6.0,
+        "Supplier Name": "Square Distribution",
+        "Supplier Contact": "01700000002",
+        "Notes": ""
+      },
+      {
+        "Medicine Name": "Histacin",
+        "Generic Name": "Chlorpheniramine Maleate",
+        "Manufacturer": "Jayson Pharmaceuticals Ltd.",
+        "Category": "Antihistamine",
+        "Dosage Form": "Tablet",
+        "Strength": "4mg",
+        "Batch": "HT301",
+        "Quantity": 100,
+        "Purchase Date": "2026-02-05",
+        "MFG Date": "2026-02-01",
+        "EXP Date": "2027-12-01",
+        "Purchase Price": 0.4,
+        "Selling Price": 0.6,
+        "Supplier Name": "Rajshahi Medical Supply",
+        "Supplier Contact": "01700000003",
+        "Notes": ""
+      }
+    ];
+
+    const worksheet = XLSX.utils.json_to_sheet(templateRows);
+    worksheet["!cols"] = [
+      { wch: 20 }, { wch: 22 }, { wch: 28 }, { wch: 22 }, { wch: 13 }, { wch: 10 },
+      { wch: 12 }, { wch: 10 }, { wch: 14 }, { wch: 13 }, { wch: 13 }, { wch: 14 },
+      { wch: 13 }, { wch: 24 }, { wch: 16 }, { wch: 22 }
+    ];
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Medicine_Template");
+    return XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
+  }
+
+  /**
+   * Extract existing (medicineNameLower::batchLower) keys for duplicate batch detection.
+   */
+  async _loadExistingBatchMap(pharmacyId) {
+    const map = new Map();
+    if (!pharmacyId) return map;
+    const docs = await PharmacyInventory.find({
+      pharmacy_id: pharmacyId,
+      is_active: true
+    })
+      .populate("medicine_id", "brand_name")
+      .select("medicine_id batch_number stock_quantity expiry_date")
+      .lean();
+
+    for (const d of docs) {
+      const name = (d.medicine_id?.brand_name || "").trim().toLowerCase();
+      const batch = (d.batch_number || "").trim().toLowerCase();
+      if (name && batch) {
+        map.set(`${name}::${batch}`, {
+          inventoryId: d._id,
+          currentQuantity: d.stock_quantity || 0,
+          expiryDate: d.expiry_date
+        });
+      }
+    }
+    return map;
+  }
+
+  /**
+   * Validate a single normalized batch import row.
+   */
+  _validateBatchRow(normRow, rowNumber, seenInFile, existingBatchMap) {
+    const errors = [];
+
+    const medicineName = String(normRow.medicineName || "").trim();
+    const genericName = String(normRow.genericName || "").trim();
+    const manufacturer = String(normRow.manufacturer || "").trim();
+    const category = normalizeCategory(normRow.category);
+    const dosageForm = normalizeDosageForm(normRow.dosageForm);
+    const strength = String(normRow.strength || "").trim();
+    const batchNumber = String(normRow.batchNumber || "").trim();
+    const supplierName = String(normRow.supplierName || "").trim();
+    const supplierContact = String(normRow.supplierContact || "").trim();
+    const notes = String(normRow.notes || "").trim();
+
+    if (!medicineName) errors.push("Medicine Name is required.");
+    if (!batchNumber) errors.push("Batch Number is required.");
+
+    const qty = Number(normRow.quantity);
+    if (normRow.quantity === "" || normRow.quantity === null || normRow.quantity === undefined || !Number.isFinite(qty) || qty <= 0) {
+      errors.push("Quantity must be a positive number.");
+    }
+
+    const sellingPrice =
+      normRow.sellingPrice === "" || normRow.sellingPrice === null || normRow.sellingPrice === undefined
+        ? 0
+        : Number(normRow.sellingPrice);
+    if (!Number.isFinite(sellingPrice) || sellingPrice < 0) {
+      errors.push("Selling Price must be a non-negative number.");
+    }
+
+    const purchasePrice =
+      normRow.purchasePrice === "" || normRow.purchasePrice === null || normRow.purchasePrice === undefined
+        ? 0
+        : Number(normRow.purchasePrice);
+    if (!Number.isFinite(purchasePrice) || purchasePrice < 0) {
+      errors.push("Purchase Price must be a non-negative number.");
+    }
+
+    const mfgDate = normRow.manufacturingDate
+      ? parseFlexibleMedicineDate(normRow.manufacturingDate, { asEndOfMonth: false })
+      : null;
+    if (normRow.manufacturingDate && !mfgDate) {
+      errors.push(`Invalid Manufacturing Date '${normRow.manufacturingDate}'.`);
+    }
+
+    const expDate = normRow.expiryDate
+      ? parseFlexibleMedicineDate(normRow.expiryDate, { asEndOfMonth: true })
+      : null;
+    if (!normRow.expiryDate) {
+      errors.push("Expiry Date is required.");
+    } else if (!expDate) {
+      errors.push(`Invalid Expiry Date '${normRow.expiryDate}'.`);
+    }
+
+    const purchaseDate = normRow.purchaseDate
+      ? parseFlexibleMedicineDate(normRow.purchaseDate, { asEndOfMonth: false })
+      : null;
+    if (normRow.purchaseDate && !purchaseDate) {
+      errors.push(`Invalid Purchase Date '${normRow.purchaseDate}'.`);
+    }
+
+    if (mfgDate && expDate && toDhakaCalendarDate(expDate) < toDhakaCalendarDate(mfgDate)) {
+      errors.push("Expiry Date cannot be earlier than Manufacturing Date.");
+    }
+
+    const key = medicineName && batchNumber ? `${medicineName.toLowerCase()}::${batchNumber.toLowerCase()}` : "";
+    let duplicateInFile = false;
+    if (key) {
+      if (seenInFile.has(key)) {
+        duplicateInFile = true;
+        errors.push(`Duplicate batch '${batchNumber}' for '${medicineName}' within this file.`);
+      } else {
+        seenInFile.add(key);
+      }
+    }
+
+    const existingBatch = key ? existingBatchMap.get(key) || null : null;
+
+    return {
+      rowNumber,
+      medicineName,
+      genericName: genericName || medicineName,
+      manufacturer,
+      category,
+      dosageForm,
+      strength,
+      batchNumber,
+      quantity: Number.isFinite(qty) && qty > 0 ? Math.round(qty) : normRow.quantity,
+      manufacturingDate: mfgDate ? mfgDate.toISOString().slice(0, 10) : (normRow.manufacturingDate ? String(normRow.manufacturingDate) : ""),
+      expiryDate: expDate ? expDate.toISOString().slice(0, 10) : (normRow.expiryDate ? String(normRow.expiryDate) : ""),
+      purchaseDate: purchaseDate ? purchaseDate.toISOString().slice(0, 10) : (normRow.purchaseDate ? String(normRow.purchaseDate) : ""),
+      purchasePrice: Number.isFinite(purchasePrice) ? purchasePrice : 0,
+      sellingPrice: Number.isFinite(sellingPrice) ? sellingPrice : 0,
+      supplierName,
+      supplierContact,
+      notes,
+      valid: errors.length === 0,
+      errors,
+      duplicateInFile,
+      duplicateInDb: Boolean(existingBatch),
+      existingBatch
+    };
+  }
+
+  /**
+   * Parse and validate .xlsx, .xls, or .csv inventory files with flexible header mapping.
+   */
+  async parseBatchImportFile(buffer, originalname = "inventory.xlsx", pharmacyId = null) {
+    if (!/\.(csv|xlsx|xls)$/i.test(originalname) || !buffer || buffer.length > 10 * 1024 * 1024) {
+      const err = new Error("Please upload a valid .xlsx, .xls, or .csv file up to 10 MB.");
+      err.statusCode = 422;
+      throw err;
+    }
+
+    const workbook = XLSX.read(buffer, {
+      type: "buffer",
+      cellDates: true,
+      sheetRows: 2002,
+      cellHTML: false,
+      cellFormula: false,
+      bookVBA: false
+    });
+    const firstSheet = workbook.SheetNames[0];
+    if (!firstSheet) {
+      const err = new Error("Uploaded spreadsheet contains no worksheets.");
+      err.statusCode = 422;
+      throw err;
+    }
+
+    const worksheet = workbook.Sheets[firstSheet];
+    const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+    if (!rawRows || rawRows.length === 0) {
+      const err = new Error("Spreadsheet is empty. Please add at least one medicine row.");
+      err.statusCode = 422;
+      throw err;
+    }
+    if (rawRows.length > 2000) {
+      const err = new Error("Spreadsheet exceeds the 2,000-row upload limit.");
+      err.statusCode = 422;
+      throw err;
+    }
+
+    const existingBatchMap = await this._loadExistingBatchMap(pharmacyId);
+    const seenInFile = new Set();
+    const rows = [];
+
+    const readCell = (row, aliases) => {
+      for (const k of Object.keys(row)) {
+        const cleanK = k.toLowerCase().replace(/[^a-z0-9]/g, "");
+        for (const alias of aliases) {
+          if (cleanK === alias.toLowerCase().replace(/[^a-z0-9]/g, "")) {
+            const val = row[k];
+            if (val instanceof Date && !Number.isNaN(val.getTime())) {
+              return val.toISOString().slice(0, 10);
+            }
+            return String(val ?? "").trim();
+          }
+        }
+      }
+      return "";
+    };
+
+    rawRows.forEach((raw, idx) => {
+      const normalized = {
+        medicineName: readCell(raw, ["Medicine Name", "Brand Name", "Medicine", "Brand", "Name", "Product Name"]),
+        genericName: readCell(raw, ["Generic Name", "Generic", "Molecule", "Composition"]),
+        manufacturer: readCell(raw, ["Manufacturer", "Company", "Pharma", "Brand Manufacturer"]),
+        category: readCell(raw, ["Category", "Therapeutic Class", "Type"]),
+        dosageForm: readCell(raw, ["Dosage Form", "Form"]),
+        strength: readCell(raw, ["Strength", "Dose"]),
+        batchNumber: readCell(raw, ["Batch", "Batch Number", "Batch No", "Lot", "Lot Number"]),
+        quantity: readCell(raw, ["Quantity", "Qty", "Pieces", "Stock", "Stock Quantity", "Units"]),
+        manufacturingDate: readCell(raw, ["MFG Date", "Manufacturing Date", "Mfg", "Manufactured"]),
+        expiryDate: readCell(raw, ["EXP Date", "Expiry Date", "Expiry", "Exp", "Expiration Date"]),
+        purchaseDate: readCell(raw, ["Purchase Date", "Purchased Date", "Received Date", "Date"]),
+        purchasePrice: readCell(raw, ["Purchase Price", "Buy Price", "Cost Price", "Cost"]),
+        sellingPrice: readCell(raw, ["Selling Price", "MRP", "Unit Price", "Price", "Rate"]),
+        supplierName: readCell(raw, ["Supplier Name", "Supplier", "Vendor"]),
+        supplierContact: readCell(raw, ["Supplier Contact", "Supplier Phone", "Vendor Phone", "Contact"]),
+        notes: readCell(raw, ["Notes", "Note", "Remarks"])
+      };
+      rows.push(this._validateBatchRow(normalized, idx + 2, seenInFile, existingBatchMap));
+    });
+
+    const validRows = rows.filter((r) => r.valid);
+    const invalidRows = rows.filter((r) => !r.valid);
+    const duplicateBatches = rows.filter((r) => r.duplicateInDb || r.duplicateInFile);
+
+    return {
+      fileName: originalname,
+      totalRows: rows.length,
+      validCount: validRows.length,
+      invalidCount: invalidRows.length,
+      duplicateCount: duplicateBatches.length,
+      rows,
+      validRows,
+      invalidRows
+    };
+  }
+
+  /**
+   * Re-validate owner-edited rows submitted from the preview/correction UI.
+   */
+  async revalidateBatchRows(editedRows = [], pharmacyId = null) {
+    const existingBatchMap = await this._loadExistingBatchMap(pharmacyId);
+    const seenInFile = new Set();
+    const rows = editedRows.map((row, idx) =>
+      this._validateBatchRow(row, row.rowNumber || idx + 2, seenInFile, existingBatchMap)
+    );
+    return {
+      totalRows: rows.length,
+      validCount: rows.filter((r) => r.valid).length,
+      invalidCount: rows.filter((r) => !r.valid).length,
+      rows,
+      validRows: rows.filter((r) => r.valid),
+      invalidRows: rows.filter((r) => !r.valid)
+    };
   }
 }
 

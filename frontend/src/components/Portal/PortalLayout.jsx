@@ -29,6 +29,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../i18n";
 import NiramoyLogo from "../Common/NiramoyLogo";
+import PharmacyNotificationBell from "../Pharmacy/PharmacyNotificationBell";
 import { useCopy } from "./PortalUI";
 import "./portal.css";
 const nav = {
@@ -59,7 +60,7 @@ const nav = {
   pharmacy: [
     ["", "Overview", "এক নজরে", LayoutDashboard],
     ["orders", "Orders", "অর্ডার", Package],
-    ["inventory", "Medicine inventory", "ওষুধের মজুত", Boxes],
+    ["inventory", "Medicine Corner", "মেডিসিন কর্নার", Boxes],
     ["imports", "Import & export", "আমদানি ও রপ্তানি", FileText],
     ["analytics", "Revenue & payments", "বিক্রয় ও পেমেন্ট", Wallet],
     ["profile", "Pharmacy profile", "ফার্মেসি প্রোফাইল", Settings],
@@ -210,6 +211,7 @@ export default function PortalLayout({ role }) {
             <strong>{c(active[1], active[2])}</strong>
           </div>
           <div className="p-top-actions">
+            {role === "pharmacy" && <PharmacyNotificationBell />}
             <button
               className="p-language"
               onClick={() => setLanguage(lang === "bn" ? "en" : "bn")}

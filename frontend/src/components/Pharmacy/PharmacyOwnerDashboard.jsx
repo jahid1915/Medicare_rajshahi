@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { pharmaciesAPI, pharmacyOrdersAPI } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
-import InventoryManager from "./InventoryManager";
+import MedicineCorner from "./MedicineCorner";
 import OrderManager from "./OrderManager";
 
 const DEFAULT_DASHBOARD_INVENTORY = [];
@@ -327,15 +327,7 @@ export default function PharmacyOwnerDashboard() {
         />
       )}
 
-      {activeTab === "inventory" && (
-        <InventoryManager
-          inventory={inventory}
-          onUpdateItem={handleUpdateInventoryItem}
-          onAddItem={handleAddInventoryItem}
-          onDeleteItem={handleDeleteInventoryItem}
-          onRefresh={fetchDashboardData}
-        />
-      )}
+      {activeTab === "inventory" && <MedicineCorner />}
 
       {activeTab === "ai_forecast" && (
         <div style={{ background: "#ffffff", border: "1px solid var(--color-border, #e2eceb)", borderRadius: "16px", padding: "1.75rem", boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>

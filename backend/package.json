@@ -5,7 +5,8 @@
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
-    "test": "node --test test/securityAuth.test.js test/concurrency.test.js test/adminFinance.unit.test.js test/adminFinance.integration.test.js test/accountInventory.test.js test/portal.integration.test.js test/aroggaCatalog.test.js test/medicineCatalogIngestion.test.js test/pharmacyDirectory.test.js test/prescriptionOcr.test.js test/diagnosticDirectory.test.js test/hospitalDirectory.test.js",
+    "test": "node --test test/securityAuth.test.js test/concurrency.test.js test/adminFinance.unit.test.js test/adminFinance.integration.test.js test/accountInventory.test.js test/portal.integration.test.js test/pharmacyMedicineCorner.test.js test/aroggaCatalog.test.js test/medicineCatalogIngestion.test.js test/pharmacyDirectory.test.js test/prescriptionOcr.test.js test/diagnosticDirectory.test.js test/hospitalDirectory.test.js",
+    "test:medicine-corner": "node --test test/pharmacyMedicineCorner.test.js",
     "test:hospitals": "node --test test/hospitalDirectory.test.js",
     "test:diagnostics": "node --test test/diagnosticDirectory.test.js",
     "test:prescription": "node --test test/prescriptionOcr.test.js",

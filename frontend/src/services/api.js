@@ -6,20 +6,32 @@ import sessionManager from '../utils/sessionManager';
 
 const DEFAULT_RENDER_URL = "https://medicare-rajshahi.onrender.com";
 
+const isLocalEnvUrl = (u = "") => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(String(u).trim());
+
+const isLocalBrowser = () =>
+  typeof window !== "undefined" &&
+  /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/i.test(window.location.hostname);
+
 export const getApiBaseUrl = () => {
+  if (typeof window !== "undefined" && window.location.hostname.endsWith(".netlify.app")) {
+    const envUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+    if (envUrl && !isLocalEnvUrl(envUrl)) {
+      return envUrl.replace(/^http:\/\//i, "https://").replace(/\/+$/, "");
+    }
+    return `${DEFAULT_RENDER_URL}/api`;
+  }
   if (import.meta.env.VITE_API_BASE_URL) {
     let url = import.meta.env.VITE_API_BASE_URL.trim();
+    if (typeof window !== "undefined" && isLocalEnvUrl(url) && !isLocalBrowser()) {
+      return `${DEFAULT_RENDER_URL}/api`;
+    }
     // Enforce HTTPS in production browser to eliminate Mixed Content security blocks
-    if (typeof window !== "undefined" && window.location.protocol === "https:" && url.startsWith("http://") && !url.includes("localhost") && !url.includes("127.0.0.1")) {
+    if (typeof window !== "undefined" && window.location.protocol === "https:" && url.startsWith("http://") && !isLocalEnvUrl(url)) {
       url = url.replace(/^http:\/\//i, "https://");
     }
     return url.replace(/\/+$/, "");
   }
   if (typeof window !== "undefined") {
-    // Direct Render connection on Netlify avoids the 26s proxy limit and preserves SSE streaming
-    if (window.location.hostname.endsWith(".netlify.app")) {
-      return `${DEFAULT_RENDER_URL}/api`;
-    }
     return "/api";
   }
   return "http://localhost:5000/api";
@@ -29,7 +41,13 @@ export const BASE_URL = getApiBaseUrl();
 
 export const getSocketBaseUrl = () => {
   if (import.meta.env.VITE_SOCKET_URL) {
-    return import.meta.env.VITE_SOCKET_URL.trim().replace(/\/+$/, "");
+    const sockUrl = import.meta.env.VITE_SOCKET_URL.trim().replace(/\/+$/, "");
+    if (!isLocalEnvUrl(sockUrl) || isLocalBrowser()) {
+      return sockUrl;
+    }
+  }
+  if (typeof window !== "undefined" && window.location.hostname.endsWith(".netlify.app")) {
+    return DEFAULT_RENDER_URL;
   }
   if (import.meta.env.VITE_API_BASE_URL) {
     try {
@@ -39,9 +57,6 @@ export const getSocketBaseUrl = () => {
     }
   }
   if (typeof window !== "undefined") {
-    if (window.location.hostname.endsWith(".netlify.app")) {
-      return DEFAULT_RENDER_URL;
-    }
     return window.location.origin;
   }
   return "http://localhost:5000";

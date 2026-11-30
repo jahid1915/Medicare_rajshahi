@@ -291,11 +291,134 @@ async function sendAppointmentConfirmationWhatsApp({ phone, doctorName, date, se
   return sendWhatsAppMessage({ phone, message });
 }
 
+/**
+ * Sends a pharmacy medicine expiry alert via authorized WhatsApp Business API.
+ * Never claims delivery succeeded when credentials are absent or unconfigured.
+ */
+async function sendPharmacyExpiryAlertWhatsApp({
+  phone,
+  medicineName,
+  batchNumber,
+  quantity,
+  expiryDateFormatted,
+  remainingDays,
+  warningType = "30_day"
+}) {
+  if (!phone) {
+    return { success: false, status: "skipped", error: "No WhatsApp number configured." };
+  }
+
+  const urgencyLine =
+    warningType === "expired"
+      ? "This batch has reached/passed its expiry date. Please remove from sellable stock."
+      : warningType === "15_day"
+        ? `URGENT: Only ${remainingDays} days remaining.`
+        : `Only ${remainingDays} days remaining.`;
+
+  const message =
+    `NIRAMOY PHARMACY ALERT\n\n` +
+    `Your medicine is approaching its expiry date!\n\n` +
+    `Medicine: ${medicineName}\n` +
+    `Batch: ${batchNumber || "N/A"}\n` +
+    `Quantity: ${quantity} pieces\n` +
+    `Expiry: ${expiryDateFormatted}\n\n` +
+    `${urgencyLine}\n\n` +
+    `Please review your inventory in Niramoy Medicine Corner.`;
+
+  // Check if an approved Meta Cloud template is configured for expiry alerts
+  const metaToken = process.env.WHATSAPP_TOKEN || process.env.WHATSAPP_ACCESS_TOKEN;
+  const metaPhoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  const expiryTemplate = process.env.WHATSAPP_EXPIRY_TEMPLATE_NAME;
+  const templateLang = process.env.WHATSAPP_TEMPLATE_LANG || "en_US";
+
+  if (
+    metaToken &&
+    metaPhoneId &&
+    expiryTemplate &&
+    metaToken !== "your_whatsapp_token_here"
+  ) {
+    const norm = normalizePhoneNumber(phone);
+    if (!norm.isValid) {
+      return { success: false, status: "failed", error: `Invalid Bangladeshi mobile phone number: ${phone}` };
+    }
+    try {
+      const res = await axios.post(
+        `https://graph.facebook.com/v21.0/${metaPhoneId}/messages`,
+        {
+          messaging_product: "whatsapp",
+          recipient_type: "individual",
+          to: norm.international,
+          type: "template",
+          template: {
+            name: expiryTemplate,
+            language: { code: templateLang },
+            components: [
+              {
+                type: "body",
+                parameters: [
+                  { type: "text", text: String(medicineName) },
+                  { type: "text", text: String(batchNumber || "N/A") },
+                  { type: "text", text: String(quantity) },
+                  { type: "text", text: String(expiryDateFormatted) },
+                  { type: "text", text: String(Math.max(0, remainingDays ?? 0)) }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          headers: { Authorization: `Bearer ${metaToken}`, "Content-Type": "application/json" },
+          timeout: 12000
+        }
+      );
+      return {
+        success: true,
+        status: "sent",
+        gateway: "META_CLOUD_API_TEMPLATE",
+        messageId: res.data?.messages?.[0]?.id || ""
+      };
+    } catch (err) {
+      return {
+        success: false,
+        status: "failed",
+        gateway: "META_CLOUD_API_TEMPLATE",
+        error: err.response?.data?.error?.message || err.message
+      };
+    }
+  }
+
+  try {
+    const result = await sendWhatsAppMessage({ phone, message });
+    if (result.simulated || result.gateway === "DEV_SANDBOX" || result.gateway === "NONE" || !result.success) {
+      return {
+        success: false,
+        status: result.error === "GATEWAY_UNCONFIGURED" || result.simulated || result.gateway === "DEV_SANDBOX" ? "not_configured" : "failed",
+        gateway: result.gateway || "NONE",
+        error: result.message || "Official WhatsApp Business API credentials are not configured.",
+        whatsappUrl: result.whatsappUrl
+      };
+    }
+    return {
+      success: true,
+      status: "sent",
+      gateway: result.gateway,
+      messageId: result.messageId || result.sid || ""
+    };
+  } catch (err) {
+    return {
+      success: false,
+      status: "failed",
+      error: err.message
+    };
+  }
+}
+
 module.exports = {
   normalizePhoneNumber,
   getWhatsAppDirectLink,
   sendWhatsAppMessage,
   sendOtpWhatsApp,
   sendAppointmentConfirmationWhatsApp,
+  sendPharmacyExpiryAlertWhatsApp,
   maskPhone
 };

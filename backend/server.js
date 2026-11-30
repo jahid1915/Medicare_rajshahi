@@ -278,6 +278,8 @@ const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);
 initVideoSignaling(server);
 
+const { startExpiryMonitorScheduler, stopExpiryMonitorScheduler } = require("./jobs/expiryMonitorScheduler");
+
 if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`
@@ -287,11 +289,13 @@ if (require.main === module) {
   ║   Environment: ${(process.env.NODE_ENV || "development").padEnd(12)}    ║
   ╚═══════════════════════════════════════╝
   `);
+    startExpiryMonitorScheduler();
   });
 
   // Graceful Shutdown Handlers (Zero-downtime rolling restart compatibility)
   const handleGracefulShutdown = (signal) => {
     console.log(`\n🛑 Received ${signal}. Starting graceful shutdown...`);
+    stopExpiryMonitorScheduler();
     if (server) {
       server.close(async () => {
         console.log("🔒 HTTP server closed.");

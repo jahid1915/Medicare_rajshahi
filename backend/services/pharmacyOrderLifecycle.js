@@ -7,6 +7,7 @@ const Order = require("../models/PharmacyOrder"),
   Prescription = require("../models/Prescription");
 const { fail, id, text, number, pharmaciesFor } = require("../utils/portal");
 const { minor } = require("../utils/finance");
+const { classifyExpiryStatus } = require("../utils/expiryUtils");
 const { successResponse } = require("../utils/responseHelper");
 const wrap = (fn) => async (req, res, next) => {
   try {
@@ -99,17 +100,19 @@ exports.createOrder = wrap(async (req, res) => {
           is_active: true,
         }).session(session);
         if (!medicine) throw fail("Medicine is unavailable", 409);
-        const inventory = await Inventory.findOne({
+        const batches = await Inventory.find({
           pharmacy_id: pharmacyId,
           medicine_id: medicine._id,
           is_active: true,
-        }).session(session);
-        if (
-          !inventory ||
-          inventory.stock_quantity - (inventory.reserved_quantity || 0) <
-            line.quantity ||
-          (inventory.expiry_date && inventory.expiry_date <= new Date())
-        )
+        })
+          .sort({ expiry_date: 1, stock_quantity: -1 })
+          .session(session);
+        const inventory = batches.find(
+          (b) =>
+            b.stock_quantity - (b.reserved_quantity || 0) >= line.quantity &&
+            (!b.expiry_date || classifyExpiryStatus(b.expiry_date).remainingDays > 0),
+        );
+        if (!inventory)
           throw fail("Stock changed or expired; review the cart", 409);
         const priceMinor = minor(
             inventory.discounted_price ?? inventory.unit_price,

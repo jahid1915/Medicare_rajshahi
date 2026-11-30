@@ -456,9 +456,131 @@ async function sendVideoConsultationConfirmationEmail({ consultation, patient, d
   }
 }
 
+/**
+ * Send Pharmacy Medicine Expiry Alert Email (Gmail / SMTP)
+ * Does NOT falsely report real email delivery when SMTP credentials are absent/placeholder.
+ */
+async function sendPharmacyExpiryAlertEmail({
+  email,
+  pharmacyName = "Your Pharmacy",
+  medicineName,
+  batchNumber,
+  quantity,
+  expiryDateFormatted,
+  remainingDays,
+  warningType = "30_day",
+  medicineCornerUrl
+}) {
+  if (!email || !String(email).includes("@")) {
+    return { success: false, status: "skipped", error: "No valid Pharmacy Owner email address configured." };
+  }
+
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const isSmtpConfigured = Boolean(host && user && pass && !isPlaceholderCredential(user, pass));
+
+  if (!isSmtpConfigured) {
+    return {
+      success: false,
+      status: "not_configured",
+      error: "SMTP / Gmail credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured."
+    };
+  }
+
+  try {
+    const from = process.env.SMTP_FROM || `"Niramoy Smart Pharmacy System" <${user}>`;
+    const targetUrl =
+      medicineCornerUrl ||
+      `${(process.env.FRONTEND_URL || "https://niramoy-health.netlify.app").replace(/\/+$/, "")}/pharmacy-portal/inventory`;
+
+    const isCritical = warningType === "15_day";
+    const isExpired = warningType === "expired";
+
+    const subject = isExpired
+      ? "Niramoy Alert – Expired Medicine Batch Requires Removal"
+      : isCritical
+        ? "URGENT Niramoy Alert – Medicine Expiring in 15 Days"
+        : "Niramoy Alert – Medicine Expiring in 30 Days";
+
+    const badgeBg = isExpired ? "#991b1b" : isCritical ? "#b91c1c" : "#d97706";
+    const headingText = isExpired
+      ? "Expired Medicine Batch Detected"
+      : isCritical
+        ? "Critical Warning: Expiring in 15 Days"
+        : "30-Day Expiry Warning";
+    const remainingLabel = isExpired
+      ? "Expired (Remove from sellable stock immediately)"
+      : `${remainingDays} Day${remainingDays === 1 ? "" : "s"} Remaining`;
+
+    const html = `
+      <!DOCTYPE html>
+      <html>
+      <head><meta charset="utf-8"></head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background-color: #f4f8f7; margin: 0; padding: 24px; color: #142422;">
+        <div style="max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #d9e6e4; box-shadow: 0 8px 24px rgba(13,124,110,0.08);">
+          <div style="background: linear-gradient(135deg, #0d7c6e 0%, #064e3b 100%); padding: 26px 28px; color: #ffffff;">
+            <div style="font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.85;">Niramoy Smart Pharmacy System</div>
+            <h1 style="margin: 6px 0 0 0; font-size: 21px;">${headingText}</h1>
+          </div>
+          <div style="padding: 28px;">
+            <p style="margin-top: 0; font-size: 14px; line-height: 1.6;">
+              Dear Pharmacy Owner (<strong>${pharmacyName}</strong>),<br/>
+              Niramoy has detected that the following medicine batch is ${isExpired ? "now past its expiry date" : "approaching its expiry date"}.
+            </p>
+            <div style="display: inline-block; background: ${badgeBg}; color: #ffffff; font-weight: 700; font-size: 12px; padding: 6px 14px; border-radius: 99px; margin-bottom: 16px;">
+              ${remainingLabel}
+            </div>
+            <table style="width: 100%; border-collapse: collapse; margin: 8px 0 20px 0; font-size: 14px;">
+              <tr><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; color: #64748b; width: 42%;">Medicine</td><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; font-weight: 700;">${medicineName}</td></tr>
+              <tr><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; color: #64748b;">Batch</td><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; font-weight: 700;">${batchNumber || "—"}</td></tr>
+              <tr><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; color: #64748b;">Available Quantity</td><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; font-weight: 700;">${quantity} pieces</td></tr>
+              <tr><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; color: #64748b;">Expiry Date</td><td style="padding: 9px 12px; border-bottom: 1px solid #edf2f7; font-weight: 700;">${expiryDateFormatted}</td></tr>
+              <tr><td style="padding: 9px 12px; color: #64748b;">Remaining Time</td><td style="padding: 9px 12px; font-weight: 700; color: ${badgeBg};">${remainingLabel}</td></tr>
+            </table>
+            <p style="font-size: 14px; color: #334155;">
+              ${isCritical ? "Immediate action is recommended: prioritize clearance or prepare return-to-supplier stock immediately." : "Please review your inventory in Medicine Corner and take the necessary action."}
+            </p>
+            <div style="text-align: center; margin: 24px 0 8px 0;">
+              <a href="${targetUrl}" style="display: inline-block; background: #0d7c6e; color: #ffffff; text-decoration: none; padding: 12px 26px; border-radius: 8px; font-weight: 700; font-size: 14px;">
+                Review in Medicine Corner
+              </a>
+            </div>
+          </div>
+          <div style="background: #f8fafc; padding: 16px 28px; font-size: 12px; color: #64748b; border-top: 1px solid #e2eceb; text-align: center;">
+            – Niramoy Smart Pharmacy System • Rajshahi Digital Health
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+
+    const transport = getTransporter();
+    const info = await transport.sendMail({
+      from,
+      to: email,
+      subject,
+      html
+    });
+
+    return {
+      success: true,
+      status: "sent",
+      messageId: info.messageId || ""
+    };
+  } catch (err) {
+    return {
+      success: false,
+      status: "failed",
+      error: err.message
+    };
+  }
+}
+
 module.exports = {
   sendOtpEmail,
   sendPasswordResetEmail,
   sendAppointmentConfirmationEmail,
-  sendVideoConsultationConfirmationEmail
+  sendVideoConsultationConfirmationEmail,
+  sendPharmacyExpiryAlertEmail
 };

@@ -25,7 +25,13 @@ export async function portalRequest(
     const error = await res.json().catch(() => ({}));
     throw Object.assign(
       new Error(error.message || `Request failed (${res.status})`),
-      { status: res.status, code: error.code },
+      {
+        status: res.status,
+        code: error.code,
+        existingBatch: error.existingBatch,
+        data: error.data,
+        validationErrors: error.validationErrors,
+      },
     );
   }
   if (res.headers.get("content-type")?.includes("application/json"))
