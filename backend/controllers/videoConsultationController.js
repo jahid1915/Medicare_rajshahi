@@ -178,7 +178,7 @@ exports.bookVideoConsultationHandler = async (req, res) => {
       status: "initiated",
       fee_snapshot: feeSnap,
       provider_id: doctorId,
-      payment_environment: process.env.NODE_ENV === "production" ? "live" : "sandbox"
+      payment_environment: sslcommerzService.isLive ? "live" : "sandbox"
     });
     await payment.save();
 
@@ -199,6 +199,7 @@ exports.bookVideoConsultationHandler = async (req, res) => {
       amount: financials.consultationFee,
       currency: "BDT",
       customer: {
+        id: patientId,
         name: patientSnapshot.name || req.user.name || "Patient",
         email: patientSnapshot.email || req.user.email || "patient@niramoy.health",
         phone: patientSnapshot.phone || req.user.phone || "01700000000",
@@ -210,12 +211,24 @@ exports.bookVideoConsultationHandler = async (req, res) => {
       productName: `Video Consultation with ${doctor?.name || "Doctor"}`
     });
 
-    if (!sessionRes || !sessionRes.success) {
+    const gatewayUrl = sessionRes?.gatewayPageUrl || sessionRes?.paymentUrl || sessionRes?.gatewayUrl;
+
+    if (!sessionRes || !sessionRes.success || !gatewayUrl) {
+      payment.status = "failed";
+      payment.failed_at = new Date();
+      payment.failure_reason = sessionRes?.reason || "Failed to initialize payment gateway session";
+      await payment.save().catch(() => {});
+
       return res.status(502).json({
         success: false,
         message: sessionRes?.reason || "Failed to initialize payment gateway session",
         consultationId: consultation.consultationId
       });
+    }
+
+    if (sessionRes.sessionKey) {
+      payment.session_key = sessionRes.sessionKey;
+      await payment.save().catch(() => {});
     }
 
     return res.status(200).json({
@@ -231,7 +244,9 @@ exports.bookVideoConsultationHandler = async (req, res) => {
         commission: financials.platformCommission,
         doctorPayable: financials.doctorPayable
       },
-      gatewayUrl: sessionRes.gatewayUrl,
+      gatewayUrl,
+      gatewayPageUrl: gatewayUrl,
+      paymentUrl: gatewayUrl,
       transactionId
     });
   } catch (err) {

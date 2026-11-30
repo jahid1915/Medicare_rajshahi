@@ -40,7 +40,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../i18n';
-import { pharmaciesAPI, medicinesAPI, BASE_URL } from '../../services/api';
+import { pharmaciesAPI, medicinesAPI, paymentsAPI, BASE_URL } from '../../services/api';
 import MedicineCatalog from '../Portal/MedicineCatalog';
 import PharmacyDirectory from './PharmacyDirectory';
 import MedicineCart from './MedicineCart';
@@ -405,23 +405,15 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
   // Initiate SSLCommerz Payment for Order
   const handlePayOrder = async (orderId) => {
     try {
-      const token = localStorage.getItem('token') || localStorage.getItem('auth_token');
-      const res = await fetch(`${BASE_URL}/payments/sslcommerz/initiate`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({ pharmacyOrderId: orderId })
-      });
-      const data = await res.json();
-      if (data.success && data.data?.gatewayPageUrl) {
-        window.location.href = data.data.gatewayPageUrl;
+      const res = await paymentsAPI.initiateSslCommerz({ pharmacyOrderId: orderId });
+      const gatewayUrl = res?.data?.gatewayPageUrl || res?.data?.paymentUrl;
+      if (res?.success && gatewayUrl) {
+        window.location.href = gatewayUrl;
       } else {
-        alert(data.message || 'Unable to connect to SSLCOMMERZ gateway.');
+        alert(res?.message || 'Unable to connect to SSLCOMMERZ gateway.');
       }
     } catch (e) {
-      alert('Payment initialization failed: ' + e.message);
+      alert('Payment initialization failed: ' + (e.message || 'Unknown error'));
     }
   };
 
@@ -1110,6 +1102,50 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
         {/* ═══════════ TAB 5: MY ORDERS ═══════════ */}
         {activeTab === 'orders' && (
           <div style={{ maxWidth: '960px', margin: '0 auto', paddingBottom: '3rem' }}>
+            {searchParams.get('payment') && (
+              <div
+                style={{
+                  marginBottom: '1.25rem',
+                  padding: '1rem 1.25rem',
+                  borderRadius: '14px',
+                  border: `1.5px solid ${searchParams.get('payment') === 'success' ? '#22c55e' : '#ef4444'}`,
+                  background: searchParams.get('payment') === 'success' ? '#f0fdf4' : '#fef2f2',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '1rem'
+                }}
+              >
+                <div>
+                  <strong style={{ color: searchParams.get('payment') === 'success' ? '#15803d' : '#b91c1c', display: 'block', marginBottom: 2 }}>
+                    {searchParams.get('payment') === 'success'
+                      ? 'Pharmacy Payment Confirmed via SSLCOMMERZ'
+                      : searchParams.get('payment') === 'cancelled'
+                        ? 'Payment Cancelled'
+                        : 'Payment Verification Failed'}
+                  </strong>
+                  <span style={{ fontSize: '0.84rem', color: '#475569' }}>
+                    {searchParams.get('payment') === 'success'
+                      ? `Transaction ${searchParams.get('tran_id') || ''} completed successfully.`
+                      : searchParams.get('reason') || 'You can retry online payment directly from your order card below.'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = new URLSearchParams(searchParams);
+                    next.delete('payment');
+                    next.delete('tran_id');
+                    next.delete('orderId');
+                    next.delete('reason');
+                    setSearchParams(next);
+                  }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', fontWeight: 700 }}
+                >
+                  ✕
+                </button>
+              </div>
+            )}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem' }}>
               <div>
                 <h2 style={{ fontSize: '1.5rem', fontWeight: 900, margin: '0 0 0.35rem' }}>

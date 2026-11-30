@@ -258,20 +258,49 @@ const { sendOtpWhatsApp, sendFollowupHealthTipWhatsApp, getWhatsAppDirectLink } 
 // Helper: SHA-256 hash of OTP
 const hashOtp = (otp) => crypto.createHash("sha256").update(String(otp).trim()).digest("hex");
 
+// Helper: Build all possible phone format variants in DB (01..., +8801..., 8801..., raw)
+function buildPhoneCandidates(rawPhone) {
+  const raw = String(rawPhone || "").trim();
+  const norm = normalizePhoneNumber(raw);
+  const candidates = new Set();
+  const rawDigits = raw.replace(/[\s\-\(\)\+]/g, "");
+  if (norm.isValid) {
+    candidates.add(norm.local);
+    candidates.add(`+${norm.international}`);
+    candidates.add(norm.international);
+  }
+  if (rawDigits) candidates.add(rawDigits);
+  if (raw) candidates.add(raw);
+  return {
+    norm,
+    normalizedPhone: norm.isValid ? norm.local : null,
+    candidates: Array.from(candidates)
+  };
+}
+
 /**
  * POST /api/auth/send-otp (and alias /patient/request-otp, /patient/resend-otp)
- * Phone & WhatsApp-first OTP generation:
- * 1. Validates phone number (Bangladeshi 01XXXXXXXXX) or email
- * 2. Enforces 60-second cooldown per phone/email
- * 3. Invalidates previous active OTPs
+ * Multi-role OTP generation across WhatsApp, Email, and SMS:
+ * 1. Validates phone number (Bangladeshi 01XXXXXXXXX) or email (or identifier)
+ * 2. Matches existing user across ANY role (patient, doctor, pharmacy_owner, hospital_admin, ambulance_op, super_admin)
+ * 3. Enforces 60-second cooldown & invalidates previous active OTPs
  * 4. Stores SHA-256 hash with 5-minute TTL
- * 5. Dispatches WhatsApp / SMS / Email
- * 6. Returns sanitized response with WhatsApp link & dev preview
+ * 5. Dispatches WhatsApp / Email / SMS with honest delivery checks & automatic fallback
  */
 exports.sendOtp = async (req, res, next) => {
   try {
-    const { phone, email, channel } = req.body;
+    const { identifier, channel } = req.body;
+    let { phone, email } = req.body;
     const purpose = "PATIENT_AUTH";
+
+    if (identifier && !phone && !email) {
+      const trimmedId = String(identifier).trim();
+      if (trimmedId.includes("@")) {
+        email = trimmedId;
+      } else {
+        phone = trimmedId;
+      }
+    }
 
     if (!phone && !email) {
       return errorResponse(res, "Mobile phone number or email is required to receive verification code", 422);
@@ -279,26 +308,74 @@ exports.sendOtp = async (req, res, next) => {
 
     const isDev = process.env.NODE_ENV !== "production";
     let normalizedPhone = null;
+    let phoneCandidates = [];
     let cleanEmail = null;
 
     if (phone) {
-      const norm = normalizePhoneNumber(phone);
-      if (norm.isValid) {
-        normalizedPhone = norm.local;
+      const built = buildPhoneCandidates(phone);
+      if (built.normalizedPhone) {
+        normalizedPhone = built.normalizedPhone;
+        phoneCandidates = built.candidates;
       } else if (!email || channel !== "email") {
         return errorResponse(res, "Please provide a valid 11-digit Bangladeshi mobile number (e.g., 017XXXXXXXX)", 422, "INVALID_PHONE");
       }
     }
 
     if (email) {
-      cleanEmail = email.trim().toLowerCase();
+      cleanEmail = String(email).trim().toLowerCase();
     }
 
-    const useEmail = channel === "email" || (!normalizedPhone && cleanEmail);
+    // Lookup existing account across ALL roles so staff/doctors/pharmacy owners can verify via Email OR WhatsApp
+    const userSearch = [];
+    if (cleanEmail) userSearch.push({ email: cleanEmail });
+    if (phoneCandidates.length > 0) userSearch.push({ phone: { $in: phoneCandidates } });
+    const existingUsers = userSearch.length > 0 ? await User.find({ $or: userSearch }) : [];
+    const existingUser = existingUsers[0] || null;
 
-    // Rate-limiting check: enforce 60s cooldown on the target identifier
-    const searchFilter = useEmail && cleanEmail ? { email: cleanEmail, purpose } : { phone: normalizedPhone, purpose };
-    const latestOtp = await OtpVerification.findOne(searchFilter).sort({ createdAt: -1 });
+    if (existingUser && !existingUser.is_active) {
+      return errorResponse(res, "This account has been deactivated", 403, "ACCOUNT_DISABLED");
+    }
+
+    // Cross-populate alternate contact from existing account to support channel switching & fallback
+    if (existingUser) {
+      if (!cleanEmail && existingUser.email) {
+        cleanEmail = String(existingUser.email).trim().toLowerCase();
+      }
+      if (!normalizedPhone && existingUser.phone) {
+        const userPhone = buildPhoneCandidates(existingUser.phone);
+        if (userPhone.normalizedPhone) {
+          normalizedPhone = userPhone.normalizedPhone;
+          phoneCandidates = userPhone.candidates;
+        }
+      }
+    }
+
+    const normalizedChannel = channel === "phone" ? "whatsapp" : channel;
+    const useEmail = normalizedChannel === "email" || (!normalizedPhone && Boolean(cleanEmail));
+
+    if (useEmail && !cleanEmail) {
+      return errorResponse(res, "A valid email address is required for email verification.", 422, "EMAIL_REQUIRED");
+    }
+    if (!useEmail && !normalizedPhone) {
+      return errorResponse(res, "Please provide a valid 11-digit Bangladeshi mobile number (e.g., 017XXXXXXXX)", 422, "INVALID_PHONE");
+    }
+
+    const targetChannel = useEmail ? "email" : (normalizedChannel === "sms" ? "sms" : "whatsapp");
+
+    // Rate-limiting check: enforce 60s cooldown on the requested channel (allows seamless WhatsApp <-> Email fallback/switching)
+    const otpLookupOr = [];
+    if (cleanEmail) otpLookupOr.push({ email: cleanEmail });
+    if (normalizedPhone) otpLookupOr.push({ phone: normalizedPhone });
+    const baseRateTarget = useEmail && cleanEmail ? { email: cleanEmail } : { phone: normalizedPhone };
+    const rateFilter = {
+      ...baseRateTarget,
+      purpose,
+      $or: [
+        { "metadata.channel": targetChannel },
+        { "metadata.channel": { $exists: false } }
+      ]
+    };
+    const latestOtp = await OtpVerification.findOne(rateFilter).sort({ createdAt: -1 });
 
     if (latestOtp && latestOtp.last_resend_at) {
       const elapsedMs = Date.now() - new Date(latestOtp.last_resend_at).getTime();
@@ -314,17 +391,17 @@ exports.sendOtp = async (req, res, next) => {
     }
 
     // Invalidate any existing unused OTPs for this phone/email to prevent replay
-    await OtpVerification.updateMany(
-      { ...searchFilter, verified: false },
-      { $set: { verified: true } }
-    );
+    const invalidateFilter = otpLookupOr.length > 1
+      ? { $or: otpLookupOr, purpose, verified: false }
+      : { ...baseRateTarget, purpose, verified: false };
+    await OtpVerification.updateMany(invalidateFilter, { $set: { verified: true } });
 
     // Generate secure 6-digit cryptographic OTP (100000 - 999999)
     const otp = crypto.randomInt(100000, 999999).toString();
     const otp_hash = hashOtp(otp);
     const expires_at = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes TTL
 
-    await OtpVerification.create({
+    const otpRecord = await OtpVerification.create({
       phone: normalizedPhone || undefined,
       email: cleanEmail || undefined,
       otp_hash,
@@ -333,55 +410,91 @@ exports.sendOtp = async (req, res, next) => {
       attempt_count: 0,
       resend_count: latestOtp ? (latestOtp.resend_count || 0) + 1 : 0,
       last_resend_at: new Date(),
-      verified: false
+      verified: false,
+      metadata: { channel: targetChannel }
     });
 
-    let effectiveChannel = "whatsapp";
-    let whatsappResult = null;
-    let emailResult = null;
+    let effectiveChannel = targetChannel;
+    let dispatchResult = null;
+    let fallbackUsed = false;
 
-    // Dispatch OTP: Email if useEmail, else WhatsApp / SMS
-    if (useEmail && cleanEmail) {
-      emailResult = await sendOtpEmail({
-        email: cleanEmail,
-        otp,
-        purpose: "Niramoy Healthcare Authentication"
-      });
-      effectiveChannel = "email";
-    } else if (normalizedPhone) {
-      if (channel === "sms") {
-        await sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 });
-        effectiveChannel = "sms";
-      } else {
-        // WhatsApp is the primary default channel for phone numbers
-        whatsappResult = await sendOtpWhatsApp({ phone: normalizedPhone, otp, expiryMinutes: 5 });
-        effectiveChannel = "whatsapp";
+    const tryWhatsApp = async () => sendOtpWhatsApp({ phone: normalizedPhone, otp, expiryMinutes: 5 });
+    const tryEmail = async () => sendOtpEmail({
+      email: cleanEmail,
+      otp,
+      purpose: "Niramoy Healthcare Authentication"
+    });
 
-        if (!whatsappResult?.success && !isDev) {
-          return errorResponse(
-            res,
-            "WhatsApp verification service is currently unavailable. Please check gateway configuration or use email.",
-            503,
-            "GATEWAY_UNAVAILABLE"
-          );
+    if (effectiveChannel === "email") {
+      dispatchResult = await tryEmail();
+      if (!dispatchResult?.success && normalizedPhone) {
+        const waFallback = await tryWhatsApp();
+        if (waFallback?.success) {
+          dispatchResult = waFallback;
+          effectiveChannel = "whatsapp";
+          fallbackUsed = true;
         }
-
-        // Backup SMS dispatch if valid SMS API key configured
-        if (process.env.MIM_SMS_API_KEY && process.env.MIM_SMS_API_KEY !== "your_mim_sms_api_key_here") {
-          sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 }).catch(err => {
-            console.warn("[SMS Fallback Log] SMS error:", err.message);
-          });
+      }
+    } else if (effectiveChannel === "sms") {
+      dispatchResult = await sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 });
+      if (!dispatchResult?.success && !isDev) {
+        const waFallback = await tryWhatsApp();
+        if (waFallback?.success) {
+          dispatchResult = waFallback;
+          effectiveChannel = "whatsapp";
+          fallbackUsed = true;
+        } else if (cleanEmail) {
+          const emailFallback = await tryEmail();
+          if (emailFallback?.success) {
+            dispatchResult = emailFallback;
+            effectiveChannel = "email";
+            fallbackUsed = true;
+          }
         }
+      }
+    } else {
+      // Primary WhatsApp dispatch
+      dispatchResult = await tryWhatsApp();
+      if (!dispatchResult?.success && cleanEmail) {
+        const emailFallback = await tryEmail();
+        if (emailFallback?.success) {
+          dispatchResult = emailFallback;
+          effectiveChannel = "email";
+          fallbackUsed = true;
+        }
+      }
+
+      // Backup SMS dispatch if valid SMS API key configured
+      if (dispatchResult?.success && process.env.MIM_SMS_API_KEY && process.env.MIM_SMS_API_KEY !== "your_mim_sms_api_key_here") {
+        sendOtpSms({ phone: normalizedPhone, otp, expiryMinutes: 5 }).catch(err => {
+          console.warn("[SMS Fallback Log] SMS error:", err.message);
+        });
       }
     }
 
-    const maskedDest = useEmail
-      ? cleanEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + '***' + c)
+    if (!dispatchResult?.success && !isDev) {
+      await OtpVerification.deleteOne({ _id: otpRecord._id }).catch(() => {});
+      return errorResponse(
+        res,
+        effectiveChannel === "email"
+          ? "Email OTP delivery failed and no backup WhatsApp gateway succeeded. Please try WhatsApp OTP or contact support."
+          : "WhatsApp OTP gateway is currently unavailable. Please try Email OTP or try again shortly.",
+        503,
+        "GATEWAY_UNAVAILABLE"
+      );
+    }
+
+    const finalIsEmail = effectiveChannel === "email";
+    const maskedDest = finalIsEmail
+      ? cleanEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + "***" + c)
       : `${normalizedPhone.slice(0, 3)}****${normalizedPhone.slice(-3)}`;
 
     return successResponse(res, {
-      destination: useEmail ? cleanEmail : normalizedPhone,
+      destination: finalIsEmail ? cleanEmail : normalizedPhone,
       channel: effectiveChannel,
+      gateway: dispatchResult?.gateway || (finalIsEmail ? "SMTP" : "ULTRAMSG"),
+      fallbackUsed,
+      accountRole: existingUser?.role || null,
       expires_in_seconds: 300,
       resend_available_in_seconds: 60,
       message: effectiveChannel === "whatsapp"
@@ -410,7 +523,17 @@ exports.resendPatientOtp = exports.sendOtp;
  */
 exports.verifyOtp = async (req, res, next) => {
   try {
-    const { phone, email, otp } = req.body;
+    const { identifier, otp, channel } = req.body;
+    let { phone, email } = req.body;
+
+    if (identifier && !phone && !email) {
+      const trimmedId = String(identifier).trim();
+      if (trimmedId.includes("@")) {
+        email = trimmedId;
+      } else {
+        phone = trimmedId;
+      }
+    }
 
     if (!otp) {
       return errorResponse(res, "Verification code is required", 422);
@@ -421,30 +544,45 @@ exports.verifyOtp = async (req, res, next) => {
       return errorResponse(res, "Verification code must be exactly 6 digits", 422, "INVALID_FORMAT");
     }
 
-    let searchFilter = null;
     let normalizedPhone = null;
-    const cleanEmail = email ? email.trim().toLowerCase() : null;
+    let phoneCandidates = [];
+    const cleanEmail = email ? String(email).trim().toLowerCase() : null;
 
     if (phone) {
-      const norm = normalizePhoneNumber(phone);
-      if (norm.isValid) {
-        normalizedPhone = norm.local;
-      } else if (!cleanEmail || req.body.channel !== "email") {
+      const built = buildPhoneCandidates(phone);
+      if (built.normalizedPhone) {
+        normalizedPhone = built.normalizedPhone;
+        phoneCandidates = built.candidates;
+      } else if (!cleanEmail || channel !== "email") {
         return errorResponse(res, "Invalid mobile phone number", 422, "INVALID_PHONE");
       }
     }
 
-    const useEmail = req.body.channel === "email" || (!normalizedPhone && cleanEmail);
+    const useEmail = channel === "email" || (!normalizedPhone && Boolean(cleanEmail));
 
-    if (useEmail && cleanEmail) {
-      searchFilter = { email: cleanEmail, purpose: "PATIENT_AUTH", verified: false };
-    } else if (normalizedPhone) {
-      searchFilter = { phone: normalizedPhone, purpose: "PATIENT_AUTH", verified: false };
-    } else if (cleanEmail) {
-      searchFilter = { email: cleanEmail, purpose: "PATIENT_AUTH", verified: false };
-    } else {
+    // Also inspect existing account across all roles so channel switching/fallback resolves cleanly
+    const identityQueries = [];
+    if (cleanEmail) identityQueries.push({ email: cleanEmail });
+    if (phoneCandidates.length > 0) identityQueries.push({ phone: { $in: phoneCandidates } });
+
+    if (identityQueries.length === 0) {
       return errorResponse(res, "Mobile phone number or email is required", 422);
     }
+
+    const matchedUsers = await User.find({ $or: identityQueries });
+    const existingAccount = matchedUsers[0] || null;
+    const effectivePhone = normalizedPhone || (existingAccount?.phone ? buildPhoneCandidates(existingAccount.phone).normalizedPhone : null);
+    const effectiveEmail = cleanEmail || existingAccount?.email?.toLowerCase() || null;
+
+    const otpSearchOr = [];
+    if (cleanEmail) otpSearchOr.push({ email: cleanEmail });
+    if (normalizedPhone) otpSearchOr.push({ phone: normalizedPhone });
+    if (effectiveEmail && effectiveEmail !== cleanEmail) otpSearchOr.push({ email: effectiveEmail });
+    if (effectivePhone && effectivePhone !== normalizedPhone) otpSearchOr.push({ phone: effectivePhone });
+
+    const searchFilter = otpSearchOr.length === 1
+      ? { ...otpSearchOr[0], purpose: "PATIENT_AUTH", verified: false }
+      : { $or: otpSearchOr, purpose: "PATIENT_AUTH", verified: false };
 
     // Lookup latest active OTP record
     const record = await OtpVerification.findOne(searchFilter).sort({ createdAt: -1 });
@@ -492,20 +630,27 @@ exports.verifyOtp = async (req, res, next) => {
       return errorResponse(res, "Verification code has already been used or expired.", 409, "OTP_ALREADY_USED");
     }
 
-    // Find or create patient
-    const verifiedIdentity = useEmail ? { email: cleanEmail } : { phone: normalizedPhone };
-    let user = await User.findOne(verifiedIdentity);
+    // Find existing user across ALL roles (supporting 01..., +8801..., 8801..., or email) or create patient
+    const lookupQueries = [];
+    if (useEmail) {
+      if (cleanEmail) lookupQueries.push({ email: cleanEmail });
+      if (phoneCandidates.length > 0) lookupQueries.push({ phone: { $in: phoneCandidates } });
+    } else {
+      if (phoneCandidates.length > 0) lookupQueries.push({ phone: { $in: phoneCandidates } });
+      if (cleanEmail) lookupQueries.push({ email: cleanEmail });
+    }
+    let user = lookupQueries.length > 0 ? await User.findOne({ $or: lookupQueries }) : null;
     let isNewUser = false;
 
     if (!user) {
       // Verified patient creation: phone, email, password, role: 'patient'
       const newUserData = {
         name: req.body.name ? req.body.name.trim() : "Patient",
-        phone: useEmail ? undefined : normalizedPhone,
-        email: useEmail ? cleanEmail : undefined,
+        phone: normalizedPhone || undefined,
+        email: cleanEmail || undefined,
         role: "patient",
         is_verified: true,
-        is_email_verified: !!cleanEmail,
+        is_email_verified: Boolean(useEmail && cleanEmail),
         is_active: true
       };
       if (req.body.password) {
@@ -555,28 +700,35 @@ exports.verifyOtp = async (req, res, next) => {
     });
     const token = sessionData.accessToken;
 
+    const auditEvent = isNewUser
+      ? "PATIENT_SIGNUP_PHONE_OTP"
+      : user.role === "patient"
+        ? "PATIENT_LOGIN_PHONE_OTP"
+        : `${String(user.role).toUpperCase()}_LOGIN_${useEmail ? "EMAIL" : "WHATSAPP"}_OTP`;
+
     await AuditLog.create({
       actor_id: user._id,
-      actor_name: user.name || "Patient",
+      actor_name: user.name || "User",
       actor_role: user.role,
-      action: isNewUser ? "PATIENT_SIGNUP_PHONE_OTP" : "PATIENT_LOGIN_PHONE_OTP",
-      detail: `Patient authenticated via Phone OTP (${user.phone || user.email})`
+      action: auditEvent,
+      detail: `${user.role} authenticated via ${useEmail ? "Email" : "WhatsApp/Phone"} OTP (${user.phone || user.email})`
     });
 
     await recordAccount({
       user,
-      event: isNewUser ? "PATIENT_SIGNUP_PHONE_OTP" : "PATIENT_LOGIN_PHONE_OTP",
+      event: auditEvent,
       actorRole: user.role,
-      detail: isNewUser ? "Patient account created via Phone OTP" : "Patient authenticated via Phone OTP"
+      detail: isNewUser ? "Patient account created via Phone OTP" : `${user.role} authenticated via ${useEmail ? "Email" : "WhatsApp/Phone"} OTP`
     });
 
     setAuthCookie(res, token);
     const populatedUser = await User.findById(user._id);
 
-    // Dispatch 1 non-blocking follow-up health tips message via WhatsApp after OTP verification
+    // Dispatch 1 non-blocking follow-up health tips message via WhatsApp after phone OTP verification
+    const followupPhone = normalizedPhone || effectivePhone;
     const shouldSendFollowup =
       !useEmail &&
-      normalizedPhone &&
+      followupPhone &&
       req.body.sendFollowupTip !== false &&
       (process.env.NODE_ENV !== "test" || req.body.sendFollowupTip === true);
 
@@ -584,8 +736,8 @@ exports.verifyOtp = async (req, res, next) => {
       const delayMs = process.env.NODE_ENV === "test" ? 10 : 4000;
       const timer = setTimeout(() => {
         sendFollowupHealthTipWhatsApp({
-          phone: normalizedPhone,
-          name: populatedUser?.name || user.name || "Patient"
+          phone: followupPhone,
+          name: populatedUser?.name || user.name || "User"
         }).catch((err) => {
           console.warn("[WhatsApp Follow-up Tip Warning]:", err.message);
         });
@@ -849,28 +1001,19 @@ exports.getMe = async (req, res, next) => {
 // POST /api/auth/forgot-password - Email & WhatsApp Recovery
 exports.forgotPassword = async (req, res, next) => {
   try {
-    const { identifier, email, phone } = req.body;
+    const { identifier, email, phone, channel: requestedChannel } = req.body;
     const target = (identifier || email || phone || "").trim();
     if (!target) {
       return errorResponse(res, "Email address or WhatsApp phone number is required", 422, "IDENTIFIER_REQUIRED");
     }
 
     const isEmail = target.includes("@");
-    let searchConditions = [];
+    const searchConditions = [];
     if (isEmail) {
       searchConditions.push({ email: target.toLowerCase() });
     } else {
-      const norm = normalizePhoneNumber(target);
-      const candidates = new Set();
-      const rawDigits = target.replace(/[\s\-\(\)\+]/g, "");
-      if (norm.isValid) {
-        candidates.add(norm.local);
-        candidates.add(`+${norm.international}`);
-        candidates.add(norm.international);
-      }
-      if (rawDigits) candidates.add(rawDigits);
-      candidates.add(target);
-      searchConditions.push({ phone: { $in: Array.from(candidates) } });
+      const built = buildPhoneCandidates(target);
+      searchConditions.push({ phone: { $in: built.candidates } });
     }
 
     const matchedUsers = await User.find({ $or: searchConditions });
@@ -891,11 +1034,27 @@ exports.forgotPassword = async (req, res, next) => {
       return errorResponse(res, "This account is deactivated. Contact support.", 403, "ACCOUNT_DISABLED");
     }
 
-    // Determine recovery destination & channel: prefer email via Nodemailer
-    const recoveryEmail = user?.email || (isEmail ? target.toLowerCase() : null);
-    const recoveryPhone = user?.phone || (!isEmail ? target : null);
-    const channel = recoveryEmail ? "email" : "whatsapp";
-    const rateFilter = recoveryEmail ? { email: recoveryEmail } : { phone: recoveryPhone };
+    const recoveryEmail = (user?.email || (isEmail ? target : "")).trim().toLowerCase() || null;
+    const rawRecoveryPhone = user?.phone || (!isEmail ? target : null);
+    const phoneInfo = rawRecoveryPhone ? buildPhoneCandidates(rawRecoveryPhone) : { normalizedPhone: null };
+    const recoveryPhone = phoneInfo.normalizedPhone || rawRecoveryPhone || null;
+
+    // Respect explicit channel or default to input type (phone input -> WhatsApp, email input -> Email)
+    let preferredChannel = requestedChannel === "whatsapp" || requestedChannel === "email"
+      ? requestedChannel
+      : isEmail
+        ? "email"
+        : "whatsapp";
+    if (preferredChannel === "whatsapp" && !phoneInfo.normalizedPhone && recoveryEmail) {
+      preferredChannel = "email";
+    } else if (preferredChannel === "email" && !recoveryEmail && phoneInfo.normalizedPhone) {
+      preferredChannel = "whatsapp";
+    }
+
+    const rateOr = [];
+    if (recoveryEmail) rateOr.push({ email: recoveryEmail });
+    if (recoveryPhone) rateOr.push({ phone: recoveryPhone });
+    const rateFilter = rateOr.length > 1 ? { $or: rateOr } : (rateOr[0] || { phone: target });
 
     const latestOtp = await OtpVerification.findOne({ ...rateFilter, purpose: "PASSWORD_RESET", verified: false }).sort({ createdAt: -1 });
     if (latestOtp && latestOtp.last_resend_at) {
@@ -905,6 +1064,9 @@ exports.forgotPassword = async (req, res, next) => {
         return errorResponse(res, `Please wait ${remainingSecs} seconds before requesting another reset code.`, 429, "RATE_LIMITED");
       }
     }
+
+    let effectiveChannel = preferredChannel;
+    const isDev = process.env.NODE_ENV !== "production";
 
     if (user && (recoveryEmail || recoveryPhone)) {
       await OtpVerification.updateMany(
@@ -916,7 +1078,7 @@ exports.forgotPassword = async (req, res, next) => {
       const otp_hash = hashOtp(otp);
       const expires_at = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
-      await OtpVerification.create({
+      const otpRecord = await OtpVerification.create({
         email: recoveryEmail || undefined,
         phone: recoveryPhone || undefined,
         otp_hash,
@@ -927,15 +1089,34 @@ exports.forgotPassword = async (req, res, next) => {
         verified: false
       });
 
-      if (recoveryEmail) {
-        await sendPasswordResetEmail({ email: recoveryEmail, otp, name: user.name || "User" });
-      } else if (recoveryPhone) {
-        const { sendOtpWhatsApp } = require("../services/whatsappService");
-        await sendOtpWhatsApp({ phone: recoveryPhone, otp, expiryMinutes: 10 });
+      const sendViaEmail = () => recoveryEmail
+        ? sendPasswordResetEmail({ email: recoveryEmail, otp, name: user.name || "User" })
+        : Promise.resolve({ success: false });
+      const sendViaWhatsApp = () => phoneInfo.normalizedPhone
+        ? sendOtpWhatsApp({ phone: phoneInfo.normalizedPhone, otp, expiryMinutes: 10 })
+        : Promise.resolve({ success: false });
+
+      let sendResult = preferredChannel === "whatsapp" ? await sendViaWhatsApp() : await sendViaEmail();
+      if (!sendResult?.success) {
+        const backupResult = preferredChannel === "whatsapp" ? await sendViaEmail() : await sendViaWhatsApp();
+        if (backupResult?.success) {
+          sendResult = backupResult;
+          effectiveChannel = preferredChannel === "whatsapp" ? "email" : "whatsapp";
+        }
+      }
+
+      if (!sendResult?.success && !isDev) {
+        await OtpVerification.deleteOne({ _id: otpRecord._id }).catch(() => {});
+        return errorResponse(
+          res,
+          "Verification delivery service is temporarily unavailable on server. Please try again or switch between Email and WhatsApp.",
+          503,
+          "GATEWAY_UNAVAILABLE"
+        );
       }
     }
 
-    const maskedTarget = recoveryEmail
+    const maskedTarget = effectiveChannel === "email" && recoveryEmail
       ? recoveryEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + "***" + c)
       : recoveryPhone
         ? recoveryPhone.replace(/(\d{3})\d+(\d{3})/, "$1****$2")
@@ -945,7 +1126,7 @@ exports.forgotPassword = async (req, res, next) => {
       res,
       {
         identifier: maskedTarget,
-        channel,
+        channel: effectiveChannel,
         expires_in_seconds: 600,
         resend_available_in_seconds: 60
       },

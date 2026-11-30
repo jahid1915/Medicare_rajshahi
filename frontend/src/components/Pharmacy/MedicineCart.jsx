@@ -26,7 +26,7 @@ import {
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../i18n";
-import { pharmacyOrdersAPI } from "../../services/api";
+import { pharmacyOrdersAPI, paymentsAPI } from "../../services/api";
 import { portalRequest } from '../../services/portalApi';
 
 export default function MedicineCart({ isDrawer = false, onCloseDrawer = null }) {
@@ -131,9 +131,26 @@ export default function MedicineCart({ isDrawer = false, onCloseDrawer = null })
 
       const orderRes = await pharmacyOrdersAPI.create(orderPayload);
 
+      clearCart(pId);
+
+      // If customer selected SSLCommerz online payment, launch gateway session right away
+      if (form.payment_method === "sslcommerz" && orderRes?.data?._id) {
+        try {
+          const payRes = await paymentsAPI.initiateSslCommerz({ pharmacyOrderId: orderRes.data._id });
+          const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
+          if (gatewayUrl) {
+            window.location.href = gatewayUrl;
+            return;
+          }
+        } catch (payErr) {
+          setErrorMap((prev) => ({
+            ...prev,
+            [pId]: `Order #${orderRes.data.order_number} placed, but SSLCommerz redirect failed: ${payErr.message}. Pay anytime from My Orders.`
+          }));
+        }
+      }
 
       setCompletedOrders((prev) => [...prev, orderRes.data]);
-      clearCart(pId);
     } catch (err) {
       setErrorMap((prev) => ({
         ...prev,

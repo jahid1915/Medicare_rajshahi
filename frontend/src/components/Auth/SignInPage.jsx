@@ -69,14 +69,16 @@ export default function SignInPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Passwordless Patient WhatsApp OTP State
+  // Passwordless OTP State (WhatsApp or Email across all roles)
   const [patientPhone, setPatientPhone] = useState('');
+  const [otpChannel, setOtpChannel] = useState('whatsapp'); // 'whatsapp' | 'email'
   const [patientOtpCode, setPatientOtpCode] = useState('');
   const [patientOtpStep, setPatientOtpStep] = useState('phone'); // 'phone' | 'verify'
   const [patientOtpCountdown, setPatientOtpCountdown] = useState(0);
 
   // In-window Forgot Password Flow State
   const [resetIdentifier, setResetIdentifier] = useState('');
+  const [resetChannel, setResetChannel] = useState('auto'); // 'auto' | 'whatsapp' | 'email'
   const [maskedDestination, setMaskedDestination] = useState('');
   const [resetToken, setResetToken] = useState('');
   const [resetOtpDigits, setResetOtpDigits] = useState(['', '', '', '', '', '']);
@@ -152,18 +154,34 @@ export default function SignInPage() {
     }
   };
 
-  // ── Optional Passwordless Patient WhatsApp OTP Flow ────────────────────────
+  // ── Multi-Role WhatsApp or Email OTP Login Flow ────────────────────────────
   const handleSendPatientOtp = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setError('');
-    const cleanPhone = patientPhone.trim();
-    if (!cleanPhone) {
-      setError(isBangla ? '১১ সংখ্যার মোবাইল নম্বর লিখুন।' : 'Please enter your 11-digit mobile phone number.');
+    const cleanInput = patientPhone.trim();
+    if (!cleanInput) {
+      setError(
+        otpChannel === 'email'
+          ? (isBangla ? 'আপনার নিবন্ধিত ইমেইল ঠিকানা লিখুন।' : 'Please enter your registered email address.')
+          : (isBangla ? '১১ সংখ্যার মোবাইল নম্বর বা নিবন্ধিত ইমেইল লিখুন।' : 'Please enter your 11-digit mobile phone number or registered email.')
+      );
+      return;
+    }
+    const isEmailInput = cleanInput.includes('@');
+    if (otpChannel === 'email' && !isEmailInput && !/^01[3-9]\d{8}$/.test(cleanInput.replace(/[\s\-()+]/g, ''))) {
+      setError(isBangla ? 'সঠিক ইমেইল ঠিকানা লিখুন।' : 'Please enter a valid email address.');
       return;
     }
     setLoading(true);
     try {
-      await sendOtp({ phone: cleanPhone, channel: 'whatsapp' });
+      const res = await sendOtp({
+        identifier: cleanInput,
+        ...(isEmailInput ? { email: cleanInput.toLowerCase() } : { phone: cleanInput }),
+        channel: otpChannel
+      });
+      if (res?.channel && (res.channel === 'whatsapp' || res.channel === 'email')) {
+        setOtpChannel(res.channel);
+      }
       setPatientOtpStep('verify');
       setPatientOtpCountdown(60);
     } catch (err) {
@@ -180,9 +198,16 @@ export default function SignInPage() {
       setError(isBangla ? '৬ সংখ্যার ওটিপি কোড লিখুন।' : 'Please enter the 6-digit verification code.');
       return;
     }
+    const cleanInput = patientPhone.trim();
+    const isEmailInput = cleanInput.includes('@');
     setLoading(true);
     try {
-      const data = await verifyOtp({ phone: patientPhone.trim(), otp: patientOtpCode.trim() });
+      const data = await verifyOtp({
+        identifier: cleanInput,
+        ...(isEmailInput ? { email: cleanInput.toLowerCase() } : { phone: cleanInput }),
+        channel: otpChannel,
+        otp: patientOtpCode.trim()
+      });
       navigate(from || getDashboardForRole(data.user.role), { replace: true });
     } catch (err) {
       setError(err.message || 'Invalid or expired verification code.');
@@ -203,7 +228,7 @@ export default function SignInPage() {
 
     setLoading(true);
     try {
-      const res = await forgotPassword(cleanTarget);
+      const res = await forgotPassword(cleanTarget, resetChannel === 'auto' ? undefined : resetChannel);
       setMaskedDestination(res?.identifier || maskContact(cleanTarget));
       setResetOtpDigits(['', '', '', '', '', '']);
       setResetCountdown(60);
@@ -267,8 +292,8 @@ export default function SignInPage() {
     if (e && e.preventDefault) e.preventDefault();
     setError('');
 
-    if (!newPassword || newPassword.length < 6) {
-      setError(isBangla ? 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।' : 'New password must be at least 6 characters.');
+    if (!newPassword || newPassword.length < 8) {
+      setError(isBangla ? 'নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।' : 'New password must be at least 8 characters.');
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -475,12 +500,13 @@ export default function SignInPage() {
                 </button>
               </form>
 
-              {/* Patient alternative: Passwordless WhatsApp OTP toggle */}
+              {/* All-roles OTP toggle: WhatsApp or Email OTP */}
               <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--color-border)', textAlign: 'center' }}>
                 <button
                   type="button"
                   onClick={() => {
                     setError('');
+                    setPatientOtpStep('phone');
                     setViewMode('patient_otp');
                   }}
                   style={{
@@ -489,13 +515,13 @@ export default function SignInPage() {
                     display: 'inline-flex', alignItems: 'center', gap: 6
                   }}
                 >
-                  <span>💬</span> {isBangla ? 'রোগী হিসেবে হোয়াটসঅ্যাপ ওটিপি দিয়ে লগইন করতে চান?' : 'Patient? Log in with WhatsApp OTP instead'}
+                  <span>💬</span> {isBangla ? 'হোয়াটসঅ্যাপ বা ইমেইল ওটিপি দিয়ে লগইন করুন (সকল রোল)' : 'Log in with WhatsApp or Email OTP instead (All Roles)'}
                 </button>
               </div>
             </>
           )}
 
-          {/* ═══ VIEW 2: PASSWORDLESS PATIENT WHATSAPP OTP ═══ */}
+          {/* ═══ VIEW 2: PASSWORDLESS MULTI-ROLE OTP (WHATSAPP / EMAIL) ═══ */}
           {viewMode === 'patient_otp' && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
@@ -507,12 +533,42 @@ export default function SignInPage() {
                   <ArrowLeft style={{ width: 18, height: 18 }} />
                 </button>
                 <h1 className="auth-form-card__title" style={{ margin: 0, fontSize: '1.45rem' }}>
-                  {isBangla ? 'হোয়াটসঅ্যাপ ওটিপি লগইন' : 'WhatsApp OTP Log-in'}
+                  {isBangla ? 'ওটিপি দিয়ে নিরাপদ লগইন' : 'WhatsApp & Email OTP Log-in'}
                 </h1>
               </div>
-              <p className="auth-form-card__subtitle" style={{ marginBottom: 18 }}>
-                {isBangla ? 'আপনার ১১ সংখ্যার মোবাইল নম্বর দিয়ে পাসওয়ার্ড ছাড়াই নিরাপদে প্রবেশ করুন।' : 'Enter your registered mobile number to receive a verification code on WhatsApp.'}
+              <p className="auth-form-card__subtitle" style={{ marginBottom: 14 }}>
+                {isBangla
+                  ? 'রোগী, ডাক্তার, ফার্মেসি, হাসপাতাল বা অ্যাডমিন — আপনার নিবন্ধিত হোয়াটসঅ্যাপ নম্বর বা ইমেইল দিয়ে প্রবেশ করুন।'
+                  : 'Works for Patients, Doctors, Pharmacy Owners, Hospitals & Admins. Receive your code via WhatsApp or Email.'}
               </p>
+
+              {/* Channel Selector */}
+              {patientOtpStep === 'phone' && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16, background: '#f1f5f9', padding: 4, borderRadius: 10 }}>
+                  <button
+                    type="button"
+                    onClick={() => { setOtpChannel('whatsapp'); setError(''); }}
+                    style={{
+                      padding: '8px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem',
+                      background: otpChannel === 'whatsapp' ? '#25D366' : 'transparent',
+                      color: otpChannel === 'whatsapp' ? '#fff' : 'var(--color-text-muted)'
+                    }}
+                  >
+                    💬 {isBangla ? 'হোয়াটসঅ্যাপ OTP' : 'WhatsApp OTP'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setOtpChannel('email'); setError(''); }}
+                    style={{
+                      padding: '8px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem',
+                      background: otpChannel === 'email' ? '#0d7c6e' : 'transparent',
+                      color: otpChannel === 'email' ? '#fff' : 'var(--color-text-muted)'
+                    }}
+                  >
+                    📧 {isBangla ? 'ইমেইল OTP' : 'Email OTP'}
+                  </button>
+                </div>
+              )}
 
               {error && (
                 <div className="auth-error" style={{ marginBottom: 16 }}>
@@ -525,24 +581,29 @@ export default function SignInPage() {
                 <form onSubmit={handleSendPatientOtp} className="auth-form" noValidate>
                   <div className="auth-field">
                     <label htmlFor="patient-phone">
-                      {isBangla ? 'মোবাইল ফোন নম্বর' : 'Mobile Phone Number'}
+                      {otpChannel === 'email'
+                        ? (isBangla ? 'নিবন্ধিত ইমেইল ঠিকানা' : 'Registered Email Address')
+                        : (isBangla ? 'মোবাইল নম্বর বা নিবন্ধিত ইমেইল' : 'Mobile Phone Number (or Registered Email)')}
                     </label>
                     <div className="auth-input-wrap">
-                      <Phone style={{ width: 16, height: 16 }} />
+                      {otpChannel === 'email' ? <Mail style={{ width: 16, height: 16 }} /> : <Phone style={{ width: 16, height: 16 }} />}
                       <input
                         id="patient-phone"
-                        type="tel"
-                        placeholder="e.g. 017XXXXXXXX"
+                        type={otpChannel === 'email' ? 'email' : 'text'}
+                        placeholder={otpChannel === 'email' ? 'e.g. doctor@niramoy.health' : 'e.g. 017XXXXXXXX or account email'}
                         value={patientPhone}
                         onChange={e => { setPatientPhone(e.target.value); setError(''); }}
-                        autoComplete="tel"
+                        autoComplete={otpChannel === 'email' ? 'email' : 'tel'}
                         required
                         disabled={loading}
                         autoFocus
                       />
                     </div>
                     <span style={{ fontSize: '0.74rem', color: 'var(--color-text-muted)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ color: '#25D366' }}>💬</span> {isBangla ? 'আপনার নম্বরে হোয়াটসঅ্যাপে ৬ সংখ্যার ওটিপি কোড পাঠানো হবে।' : 'A 6-digit OTP will be dispatched to your WhatsApp number.'}
+                      <span style={{ color: otpChannel === 'email' ? '#0d7c6e' : '#25D366' }}>{otpChannel === 'email' ? '📧' : '💬'}</span>
+                      {otpChannel === 'email'
+                        ? (isBangla ? 'আপনার ইমেইলে ৬ সংখ্যার ওটিপি কোড পাঠানো হবে।' : 'A 6-digit verification code will be sent to your email address.')
+                        : (isBangla ? 'আপনার হোয়াটসঅ্যাপে ৬ সংখ্যার ওটিপি কোড পাঠানো হবে।' : 'A 6-digit OTP will be dispatched to your WhatsApp number.')}
                     </span>
                   </div>
 
@@ -556,7 +617,9 @@ export default function SignInPage() {
                       <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> {isBangla ? 'কোড পাঠানো হচ্ছে...' : 'Sending OTP…'}</>
                     ) : (
                       <>
-                        {isBangla ? 'হোয়াটসঅ্যাপে ওটিপি পাঠান' : 'Send WhatsApp OTP'}
+                        {otpChannel === 'email'
+                          ? (isBangla ? 'ইমেইলে ওটিপি পাঠান' : 'Send Email OTP')
+                          : (isBangla ? 'হোয়াটসঅ্যাপে ওটিপি পাঠান' : 'Send WhatsApp OTP')}
                         <ArrowRight style={{ width: 16, height: 16 }} />
                       </>
                     )}
@@ -686,6 +749,28 @@ export default function SignInPage() {
                   <span style={{ fontSize: '0.74rem', color: 'var(--color-text-muted)', marginTop: 4 }}>
                     {isBangla ? 'নিবন্ধিত ঠিকানায় ৬ সংখ্যার একটি ওটিপি কোড পাঠানো হবে।' : 'A 6-digit recovery code will be dispatched to your verified contact.'}
                   </span>
+                </div>
+
+                <div style={{ display: 'flex', gap: 8, marginTop: 6, marginBottom: 6 }}>
+                  {[
+                    { id: 'auto', label: isBangla ? 'অটো' : 'Auto' },
+                    { id: 'whatsapp', label: '💬 WhatsApp' },
+                    { id: 'email', label: '📧 Email' }
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setResetChannel(opt.id)}
+                      style={{
+                        flex: 1, padding: '7px 8px', borderRadius: 8, fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer',
+                        border: resetChannel === opt.id ? '1.5px solid var(--color-primary)' : '1px solid var(--color-border)',
+                        background: resetChannel === opt.id ? 'rgba(13,124,110,0.08)' : '#fff',
+                        color: resetChannel === opt.id ? 'var(--color-primary)' : 'var(--color-text-muted)'
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
 
                 <button
@@ -824,7 +909,7 @@ export default function SignInPage() {
                 {isBangla ? 'নতুন পাসওয়ার্ড নির্ধারণ করুন' : 'Set New Password'}
               </h1>
               <p className="auth-form-card__subtitle" style={{ marginBottom: 20 }}>
-                {isBangla ? 'আপনার অ্যাকাউন্টের জন্য কমপক্ষে ৬ অক্ষরের একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন।' : 'Create a secure new password of at least 6 characters.'}
+                {isBangla ? 'আপনার অ্যাকাউন্টের জন্য কমপক্ষে ৮ অক্ষরের একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন।' : 'Create a secure new password of at least 8 characters.'}
               </p>
 
               {error && (

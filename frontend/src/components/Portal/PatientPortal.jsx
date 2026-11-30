@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import QRCode from "qrcode";
 import {
   CalendarDays,
@@ -1855,11 +1855,63 @@ function PatientTelemedicine() {
 
 export default function PatientPortal({ section = "overview" }) {
   const c = useCopy();
-  if (section === "overview") return <Overview />;
-  if (section === "telemedicine" || section === "video-consultations") return <PatientTelemedicine />;
-  if (section === "appointments")
+  const [searchParams, setSearchParams] = useSearchParams();
+  const paymentParam = searchParams.get("payment");
+  const tabParam = searchParams.get("tab");
+  const activeSection = section === "overview" && tabParam === "appointments" ? "appointments" : section;
+
+  const paymentBanner = paymentParam ? (
+    <div
+      style={{
+        marginBottom: 16,
+        padding: "14px 18px",
+        borderRadius: 12,
+        border: `1.5px solid ${paymentParam === "success" ? "#22c55e" : "#ef4444"}`,
+        background: paymentParam === "success" ? "#f0fdf4" : "#fef2f2",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        gap: 12
+      }}
+    >
+      <div>
+        <strong style={{ color: paymentParam === "success" ? "#15803d" : "#b91c1c", display: "block" }}>
+          {paymentParam === "success"
+            ? c("Payment Verified & Appointment Confirmed", "পেমেন্ট সম্পন্ন ও অ্যাপয়েন্টমেন্ট নিশ্চিত হয়েছে")
+            : paymentParam === "cancelled"
+              ? c("Payment Cancelled", "পেমেন্ট বাতিল করা হয়েছে")
+              : c("Payment Verification Failed", "পেমেন্ট যাচাই ব্যর্থ হয়েছে")}
+        </strong>
+        <span style={{ fontSize: "0.86rem", color: "#475569" }}>
+          {paymentParam === "success"
+            ? `${c("Serial", "সিরিয়াল")}: #${searchParams.get("serial") || "CONFIRMED"} · ${c("Transaction", "লেনদেন")}: ${searchParams.get("tran_id") || "OK"}`
+            : searchParams.get("reason") || c("Please retry payment from your appointments table below.", "নিচের অ্যাপয়েন্টমেন্ট তালিকা থেকে আবার চেষ্টা করুন।")}
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          const next = new URLSearchParams(searchParams);
+          next.delete("payment");
+          next.delete("tran_id");
+          next.delete("serial");
+          next.delete("appointmentId");
+          next.delete("reason");
+          setSearchParams(next);
+        }}
+        style={{ background: "none", border: "none", cursor: "pointer", fontWeight: 700, color: "#64748b" }}
+      >
+        ✕
+      </button>
+    </div>
+  ) : null;
+
+  if (activeSection === "overview") return <>{paymentBanner}<Overview /></>;
+  if (activeSection === "telemedicine" || activeSection === "video-consultations") return <>{paymentBanner}<PatientTelemedicine /></>;
+  if (activeSection === "appointments")
     return (
       <>
+        {paymentBanner}
         <PageHeading
           eyebrow={c("YOUR CARE CALENDAR", "আপনার চিকিৎসার সময়সূচি")}
           title={c("My appointments", "আমার অ্যাপয়েন্টমেন্ট")}
@@ -1874,14 +1926,14 @@ export default function PatientPortal({ section = "overview" }) {
         </Card>
       </>
     );
-  if (section === "medicines") return <Medicines />;
-  if (section === "records") return <Records />;
-  if (section === "timeline") return <Timeline />;
-  if (section === "analytics") return <Analytics />;
-  if (section === "pass") return <HealthPass />;
-  if (section === "settings") return <Settings />;
-  if (section === "trips") return <PatientTrips />;
-  if (section === "prescriptions")
+  if (activeSection === "medicines") return <Medicines />;
+  if (activeSection === "records") return <Records />;
+  if (activeSection === "timeline") return <Timeline />;
+  if (activeSection === "analytics") return <Analytics />;
+  if (activeSection === "pass") return <HealthPass />;
+  if (activeSection === "settings") return <Settings />;
+  if (activeSection === "trips") return <PatientTrips />;
+  if (activeSection === "prescriptions")
     return (
       <>
         <PageHeading title={c("My prescriptions", "আমার প্রেসক্রিপশন")} />

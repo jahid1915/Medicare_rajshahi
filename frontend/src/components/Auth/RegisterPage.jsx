@@ -205,11 +205,20 @@ export default function RegisterPage() {
       setError('Please enter your full name (আপনার নাম লিখুন).');
       return;
     }
-    if (!patientForm.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(patientForm.email.trim())) {
+    if (patientForm.channel === 'email' && (!patientForm.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(patientForm.email.trim()))) {
       setError('Please enter a valid email address (সঠিক ইমেইল লিখুন).');
       return;
     }
-    if (!patientForm.phone.trim() || !/^01[3-9]\d{8}$/.test(patientForm.phone.trim().replace(/\s+/g, ''))) {
+    if (patientForm.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(patientForm.email.trim())) {
+      setError('Please enter a valid email address (সঠিক ইমেইল লিখুন).');
+      return;
+    }
+    const cleanPhoneDigits = patientForm.phone.trim().replace(/[\s\-()+]/g, '');
+    const normalizedLocalPhone = cleanPhoneDigits.startsWith('880') && cleanPhoneDigits.length === 13
+      ? cleanPhoneDigits.slice(2)
+      : cleanPhoneDigits;
+    const phoneRequired = patientForm.channel !== 'email';
+    if ((phoneRequired || patientForm.phone.trim()) && !/^01[3-9]\d{8}$/.test(normalizedLocalPhone)) {
       setError('Please enter an 11-digit Bangladeshi mobile phone number (e.g. 017XXXXXXXX).');
       return;
     }
@@ -226,9 +235,9 @@ export default function RegisterPage() {
     try {
       const resData = await sendOtp({
         name: patientForm.name.trim(),
-        email: patientForm.email.trim().toLowerCase(),
-        phone: patientForm.phone.trim(),
-        channel: patientForm.channel,
+        email: patientForm.email.trim() ? patientForm.email.trim().toLowerCase() : undefined,
+        phone: normalizedLocalPhone || undefined,
+        channel: patientForm.channel === 'phone' ? 'sms' : patientForm.channel,
         purpose: 'PATIENT_REGISTRATION'
       });
       if (resData?.whatsappUrl) setWhatsappDirectUrl(resData.whatsappUrl);
@@ -592,7 +601,7 @@ export default function RegisterPage() {
 
                     <div className="auth-field">
                       <label htmlFor="patient-reg-phone">
-                        Mobile Phone Number (মোবাইল নম্বর) {patientForm.channel === 'phone' ? '*' : '(Optional)'}
+                        Mobile Phone Number (মোবাইল নম্বর) {patientForm.channel !== 'email' ? '*' : '(Optional)'}
                       </label>
                       <div className="auth-input-wrap">
                         <Phone style={{ width: 16, height: 16 }} />
@@ -658,7 +667,9 @@ export default function RegisterPage() {
                   <p style={{ fontSize: '0.74rem', color: 'var(--color-text-muted)', margin: '8px 0 16px 0' }}>
                     {patientForm.channel === 'email'
                       ? 'A secure 6-digit OTP verification code will be sent to your email address.'
-                      : 'A secure 6-digit OTP verification code will be dispatched to your phone number via SMS.'}
+                      : patientForm.channel === 'whatsapp'
+                        ? 'A secure 6-digit OTP verification code (+ 1 follow-up health tip) will be sent to your WhatsApp.'
+                        : 'A secure 6-digit OTP verification code will be dispatched to your mobile number.'}
                   </p>
 
                   <button

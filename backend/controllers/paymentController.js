@@ -30,11 +30,16 @@ async function validateAndConfirmTransaction(payload) {
 
   const apptId = payment.appointment_id || payment.appointmentId;
   const appointment = apptId ? await Appointment.findById(apptId) : null;
+  let pharmacyOrder = null;
+  if (payment.order_id) {
+    const PharmacyOrder = require("../models/PharmacyOrder");
+    pharmacyOrder = await PharmacyOrder.findById(payment.order_id);
+  }
 
-  // Idempotency: If already confirmed, avoid duplicate operations
+  // Idempotency: If already confirmed, avoid duplicate operations while still returning entity context
   if (payment.status === "successful" || payment.status === "PAID") {
     console.log(`[Payment Idempotency] TranID ${tran_id} already validated & paid.`);
-    return { success: true, payment, appointment, alreadyProcessed: true };
+    return { success: true, payment, appointment, pharmacyOrder, alreadyProcessed: true };
   }
 
   // Server-Side Order Validation API Call
@@ -97,7 +102,6 @@ async function validateAndConfirmTransaction(payload) {
       won = true;
     });
   } finally { await session.endSession(); }
-  let pharmacyOrder = null;
   if (payment.order_id) {
     const PharmacyOrder = require("../models/PharmacyOrder");
     pharmacyOrder = await PharmacyOrder.findById(payment.order_id);
@@ -263,11 +267,17 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
         },
         appointment: null,
         doctor: null,
-        branch: null
+        branch: null,
+        productName: `Niramoy Pharmacy Order #${pharmacyOrder.order_number || pharmacyOrder._id}`
       });
 
       if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
-        return errorResponse(res, "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
+        payment.status = "failed";
+        payment.failed_at = new Date();
+        payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
+        await payment.save().catch(() => {});
+        console.error(`[SSLCOMMERZ] Pharmacy Order initiation failed (${transactionId}): ${payment.failure_reason}`);
+        return errorResponse(res, sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
       }
 
       payment.session_key = sessionResult.sessionKey;
@@ -369,7 +379,12 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
     });
 
     if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
-      return errorResponse(res, "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
+      payment.status = "failed";
+      payment.failed_at = new Date();
+      payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
+      await payment.save().catch(() => {});
+      console.error(`[SSLCOMMERZ] Appointment initiation failed (${transactionId}): ${payment.failure_reason}`);
+      return errorResponse(res, sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
     }
 
     payment.session_key = sessionResult.sessionKey;
@@ -424,7 +439,7 @@ exports.handleSslCommerzSuccess = async (req, res, next) => {
     console.log(`[SSLCOMMERZ Return] TranID=${payload.tran_id || "missing"} Status=${payload.status || "missing"}`);
 
     const result = await validateAndConfirmTransaction(payload);
-    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    const frontendUrl = sslcommerzService.resolveFrontendUrl();
 
     if (result.success && result.appointment) {
       const serial = result.appointment.serialNumber || "CONFIRMED";
@@ -443,7 +458,7 @@ exports.handleSslCommerzSuccess = async (req, res, next) => {
     }
   } catch (err) {
     console.error("[SSLCOMMERZ Return Error]:", err.message);
-    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    const frontendUrl = sslcommerzService.resolveFrontendUrl();
     return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=failed&reason=InternalServerError`);
   }
 };
@@ -463,7 +478,8 @@ exports.handleSslCommerzFail = async (req, res, next) => {
         isPharmacy = true;
       }
       const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
-      if (sandboxAuthorized && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
+      const gatewayAuthorized = payment && req.body.store_id && String(req.body.store_id) === String(sslcommerzService.storeId);
+      if ((sandboxAuthorized || gatewayAuthorized) && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
         payment.status = "failed";
         payment.failed_at = new Date();
         payment.failure_reason = error || "Payment failed at SSLCOMMERZ Gateway";
@@ -474,11 +490,16 @@ exports.handleSslCommerzFail = async (req, res, next) => {
             status: "CANCELLED",
             paymentStatus: "FAILED"
           });
+          const VideoConsultation = require("../models/VideoConsultation");
+          await VideoConsultation.updateOne(
+            { $or: [{ appointmentId: payment.appointment_id }, { sslTransactionId: tran_id }] },
+            { $set: { paymentStatus: "FAILED", status: "CANCELLED" } }
+          ).catch(() => {});
         }
       }
     }
 
-    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    const frontendUrl = sslcommerzService.resolveFrontendUrl();
     if (isPharmacy) {
       return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=failed&tran_id=${tran_id || ""}`);
     }
@@ -503,7 +524,8 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
         isPharmacy = true;
       }
       const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
-      if (sandboxAuthorized && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
+      const gatewayAuthorized = payment && req.body.store_id && String(req.body.store_id) === String(sslcommerzService.storeId);
+      if ((sandboxAuthorized || gatewayAuthorized) && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
         payment.status = "cancelled";
         await payment.save();
 
@@ -512,11 +534,16 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
             status: "CANCELLED",
             paymentStatus: "CANCELLED"
           });
+          const VideoConsultation = require("../models/VideoConsultation");
+          await VideoConsultation.updateOne(
+            { $or: [{ appointmentId: payment.appointment_id }, { sslTransactionId: tran_id }] },
+            { $set: { paymentStatus: "CANCELLED", status: "CANCELLED" } }
+          ).catch(() => {});
         }
       }
     }
 
-    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    const frontendUrl = sslcommerzService.resolveFrontendUrl();
     if (isPharmacy) {
       return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=cancelled&tran_id=${tran_id || ""}`);
     }
@@ -535,7 +562,7 @@ exports.renderSandboxCheckout = (req, res) => {
   if (!sslcommerzService.verifySandboxToken(tran_id, amount, sandbox_token)) {
     return res.status(404).json({ success: false, message: "Sandbox checkout is unavailable", code: "NOT_FOUND" });
   }
-  const backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
+  const backendUrl = sslcommerzService.resolveBackendUrl();
   const escapeHtml = (value) => String(value || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

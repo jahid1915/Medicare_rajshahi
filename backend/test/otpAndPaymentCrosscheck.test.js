@@ -1,0 +1,279 @@
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const mongoose = require('mongoose');
+const { MongoMemoryReplSet } = require('mongodb-memory-server');
+const express = require('express');
+const request = require('supertest');
+const jwt = require('jsonwebtoken');
+
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET = crypto.randomBytes(32).toString('hex');
+
+const User = require('../models/User');
+const OtpVerification = require('../models/OtpVerification');
+const Doctor = require('../models/Doctor');
+const Pharmacy = require('../models/Pharmacy');
+const PharmacyOrder = require('../models/PharmacyOrder');
+const Payment = require('../models/Payment');
+const LedgerEntry = require('../models/LedgerEntry');
+const VideoConsultation = require('../models/VideoConsultation');
+const Appointment = require('../models/Appointment');
+const authRoutes = require('../routes/auth');
+const paymentRoutes = require('../routes/payments');
+const videoConsultationRoutes = require('../routes/videoConsultationRoutes');
+const emailService = require('../services/emailService');
+const sslcommerzService = require('../services/sslcommerzService');
+
+let repl, app;
+const hashOtp = (otp) => crypto.createHash('sha256').update(String(otp).trim()).digest('hex');
+
+const ROLES_TO_TEST = [
+  { role: 'patient', email: 'pat.otp@niramoy.test', phone: '+8801711100001' },
+  { role: 'doctor', email: 'doc.otp@niramoy.test', phone: '+8801711100002' },
+  { role: 'pharmacy_owner', email: 'pharm.otp@niramoy.test', phone: '+8801711100003' },
+  { role: 'hospital_admin', email: 'hosp.otp@niramoy.test', phone: '+8801711100004' },
+  { role: 'ambulance_op', email: 'amb.otp@niramoy.test', phone: '+8801711100005' },
+  { role: 'super_admin', email: 'admin.otp@niramoy.test', phone: '+8801711100006' }
+];
+
+let seededUsers = {};
+let seededDoctor, seededPharmacy;
+
+before(async () => {
+  repl = await MongoMemoryReplSet.create({ replSet: { count: 1 }, binary: { version: '7.0.14' } });
+  process.env.MONGO_URI = repl.getUri('niramoy_otp_payment_test');
+  await mongoose.connect(process.env.MONGO_URI);
+
+  for (const r of ROLES_TO_TEST) {
+    const u = await User.create({
+      name: `Test ${r.role}`,
+      email: r.email,
+      phone: r.phone,
+      role: r.role,
+      password: 'Password@1234',
+      is_active: true,
+      is_verified: true,
+      is_email_verified: true
+    });
+    seededUsers[r.role] = u;
+  }
+
+  seededDoctor = await Doctor.create({
+    name: 'Dr. Video Crosscheck',
+    slug: 'dr-video-crosscheck',
+    specialty: 'Medicine',
+    consultation_fee: 600,
+    video_consultation_enabled: true,
+    video_consultation_fee: 500,
+    free_first_video_consultation: false,
+    user_id: seededUsers.doctor._id
+  });
+
+  seededPharmacy = await Pharmacy.create({
+    name: 'Crosscheck Pharmacy',
+    area: 'Laxmipur',
+    address: 'Laxmipur Mor, Rajshahi',
+    phone: '01711100003',
+    owner_id: seededUsers.pharmacy_owner._id
+  });
+
+  app = express();
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
+  app.use('/api/auth', authRoutes);
+  app.use('/api/payments', paymentRoutes);
+  app.use('/api/video-consultations', videoConsultationRoutes);
+});
+
+after(async () => {
+  await mongoose.disconnect();
+  if (repl) await repl.stop();
+});
+
+test('1. WhatsApp & Email OTP works for EVERY role stored with +880 phones without creating duplicate patients', async () => {
+  const knownOtp = '246810';
+  for (const r of ROLES_TO_TEST) {
+    // 1A: Request & verify via local phone format (017...) even though DB stores +88017...
+    const localPhone = r.phone.replace(/^\+88/, '');
+    const sendWa = await request(app)
+      .post('/api/auth/send-otp')
+      .send({ phone: localPhone, channel: 'whatsapp' });
+    assert.equal(sendWa.status, 200, `${r.role} WhatsApp OTP send should return 200`);
+    assert.equal(sendWa.body.data.channel, 'whatsapp');
+    assert.equal(sendWa.body.data.otp, undefined, 'Must never leak raw OTP');
+
+    const latestWa = await OtpVerification.findOne({ phone: localPhone, purpose: 'PATIENT_AUTH', verified: false }).sort({ createdAt: -1 });
+    assert.ok(latestWa, `${r.role} OTP record should exist`);
+    latestWa.otp_hash = hashOtp(knownOtp);
+    await latestWa.save();
+
+    const verifyWa = await request(app)
+      .post('/api/auth/verify-otp')
+      .send({ phone: localPhone, channel: 'whatsapp', otp: knownOtp });
+    assert.equal(verifyWa.status, 200, `${r.role} WhatsApp OTP login must match existing user (HTTP 200, not 201 new patient)`);
+    assert.equal(verifyWa.body.data.user.role, r.role, `Verified role must stay ${r.role}`);
+    assert.equal(String(verifyWa.body.data.user._id), String(seededUsers[r.role]._id));
+
+    // 1B: Request & verify via Email OTP for the same role
+    const sendEm = await request(app)
+      .post('/api/auth/send-otp')
+      .send({ identifier: r.email, channel: 'email' });
+    assert.equal(sendEm.status, 200, `${r.role} Email OTP send should return 200`);
+    assert.equal(sendEm.body.data.channel, 'email');
+
+    const latestEm = await OtpVerification.findOne({ email: r.email, purpose: 'PATIENT_AUTH', verified: false }).sort({ createdAt: -1 });
+    assert.ok(latestEm, `${r.role} Email OTP record should exist`);
+    latestEm.otp_hash = hashOtp(knownOtp);
+    await latestEm.save();
+
+    const verifyEm = await request(app)
+      .post('/api/auth/verify-otp')
+      .send({ identifier: r.email, channel: 'email', otp: knownOtp });
+    assert.equal(verifyEm.status, 200);
+    assert.equal(verifyEm.body.data.user.role, r.role);
+  }
+  assert.equal(await User.countDocuments({ role: 'patient' }), 1, 'No duplicate patient records created');
+});
+
+test('2. Forgot Password respects explicit WhatsApp vs Email channel and emailService never fakes success in prod when unconfigured', async () => {
+  const prevEnv = { NODE_ENV: process.env.NODE_ENV, SMTP_HOST: process.env.SMTP_HOST, SMTP_USER: process.env.SMTP_USER, SMTP_PASS: process.env.SMTP_PASS };
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.SMTP_HOST;
+    delete process.env.SMTP_USER;
+    delete process.env.SMTP_PASS;
+    const unconfiguredEmailRes = await emailService.sendOtpEmail({ email: 'doc.otp@niramoy.test', otp: '123456' });
+    assert.equal(unconfiguredEmailRes.success, false, 'Production emailService must return failure when SMTP unconfigured');
+    assert.equal(unconfiguredEmailRes.status, 'not_configured');
+  } finally {
+    process.env.NODE_ENV = prevEnv.NODE_ENV;
+    if (prevEnv.SMTP_HOST) process.env.SMTP_HOST = prevEnv.SMTP_HOST;
+    if (prevEnv.SMTP_USER) process.env.SMTP_USER = prevEnv.SMTP_USER;
+    if (prevEnv.SMTP_PASS) process.env.SMTP_PASS = prevEnv.SMTP_PASS;
+  }
+
+  // Phone input on forgot-password must route via WhatsApp instead of forcing email
+  const fpRes = await request(app)
+    .post('/api/auth/forgot-password')
+    .send({ identifier: '01711100003' });
+  assert.equal(fpRes.status, 200);
+  assert.equal(fpRes.body.data.channel, 'whatsapp');
+
+  // Verify forgot OTP + reset password works cleanly
+  const latestReset = await OtpVerification.findOne({ phone: '01711100003', purpose: 'PASSWORD_RESET', verified: false }).sort({ createdAt: -1 });
+  assert.ok(latestReset);
+  latestReset.otp_hash = hashOtp('654321');
+  await latestReset.save();
+
+  const verifyFp = await request(app)
+    .post('/api/auth/verify-forgot-otp')
+    .send({ identifier: '01711100003', otp: '654321' });
+  assert.equal(verifyFp.status, 200);
+  assert.ok(verifyFp.body.data.reset_token);
+});
+
+test('3. SSLCommerz production URLs, Video Consultation gatewayUrl, and Pharmacy Order IPN-first race condition work cleanly', async () => {
+  // 3A: Production URL resolution never leaks localhost
+  const prev = { NODE_ENV: process.env.NODE_ENV, BACKEND_URL: process.env.BACKEND_URL, FRONTEND_URL: process.env.FRONTEND_URL };
+  try {
+    process.env.NODE_ENV = 'production';
+    process.env.BACKEND_URL = 'http://localhost:5000';
+    process.env.FRONTEND_URL = 'http://localhost:5173';
+    assert.equal(sslcommerzService.resolveBackendUrl(), 'https://medicare-rajshahi.onrender.com');
+    assert.equal(sslcommerzService.resolveFrontendUrl(), 'https://niramoy-health.netlify.app');
+  } finally {
+    process.env.NODE_ENV = prev.NODE_ENV;
+    if (prev.BACKEND_URL !== undefined) process.env.BACKEND_URL = prev.BACKEND_URL; else delete process.env.BACKEND_URL;
+    if (prev.FRONTEND_URL !== undefined) process.env.FRONTEND_URL = prev.FRONTEND_URL; else delete process.env.FRONTEND_URL;
+  }
+
+  // 3B: Video consultation paid booking returns valid gatewayUrl & gatewayPageUrl
+  const patient = seededUsers.patient;
+  const patientToken = jwt.sign(
+    { id: String(patient._id), _id: String(patient._id), role: 'patient', name: patient.name, email: patient.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+
+  // Stub initSession cleanly to avoid external HTTP dependency in unit test
+  const origInitSession = sslcommerzService.initSession.bind(sslcommerzService);
+  sslcommerzService.initSession = async () => ({
+    success: true,
+    gatewayPageUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/testsession123',
+    paymentUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/testsession123',
+    sessionKey: 'SESS_TEST_123'
+  });
+
+  try {
+    const vcRes = await request(app)
+      .post('/api/video-consultations/book')
+      .set('Authorization', `Bearer ${patientToken}`)
+      .send({
+        doctorId: seededDoctor._id,
+        scheduledAt: new Date(Date.now() + 86400000).toISOString().slice(0, 10),
+        timeSlot: '11:00 AM',
+        forcePaid: true
+      });
+    assert.equal(vcRes.status, 200);
+    assert.equal(vcRes.body.isFree, false);
+    assert.equal(vcRes.body.gatewayUrl, 'https://sandbox.sslcommerz.com/EasyCheckOut/testsession123');
+    assert.equal(vcRes.body.gatewayPageUrl, 'https://sandbox.sslcommerz.com/EasyCheckOut/testsession123');
+
+    // 3C: Pharmacy order IPN fires first, then browser hits /sslcommerz/success -> must redirect to payment=success (NOT payment=failed)
+    const order = await PharmacyOrder.create({
+      patient_id: patient._id,
+      pharmacy_id: seededPharmacy._id,
+      items: [{
+        medicine_id: new mongoose.Types.ObjectId(),
+        brand_name: 'Napa 500mg',
+        medicine_name: 'Napa 500mg',
+        quantity: 2,
+        unit_price: 20,
+        total_price: 40,
+        subtotal: 40
+      }],
+      subtotal: 40,
+      delivery_fee: 40,
+      total_amount: 80,
+      payment_method: 'sslcommerz',
+      payment_status: 'pending',
+      status: 'pending',
+      delivery_address: {
+        recipient_name: patient.name,
+        phone: '01711100001',
+        street: 'Saheb Bazar, Rajshahi',
+        area: 'Saheb Bazar'
+      }
+    });
+
+    const initRx = await request(app)
+      .post('/api/payments/sslcommerz/initiate')
+      .set('Authorization', `Bearer ${patientToken}`)
+      .send({ pharmacyOrderId: order._id });
+    assert.equal(initRx.status, 200);
+    const tranId = initRx.body.data.transactionId;
+    assert.ok(tranId);
+
+    // 1st hit: IPN validates & confirms payment + pharmacyOrder
+    const ipnHit = await request(app)
+      .post('/api/payments/sslcommerz/ipn')
+      .send({ tran_id: tranId, val_id: `SIM_VAL_${tranId}`, status: 'VALID' });
+    assert.equal(ipnHit.status, 200);
+    assert.equal(ipnHit.body.success, true);
+    const paidPayment = await Payment.findOne({ transaction_id: tranId });
+    assert.equal(paidPayment.status, 'successful');
+    assert.equal((await PharmacyOrder.findById(order._id)).payment_status, 'paid');
+    assert.equal(await LedgerEntry.countDocuments({ payment: paidPayment._id }), 1);
+
+    // 2nd hit: Browser returns to /success after IPN already won
+    const browserReturn = await request(app)
+      .post('/api/payments/sslcommerz/success')
+      .send({ tran_id: tranId, val_id: `SIM_VAL_${tranId}`, status: 'VALID' });
+    assert.equal(browserReturn.status, 302);
+    assert.match(browserReturn.headers.location, /\/pharmacy\?tab=orders&payment=success/);
+    assert.doesNotMatch(browserReturn.headers.location, /payment=failed/);
+  } finally {
+    sslcommerzService.initSession = origInitSession;
+  }
+});

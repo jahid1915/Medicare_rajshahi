@@ -81,11 +81,11 @@ export function AuthProvider({ children }) {
     return data.data;
   }, [saveSession]);
 
-  const sendOtp = useCallback(async ({ phone, email, purpose, channel }) => {
+  const sendOtp = useCallback(async ({ phone, email, identifier, purpose, channel }) => {
     const res = await fetch(`${API_BASE}/auth/send-otp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, email, purpose, channel })
+      body: JSON.stringify({ phone, email, identifier, purpose, channel })
     });
     const data = await res.json();
     if (!res.ok) {
@@ -164,10 +164,13 @@ export function AuthProvider({ children }) {
 
   // ── Password Reset Flow ────────────────────────────────────────────────────
 
-  const forgotPassword = useCallback(async (target) => {
+  const forgotPassword = useCallback(async (target, channel) => {
     const payload = typeof target === 'string'
-      ? (target.includes('@') ? { email: target } : { identifier: target, phone: target })
-      : target;
+      ? {
+          ...(target.includes('@') ? { email: target } : { identifier: target, phone: target }),
+          ...(channel ? { channel } : {})
+        }
+      : { ...target, ...(channel && !target.channel ? { channel } : {}) };
     const res = await fetch(`${API_BASE}/auth/forgot-password`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

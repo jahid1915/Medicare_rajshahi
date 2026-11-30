@@ -24,8 +24,38 @@ class SSLCommerzService {
         : "https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php"
     );
 
-    this.backendUrl = process.env.BACKEND_URL || "http://localhost:5000";
-    this.frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+    this.backendUrl = this.resolveBackendUrl();
+    this.frontendUrl = this.resolveFrontendUrl();
+  }
+
+  resolveBackendUrl() {
+    const isProd = process.env.NODE_ENV === "production";
+    const candidates = [
+      process.env.BACKEND_URL,
+      process.env.BACKEND_PUBLIC_URL,
+      process.env.RENDER_EXTERNAL_URL
+    ]
+      .filter(Boolean)
+      .map((u) => String(u).split(",")[0].trim().replace(/\/+$/, ""))
+      .filter((u) => !isProd || !/localhost|127\.0\.0\.1/i.test(u));
+
+    if (candidates.length > 0) return candidates[0];
+    return isProd ? "https://medicare-rajshahi.onrender.com" : "http://localhost:5000";
+  }
+
+  resolveFrontendUrl() {
+    const isProd = process.env.NODE_ENV === "production";
+    const candidates = [
+      process.env.FRONTEND_URL,
+      process.env.CLIENT_URL
+    ]
+      .filter(Boolean)
+      .flatMap((u) => String(u).split(","))
+      .map((u) => u.trim().replace(/\/+$/, ""))
+      .filter((u) => u && (!isProd || !/localhost|127\.0\.0\.1/i.test(u)));
+
+    if (candidates.length > 0) return candidates[0];
+    return isProd ? "https://niramoy-health.netlify.app" : "http://localhost:5173";
   }
 
   /**
@@ -56,10 +86,11 @@ class SSLCommerzService {
     postData.append("tran_id", transactionId);
 
     // Callbacks
-    const successUrl = `${this.backendUrl}/api/payments/sslcommerz/success`;
-    const failUrl = `${this.backendUrl}/api/payments/sslcommerz/fail`;
-    const cancelUrl = `${this.backendUrl}/api/payments/sslcommerz/cancel`;
-    const ipnUrl = process.env.SSLCOMMERZ_IPN_URL || `${this.backendUrl}/api/payments/sslcommerz/ipn`;
+    const baseBackendUrl = this.resolveBackendUrl();
+    const successUrl = `${baseBackendUrl}/api/payments/sslcommerz/success`;
+    const failUrl = `${baseBackendUrl}/api/payments/sslcommerz/fail`;
+    const cancelUrl = `${baseBackendUrl}/api/payments/sslcommerz/cancel`;
+    const ipnUrl = process.env.SSLCOMMERZ_IPN_URL || `${baseBackendUrl}/api/payments/sslcommerz/ipn`;
 
     postData.append("success_url", successUrl);
     postData.append("fail_url", failUrl);
@@ -70,14 +101,14 @@ class SSLCommerzService {
     postData.append("cus_name", (customer.name || "Customer").trim());
     postData.append("cus_email", (customer.email || "patient@niramoy.health").trim());
     postData.append("cus_add1", (customer.address || "Rajshahi, Bangladesh").trim());
-    postData.append("cus_city", "Rajshahi");
+    postData.append("cus_city", customer.city || "Rajshahi");
     postData.append("cus_country", "Bangladesh");
     postData.append("cus_phone", (customer.phone || "01711223344").trim());
 
     // Shipment & Product Information
     postData.append("shipping_method", "NO");
     postData.append("num_of_item", "1");
-    postData.append("product_name", `${productName}: ${doctor?.name || "Specialist Doctor"}`);
+    postData.append("product_name", doctor?.name ? `${productName}: ${doctor.name}` : productName);
     postData.append("product_category", "Healthcare");
     postData.append("product_profile", "general");
 
@@ -94,7 +125,7 @@ class SSLCommerzService {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded"
         },
-        timeout: 4000
+        timeout: 15000
       });
 
       const resData = response.data;
@@ -111,15 +142,16 @@ class SSLCommerzService {
       }
 
       // If gateway returns failure (e.g. invalid sandbox credentials or temporary gateway outage)
-      console.warn(`[SSLCOMMERZ Gateway Notice]: Gateway rejected session creation for TranID ${transactionId}.`);
+      const failReason = resData?.failedreason || "Payment gateway rejected session creation";
+      console.warn(`[SSLCOMMERZ Gateway Notice]: Gateway rejected session creation for TranID ${transactionId}: ${failReason}`);
       return this.simulationEnabled
         ? this._generateSandboxFallbackUrl(transactionId, amount, appointment)
-        : { success: false, reason: "Payment gateway rejected session creation" };
+        : { success: false, reason: failReason };
     } catch (err) {
       console.error(`[SSLCOMMERZ Connection Error]: ${err.message}`);
       return this.simulationEnabled
         ? this._generateSandboxFallbackUrl(transactionId, amount, appointment)
-        : { success: false, reason: "Payment gateway is unavailable" };
+        : { success: false, reason: `Payment gateway is unavailable: ${err.message}` };
     }
   }
 

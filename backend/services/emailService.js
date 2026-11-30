@@ -6,6 +6,7 @@ const nodemailer = require("nodemailer");
  * Falls back gracefully in development / test environments if credentials are dummy.
  */
 let transporter = null;
+let transporterKey = null;
 
 function isPlaceholderCredential(user, pass) {
   if (!user || !pass) return true;
@@ -20,15 +21,32 @@ function isPlaceholderCredential(user, pass) {
   );
 }
 
-function getTransporter() {
-  if (transporter) return transporter;
-
+function isSmtpConfigured() {
   const host = process.env.SMTP_HOST;
-  const port = parseInt(process.env.SMTP_PORT || "587");
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
+  return Boolean(host && user && pass && !isPlaceholderCredential(user, pass));
+}
 
-  if (host && user && pass && !isPlaceholderCredential(user, pass)) {
+function getDefaultFrom() {
+  if (process.env.SMTP_FROM) return process.env.SMTP_FROM;
+  if (isSmtpConfigured()) {
+    return `"Niramoy Healthcare" <${process.env.SMTP_USER}>`;
+  }
+  return `"Niramoy Healthcare" <noreply@niramoy.health>`;
+}
+
+function getTransporter() {
+  const host = process.env.SMTP_HOST;
+  const port = parseInt(process.env.SMTP_PORT || "587", 10);
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const configured = isSmtpConfigured();
+  const cacheKey = configured ? `${host}:${port}:${user}` : "STREAM_FALLBACK";
+
+  if (transporter && transporterKey === cacheKey) return transporter;
+
+  if (configured) {
     transporter = nodemailer.createTransport({
       host,
       port,
@@ -43,6 +61,7 @@ function getTransporter() {
       buffer: true
     });
   }
+  transporterKey = cacheKey;
 
   return transporter;
 }
@@ -52,7 +71,17 @@ function getTransporter() {
  */
 async function sendOtpEmail({ email, otp, purpose = "Patient Sign-In & Verification" }) {
   try {
-    const from = process.env.SMTP_FROM || `"Niramoy Healthcare" <noreply@niramoy.health>`;
+    const configured = isSmtpConfigured();
+    if (!configured && process.env.NODE_ENV === "production") {
+      console.error("[Email Service Error]: SMTP credentials are not configured in production.");
+      return {
+        success: false,
+        status: "not_configured",
+        error: "SMTP email service is not configured on the server."
+      };
+    }
+
+    const from = getDefaultFrom();
     const subject = "Niramoy Healthcare — Verify Your Email";
 
     const html = `
@@ -115,13 +144,19 @@ async function sendOtpEmail({ email, otp, purpose = "Patient Sign-In & Verificat
     });
 
     if (process.env.NODE_ENV !== "production") {
-      console.log(`[Email Service] Sent OTP to: ${email} | [DEV OTP]: ${otp} (MessageId: ${info.messageId || "simulated"})`);
+      console.log(`[Email Service] ${configured ? "SMTP" : "DEV_SIMULATED"} OTP to: ${email} (MessageId: ${info.messageId || "simulated"})`);
     }
 
-    return { success: true, messageId: info.messageId };
+    return {
+      success: true,
+      simulated: !configured,
+      gateway: configured ? "SMTP" : "DEV_SANDBOX",
+      status: configured ? "sent" : "simulated",
+      messageId: info.messageId
+    };
   } catch (err) {
     console.error("[Email Service Error]: Failed to send OTP email:", err.message);
-    return { success: false, error: err.message };
+    return { success: false, status: "failed", error: err.message };
   }
 }
 
@@ -276,7 +311,17 @@ async function sendAppointmentConfirmationEmail({ appointment, payment, pdfBuffe
  */
 async function sendPasswordResetEmail({ email, otp, name = "User" }) {
   try {
-    const from = process.env.SMTP_FROM || `"Niramoy Healthcare" <noreply@niramoy.health>`;
+    const configured = isSmtpConfigured();
+    if (!configured && process.env.NODE_ENV === "production") {
+      console.error("[Email Service Error]: SMTP credentials are not configured in production for password reset.");
+      return {
+        success: false,
+        status: "not_configured",
+        error: "SMTP email service is not configured on the server."
+      };
+    }
+
+    const from = getDefaultFrom();
     const subject = "Niramoy Healthcare — Password Reset Code";
 
     const html = `
@@ -335,13 +380,19 @@ async function sendPasswordResetEmail({ email, otp, name = "User" }) {
     const info = await transport.sendMail({ from, to: email, subject, html });
 
     if (process.env.NODE_ENV !== "production") {
-      console.log(`[Email Service] Password reset OTP sent to: ${email} | [DEV OTP]: ${otp}`);
+      console.log(`[Email Service] ${configured ? "SMTP" : "DEV_SIMULATED"} password reset OTP sent to: ${email}`);
     }
 
-    return { success: true, messageId: info.messageId };
+    return {
+      success: true,
+      simulated: !configured,
+      gateway: configured ? "SMTP" : "DEV_SANDBOX",
+      status: configured ? "sent" : "simulated",
+      messageId: info.messageId
+    };
   } catch (err) {
     console.error("[Email Service Error]: Failed to send password reset email:", err.message);
-    return { success: false, error: err.message };
+    return { success: false, status: "failed", error: err.message };
   }
 }
 
@@ -578,6 +629,7 @@ async function sendPharmacyExpiryAlertEmail({
 }
 
 module.exports = {
+  isSmtpConfigured,
   sendOtpEmail,
   sendPasswordResetEmail,
   sendAppointmentConfirmationEmail,

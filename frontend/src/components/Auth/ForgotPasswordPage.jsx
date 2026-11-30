@@ -18,6 +18,9 @@ export default function ForgotPasswordPage() {
 
   const [step, setStep] = useState('email');
   const [email, setEmail] = useState('');
+  const [deliveryChannel, setDeliveryChannel] = useState('auto'); // 'auto' | 'whatsapp' | 'email'
+  const [maskedTarget, setMaskedTarget] = useState('');
+  const [sentChannel, setSentChannel] = useState('');
   const [resetToken, setResetToken] = useState('');
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
   const [otpCountdown, setOtpCountdown] = useState(0);
@@ -39,14 +42,24 @@ export default function ForgotPasswordPage() {
   const handleSendOtp = async (e) => {
     if (e) e.preventDefault();
     setError('');
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    const cleanInput = email.trim();
+    const isEmailInput = cleanInput.includes('@');
+    if (!cleanInput) {
+      setError('Please enter your registered email address or WhatsApp mobile number.');
+      return;
+    }
+    if (isEmailInput && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanInput)) {
       setError('Please enter a valid email address.');
       return;
     }
     setLoading(true);
     try {
-      await forgotPassword(cleanEmail);
+      const res = await forgotPassword(
+        isEmailInput ? cleanInput.toLowerCase() : cleanInput,
+        deliveryChannel === 'auto' ? undefined : deliveryChannel
+      );
+      setMaskedTarget(res?.identifier || (isEmailInput ? maskEmail(cleanInput.toLowerCase()) : cleanInput));
+      setSentChannel(res?.channel || (isEmailInput ? 'email' : 'whatsapp'));
       setStep('otp');
       setOtpDigits(['', '', '', '', '', '']);
       setOtpCountdown(60);
@@ -92,7 +105,8 @@ export default function ForgotPasswordPage() {
     }
     setLoading(true);
     try {
-      const data = await verifyForgotOtp(email.trim().toLowerCase(), fullOtp);
+      const target = email.trim().includes('@') ? email.trim().toLowerCase() : email.trim();
+      const data = await verifyForgotOtp(target, fullOtp);
       setResetToken(data.reset_token);
       setStep('new_password');
     } catch (err) {
@@ -105,8 +119,8 @@ export default function ForgotPasswordPage() {
   const handleResetPassword = async (e) => {
     if (e) e.preventDefault();
     setError('');
-    if (newPassword.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (newPassword.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -188,14 +202,35 @@ export default function ForgotPasswordPage() {
                 Remember it? <Link to="/signin" style={{ color: accentColor, fontWeight: 700 }}>Log In</Link>
               </p>
               <div className="auth-field">
-                <label htmlFor="fp-email">Registered Email Address *</label>
+                <label htmlFor="fp-email">Registered Email or WhatsApp Number *</label>
                 <div className="auth-input-wrap">
                   <Mail style={{ width: 16, height: 16 }} />
-                  <input id="fp-email" type="email" placeholder="e.g. your@email.com" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} autoComplete="email" required disabled={loading} autoFocus />
+                  <input id="fp-email" type="text" placeholder="e.g. your@email.com or 017XXXXXXXX" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} autoComplete="username" required disabled={loading} autoFocus />
                 </div>
               </div>
+              <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+                {[
+                  { id: 'auto', label: 'Auto Detect' },
+                  { id: 'whatsapp', label: '💬 WhatsApp' },
+                  { id: 'email', label: '📧 Email' }
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setDeliveryChannel(opt.id)}
+                    style={{
+                      flex: 1, padding: '8px 10px', borderRadius: 8, cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700,
+                      border: deliveryChannel === opt.id ? `1.5px solid ${accentColor}` : '1px solid var(--color-border)',
+                      background: deliveryChannel === opt.id ? accentLight : 'white',
+                      color: deliveryChannel === opt.id ? accentColor : 'var(--color-text-muted)'
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
               <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginBottom: 20, lineHeight: 1.5 }}>
-                A 6-digit verification code will be sent to this email. Valid for 10 minutes.
+                A 6-digit verification code will be sent via WhatsApp or Email across all Niramoy roles. Valid for 10 minutes.
               </p>
               <button id="btn-fp-send" type="submit" className="btn btn-primary" disabled={loading} style={{ width: '100%', justifyContent: 'center', padding: '12px 24px', fontSize: 'var(--text-base)', gap: 8, background: `linear-gradient(135deg, ${accentColor}, #4c1d95)` }}>
                 {loading ? <><Loader2 style={{ width: 18, height: 18, animation: 'spin 1s linear infinite' }} /> Sending Code…</> : <><ArrowRight style={{ width: 16, height: 16 }} /> Send Reset Code</>}
@@ -207,7 +242,7 @@ export default function ForgotPasswordPage() {
             <form onSubmit={handleVerifyOtp} className="auth-form" noValidate>
               <h1 className="auth-form-card__title" style={{ fontSize: '1.55rem', marginBottom: 4 }}>Enter Reset Code</h1>
               <p className="auth-form-card__subtitle" style={{ marginBottom: 20 }}>
-                We sent a 6-digit code to <strong>{maskEmail(email)}</strong>
+                We sent a 6-digit code via <strong>{sentChannel === 'whatsapp' ? 'WhatsApp' : 'Email'}</strong> to <strong>{maskedTarget || maskEmail(email)}</strong>
               </p>
               <div className="auth-field" style={{ marginBottom: 20 }}>
                 <label style={{ display: 'block', fontWeight: 700, fontSize: '0.88rem', marginBottom: 12, textAlign: 'center' }}>Verification Code</label>
