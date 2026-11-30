@@ -7,6 +7,7 @@ const PharmacyInventory = require("../models/PharmacyInventory");
 const Appointment = require("../models/Appointment");
 const Prescription = require("../models/Prescription");
 const PharmacyOrder = require("../models/PharmacyOrder");
+const ClinicalGuideline = require("../models/ClinicalGuideline");
 
 // ─── AMBULANCE REGISTRY (VERIFIED RAJSHAHI PROVIDERS) ────────────────────────
 const RAJSHAHI_AMBULANCE_PROVIDERS = [
@@ -87,8 +88,8 @@ function detectLanguage(text) {
   }
   // Common Banglish markers
   const banglishPatterns = [
-    /\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|chai|daktar|daktari|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|bujhte|bolen|lagbe|range|bolo|krte|korte|parbo)\b/i,
-    /\b(te|er|e|r|re)\b.*\b(doctor|medicine|appointment|ambulance|hospital|test)\b/i
+    /\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|korar|kora|chai|daktar|daktari|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|bujhte|bolen|lagbe|range|bolo|krte|korte|parbo|jonno|jonyo|ucit|uchit|jor|jwor|betha|byatha|matha|sordi|kashi|khawa|khabar|komate|komano|dhore|thakle|hole|valobhabe|bhalo|moddhe|ki\s+ki)\b/i,
+    /\b(te|er|e|r|re)\b.*\b(doctor|medicine|appointment|ambulance|hospital|test|health|tips)\b/i
   ];
   if (banglishPatterns.some(p => p.test(text))) {
     return "bangla";
@@ -337,6 +338,11 @@ class AiService {
 
     if (isHospitalQuery) {
       return this.searchHospitalsTool(raw, lang);
+    }
+
+    // 7b. Evidence-Based Health Tips, Lifestyle Diet & Symptom Triage Guidance
+    if (this.isHealthTipOrSymptomQuery(raw)) {
+      return this.getHealthTipsAndGuidanceTool(raw, lang);
     }
 
     // 8. General Health Education Fallback
@@ -957,39 +963,262 @@ class AiService {
     };
   }
 
+  // ─── EVIDENCE-BASED HEALTH TIPS & SYMPTOM GUIDANCE TOOL ─────────────────
+  isHealthTipOrSymptomQuery(text = "") {
+    const t = String(text || "").toLowerCase();
+    return /\b(health\s*tips?|healthy|wellness|lifestyle|diet|nutrition|prevent|prevention|control|manage|symptom|fever|headache|cold|cough|flu|dengue|diabet(?:es|ic)|blood\s*pressure|bp|hypertens(?:ion)?|cholesterol|heart|gastric|acidity|ulcer|constipation|diarrhea|sleep|insomnia|stress|anxiety|dehydrat(?:ion)?|hydrate|immunity|exercise|weight|water|vitamins?|jor|jwor|betha|byatha|matha|sordi|kashi|thanda|pet|gas|ghum|pani|khabar|komate|barate)\b|স্বাস্থ্য|টিপস|সুস্থ|সতর্কতা|প্রতিরোধ|নিয়ন্ত্রণ|নিয়ন্ত্রণ|খাদ্যাভ্যাস|খাবার|পুষ্টি|ডায়াবেটিস|ডায়াবেটিস|ডেঙ্গু|রক্তচাপ|প্রেসার|জ্বর|মাথাব্যথা|সর্দি|কাশি|গ্যাস|এসিডিটি|বুক\s*জ্বালা|ডায়রিয়া|পানিশূন্যতা|ঘুম|অনিদ্রা|দুশ্চিন্তা|ব্যায়াম|ব্যায়াম/i.test(t);
+  }
+
+  async getHealthTipsAndGuidanceTool(query, lang) {
+    const lower = String(query || "").toLowerCase();
+    const isBn = lang === "bangla" || lang === "banglish";
+
+    const PLAYBOOKS = [
+      {
+        id: "dengue",
+        match: /dengue|ডেঙ্গু|mosquito|মশা|platelet|প্লাটিলেট/,
+        specialtyRegex: /Medicine|Internal Medicine|General Physician/i,
+        guidelineRegex: /dengue|viral fever/i,
+        bn: {
+          title: "ডেঙ্গু প্রতিরোধ ও প্রাথমিক সতর্কতা (হেলথ টিপস)",
+          tips: [
+            "ঘরের ভেতর ও আশেপাশের ফুলের টব, বালতি, ফ্রিজের ট্রে বা ছাদে জমে থাকা পানি প্রতি ৩ দিন অন্তর ফেলে দিন।",
+            "দিনে (বিশেষত সকাল ও বিকেলে) মশারি ব্যবহার করুন, শিশুদের ফুলহাতা জামা পরান ও মশা নিরোধক ক্রিম/স্প্রে ব্যবহার করুন।",
+            "হঠাৎ তীব্র জ্বর, চোখের পেছনে ব্যথা বা গায়ে ব্যথা হলে প্রচুর পানি, ডাবের পানি ও ওরস্যালাইন (ORS) পান করুন এবং পূর্ণ বিশ্রাম নিন।",
+            "সতর্কতা: জ্বরের জন্য চিকিৎসকের পরামর্শ ছাড়া অ্যাসপিরিন, আইবুপ্রোফেন বা ডাইক্লোফেনাক জাতীয় ব্যথানাশক খাবেন না — এতে রক্তক্ষরণের ঝুঁকি বাড়ে।"
+          ],
+          warning: "জরুরি সতর্কতা: ঘন ঘন বমি, তীব্র পেটব্যথা, নাক/মাড়ি দিয়ে রক্তপাত, অত্যধিক দুর্বলতা বা প্লেটলেট দ্রুত কমলে দেরি না করে হাসপাতালের জরুরি বিভাগে যান।"
+        },
+        en: {
+          title: "Dengue Prevention & Home Care Tips",
+          tips: [
+            "Eliminate stagnant water in flower pots, buckets, AC/fridge trays, and rooftops every 2–3 days where Aedes mosquitoes breed.",
+            "Use mosquito nets (especially during daytime naps), wear long-sleeved light clothing, and apply safe mosquito repellents.",
+            "If high fever with eye or body ache develops, prioritize oral hydration (water, ORS, coconut water, soups) and complete bed rest.",
+            "Important safety rule: Avoid NSAIDs like Aspirin, Ibuprofen, or Diclofenac without medical evaluation, as they increase bleeding risk in dengue."
+          ],
+          warning: "Seek immediate emergency care if persistent vomiting, severe abdominal pain, gum/nose bleeding, dark stool, or extreme drowsiness occurs."
+        }
+      },
+      {
+        id: "diabetes",
+        match: /diabet|sugar|গ্লুকোজ|ডায়াবেটিস|ডায়াবেটিস|ইনসুলিন|insulin|hba1c/,
+        specialtyRegex: /Endocrin|Medicine|Diabet/i,
+        guidelineRegex: /diabetes|hyperglycemia/i,
+        bn: {
+          title: "ডায়াবেটিস নিয়ন্ত্রণে দৈনন্দিন স্বাস্থ্য টিপস",
+          tips: [
+            "খাবারের প্লেটের অর্ধেক অংশ শাকসবজি, এক-চতুর্থাংশ প্রোটিন (মাছ, ডিম, ডাল) এবং বাকি অংশ পরিমিত লাল চালের ভাত বা লাল আটার রুটি রাখুন।",
+            "চিনিযুক্ত পানীয়, মিষ্টি, জুস, বেকারি খাবার এবং অতিরিক্ত তেল-ভাজাপোড়া সম্পূর্ণ এড়িয়ে চলুন; একেবারে বেশি না খেয়ে অল্প করে সময়মতো খাবার গ্রহণ করুন।",
+            "প্রতিদিন অন্তত ৩০ থেকে ৪৫ মিনিট দ্রুত হাঁটা বা হালকা ব্যায়াম করুন — এতে ইনসুলিন সংবেদনশীলতা বাড়ে।",
+            "প্রতিদিন পর্যাপ্ত পানি পান করুন, পায়ের যত্ন নিন (ক্ষত বা ফোস্কা পরীক্ষা করুন) এবং প্রতি ৩ মাস পরপর HbA1c ও রক্তে শর্করা পরীক্ষা করুন।"
+          ],
+          warning: "মাথা ঘোরা, অতিরিক্ত ঘাম, বুক ধড়ফড় করা (হাইপোগ্লাইসেমিয়া) বা রক্তের সুগার বারবার বেশি থাকলে এন্ডোক্রাইনোলজি বা মেডিসিন বিশেষজ্ঞের পরামর্শ নিন।"
+        },
+        en: {
+          title: "Evidence-Based Diabetes Control Tips",
+          tips: [
+            "Follow the balanced plate method: half non-starchy vegetables, one-quarter lean protein (fish, eggs, lentils), and one-quarter whole grains or measured rice.",
+            "Cut out sugary drinks, sweets, packaged juices, and refined snacks; eat smaller meals at consistent times to prevent glucose spikes.",
+            "Aim for at least 30–45 minutes of brisk walking daily, as regular movement significantly improves insulin sensitivity.",
+            "Check fasting/post-meal glucose as advised, check feet daily for cuts or blisters, and track HbA1c every 3 months."
+          ],
+          warning: "Consult an Endocrinology or Medicine specialist if sugars stay persistently above target or if you experience sweating/dizziness (hypoglycemia)."
+        }
+      },
+      {
+        id: "hypertension",
+        match: /blood\s*pressure|\bbp\b|hypertens|রক্তচাপ|প্রেসার|heart|cardiac|cholesterol|হৃদরোগ|কোলেস্টেরল/,
+        specialtyRegex: /Cardiol|Medicine/i,
+        guidelineRegex: /hypertension|blood pressure|cardiovascular/i,
+        bn: {
+          title: "উচ্চ রক্তচাপ ও হৃদস্বাস্থ্য নিয়ন্ত্রণের টিপস",
+          tips: [
+            "খাবারে অতিরিক্ত ও আলগা লবণ (কাঁচা লবণ) পরিহার করুন; দৈনিক সোডিয়াম গ্রহণ সীমিত রাখুন এবং প্রসেসড বা ফাস্ট ফুড এড়িয়ে চলুন।",
+            "পটাশিয়াম ও ফাইবারসমৃদ্ধ খাবার যেমন শাকসবজি, ফলমূল (কলা, কমলা, পেয়ারা), ডাল ও সামুদ্রিক মাছ প্রতিদিনের খাদ্যতালিকায় রাখুন।",
+            "ধূমপান ও জর্দা-তামাক সম্পূর্ণ বর্জন করুন, ওজন নিয়ন্ত্রণে রাখুন এবং সপ্তাহে অন্তত ১৫০ মিনিট নিয়মিত হাঁটাচলা বা ব্যায়াম করুন।",
+            "মানসিক চাপ কমাতে নিয়মিত ৭–৮ ঘণ্টা ঘুমান এবং চিকিৎসকের দেওয়া প্রেসারের ওষুধ একবেলাও বাদ দেবেন না।"
+          ],
+          warning: "রক্তচাপ ১৮০/১২০ বা তার বেশি হলে কিংবা বুকে ব্যথা, শ্বাসকষ্ট বা তীব্র মাথাব্যথা হলে দ্রুত জরুরি চিকিৎসা নিন।"
+        },
+        en: {
+          title: "Food & Lifestyle Tips for High Blood Pressure",
+          tips: [
+            "Limit salt (sodium) strictly under 5g/day: avoid adding table salt to meals and reduce processed snacks, pickles, and salty sauces.",
+            "Follow a DASH-style diet rich in leafy greens, fresh fruits (banana, guava, citrus), lentils, whole grains, and fish; reduce saturated fats and fried foods.",
+            "Get 30 minutes of brisk walking or moderate aerobic exercise at least 5 days a week, maintain a healthy weight, and avoid tobacco completely.",
+            "Sleep 7–8 hours consistently, manage stress, monitor home BP regularly, and never stop prescribed BP medication abruptly."
+          ],
+          warning: "Seek urgent care immediately if BP exceeds 180/120 mmHg or comes with chest pain, shortness of breath, vision changes, or severe headache."
+        }
+      },
+      {
+        id: "fever_cold",
+        match: /fever|জ্বর|jor|jwor|headache|মাথাব্যথা|matha|cold|সর্দি|sordi|cough|কাশি|kashi|flu|গলা\s*ব্যথা/,
+        specialtyRegex: /Medicine|Internal Medicine|ENT/i,
+        guidelineRegex: /fever|respiratory|upper respiratory/i,
+        bn: {
+          title: "জ্বর, মাথাব্যথা ও সর্দি-কাশির প্রাথমিক যত্ন",
+          tips: [
+            "শরীরের পানিশূন্যতা রোধে প্রচুর পানি, ওরস্যালাইন (ORS), লেবুর শরবত বা গরম স্যুপ পান করুন এবং পর্যাপ্ত বিশ্রাম নিন।",
+            "জ্বর বেশি থাকলে কপালে ও গায়ে কুসুম গরম পানি দিয়ে ভেজা তোয়ালে দিয়ে স্পঞ্জ করুন (বরফ-ঠান্ডা পানি ব্যবহার করবেন না)।",
+            "ডাক্তারের পরামর্শ ছাড়া অ্যান্টিবায়োটিক বা শক্তিশালী ব্যথানাশক ওষুধ নিজে নিজে খাবেন না; ডেঙ্গু বা ভাইরাল জ্বরের ঝুঁকি মাথায় রাখুন।",
+            "হালকা কুসুম গরম লবণ-পানি দিয়ে গার্গল করলে ও গরম বাষ্প নিলে সর্দি-কাশি ও গলা ব্যথায় আরাম পাওয়া যায়।"
+          ],
+          warning: "সতর্কতা: জ্বর ৩ দিনের বেশি স্থায়ী হলে, জ্বরের সাথে তীব্র মাথাব্যথা, খিঁচুনি, শ্বাসকষ্ট, ক্রমাগত বমি বা গায়ে র‍্যাশ দেখা দিলে অবিলম্বে বিশেষজ্ঞ চিকিৎসকের পরামর্শ নিন।"
+        },
+        en: {
+          title: "Fever, Headache & Cold Care Tips",
+          tips: [
+            "Stay well-hydrated with plain water, ORS, clear broths, and warm fluids while getting adequate rest to support recovery.",
+            "Use lukewarm water sponging for high fever comfort rather than ice-cold water, and keep the room well-ventilated.",
+            "Do NOT take antibiotics or strong painkillers without a doctor's evaluation, especially during seasonal dengue circulation.",
+            "Warm saline gargles and steam inhalation help soothe sore throat and nasal congestion safely."
+          ],
+          warning: "See a doctor promptly if fever lasts more than 3 days, exceeds 103°F, or is accompanied by severe headache, persistent vomiting, rash, or shortness of breath."
+        }
+      },
+      {
+        id: "gastric",
+        match: /gastric|acidity|ulcer|গ্যাস|এসিডিটি|বুক\s*জ্বালা|stomach|pet|পেট|diarrhea|ডায়রিয়া|constipation|কোষ্ঠকাঠিন্য/,
+        specialtyRegex: /Gastroenter|Medicine/i,
+        guidelineRegex: /gastritis|peptic|diarrhea/i,
+        bn: {
+          title: "গ্যাস্ট্রিক, এসিডিটি ও হজমশক্তি সুস্থ রাখার টিপস",
+          tips: [
+            "একসাথে অনেক বেশি না খেয়ে অল্প পরিমাণ খাবার নিয়মিত বিরতিতে খান এবং খাওয়ার পরপরই শুয়ে পড়বেন না (অন্তত ২ ঘণ্টা পর শোবেন)।",
+            "অতিরিক্ত ঝাল, ভাজাপোড়া, চা-কফি খালি পেটে খাওয়া এবং কার্বনেটেড কোমল পানীয় এড়িয়ে চলুন।",
+            "খাবারের সাথে পর্যাপ্ত পানি ও আঁশযুক্ত শাকসবজি-ফলমূল রাখুন; ডায়রিয়া বা পাতলা পায়খানা হলে প্রতিটি পায়খানার পর পরিমাণমতো ওরস্যালাইন (ORS) পান করুন।",
+            "প্রয়োজন ছাড়া ঘন ঘন ব্যথানাশক ওষুধ (Painkiller) খাওয়া থেকে বিরত থাকুন, কারণ এটি পাকস্থলীতে ক্ষত সৃষ্টি করে।"
+          ],
+          warning: "পেটে তীব্র ব্যথা, কালো পায়খানা, রক্তবমি বা দীর্ঘমেয়াদী অরুচি ও ওজন কমলে গ্যাস্ট্রোএন্টারোলজি বিশেষজ্ঞ দেখান।"
+        },
+        en: {
+          title: "Digestive, Acidity & Gastric Health Tips",
+          tips: [
+            "Eat smaller, timely meals rather than heavy late-night dinners, and stay upright for at least 2 hours after eating.",
+            "Reduce deep-fried, very spicy foods, carbonated drinks, and avoid drinking tea or coffee on an empty stomach.",
+            "Include fiber-rich vegetables and adequate water daily; if experiencing diarrhea, drink ORS after every loose stool to prevent dehydration.",
+            "Avoid frequent self-medication with painkillers (NSAIDs), as they irritate the stomach lining."
+          ],
+          warning: "Consult a Gastroenterology or Medicine doctor urgently if you notice severe abdominal pain, black/tarry stools, or persistent vomiting."
+        }
+      },
+      {
+        id: "sleep_stress",
+        match: /sleep|insomnia|ঘুম|অনিদ্রা|stress|anxiety|মানসিক|দুশ্চিন্তা|mental/,
+        specialtyRegex: /Psychiatr|Neuro|Medicine/i,
+        guidelineRegex: /insomnia|anxiety|sleep/i,
+        bn: {
+          title: "ভালো ঘুম ও মানসিক প্রশান্তির স্বাস্থ্য টিপস",
+          tips: [
+            "প্রতিদিন একই সময়ে ঘুমাতে যাওয়া ও ঘুম থেকে ওঠার অভ্যাস করুন (রাতে ৭–৮ ঘণ্টা মানসম্মত ঘুম অত্যন্ত জরুরি)।",
+            "ঘুমানোর অন্তত ৪৫–৬০ মিনিট আগে মোবাইল ফোন, টিভি ও উজ্জ্বল স্ক্রিন ব্যবহার বন্ধ রাখুন এবং বিকেল পর চা বা কফি এড়িয়ে চলুন।",
+            "দিনের বেলা হালকা রোদে ১৫–২০ মিনিট থাকা এবং নিয়মিত হাঁটাচলা বা গভীর শ্বাস-প্রশ্বাসের অনুশীলন স্ট্রেস কমায়।"
+          ],
+          warning: "দীর্ঘদিন ঘুমের সমস্যা, অতিরিক্ত দুশ্চিন্তা বা মন খারাপ থাকলে সাইকিয়াট্রি বা মেডিসিন বিশেষজ্ঞের সাথে কথা বলুন।"
+        },
+        en: {
+          title: "Sleep Hygiene & Stress Management Tips",
+          tips: [
+            "Maintain a consistent sleep and wake schedule every day aiming for 7–8 hours of quality sleep.",
+            "Power down bright phone/TV screens 45–60 minutes before bed and avoid caffeine (tea/coffee) after late afternoon.",
+            "Get 15–20 minutes of morning daylight, walk regularly, and practice slow deep breathing to lower daily stress hormones."
+          ],
+          warning: "If insomnia or persistent anxiety disrupts daily life for more than 2–3 weeks, consult a physician or mental health specialist."
+        }
+      }
+    ];
+
+    const matchedPlaybook = PLAYBOOKS.find((p) => p.match.test(lower));
+
+    const defaultPlaybook = {
+      bn: {
+        title: "প্রতিদিনের সুস্থ থাকার মৌলিক স্বাস্থ্য টিপস",
+        tips: [
+          "প্রতিদিন পর্যাপ্ত নিরাপদ পানি (প্রাপ্তবয়স্কদের জন্য গড়ে ২.৫–৩ লিটার) পান করুন এবং ভাজাপোড়া ও অতিরিক্ত চিনি-লবণ কমান।",
+          "প্রতিদিনের খাবারে সবুজ শাকসবজি, মৌসুমি ফল, ডাল/মাছ/ডিমের মতো সুষম প্রোটিন ও আঁশযুক্ত খাবার রাখুন।",
+          "সপ্তাহে অন্তত ৫ দিন ৩০ মিনিট দ্রুত হাঁটা বা শারীরিক ব্যায়াম করুন এবং রাতে ৭–৮ ঘণ্টা নিয়মিত ঘুমান।",
+          "বছরে অন্তত একবার বেসিক হেলথ চেকআপ (রক্তচাপ, ব্লাড সুগার ও সিবিসি) করান এবং চিকিৎসকের পরামর্শ ছাড়া অ্যান্টিবায়োটিক খাবেন না।"
+        ],
+        warning: "কোনো নির্দিষ্ট রোগ, উপসর্গ বা ওষুধের ডোজ সম্পর্কে জানতে চাইলে উপসর্গটি উল্লেখ করুন বা আমাদের বিশেষজ্ঞ ডাক্তারদের তালিকা দেখুন।"
+      },
+      en: {
+        title: "Essential Daily Health & Preventive Wellness Tips",
+        tips: [
+          "Hydrate consistently: drink roughly 2.5–3 liters of safe water daily (unless fluid-restricted by a doctor) and cut back on sugary drinks.",
+          "Eat balanced meals: fill half your plate with colorful vegetables and fruits, plus lean proteins (fish, lentils, eggs) and whole grains while limiting excess salt and fried food.",
+          "Move daily: get at least 30 minutes of brisk walking or exercise 5 days a week, and aim for 7–8 hours of regular sleep.",
+          "Prevent illness proactively: wash hands regularly, avoid self-medicating with antibiotics or painkillers, and schedule periodic blood pressure, blood glucose, and CBC checkups."
+        ],
+        warning: "If you have specific symptoms (like fever, diabetes, high BP, or stomach issues), share them here or consult a verified Rajshahi physician."
+      }
+    };
+
+    const chosen = matchedPlaybook || defaultPlaybook;
+    const content = isBn ? chosen.bn : chosen.en;
+
+    // Optionally enrich with verified ClinicalGuideline from MongoDB + matched specialists when a condition/symptom matches
+    let guidelineBullets = [];
+    let entities = [];
+
+    try {
+      if (matchedPlaybook?.guidelineRegex) {
+        const g = await ClinicalGuideline.findOne({
+          condition_name: matchedPlaybook.guidelineRegex,
+          is_verified: true
+        })
+          .select("condition_name supportive_management precautions_and_warnings source_organization")
+          .lean();
+        if (g && Array.isArray(g.supportive_management) && !isBn) {
+          guidelineBullets = g.supportive_management.slice(0, 2);
+        }
+      }
+
+      if (matchedPlaybook?.specialtyRegex) {
+        const docs = await Doctor.find({
+          is_active: { $ne: false },
+          specialty: matchedPlaybook.specialtyRegex
+        })
+          .limit(3)
+          .lean();
+        entities = docs.map((doc) => ({
+          type: "doctor",
+          id: doc._id,
+          title: `Dr. ${doc.name}`,
+          subtitle: `${doc.specialty} | ${doc.qualification || "BMDC Verified"}`,
+          details: `${doc.workplace || "Rajshahi"} · Fee: ৳${doc.consultation_fee || 800}`,
+          actionLabel: isBn ? "অ্যাপয়েন্টমেন্ট নিন" : "Book Appointment",
+          link: `/doctors?search=${encodeURIComponent(doc.name)}`
+        }));
+      }
+    } catch (_) {}
+
+    const numberedTips = [...content.tips, ...guidelineBullets]
+      .map((tip, idx) => `${idx + 1}. ${tip}`)
+      .join("\n");
+
+    const reply = `${content.title}\n\n${numberedTips}\n\n${content.warning}`;
+
+    return {
+      success: true,
+      reply,
+      entities,
+      suggestedActions: isBn
+        ? [
+            { label: "সব স্বাস্থ্য টিপস পড়ুন", link: "/health-tips" },
+            { label: "বিশেষজ্ঞ ডাক্তার দেখুন", link: "/doctors" }
+          ]
+        : [
+            { label: "Explore Health Tips", link: "/health-tips" },
+            { label: "Consult a Doctor", link: "/doctors" }
+          ]
+    };
+  }
+
   // ─── GENERAL HEALTH GUIDANCE ───────────────────────────────────────────────
-  getGeneralHealthGuidance(query, lang) {
-    if (lang === "bangla") {
-      return {
-        success: true,
-        reply: "ধন্যবাদ আপনার প্রশ্নের জন্য। যেকোনো শারীরিক অসুস্থতায় নিজে নিজে অ্যান্টিবায়োটিক বা অতিরিক্ত ব্যথানাশক খাওয়া থেকে বিরত থাকুন। সঠিক রোগ নির্ণয়ের জন্য আমাদের নিবন্ধিত বিশেষজ্ঞ চিকিৎসকের পরামর্শ নিন।",
-        entities: [],
-        suggestedActions: [
-          { label: "ডাক্তারের পরামর্শ নিন", link: "/doctors" },
-          { label: "স্বাস্থ্য পরামর্শ পড়ুন", link: "/health-tips" }
-        ]
-      };
-    } else if (lang === "banglish") {
-      return {
-        success: true,
-        reply: "Thank you apnar query er jonno. Sothik diagnosis er jonno BMDC registered doctor er consultation newa uchit. Niramoy e specialized doctor খুজে booking nite paren.",
-        entities: [],
-        suggestedActions: [
-          { label: "Find Doctors", link: "/doctors" },
-          { label: "Health Tips", link: "/health-tips" }
-        ]
-      };
-    } else {
-      return {
-        success: true,
-        reply: "Thank you for asking. While general wellness habits like hydration, balanced nutrition, and rest support recovery, a clinical physical evaluation is required for accurate medical diagnosis. How may I connect you with a physician in Rajshahi today?",
-        entities: [],
-        suggestedActions: [
-          { label: "Consult a Doctor", link: "/doctors" },
-          { label: "Explore Health Tips", link: "/health-tips" }
-        ]
-      };
-    }
+  async getGeneralHealthGuidance(query, lang) {
+    return this.getHealthTipsAndGuidanceTool(query, lang);
   }
 
   // ─── CONSULTATION FEE TOOL ──────────────────────────────────────────────

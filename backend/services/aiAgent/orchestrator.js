@@ -41,12 +41,15 @@ async function getRagAndCatalogContext(message) {
   let uiData = null;
 
   const lower = String(message || '').toLowerCase();
+  const isHealthTips = /\b(health\s*tips?|healthy|wellness|lifestyle|diet|nutrition|prevent|prevention|control|dengue|diabet(?:es|ic)|blood\s*pressure|bp|hypertens(?:ion)?|cholesterol|fever|headache|cold|cough|gastric|acidity|sleep|insomnia|stress|jor|jwor|betha|matha|sordi|kashi)\b|স্বাস্থ্য|টিপস|সতর্কতা|প্রতিরোধ|ডায়াবেটিস|ডায়াবেটিস|ডেঙ্গু|রক্তচাপ|প্রেসার|জ্বর|মাথাব্যথা|সর্দি|কাশি|গ্যাস|ঘুম/i.test(lower);
 
-  // Run semantic RAG (strict 1.4s ceiling) and live MongoDB catalog queries in parallel
-  const ragTask = Promise.race([
-    ragKnowledgeService.search(message, { limit: 4 }).catch(() => []),
-    new Promise(resolve => setTimeout(() => resolve([]), 1400))
-  ]);
+  // Run semantic RAG (skip noisy hospital/center matching when user asks purely for health tips)
+  const ragTask = isHealthTips
+    ? Promise.resolve([])
+    : Promise.race([
+        ragKnowledgeService.search(message, { limit: 4 }).catch(() => []),
+        new Promise(resolve => setTimeout(() => resolve([]), 1400))
+      ]);
 
   const catalogTask = (async () => {
     try {
@@ -133,7 +136,14 @@ async function run({ message, session, user, emit, signal, coordinates = {} }) {
   // Pre-fetch real verified RAG knowledge and interactive card items from MongoDB
   const { ragContext, uiWidget, uiData } = await getRagAndCatalogContext(message);
 
-  const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
+  const backendUrl = (
+    process.env.BACKEND_PUBLIC_URL ||
+    process.env.NIRAMOY_BACKEND_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    (process.env.NODE_ENV === 'production' || process.env.RENDER
+      ? 'https://medicare-rajshahi.onrender.com'
+      : 'http://localhost:5000')
+  ).replace(/\/+$/, '');
 
   const payload = {
     message,

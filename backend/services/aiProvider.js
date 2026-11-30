@@ -139,6 +139,17 @@ class AiProvider {
     const providerType = this.getProviderType();
     const webhookUrl = this.getWebhookUrl();
 
+    const detectedLang =
+      typeof toolExecutor?.detectLanguage === "function"
+        ? toolExecutor.detectLanguage(userMessage)
+        : (/[\u0980-\u09FF]/.test(userMessage || "") ? "bangla" : "english");
+    const isHealthTipsQuery =
+      typeof toolExecutor?.isHealthTipOrSymptomQuery === "function" &&
+      toolExecutor.isHealthTipOrSymptomQuery(userMessage) &&
+      !/\b(fee|price|cost|khoroch|koto\s*taka|book\s*appointment|available\s*slot|icu|bed|ambulance| diagnostic|cbc|x-?ray|ultrasound)\b/i.test(
+        userMessage || ""
+      );
+
     // 1. Direct Gemini with grounded MongoDB records & parallel RAG (~1.5-2.5s)
     if (providerType === "gemini" && this.geminiApiKey) {
       try {
@@ -151,11 +162,32 @@ class AiProvider {
       }
     }
 
-    // 2. Explicit n8n workflow webhook (strict 7s ceiling; never probe dead localhost in production)
+    // 2. Evidence-based clinical health tips & symptom guidance (when direct Gemini LLM isn't configured)
+    // Ensures users receive real actionable health advice in their exact language rather than n8n directory boilerplate.
+    if (isHealthTipsQuery && typeof toolExecutor?.processQuery === "function") {
+      const clinicalResult = await toolExecutor.processQuery({ userMessage, user, role, language, userCoordinates });
+      if (clinicalResult && clinicalResult.reply) {
+        return {
+          ...clinicalResult,
+          provider: "niramoy_rag",
+          elapsedMs: Date.now() - t0
+        };
+      }
+    }
+
+    // 3. Explicit n8n workflow webhook (strict 7s ceiling; never probe dead localhost in production)
     if (providerType === "n8n" && webhookUrl) {
       try {
         const n8nResult = await this.callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates, sessionId });
         if (n8nResult && n8nResult.reply) {
+          // Guard against hosted n8n replying in Bengali script when the user wrote in pure English
+          const n8nReturnedBangla = /[\u0980-\u09FF]/.test(n8nResult.reply);
+          if (detectedLang === "english" && n8nReturnedBangla && typeof toolExecutor?.processQuery === "function") {
+            const engFallback = await toolExecutor.processQuery({ userMessage, user, role, language: "english", userCoordinates });
+            if (engFallback && engFallback.reply) {
+              return { ...engFallback, provider: "niramoy_rag", elapsedMs: Date.now() - t0 };
+            }
+          }
           return { ...n8nResult, elapsedMs: Date.now() - t0 };
         }
       } catch (err) {
@@ -428,8 +460,10 @@ ${verifiedRecordsContext}`;
 
     const entitiesList = structuredData?.entities || [];
     const verifiedRecordsContext = entitiesList.length > 0
-      ? `VERIFIED DATABASE RECORDS (USE THESE EXACT NAMES, FEES, ADDRESSES & PHONES):\n${JSON.stringify(entitiesList.slice(0, 6), null, 2)}`
-      : `No specific database records matched directly. Suggest the user browse the relevant directory on Niramoy.`;
+      ? `VERIFIED DATABASE RECORDS (USE THESE EXACT NAMES, FEES, ADDRESSES & PHONES):\n${JSON.stringify(entitiesList.slice(0, 6), null, 2)}${structuredData?.reply ? `\n\nCLINICAL REFERENCE NOTES:\n${structuredData.reply}` : ""}`
+      : (structuredData?.reply
+          ? `VERIFIED CLINICAL & HEALTH GUIDANCE NOTES:\n${structuredData.reply}`
+          : `No specific database records matched directly. Suggest the user browse the relevant directory on Niramoy.`);
 
     const detected = typeof toolExecutor.detectLanguage === "function"
       ? toolExecutor.detectLanguage(userMessage)
@@ -456,7 +490,7 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
       const { GoogleGenAI } = require("@google/genai");
       const ai = new GoogleGenAI({ apiKey: this.geminiApiKey });
       const prompt = `${geminiSystemPrompt}${historyText}\n\nUser Question: ${userMessage}`;
-      const modelName = process.env.GEMINI_DIRECT_MODEL || "models/gemini-3.5-flash-lite";
+      const modelName = process.env.GEMINI_DIRECT_MODEL || "gemini-2.5-flash";
       const response = await Promise.race([
         ai.models.generateContent({ model: modelName, contents: prompt }),
         new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini request timeout (8s)")), 8000))
