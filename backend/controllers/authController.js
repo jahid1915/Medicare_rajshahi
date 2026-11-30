@@ -253,7 +253,7 @@ exports.register = async (req, res, next) => {
 };
 
 const { normalizePhoneNumber, sendOtpSms } = require("../services/smsService");
-const { sendOtpWhatsApp, getWhatsAppDirectLink } = require("../services/whatsappService");
+const { sendOtpWhatsApp, sendFollowupHealthTipWhatsApp, getWhatsAppDirectLink } = require("../services/whatsappService");
 
 // Helper: SHA-256 hash of OTP
 const hashOtp = (otp) => crypto.createHash("sha256").update(String(otp).trim()).digest("hex");
@@ -573,12 +573,33 @@ exports.verifyOtp = async (req, res, next) => {
     setAuthCookie(res, token);
     const populatedUser = await User.findById(user._id);
 
+    // Dispatch 1 non-blocking follow-up health tips message via WhatsApp after OTP verification
+    const shouldSendFollowup =
+      !useEmail &&
+      normalizedPhone &&
+      req.body.sendFollowupTip !== false &&
+      (process.env.NODE_ENV !== "test" || req.body.sendFollowupTip === true);
+
+    if (shouldSendFollowup) {
+      const delayMs = process.env.NODE_ENV === "test" ? 10 : 4000;
+      const timer = setTimeout(() => {
+        sendFollowupHealthTipWhatsApp({
+          phone: normalizedPhone,
+          name: populatedUser?.name || user.name || "Patient"
+        }).catch((err) => {
+          console.warn("[WhatsApp Follow-up Tip Warning]:", err.message);
+        });
+      }, delayMs);
+      if (typeof timer.unref === "function") timer.unref();
+    }
+
     return successResponse(res, {
       user: populatedUser,
       token,
       refreshToken: sessionData.refreshToken,
       sessionId: sessionData.sessionId,
       isNewUser,
+      followupHealthTipScheduled: Boolean(shouldSendFollowup),
       profileCompletion: populatedUser.calculateProfileCompletion ? populatedUser.calculateProfileCompletion() : null
     }, isNewUser ? "Patient account created successfully" : "Logged in successfully", isNewUser ? 201 : 200);
   } catch (err) {

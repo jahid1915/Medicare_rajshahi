@@ -187,24 +187,31 @@ async function sendWhatsAppMessage({ phone, otp, message }) {
     try {
       console.log(`[WhatsApp Gateway] Dispatching UltraMsg to +${masked}...`);
       const ultraUrl = `https://api.ultramsg.com/${ultraInstance}/messages/chat`;
-      const response = await axios.post(
-        ultraUrl,
-        {
-          token: ultraToken,
-          to: `+${recipient}`,
-          body: message,
-          priority: 10
-        },
-        {
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          timeout: 10000
-        }
-      );
+      const formBody = new URLSearchParams({
+        token: ultraToken,
+        to: `+${recipient}`,
+        body: message,
+        priority: "10"
+      }).toString();
+
+      const response = await axios.post(ultraUrl, formBody, {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        timeout: 10000
+      });
+
+      if (response.data?.error || response.data?.sent === "false") {
+        throw new Error(
+          typeof response.data.error === "string"
+            ? response.data.error
+            : JSON.stringify(response.data.error || response.data)
+        );
+      }
 
       console.log(`[WhatsApp Gateway] UltraMsg dispatched to +${masked}. Result ID: ${response.data?.id || response.data?.sent || 'OK'}`);
       return {
         success: true,
         gateway: "ULTRAMSG",
+        messageId: String(response.data?.id || ""),
         response: response.data,
         whatsappUrl: directUrl
       };
@@ -413,11 +420,29 @@ async function sendPharmacyExpiryAlertWhatsApp({
   }
 }
 
+/**
+ * Sends 1 evidence-based follow-up health tip via WhatsApp after phone OTP verification.
+ */
+async function sendFollowupHealthTipWhatsApp({ phone, name = "Patient" }) {
+  const safeName = String(name || "Patient").trim() || "Patient";
+  const tipMessage =
+    `*Niramoy Healthcare — Daily Health Tip*\n\n` +
+    `Assalamu Alaikum *${safeName}*, আপনার Niramoy অ্যাকাউন্ট সফলভাবে ভেরিফাই হয়েছে!\n\n` +
+    `আজকের সুস্থ থাকার পরামর্শ:\n` +
+    `• প্রতিদিন পর্যাপ্ত বিশুদ্ধ পানি (২.৫–৩ লিটার) পান করুন এবং ঘরের আশেপাশে জমে থাকা পানি পরিষ্কার রাখুন।\n` +
+    `• জ্বর বা শারীরিক সমস্যায় চিকিৎসকের পরামর্শ ছাড়া অ্যান্টিবায়োটিক বা অতিরিক্ত ব্যথানাশক খাবেন না।\n` +
+    `• সপ্তাহে অন্তত ৫ দিন ৩০ মিনিট হাঁটুন এবং নিয়মিত রক্তচাপ ও ব্লাড সুগার পরীক্ষা করুন।\n\n` +
+    `বিস্তারিত স্বাস্থ্য টিপস ও ডাক্তার সিরিয়ালের জন্য ভিজিট করুন:\nhttps://niramoy-health.netlify.app/health-tips`;
+
+  return sendWhatsAppMessage({ phone, message: tipMessage });
+}
+
 module.exports = {
   normalizePhoneNumber,
   getWhatsAppDirectLink,
   sendWhatsAppMessage,
   sendOtpWhatsApp,
+  sendFollowupHealthTipWhatsApp,
   sendAppointmentConfirmationWhatsApp,
   sendPharmacyExpiryAlertWhatsApp,
   maskPhone
