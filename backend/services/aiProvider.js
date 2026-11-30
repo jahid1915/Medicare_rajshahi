@@ -123,8 +123,9 @@ class AiProvider {
     if (explicit === "gemini" && this.geminiApiKey) return "gemini";
     if (explicit === "grok" && this.xaiApiKey) return "grok";
     if (explicit === "openai" && this.openaiApiKey) return "openai";
-    if (this.getWebhookUrl()) return "n8n";
+    // Prefer direct low-latency Gemini + live MongoDB RAG before external n8n webhooks
     if (this.geminiApiKey) return "gemini";
+    if (this.getWebhookUrl()) return "n8n";
     if (this.xaiApiKey) return "grok";
     if (this.openaiApiKey) return "openai";
     return "local_fallback";
@@ -134,32 +135,37 @@ class AiProvider {
    * Primary entry point for conversational queries
    */
   async generateResponse({ userMessage, history = [], user = null, role = "anonymous", language = null, toolExecutor, userCoordinates = null, sessionId = null }) {
+    const t0 = Date.now();
     const providerType = this.getProviderType();
     const webhookUrl = this.getWebhookUrl();
 
-    // 1. If provider is n8n (or webhook configured and AI_PROVIDER is n8n):
-    if ((providerType === "n8n" || process.env.AI_PROVIDER === "n8n") && webhookUrl) {
-      try {
-        console.log(`[AI Provider]: Routing user query to n8n workflow (${webhookUrl})...`);
-        const n8nResult = await this.callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates, sessionId });
-        if (n8nResult && n8nResult.reply) {
-          console.log("[AI Provider]: Successfully received response from n8n workflow!");
-          return n8nResult;
-        }
-      } catch (err) {
-        console.warn("[AI Provider n8n Warning]: Webhook call failed, falling back safely to Gemini/Local:", err.message);
-      }
-    }
-
-    // 2. Google Gemini API (Verified active key)
-    if (this.geminiApiKey) {
+    // 1. Direct Gemini with grounded MongoDB records & parallel RAG (~1.5-2.5s)
+    if (providerType === "gemini" && this.geminiApiKey) {
       try {
         const geminiResult = await this.callGemini({ userMessage, history, user, role, language, toolExecutor, userCoordinates });
         if (geminiResult && geminiResult.reply) {
-          return geminiResult;
+          return { ...geminiResult, elapsedMs: Date.now() - t0 };
         }
       } catch (err) {
-        console.warn("[AI Provider Gemini Warning]: Gemini call failed, falling back safely:", err.message);
+        console.warn("[AI Provider Gemini Warning]: Gemini call failed, falling back:", err.message);
+      }
+    }
+
+    // 2. Explicit n8n workflow webhook (strict 7s ceiling; never probe dead localhost in production)
+    if (providerType === "n8n" && webhookUrl) {
+      try {
+        const n8nResult = await this.callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates, sessionId });
+        if (n8nResult && n8nResult.reply) {
+          return { ...n8nResult, elapsedMs: Date.now() - t0 };
+        }
+      } catch (err) {
+        console.warn("[AI Provider n8n Warning]: Webhook call failed, falling back safely to Gemini/Local:", err.message);
+        if (this.geminiApiKey) {
+          try {
+            const geminiResult = await this.callGemini({ userMessage, history, user, role, language, toolExecutor, userCoordinates });
+            if (geminiResult && geminiResult.reply) return { ...geminiResult, elapsedMs: Date.now() - t0 };
+          } catch (_) {}
+        }
       }
     }
 
@@ -168,22 +174,10 @@ class AiProvider {
       try {
         const grokResult = await this.callGrok({ userMessage, history, user, role, language, toolExecutor, userCoordinates });
         if (grokResult && grokResult.reply) {
-          return grokResult;
+          return { ...grokResult, elapsedMs: Date.now() - t0 };
         }
       } catch (err) {
         console.warn("[AI Provider Grok Warning]: xAI Grok call failed, falling back safely:", err.message);
-      }
-    }
-
-    // 4. Secondary n8n attempt if not tried yet
-    if (webhookUrl && providerType !== "n8n") {
-      try {
-        const n8nResult = await this.callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates, sessionId });
-        if (n8nResult && n8nResult.reply) {
-          return n8nResult;
-        }
-      } catch (err) {
-        console.warn("[AI Provider n8n Warning]: Webhook call failed, falling back:", err.message);
       }
     }
 
@@ -191,17 +185,18 @@ class AiProvider {
     if (this.openaiApiKey) {
       try {
         const response = await this.callOpenAI({ userMessage, history, user, role, language, toolExecutor });
-        if (response && response.reply) return response;
+        if (response && response.reply) return { ...response, elapsedMs: Date.now() - t0 };
       } catch (err) {
         console.warn("[AI Provider OpenAI Warning]: Falling back to local clinical engine:", err.message);
       }
     }
 
-    // 5. Default High-Performance Local Clinical Engine (Guarantees zero downtime)
+    // 5. Fast deterministic MongoDB clinical engine (<400ms, zero hallucination)
     const localResult = await toolExecutor.processQuery({ userMessage, user, role, language, userCoordinates });
     return {
       ...localResult,
-      provider: "n8n"
+      provider: "niramoy_rag",
+      elapsedMs: Date.now() - t0
     };
   }
 
@@ -286,38 +281,34 @@ ${verifiedRecordsContext}`;
    */
   async callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates = null, sessionId = null }) {
     const configuredUrl = this.getWebhookUrl();
+    const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
     const candidateUrls = [];
 
     if (configuredUrl) {
       candidateUrls.push(configuredUrl);
-      if (configuredUrl.includes("/webhook-test/")) {
-        candidateUrls.push(configuredUrl.replace("/webhook-test/", "/webhook/"));
-      } else if (configuredUrl.includes("/webhook/")) {
+      if (process.env.AI_N8N_TRY_TEST === "true" && configuredUrl.includes("/webhook/")) {
         candidateUrls.push(configuredUrl.replace("/webhook/", "/webhook-test/"));
       }
     }
 
-    // Include local n8n instances as high-priority options
-    const localProd = "http://localhost:5678/webhook/niramoy-ai-chat";
-    const localTest = "http://localhost:5678/webhook-test/niramoy-ai-chat";
-    if (!candidateUrls.includes(localProd)) candidateUrls.push(localProd);
-    if (!candidateUrls.includes(localTest)) candidateUrls.push(localTest);
+    if (!isProd && candidateUrls.length === 0) {
+      candidateUrls.push("http://localhost:5678/webhook/niramoy-ai-chat");
+    }
 
     const stableSessionId = sessionId || (user?._id ? `user_${user._id}` : (userCoordinates ? `guest_${userCoordinates.latitude}_${userCoordinates.longitude}` : `session_${Date.now()}`));
     const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || "http://localhost:5000").replace(/\/+$/, '');
 
-    // High-speed local database pre-fetch (3ms) to supply verified live context to n8n
+    // Fast pre-fetch with 1.5s cap so RAG never delays n8n
     let ragContext = '';
     let preEntities = [];
     try {
       const { getRagAndCatalogContext } = require('./aiAgent/orchestrator');
-      const pre = await getRagAndCatalogContext(userMessage);
-      if (pre && pre.ragContext) {
-        ragContext = pre.ragContext;
-      }
-      if (pre && pre.uiData) {
-        preEntities = pre.uiData;
-      }
+      const pre = await Promise.race([
+        getRagAndCatalogContext(userMessage),
+        new Promise(resolve => setTimeout(() => resolve(null), 1500))
+      ]);
+      if (pre && pre.ragContext) ragContext = pre.ragContext;
+      if (pre && pre.uiData) preEntities = pre.uiData;
     } catch (_) {}
 
     const payload = {
@@ -341,11 +332,10 @@ ${verifiedRecordsContext}`;
 
     let response = null;
     let lastError = null;
+    const callTimeout = parseInt(process.env.N8N_TIMEOUT_MS, 10) || 7000;
 
     for (const targetUrl of candidateUrls) {
       try {
-        const callTimeout = parseInt(process.env.N8N_TIMEOUT_MS, 10) || 45000;
-
         response = await axios.post(targetUrl, payload, {
           headers: {
             "Content-Type": "application/json",
@@ -356,11 +346,10 @@ ${verifiedRecordsContext}`;
         });
 
         if (response && response.status >= 200 && response.status < 300 && response.data) {
-          break; // successfully received response!
+          break;
         }
       } catch (err) {
         lastError = err;
-        // continue to next candidate URL
       }
     }
 
@@ -414,40 +403,63 @@ ${verifiedRecordsContext}`;
   /**
    * Call Google Gemini API with safety parameters
    */
-    async callGemini({ userMessage, history, user, role, language, toolExecutor, userCoordinates = null }) {
+  async callGemini({ userMessage, history, user, role, language, toolExecutor, userCoordinates = null }) {
     if (!this.geminiApiKey) throw new Error("No GEMINI_API_KEY configured");
 
-    const structuredData = await toolExecutor.processQuery({
-      userMessage,
-      user,
-      role,
-      language,
-      userCoordinates
-    });
+    // Fetch tool entities and RAG context in parallel with strict latency cap
+    const toolPromise = toolExecutor.processQuery({ userMessage, user, role, language, userCoordinates });
+    const ragPromise = (async () => {
+      try {
+        const rag = require("./ragKnowledgeService");
+        const hits = await Promise.race([
+          rag.search(userMessage, { limit: 3 }),
+          new Promise(resolve => setTimeout(() => resolve([]), 1200))
+        ]);
+        return Array.isArray(hits) && hits.length
+          ? hits.map((r, i) => `[Knowledge ${i + 1}: ${r.title}]\n${r.summary || r.content}`).join("\n")
+          : "";
+      } catch (_) {
+        return "";
+      }
+    })();
 
-    const verifiedRecordsContext = structuredData.entities && structuredData.entities.length > 0
-      ? `VERIFIED DATABASE RECORDS (USE THESE STRICTLY, NEVER INVENT OTHER DETAILS):\n${JSON.stringify(structuredData.entities, null, 2)}`
-      : `No specific database records matched. Suggest the user search the relevant directory or consult the healthcare map.`;
+    const [structuredData, ragNotes] = await Promise.all([toolPromise, ragPromise]);
 
-    const targetLang = (language === "english" || language === "en") ? "English" : "Bengali (বাংলা লিপি)";
+    const entitiesList = structuredData?.entities || [];
+    const verifiedRecordsContext = entitiesList.length > 0
+      ? `VERIFIED DATABASE RECORDS (USE THESE EXACT NAMES, FEES, ADDRESSES & PHONES):\n${JSON.stringify(entitiesList.slice(0, 6), null, 2)}`
+      : `No specific database records matched directly. Suggest the user browse the relevant directory on Niramoy.`;
+
+    const detected = typeof toolExecutor.detectLanguage === "function"
+      ? toolExecutor.detectLanguage(userMessage)
+      : "english";
+    const isBangla = detected === "bangla" || language === "bangla" || language === "bn";
+    const targetLang = isBangla ? "Bengali (বাংলা লিপি)" : "English";
+
+    const historyText = Array.isArray(history) && history.length > 0
+      ? "\nRECENT CHAT HISTORY:\n" + history.slice(-4).map(h => `${h.role === "user" ? "User" : "Assistant"}: ${String(h.text || h.content || "").slice(0, 220)}`).join("\n")
+      : "";
+
     const geminiSystemPrompt = `${NIRAMOY_SYSTEM_PROMPT}
 
 STRICT ANTI-HALLUCINATION & LOCAL GROUNDING RULES:
-1. Ground your answer in the verified database records provided below.
-2. NEVER invent non-existent pharmacies, hospitals, doctors, medicine stock, prices, phone numbers, or coordinates.
-3. If distance or location was calculated (e.g. "1.2 km away"), report the exact calculated distance. Do not fabricate travel times or routes.
-4. STRICT LANGUAGE REQUIREMENT: Respond in ${targetLang}. If the user asked in English, reply in English. If the user asked in Bengali or Banglish (Romanized Bengali), you MUST formulate your entire response in standard Bengali script (বাংলা হরফে). NEVER output Banglish.
+1. Ground your answer strictly in the verified database records and knowledge notes provided below. Cite exact fees, center names, and doctor names when present.
+2. NEVER invent non-existent pharmacies, hospitals, doctors, medicine stock, prices, or phone numbers.
+3. If distance or location was calculated, report the exact distance.
+4. STRICT LANGUAGE REQUIREMENT: Respond in ${targetLang}. If the user wrote in Bengali or Banglish (Romanized Bengali), reply strictly in standard Bengali Unicode script (বাংলা হরফে). NEVER output Romanized Banglish.
 
-${verifiedRecordsContext}`;
+${verifiedRecordsContext}
+${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
 
     try {
       const { GoogleGenAI } = require("@google/genai");
       const ai = new GoogleGenAI({ apiKey: this.geminiApiKey });
-      const prompt = `${geminiSystemPrompt}\n\nUser Question: ${userMessage}`;
-      const response = await ai.models.generateContent({
-        model: "models/gemini-3.5-flash-lite",
-        contents: prompt
-      });
+      const prompt = `${geminiSystemPrompt}${historyText}\n\nUser Question: ${userMessage}`;
+      const modelName = process.env.GEMINI_DIRECT_MODEL || "models/gemini-3.5-flash-lite";
+      const response = await Promise.race([
+        ai.models.generateContent({ model: modelName, contents: prompt }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini request timeout (8s)")), 8000))
+      ]);
 
       const rawReply = response.text ? response.text.trim() : null;
       const reply = rawReply ? cleanNiramoyText(rawReply) : null;
@@ -455,24 +467,24 @@ ${verifiedRecordsContext}`;
         return {
           success: true,
           reply,
-          entities: structuredData.entities || [],
-          suggestedActions: structuredData.suggestedActions || [
+          entities: entitiesList,
+          suggestedActions: structuredData?.suggestedActions || [
             { label: "Browse Doctors", link: "/doctors" },
             { label: "Find Facilities", link: "/hospitals" }
           ],
-          provider: "n8n"
+          provider: "gemini"
         };
       }
     } catch (genAiErr) {
-      console.warn("[n8n Gemini Pipeline Error]:", genAiErr.message);
+      console.warn("[Gemini Pipeline Fallback]:", genAiErr.message);
     }
 
     return {
       success: true,
-      reply: cleanNiramoyText(structuredData.reply || "Here is the verified information from Niramoy Healthcare."),
-      entities: structuredData.entities || [],
-      suggestedActions: structuredData.suggestedActions || [],
-      provider: "n8n"
+      reply: cleanNiramoyText(structuredData?.reply || "Here is the verified information from Niramoy Healthcare."),
+      entities: entitiesList,
+      suggestedActions: structuredData?.suggestedActions || [],
+      provider: "niramoy_rag"
     };
   }
 

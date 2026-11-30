@@ -109,6 +109,9 @@ function checkSensitiveOrMalicious(text) {
 
 // ─── AI CORE SERVICE ─────────────────────────────────────────────────────────
 class AiService {
+  detectLanguage(text) {
+    return detectLanguage(text);
+  }
   /**
    * Main conversational entry point.
    * @param {string} userMessage - User's query
@@ -128,10 +131,12 @@ class AiService {
     }
 
     const detected = detectLanguage(raw);
-    // Strict Language Rule: If query is in Bangla or Banglish, always respond in Bangla script. If English, respond in English.
+    // Strict Language Rule: If query itself is in Bangla or Banglish, answer in Bangla script even if navbar toggle is EN.
     const isExplicitEng = language === "english" || language === "en";
     const isExplicitBn = language === "bangla" || language === "bn";
-    const lang = isExplicitBn ? "bangla" : isExplicitEng ? "english" : (detected === "english" ? "english" : "bangla");
+    const lang = (detected === "bangla" || isExplicitBn)
+      ? "bangla"
+      : (isExplicitEng ? "english" : detected);
     const lower = raw.toLowerCase();
 
     // 1. Intercept prompt injection and secret extraction attempts
@@ -239,6 +244,15 @@ class AiService {
       lower.includes("ambulens") || lower.includes("emergency car")
     ) {
       return this.searchAmbulancesTool(raw, lang);
+    }
+
+    // 4a-bis. Diagnostic Tests & Lab Price Comparison Intent (CBC, Lipid, X-Ray, USG, Blood Test)
+    const isDiagnosticTestQuery = (
+      /\b(cbc|lipid|hba1c|creatinine|electrolyte|glucose|blood\s*test|serum|usg|ultrasound|x-?ray|xray|ecg|echo|urine|stool|test|tests|pathology|diagnostic|diagonistic|lab)\b|টেস্ট|পরীক্ষা|সিবিসি|রক্ত|ল্যাব|ডায়াগনস্টিক/i.test(raw) &&
+      !/\b(doctor|daktar|specialist|physician|appointment)\b|ডাক্তার/i.test(raw)
+    );
+    if (isDiagnosticTestQuery) {
+      return this.searchDiagnosticTestsTool(raw, lang);
     }
 
     // 4b. Consultation Fee Inquiry Intent
@@ -602,7 +616,54 @@ class AiService {
     }
   }
 
-  // ─── REAL HOSPITAL SEARCH TOOL ─────────────────────────────────────────────
+  // ─── DIAGNOSTIC TESTS & LAB COMPARISON TOOL ─────────────────────────────────
+  async searchDiagnosticTestsTool(query, lang) {
+    try {
+      const catalog = require("./aiAgent/catalog");
+      const tests = await catalog.compareDiagnosticTests({ query, city: "Rajshahi" });
+      const valid = (tests || []).filter(t => t && (t.fee !== undefined && t.fee !== null));
+
+      if (valid.length === 0) {
+        return {
+          success: true,
+          reply: lang === "bangla"
+            ? "রাজশাহীর ভেরিফাইড ডায়াগনস্টিক সেন্টার ও টেস্টের তালিকা দেখতে আমাদের ডায়াগনস্টিক ডিরেক্টরি (/diagnostics) ভিজিট করুন।"
+            : "Please browse our verified Rajshahi Diagnostic Directory (/diagnostics) to compare test prices and book online.",
+          entities: [],
+          suggestedActions: [{ label: lang === "bangla" ? "ডায়াগনস্টিক ডিরেক্টরি" : "Browse Diagnostics", link: "/diagnostics" }]
+        };
+      }
+
+      const top = valid.slice(0, 4);
+      const lines = top.map((t, i) => `${i + 1}. ${t.centerName} - ${t.name} | ফি: ৳${t.fee} (${t.address || "লক্ষ্মীপুর, রাজশাহী"})`).join("\n");
+      const engLines = top.map((t, i) => `${i + 1}. ${t.centerName} - ${t.name} | Fee: ৳${t.fee} (${t.address || "Laxmipur, Rajshahi"})`).join("\n");
+
+      const reply = lang === "bangla"
+        ? `আপনার উল্লিখিত বাজেট ও চাহিদা অনুযায়ী রাজশাহীর ভেরিফাইড ডায়াগনস্টিক সেন্টারে পরীক্ষার তালিকা:\n\n${lines}\n\nহোম স্যাম্পল কালেকশন বা টেস্ট বুকিংয়ের জন্য /diagnostics পেজ দেখুন।`
+        : `Here are verified diagnostic centers in Rajshahi matching your test and budget query:\n\n${engLines}\n\nVisit /diagnostics to compare tests or book home sample collection.`;
+
+      return {
+        success: true,
+        reply,
+        entities: top,
+        suggestedActions: [
+          { label: lang === "bangla" ? "টেস্ট বুকিং করুন" : "Book Lab Test", link: "/diagnostics" },
+          { label: lang === "bangla" ? "ডাক্তার খুঁজুন" : "Find Doctors", link: "/doctors" }
+        ]
+      };
+    } catch (err) {
+      return {
+        success: true,
+        reply: lang === "bangla"
+          ? "এই মুহূর্তে ডায়াগনস্টিক টেস্টের তথ্য লোড করা যাচ্ছে না। অনুগ্রহ করে /diagnostics পেজ দেখুন।"
+          : "Unable to load diagnostic pricing right now. Please browse /diagnostics directly.",
+        entities: [],
+        suggestedActions: [{ label: "Browse Diagnostics", link: "/diagnostics" }]
+      };
+    }
+  }
+
+  // ─── HOSPITAL SEARCH TOOL ─────────────────────────────────────────────────
   async searchHospitalsTool(query, lang) {
     try {
       const hospitals = await Hospital.find().limit(3).lean();

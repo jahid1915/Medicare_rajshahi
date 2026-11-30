@@ -454,7 +454,7 @@ export default function FloatingAIAssistant() {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         entities,
         suggestedActions,
-        provider: res?.provider || 'n8n'
+        provider: res?.provider || 'niramoy_rag'
       };
 
       setMessages(prev => [...prev, aiMsg]);
@@ -824,7 +824,11 @@ export default function FloatingAIAssistant() {
                               border: '1px solid #a7f3d0'
                             }}
                           >
-                            {m.provider?.includes('local') ? '⚡ n8n AI' : '⚡ n8n Workflow'}
+                            {m.provider === 'n8n'
+                              ? '⚡ n8n Workflow'
+                              : m.provider === 'gemini'
+                              ? '⚡ Gemini RAG'
+                              : '⚡ Niramoy AI'}
                           </span>
                         )}
 

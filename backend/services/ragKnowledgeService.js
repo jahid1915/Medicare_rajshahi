@@ -724,7 +724,13 @@ ${m.description || `${m.brand_name} contains active ingredient ${m.generic_name}
     };
 
     const STOPWORDS = new Set(['in', 'the', 'at', 'of', 'for', 'and', 'or', 'a', 'an', 'to', 'is', 'are', 'doctor', 'daktar', 'specialist', 'hospital']);
-    const queryVec = this.generateDeterministicVector(cleanQuery);
+    const cacheKey = `${entityType || 'all'}:${lowerQ}`;
+    if (!this._searchCache) this._searchCache = new Map();
+    const cached = this._searchCache.get(cacheKey);
+    if (cached && Date.now() - cached.ts < 120000) {
+      return cached.results.slice(0, limit);
+    }
+
     const filter = { isActive: true };
     if (entityType) filter.entityType = entityType;
 
@@ -737,26 +743,38 @@ ${m.description || `${m.brand_name} contains active ingredient ${m.generic_name}
     const candidateTerms = discriminativeTerms.length ? discriminativeTerms : terms;
 
     if (candidateTerms.length) {
+      const escapedTerms = candidateTerms.slice(0, 6).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       filter.$or = [
         { tags: { $in: candidateTerms } },
-        { title: { $regex: candidateTerms.join('|'), $options: 'i' } },
-        { content: { $regex: candidateTerms.slice(0, 4).join('|'), $options: 'i' } }
+        { title: { $regex: escapedTerms.join('|'), $options: 'i' } },
+        { summary: { $regex: escapedTerms.slice(0, 4).join('|'), $options: 'i' } }
       ];
     }
 
-    let candidates = await RagKnowledgeChunk.find(filter).limit(60).lean();
+    const projection = '-embedding';
+    let candidates = await RagKnowledgeChunk.find(filter)
+      .select(projection)
+      .limit(24)
+      .maxTimeMS(1200)
+      .lean();
 
-    if (candidates.length < 5 && entityType) {
-      candidates = await RagKnowledgeChunk.find({ isActive: true, entityType }).limit(60).lean();
+    if (candidates.length < 3 && entityType) {
+      candidates = await RagKnowledgeChunk.find({ isActive: true, entityType })
+        .select(projection)
+        .limit(20)
+        .maxTimeMS(1200)
+        .lean();
     }
 
-    if (candidates.length < 3) {
-      candidates = await RagKnowledgeChunk.find({ isActive: true }).limit(60).lean();
+    if (candidates.length < 2) {
+      candidates = await RagKnowledgeChunk.find({ isActive: true })
+        .select(projection)
+        .limit(15)
+        .maxTimeMS(1200)
+        .lean();
     }
 
     const scored = candidates.map(chunk => {
-      let sim = this.cosineSimilarity(queryVec, chunk.embedding);
-      
       const lowerTitle = (chunk.title || '').toLowerCase();
       const lowerContent = (chunk.content || '').toLowerCase();
       const metadataSpec = (chunk.metadata?.specialty || '').toLowerCase();
@@ -770,7 +788,7 @@ ${m.description || `${m.brand_name} contains active ingredient ${m.generic_name}
       }
 
       const categoryBonus = chunk.entityType === entityType ? 0.25 : 0;
-      const score = Number((matchCount * 1.5 + sim * 0.5 + categoryBonus).toFixed(4));
+      const score = Number((matchCount * 1.5 + categoryBonus).toFixed(4));
       return {
         _id: chunk._id,
         entityType: chunk.entityType,
@@ -785,10 +803,17 @@ ${m.description || `${m.brand_name} contains active ingredient ${m.generic_name}
       };
     });
 
-    return scored
+    const finalResults = scored
       .filter(item => item.score >= minScore)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, limit);
+      .sort((a, b) => b.score - a.score);
+
+    if (this._searchCache.size >= 100) {
+      const oldestKey = this._searchCache.keys().next().value;
+      this._searchCache.delete(oldestKey);
+    }
+    this._searchCache.set(cacheKey, { ts: Date.now(), results: finalResults });
+
+    return finalResults.slice(0, limit);
   }
 
   /**

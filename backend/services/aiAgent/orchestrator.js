@@ -40,56 +40,77 @@ async function getRagAndCatalogContext(message) {
   let uiWidget = null;
   let uiData = null;
 
-  try {
-    // 1. Semantic & hybrid RAG search across 1,670+ indexed healthcare chunks
-    const ragResults = await ragKnowledgeService.search(message, { limit: 5 });
-    if (ragResults && ragResults.length > 0) {
-      ragContext = ragResults.map((r, i) => `[Source ${i + 1}: ${r.title}]\n${r.content || r.summary}`).join('\n\n');
-    }
+  const lower = String(message || '').toLowerCase();
 
-    // 2. Query live database records to attach rich interactive UI cards
-    const lower = message.toLowerCase();
-    if (/cbc|test|পরীক্ষা|ল্যাব|fee|দাম|খরচ|usg|x-ray|blood|diagonistic|ডায়াগনস্টিক/i.test(lower) && !/doctor|daktar|ডাক্তার/i.test(lower)) {
-      const tests = await catalog.compareDiagnosticTests({ query: message, city: 'Rajshahi' });
-      if (tests && tests.length > 0) {
-        const validTests = tests.filter(t => t.fee && Number(t.fee) > 0);
+  // Run semantic RAG (strict 1.4s ceiling) and live MongoDB catalog queries in parallel
+  const ragTask = Promise.race([
+    ragKnowledgeService.search(message, { limit: 4 }).catch(() => []),
+    new Promise(resolve => setTimeout(() => resolve([]), 1400))
+  ]);
+
+  const catalogTask = (async () => {
+    try {
+      if (/\b(cbc|lipid|hba1c|creatinine|electrolyte|glucose|blood\s*test|serum|usg|ultrasound|x-?ray|xray|ecg|echo|urine|stool|test|tests|pathology|diagnostic|diagonistic|lab)\b|পরীক্ষা|টেস্ট|সিবিসি|ল্যাব|ডায়াগনস্টিক/i.test(lower) && !/doctor|daktar|ডাক্তার/i.test(lower)) {
+        const tests = await catalog.compareDiagnosticTests({ query: message, city: 'Rajshahi' });
+        const validTests = (tests || []).filter(t => t.fee && Number(t.fee) > 0);
         if (validTests.length > 0) {
-          uiWidget = 'DIAGNOSTIC_CARDS';
-          uiData = validTests.slice(0, 4);
-          ragContext += '\n\n[Verified Live Diagnostic Center Records]:\n' + validTests.slice(0, 4).map(t => `- Test: ${t.name} at ${t.centerName}. Fee: ${t.fee} BDT. Address: ${t.address || 'Laxmipur, Rajshahi'}. Phone: ${t.phone || 'N/A'}`).join('\n');
+          return {
+            widget: 'DIAGNOSTIC_CARDS',
+            data: validTests.slice(0, 4),
+            context: '[Verified Live Diagnostic Center Records]:\n' + validTests.slice(0, 4).map(t => `- Test: ${t.name} at ${t.centerName}. Fee: ${t.fee} BDT. Address: ${t.address || 'Laxmipur, Rajshahi'}. Phone: ${t.phone || 'N/A'}`).join('\n')
+          };
+        }
+      } else if (/doctor|daktar|ডাক্তার|specialist|physician|surgeon|cardiolog|kidney|nephrol|কার্ডিওল|মেডিসিন|গাইনি|শিশু|অর্থোপেডিক|চক্ষু/i.test(lower)) {
+        const doctors = await catalog.searchDoctors({ specialty: message, query: message, city: 'Rajshahi' });
+        if (doctors && doctors.length > 0) {
+          return {
+            widget: 'DOCTOR_CARDS',
+            data: doctors.slice(0, 4),
+            context: '[Verified Live Doctor Records]:\n' + doctors.slice(0, 4).map(d => `- Dr. ${d.name} (${d.specialty}). Workplace: ${d.workplace}. Consultation Fee: ${d.consultation_fee || d.fee || 800} BDT`).join('\n')
+          };
+        }
+      } else if (/hospital|হাসপাতাল|icu|ccu|nicu|bed|বেড/i.test(lower)) {
+        const hospitals = await catalog.queryHospitalsAndBeds({ city: 'Rajshahi', facility: 'General' });
+        if (hospitals && hospitals.length > 0) {
+          return {
+            widget: 'HOSPITAL_CARDS',
+            data: hospitals.slice(0, 4),
+            context: '[Verified Live Hospital Records]:\n' + hospitals.slice(0, 4).map(h => `- ${h.name}. Address: ${h.address}. Total Beds: ${h.bedCapacityTotal || 'N/A'}`).join('\n')
+          };
+        }
+      } else if (/medicine|tablet|syrup|capsule|mg|oshudh|ওষুধ|ঔষধ|paracetamol|napa|alatrol/i.test(lower)) {
+        const meds = await catalog.searchMedicines({ query: message });
+        if (meds && meds.length > 0) {
+          return {
+            widget: 'MEDICINE_CARDS',
+            data: meds.slice(0, 4),
+            context: '[Verified Live Medicines]:\n' + meds.slice(0, 4).map(m => `- ${m.brand_name} (${m.generic_name} ${m.strength || ''})`).join('\n')
+          };
+        }
+      } else if (/ambulance|অ্যাম্বুলেন্স/i.test(lower)) {
+        const ambs = await catalog.ambulances({ vehicleType: 'Basic' });
+        if (ambs && ambs.length > 0) {
+          return {
+            widget: 'AMBULANCE_CARDS',
+            data: ambs.slice(0, 4),
+            context: '[Verified Ambulance Desks]:\n' + ambs.slice(0, 4).map(a => `- ${a.name || 'RMCH Ambulance'} (${a.phone || '0721-775094'})`).join('\n')
+          };
         }
       }
-    } else if (/doctor|daktar|ডাক্তার|specialist|physician|surgeon|cardiolog|kidney|nephrol|কার্ডিওল|মেডিসিন|গাইনি|শিশু|অর্থোপেডিক|চক্ষু/i.test(lower)) {
-      const doctors = await catalog.searchDoctors({ specialty: message, query: message, city: 'Rajshahi' });
-      if (doctors && doctors.length > 0) {
-        uiWidget = 'DOCTOR_CARDS';
-        uiData = doctors.slice(0, 4);
-        ragContext += '\n\n[Verified Live Doctor Records]:\n' + doctors.slice(0, 4).map(d => `- Dr. ${d.name} (${d.specialty}). Workplace: ${d.workplace}. Consultation Fee: ${d.consultation_fee || d.fee || 800} BDT`).join('\n');
-      }
-    } else if (/hospital|হাসপাতাল|icu|ccu|nicu|bed|বেড/i.test(lower)) {
-      const hospitals = await catalog.queryHospitalsAndBeds({ city: 'Rajshahi', facility: 'General' });
-      if (hospitals && hospitals.length > 0) {
-        uiWidget = 'HOSPITAL_CARDS';
-        uiData = hospitals.slice(0, 4);
-        ragContext += '\n\n[Verified Live Hospital Records]:\n' + hospitals.slice(0, 4).map(h => `- ${h.name}. Address: ${h.address}. Total Beds: ${h.bedCapacityTotal || 'N/A'}`).join('\n');
-      }
-    } else if (/medicine|tablet|syrup|capsule|mg|oshudh|ওষুধ|ঔষধ|paracetamol|napa|alatrol/i.test(lower)) {
-      const meds = await catalog.searchMedicines({ query: message });
-      if (meds && meds.length > 0) {
-        uiWidget = 'MEDICINE_CARDS';
-        uiData = meds.slice(0, 4);
-        ragContext += '\n\n[Verified Live Medicines]:\n' + meds.slice(0, 4).map(m => `- ${m.brand_name} (${m.generic_name} ${m.strength || ''})`).join('\n');
-      }
-    } else if (/ambulance|অ্যাম্বুলেন্স/i.test(lower)) {
-      const ambs = await catalog.ambulances({ vehicleType: 'Basic' });
-      if (ambs && ambs.length > 0) {
-        uiWidget = 'AMBULANCE_CARDS';
-        uiData = ambs.slice(0, 4);
-        ragContext += '\n\n[Verified Ambulance Desks]:\n' + ambs.slice(0, 4).map(a => `- ${a.name || 'RMCH Ambulance'} (${a.phone || '0721-775094'})`).join('\n');
-      }
+    } catch (err) {
+      console.error('[Catalog Context Fetch Error]:', err.message);
     }
-  } catch (err) {
-    console.error('[Pre-RAG Context Fetch Error]:', err.message);
+    return null;
+  })();
+
+  const [ragResults, catRes] = await Promise.all([ragTask, catalogTask]);
+  if (Array.isArray(ragResults) && ragResults.length > 0) {
+    ragContext = ragResults.map((r, i) => `[Source ${i + 1}: ${r.title}]\n${r.content || r.summary}`).join('\n\n');
+  }
+  if (catRes) {
+    uiWidget = catRes.widget;
+    uiData = catRes.data;
+    ragContext = ragContext ? `${ragContext}\n\n${catRes.context}` : catRes.context;
   }
 
   return { ragContext, uiWidget, uiData };
