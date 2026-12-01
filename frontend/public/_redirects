@@ -1,0 +1,5 @@
+# Proxy /api requests to Render backend
+/api/*  https://medicare-rajshahi.onrender.com/api/:splat  200!
+
+# SPA fallback so React Router paths work cleanly on refresh
+/*  /index.html  200
