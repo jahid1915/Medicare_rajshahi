@@ -8,6 +8,7 @@ import {
 import { RAJSHAHI_AREAS } from '../../config/rajshahiGeoConfig';
 import { hospitalsAPI, pharmaciesAPI } from '../../services/api';
 import NiramoyInteractiveMap from '../Map/NiramoyInteractiveMap';
+import { buildDirectionsUrl, isValidCoord, readSavedLocation } from '../../utils/geolocation';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Facilities', icon: Building2 },
@@ -256,6 +257,7 @@ export default function FacilityDirectoryPage() {
             </div>
 
             <NiramoyInteractiveMap
+              userLocation={readSavedLocation()}
               locations={filteredFacilities.map(fac => ({
                 id: fac.id,
                 name: fac.name,
@@ -267,7 +269,16 @@ export default function FacilityDirectoryPage() {
                 area: fac.area,
                 phone: fac.phone,
                 isVerified: fac.isVerified,
-                navigationUrl: `https://www.google.com/maps/dir/?api=1&destination=${fac.lat},${fac.lng}&travelmode=driving`,
+                navigationUrl: isValidCoord(fac.lat, fac.lng)
+                  ? buildDirectionsUrl({
+                      lat: fac.lat,
+                      lng: fac.lng,
+                      origin: readSavedLocation(),
+                      name: fac.name,
+                      area: fac.area,
+                      address: fac.address
+                    })
+                  : null,
                 link: fac.link
               }))}
               height="450px"

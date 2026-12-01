@@ -3,13 +3,26 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { payAppointment } from '../../services/agentApi';
 import { Phone, Navigation, CheckCircle2, Star, Calendar, Clock, MapPin, Building, ShieldCheck } from 'lucide-react';
+import { buildDirectionsUrl, isGoogleMapsUrl, readSavedLocation } from '../../utils/geolocation';
 
 const money = n => Number.isFinite(n) && n > 0 ? `৳${n}` : 'Fee on inquiry';
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
 
 function Contact({ data }) {
   const phone = String(data.emergency_phone || data.phone || '').replace(/[^+0-9]/g, '');
-  const navUrl = data.source_url || (data.latitude && data.longitude ? `https://www.google.com/maps/dir/?api=1&destination=${data.latitude},${data.longitude}` : (data.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.address)}` : ''));
+  const mapsCandidate = data.google_maps_url || (isGoogleMapsUrl(data.source_url) ? data.source_url : null);
+  const hasLocationTarget = Boolean(data.latitude && data.longitude) || Boolean(mapsCandidate) || Boolean(data.address);
+  const navUrl = hasLocationTarget
+    ? buildDirectionsUrl({
+        lat: data.latitude,
+        lng: data.longitude,
+        origin: readSavedLocation(),
+        googleMapsUrl: mapsCandidate,
+        name: data.name,
+        area: data.area,
+        address: data.address
+      })
+    : '';
   return (
     <div className="agent-actions">
       {phone && (

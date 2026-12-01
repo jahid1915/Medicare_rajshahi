@@ -7,6 +7,15 @@ import {
 import NiramoyInteractiveMap from './NiramoyInteractiveMap';
 import { RAJSHAHI_AREAS } from '../../config/rajshahiGeoConfig';
 import { BASE_URL } from '../../services/api';
+import LocationFallbackBar from '../Common/LocationFallbackBar';
+import {
+  buildDirectionsUrl,
+  formatGeolocationError,
+  isGoogleMapsUrl,
+  readSavedLocation,
+  requestUserLocation,
+  saveUserLocation
+} from '../../utils/geolocation';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Healthcare', icon: Building2 },
@@ -41,8 +50,8 @@ export default function HealthcareMapPage() {
   const [emergencyOnly, setEmergencyOnly] = useState(false);
 
   // User location state
-  const [userLocation, setUserLocation] = useState(null);
-  const [geoStatus, setGeoStatus] = useState('idle'); // 'idle' | 'prompting' | 'active' | 'denied' | 'unavailable'
+  const [userLocation, setUserLocation] = useState(() => readSavedLocation());
+  const [geoStatus, setGeoStatus] = useState(() => (readSavedLocation() ? 'active' : 'idle')); // 'idle' | 'prompting' | 'active' | 'denied' | 'unavailable'
   const [geoErrorMsg, setGeoErrorMsg] = useState('');
 
   // Selected item on map
@@ -124,55 +133,54 @@ export default function HealthcareMapPage() {
   }, [selectedArea, selectedRadius, open247Only, emergencyOnly]);
 
   // Request User Geolocation safely upon explicit click
-  const handleUseMyLocation = () => {
-    if (!navigator.geolocation) {
-      setGeoStatus('unavailable');
-      setGeoErrorMsg('Geolocation is not supported by your current browser.');
-      return;
-    }
-
+  const handleUseMyLocation = async () => {
     setGeoStatus('prompting');
     setGeoErrorMsg('');
 
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const coords = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude
-        };
-        setUserLocation(coords);
-        try { sessionStorage.setItem('niramoy_user_coords', JSON.stringify(coords)); } catch (_) {}
-        setGeoStatus('active');
-        fetchLocations(coords);
-        fetchLiveAmbulances(coords);
-      },
-      (err) => {
-        console.warn('[Geolocation Error]:', err);
-        if (err.code === 1) {
-          setGeoStatus('denied');
-          setGeoErrorMsg('Location permission was denied. You can still browse by selecting your area above or clicking on the map.');
-        } else if (err.code === 2) {
-          setGeoStatus('unavailable');
-          setGeoErrorMsg('Location information is currently unavailable from your device GPS.');
-        } else {
-          setGeoStatus('unavailable');
-          setGeoErrorMsg('Location request timed out. Please try again or select an area manually.');
-        }
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 60000
-      }
-    );
+    try {
+      const coords = await requestUserLocation({ timeout: 10000, maximumAge: 60000 });
+      setUserLocation(coords);
+      setGeoStatus('active');
+      fetchLocations(coords);
+      fetchLiveAmbulances(coords);
+    } catch (err) {
+      console.warn('[Geolocation Error]:', err);
+      setGeoStatus(err?.code === 1 ? 'denied' : 'unavailable');
+      setGeoErrorMsg(formatGeolocationError(err, false));
+    }
+  };
+
+  const handleSelectAreaPreset = (preset) => {
+    const saved = saveUserLocation({
+      lat: preset.lat,
+      lng: preset.lng,
+      presetId: preset.id,
+      source: 'preset',
+      labelEn: preset.labelEn,
+      labelBn: preset.labelBn
+    });
+    if (saved) {
+      setUserLocation(saved);
+      setGeoStatus('active');
+      setGeoErrorMsg('');
+      fetchLocations(saved);
+      fetchLiveAmbulances(saved);
+    }
   };
 
   // Allow setting manual user pin by clicking anywhere on the map
   const handleManualMapClick = (coords) => {
-    setUserLocation(coords);
+    const saved = saveUserLocation({
+      ...coords,
+      source: 'map',
+      labelEn: 'Map Pin',
+      labelBn: 'ম্যাপ পিন'
+    }) || coords;
+    setUserLocation(saved);
     setGeoStatus('active');
-    fetchLocations(coords);
-    fetchLiveAmbulances(coords);
+    setGeoErrorMsg('');
+    fetchLocations(saved);
+    fetchLiveAmbulances(saved);
   };
 
   // Combine locations and live ambulances
@@ -295,14 +303,16 @@ export default function HealthcareMapPage() {
         </div>
 
         {/* Location Alerts / Fallback Notice */}
-        {geoStatus === 'denied' && (
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 16px',
-            borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca',
-            color: '#b91c1c', fontSize: '0.84rem', marginBottom: '16px'
-          }}>
-            <AlertCircle size={18} style={{ flexShrink: 0 }} />
-            <span>{geoErrorMsg}</span>
+        {geoStatus !== 'active' && geoErrorMsg && (
+          <div style={{ marginBottom: '16px' }}>
+            <LocationFallbackBar
+              errorMessage={geoErrorMsg}
+              locating={geoStatus === 'prompting'}
+              onRetryGps={handleUseMyLocation}
+              onSelectPreset={handleSelectAreaPreset}
+              onDismiss={() => setGeoErrorMsg('')}
+              activePresetId={userLocation?.presetId || null}
+            />
           </div>
         )}
 
@@ -498,9 +508,15 @@ export default function HealthcareMapPage() {
             ) : (
               filteredItems.map(item => {
                 const isSelected = selectedLocationId && String(item.id) === String(selectedLocationId);
-                const navUrl = item.navigationUrl || (userLocation
-                  ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.latitude},${userLocation.longitude}&destination=${item.latitude},${item.longitude}&travelmode=driving`
-                  : `https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}&travelmode=driving`);
+                const navUrl = buildDirectionsUrl({
+                  lat: item.latitude,
+                  lng: item.longitude,
+                  origin: userLocation,
+                  googleMapsUrl: isGoogleMapsUrl(item.navigationUrl) ? item.navigationUrl : null,
+                  name: item.name,
+                  area: item.area,
+                  address: item.address
+                });
 
                 return (
                   <div

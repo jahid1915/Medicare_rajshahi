@@ -27,6 +27,16 @@ import {
 } from "lucide-react";
 import { pharmaciesAPI } from "../../services/api";
 import { useLanguage } from "../../i18n";
+import LocationFallbackBar from "../Common/LocationFallbackBar";
+import {
+  buildDirectionsUrl,
+  clearSavedLocation,
+  formatGeolocationError,
+  isValidCoord,
+  readSavedLocation,
+  requestUserLocation,
+  saveUserLocation
+} from "../../utils/geolocation";
 
 export default function PharmacyDirectory() {
   const { isBangla, formatNumber } = useLanguage();
@@ -50,7 +60,7 @@ export default function PharmacyDirectory() {
   const [currentPage, setCurrentPage] = useState(1);
 
   // Geolocation state
-  const [userLocation, setUserLocation] = useState(null);
+  const [userLocation, setUserLocation] = useState(() => readSavedLocation());
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState("");
 
@@ -144,46 +154,40 @@ export default function PharmacyDirectory() {
   };
 
   // "Share My Location" Handler (Phase 6)
-  const handleShareLocation = () => {
+  const handleShareLocation = async () => {
     setGeoError("");
-    if (!navigator.geolocation) {
-      setGeoError(
-        isBangla
-          ? "আপনার ব্রাউজার ভৌগোলিক অবস্থান সমর্থন করে না।"
-          : "Geolocation is not supported by your browser."
-      );
-      return;
-    }
-
     setGeoLoading(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const coords = {
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude
-        };
-        setUserLocation(coords);
-        setGeoLoading(false);
-        setSortBy("nearest");
-        fetchPharmacies(1, coords);
-      },
-      (err) => {
-        setGeoLoading(false);
-        let msg = isBangla ? "লোকেশন অ্যাক্সেস পাওয়া যায়নি।" : "Location access was denied or unavailable.";
-        if (err.code === 1) {
-          msg = isBangla
-            ? "লোকেশন পারমিশন দেওয়া হয়নি। আপনি এলাকা নির্বাচন করে ফার্মেসি দেখতে পারেন।"
-            : "Location permission denied. You can still browse and filter by area.";
-        } else if (err.code === 3) {
-          msg = isBangla ? "লোকেশন পেতে অতিরিক্ত সময় লেগেছে।" : "Location request timed out. Please try again.";
-        }
-        setGeoError(msg);
-      },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
-    );
+    try {
+      const coords = await requestUserLocation({ timeout: 12000, maximumAge: 60000 });
+      setUserLocation(coords);
+      setSortBy("nearest");
+      fetchPharmacies(1, coords);
+    } catch (err) {
+      setGeoError(formatGeolocationError(err, isBangla));
+    } finally {
+      setGeoLoading(false);
+    }
+  };
+
+  const handleSelectAreaPreset = (preset) => {
+    const saved = saveUserLocation({
+      lat: preset.lat,
+      lng: preset.lng,
+      presetId: preset.id,
+      source: 'preset',
+      labelEn: preset.labelEn,
+      labelBn: preset.labelBn
+    });
+    if (saved) {
+      setUserLocation(saved);
+      setGeoError("");
+      setSortBy("nearest");
+      fetchPharmacies(1, saved);
+    }
   };
 
   const handleClearLocation = () => {
+    clearSavedLocation();
     setUserLocation(null);
     setSortBy("default");
     fetchPharmacies(1, null);
@@ -203,14 +207,16 @@ export default function PharmacyDirectory() {
 
   // Build Directions URL (Phase 8)
   const getDirectionsUrl = (pharmacy) => {
-    if (pharmacy.hasVerifiedCoordinates && pharmacy.latitude && pharmacy.longitude) {
-      if (userLocation && userLocation.latitude && userLocation.longitude) {
-        return `https://www.google.com/maps/dir/?api=1&origin=${userLocation.latitude},${userLocation.longitude}&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving`;
-      }
-      return `https://www.google.com/maps/dir/?api=1&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving`;
-    }
-    // Search fallback if coordinates not verified
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pharmacy.name + ", " + pharmacy.area + ", Rajshahi, Bangladesh")}`;
+    const hasCoords = (pharmacy.hasVerifiedCoordinates ?? true) && isValidCoord(pharmacy.latitude, pharmacy.longitude);
+    return buildDirectionsUrl({
+      lat: hasCoords ? pharmacy.latitude : null,
+      lng: hasCoords ? pharmacy.longitude : null,
+      origin: userLocation,
+      googleMapsUrl: pharmacy.google_maps_url,
+      name: pharmacy.name,
+      area: pharmacy.area,
+      address: pharmacy.address
+    });
   };
 
   // Categories list
@@ -436,7 +442,9 @@ export default function PharmacyDirectory() {
               >
                 <CheckCircle2 size={16} color="#16a34a" />
                 <span style={{ fontWeight: 700 }}>
-                  {isBangla ? "লোকেশন শেয়ার করা হয়েছে (নিকটবর্তী আগে)" : "Location Shared (Nearest First)"}
+                  {userLocation.source === 'preset'
+                    ? (isBangla ? `${userLocation.labelBn} (নিকটবর্তী আগে)` : `Near ${userLocation.labelEn} (Nearest First)`)
+                    : (isBangla ? "লোকেশন শেয়ার করা হয়েছে (নিকটবর্তী আগে)" : "Location Shared (Nearest First)")}
                 </span>
                 <button
                   type="button"
@@ -461,28 +469,17 @@ export default function PharmacyDirectory() {
 
         {/* Location Notification Alert */}
         {geoError && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.6rem",
-              background: "#fffbeb",
-              border: "1px solid #fde68a",
-              padding: "0.6rem 1rem",
-              borderRadius: "8px",
-              color: "#92400e",
-              fontSize: "0.85rem",
-              marginBottom: "1rem"
-            }}
-          >
-            <AlertCircle size={16} />
-            <span>{geoError}</span>
-            <button
-              onClick={() => setGeoError("")}
-              style={{ marginLeft: "auto", background: "none", border: "none", cursor: "pointer", color: "#92400e" }}
-            >
-              ✕
-            </button>
+          <div style={{ marginBottom: "1rem" }}>
+            <LocationFallbackBar
+              errorMessage={geoError}
+              isBangla={isBangla}
+              locating={geoLoading}
+              onRetryGps={handleShareLocation}
+              onSelectPreset={handleSelectAreaPreset}
+              onDismiss={() => setGeoError("")}
+              activePresetId={userLocation?.presetId || null}
+              tone="warning"
+            />
           </div>
         )}
 

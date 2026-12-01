@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { BASE_URL } from '../../services/api';
+import { readSavedLocation, requestUserLocation } from '../../utils/geolocation';
 import './BloodBank.css';
 
 const API = BASE_URL;
@@ -114,17 +115,18 @@ export default function BloodBankPage() {
 
   // Fetch initial geolocation
   useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          setUserCoords({
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude
-          });
-        },
-        err => console.log('Location access not granted, using Rajshahi defaults')
-      );
+    const saved = readSavedLocation();
+    if (saved) {
+      setUserCoords({ lat: saved.lat, lng: saved.lng });
+      return;
     }
+    requestUserLocation({ timeout: 8000, maximumAge: 120000 })
+      .then((coords) => {
+        if (coords) setUserCoords({ lat: coords.lat, lng: coords.lng });
+      })
+      .catch(() => {
+        // Silently fall back to Rajshahi defaults if browser GPS is blocked/unavailable
+      });
   }, []);
 
   // Fetch Organizations Directory

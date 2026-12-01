@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { buildDirectionsUrl, isGoogleMapsUrl, isValidCoord } from '../../utils/geolocation';
 
 // Default center: Rajshahi Medical Hub (RMCH)
 const RAJSHAHI_CENTER = [24.3722, 88.6042];
@@ -218,10 +219,9 @@ export default function NiramoyInteractiveMap({
     }
 
     locations.forEach(loc => {
-      if (loc.latitude == null || loc.longitude == null) return;
+      if (!isValidCoord(loc.latitude, loc.longitude)) return;
       const lat = parseFloat(loc.latitude);
       const lng = parseFloat(loc.longitude);
-      if (isNaN(lat) || isNaN(lng)) return;
 
       bounds.push([lat, lng]);
 
@@ -235,9 +235,15 @@ export default function NiramoyInteractiveMap({
       });
 
       // Rich styled popup matching Niramoy aesthetic
-      const navUrl = loc.navigationUrl || (userLocation
-        ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.latitude},${userLocation.longitude}&destination=${lat},${lng}&travelmode=driving`
-        : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`);
+      const navUrl = buildDirectionsUrl({
+        lat,
+        lng,
+        origin: userLocation,
+        googleMapsUrl: isGoogleMapsUrl(loc.navigationUrl) ? loc.navigationUrl : null,
+        name: loc.name,
+        area: loc.area,
+        address: loc.address
+      });
 
       const popupContent = `
         <div style="

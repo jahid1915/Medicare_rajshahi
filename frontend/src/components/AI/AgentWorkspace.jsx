@@ -13,6 +13,7 @@ import { agentAction, streamAgent, uploadPrescription } from '../../services/age
 import AgentCards from './AgentCards';
 import AgentMarkdown from './AgentMarkdown';
 import VoiceRecorder, { formatDuration } from './VoiceRecorder';
+import { formatGeolocationError, readSavedLocation, requestUserLocation } from '../../utils/geolocation';
 import './AgentWorkspace.css';
 
 export default function AgentWorkspace({ embedded = false }) {
@@ -32,7 +33,10 @@ export default function AgentWorkspace({ embedded = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(null);
   const [preview, setPreview] = useState(null);
-  const [coordinates, setCoordinates] = useState(null);
+  const [coordinates, setCoordinates] = useState(() => {
+    const saved = readSavedLocation();
+    return saved ? { latitude: saved.lat, longitude: saved.lng } : null;
+  });
   const [localTheme, setLocalTheme] = useState(() => localStorage.getItem('niramoy-ai-theme') || 'light');
 
   const session = useRef(null);
@@ -627,16 +631,14 @@ export default function AgentWorkspace({ embedded = false }) {
               <button
                 className={`agent-location ${coordinates ? 'active' : ''}`}
                 disabled={busy}
-                onClick={() => {
-                  if (!navigator.geolocation) {
-                    setError(isBangla ? 'এই ব্রাউজারে লোকেশন পাওয়া যাচ্ছে না।' : 'Location is unavailable in this browser.');
-                    return;
+                onClick={async () => {
+                  setError('');
+                  try {
+                    const coords = await requestUserLocation({ timeout: 10000, maximumAge: 60000 });
+                    setCoordinates({ latitude: coords.latitude, longitude: coords.longitude });
+                  } catch (err) {
+                    setError(formatGeolocationError(err, isBangla));
                   }
-                  navigator.geolocation.getCurrentPosition(
-                    p => setCoordinates({ latitude: p.coords.latitude, longitude: p.coords.longitude }),
-                    () => setError(isBangla ? 'লোকেশন শেয়ার করা যায়নি। মেসেজে আপনার শহর উল্লেখ করুন।' : 'Location could not be shared. Enter your city in the message.'),
-                    { timeout: 10000, maximumAge: 60000 }
-                  );
                 }}
               >
                 <MapPin size={13} />

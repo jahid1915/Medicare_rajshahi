@@ -10,6 +10,7 @@ import AppointmentBookingModal from './AppointmentBookingModal';
 import VideoConsultationModal from './VideoConsultationModal';
 import { useLanguage } from '../../i18n';
 import { BASE_URL } from '../../services/api';
+import { buildDirectionsUrl, readSavedLocation } from '../../utils/geolocation';
 
 const API = BASE_URL;
 
@@ -69,9 +70,18 @@ function DoctorAvatar({ src, name, size = 110 }) {
 
 // ─── Chamber Sub-Card ─────────────────────────────────────────────────────
 function ChamberCard({ chamber, index, isBangla, t }) {
-  const mapUrl = chamber.google_map || (chamber.address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(chamber.address + ', Rajshahi, Bangladesh')}`
-    : null);
+  const hasMapTarget = Boolean(chamber.google_map || chamber.address || chamber.hospital_name || chamber.clinic_name);
+  const mapUrl = hasMapTarget
+    ? buildDirectionsUrl({
+        lat: chamber.latitude,
+        lng: chamber.longitude,
+        origin: readSavedLocation(),
+        googleMapsUrl: chamber.google_map,
+        name: chamber.hospital_name || chamber.clinic_name,
+        area: chamber.area,
+        address: chamber.address
+      })
+    : null;
 
   const phoneNumbers = chamber.appointment_numbers?.length > 0
     ? chamber.appointment_numbers

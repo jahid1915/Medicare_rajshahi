@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { pharmaciesAPI } from "../../services/api";
 import { useCart } from "../../context/CartContext";
+import { buildDirectionsUrl, isValidCoord, readSavedLocation } from "../../utils/geolocation";
 
 const CATEGORIES = [
   "All",
@@ -264,11 +265,15 @@ export default function PharmacyDetail() {
             {/* Directions & Call Action Row */}
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
               <a
-                href={
-                  pharmacy.hasVerifiedCoordinates && pharmacy.latitude && pharmacy.longitude
-                    ? `https://www.google.com/maps/dir/?api=1&destination=${pharmacy.latitude},${pharmacy.longitude}&travelmode=driving`
-                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pharmacy.name + ", " + pharmacy.area + ", Rajshahi, Bangladesh")}`
-                }
+                href={buildDirectionsUrl({
+                  lat: pharmacy.hasVerifiedCoordinates && isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.latitude : null,
+                  lng: pharmacy.hasVerifiedCoordinates && isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.longitude : null,
+                  origin: readSavedLocation(),
+                  googleMapsUrl: pharmacy.google_maps_url,
+                  name: pharmacy.name,
+                  area: pharmacy.area,
+                  address: pharmacy.address
+                })}
                 target="_blank"
                 rel="noreferrer"
                 style={{

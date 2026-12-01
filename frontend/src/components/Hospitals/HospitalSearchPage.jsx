@@ -11,6 +11,17 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n";
 import { hospitalsAPI } from "../../services/api";
 import HeroImageCrossfade from "../Common/HeroImageCrossfade";
+import LocationFallbackBar from "../Common/LocationFallbackBar";
+import {
+  buildDirectionsUrl,
+  clearSavedLocation,
+  formatGeolocationError,
+  haversineDistanceKm,
+  isValidCoord,
+  readSavedLocation,
+  requestUserLocation,
+  saveUserLocation
+} from "../../utils/geolocation";
 
 const HOSPITAL_CAROUSEL_IMAGES = [
   {
@@ -63,20 +74,6 @@ const BED_OPTIONS = [
   { label: "500+ Beds", value: 500 }
 ];
 
-// Haversine straight-line distance formula
-function haversineDistanceKm(lat1, lon1, lat2, lon2) {
-  if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
-  const R = 6371; // Earth radius in km
-  const dLat = (lat2 - lat1) * (Math.PI / 180);
-  const dLon = (lon2 - lon1) * (Math.PI / 180);
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
 function formatKm(km) {
   if (km == null || isNaN(km)) return null;
   if (km < 1) return `${Math.round(km * 1000)} m`;
@@ -109,11 +106,15 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
   const imagingServices = hospital.imaging_diagnostic_services || [];
   const wards = hospital.wards_and_cabins || {};
 
-  const directionsUrl = userCoords && hospital.latitude && hospital.longitude
-    ? `https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&origin=${userCoords.lat},${userCoords.lng}&travelmode=driving`
-    : hospital.latitude && hospital.longitude
-    ? `https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&travelmode=driving`
-    : hospital.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.name + ' Rajshahi')}`;
+  const directionsUrl = buildDirectionsUrl({
+    lat: hospital.latitude,
+    lng: hospital.longitude,
+    origin: userCoords,
+    googleMapsUrl: hospital.google_maps_url,
+    name: hospital.name,
+    area: hospital.area,
+    address: hospital.address
+  });
 
   const facilitiesList = [
     { label: isBangla ? "জরুরী বিভাগ (২৪/৭)" : "Emergency (24/7)", active: hospital.has_emergency, icon: AlertTriangle, color: "#dc2626" },
@@ -631,17 +632,21 @@ function HospitalCard({ hospital, userCoords, onView, onOpenModal }) {
   const doctorCount = hospital.doctor_count || (Array.isArray(hospital.doctor_ids) ? hospital.doctor_ids.length : 0);
   const specialties = hospital.specialties || hospital.services || [];
 
-  const distanceKm = userCoords && hospital.latitude && hospital.longitude
+  const distanceKm = userCoords && isValidCoord(hospital.latitude, hospital.longitude)
     ? haversineDistanceKm(userCoords.lat, userCoords.lng, hospital.latitude, hospital.longitude)
     : hospital.distanceKm;
 
   const distanceLabel = formatKm(distanceKm);
 
-  const directionsUrl = userCoords && hospital.latitude && hospital.longitude
-    ? `https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&origin=${userCoords.lat},${userCoords.lng}&travelmode=driving`
-    : hospital.latitude && hospital.longitude
-    ? `https://www.google.com/maps/dir/?api=1&destination=${hospital.latitude},${hospital.longitude}&travelmode=driving`
-    : hospital.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.name + ' Rajshahi')}`;
+  const directionsUrl = buildDirectionsUrl({
+    lat: hospital.latitude,
+    lng: hospital.longitude,
+    origin: userCoords,
+    googleMapsUrl: hospital.google_maps_url,
+    name: hospital.name,
+    area: hospital.area,
+    address: hospital.address
+  });
 
   return (
     <div
@@ -901,7 +906,7 @@ export default function HospitalSearchPage({ onViewHospital }) {
   const [filterVerified, setFilterVerified] = useState(false);
 
   // Live Location
-  const [userCoords, setUserCoords] = useState(null);
+  const [userCoords, setUserCoords] = useState(() => readSavedLocation());
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState(null);
 
@@ -930,28 +935,34 @@ export default function HospitalSearchPage({ onViewHospital }) {
     return () => { mounted = false; };
   }, []);
 
-  const handleShareLocation = () => {
-    if (!navigator.geolocation) {
-      setGeoError(isBangla ? "আপনার ব্রাউজার লোকেশন সাপোর্ট করে না" : "Geolocation not supported by browser");
-      return;
-    }
+  const handleShareLocation = async () => {
     setGeoLoading(true);
     setGeoError(null);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setUserCoords({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude
-        });
-        setGeoLoading(false);
-        setSortBy("distance");
-      },
-      (err) => {
-        setGeoLoading(false);
-        setGeoError(isBangla ? "লোকেশন অ্যাক্সেস পাওয়া যায়নি" : "Location permission denied");
-      },
-      { timeout: 10000, enableHighAccuracy: true }
-    );
+    try {
+      const coords = await requestUserLocation({ timeout: 10000, maximumAge: 60000 });
+      setUserCoords(coords);
+      setSortBy("distance");
+    } catch (err) {
+      setGeoError(formatGeolocationError(err, isBangla));
+    } finally {
+      setGeoLoading(false);
+    }
+  };
+
+  const handleSelectAreaPreset = (preset) => {
+    const saved = saveUserLocation({
+      lat: preset.lat,
+      lng: preset.lng,
+      presetId: preset.id,
+      source: 'preset',
+      labelEn: preset.labelEn,
+      labelBn: preset.labelBn
+    });
+    if (saved) {
+      setUserCoords(saved);
+      setGeoError(null);
+      setSortBy("distance");
+    }
   };
 
   // Compute area distribution with center counts
@@ -1150,11 +1161,33 @@ export default function HospitalSearchPage({ onViewHospital }) {
                 {geoLoading
                   ? (isBangla ? 'অবস্থান খোঁজা হচ্ছে...' : 'Locating GPS...')
                   : userCoords
-                  ? (isBangla ? '✓ লাইভ লোকেশন সক্রিয়' : '✓ Live Location Active')
+                  ? (userCoords.source === 'preset'
+                    ? (isBangla ? `✓ ${userCoords.labelBn}` : `✓ Near ${userCoords.labelEn}`)
+                    : (isBangla ? '✓ লাইভ লোকেশন সক্রিয়' : '✓ Live Location Active'))
                   : (isBangla ? 'আমার অবস্থান শেয়ার করুন' : 'Share My Location')}
               </button>
-              {geoError && <span style={{ fontSize: '0.74rem', color: '#ef4444' }}>{geoError}</span>}
+              {userCoords && (
+                <button
+                  type="button"
+                  onClick={() => { clearSavedLocation(); setUserCoords(null); setSortBy("recommended"); }}
+                  style={{
+                    padding: '9px 14px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700,
+                    background: '#ffffff', color: '#64748b', border: '1.5px solid #e2e8f0', cursor: 'pointer'
+                  }}
+                >
+                  {isBangla ? 'রিসেট' : 'Reset'}
+                </button>
+              )}
             </div>
+            <LocationFallbackBar
+              errorMessage={geoError}
+              isBangla={isBangla}
+              locating={geoLoading}
+              onRetryGps={handleShareLocation}
+              onSelectPreset={handleSelectAreaPreset}
+              onDismiss={() => setGeoError(null)}
+              activePresetId={userCoords?.presetId || null}
+            />
           </div>
 
           {/* Right Column: HeroImageCrossfade (4 unique hospital images, 1s smooth transition) */}

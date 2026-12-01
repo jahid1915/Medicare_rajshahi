@@ -53,6 +53,17 @@ import confetti from 'canvas-confetti';
 import { diagnosticsAPI, appointmentsAPI } from '../../services/api';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import HeroImageCrossfade from '../Common/HeroImageCrossfade';
+import LocationFallbackBar from '../Common/LocationFallbackBar';
+import {
+  buildDirectionsUrl,
+  clearSavedLocation,
+  formatGeolocationError,
+  haversineDistanceKm as sharedHaversineKm,
+  isValidCoord,
+  readSavedLocation,
+  requestUserLocation,
+  saveUserLocation
+} from '../../utils/geolocation';
 import './DiagnosticCenterView.css';
 
 const DIAGNOSTIC_CAROUSEL_IMAGES = [
@@ -147,16 +158,8 @@ const CATEGORIES_LIST = [
 
 // Haversine distance
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
-  if (!lat1 || !lon1 || !lat2 || !lon2) return null;
-  const R = 6371;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return parseFloat((R * c).toFixed(2));
+  const dist = sharedHaversineKm(lat1, lon1, lat2, lon2);
+  return dist === null ? null : parseFloat(dist.toFixed(2));
 }
 
 export default function DiagnosticCenterView() {
@@ -201,7 +204,7 @@ export default function DiagnosticCenterView() {
   const [centerSortBy, setCenterSortBy] = useState('recommended'); // 'recommended' | 'distance' | 'rating' | 'reviews' | 'alpha'
 
   // User Live Geolocation
-  const [userLocation, setUserLocation] = useState(null);
+  const [userLocation, setUserLocation] = useState(() => readSavedLocation());
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState(null);
 
@@ -349,59 +352,56 @@ export default function DiagnosticCenterView() {
   }, [fetchTestCatalog]);
 
   // Request browser geolocation for live distance & navigation
-  const handleRequestLocation = () => {
-    if (!navigator.geolocation) {
-      setLocationError(isBangla ? 'আপনার ব্রাউজারে লোকেশন সার্ভিস উপলব্ধ নেই।' : 'Geolocation is not supported by your browser.');
-      return;
-    }
-
+  const handleRequestLocation = async () => {
     setLocating(true);
     setLocationError(null);
 
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const coords = {
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude
-        };
-        setUserLocation(coords);
-        setLocating(false);
-        setCenterSortBy('distance');
-      },
-      (err) => {
-        setLocating(false);
-        let msg = isBangla ? 'লোকেশন অনুমতি পাওয়া যায়নি।' : 'Location permission denied.';
-        if (err.code === err.TIMEOUT) {
-          msg = isBangla ? 'লোকেশন শনাক্ত করতে সময় বেশি লেগেছে।' : 'Location request timed out.';
-        }
-        setLocationError(msg);
-      },
-      { timeout: 10000, enableHighAccuracy: true }
-    );
+    try {
+      const coords = await requestUserLocation({ timeout: 10000, maximumAge: 60000 });
+      setUserLocation(coords);
+      setCenterSortBy('distance');
+    } catch (err) {
+      setLocationError(formatGeolocationError(err, isBangla));
+    } finally {
+      setLocating(false);
+    }
+  };
+
+  const handleSelectAreaPreset = (preset) => {
+    const saved = saveUserLocation({
+      lat: preset.lat,
+      lng: preset.lng,
+      presetId: preset.id,
+      source: 'preset',
+      labelEn: preset.labelEn,
+      labelBn: preset.labelBn
+    });
+    if (saved) {
+      setUserLocation(saved);
+      setLocationError(null);
+      setCenterSortBy('distance');
+    }
   };
 
   // Generate directions URL
   const getDirectionsUrl = (center) => {
-    if (center.google_maps_url) {
-      if (userLocation) {
-        return `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${center.latitude},${center.longitude}`;
-      }
-      return center.google_maps_url;
-    }
-    const dest = center.latitude && center.longitude
-      ? `${center.latitude},${center.longitude}`
-      : encodeURIComponent(`${center.name}, ${center.address || 'Rajshahi'}`);
-    if (userLocation) {
-      return `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${dest}`;
-    }
-    return `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+    if (!center) return buildDirectionsUrl({ origin: userLocation });
+    return buildDirectionsUrl({
+      lat: center.latitude,
+      lng: center.longitude,
+      origin: userLocation,
+      googleMapsUrl: center.google_maps_url,
+      name: center.name || center.centerName,
+      area: center.area,
+      address: center.address
+    });
   };
 
   // Calculate live distances for centers
   const centersWithDistance = useMemo(() => {
     return centers.map(c => {
       let dist = null;
-      if (userLocation && c.latitude && c.longitude) {
+      if (userLocation && isValidCoord(c.latitude, c.longitude)) {
         dist = calculateDistanceKm(userLocation.lat, userLocation.lng, c.latitude, c.longitude);
       }
       return {
@@ -797,14 +797,16 @@ export default function DiagnosticCenterView() {
                   {locating
                     ? (isBangla ? 'অবস্থান খোঁজা হচ্ছে...' : 'Locating GPS...')
                     : userLocation
-                    ? (isBangla ? '✓ নিকটবর্তী দূরত্ব সক্রিয়' : '✓ Live GPS Distance')
+                    ? (userLocation.source === 'preset'
+                      ? (isBangla ? `✓ ${userLocation.labelBn}` : `✓ Near ${userLocation.labelEn}`)
+                      : (isBangla ? '✓ নিকটবর্তী দূরত্ব সক্রিয়' : '✓ Live GPS Distance'))
                     : (isBangla ? 'আমার অবস্থান ব্যবহার করুন' : 'Share My Location')}
                 </span>
               </button>
 
               {userLocation && (
                 <button
-                  onClick={() => { setUserLocation(null); setCenterSortBy('recommended'); }}
+                  onClick={() => { clearSavedLocation(); setUserLocation(null); setCenterSortBy('recommended'); }}
                   title="Reset location"
                   style={{
                     padding: '11px 18px',
@@ -865,24 +867,16 @@ export default function DiagnosticCenterView() {
           </div>
         </div>
 
-        {/* Location Notice / Error Alert */}
-        {locationError && (
-          <div style={{
-            marginTop: '16px',
-            fontSize: '0.82rem',
-            color: '#DC2626',
-            background: 'rgba(239, 68, 68, 0.08)',
-            padding: '10px 16px',
-            borderRadius: '12px',
-            border: '1px solid rgba(239, 68, 68, 0.25)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <AlertCircle size={16} />
-            <span>{locationError}</span>
-          </div>
-        )}
+        {/* Location Notice / Error Alert & Rajshahi Area Fallback */}
+        <LocationFallbackBar
+          errorMessage={locationError}
+          isBangla={isBangla}
+          locating={locating}
+          onRetryGps={handleRequestLocation}
+          onSelectPreset={handleSelectAreaPreset}
+          onDismiss={() => setLocationError(null)}
+          activePresetId={userLocation?.presetId || null}
+        />
       </div>
 
       {/* ═══ 2. MODERN FLOATING CAPSULE TABS ═══ */}
@@ -2502,17 +2496,28 @@ export default function DiagnosticCenterView() {
                         </a>
                       )}
 
-                      {c.navigationUrl && (
-                        <a
-                          href={c.navigationUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn btn-secondary text-xs py-1.5 px-3 rounded-lg flex items-center gap-1 font-bold text-blue-600"
-                        >
-                          <Navigation size={11} />
-                          <span>{isBangla ? 'দিকনির্দেশনা' : 'Directions'}</span>
-                        </a>
-                      )}
+                      {(() => {
+                        const compNavUrl = buildDirectionsUrl({
+                          lat: c.latitude,
+                          lng: c.longitude,
+                          origin: userLocation,
+                          googleMapsUrl: c.navigationUrl,
+                          name: c.centerName,
+                          area: c.area,
+                          address: c.address
+                        });
+                        return compNavUrl ? (
+                          <a
+                            href={compNavUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-secondary text-xs py-1.5 px-3 rounded-lg flex items-center gap-1 font-bold text-blue-600"
+                          >
+                            <Navigation size={11} />
+                            <span>{isBangla ? 'দিকনির্দেশনা' : 'Directions'}</span>
+                          </a>
+                        ) : null;
+                      })()}
 
                       <button
                         onClick={() => handleBookTestDirectly(compareModalTest, c)}
