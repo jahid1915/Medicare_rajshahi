@@ -186,8 +186,9 @@ async function scanWithGeminiVision(files) {
     new Set(
       [
         process.env.GEMINI_VISION_MODEL,
-        "gemini-2.5-flash",
-        "gemini-2.0-flash"
+        "gemini-3.8-flash",
+        "gemini-3.5-flash",
+        "gemini-flash-latest"
       ].filter(Boolean)
     )
   );
@@ -309,7 +310,7 @@ async function enrichFromMedicineCatalog(extracted) {
     const words = String(extracted.otherInfo)
       .split(/[\s|,;/]+/)
       .map((w) => w.replace(/[^a-zA-Z0-9-]/g, "").trim())
-      .filter((w) => w.length >= 4 && !/^(tablet|capsule|syrup|drops|pharma|limited|beximco|square|incepta|batch|expiry|price)$/i.test(w))
+      .filter((w) => w.length >= 4 && /^[a-zA-Z]/.test(w) && !/^(tablet|capsule|syrup|drops|suspension|injection|cream|ointment|pharma|pharmaceuticals|limited|beximco|square|incepta|renata|healthcare|aristopharma|eskayef|opsonin|acme|radiant|batch|expiry|price|strip|pack|medicine|medical|bangladesh|dhaka|care|health|dose|dosage|each|contains|store|below|keep|children)$/i.test(w))
       .slice(0, 8);
     for (const w of words) {
       const m = await Medicine.findOne({

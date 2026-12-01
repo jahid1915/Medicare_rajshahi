@@ -5,12 +5,12 @@
             Pure White (#FFFFFF), Soft Mint/Cyan (#F0F8FA / #EAF8FA), Deep Navy (#0F2A42)
    ========================================================================== */
 
-/* ── 1. Floating Launcher Button ── */
+/* ── 1. Floating Launcher Button (Clear above Netlify badge) ── */
 .niramoy-ai-launcher {
-  position: fixed;
-  bottom: 98px;
-  right: 22px;
-  z-index: 2147483000;
+  position: fixed !important;
+  bottom: 118px !important;
+  right: 22px !important;
+  z-index: 2147483000 !important;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -68,13 +68,13 @@
 /* ── 2. Main Chatbot Window (Translucent Gradient Glassmorphism) ── */
 .niramoy-ai-window {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 10000;
+  bottom: 88px;
+  right: 22px;
+  z-index: 2147483000;
   width: 420px;
   max-width: calc(100vw - 32px);
-  height: 610px;
-  max-height: calc(100vh - 48px);
+  height: min(600px, calc(100vh - 112px));
+  max-height: calc(100vh - 112px);
   /* Luminous translucent gradient allows underlying page to softly shine through */
   background: 
     radial-gradient(circle at 10% 12%, rgba(8, 127, 140, 0.18) 0%, transparent 45%),
@@ -873,6 +873,11 @@
 
 /* ── 15. Responsive Layout on Mobile ── */
 @media (max-width: 640px) {
+  .niramoy-ai-launcher {
+    bottom: 118px !important;
+    right: 16px !important;
+  }
+
   .niramoy-ai-window {
     inset: 0 !important;
     width: 100% !important;

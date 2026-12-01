@@ -1268,10 +1268,10 @@
 
 /* ─── Floating Launcher Circular FAB (Lifted clear above Netlify badge with gentle float) ─── */
 .agent-launch {
-  position: fixed;
-  right: 22px;
-  bottom: 98px;
-  z-index: 2147483000;
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 118px !important;
+  z-index: 2147483000 !important;
   width: 56px;
   height: 56px;
   min-width: 56px;
@@ -1490,8 +1490,8 @@
   }
 
   .agent-launch {
-    right: 16px;
-    bottom: 106px;
+    right: 16px !important;
+    bottom: 118px !important;
     width: 52px;
     height: 52px;
     min-width: 52px;
