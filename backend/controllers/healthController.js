@@ -1128,6 +1128,13 @@ exports.passport = wrap(async (req, res) => {
  * affecting Patient ID or stored medical documents.
  */
 exports.regenerateQR = wrap(async (req, res) => {
+  // Capture previous active primary share before revoking so selected reports/prescriptions are never lost
+  const prevShare = await HealthShare.findOne({
+    patient: req.user._id,
+    isPrimaryPersonalQR: true,
+    revokedAt: null
+  }).sort({ createdAt: -1 }).lean();
+
   // Revoke existing primary shares
   await HealthShare.updateMany(
     { patient: req.user._id, isPrimaryPersonalQR: true, revokedAt: null },
@@ -1135,20 +1142,36 @@ exports.regenerateQR = wrap(async (req, res) => {
   );
 
   const rawToken = crypto.randomBytes(32).toString("base64url");
-  const { recordIds = [], prescriptionIds = [], fields = FIELDS, label } = req.body || {};
+  const body = req.body || {};
+  let finalRecordIds = Array.isArray(body.recordIds) ? body.recordIds : null;
+  let finalRxIds = Array.isArray(body.prescriptionIds) ? body.prescriptionIds : null;
+
+  if (!finalRecordIds) {
+    finalRecordIds = prevShare?.recordIds?.length
+      ? prevShare.recordIds
+      : await HealthRecord.find({ patient: req.user._id, deletedAt: null }).distinct("publicId");
+  }
+  if (!finalRxIds) {
+    finalRxIds = prevShare?.prescriptionIds?.length
+      ? prevShare.prescriptionIds
+      : await Prescription.find({ patient_id: req.user._id }).distinct("_id");
+  }
+
+  const fields = Array.isArray(body.fields) && body.fields.length ? body.fields : (prevShare?.fields?.length ? prevShare.fields : FIELDS);
+  const label = body.label || prevShare?.label || "Personal Medical Health Passport";
 
   const newShare = await HealthShare.create({
     publicId: crypto.randomUUID(),
     patient: req.user._id,
     rawToken: rawToken,
     tokenHash: hash(rawToken),
-    label: label || "Personal Medical Health Passport",
+    label,
     isPrimaryPersonalQR: true,
-    accessModePolicy: "doctor_approval_required",
-    allowEmergencyRequests: true,
-    recordIds: Array.isArray(recordIds) ? recordIds : [],
-    prescriptionIds: Array.isArray(prescriptionIds) ? prescriptionIds : [],
-    fields: Array.isArray(fields) && fields.length ? fields : FIELDS,
+    accessModePolicy: prevShare?.accessModePolicy || "doctor_approval_required",
+    allowEmergencyRequests: prevShare?.allowEmergencyRequests ?? true,
+    recordIds: finalRecordIds,
+    prescriptionIds: finalRxIds,
+    fields,
     expiresAt: new Date(Date.now() + 365 * 24 * 3600000)
   });
 
