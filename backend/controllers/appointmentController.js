@@ -9,6 +9,7 @@ const { generateAppointmentPdf } = require("../services/pdfService");
 const { sendOtpEmail, sendAppointmentConfirmationEmail } = require("../services/emailService");
 const { sendOtpWhatsApp, sendAppointmentConfirmationWhatsApp } = require("../services/whatsappService");
 const { normalizePhoneNumber } = require("../services/smsService");
+const { createAndInitiateAppointmentPayment } = require("./paymentController");
 
 function buildPhoneCandidates(rawPhone) {
   if (!rawPhone) return { normalizedPhone: null, candidates: [] };
@@ -865,7 +866,9 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       emergencyContact,
       bloodGroup,
       consultationReason,
-      symptoms
+      symptoms,
+      paymentMethod,
+      payment_method
     } = req.body;
 
     const rawEmail = (email || patientEmail || patient_email || "").trim().toLowerCase();
@@ -1025,7 +1028,20 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       }
     }
 
-    // ── 4. ATOMIC SLOT AVAILABILITY CHECK IN MONGODB ──────────────────────
+    const rawPayMethod = String(paymentMethod || payment_method || "").trim().toLowerCase();
+    const wantsOnlinePayment = ["sslcommerz", "online", "card", "bkash", "nagad"].includes(rawPayMethod);
+
+    // ── 4. EXPIRE STALE HOLDS & ATOMIC SLOT AVAILABILITY CHECK ─────────────
+    await Appointment.updateMany(
+      {
+        doctorId: doctor._id,
+        appointmentDate: { $gte: startOfDay, $lte: endOfDay },
+        status: "PENDING_PAYMENT",
+        holdExpiresAt: { $lte: new Date() }
+      },
+      { $set: { status: "EXPIRED", paymentStatus: "FAILED" } }
+    ).catch(() => {});
+
     const slotConflict = await Appointment.findOne({
       doctorId: doctor._id,
       appointmentDate: { $gte: startOfDay, $lte: endOfDay },
@@ -1065,17 +1081,23 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       resolvedPatientEmail = resolvedPatientEmail || patientUser.email || null;
     }
 
-    // ── 6. CREATE CONFIRMED APPOINTMENT IN MONGODB ────────────────────────
-    const serialNumber = `NRM-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    // ── 6. CREATE APPOINTMENT (HOLD IF ONLINE PAYMENT, CONFIRMED IF PAY AT CHAMBER) ──
     const appointmentId = `APT-${Date.now()}`;
-    const fee = branch?.consultationFee || doctor.consultation_fee || 800;
+    const fee = Number(branch?.consultationFee || doctor.consultation_fee || 800);
+    if (wantsOnlinePayment && (!Number.isFinite(fee) || fee <= 0)) {
+      return errorResponse(res, "Appointment has no valid server-priced consultation fee for online payment.", 422);
+    }
+
+    const serialNumber = wantsOnlinePayment
+      ? undefined
+      : `NRM-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const pdfAccess = createPdfAccessToken();
     let insertedAppt;
     try {
       insertedAppt = await Appointment.create({
         appointmentId,
-        serialNumber,
+        ...(serialNumber ? { serialNumber } : {}),
         patientId,
         doctorId: doctor._id,
         branchId: branch?._id || null,
@@ -1086,8 +1108,9 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         consultationType: consultationType || consultation_type || "In-person Consultation",
         consultationFee: fee,
         currency: "BDT",
-        status: "CONFIRMED",
-        paymentStatus: "UNPAID",
+        status: wantsOnlinePayment ? "PENDING_PAYMENT" : "CONFIRMED",
+        paymentStatus: wantsOnlinePayment ? "PENDING" : "UNPAID",
+        ...(wantsOnlinePayment ? { holdExpiresAt: new Date(Date.now() + 15 * 60 * 1000) } : {}),
         patientName: effectivePatientName,
         patientEmail: resolvedPatientEmail,
         patientPhone: effectivePatientPhone || null,
@@ -1112,6 +1135,64 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         );
       }
       throw createErr;
+    }
+
+    // ── 6B. IF ONLINE PAYMENT SELECTED: INITIATE SSLCOMMERZ BEFORE CONFIRMING ──
+    if (wantsOnlinePayment) {
+      const paySession = await createAndInitiateAppointmentPayment({
+        appointment: insertedAppt,
+        customer: {
+          id: patientId,
+          name: effectivePatientName,
+          email: resolvedPatientEmail,
+          phone: effectivePatientPhone,
+          address: address || "Rajshahi, Bangladesh"
+        },
+        doctor,
+        branch,
+        actor: req.user || { id: patientId, role: "patient", name: effectivePatientName }
+      });
+
+      if (!paySession.success || !paySession.gatewayPageUrl) {
+        await Appointment.findByIdAndDelete(insertedAppt._id).catch(() => {});
+        return errorResponse(
+          res,
+          paySession.reason || "Failed to connect to SSLCOMMERZ payment gateway. Please try again.",
+          paySession.statusCode || 502,
+          "PAYMENT_GATEWAY_UNAVAILABLE"
+        );
+      }
+
+      const pendingPublic = insertedAppt.toObject();
+      delete pendingPublic.pdfAccessTokenHash;
+      delete pendingPublic.pdfAccessTokenExpiresAt;
+
+      return successResponse(
+        res,
+        {
+          requiresPayment: true,
+          paymentMethod: "sslcommerz",
+          gatewayPageUrl: paySession.gatewayPageUrl,
+          paymentUrl: paySession.gatewayPageUrl,
+          transactionId: paySession.transactionId,
+          isSandbox: paySession.isSandbox,
+          appointment: {
+            ...pendingPublic,
+            doctor: {
+              name: doctor.name,
+              specialty: doctor.specialty,
+              designation: doctor.designation,
+              workplace: doctor.workplace
+            },
+            branch
+          },
+          pdfDownloadUrl: `/api/appointments/${insertedAppt._id}/pdf`,
+          pdfAccessToken: pdfAccess.token,
+          status: "PENDING_PAYMENT"
+        },
+        "OTP verified. Redirecting to SSLCommerz payment gateway to complete booking.",
+        201
+      );
     }
 
     // ── 7. GENERATE PDF VOUCHER STRICTLY FROM CONFIRMED RECORD ───────────
@@ -1209,6 +1290,8 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         pdfAccessToken: pdfAccess.token,
         emailDelivered: emailSuccess,
         whatsappDelivered: whatsappSuccess,
+        requiresPayment: false,
+        paymentMethod: "pay_at_chamber",
         status: "CONFIRMED"
       },
       "Appointment confirmed successfully!",

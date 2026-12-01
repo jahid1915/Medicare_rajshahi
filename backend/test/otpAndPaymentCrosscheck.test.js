@@ -439,3 +439,139 @@ test('5. emailService prioritizes Resend HTTP API when RESEND_API_KEY is configu
     if (prevFrom !== undefined) process.env.RESEND_FROM = prevFrom; else delete process.env.RESEND_FROM;
   }
 });
+
+test('6. Appointment OTP booking with paymentMethod=sslcommerz holds PENDING_PAYMENT, requires gateway redirect before confirming, and confirms only after IPN', async () => {
+  const patient = seededUsers.patient;
+  const patientToken = jwt.sign(
+    { id: String(patient._id), _id: String(patient._id), role: 'patient', name: patient.name, email: patient.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+  const apptDate = '2026-12-22';
+  const slot = '05:40 PM';
+  const otpHash = crypto.createHash('sha256').update('778899').digest('hex');
+
+  await OtpVerification.create({
+    email: 'sslpatient@example.com',
+    otp_hash: otpHash,
+    purpose: 'APPOINTMENT_BOOKING',
+    expires_at: new Date(Date.now() + 10 * 60 * 1000),
+    metadata: {
+      channel: 'email',
+      doctorId: String(seededDoctor._id),
+      branchId: '',
+      appointmentDate: apptDate,
+      timeSlot: slot
+    }
+  });
+
+  const origInitSession = sslcommerzService.initSession.bind(sslcommerzService);
+  const origValidateOrder = sslcommerzService.validateOrder.bind(sslcommerzService);
+
+  sslcommerzService.initSession = async () => ({
+    success: true,
+    gatewayPageUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/prepay789',
+    paymentUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/prepay789',
+    sessionKey: 'SESS_PREPAY_789'
+  });
+  sslcommerzService.validateOrder = async ({ transactionId }) => ({
+    success: true,
+    status: 'VALID',
+    bankTranId: 'BANK_PREPAY_789',
+    riskLevel: '0',
+    raw: { tran_id: transactionId, status: 'VALID' }
+  });
+
+  try {
+    const confirmRes = await request(app)
+      .post('/api/appointments/confirm-with-otp')
+      .set('Authorization', `Bearer ${patientToken}`)
+      .send({
+        channel: 'email',
+        email: 'sslpatient@example.com',
+        otp: '778899',
+        doctorId: seededDoctor._id,
+        appointmentDate: apptDate,
+        timeSlot: slot,
+        patientName: patient.name,
+        paymentMethod: 'sslcommerz'
+      });
+
+    assert.equal(confirmRes.status, 201);
+    assert.equal(confirmRes.body.data.requiresPayment, true);
+    assert.equal(confirmRes.body.data.status, 'PENDING_PAYMENT');
+    assert.equal(confirmRes.body.data.gatewayPageUrl, 'https://sandbox.sslcommerz.com/EasyCheckOut/prepay789');
+    assert.ok(confirmRes.body.data.transactionId);
+
+    const apptId = confirmRes.body.data.appointment._id;
+    const heldAppt = await Appointment.findById(apptId);
+    assert.equal(heldAppt.status, 'PENDING_PAYMENT', 'Must NOT confirm appointment before SSLCommerz payment finishes');
+    assert.equal(heldAppt.paymentStatus, 'PENDING');
+    assert.ok(!heldAppt.serialNumber, 'Serial number must NOT be issued prior to payment');
+
+    // Now simulate SSLCommerz IPN completion
+    const tranId = confirmRes.body.data.transactionId;
+    const ipnRes = await request(app)
+      .post('/api/payments/sslcommerz/ipn')
+      .send({ tran_id: tranId, val_id: `VAL_${tranId}`, status: 'VALID' });
+    assert.equal(ipnRes.status, 200);
+    assert.equal(ipnRes.body.success, true);
+
+    const finalized = await Appointment.findById(apptId);
+    assert.equal(finalized.status, 'CONFIRMED');
+    assert.equal(finalized.paymentStatus, 'PAID');
+    assert.ok(finalized.serialNumber, 'Serial number must be issued after SSLCommerz verification');
+  } finally {
+    sslcommerzService.initSession = origInitSession;
+    sslcommerzService.validateOrder = origValidateOrder;
+  }
+});
+
+test('7. Diagnostic SSLCommerz checkout initiates payment session and redirects /success callback to /diagnostics', async () => {
+  const origInitSession = sslcommerzService.initSession.bind(sslcommerzService);
+  const origValidateOrder = sslcommerzService.validateOrder.bind(sslcommerzService);
+
+  sslcommerzService.initSession = async () => ({
+    success: true,
+    gatewayPageUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/diag123',
+    paymentUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/diag123',
+    sessionKey: 'SESS_DIAG_123'
+  });
+  sslcommerzService.validateOrder = async ({ transactionId }) => ({
+    success: true,
+    status: 'VALID',
+    bankTranId: 'BANK_DIAG_123',
+    riskLevel: '0',
+    raw: { tran_id: transactionId, status: 'VALID' }
+  });
+
+  try {
+    const diagRes = await request(app)
+      .post('/api/payments/sslcommerz/diagnostic-initiate')
+      .send({
+        centerName: 'Medipath Diagnostic Complex, Rajshahi',
+        tests: [{ name: 'Complete Blood Count (CBC)', fee: 550 }],
+        isHomeCollection: true,
+        preferredDate: '2026-12-24',
+        preferredTime: '08:30 AM',
+        patientName: 'Guest Diagnostic Patient',
+        patientPhone: '01711223344',
+        collectionAddress: 'Kazihata, Rajshahi'
+      });
+
+    assert.equal(diagRes.status, 200);
+    assert.equal(diagRes.body.data.amount, 700, 'Expected 550 test fee + 150 server home collection charge');
+    assert.equal(diagRes.body.data.gatewayPageUrl, 'https://sandbox.sslcommerz.com/EasyCheckOut/diag123');
+
+    const tranId = diagRes.body.data.transactionId;
+    const successRedirect = await request(app)
+      .post('/api/payments/sslcommerz/success')
+      .send({ tran_id: tranId, val_id: `VAL_${tranId}`, status: 'VALID' });
+
+    assert.equal(successRedirect.status, 302);
+    assert.match(successRedirect.headers.location, /\/diagnostics\?payment=success&tran_id=/);
+  } finally {
+    sslcommerzService.initSession = origInitSession;
+    sslcommerzService.validateOrder = origValidateOrder;
+  }
+});

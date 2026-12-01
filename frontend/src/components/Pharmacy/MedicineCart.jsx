@@ -138,15 +138,17 @@ export default function MedicineCart({ isDrawer = false, onCloseDrawer = null })
         try {
           const payRes = await paymentsAPI.initiateSslCommerz({ pharmacyOrderId: orderRes.data._id });
           const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
-          if (gatewayUrl) {
-            window.location.href = gatewayUrl;
-            return;
+          if (!gatewayUrl) {
+            throw new Error("SSLCommerz gateway URL unavailable");
           }
+          window.location.href = gatewayUrl;
+          return;
         } catch (payErr) {
           setErrorMap((prev) => ({
             ...prev,
-            [pId]: `Order #${orderRes.data.order_number} placed, but SSLCommerz redirect failed: ${payErr.message}. Pay anytime from My Orders.`
+            [pId]: `Order #${orderRes.data.order_number} held, but SSLCommerz redirect failed: ${payErr.message}. Pay from My Orders to confirm.`
           }));
+          return;
         }
       }
 

@@ -237,9 +237,62 @@ export default function DiagnosticCenterView() {
   // Checkout & Payment Modals
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState('bkash');
+  const [paymentMethod, setPaymentMethod] = useState('sslcommerz');
   const [mobilePaymentNumber, setMobilePaymentNumber] = useState('');
   const [paymentProcessing, setPaymentProcessing] = useState(false);
+
+  // Handle SSLCommerz return callback on /diagnostics?payment=success|failed|cancelled&tran_id=...
+  useEffect(() => {
+    const paymentStatusParam = searchParams.get('payment');
+    const tranIdParam = searchParams.get('tran_id');
+    if (!paymentStatusParam) return;
+
+    setActiveTab('booking');
+    if (paymentStatusParam === 'success') {
+      let draft = null;
+      if (tranIdParam && typeof window !== 'undefined') {
+        try {
+          const raw = window.sessionStorage.getItem(`niramoy_diag_pending_${tranIdParam}`);
+          if (raw) {
+            draft = JSON.parse(raw);
+            window.sessionStorage.removeItem(`niramoy_diag_pending_${tranIdParam}`);
+          }
+        } catch (_) {}
+      }
+      setBookingError('');
+      setBookingConfirmed({
+        id: tranIdParam || 'SSL-VERIFIED',
+        centerName: draft?.centerName || selectedCenter?.name || 'Diagnostic Center',
+        patientName: draft?.patientName || user?.name || (isBangla ? 'রোগী' : 'Patient'),
+        patientPhone: draft?.patientPhone || user?.phone || '',
+        collectionAddress: draft?.collectionAddress || '',
+        tests: draft?.tests || [],
+        isHomeCollection: draft?.isHomeCollection ?? true,
+        preferredDate: draft?.preferredDate || preferredDate,
+        preferredTime: draft?.preferredTime || preferredTime,
+        totalAmount: draft?.totalAmount ?? 0,
+        paymentMethod: 'sslcommerz',
+        paymentStatus: isBangla ? 'পরিশোধিত (SSLCommerz যাচাইকৃত)' : 'Paid Online (SSLCommerz Verified)',
+        transactionId: tranIdParam || 'SSL-VERIFIED',
+        status: 'Confirmed'
+      });
+    } else if (paymentStatusParam === 'failed' || paymentStatusParam === 'cancelled') {
+      const reason = searchParams.get('reason');
+      setBookingError(
+        paymentStatusParam === 'cancelled'
+          ? (isBangla ? 'SSLCommerz পেমেন্ট বাতিল করা হয়েছে। বুকিং নিশ্চিত হয়নি।' : 'SSLCommerz payment was cancelled. Your booking was not confirmed.')
+          : (reason || (isBangla ? 'SSLCommerz পেমেন্ট ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'SSLCommerz payment failed. Please try again.'))
+      );
+    }
+
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('payment');
+      next.delete('tran_id');
+      next.delete('reason');
+      return next;
+    }, { replace: true });
+  }, [searchParams]);
 
   // Sync patient info from authenticated user
   useEffect(() => {
@@ -630,10 +683,62 @@ export default function DiagnosticCenterView() {
 
   const handleExecutePaymentAndConfirm = async () => {
     try {
+      setBookingError('');
       setPaymentProcessing(true);
-      const activeName = patientName.trim() || user?.name || 'Tanvir Ahmed';
-      const activePhone = patientPhone.trim() || user?.phone || mobilePaymentNumber.trim() || '01711000005';
-      const activeAddress = isHomeCollection ? (collectionAddress.trim() || user?.address || 'Laxmipur, Rajshahi') : (selectedCenter.address || 'Rajshahi');
+      const activeName = patientName.trim() || user?.name || '';
+      const activePhone = patientPhone.trim() || user?.phone || mobilePaymentNumber.trim() || '';
+      const activeAddress = isHomeCollection ? (collectionAddress.trim() || user?.address || 'Rajshahi') : (selectedCenter.address || 'Rajshahi');
+
+      if (!activeName || !activePhone) {
+        setBookingError(isBangla ? 'রোগীর নাম এবং মোবাইল নম্বর আবশ্যক।' : 'Patient name and mobile number are required.');
+        return;
+      }
+
+      if (paymentMethod !== 'cod') {
+        const payRes = await paymentsAPI.initiateDiagnosticSslCommerz({
+          centerId: selectedCenter?._id || selectedCenter?.id,
+          centerName: selectedCenter?.name,
+          tests: selectedTests.map(t => ({
+            id: t._id || t.id,
+            name: t.name,
+            fee: Number(t.price || t.fee || 0)
+          })),
+          isHomeCollection,
+          preferredDate,
+          preferredTime,
+          patientName: activeName,
+          patientPhone: activePhone,
+          patientEmail: user?.email || '',
+          collectionAddress: activeAddress
+        });
+
+        const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
+        if (!gatewayUrl) {
+          throw new Error(isBangla ? 'SSLCommerz গেটওয়ে URL পাওয়া যায়নি।' : 'SSLCommerz gateway URL unavailable.');
+        }
+
+        if (payRes?.data?.transactionId && typeof window !== 'undefined') {
+          try {
+            window.sessionStorage.setItem(
+              `niramoy_diag_pending_${payRes.data.transactionId}`,
+              JSON.stringify({
+                centerName: selectedCenter?.name,
+                patientName: activeName,
+                patientPhone: activePhone,
+                collectionAddress: activeAddress,
+                tests: selectedTests.map(t => ({ name: t.name, fee: t.price || t.fee || 0 })),
+                isHomeCollection,
+                preferredDate,
+                preferredTime,
+                totalAmount: payRes?.data?.amount ?? total
+              })
+            );
+          } catch (_) {}
+        }
+
+        window.location.href = gatewayUrl;
+        return;
+      }
 
       const bookingId = `DIAG-${Date.now().toString().slice(-6)}`;
       const newBooking = {
@@ -647,45 +752,12 @@ export default function DiagnosticCenterView() {
         preferredDate,
         preferredTime,
         totalAmount: total,
-        paymentMethod,
-        paymentStatus: paymentMethod === 'cod' ? (isBangla ? 'নগদ সংগ্রহকালে প্রদেয়' : 'Cash on Collection') : (isBangla ? 'পরিশোধিত (ভেরিফাইড)' : 'Paid Online (Verified)'),
-        transactionId: paymentMethod !== 'cod' ? `TXN-${paymentMethod.toUpperCase()}-${Math.floor(100000 + Math.random() * 900000)}` : 'COD-DIRECT',
+        paymentMethod: 'cod',
+        paymentStatus: isBangla ? 'নগদ সংগ্রহকালে প্রদেয়' : 'Cash on Collection',
+        transactionId: 'COD-DIRECT',
         date: new Date().toISOString().split('T')[0],
         status: 'Confirmed'
       };
-
-      let createdAppointment = null;
-      if (isAuthenticated) {
-        try {
-          const createRes = await appointmentsAPI.create({
-            hospital_id: selectedCenter._id || selectedCenter.id,
-            appointment_date: preferredDate,
-            appointment_time: preferredTime,
-            type: isHomeCollection ? 'home_sample_collection' : 'diagnostic_test',
-            notes: `Tests: ${selectedTests.map(t => t.name).join(', ')}. Mode: ${isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}. Fee: ৳${total}. Payment: ${paymentMethod.toUpperCase()}`,
-            patient_name: activeName,
-            patient_phone: activePhone
-          });
-          createdAppointment = createRes?.data?.appointment || createRes?.data || null;
-        } catch (apptErr) {
-          if (paymentMethod === 'sslcommerz') {
-            setBookingError(apptErr.message || (isBangla ? 'অ্যাপয়েন্টমেন্ট তৈরি করা যায়নি।' : 'Failed to create diagnostic booking before SSLCommerz checkout.'));
-            return;
-          }
-        }
-      }
-
-      if (paymentMethod === 'sslcommerz' && isAuthenticated && (createdAppointment?._id || createdAppointment?.id)) {
-        const payRes = await paymentsAPI.initiateSslCommerz({
-          appointmentId: createdAppointment._id || createdAppointment.id
-        });
-        const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
-        if (gatewayUrl) {
-          window.location.href = gatewayUrl;
-          return;
-        }
-        throw new Error(isBangla ? 'SSLCommerz গেটওয়ে URL পাওয়া যায়নি।' : 'SSLCommerz gateway URL unavailable.');
-      }
 
       try {
         confetti({
@@ -698,7 +770,7 @@ export default function DiagnosticCenterView() {
       setBookingConfirmed(newBooking);
       setShowPaymentModal(false);
     } catch (err) {
-      setBookingError(err.message || (isBangla ? 'পেমেন্ট প্রক্রিয়া সম্পন্ন করা যায়নি।' : 'Failed to complete booking payment.'));
+      setBookingError(err.message || (isBangla ? 'SSLCommerz পেমেন্ট সেশন শুরু করা যায়নি।' : 'Failed to initialize SSLCommerz payment session.'));
     } finally {
       setPaymentProcessing(false);
     }
@@ -2875,10 +2947,10 @@ export default function DiagnosticCenterView() {
                 </label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
                   {[
-                    { id: 'bkash', name: 'bKash', color: '#e2136e', badge: isBangla ? 'জনপ্রিয়' : 'Instant', desc: isBangla ? 'বিকাশ ওয়ালেট' : 'Instant Wallet' },
-                    { id: 'nagad', name: 'Nagad', color: '#f7941d', badge: 'Fast', desc: isBangla ? 'নগদ ওয়ালেট' : 'Postal Cash' },
-                    { id: 'sslcommerz', name: 'Card / Net Banking', color: '#0284c7', badge: 'SSLCommerz', desc: isBangla ? 'ভিসা, মাস্টারকার্ড' : 'Visa / Master' },
-                    { id: 'cod', name: isBangla ? 'ক্যাশ অন কালেকশন' : 'Cash on Collection', color: '#059669', badge: 'Cash', desc: isBangla ? 'নমুনা দেওয়ার সময়' : 'Pay at Sample' }
+                    { id: 'sslcommerz', name: 'Card / Net Banking', color: '#0284c7', badge: 'SSLCommerz', desc: isBangla ? 'ভিসা, মাস্টারকার্ড (SSLCommerz)' : 'Cards & Banking · SSLCommerz' },
+                    { id: 'bkash', name: 'bKash', color: '#e2136e', badge: 'SSLCommerz', desc: isBangla ? 'বিকাশ ওয়ালেট (SSLCommerz)' : 'Mobile Wallet · SSLCommerz' },
+                    { id: 'nagad', name: 'Nagad', color: '#f7941d', badge: 'SSLCommerz', desc: isBangla ? 'নগদ ওয়ালেট (SSLCommerz)' : 'Postal Wallet · SSLCommerz' },
+                    { id: 'cod', name: isBangla ? 'ক্যাশ অন কালেকশন' : 'Cash on Collection', color: '#059669', badge: 'Cash', desc: isBangla ? 'নমুনা দেওয়ার সময় নগদ প্রদান' : 'Pay cash at sample collection' }
                   ].map(pm => {
                     const isChosen = paymentMethod === pm.id;
                     return (
@@ -2912,22 +2984,23 @@ export default function DiagnosticCenterView() {
                 </div>
               </div>
 
-              {/* Mobile Number / Verification Field for Online Wallet */}
-              {(paymentMethod === 'bkash' || paymentMethod === 'nagad') && (
-                <div style={{ background: 'rgba(226, 19, 110, 0.04)', border: '1px solid rgba(226, 19, 110, 0.2)', borderRadius: '12px', padding: '14px' }}>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '5px' }}>
-                    {isBangla ? `${paymentMethod === 'bkash' ? 'বিকাশ' : 'নগদ'} মোবাইল অ্যাকাউন্ট নম্বর:` : `${paymentMethod.toUpperCase()} Account Number:`}
-                  </label>
-                  <input
-                    type="tel"
-                    value={mobilePaymentNumber}
-                    onChange={e => setMobilePaymentNumber(e.target.value)}
-                    placeholder="01XXXXXXXXX"
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1.5px solid var(--border-default)', fontSize: '0.85rem', background: '#ffffff', color: 'var(--text-primary)', boxSizing: 'border-box' }}
-                  />
-                  <small style={{ display: 'block', marginTop: '4px', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    {isBangla ? 'পেমেন্ট নিশ্চিত করতে কনফার্মেশন কোড পাঠানো হবে।' : 'A simulated instant sandbox payment authorization will be issued.'}
+              {/* SSLCommerz Online Checkout Info */}
+              {paymentMethod !== 'cod' && (
+                <div style={{ background: 'rgba(2, 132, 199, 0.06)', border: '1px solid rgba(2, 132, 199, 0.25)', borderRadius: '12px', padding: '14px' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0369a1', marginBottom: '4px' }}>
+                    {isBangla ? 'SSLCommerz নিরাপদ পেমেন্ট গেটওয়ে' : 'SSLCommerz Secure Checkout Gateway'}
+                  </div>
+                  <small style={{ display: 'block', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                    {isBangla
+                      ? 'বুকিং নিশ্চিত করার আগে কার্ড, বিকাশ, নগদ বা নেট ব্যাংকিংয়ের মাধ্যমে পেমেন্ট করতে আপনাকে SSLCommerz-এ নিয়ে যাওয়া হবে।'
+                      : 'You will be redirected to SSLCommerz (Cards, bKash, Nagad, Rocket & Net Banking) to complete payment before booking confirmation.'}
                   </small>
+                </div>
+              )}
+
+              {bookingError && (
+                <div style={{ padding: '10px 14px', borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '0.8rem', fontWeight: 700 }}>
+                  ⚠️ {bookingError}
                 </div>
               )}
             </div>

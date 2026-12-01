@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const {
   initiateSslCommerzPayment,
+  initiateDiagnosticSslCommerzPayment,
   handleSslCommerzIpn,
   handleSslCommerzSuccess,
   handleSslCommerzFail,
@@ -13,7 +14,7 @@ const {
   createPayment,
   handleWebhook
 } = require("../controllers/paymentController");
-const { protect, authorize } = require("../middleware/auth");
+const { protect, optionalAuth, authorize } = require("../middleware/auth");
 const { paymentLimiter } = require("../middleware/rateLimiter");
 const { adminSession, passwordChanged, reauthenticate } = require('../middleware/adminSecurity');
 
@@ -23,6 +24,9 @@ router.post("/sslcommerz/success", handleSslCommerzSuccess);
 router.post("/sslcommerz/fail",    handleSslCommerzFail);
 router.post("/sslcommerz/cancel",  handleSslCommerzCancel);
 router.get("/sslcommerz/sandbox-checkout", renderSandboxCheckout);
+
+// Diagnostic test booking initiation (supports both authenticated and guest patients)
+router.post("/sslcommerz/diagnostic-initiate", paymentLimiter, optionalAuth, initiateDiagnosticSslCommerzPayment);
 
 // Legacy Webhook alias
 router.post("/webhook", handleWebhook);

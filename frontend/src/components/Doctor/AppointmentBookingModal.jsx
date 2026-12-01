@@ -101,6 +101,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
 
   // OTP states
   const [otpChannel, setOtpChannel] = useState(() => (user?.phone && !user?.email ? 'whatsapp' : 'email'));
+  const [paymentMethod, setPaymentMethod] = useState('sslcommerz'); // 'sslcommerz' | 'pay_at_chamber'
   const [otpDeliveryMeta, setOtpDeliveryMeta] = useState(null);
   const [otpCode, setOtpCode] = useState('');
   const [authError, setAuthError] = useState('');
@@ -348,6 +349,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
         appointmentDate: selectedDate,
         timeSlot: selectedSlot,
         consultationType,
+        paymentMethod,
         patientName: patientForm.name.trim(),
         patientPhone: patientForm.phone ? patientForm.phone.trim() : null,
         gender: patientForm.gender,
@@ -358,6 +360,19 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
         consultationReason: patientForm.consultationReason,
         booking_request_id: clientReqId
       });
+
+      const gatewayUrl = res.data?.gatewayPageUrl || res.data?.paymentUrl;
+      if (res.data?.requiresPayment) {
+        if (!gatewayUrl) {
+          throw new Error(
+            isBangla
+              ? 'SSLCommerz পেমেন্ট গেটওয়ে URL পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'
+              : 'SSLCommerz payment gateway URL unavailable. Please retry.'
+          );
+        }
+        window.location.href = gatewayUrl;
+        return;
+      }
 
       const confirmedData = res.data?.appointment || res.data;
       setConfirmedBooking({
@@ -1097,6 +1112,62 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 />
               </div>
 
+              {/* Payment Method Selector */}
+              <div style={{
+                padding: '12px 14px',
+                borderRadius: '12px',
+                background: '#f8fafc',
+                border: '1.5px solid #cbd5e1'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <CreditCard size={14} style={{ color: '#0284c7' }} />
+                    {isBangla ? 'পেমেন্ট পদ্ধতি নির্বাচন করুন *' : 'Payment Method *'}
+                  </span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0d7c6e' }}>
+                    {formatCurrency(fee)}
+                  </span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  {[
+                    {
+                      id: 'sslcommerz',
+                      title: isBangla ? 'SSLCommerz অনলাইন পেমেন্ট' : 'Pay Online (SSLCommerz)',
+                      desc: isBangla ? 'বিকাশ, নগদ, কার্ড ও নেট ব্যাংকিং — OTP পর পেমেন্ট গেটওয়ে' : 'bKash, Nagad, Cards — Redirects after OTP'
+                    },
+                    {
+                      id: 'pay_at_chamber',
+                      title: isBangla ? 'চেম্বারে নগদ পেমেন্ট' : 'Pay at Chamber (Cash)',
+                      desc: isBangla ? 'সরাসরি সাক্ষাতের সময় ফি প্রদান' : 'Pay fee physically at the chamber'
+                    }
+                  ].map(opt => {
+                    const active = paymentMethod === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setPaymentMethod(opt.id)}
+                        style={{
+                          textAlign: 'left',
+                          padding: '10px 12px',
+                          borderRadius: '10px',
+                          border: active ? '2px solid #0d7c6e' : '1.5px solid #cbd5e1',
+                          background: active ? '#f0fdf4' : '#ffffff',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: active ? '#065f46' : '#0f172a' }}>
+                          {opt.title}
+                        </div>
+                        <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '2px', lineHeight: 1.35 }}>
+                          {opt.desc}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px' }}>
                 <button
                   type="button"
@@ -1203,7 +1274,9 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   }}
                 >
                   {authLoading && <Loader2 size={16} className="animate-spin" />}
-                  {isBangla ? 'যাচাই ও অ্যাপয়েন্টমেন্ট নিশ্চিত করুন' : 'Verify & Confirm Appointment'}
+                  {paymentMethod === 'sslcommerz'
+                    ? (isBangla ? `যাচাই করে SSLCommerz-এ পেমেন্ট করুন (${formatCurrency(fee)})` : `Verify OTP & Pay via SSLCommerz (${formatCurrency(fee)})`)
+                    : (isBangla ? 'যাচাই ও অ্যাপয়েন্টমেন্ট নিশ্চিত করুন' : 'Verify & Confirm Appointment')}
                 </button>
 
                 <div style={{ marginTop: '14px', fontSize: '0.72rem', color: '#64748b', textAlign: 'center', lineHeight: 1.5 }}>

@@ -10,7 +10,33 @@ const User = require("../models/User");
 const sslcommerzService = require("../services/sslcommerzService");
 const { generateAppointmentPdf } = require("../services/pdfService");
 const { sendAppointmentConfirmationEmail } = require("../services/emailService");
+const { sendAppointmentConfirmationWhatsApp } = require("../services/whatsappService");
+const { normalizePhoneNumber } = require("../services/smsService");
 const { successResponse, errorResponse, paginatedResponse } = require("../utils/responseHelper");
+
+function generateUniqueTranId(prefix = "NRM_APPT") {
+  const datePrefix = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const randPart = crypto.randomBytes(4).toString("hex").toUpperCase();
+  return `${prefix}_${datePrefix}_${randPart}`;
+}
+
+function resolvePaymentRedirectUrl(frontendUrl, { serviceType, outcome, tranId = "", appointment = null, pharmacyOrder = null, reason = "" }) {
+  const safeTranId = encodeURIComponent(tranId || "");
+  const safeReason = reason ? `&reason=${encodeURIComponent(reason)}` : "";
+  if (serviceType === "diagnostic_test") {
+    return `${frontendUrl}/diagnostics?payment=${outcome}&tran_id=${safeTranId}${safeReason}`;
+  }
+  if (serviceType === "pharmacy_order" || pharmacyOrder) {
+    const orderParam = outcome === "success" && pharmacyOrder?._id ? `&orderId=${pharmacyOrder._id.toString()}` : "";
+    return `${frontendUrl}/pharmacy?tab=orders&payment=${outcome}&tran_id=${safeTranId}${orderParam}${safeReason}`;
+  }
+  if (outcome === "success" && appointment) {
+    const serial = encodeURIComponent(appointment.serialNumber || "CONFIRMED");
+    const apptId = appointment._id.toString();
+    return `${frontendUrl}/dashboard?tab=appointments&payment=success&tran_id=${safeTranId}&serial=${serial}&appointmentId=${apptId}`;
+  }
+  return `${frontendUrl}/dashboard?tab=appointments&payment=${outcome}&tran_id=${safeTranId}${safeReason}`;
+}
 
 /**
  * Helper: Validates and confirms transaction with SSLCOMMERZ Order Validation API
@@ -160,6 +186,24 @@ async function validateAndConfirmTransaction(payload) {
       await appointment.save();
     }
 
+    // Non-blocking WhatsApp confirmation after payment succeeds
+    const rawPatientPhone = appointment.patientPhone || patient?.phone;
+    if (rawPatientPhone) {
+      try {
+        const normPhone = normalizePhoneNumber(String(rawPatientPhone).trim());
+        const targetPhone = normPhone?.isValid ? normPhone.local : String(rawPatientPhone).trim();
+        await sendAppointmentConfirmationWhatsApp({
+          phone: targetPhone,
+          doctorName: doctor?.name || "Specialist Doctor",
+          date: `${new Date(appointment.appointmentDate).toISOString().split("T")[0]} (${appointment.time_slot || appointment.startTime || ""})`,
+          serialNumber: appointment.serialNumber,
+          hospitalName: branch?.name || doctor?.workplace || "Chamber"
+        });
+      } catch (waErr) {
+        console.warn("[Post-Payment WhatsApp Error]:", waErr.message);
+      }
+    }
+
     // Video Consultation Email & Notification Hook
     try {
       const VideoConsultation = require("../models/VideoConsultation");
@@ -190,6 +234,305 @@ async function validateAndConfirmTransaction(payload) {
 
   return { success: true, payment, appointment, pharmacyOrder };
 }
+
+/**
+ * Shared helper: Create Payment record and initiate SSLCOMMERZ session for a Doctor Appointment
+ */
+exports.createAndInitiateAppointmentPayment = async ({
+  appointment,
+  customer = {},
+  doctor = null,
+  branch = null,
+  actor = null
+}) => {
+  const fee = Number(
+    appointment.consultationFee ??
+    appointment.consultation_fee ??
+    branch?.consultationFee ??
+    doctor?.consultation_fee
+  );
+  if (!Number.isFinite(fee) || fee <= 0) {
+    return {
+      success: false,
+      statusCode: 422,
+      reason: "Appointment has no valid server-priced consultation fee"
+    };
+  }
+
+  const patientId = actor?.id || actor?._id || customer.id || customer._id || appointment.patientId || appointment.patient_id;
+  if (!patientId) {
+    return {
+      success: false,
+      statusCode: 422,
+      reason: "Patient record is required to initialize payment"
+    };
+  }
+
+  const customerName = customer.name || appointment.patientName || "Patient";
+  const customerPhone = customer.phone || appointment.patientPhone || "";
+  const customerEmail = customer.email || appointment.patientEmail || "";
+  const transactionId = generateUniqueTranId("NRM_APPT");
+
+  const payment = await Payment.create({
+    appointment_id: appointment._id,
+    appointmentId: appointment._id,
+    patient_id: patientId,
+    patientId: patientId,
+    amount: fee,
+    currency: "BDT",
+    gateway: "sslcommerz",
+    transaction_id: transactionId,
+    customer_name: customerName,
+    customer_phone: customerPhone,
+    customer_email: customerEmail,
+    service_type: "doctor_appointment",
+    provider_id: doctor?._id || null,
+    payment_environment: sslcommerzService.isLive ? "live" : "sandbox",
+    status: "pending",
+    status_history: [{
+      from_status: null,
+      to_status: "pending",
+      changed_at: new Date(),
+      changed_by: patientId,
+      actor_role: actor?.role || "patient",
+      actor_name: actor?.name || customerName,
+      note: `SSLCOMMERZ checkout initiated for appointment ${appointment.appointmentId || appointment._id}`,
+      gateway_ref: transactionId
+    }]
+  });
+
+  const sessionResult = await sslcommerzService.initSession({
+    transactionId,
+    amount: fee,
+    currency: "BDT",
+    customer: {
+      id: patientId,
+      name: customerName,
+      email: customerEmail || "patient@niramoy.health",
+      phone: customerPhone || "01711000000",
+      address: customer.address || appointment.address || "Rajshahi, Bangladesh"
+    },
+    appointment,
+    doctor,
+    branch
+  });
+
+  if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
+    payment.status = "failed";
+    payment.failed_at = new Date();
+    payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
+    await payment.save().catch(() => {});
+    console.error(`[SSLCOMMERZ] Appointment initiation failed (${transactionId}): ${payment.failure_reason}`);
+    return {
+      success: false,
+      statusCode: 502,
+      reason: sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway. Please try again.",
+      payment
+    };
+  }
+
+  payment.session_key = sessionResult.sessionKey;
+  await payment.save();
+
+  appointment.paymentId = payment._id;
+  appointment.sslTransactionId = transactionId;
+  await appointment.save();
+
+  return {
+    success: true,
+    gatewayPageUrl: sessionResult.gatewayPageUrl,
+    paymentUrl: sessionResult.gatewayPageUrl,
+    transactionId,
+    appointmentId: appointment._id,
+    amount: fee,
+    currency: "BDT",
+    isSandbox: Boolean(sessionResult.isSandboxSimulated),
+    payment
+  };
+};
+
+/**
+ * POST /api/payments/sslcommerz/diagnostic-initiate
+ * Initiates a real SSLCOMMERZ checkout session for Diagnostic Lab / Home Sample booking.
+ */
+exports.initiateDiagnosticSslCommerzPayment = async (req, res, next) => {
+  try {
+    const {
+      centerId,
+      centerName,
+      tests,
+      isHomeCollection = false,
+      preferredDate,
+      preferredTime,
+      patientName,
+      patientPhone,
+      patientEmail,
+      collectionAddress
+    } = req.body;
+
+    const cleanName = String(patientName || req.user?.name || "").trim();
+    const rawPhone = String(patientPhone || req.user?.phone || "").trim();
+    const cleanEmail = String(patientEmail || req.user?.email || "").trim().toLowerCase();
+    const testList = Array.isArray(tests) ? tests : [];
+
+    if (!cleanName || !rawPhone || testList.length === 0) {
+      return errorResponse(res, "Patient name, phone number, and at least one diagnostic test are required.", 422);
+    }
+
+    const normPhone = normalizePhoneNumber(rawPhone);
+    const effectivePhone = normPhone?.isValid ? normPhone.local : rawPhone;
+
+    const Diagnostic = require("../models/Diagnostic");
+    const Test = require("../models/Test");
+    let center = null;
+    if (centerId && /^[0-9a-fA-F]{24}$/.test(String(centerId))) {
+      center = await Diagnostic.findById(centerId).lean();
+    }
+
+    // Compute authoritative test fees from DB records when matched; otherwise bounded positive unit fee
+    let subtotal = 0;
+    const normalizedTests = [];
+    for (const item of testList) {
+      const itemName = String(item?.name || "").trim();
+      if (!itemName) continue;
+      let authoritativeFee = null;
+
+      if (item?.id && /^[0-9a-fA-F]{24}$/.test(String(item.id))) {
+        const dbTest = await Test.findById(item.id).lean();
+        if (dbTest) {
+          authoritativeFee = Number(dbTest.discounted_fee ?? dbTest.fee);
+        }
+      }
+      if (authoritativeFee === null && Array.isArray(center?.available_tests)) {
+        const centerTest = center.available_tests.find(
+          (t) => String(t?.name || "").trim().toLowerCase() === itemName.toLowerCase()
+        );
+        if (centerTest && Number.isFinite(Number(centerTest.fee))) {
+          authoritativeFee = Number(centerTest.fee);
+        }
+      }
+      if (authoritativeFee === null) {
+        const parsed = Number(item?.fee ?? item?.price);
+        if (Number.isFinite(parsed) && parsed > 0 && parsed <= 200000) {
+          authoritativeFee = parsed;
+        }
+      }
+      if (!Number.isFinite(authoritativeFee) || authoritativeFee <= 0) {
+        return errorResponse(res, `Invalid fee for selected test "${itemName}"`, 422);
+      }
+
+      subtotal += authoritativeFee;
+      normalizedTests.push({ name: itemName, fee: authoritativeFee });
+    }
+
+    if (normalizedTests.length === 0) {
+      return errorResponse(res, "At least one valid diagnostic test is required.", 422);
+    }
+
+    const homeCollectionCharge = isHomeCollection ? 150 : 0;
+    const totalAmount = subtotal + homeCollectionCharge;
+
+    // Resolve patient_id (authenticated user or matching/guest User record)
+    let patientId = req.user?._id || req.user?.id || null;
+    if (!patientId) {
+      const userOr = [{ phone: effectivePhone }];
+      if (cleanEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        userOr.push({ email: cleanEmail });
+      }
+      let guestUser = await User.findOne({ $or: userOr });
+      if (!guestUser) {
+        guestUser = await User.create({
+          name: cleanName,
+          phone: effectivePhone,
+          ...(cleanEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) ? { email: cleanEmail } : {}),
+          role: "patient",
+          address: collectionAddress || "Rajshahi, Bangladesh"
+        });
+      }
+      patientId = guestUser._id;
+    }
+
+    const transactionId = generateUniqueTranId("NRM_DIAG");
+    const resolvedCenterName = center?.name || String(centerName || "Diagnostic Center").trim();
+
+    const payment = await Payment.create({
+      patient_id: patientId,
+      patientId: patientId,
+      amount: totalAmount,
+      currency: "BDT",
+      gateway: "sslcommerz",
+      transaction_id: transactionId,
+      customer_name: cleanName,
+      customer_phone: effectivePhone,
+      customer_email: cleanEmail || "",
+      service_type: "diagnostic_test",
+      provider_id: center?._id || null,
+      payment_environment: sslcommerzService.isLive ? "live" : "sandbox",
+      status: "pending",
+      gateway_response: {
+        diagnosticBooking: {
+          centerId: center?._id || centerId || null,
+          centerName: resolvedCenterName,
+          tests: normalizedTests,
+          isHomeCollection: Boolean(isHomeCollection),
+          homeCollectionCharge,
+          preferredDate: preferredDate || null,
+          preferredTime: preferredTime || null,
+          collectionAddress: collectionAddress || center?.address || "Rajshahi"
+        }
+      },
+      status_history: [{
+        from_status: null,
+        to_status: "pending",
+        changed_at: new Date(),
+        changed_by: patientId,
+        actor_role: "patient",
+        actor_name: cleanName,
+        note: `SSLCOMMERZ checkout initiated for diagnostic tests at ${resolvedCenterName}`,
+        gateway_ref: transactionId
+      }]
+    });
+
+    const sessionResult = await sslcommerzService.initSession({
+      transactionId,
+      amount: totalAmount,
+      currency: "BDT",
+      customer: {
+        id: patientId,
+        name: cleanName,
+        email: cleanEmail || "patient@niramoy.health",
+        phone: effectivePhone || "01711000000",
+        address: collectionAddress || center?.address || "Rajshahi, Bangladesh"
+      },
+      appointment: null,
+      doctor: null,
+      branch: null,
+      productName: `${resolvedCenterName}: ${normalizedTests.map((t) => t.name).join(", ").slice(0, 80)}`
+    });
+
+    if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
+      payment.status = "failed";
+      payment.failed_at = new Date();
+      payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
+      await payment.save().catch(() => {});
+      return errorResponse(res, sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
+    }
+
+    payment.session_key = sessionResult.sessionKey;
+    await payment.save();
+
+    return successResponse(res, {
+      gatewayPageUrl: sessionResult.gatewayPageUrl,
+      paymentUrl: sessionResult.gatewayPageUrl,
+      transactionId,
+      amount: totalAmount,
+      currency: "BDT",
+      isSandbox: Boolean(sessionResult.isSandboxSimulated)
+    }, "Diagnostic payment session initiated successfully");
+  } catch (err) {
+    next(err);
+  }
+};
 
 /**
  * POST /api/payments/sslcommerz/initiate
@@ -326,50 +669,9 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
       return errorResponse(res, "Your temporary slot hold has expired. Please choose a slot again.", 410, "HOLD_EXPIRED");
     }
 
-    // Determine amount from DB (Never trust frontend amount)
-    const doctor = appointment.doctorId || appointment.doctor_id;
-    const branch = appointment.branchId || appointment.branch_id;
-    const fee = Number(appointment.consultationFee ?? appointment.consultation_fee ?? branch?.consultationFee ?? doctor?.consultation_fee);
-    if (!Number.isFinite(fee) || fee <= 0) return errorResponse(res, 'Appointment has no valid server-priced consultation fee', 422);
-
-    // Generate unique SSLCOMMERZ Transaction ID
-    const datePrefix = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-    const randPart = crypto.randomBytes(4).toString("hex").toUpperCase();
-    const transactionId = `NRM_APPT_${datePrefix}_${randPart}`;
-
-    const payment = await Payment.create({
-      appointment_id: appointment._id,
-      appointmentId: appointment._id,
-      patient_id: req.user.id,
-      patientId: req.user.id,
-      amount: fee,
-      currency: "BDT",
-      gateway: "sslcommerz",
-      transaction_id: transactionId,
-      customer_name: req.user.name || appointment.patientName,
-      customer_phone: req.user.phone || appointment.patientPhone,
-      customer_email: req.user.email || appointment.patientEmail,
-      service_type: "doctor_appointment",
-      provider_id: doctor?._id || null,
-      payment_environment: sslcommerzService.isLive ? 'live' : 'sandbox',
-      status: "pending",
-      status_history: [{
-        from_status: null,
-        to_status: "pending",
-        changed_at: new Date(),
-        changed_by: req.user.id,
-        actor_role: "patient",
-        actor_name: req.user.name || "Patient",
-        note: `SSLCOMMERZ checkout initiated for appointment ${appointment.appointmentId || appointment._id}`,
-        gateway_ref: transactionId
-      }]
-    });
-
-    // Request session from SSLCOMMERZ
-    const sessionResult = await sslcommerzService.initSession({
-      transactionId,
-      amount: fee,
-      currency: "BDT",
+    // Determine amount & create SSLCOMMERZ session via shared appointment payment helper
+    const paySession = await exports.createAndInitiateAppointmentPayment({
+      appointment,
       customer: {
         id: req.user.id,
         name: req.user.name || appointment.patientName,
@@ -377,35 +679,23 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
         phone: req.user.phone || appointment.patientPhone,
         address: req.user.address || appointment.address || "Rajshahi, Bangladesh"
       },
-      appointment,
-      doctor,
-      branch
+      doctor: appointment.doctorId || appointment.doctor_id,
+      branch: appointment.branchId || appointment.branch_id,
+      actor: req.user
     });
 
-    if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
-      payment.status = "failed";
-      payment.failed_at = new Date();
-      payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
-      await payment.save().catch(() => {});
-      console.error(`[SSLCOMMERZ] Appointment initiation failed (${transactionId}): ${payment.failure_reason}`);
-      return errorResponse(res, sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
+    if (!paySession.success) {
+      return errorResponse(res, paySession.reason, paySession.statusCode || 502);
     }
 
-    payment.session_key = sessionResult.sessionKey;
-    await payment.save();
-
-    appointment.paymentId = payment._id;
-    appointment.sslTransactionId = transactionId;
-    await appointment.save();
-
     return successResponse(res, {
-      gatewayPageUrl: sessionResult.gatewayPageUrl,
-      paymentUrl: sessionResult.gatewayPageUrl,
-      transactionId,
+      gatewayPageUrl: paySession.gatewayPageUrl,
+      paymentUrl: paySession.paymentUrl,
+      transactionId: paySession.transactionId,
       appointmentId: appointment._id,
-      amount: fee,
-      currency: "BDT",
-      isSandbox: sessionResult.isSandboxSimulated || false
+      amount: paySession.amount,
+      currency: paySession.currency,
+      isSandbox: paySession.isSandbox
     }, "Payment session initiated successfully");
   } catch (err) {
     next(err);
@@ -444,22 +734,29 @@ exports.handleSslCommerzSuccess = async (req, res, next) => {
 
     const result = await validateAndConfirmTransaction(payload);
     const frontendUrl = sslcommerzService.resolveFrontendUrl();
+    const serviceType = result.payment?.service_type || (result.pharmacyOrder ? "pharmacy_order" : "doctor_appointment");
 
-    if (result.success && result.appointment) {
-      const serial = result.appointment.serialNumber || "CONFIRMED";
-      const tranId = payload.tran_id || "";
-      const apptId = result.appointment._id.toString();
-      return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=success&tran_id=${tranId}&serial=${serial}&appointmentId=${apptId}`);
-    } else if (result.success && result.pharmacyOrder) {
-      const tranId = payload.tran_id || "";
-      const orderId = result.pharmacyOrder._id.toString();
-      return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=success&tran_id=${tranId}&orderId=${orderId}`);
-    } else {
-      if (result.payment?.order_id || result.payment?.service_type === "pharmacy_order") {
-        return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=failed&tran_id=${payload.tran_id || ""}&reason=${encodeURIComponent(result.reason || "Validation failed")}`);
-      }
-      return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=failed&tran_id=${payload.tran_id || ""}&reason=${encodeURIComponent(result.reason || "Validation failed")}`);
+    if (result.success) {
+      return res.redirect(
+        resolvePaymentRedirectUrl(frontendUrl, {
+          serviceType,
+          outcome: "success",
+          tranId: payload.tran_id || "",
+          appointment: result.appointment,
+          pharmacyOrder: result.pharmacyOrder
+        })
+      );
     }
+
+    return res.redirect(
+      resolvePaymentRedirectUrl(frontendUrl, {
+        serviceType,
+        outcome: "failed",
+        tranId: payload.tran_id || "",
+        pharmacyOrder: result.pharmacyOrder || (result.payment?.order_id ? { _id: result.payment.order_id } : null),
+        reason: result.reason || "Validation failed"
+      })
+    );
   } catch (err) {
     console.error("[SSLCOMMERZ Return Error]:", err.message);
     const frontendUrl = sslcommerzService.resolveFrontendUrl();
@@ -475,12 +772,9 @@ exports.handleSslCommerzFail = async (req, res, next) => {
     const { tran_id, error } = req.body;
     console.log(`[SSLCOMMERZ Failed Return] TranID=${tran_id || "missing"}`);
 
-    let isPharmacy = false;
+    let payment = null;
     if (tran_id) {
-      const payment = await Payment.findOne({ transaction_id: tran_id });
-      if (payment?.order_id || payment?.service_type === "pharmacy_order") {
-        isPharmacy = true;
-      }
+      payment = await Payment.findOne({ transaction_id: tran_id });
       const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
       const gatewayAuthorized = payment && req.body.store_id && String(req.body.store_id) === String(sslcommerzService.storeId);
       if ((sandboxAuthorized || gatewayAuthorized) && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
@@ -508,10 +802,15 @@ exports.handleSslCommerzFail = async (req, res, next) => {
     }
 
     const frontendUrl = sslcommerzService.resolveFrontendUrl();
-    if (isPharmacy) {
-      return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=failed&tran_id=${tran_id || ""}`);
-    }
-    return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=failed&tran_id=${tran_id || ""}`);
+    const serviceType = payment?.service_type || (payment?.order_id ? "pharmacy_order" : "doctor_appointment");
+    return res.redirect(
+      resolvePaymentRedirectUrl(frontendUrl, {
+        serviceType,
+        outcome: "failed",
+        tranId: tran_id || "",
+        pharmacyOrder: payment?.order_id ? { _id: payment.order_id } : null
+      })
+    );
   } catch (err) {
     next(err);
   }
@@ -525,12 +824,9 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
     const { tran_id } = req.body;
     console.log(`[SSLCOMMERZ Cancel Return] TranID=${tran_id || "missing"}`);
 
-    let isPharmacy = false;
+    let payment = null;
     if (tran_id) {
-      const payment = await Payment.findOne({ transaction_id: tran_id });
-      if (payment?.order_id || payment?.service_type === "pharmacy_order") {
-        isPharmacy = true;
-      }
+      payment = await Payment.findOne({ transaction_id: tran_id });
       const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
       const gatewayAuthorized = payment && req.body.store_id && String(req.body.store_id) === String(sslcommerzService.storeId);
       if ((sandboxAuthorized || gatewayAuthorized) && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
@@ -556,10 +852,15 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
     }
 
     const frontendUrl = sslcommerzService.resolveFrontendUrl();
-    if (isPharmacy) {
-      return res.redirect(`${frontendUrl}/pharmacy?tab=orders&payment=cancelled&tran_id=${tran_id || ""}`);
-    }
-    return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=cancelled&tran_id=${tran_id || ""}`);
+    const serviceType = payment?.service_type || (payment?.order_id ? "pharmacy_order" : "doctor_appointment");
+    return res.redirect(
+      resolvePaymentRedirectUrl(frontendUrl, {
+        serviceType,
+        outcome: "cancelled",
+        tranId: tran_id || "",
+        pharmacyOrder: payment?.order_id ? { _id: payment.order_id } : null
+      })
+    );
   } catch (err) {
     next(err);
   }
