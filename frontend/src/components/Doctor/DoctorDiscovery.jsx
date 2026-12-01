@@ -163,29 +163,32 @@ function DoctorCard({ doctor, onBook, onVideoBook }) {
         gap: '12px',
         boxShadow: 'var(--shadow-xs)',
         height: '100%',
+        width: '100%',
+        minWidth: 0,
+        boxSizing: 'border-box',
+        overflow: 'hidden',
         position: 'relative',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease'
       }}
     >
-      <div style={{ display: 'flex', gap: '15px', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', minWidth: 0 }}>
         {/* Doctor Photo on Left */}
         <DoctorAvatar src={doctor.imageUrl} name={doctor.name} width={76} height={88} />
 
         {/* Doctor Information on Right */}
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3px' }}>
           {/* Line 1: Name and Verified Badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', minWidth: 0 }}>
             <Link
               to={`/doctors/${doctor.slug}`}
               style={{
-                fontSize: '1rem',
+                fontSize: '0.96rem',
                 fontWeight: 800,
                 color: '#0f172a',
-                lineHeight: 1.25,
+                lineHeight: 1.3,
                 textDecoration: 'none',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap'
+                wordBreak: 'break-word',
+                minWidth: 0
               }}
             >
               {doctor.name}
@@ -950,7 +953,7 @@ export default function DoctorDiscovery() {
         <>
           <div className="doctor-directory-grid">
             {doctors.map((doc, i) => (
-              <div key={doc._id || doc.slug} style={{ animation: `fadeIn 0.3s var(--ease-out) ${i * 0.04}s both`, height: '100%' }}>
+              <div key={doc._id || doc.slug} style={{ animation: `fadeIn 0.3s var(--ease-out) ${i * 0.04}s both`, height: '100%', minWidth: 0, width: '100%' }}>
                 <DoctorCard
                   doctor={doc}
                   onBook={(d) => setSelectedDoctorForBooking(d)}

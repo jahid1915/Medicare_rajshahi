@@ -1747,17 +1747,17 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
 
                 {/* Hero Showcase: Image + Quick Purchase Card */}
                 <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(180px, 220px) 1fr',
-                  gap: '1.5rem',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '1.25rem',
                   background: '#f8fafc',
                   border: '1px solid #e2e8f0',
                   borderRadius: '16px',
-                  padding: '1.25rem',
+                  padding: '1.1rem',
                   marginBottom: '1.5rem'
                 }}>
                   {/* Image View */}
-                  <div style={{ background: '#ffffff', borderRadius: '12px', padding: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #e2e8f0', minHeight: '160px' }}>
+                  <div style={{ flex: '1 1 180px', maxWidth: '100%', background: '#ffffff', borderRadius: '12px', padding: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #e2e8f0', minHeight: '150px' }}>
                     <img
                       src={fullMed.image_url || fullMed.images?.primary?.url || fullMed.images?.thumbnailUrl || '/assets/healthcare/pharmacy-medicines-1.jpg'}
                       alt={fullMed.brand_name}
@@ -1767,9 +1767,9 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
                   </div>
 
                   {/* Pricing & Cart Action */}
-                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                  <div style={{ flex: '1 1 240px', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem 0.65rem', marginBottom: '0.5rem' }}>
                         <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0d7c6e' }}>
                           ৳{sellingPrice}
                         </span>
@@ -1987,13 +1987,16 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
                     background: '#f1f5f9',
                     border: 'none',
                     color: '#334155',
-                    padding: '0.6rem 1.1rem',
+                    padding: '0.6rem 1rem',
                     borderRadius: '8px',
-                    fontSize: '0.85rem',
+                    fontSize: '0.82rem',
                     fontWeight: 600,
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
+                    justifyContent: 'center',
                     gap: '0.4rem',
+                    flex: '1 1 200px',
+                    maxWidth: '100%',
                     cursor: 'pointer'
                   }}
                 >
@@ -2001,7 +2004,7 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
                   <span>Open Dedicated Product Page</span>
                 </button>
 
-                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', width: '100%', justifyContent: 'flex-end' }}>
                   <button
                     type="button"
                     onClick={() => setSelectedMedicineModal(null)}
@@ -2009,10 +2012,11 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
                       background: '#ffffff',
                       border: '1.5px solid #cbd5e1',
                       color: '#475569',
-                      padding: '0.6rem 1.25rem',
+                      padding: '0.6rem 1.15rem',
                       borderRadius: '8px',
                       fontSize: '0.85rem',
                       fontWeight: 600,
+                      whiteSpace: 'nowrap',
                       cursor: 'pointer'
                     }}
                   >

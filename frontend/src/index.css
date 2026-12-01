@@ -775,7 +775,7 @@ select.input {
 
 @media (max-width: 640px) {
   .doctor-directory-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -4152,8 +4152,13 @@ body,
 
 @media (max-width: 640px) {
   .doctor-directory-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: var(--sp-4) !important;
+  }
+
+  .doctor-directory-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 }
 
@@ -4285,6 +4290,13 @@ body,
 /* â”€â”€â”€ 13. INLINE GRID FALLBACK FOR SMALL SCREENS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 640px) {
 
+  .landing-page [style*="grid-template-columns"],
+  .container [style*="grid-template-columns"],
+  .public-main [style*="grid-template-columns"],
+  .public-main--padded [style*="grid-template-columns"],
+  .dashboard-layout [style*="grid-template-columns"],
+  .modal-content [style*="grid-template-columns"],
+  [role="dialog"] [style*="grid-template-columns"],
   .landing-page [style*="gridTemplateColumns"],
   .container [style*="gridTemplateColumns"],
   .public-main [style*="gridTemplateColumns"],
@@ -4292,7 +4304,7 @@ body,
   .dashboard-layout [style*="gridTemplateColumns"],
   .modal-content [style*="gridTemplateColumns"],
   [role="dialog"] [style*="gridTemplateColumns"] {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .stats-grid {

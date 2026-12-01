@@ -1325,8 +1325,8 @@ export default function HospitalSearchPage({ onViewHospital }) {
         display: "flex", flexDirection: "column", gap: "12px"
       }}>
         {/* Search Bar & Sort Dropdown */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "12px" }}>
-          <div style={{ position: "relative" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+          <div style={{ position: "relative", flex: "1 1 240px", minWidth: 0 }}>
             <Search size={16} style={{
               position: "absolute", left: "12px", top: "50%",
               transform: "translateY(-50%)", color: "var(--text-muted)"
@@ -1346,15 +1346,15 @@ export default function HospitalSearchPage({ onViewHospital }) {
             />
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--text-muted)" }}>Sort:</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flex: "0 1 auto", minWidth: 0 }}>
+            <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--text-muted)", whiteSpace: "nowrap" }}>Sort:</span>
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value)}
               style={{
-                padding: "8px 12px", borderRadius: "8px", fontSize: "0.78rem", fontWeight: 700,
+                padding: "9px 12px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
                 background: "var(--bg-badge)", color: "var(--text-primary)",
-                border: "1.5px solid var(--border-default)", cursor: "pointer"
+                border: "1.5px solid var(--border-default)", cursor: "pointer", maxWidth: "100%"
               }}
             >
               <option value="recommended">Recommended</option>
