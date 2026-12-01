@@ -139,9 +139,10 @@ test('1. WhatsApp & Email OTP works for EVERY role stored with +880 phones witho
 });
 
 test('2. Forgot Password respects explicit WhatsApp vs Email channel and emailService never fakes success in prod when unconfigured', async () => {
-  const prevEnv = { NODE_ENV: process.env.NODE_ENV, SMTP_HOST: process.env.SMTP_HOST, SMTP_USER: process.env.SMTP_USER, SMTP_PASS: process.env.SMTP_PASS };
+  const prevEnv = { NODE_ENV: process.env.NODE_ENV, RESEND_API_KEY: process.env.RESEND_API_KEY, SMTP_HOST: process.env.SMTP_HOST, SMTP_USER: process.env.SMTP_USER, SMTP_PASS: process.env.SMTP_PASS };
   try {
     process.env.NODE_ENV = 'production';
+    delete process.env.RESEND_API_KEY;
     delete process.env.SMTP_HOST;
     delete process.env.SMTP_USER;
     delete process.env.SMTP_PASS;
@@ -150,6 +151,7 @@ test('2. Forgot Password respects explicit WhatsApp vs Email channel and emailSe
     assert.equal(unconfiguredEmailRes.status, 'not_configured');
   } finally {
     process.env.NODE_ENV = prevEnv.NODE_ENV;
+    if (prevEnv.RESEND_API_KEY) process.env.RESEND_API_KEY = prevEnv.RESEND_API_KEY;
     if (prevEnv.SMTP_HOST) process.env.SMTP_HOST = prevEnv.SMTP_HOST;
     if (prevEnv.SMTP_USER) process.env.SMTP_USER = prevEnv.SMTP_USER;
     if (prevEnv.SMTP_PASS) process.env.SMTP_PASS = prevEnv.SMTP_PASS;
@@ -380,5 +382,60 @@ test('4. Doctor appointment OTP supports WhatsApp & Email selection, rejects unc
     assert.equal(updatedAppt.status, 'CONFIRMED');
   } finally {
     sslcommerzService.initSession = origInitSession;
+  }
+});
+
+test('5. emailService prioritizes Resend HTTP API when RESEND_API_KEY is configured and handles sandbox errors cleanly', async () => {
+  const axios = require('axios');
+  const origPost = axios.post;
+  const prevKey = process.env.RESEND_API_KEY;
+  const prevFrom = process.env.RESEND_FROM;
+  const prevEnv = process.env.NODE_ENV;
+
+  try {
+    process.env.NODE_ENV = 'production';
+    process.env.RESEND_API_KEY = 're_test_valid_key_123456';
+    delete process.env.RESEND_FROM;
+
+    let capturedUrl, capturedPayload, capturedHeaders;
+    axios.post = async (url, payload, config) => {
+      capturedUrl = url;
+      capturedPayload = payload;
+      capturedHeaders = config.headers;
+      return { data: { id: 'resend_msg_001' } };
+    };
+
+    const res = await emailService.sendOtpEmail({
+      email: 'jahidhasan29004@gmail.com',
+      otp: '987654',
+      purpose: 'Resend Test',
+      expiryMinutes: 10
+    });
+
+    assert.equal(res.success, true);
+    assert.equal(res.gateway, 'RESEND');
+    assert.equal(res.messageId, 'resend_msg_001');
+    assert.equal(capturedUrl, 'https://api.resend.com/emails');
+    assert.equal(capturedPayload.from, 'Niramoy Healthcare <onboarding@resend.dev>');
+    assert.deepEqual(capturedPayload.to, ['jahidhasan29004@gmail.com']);
+    assert.equal(capturedHeaders.Authorization, 'Bearer re_test_valid_key_123456');
+
+    // Resend error without SMTP fails honestly in production
+    axios.post = async () => {
+      const err = new Error('Sandbox restriction');
+      err.response = { status: 403, data: { message: 'You can only send testing emails to your own email address.' } };
+      throw err;
+    };
+    const prevHost = process.env.SMTP_HOST;
+    delete process.env.SMTP_HOST;
+    const failRes = await emailService.sendOtpEmail({ email: 'other@example.com', otp: '112233' });
+    assert.equal(failRes.success, false);
+    assert.equal(failRes.status, 'failed');
+    if (prevHost) process.env.SMTP_HOST = prevHost;
+  } finally {
+    axios.post = origPost;
+    process.env.NODE_ENV = prevEnv;
+    if (prevKey !== undefined) process.env.RESEND_API_KEY = prevKey; else delete process.env.RESEND_API_KEY;
+    if (prevFrom !== undefined) process.env.RESEND_FROM = prevFrom; else delete process.env.RESEND_FROM;
   }
 });
