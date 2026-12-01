@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../i18n';
@@ -281,13 +282,22 @@ export default function FloatingAIAssistant() {
       try {
         const formData = new FormData();
         formData.append('image', currentImg);
+        if (trimmed) formData.append('question', trimmed);
+        formData.append('language', language === 'bn' ? 'bangla' : 'english');
         const res = await aiAPI.analyzeMedicineImage(formData);
 
         if (res && res.identified) {
-          const med = res.detectedLabel;
-          const replyText = language === 'bn'
-            ? `শনাক্তকৃত ওষুধ: **${med.brand_name}** (${med.generic_name} ${med.strength}, ${med.dosage_form})\n\nপ্রস্তুতকারক: ${med.manufacturer}\nমূল্য: ${med.unit_price}\nপ্রাপ্তিস্থান: ${med.verified_pharmacy}`
-            : `Identified Medicine: **${med.brand_name}** (${med.generic_name} ${med.strength}, ${med.dosage_form})\n\nManufacturer: ${med.manufacturer}\nUnit Price: ${med.unit_price}\nAvailable: ${med.verified_pharmacy}`;
+          let replyText = '';
+          if (res.reply) {
+            replyText = res.extractedText && res.mode === 'ocr_qa'
+              ? `${language === 'bn' ? 'ছবি থেকে পড়া লেখা (OCR):' : 'OCR Reading:'}\n"${res.extractedText.slice(0, 320)}"\n\n${res.reply}`
+              : res.reply;
+          } else if (res.detectedLabel) {
+            const med = res.detectedLabel;
+            replyText = language === 'bn'
+              ? `শনাক্তকৃত ওষুধ: **${med.brand_name}** (${med.generic_name} ${med.strength}, ${med.dosage_form})\n\nপ্রস্তুতকারক: ${med.manufacturer}\nমূল্য: ${med.unit_price}\nপ্রাপ্তিস্থান: ${med.verified_pharmacy}`
+              : `Identified Medicine: **${med.brand_name}** (${med.generic_name} ${med.strength}, ${med.dosage_form})\n\nManufacturer: ${med.manufacturer}\nUnit Price: ${med.unit_price}\nAvailable: ${med.verified_pharmacy}`;
+          }
 
           setMessages(prev => [
             ...prev,
@@ -295,14 +305,19 @@ export default function FloatingAIAssistant() {
               id: `ai-${Date.now()}`,
               sender: 'ai',
               text: replyText,
+              entities: Array.isArray(res.entities) ? res.entities : [],
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              suggestedActions: [
-                { label: language === 'bn' ? 'ফার্মেসি খুঁজুন' : 'Find Pharmacy', link: '/pharmacies' },
-                { label: language === 'bn' ? 'ওষুধ ক্যাটালগ' : 'Medicine Catalog', link: '/medicines' }
-              ]
+              suggestedActions: Array.isArray(res.suggestedActions) && res.suggestedActions.length
+                ? res.suggestedActions
+                : [
+                    { label: language === 'bn' ? 'ফার্মেসি খুঁজুন' : 'Find Pharmacy', link: '/pharmacies' },
+                    { label: language === 'bn' ? 'ওষুধ ক্যাটালগ' : 'Medicine Catalog', link: '/medicines' }
+                  ]
             }
           ]);
-          speakText(`Identified medicine: ${med.brand_name}`);
+          if (res.detectedLabel?.brand_name) {
+            speakText(`Identified medicine: ${res.detectedLabel.brand_name}`);
+          }
         } else {
           setMessages(prev => [
             ...prev,
@@ -596,10 +611,9 @@ export default function FloatingAIAssistant() {
     );
   };
 
-  return (
+  const assistantUi = (
     <>
-      {/* ── 1. FLOATING LAUNCHER BUTTON (MATCHES LANDING PAGE) ── */}
-      {/* ── 1. COMPACT STANDARD FLOATING LAUNCHER ICON ── */}
+      {/* ── 1. FLOATING LAUNCHER BUTTON (PORTALED CLEAR ABOVE NETLIFY BADGE) ── */}
       {!isOpen && (
         <button
           className="niramoy-ai-launcher"
@@ -1065,4 +1079,6 @@ export default function FloatingAIAssistant() {
       )}
     </>
   );
+
+  return typeof document !== 'undefined' ? createPortal(assistantUi, document.body) : assistantUi;
 }

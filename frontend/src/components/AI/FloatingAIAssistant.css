@@ -5,12 +5,12 @@
             Pure White (#FFFFFF), Soft Mint/Cyan (#F0F8FA / #EAF8FA), Deep Navy (#0F2A42)
    ========================================================================== */
 
-/* ── 1. Floating Launcher Button (Clear above Netlify badge) ── */
+/* ── 1. Floating Launcher Button (Clear above Netlify badge on laptop & mobile) ── */
 .niramoy-ai-launcher {
   position: fixed !important;
-  bottom: 118px !important;
-  right: 22px !important;
-  z-index: 2147483000 !important;
+  bottom: 144px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -67,14 +67,14 @@
 
 /* ── 2. Main Chatbot Window (Translucent Gradient Glassmorphism) ── */
 .niramoy-ai-window {
-  position: fixed;
-  bottom: 88px;
-  right: 22px;
-  z-index: 2147483000;
+  position: fixed !important;
+  bottom: 96px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
   width: 420px;
   max-width: calc(100vw - 32px);
-  height: min(600px, calc(100vh - 112px));
-  max-height: calc(100vh - 112px);
+  height: min(580px, calc(100vh - 120px)) !important;
+  max-height: calc(100vh - 120px) !important;
   /* Luminous translucent gradient allows underlying page to softly shine through */
   background: 
     radial-gradient(circle at 10% 12%, rgba(8, 127, 140, 0.18) 0%, transparent 45%),

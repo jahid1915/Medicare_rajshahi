@@ -193,17 +193,19 @@ async function scanWithGeminiVision(files) {
     )
   );
 
-  const prompt = `You are a clinical pharmacy OCR extraction assistant in Bangladesh.
-Analyze the provided medicine package photo(s) (front, back, side, or strip) and extract ONLY clearly readable printed text.
+  const prompt = `You are a clinical pharmacy & medical document OCR assistant in Bangladesh.
+Analyze the provided photo(s) (medicine package/strip, prescription, handwritten note, lab report, or clinical slip) and extract ONLY clearly readable printed or handwritten text.
 
 STRICT ANTI-HALLUCINATION RULES:
-1. NEVER invent, guess, or fabricate ANY field that is not clearly visible in the image(s).
-2. If a field is blurry, cut off, or missing, set its value to "Not detected" (or null for numeric MRP/confidence).
-3. NEVER invent manufacturing dates, expiry dates, MRP, or batch/LOT numbers.
-4. Recognize Bangladeshi pharmaceutical manufacturers (Beximco, Square, Incepta, Healthcare Pharmaceuticals, Renata, Aristopharma, Eskayef, ACI, Opsonin, Acme, Ibn Sina, Radiant, Drug International, etc.) and date formats like "EXP: 12/2027", "DEC 2027", "MFG: 01/2026", "2027-12-31".
-5. If more than ONE distinct medicine product/box is visible in the photo(s), set "multiplePackagesDetected": true and populate "packages" with each detected package; still fill the primary fields with the most prominent package.
+1. NEVER invent, guess, or fabricate ANY field or text that is not clearly visible in the image(s).
+2. Always transcribe ALL clearly visible printed and handwritten writing verbatim into "extractedText" (keep medicine names, strengths, dosages, doctor notes, test results, and Bangla/English words accurate).
+3. Classify "imageType" accurately as one of: "medicine_package", "prescription", "lab_report", "handwritten_note", "document", or "unclear".
+4. Populate brandName/genericName/strength/dosageForm/manufacturer ONLY if a specific medicine product package or clear single medicine label is shown (otherwise set them to "Not detected").
+5. Recognize Bangladeshi pharmaceutical manufacturers (Beximco, Square, Incepta, Healthcare Pharmaceuticals, Renata, Aristopharma, Eskayef, ACI, Opsonin, Acme, Ibn Sina, Radiant, Drug International, etc.) and date formats like "EXP: 12/2027", "DEC 2027", "MFG: 01/2026", "2027-12-31".
 6. Return ONLY valid JSON with this exact structure (no markdown fences):
 {
+  "imageType": string,
+  "extractedText": string,
   "multiplePackagesDetected": boolean,
   "brandName": string,
   "genericName": string,
@@ -549,13 +551,20 @@ async function scanMedicineImages(files = []) {
     const parsed = parseOcrTextConservatively(combinedText);
     rawResult = {
       ...parsed,
+      imageType: parsed.brandName !== NOT_DETECTED ? "medicine_package" : (combinedText.trim() ? "document" : "unclear"),
+      extractedText: combinedText.trim(),
+      _ocrRawText: combinedText.trim(),
       overallConfidence: confCount > 0 ? Number((totalConf / confCount).toFixed(2)) : 0,
       _provider: "tesseract_ocr"
     };
   }
 
-  const { catalogMatch } = await enrichFromMedicineCatalog(rawResult);
-  return normalizeExtractionResult(rawResult, catalogMatch, imageUrls);
+  const shouldMatchMedicine = !rawResult.imageType || rawResult.imageType === "medicine_package";
+  const { catalogMatch } = shouldMatchMedicine ? await enrichFromMedicineCatalog(rawResult) : { catalogMatch: null };
+  const normalized = normalizeExtractionResult(rawResult, catalogMatch, imageUrls);
+  normalized.imageType = rawResult.imageType || (normalized.extracted?.brandName !== NOT_DETECTED ? "medicine_package" : "document");
+  normalized.extractedText = String(rawResult.extractedText || rawResult._ocrRawText || "").trim();
+  return normalized;
 }
 
 module.exports = {

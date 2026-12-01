@@ -24,6 +24,7 @@ const appointmentRoutes = require('../routes/appointments');
 const paymentRoutes = require('../routes/payments');
 const portalRoutes = require('../routes/portal');
 const healthRoutes = require('../routes/health');
+const aiRoutes = require('../routes/ai');
 const videoConsultationRoutes = require('../routes/videoConsultationRoutes');
 const ServiceBooking = require('../models/ServiceBooking');
 const emailService = require('../services/emailService');
@@ -91,6 +92,7 @@ before(async () => {
   app.use('/api/payments', paymentRoutes);
   app.use('/api/portal', portalRoutes);
   app.use('/api/health', healthRoutes);
+  app.use('/api/ai', aiRoutes);
   app.use('/api/video-consultations', videoConsultationRoutes);
 });
 
@@ -811,19 +813,49 @@ test('11. Hospital/Diagnostic Dashboard report upload reaches Patient Dashboard 
 
 test('12. aiService.analyzeMedicineImage never defaults unknown medicine image/Seclo strip to Napa 500mg', async () => {
   const aiService = require('../services/aiService');
-  // Tiny 1x1 transparent PNG buffer with unrecognized/Seclo filename (no hardcoded Napa default!)
+  // Tiny 1x1 transparent PNG buffer with unrelated filename must NEVER guess Napa 500mg / napa125
   const tinyPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   const prevKey = process.env.GEMINI_API_KEY;
   delete process.env.GEMINI_API_KEY;
   try {
-    const res = await aiService.analyzeMedicineImage({
-      buffer: tinyPng,
-      mimetype: 'image/png',
-      originalname: 'seclo_20mg_capsule.png'
-    });
-    assert.notEqual(res?.identified?.brand, 'Napa 500mg');
-    assert.notEqual(res?.identified?.brand, 'napa125');
+    const res = await aiService.analyzeMedicineImage(tinyPng, 'image/png', 'unknown_photo.png');
+    assert.equal(res?.identified, false);
+    assert.notEqual(res?.detectedLabel?.brand_name, 'Napa 500mg');
+    assert.notEqual(res?.detectedLabel?.brand_name, 'Napa 125 Suppository');
   } finally {
     if (prevKey) process.env.GEMINI_API_KEY = prevKey;
+  }
+});
+
+test('13. POST /api/ai/analyze-medicine-image reads written text via OCR and answers user question cleanly', async () => {
+  const sharp = require('sharp');
+  const svgText = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="800" height="260">
+      <rect width="800" height="260" fill="#ffffff" />
+      <text x="40" y="95" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="#000000">Seclo 20mg Capsule</text>
+      <text x="40" y="165" font-family="Arial, sans-serif" font-size="32" fill="#000000">Take 1 capsule before meal</text>
+    </svg>
+  `;
+  const notePng = await sharp(Buffer.from(svgText)).png().toBuffer();
+
+  const prevKey = process.env.GEMINI_API_KEY;
+  const prevWebhook = process.env.N8N_WEBHOOK_URL;
+  delete process.env.GEMINI_API_KEY;
+  process.env.N8N_WEBHOOK_URL = '';
+
+  try {
+    const ocrRes = await request(app)
+      .post('/api/ai/analyze-medicine-image')
+      .field('question', 'Read what medicine and dose is written in this image')
+      .field('language', 'english')
+      .attach('image', notePng, { filename: 'handnote.png', contentType: 'image/png' });
+
+    assert.equal(ocrRes.status, 200);
+    assert.equal(ocrRes.body.identified, true);
+    assert.ok(String(ocrRes.body.extractedText || '').toLowerCase().includes('seclo'), `Expected OCR to read Seclo, got: ${ocrRes.body.extractedText}`);
+    assert.ok(String(ocrRes.body.reply || '').toLowerCase().includes('seclo'), `Expected reply to reference Seclo, got: ${ocrRes.body.reply}`);
+  } finally {
+    if (prevKey) process.env.GEMINI_API_KEY = prevKey;
+    if (prevWebhook !== undefined) process.env.N8N_WEBHOOK_URL = prevWebhook; else delete process.env.N8N_WEBHOOK_URL;
   }
 });

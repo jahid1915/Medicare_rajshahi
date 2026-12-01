@@ -490,11 +490,21 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
       const { GoogleGenAI } = require("@google/genai");
       const ai = new GoogleGenAI({ apiKey: this.geminiApiKey });
       const prompt = `${geminiSystemPrompt}${historyText}\n\nUser Question: ${userMessage}`;
-      const modelName = process.env.GEMINI_DIRECT_MODEL || "gemini-2.5-flash";
-      const response = await Promise.race([
-        ai.models.generateContent({ model: modelName, contents: prompt }),
-        new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini request timeout (8s)")), 8000))
-      ]);
+      const modelsToTry = Array.from(new Set([process.env.GEMINI_DIRECT_MODEL, "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"].filter(Boolean)));
+      let response = null;
+      let lastModelErr = null;
+      for (const modelName of modelsToTry) {
+        try {
+          response = await Promise.race([
+            ai.models.generateContent({ model: modelName, contents: prompt }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini request timeout (8s)")), 8000))
+          ]);
+          if (response?.text) break;
+        } catch (mErr) {
+          lastModelErr = mErr;
+        }
+      }
+      if (!response && lastModelErr) throw lastModelErr;
 
       const rawReply = response.text ? response.text.trim() : null;
       const reply = rawReply ? cleanNiramoyText(rawReply) : null;
@@ -549,15 +559,121 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
     const candidate = response.data?.choices?.[0]?.message?.content;
     if (candidate) {
       const structuredData = await toolExecutor.processQuery({ userMessage, user, role, language });
-      return {
-        success: true,
-        reply: candidate,
-        entities: structuredData.entities || [],
-        suggestedActions: structuredData.suggestedActions || [],
-        provider: "openai"
-      };
+    return {
+      success: true,
+      reply: candidate,
+      entities: structuredData.entities || [],
+      suggestedActions: structuredData.suggestedActions || [],
+      provider: "openai"
+    };
     }
     return null;
+  }
+
+  /**
+   * Answer questions about uploaded OCR text (handwriting, prescriptions, lab reports, medicine slips).
+   */
+  async answerImageOcrQuery({
+    extractedText = "",
+    imageType = "document",
+    question = "",
+    language = "en",
+    user = null,
+    role = "anonymous",
+    toolExecutor = null,
+    userCoordinates = null
+  }) {
+    const cleanOcr = String(extractedText || "").trim();
+    const cleanQ = String(question || "").trim();
+    const isBangla = language === "bangla" || language === "bn" || /[\u0980-\u09FF]/.test(cleanQ);
+    const targetLang = isBangla ? "Bengali (বাংলা লিপি)" : "English";
+
+    let ragContext = { entities: [], suggestedActions: [] };
+    if (toolExecutor && typeof toolExecutor.processQuery === "function") {
+      try {
+        ragContext = await toolExecutor.processQuery({
+          userMessage: `${cleanQ} ${cleanOcr.slice(0, 180)}`.trim(),
+          user,
+          role,
+          language: isBangla ? "bangla" : "english",
+          userCoordinates
+        });
+      } catch (_) {}
+    }
+
+    if (this.geminiApiKey) {
+      try {
+        const { GoogleGenAI } = require("@google/genai");
+        const ai = new GoogleGenAI({ apiKey: this.geminiApiKey });
+        const prompt = `${NIRAMOY_SYSTEM_PROMPT}
+
+You have just read the following text via OCR from the user's uploaded image (${imageType}).
+Respond clearly in ${targetLang} without markdown asterisks (**).
+1. Summarize or accurately explain what is written in the image (medicine names, strengths, dosage schedules, test names/values, or instructions).
+2. Directly answer the user's question if provided.
+3. Add a brief safety note recommending pharmacist/doctor confirmation before taking prescription medication.
+
+[OCR TRANSCRIPTION FROM IMAGE]:
+${cleanOcr.slice(0, 3000)}
+
+[USER QUESTION]:
+${cleanQ || (isBangla ? "এই ছবিতে কী লেখা আছে তা পড়ে বিস্তারিত বুঝিয়ে বলো।" : "Please read all writing in this image and explain clearly what it says.")}`;
+
+        const modelsToTry = Array.from(new Set([process.env.GEMINI_DIRECT_MODEL, "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"].filter(Boolean)));
+        for (const modelName of modelsToTry) {
+          try {
+            const response = await Promise.race([
+              ai.models.generateContent({ model: modelName, contents: prompt }),
+              new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini OCR answer timeout (10s)")), 10000))
+            ]);
+            const txt = response?.text ? cleanNiramoyText(response.text.trim()) : "";
+            if (txt) {
+              return {
+                success: true,
+                reply: txt,
+                entities: ragContext?.entities || [],
+                suggestedActions: ragContext?.suggestedActions || [],
+                provider: "gemini_ocr"
+              };
+            }
+          } catch (_) {}
+        }
+      } catch (err) {
+        console.warn("[AI Provider OCR Answer Warning]:", err.message);
+      }
+    }
+
+    // Try n8n when Gemini is unavailable and webhook is configured
+    if (this.getWebhookUrl()) {
+      try {
+        const n8nPrompt = cleanQ
+          ? `Image text read by OCR:\n${cleanOcr.slice(0, 1200)}\n\nUser question: ${cleanQ}`
+          : `Image text read by OCR:\n${cleanOcr.slice(0, 1200)}\n\nPlease summarize and explain this text.`;
+        const n8nRes = await this.callN8n({
+          userMessage: n8nPrompt,
+          user,
+          role,
+          language: isBangla ? "bangla" : "english",
+          toolExecutor,
+          userCoordinates
+        });
+        if (n8nRes?.reply && !(!isBangla && /[\u0980-\u09FF]/.test(n8nRes.reply))) {
+          return { ...n8nRes, provider: "n8n_ocr" };
+        }
+      } catch (_) {}
+    }
+
+    const fallbackReply = isBangla
+      ? `ছবি থেকে পড়া লেখা (OCR):\n${cleanOcr}\n\nকোনো ওষুধ বা প্রেসক্রিপশন গ্রহণের আগে অনুগ্রহ করে রেজিস্টার্ড চিকিৎসক বা ফার্মাসিস্টের সাথে যাচাই করে নিন।`
+      : `Text read from image (OCR):\n${cleanOcr}\n\nPlease verify dosages and clinical instructions with a licensed doctor or pharmacist before use.`;
+
+    return {
+      success: true,
+      reply: fallbackReply,
+      entities: ragContext?.entities || [],
+      suggestedActions: ragContext?.suggestedActions || [],
+      provider: "tesseract_ocr"
+    };
   }
 }
 

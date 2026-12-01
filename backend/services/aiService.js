@@ -1374,9 +1374,9 @@ class AiService {
     }
   }
 
-  // ─── MEDICINE IMAGE SCAN & LABEL EXTRACTION ───────────────────────────────
-  async analyzeMedicineImage(buffer, mimeType, filename = "uploaded-medicine.jpg") {
-    const disclaimer = "⚠️ Medical Safety Notice: Image analysis is an identification aid, not a certified pharmacy dispensing instruction. Always verify medicine name, dosage, and expiry date with a licensed pharmacist or doctor before consumption.";
+  // ─── MEDICINE & DOCUMENT IMAGE OCR + VISION EXTRACTION ────────────────────
+  async analyzeMedicineImage(buffer, mimeType, filename = "uploaded-medicine.jpg", options = {}) {
+    const disclaimer = "⚠️ Medical Safety Notice: OCR and AI image analysis is an informational aid, not a certified pharmacy dispensing instruction or medical prescription. Always verify medicine name, dosage, and clinical instructions with a licensed pharmacist or doctor.";
 
     try {
       const { scanMedicineImages, NOT_DETECTED } = require("./medicineScannerService");
@@ -1391,10 +1391,54 @@ class AiService {
       const ext = scanResult?.extracted || {};
       const detectedBrand = ext.brandName && ext.brandName !== NOT_DETECTED ? ext.brandName : null;
       const detectedGeneric = ext.genericName && ext.genericName !== NOT_DETECTED ? ext.genericName : null;
+      const imageType = scanResult?.imageType || (detectedBrand ? "medicine_package" : "document");
+      const rawOcrText = String(
+        scanResult?.extractedText ||
+        (ext.otherInfo && ext.otherInfo !== NOT_DETECTED ? ext.otherInfo : "") ||
+        ""
+      ).trim();
+      const userQuestion = String(options?.question || "").trim();
+
+      // If user asked a question about the image, or it is handwritten/prescription/lab report/general writing,
+      // read the text via OCR/Vision and generate an intelligent grounded answer.
+      if (userQuestion || imageType !== "medicine_package" || (!detectedBrand && !detectedGeneric && rawOcrText.length >= 3)) {
+        if (rawOcrText.length >= 3) {
+          const aiProvider = require("./aiProvider");
+          const ocrAnswer = await aiProvider.answerImageOcrQuery({
+            extractedText: rawOcrText,
+            imageType,
+            question: userQuestion,
+            language: options?.language || "en",
+            user: options?.user || null,
+            role: options?.role || "anonymous",
+            toolExecutor: this,
+            userCoordinates: options?.userCoordinates || null
+          });
+
+          return {
+            success: true,
+            identified: true,
+            mode: "ocr_qa",
+            imageType,
+            extractedText: rawOcrText,
+            confidence: scanResult?.overallConfidence || 0.82,
+            reply: ocrAnswer.reply,
+            entities: ocrAnswer.entities || [],
+            suggestedActions: ocrAnswer.suggestedActions?.length
+              ? ocrAnswer.suggestedActions
+              : [
+                  { label: "Find Doctors", link: "/doctors" },
+                  { label: "Search Medicines", link: "/medicines" }
+                ],
+            provider: ocrAnswer.provider,
+            disclaimer
+          };
+        }
+      }
 
       // Fallback strictly to explicit filename match ONLY if visual/OCR could not read any label
       let fallbackBrand = null;
-      if (!detectedBrand && !detectedGeneric) {
+      if (!detectedBrand && !detectedGeneric && !userQuestion) {
         const nameLower = String(filename || "").toLowerCase();
         const hintBrands = [
           { brand: "Napa Extra", generic: "Paracetamol + Caffeine", strength: "500 mg + 65 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Moderate to severe pain, migraine" },
@@ -1419,8 +1463,11 @@ class AiService {
         return {
           success: false,
           identified: false,
+          mode: "unreadable",
+          imageType,
+          extractedText: rawOcrText,
           confidence: 0,
-          reply: "Could not clearly read the printed medicine name from the photo. Please upload a sharper, well-lit image showing the medicine brand name directly.",
+          reply: "Could not clearly read the writing or printed medicine name from the photo. Please upload a sharper, well-lit image showing the text directly.",
           disclaimer
         };
       }
@@ -1453,6 +1500,9 @@ class AiService {
       return {
         success: true,
         identified: true,
+        mode: "medicine_scan",
+        imageType,
+        extractedText: rawOcrText,
         confidence: scanResult?.overallConfidence || (detectedBrand ? 0.9 : 0.7),
         detectedLabel: {
           brand_name: dbMedicine?.brand_name || finalBrand || "Unknown Medicine",
@@ -1478,7 +1528,7 @@ class AiService {
         success: false,
         identified: false,
         confidence: 0,
-        reply: "Could not clearly recognize the medicine packaging. Please take a well-lit photo showing the printed medicine brand name and dosage clearly.",
+        reply: "Could not clearly recognize the text or medicine packaging. Please take a well-lit photo showing the writing clearly.",
         disclaimer
       };
     }

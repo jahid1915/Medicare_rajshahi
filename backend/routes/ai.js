@@ -123,11 +123,11 @@ router.post("/chat", optionalAuth, async (req, res, next) => {
 });
 
 /**
- * @route   POST /api/ai/analyze-medicine-image
- * @desc    OCR and label extraction assistance for photographed medicine packaging
+ * @route   POST /api/ai/analyze-medicine-image (and alias /api/ai/analyze-image)
+ * @desc    OCR and Vision analysis for photographed medicine packaging, prescriptions, lab reports, or notes
  * @access  Public (Guest or Patient)
  */
-router.post("/analyze-medicine-image", upload.single("image"), async (req, res, next) => {
+router.post(["/analyze-medicine-image", "/analyze-image"], optionalAuth, upload.single("image"), async (req, res, next) => {
   try {
     let buffer = null;
     let mimeType = "image/jpeg";
@@ -142,17 +142,24 @@ router.post("/analyze-medicine-image", upload.single("image"), async (req, res, 
       buffer = Buffer.from(base64Data, "base64");
       filename = req.body.fileName || "camera-capture.jpg";
     } else {
-      return errorResponse(res, "No medicine image uploaded. Please provide an image file or base64 stream.", 400);
+      return errorResponse(res, "No image uploaded. Please provide an image file or base64 stream.", 400);
     }
 
-    const result = await aiService.analyzeMedicineImage(buffer, mimeType, filename);
+    const question = req.body?.question || req.body?.message || "";
+    const language = req.body?.language || "";
+    const result = await aiService.analyzeMedicineImage(buffer, mimeType, filename, {
+      question,
+      language,
+      user: req.user || null,
+      role: req.user?.role || "anonymous"
+    });
     return res.json(result);
   } catch (err) {
     console.error("[AI Image Analysis Error]:", err);
     return res.status(500).json({
       success: false,
       identified: false,
-      reply: err.message || "Failed to analyze medicine packaging. Please take a clearer photo with proper lighting.",
+      reply: err.message || "Failed to analyze image. Please take a clearer photo with proper lighting.",
       disclaimer: "⚠️ AI image analysis is an identification aid, not a prescription."
     });
   }
