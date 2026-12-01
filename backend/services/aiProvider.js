@@ -585,7 +585,10 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
   }) {
     const cleanOcr = String(extractedText || "").trim();
     const cleanQ = String(question || "").trim();
-    const isBangla = language === "bangla" || language === "bn" || /[\u0980-\u09FF]/.test(cleanQ);
+    const detectedLang = typeof toolExecutor?.detectLanguage === "function"
+      ? toolExecutor.detectLanguage(cleanQ)
+      : (/[\u0980-\u09FF]/.test(cleanQ) ? "bangla" : "english");
+    const isBangla = language === "bangla" || language === "bn" || detectedLang === "bangla" || detectedLang === "banglish";
     const targetLang = isBangla ? "Bengali (বাংলা লিপি)" : "English";
 
     let ragContext = { entities: [], suggestedActions: [] };
@@ -598,6 +601,26 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
           language: isBangla ? "bangla" : "english",
           userCoordinates
         });
+      } catch (_) {}
+    }
+
+    // 1. Prefer connected n8n workflow first when AI_PROVIDER=n8n is active
+    if (this.getProviderType() === "n8n" && this.getWebhookUrl()) {
+      try {
+        const n8nPrompt = cleanQ
+          ? `Image text read by OCR (${imageType}):\n${cleanOcr.slice(0, 1400)}\n\nUser question: ${cleanQ}`
+          : `Image text read by OCR (${imageType}):\n${cleanOcr.slice(0, 1400)}\n\nPlease summarize and explain this text accurately.`;
+        const n8nRes = await this.callN8n({
+          userMessage: n8nPrompt,
+          user,
+          role,
+          language: isBangla ? "bangla" : "english",
+          toolExecutor,
+          userCoordinates
+        });
+        if (n8nRes?.reply && !(!isBangla && /[\u0980-\u09FF]/.test(n8nRes.reply))) {
+          return { ...n8nRes, provider: "n8n_ocr" };
+        }
       } catch (_) {}
     }
 
@@ -643,8 +666,8 @@ ${cleanQ || (isBangla ? "এই ছবিতে কী লেখা আছে �
       }
     }
 
-    // Try n8n when Gemini is unavailable and webhook is configured
-    if (this.getWebhookUrl()) {
+    // Fallback to n8n when Gemini failed or was unavailable
+    if (this.getProviderType() !== "n8n" && this.getWebhookUrl()) {
       try {
         const n8nPrompt = cleanQ
           ? `Image text read by OCR:\n${cleanOcr.slice(0, 1200)}\n\nUser question: ${cleanQ}`

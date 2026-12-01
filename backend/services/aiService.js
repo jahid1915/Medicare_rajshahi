@@ -1400,12 +1400,34 @@ class AiService {
       const userQuestion = String(options?.question || "").trim();
 
       // If user asked a question about the image, or it is handwritten/prescription/lab report/general writing,
-      // read the text via OCR/Vision and generate an intelligent grounded answer.
+      // read the text via OCR/Vision, enrich with any matched medicine DB pricing, and route via N8N/AI.
       if (userQuestion || imageType !== "medicine_package" || (!detectedBrand && !detectedGeneric && rawOcrText.length >= 3)) {
-        if (rawOcrText.length >= 3) {
+        if (rawOcrText.length >= 3 || detectedBrand || detectedGeneric) {
+          let catalogContext = "";
+          if (detectedBrand || detectedGeneric) {
+            const cFilter = [];
+            if (detectedBrand) {
+              const cleanB = detectedBrand.replace(/\s+\d+.*$/, "").trim();
+              if (cleanB) cFilter.push({ brand_name: { $regex: cleanB, $options: "i" } });
+            }
+            if (detectedGeneric) {
+              cFilter.push({ generic_name: { $regex: detectedGeneric.split("+")[0].trim(), $options: "i" } });
+            }
+            const catMed = ext.matchedCatalogId
+              ? await Medicine.findById(ext.matchedCatalogId).lean()
+              : (cFilter.length > 0 ? await Medicine.findOne({ $or: cFilter }).lean() : null);
+            if (catMed) {
+              const inv = await PharmacyInventory.findOne({ medicine_id: catMed._id, stock_quantity: { $gt: 0 } })
+                .populate("pharmacy_id", "name address")
+                .lean();
+              const priceVal = ext.mrp ? `৳${ext.mrp}` : (catMed.unit_price || catMed.price_per_unit ? `৳${catMed.unit_price || catMed.price_per_unit}` : "Check pharmacy");
+              catalogContext = `\n[Matched Niramoy Medicine Database]: Brand: ${catMed.brand_name}, Generic: ${catMed.generic_name}, Strength: ${catMed.strength || ext.strength}, Form: ${catMed.dosage_form || ext.dosageForm}, Manufacturer: ${catMed.manufacturer || ext.manufacturer}, Unit Price: ${priceVal}, Pharmacy: ${inv?.pharmacy_id?.name || "Niramoy Verified Pharmacies (Rajshahi)"}`;
+            }
+          }
+
           const aiProvider = require("./aiProvider");
           const ocrAnswer = await aiProvider.answerImageOcrQuery({
-            extractedText: rawOcrText,
+            extractedText: `${rawOcrText}${catalogContext}`.trim(),
             imageType,
             question: userQuestion,
             language: options?.language || "en",
@@ -1421,14 +1443,14 @@ class AiService {
             mode: "ocr_qa",
             imageType,
             extractedText: rawOcrText,
-            confidence: scanResult?.overallConfidence || 0.82,
+            confidence: scanResult?.overallConfidence || 0.85,
             reply: ocrAnswer.reply,
             entities: ocrAnswer.entities || [],
             suggestedActions: ocrAnswer.suggestedActions?.length
               ? ocrAnswer.suggestedActions
               : [
                   { label: "Find Doctors", link: "/doctors" },
-                  { label: "Search Medicines", link: "/medicines" }
+                  { label: "Search Medicines", link: detectedBrand ? `/medicines?q=${encodeURIComponent(detectedBrand)}` : "/medicines" }
                 ],
             provider: ocrAnswer.provider,
             disclaimer

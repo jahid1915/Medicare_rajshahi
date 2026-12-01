@@ -15,7 +15,7 @@ const definitions = {
   orders: ['PharmacyOrder', 'order_number patient_id pharmacy_id subtotal total_amount status payment_status payment_method prescription_required prescription_verified createdAt timeline', ['order_number']],
   ambulances: ['AmbulanceTracking', 'ambulanceId driverId vehicleNumber providerName ambulanceType registrationNumber verificationStatus status isTrackingActive lastUpdatedAt createdAt', ['ambulanceId', 'vehicleNumber', 'providerName']],
   appointments: ['Appointment', 'appointmentId serialNumber patientId patient_id patientName patientEmail patientPhone doctorId doctor_id branchId hospital_id appointmentDate time_slot status paymentStatus consultationFee createdAt cancelled_at completed_at', ['appointmentId', 'serialNumber', 'patientName', 'patientEmail', 'patientPhone']],
-  payments: ['Payment', 'payment_number patient_id appointment_id order_id transaction_id amount currency status gateway service_type fee_snapshot provider_id payment_environment verified_at paid_at createdAt status_history', ['payment_number', 'transaction_id']],
+  payments: ['Payment', 'payment_number customer_name patient_id appointment_id order_id transaction_id amount currency status gateway service_type fee_snapshot provider_id payment_environment verified_at paid_at createdAt status_history', ['payment_number', 'transaction_id', 'customer_name']],
   refunds: ['Refund', 'payment_id requested_amount approved_amount currency status reason processed_at createdAt', ['status']],
   audit: ['AuditLog', 'actor_id actor_name actor_role action resource_type resource_id old_value new_value detail createdAt', ['actor_name', 'action', 'resource_type']],
   notifications: ['Notification', 'title type is_read createdAt user_id', ['title', 'type']]
@@ -169,7 +169,10 @@ exports.createPolicy = async (req, res, next) => {
   } catch (error) { next(error); } finally { await session.endSession(); }
 };
 function ledgerFilter(query) {
-  const filter = { occurredAt: dateRange(query), environment: query.environment === 'sandbox' ? 'sandbox' : 'live' };
+  const env = query.environment === 'all'
+    ? { $in: ['live', 'sandbox'] }
+    : (query.environment === 'sandbox' ? 'sandbox' : 'live');
+  const filter = { occurredAt: dateRange(query), environment: env };
   if (query.category) { if (typeof query.category !== 'string' || query.category.length > 40) throw invalid('Invalid category'); filter.category = query.category; }
   if (query.provider_id) { if (!mongoose.isObjectIdOrHexString(query.provider_id)) throw invalid('Invalid provider'); filter.providerId = new mongoose.Types.ObjectId(query.provider_id); }
   return filter;
@@ -203,7 +206,13 @@ exports.overview = async (req, res, next) => {
     for (const [key, name] of Object.entries({ registrations: 'User', appointments: 'Appointment', orders: 'PharmacyOrder', payments: 'Payment' })) {
       charts[key] = await mongoose.model(name).aggregate([{ $match: { createdAt: range } }, { $group: { _id: { day: { $dateToString: { date: '$createdAt', format: '%Y-%m-%d', timezone: 'Asia/Dhaka' } }, status: { $ifNull: ['$status', 'registered'] } }, count: { $sum: 1 } } }, { $sort: { '_id.day': 1 } }]);
     }
-    return successResponse(res, { counts, charts, database: mongoose.connection.readyState === 1 ? 'connected' : 'unavailable', generatedAt: new Date(), timeZone: 'Asia/Dhaka' });
+    const recentPayments = await mongoose.model('Payment')
+      .find({ createdAt: range })
+      .sort({ createdAt: -1 })
+      .limit(10)
+      .select('payment_number transaction_id customer_name service_type amount currency status payment_environment fee_snapshot paid_at createdAt')
+      .lean();
+    return successResponse(res, { counts, charts, recentPayments, database: mongoose.connection.readyState === 1 ? 'connected' : 'unavailable', generatedAt: new Date(), timeZone: 'Asia/Dhaka' });
   } catch (error) { next(error); }
 };
 exports.export = async (req, res, next) => {

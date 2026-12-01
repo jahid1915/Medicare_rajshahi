@@ -1,9 +1,25 @@
 const FeePolicy = require('../models/FeePolicy');
 const LedgerEntry = require('../models/LedgerEntry');
 const { minor, calculateFee } = require('../utils/finance');
+const DEFAULT_TEN_PERCENT_POLICY = {
+  mode: 'percentage',
+  basisPoints: 1000, // Standard 10% platform commission when no custom FeePolicy override exists
+  fixedMinor: 0,
+  minimumMinor: 0,
+  maximumMinor: null,
+  active: true
+};
+
 async function snapshot(amount, category, now = new Date()) {
   const policy = await FeePolicy.findOne({ category, effectiveAt: { $lte: now } }).sort({ effectiveAt: -1 }).lean();
-  return { ...calculateFee(minor(Number(amount)), policy), category, policyVersion: policy ? String(policy._id) : 'no-policy', policy: policy || null, acceptedAt: now };
+  const effectivePolicy = policy || DEFAULT_TEN_PERCENT_POLICY;
+  return {
+    ...calculateFee(minor(Number(amount)), effectivePolicy),
+    category,
+    policyVersion: policy ? String(policy._id) : 'default-10pct',
+    policy: policy || null,
+    acceptedAt: now
+  };
 }
 // Run inside the same transaction as the verified Payment transition.
 async function recordReceipt(payment, session) {

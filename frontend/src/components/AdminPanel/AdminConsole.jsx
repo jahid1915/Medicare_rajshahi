@@ -50,10 +50,10 @@ function Series({ title, values, currency = false }) {
   return <section className="console-panel"><h3>{title}</h3>{!values.length ? <div className="console-empty">No activity in this period.</div> : <div className="console-series">{values.map(v => <div className="console-bar-row" key={v.name}><span>{v.name}</span><div className="console-track"><div style={{ width: `${Math.max(1, v.value / max * 100)}%` }}/></div><strong>{currency ? money(v.value) : v.value}</strong></div>)}</div>}</section>;
 }
 export function AdminOverview() {
-  const [query, setQuery] = useState({ range: '30d' });
+  const [query, setQuery] = useState({ range: '30d', environment: 'all' });
   const [chartTab, setChartTab] = useState('appointments');
-  const overview = useData(`/overview?${new URLSearchParams(query)}`);
-  const account = useData(`/platform-account?${new URLSearchParams(query)}`);
+  const overview = useData(`/overview?${new URLSearchParams({ range: query.range })}`);
+  const account = useData(`/platform-account?${new URLSearchParams({ range: query.range, environment: query.environment || 'all' })}`);
   const videoAnalytics = useData('/video-consultations/analytics');
 
   return (
@@ -338,21 +338,33 @@ export function AdminOverview() {
                           </p>
                         </div>
                       </div>
-                      <Link
-                        to="/admin/platform-account"
-                        style={{
-                          fontSize: '0.82rem',
-                          fontWeight: 700,
-                          color: '#0d7c6e',
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px'
-                        }}
-                      >
-                        <span>Open Full Ledger</span>
-                        <ArrowUpRight size={14} />
-                      </Link>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                        <select
+                          aria-label="Settlement environment filter"
+                          value={query.environment || 'all'}
+                          onChange={(e) => setQuery({ ...query, environment: e.target.value })}
+                          style={{ padding: '6px 10px', borderRadius: '8px', border: '1px solid var(--admin-line)', fontSize: '0.78rem', fontWeight: 700, background: 'var(--admin-bg)' }}
+                        >
+                          <option value="all">All (Live + Sandbox)</option>
+                          <option value="sandbox">Sandbox (SSLCommerz Test)</option>
+                          <option value="live">Live Only</option>
+                        </select>
+                        <Link
+                          to="/admin/platform-account"
+                          style={{
+                            fontSize: '0.82rem',
+                            fontWeight: 700,
+                            color: '#0d7c6e',
+                            textDecoration: 'none',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px'
+                          }}
+                        >
+                          <span>Open Full Ledger</span>
+                          <ArrowUpRight size={14} />
+                        </Link>
+                      </div>
                     </div>
 
                     <div style={{
@@ -381,9 +393,60 @@ export function AdminOverview() {
                         <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0284c7', marginTop: '4px' }}>
                           {money(account.data.totals?.providerMinor)}
                         </div>
-                        <span style={{ fontSize: '0.72rem', color: 'var(--admin-muted)' }}>Payable to doctors & clinics</span>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--admin-muted)' }}>Payable to doctors & clinics (90%)</span>
                       </div>
                     </div>
+
+                    {/* Recent Verified Transactions & 10% Commission Breakdown */}
+                    {(overview.data?.recentPayments?.length > 0 || account.data?.rows?.length > 0) && (
+                      <div style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px dashed var(--admin-line)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+                          <h3 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: 'var(--admin-text)' }}>
+                            Recent Transactions &amp; 10% Commission History
+                          </h3>
+                          <Link to="/admin/payments" style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0d7c6e', textDecoration: 'none' }}>
+                            View all payments →
+                          </Link>
+                        </div>
+                        <div className="console-table-wrap">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th>Transaction ID</th>
+                                <th>Service</th>
+                                <th>Customer</th>
+                                <th>Gross Amount</th>
+                                <th>10% Commission</th>
+                                <th>Provider Net</th>
+                                <th>Env</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {(overview.data?.recentPayments || []).slice(0, 8).map((p) => {
+                                const grossM = p.fee_snapshot?.grossMinor ?? Math.round(Number(p.amount || 0) * 100);
+                                const feeM = p.fee_snapshot?.feeMinor ?? Math.round(grossM * 0.1);
+                                const provM = p.fee_snapshot?.providerMinor ?? (grossM - feeM);
+                                return (
+                                  <tr key={p._id || p.transaction_id}>
+                                    <td style={{ fontFamily: 'monospace', fontSize: '0.76rem' }}>{p.transaction_id || p.payment_number}</td>
+                                    <td>{label(p.service_type || 'general')}</td>
+                                    <td>{p.customer_name || 'Patient'}</td>
+                                    <td style={{ fontWeight: 700 }}>{money(grossM)}</td>
+                                    <td style={{ fontWeight: 700, color: '#0d7c6e' }}>{money(feeM)}</td>
+                                    <td>{money(provM)}</td>
+                                    <td><span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase' }}>{p.payment_environment || 'sandbox'}</span></td>
+                                    <td>{p.status}</td>
+                                    <td>{date(p.paid_at || p.createdAt)}</td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    )}
                   </section>
                 )}
               </State>
@@ -592,7 +655,7 @@ export function AdminOverview() {
 
 const columns = {
   earnings: ['grossMinor','feeMinor','providerMinor'], branches: ['name','address','phone','consultationFee'],
-  users: ['name','email','phone','role','is_active','is_verified','createdAt'], doctors: ['name','specialty','workplace','city','verified','is_active'], hospitals: ['name','area','type','phone','is_active'], diagnostics: ['name','area','phone','google_rating','is_active'], pharmacies: ['name','area','phone','is_active'], medicines: ['brand_name','generic_name','strength','category','requires_prescription'], inventory: ['medicine_id','pharmacy_id','stock_quantity','stock_status','expiry_date'], orders: ['order_number','total_amount','status','payment_status','createdAt'], ambulances: ['ambulanceId','providerName','vehicleNumber','status','lastUpdatedAt'], appointments: ['appointmentId','patientName','doctorId','branchId','appointmentDate','status','paymentStatus','consultationFee'], payments: ['payment_number','amount','currency','status','service_type','payment_environment','paid_at'], refunds: ['payment_id','requested_amount','approved_amount','status','processed_at'], audit: ['actor_name','action','resource_type','detail','createdAt'], notifications: ['title','type','is_read','createdAt']
+  users: ['name','email','phone','role','is_active','is_verified','createdAt'], doctors: ['name','specialty','workplace','city','verified','is_active'], hospitals: ['name','area','type','phone','is_active'], diagnostics: ['name','area','phone','google_rating','is_active'], pharmacies: ['name','area','phone','is_active'], medicines: ['brand_name','generic_name','strength','category','requires_prescription'], inventory: ['medicine_id','pharmacy_id','stock_quantity','stock_status','expiry_date'], orders: ['order_number','total_amount','status','payment_status','createdAt'], ambulances: ['ambulanceId','providerName','vehicleNumber','status','lastUpdatedAt'], appointments: ['appointmentId','patientName','doctorId','branchId','appointmentDate','status','paymentStatus','consultationFee'], payments: ['transaction_id','payment_number','customer_name','amount','currency','status','service_type','payment_environment','paid_at'], refunds: ['payment_id','requested_amount','approved_amount','status','processed_at'], audit: ['actor_name','action','resource_type','detail','createdAt'], notifications: ['title','type','is_read','createdAt']
 };
 export function AdminRecords({ collection: prop }) {
   const params = useParams(), collection = prop || params.collection;
@@ -622,9 +685,9 @@ function VehicleRegistrationReview({vehicleId}) {
   return <section className="console-panel"><h2>Private vehicle registration documents</h2><State resource={resource}>{resource.data?.rows.length ? resource.data.rows.map(record=><div key={record.publicId}><strong>{record.title}</strong> · {date(record.eventDate)} {record.fileName&&<button onClick={async()=>{try{await downloadAdminFile(`/vehicle-documents/${vehicleId}/${record.publicId}/file`,record.fileName);}catch(e){setError(e.message);}}}>Download for verification</button>}</div>):<p>No registration documents submitted.</p>}</State>{error&&<p role="alert">{error}</p>}</section>;
 }
 export function AdminAccount() {
-  const [query,setQuery] = useState({ range:'30d', page:1, environment:'live' }), [error,setError] = useState('');
+  const [query,setQuery] = useState({ range:'30d', page:1, environment:'all' }), [error,setError] = useState('');
   const resource = useData(`/platform-account?${new URLSearchParams(query)}`);
-  return <><div className="console-heading"><div><span className="console-eyebrow">FINANCE / VERIFIED RECEIPTS</span><h1>Platform Account</h1><p>Platform earnings and provider entitlements, kept separate.</p></div><button onClick={async () => { try { await downloadAdminReport('ledger',query); } catch(e) { setError(e.message); } }}><Download size={16}/>Export ledger</button><button onClick={async()=>{try{await downloadAdminReport('fee-summary',{...query,group:'day'});}catch(e){setError(e.message);}}}>Daily fee report</button><button onClick={async()=>{try{await downloadAdminReport('fee-summary',{...query,group:'month'});}catch(e){setError(e.message);}}}>Monthly fee report</button></div><Dates query={query} onChange={setQuery}/><div className="console-toolbar"><label>Environment<select value={query.environment} onChange={e => setQuery({...query,environment:e.target.value,page:1})}><option value="live">Live payments</option><option value="sandbox">Sandbox — test money</option></select></label><label>Service<select value={query.category || ''} onChange={e => setQuery({...query,category:e.target.value,page:1})}><option value="">All services</option>{['doctor_appointment','pharmacy_order','ambulance','diagnostic_test','hospital_admission'].map(v=><option key={v} value={v}>{label(v)}</option>)}</select></label></div>{error && <p role="alert">{error}</p>}<State resource={resource}>{resource.data && <><div className="console-metrics">{[['Gross verified receipts',resource.data.totals.grossMinor],['Platform fees on receipts',resource.data.totals.feeMinor],['Provider entitlement before deductions',resource.data.totals.providerMinor],['Pending fees on unpaid attempts',resource.data.pendingFeeMinor],['Revenue before costs / reconciled refunds',resource.data.netRevenueMinor],['Fees settled to bank',null],['Actual provider payouts',null],['Gateway charges',null]].map(([name,value])=><article key={name}><span>{name}</span><strong>{money(value)}</strong></article>)}</div><p className="console-notice">{resource.data.basis}</p><p className="console-notice">{resource.data.unclassifiedPayments} historical/unverified payments excluded. {resource.data.completedRefundsNeedingReconciliation} completed refunds require financial allocation. Outstanding payable balance is unavailable until payouts are reconciled.</p><div className="console-grid"><Series title="Platform fees by day" currency values={resource.data.daily.map(v=>({name:v._id,value:v.feeMinor}))}/><Series title="Fees by service" currency values={resource.data.categories.map(v=>({name:label(v._id),value:v.feeMinor}))}/></div><section className="console-panel"><h2>Immutable receipt ledger</h2><Table rows={resource.data.rows} fields={['eventKey','category','grossMinor','feeMinor','providerMinor','environment','occurredAt','settlementStatus']}/><Pager data={resource.data} onPage={page=>setQuery({...query,page})}/></section></>}</State></>;
+  return <><div className="console-heading"><div><span className="console-eyebrow">FINANCE / VERIFIED RECEIPTS</span><h1>Platform Account</h1><p>Platform earnings (10% default commission) and provider entitlements, kept separate.</p></div><button onClick={async () => { try { await downloadAdminReport('ledger',query); } catch(e) { setError(e.message); } }}><Download size={16}/>Export ledger</button><button onClick={async()=>{try{await downloadAdminReport('fee-summary',{...query,group:'day'});}catch(e){setError(e.message);}}}>Daily fee report</button><button onClick={async()=>{try{await downloadAdminReport('fee-summary',{...query,group:'month'});}catch(e){setError(e.message);}}}>Monthly fee report</button></div><Dates query={query} onChange={setQuery}/><div className="console-toolbar"><label>Environment<select value={query.environment} onChange={e => setQuery({...query,environment:e.target.value,page:1})}><option value="all">All verified (Live + Sandbox)</option><option value="live">Live payments</option><option value="sandbox">Sandbox — test money</option></select></label><label>Service<select value={query.category || ''} onChange={e => setQuery({...query,category:e.target.value,page:1})}><option value="">All services</option>{['doctor_appointment','video_consultation','pharmacy_order','diagnostic_test','ambulance','hospital_bed','hospital_admission','blood_service'].map(v=><option key={v} value={v}>{label(v)}</option>)}</select></label></div>{error && <p role="alert">{error}</p>}<State resource={resource}>{resource.data && <><div className="console-metrics">{[['Gross verified receipts',resource.data.totals.grossMinor],['Platform fees on receipts',resource.data.totals.feeMinor],['Provider entitlement before deductions',resource.data.totals.providerMinor],['Pending fees on unpaid attempts',resource.data.pendingFeeMinor],['Revenue before costs / reconciled refunds',resource.data.netRevenueMinor],['Fees settled to bank',null],['Actual provider payouts',null],['Gateway charges',null]].map(([name,value])=><article key={name}><span>{name}</span><strong>{money(value)}</strong></article>)}</div><p className="console-notice">{resource.data.basis}</p><p className="console-notice">{resource.data.unclassifiedPayments} historical/unverified payments excluded. {resource.data.completedRefundsNeedingReconciliation} completed refunds require financial allocation. Outstanding payable balance is unavailable until payouts are reconciled.</p><div className="console-grid"><Series title="Platform fees by day" currency values={resource.data.daily.map(v=>({name:v._id,value:v.feeMinor}))}/><Series title="Fees by service" currency values={resource.data.categories.map(v=>({name:label(v._id),value:v.feeMinor}))}/></div><section className="console-panel"><h2>Immutable receipt ledger</h2><Table rows={resource.data.rows} fields={['eventKey','category','grossMinor','feeMinor','providerMinor','environment','occurredAt','settlementStatus']}/><Pager data={resource.data} onPage={page=>setQuery({...query,page})}/></section></>}</State></>;
 }
 export function AdminFees() {
   const policies = useData('/fee-policies');
