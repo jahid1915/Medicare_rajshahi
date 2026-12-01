@@ -8,7 +8,8 @@ import {
 import { RAJSHAHI_AREAS } from '../../config/rajshahiGeoConfig';
 import { hospitalsAPI, pharmaciesAPI } from '../../services/api';
 import NiramoyInteractiveMap from '../Map/NiramoyInteractiveMap';
-import { buildDirectionsUrl, isValidCoord, readSavedLocation } from '../../utils/geolocation';
+import useUserLocation from '../../hooks/useUserLocation';
+import { buildDirectionsUrl, isValidCoord } from '../../utils/geolocation';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Facilities', icon: Building2 },
@@ -26,6 +27,7 @@ export default function FacilityDirectoryPage() {
   const [viewMode, setViewMode] = useState('list'); // 'list' | 'map'
   const [facilities, setFacilities] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { userLocation } = useUserLocation();
 
   useEffect(() => {
     let mounted = true;
@@ -257,7 +259,7 @@ export default function FacilityDirectoryPage() {
             </div>
 
             <NiramoyInteractiveMap
-              userLocation={readSavedLocation()}
+              userLocation={userLocation}
               locations={filteredFacilities.map(fac => ({
                 id: fac.id,
                 name: fac.name,
@@ -269,16 +271,14 @@ export default function FacilityDirectoryPage() {
                 area: fac.area,
                 phone: fac.phone,
                 isVerified: fac.isVerified,
-                navigationUrl: isValidCoord(fac.lat, fac.lng)
-                  ? buildDirectionsUrl({
-                      lat: fac.lat,
-                      lng: fac.lng,
-                      origin: readSavedLocation(),
-                      name: fac.name,
-                      area: fac.area,
-                      address: fac.address
-                    })
-                  : null,
+                navigationUrl: buildDirectionsUrl({
+                  lat: isValidCoord(fac.lat, fac.lng) ? fac.lat : null,
+                  lng: isValidCoord(fac.lat, fac.lng) ? fac.lng : null,
+                  origin: userLocation,
+                  name: fac.name,
+                  area: fac.area,
+                  address: fac.address
+                }),
                 link: fac.link
               }))}
               height="450px"
@@ -340,17 +340,34 @@ export default function FacilityDirectoryPage() {
                 </div>
 
                 {/* Card Actions */}
-                <div style={{ borderTop: '1px solid var(--color-border, #e2eceb)', paddingTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ borderTop: '1px solid var(--color-border, #e2eceb)', paddingTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted, #47615f)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <Phone size={13} /> {fac.phone}
                   </span>
-                  <Link
-                    to={fac.link}
-                    className="btn btn-secondary"
-                    style={{ fontSize: '0.78rem', padding: '6px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                  >
-                    View Details <ChevronRight size={13} />
-                  </Link>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <a
+                      href={buildDirectionsUrl({
+                        lat: isValidCoord(fac.lat, fac.lng) ? fac.lat : null,
+                        lng: isValidCoord(fac.lat, fac.lng) ? fac.lng : null,
+                        origin: userLocation,
+                        name: fac.name,
+                        area: fac.area,
+                        address: fac.address
+                      })}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ fontSize: '0.78rem', padding: '6px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#0d7c6e', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    >
+                      <Navigation size={12} /> Directions
+                    </a>
+                    <Link
+                      to={fac.link}
+                      className="btn btn-secondary"
+                      style={{ fontSize: '0.78rem', padding: '6px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    >
+                      View Details <ChevronRight size={13} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

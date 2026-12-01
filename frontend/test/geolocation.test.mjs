@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import {
   RAJSHAHI_AREA_PRESETS,
   buildDirectionsUrl,
+  extractCoordsFromMapsUrl,
   formatGeolocationError,
   haversineDistanceKm,
   isGoogleMapsUrl,
@@ -50,7 +51,7 @@ test('normalizeCoords returns both lat/lng and latitude/longitude keys', () => {
   assert.equal(normalizeCoords({ lat: 0, lng: 0 }), null);
 });
 
-test('buildDirectionsUrl generates valid directions URLs and never emits undefined', () => {
+test('buildDirectionsUrl always builds Google Maps /dir/ links with origin and extracts URL coordinates', () => {
   const urlWithOrigin = buildDirectionsUrl({
     lat: 24.3712,
     lng: 88.5872,
@@ -61,24 +62,36 @@ test('buildDirectionsUrl generates valid directions URLs and never emits undefin
     'https://www.google.com/maps/dir/?api=1&origin=24.3656%2C88.6011&destination=24.3712%2C88.5872&travelmode=driving'
   );
 
-  // Even when a google_maps_url exists without coordinates, never interpolate undefined,undefined
-  const urlMissingCoordsWithGmap = buildDirectionsUrl({
-    lat: undefined,
-    lng: undefined,
-    origin: { lat: 24.37, lng: 88.58 },
-    googleMapsUrl: 'https://maps.google.com/?q=Popular+Diagnostic+Rajshahi',
-    name: 'Popular Diagnostic'
+  // Extracts coordinates embedded in googleMapsUrl and preserves origin
+  const extractedUrl = buildDirectionsUrl({
+    origin: { lat: 24.3656, lng: 88.6011 },
+    googleMapsUrl: 'https://www.google.com/maps/place/Medipath/@24.3720,88.5890,17z',
+    name: 'Medipath Diagnostic Complex'
   });
-  assert.doesNotMatch(urlMissingCoordsWithGmap, /undefined/);
-  assert.equal(urlMissingCoordsWithGmap, 'https://maps.google.com/?q=Popular+Diagnostic+Rajshahi');
+  assert.equal(
+    extractedUrl,
+    'https://www.google.com/maps/dir/?api=1&origin=24.3656%2C88.6011&destination=24.372%2C88.589&travelmode=driving'
+  );
+  assert.deepEqual(extractCoordsFromMapsUrl('https://maps.google.com/?q=24.3712,88.5872'), { lat: 24.3712, lng: 88.5872 });
 
-  // Search fallback when neither coordinates nor Google Maps URL exist
-  const searchFallback = buildDirectionsUrl({
+  // Chamber/facility with name + address (no coords) still opens Directions mode with origin & destination
+  const nameDirections = buildDirectionsUrl({
+    origin: { lat: 24.37, lng: 88.58 },
+    googleMapsUrl: 'https://maps.google.com/?q=Medipath+Diagnostic+Complex+Rajshahi',
+    name: 'Medipath Diagnostic Complex, Rajshahi',
+    address: 'Laxmipur Mor, Rajshahi'
+  });
+  assert.doesNotMatch(nameDirections, /undefined/);
+  assert.match(nameDirections, /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&origin=24\.37%2C88\.58&destination=/);
+  assert.match(new URL(nameDirections).searchParams.get('destination'), /Medipath Diagnostic Complex/);
+
+  // Even without origin yet, destination uses /maps/dir/ directly
+  const noOriginDir = buildDirectionsUrl({
     name: 'Rajshahi Medical College Hospital',
     area: 'Laxmipur'
   });
-  assert.match(searchFallback, /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
-  assert.match(decodeURIComponent(searchFallback), /Rajshahi/);
+  assert.match(noOriginDir, /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=/);
+  assert.match(new URL(noOriginDir).searchParams.get('destination'), /Rajshahi/);
 });
 
 test('isGoogleMapsUrl accepts only real Google Maps domains', () => {

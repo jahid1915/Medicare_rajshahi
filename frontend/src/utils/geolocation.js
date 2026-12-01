@@ -92,6 +92,49 @@ export function readSavedLocation() {
   }
 }
 
+export const LOCATION_UPDATED_EVENT = 'niramoy:location-updated';
+
+function emitLocationUpdated(coordsOrNull) {
+  try {
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new CustomEvent(LOCATION_UPDATED_EVENT, { detail: coordsOrNull }));
+    }
+  } catch {
+    // Ignore non-browser environments
+  }
+}
+
+/**
+ * Extracts latitude and longitude from common Google Maps URL formats (@lat,lng, q=lat,lng, query=lat,lng, destination=lat,lng).
+ */
+export function extractCoordsFromMapsUrl(url) {
+  if (typeof url !== 'string' || !url.trim()) return null;
+  const trimmed = url.trim();
+
+  // Match @lat,lng (e.g. /maps/place/.../@24.3712,88.5872,17z)
+  const atMatch = trimmed.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  if (atMatch && isValidCoord(atMatch[1], atMatch[2])) {
+    return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
+  }
+
+  // Match query parameter coords (q=lat,lng | query=lat,lng | ll=lat,lng | destination=lat,lng)
+  try {
+    const parsed = new URL(trimmed);
+    for (const key of ['destination', 'q', 'query', 'll', 'center']) {
+      const val = parsed.searchParams.get(key);
+      if (val) {
+        const coordMatch = val.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+        if (coordMatch && isValidCoord(coordMatch[1], coordMatch[2])) {
+          return { lat: parseFloat(coordMatch[1]), lng: parseFloat(coordMatch[2]) };
+        }
+      }
+    }
+  } catch {
+    // Not a full URL
+  }
+  return null;
+}
+
 /**
  * Saves a valid location into sessionStorage and returns the normalized object.
  */
@@ -105,6 +148,7 @@ export function saveUserLocation(coords) {
   } catch {
     // Ignore storage quota or restricted context errors.
   }
+  emitLocationUpdated(normalized);
   return normalized;
 }
 
@@ -119,6 +163,7 @@ export function clearSavedLocation() {
   } catch {
     // Ignore storage errors.
   }
+  emitLocationUpdated(null);
 }
 
 /**
@@ -277,9 +322,24 @@ export function formatGeolocationError(err, isBangla = false) {
 }
 
 /**
- * Generates a reliable Google Maps Directions or Search URL.
- * Always validates coordinates before interpolation so `undefined,undefined` or `0,0` can never leak into links,
- * and attaches `origin=` whenever a valid user origin coordinate is provided.
+ * Silently populates session location when browser geolocation permission has already been granted
+ * so every map/direction link across all pages automatically includes the user's real origin.
+ */
+export async function syncGrantedUserLocation() {
+  const existing = readSavedLocation();
+  if (existing) return existing;
+  const state = await getGeolocationPermissionState();
+  if (state !== 'granted') return null;
+  try {
+    return await requestUserLocation({ timeout: 8000, fallbackTimeout: 6000, maximumAge: 180000, persist: true });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generates a direct Google Maps Directions URL (`dir/?api=1`) so clicking any Directions / View on Map link
+ * immediately shows route & distance from the user's existing location to the target destination.
  */
 export function buildDirectionsUrl({
   lat,
@@ -292,15 +352,41 @@ export function buildDirectionsUrl({
   travelMode = 'driving'
 } = {}) {
   const safeOrigin = normalizeCoords(origin);
+  const extracted = !isValidCoord(lat, lng) ? extractCoordsFromMapsUrl(googleMapsUrl) : null;
+  const resolvedLat = isValidCoord(lat, lng) ? lat : extracted?.lat;
+  const resolvedLng = isValidCoord(lat, lng) ? lng : extracted?.lng;
 
-  if (isValidCoord(lat, lng)) {
-    const destLat = Number(parseFloat(lat).toFixed(6));
-    const destLng = Number(parseFloat(lng).toFixed(6));
-    const params = new URLSearchParams({ api: '1' });
-    if (safeOrigin) {
-      params.set('origin', `${safeOrigin.lat},${safeOrigin.lng}`);
-    }
+  const params = new URLSearchParams({ api: '1' });
+  if (safeOrigin) {
+    params.set('origin', `${safeOrigin.lat},${safeOrigin.lng}`);
+  }
+
+  if (isValidCoord(resolvedLat, resolvedLng)) {
+    const destLat = Number(parseFloat(resolvedLat).toFixed(6));
+    const destLng = Number(parseFloat(resolvedLng).toFixed(6));
     params.set('destination', `${destLat},${destLng}`);
+    params.set('travelmode', travelMode);
+    return `https://www.google.com/maps/dir/?${params.toString()}`;
+  }
+
+  const rawParts = [name, area, address]
+    .map((s) => (typeof s === 'string' ? s.trim() : ''))
+    .filter(Boolean);
+
+  if (rawParts.length > 0) {
+    // Avoid duplicate tokens when name already includes address/Rajshahi
+    const deduped = [];
+    for (const part of rawParts) {
+      const lowerPart = part.toLowerCase();
+      if (!deduped.some((existing) => existing.toLowerCase().includes(lowerPart))) {
+        deduped.push(part);
+      }
+    }
+    const joined = deduped.join(', ');
+    const queryText = joined.toLowerCase().includes('rajshahi')
+      ? joined
+      : `${joined}, Rajshahi, Bangladesh`;
+    params.set('destination', queryText);
     params.set('travelmode', travelMode);
     return `https://www.google.com/maps/dir/?${params.toString()}`;
   }
@@ -309,10 +395,7 @@ export function buildDirectionsUrl({
     return googleMapsUrl.trim();
   }
 
-  const rawParts = [name, area, address].map((s) => (typeof s === 'string' ? s.trim() : '')).filter(Boolean);
-  const queryText = rawParts.length > 0
-    ? (rawParts.join(', ').toLowerCase().includes('rajshahi') ? rawParts.join(', ') : `${rawParts.join(', ')}, Rajshahi, Bangladesh`)
-    : 'Rajshahi, Bangladesh';
-
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
+  params.set('destination', 'Rajshahi, Bangladesh');
+  params.set('travelmode', travelMode);
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
 }

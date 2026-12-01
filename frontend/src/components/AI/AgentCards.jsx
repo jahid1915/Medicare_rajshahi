@@ -3,20 +3,22 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { payAppointment } from '../../services/agentApi';
 import { Phone, Navigation, CheckCircle2, Star, Calendar, Clock, MapPin, Building, ShieldCheck } from 'lucide-react';
-import { buildDirectionsUrl, isGoogleMapsUrl, readSavedLocation } from '../../utils/geolocation';
+import useUserLocation from '../../hooks/useUserLocation';
+import { buildDirectionsUrl, isGoogleMapsUrl } from '../../utils/geolocation';
 
 const money = n => Number.isFinite(n) && n > 0 ? `৳${n}` : 'Fee on inquiry';
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
 
 function Contact({ data }) {
+  const { userLocation } = useUserLocation();
   const phone = String(data.emergency_phone || data.phone || '').replace(/[^+0-9]/g, '');
   const mapsCandidate = data.google_maps_url || (isGoogleMapsUrl(data.source_url) ? data.source_url : null);
-  const hasLocationTarget = Boolean(data.latitude && data.longitude) || Boolean(mapsCandidate) || Boolean(data.address);
+  const hasLocationTarget = Boolean(data.latitude && data.longitude) || Boolean(mapsCandidate) || Boolean(data.address) || Boolean(data.name);
   const navUrl = hasLocationTarget
     ? buildDirectionsUrl({
         lat: data.latitude,
         lng: data.longitude,
-        origin: readSavedLocation(),
+        origin: userLocation,
         googleMapsUrl: mapsCandidate,
         name: data.name,
         area: data.area,

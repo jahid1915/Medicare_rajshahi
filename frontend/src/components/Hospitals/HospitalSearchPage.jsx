@@ -260,9 +260,9 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                 </span>
               )}
 
-              {hospital.google_maps_url && (
+              {(hospital.google_maps_url || hospital.address || hospital.name) && (
                 <a
-                  href={hospital.google_maps_url}
+                  href={directionsUrl}
                   target="_blank"
                   rel="noreferrer"
                   style={{
@@ -270,7 +270,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                     fontSize: "0.8rem", fontWeight: 700, color: "var(--primary)", textDecoration: "none"
                   }}
                 >
-                  <ExternalLink size={13} /> {isBangla ? "গুগল ম্যাপে দেখুন" : "View on Google Maps"}
+                  <Navigation size={13} /> {isBangla ? "গুগল ম্যাপে দিকনির্দেশনা" : "Directions on Google Maps"}
                 </a>
               )}
             </div>

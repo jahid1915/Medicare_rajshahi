@@ -5,6 +5,7 @@ import { CartProvider } from './context/CartContext';
 import { LanguageProvider } from './i18n';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import ErrorBoundary from './components/Common/ErrorBoundary';
+import { syncGrantedUserLocation } from './utils/geolocation';
 
 // Layouts
 import PublicLayout from './components/Layout/PublicLayout';
@@ -104,6 +105,9 @@ function ComingSoon({ title }) {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  React.useEffect(() => {
+    syncGrantedUserLocation();
+  }, []);
   React.useEffect(() => {
     if (window.scrollY > 0) {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });

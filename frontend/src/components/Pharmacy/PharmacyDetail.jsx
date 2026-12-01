@@ -20,7 +20,8 @@ import {
 } from "lucide-react";
 import { pharmaciesAPI } from "../../services/api";
 import { useCart } from "../../context/CartContext";
-import { buildDirectionsUrl, isValidCoord, readSavedLocation } from "../../utils/geolocation";
+import useUserLocation from "../../hooks/useUserLocation";
+import { buildDirectionsUrl, haversineDistanceKm, isValidCoord } from "../../utils/geolocation";
 
 const CATEGORIES = [
   "All",
@@ -38,6 +39,8 @@ const CATEGORIES = [
 export default function PharmacyDetail() {
   const { id } = useParams();
   const { addToCart, totalItemsCount } = useCart();
+  const { userLocation, refreshLocation } = useUserLocation();
+  const [locating, setLocating] = useState(false);
 
   const [pharmacy, setPharmacy] = useState(null);
   const [inventory, setInventory] = useState([]);
@@ -263,12 +266,12 @@ export default function PharmacyDetail() {
             </div>
 
             {/* Directions & Call Action Row */}
-            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
               <a
                 href={buildDirectionsUrl({
-                  lat: pharmacy.hasVerifiedCoordinates && isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.latitude : null,
-                  lng: pharmacy.hasVerifiedCoordinates && isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.longitude : null,
-                  origin: readSavedLocation(),
+                  lat: isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.latitude : null,
+                  lng: isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.longitude : null,
+                  origin: userLocation,
                   googleMapsUrl: pharmacy.google_maps_url,
                   name: pharmacy.name,
                   area: pharmacy.area,
@@ -282,7 +285,7 @@ export default function PharmacyDetail() {
                   gap: "0.5rem",
                   padding: "0.65rem 1.25rem",
                   borderRadius: "8px",
-                  background: pharmacy.hasVerifiedCoordinates ? "#16a34a" : "#ca8a04",
+                  background: "#16a34a",
                   color: "#ffffff",
                   textDecoration: "none",
                   fontWeight: 700,
@@ -292,9 +295,38 @@ export default function PharmacyDetail() {
               >
                 <Navigation size={16} />
                 <span>
-                  {pharmacy.hasVerifiedCoordinates ? "🧭 Get Directions on Google Maps" : "🔍 Search Location on Google Maps"}
+                  {(() => {
+                    const distKm = userLocation && isValidCoord(pharmacy.latitude, pharmacy.longitude)
+                      ? haversineDistanceKm(userLocation.lat, userLocation.lng, pharmacy.latitude, pharmacy.longitude)
+                      : null;
+                    return distKm != null
+                      ? `🧭 Get Directions (${distKm < 1 ? `${Math.round(distKm * 1000)} m` : `${distKm.toFixed(1)} km`})`
+                      : "🧭 Get Directions on Google Maps";
+                  })()}
                 </span>
               </a>
+              {!userLocation && (
+                <button
+                  type="button"
+                  disabled={locating}
+                  onClick={async () => {
+                    setLocating(true);
+                    try { await refreshLocation(); } catch (_) {} finally { setLocating(false); }
+                  }}
+                  style={{
+                    padding: "0.6rem 1rem",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    fontWeight: 700,
+                    fontSize: "0.82rem",
+                    cursor: locating ? "wait" : "pointer"
+                  }}
+                >
+                  {locating ? "Locating..." : "📍 Use My Location"}
+                </button>
+              )}
 
               {pharmacy.phone && (
                 <a

@@ -4,13 +4,14 @@ import {
   ArrowLeft, Star, CheckCircle2, MapPin, Clock, Phone,
   Building2, Award, BookOpen, Stethoscope, AlertCircle,
   ExternalLink, BadgeCheck, User, Share2, Copy, Check,
-  Calendar, ShieldCheck, HeartPulse, Info, Video, Sparkles
+  Calendar, ShieldCheck, HeartPulse, Info, Video, Sparkles, Navigation, Compass
 } from 'lucide-react';
 import AppointmentBookingModal from './AppointmentBookingModal';
 import VideoConsultationModal from './VideoConsultationModal';
 import { useLanguage } from '../../i18n';
 import { BASE_URL } from '../../services/api';
-import { buildDirectionsUrl, readSavedLocation } from '../../utils/geolocation';
+import useUserLocation from '../../hooks/useUserLocation';
+import { buildDirectionsUrl, extractCoordsFromMapsUrl, haversineDistanceKm, isValidCoord } from '../../utils/geolocation';
 
 const API = BASE_URL;
 
@@ -69,15 +70,22 @@ function DoctorAvatar({ src, name, size = 110 }) {
 }
 
 // ─── Chamber Sub-Card ─────────────────────────────────────────────────────
-function ChamberCard({ chamber, index, isBangla, t }) {
-  const hasMapTarget = Boolean(chamber.google_map || chamber.address || chamber.hospital_name || chamber.clinic_name);
+function ChamberCard({ chamber, index, isBangla, userLocation }) {
+  const hasMapTarget = Boolean(chamber.name || chamber.hospital_name || chamber.clinic_name || chamber.google_map || chamber.address);
+  const extracted = !isValidCoord(chamber.latitude, chamber.longitude) ? extractCoordsFromMapsUrl(chamber.google_map) : null;
+  const destLat = isValidCoord(chamber.latitude, chamber.longitude) ? chamber.latitude : extracted?.lat;
+  const destLng = isValidCoord(chamber.latitude, chamber.longitude) ? chamber.longitude : extracted?.lng;
+  const distanceKm = userLocation && isValidCoord(destLat, destLng)
+    ? haversineDistanceKm(userLocation.lat, userLocation.lng, destLat, destLng)
+    : null;
+
   const mapUrl = hasMapTarget
     ? buildDirectionsUrl({
-        lat: chamber.latitude,
-        lng: chamber.longitude,
-        origin: readSavedLocation(),
+        lat: destLat,
+        lng: destLng,
+        origin: userLocation,
         googleMapsUrl: chamber.google_map,
-        name: chamber.hospital_name || chamber.clinic_name,
+        name: chamber.name || chamber.hospital_name || chamber.clinic_name,
         area: chamber.area,
         address: chamber.address
       })
@@ -142,7 +150,8 @@ function ChamberCard({ chamber, index, isBangla, t }) {
               boxShadow: 'var(--shadow-xs)'
             }}
           >
-            <MapPin style={{ width: 12, height: 12 }} /> {isBangla ? 'ম্যাপে দেখুন' : 'View on Map'}
+            <Navigation style={{ width: 12, height: 12 }} />
+            <span>{isBangla ? 'দিকনির্দেশনা' : (distanceKm != null ? `Directions (${distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m` : `${distanceKm.toFixed(1)} km`})` : 'Get Directions')}</span>
             <ExternalLink style={{ width: 11, height: 11, opacity: 0.7 }} />
           </a>
         )}
@@ -246,6 +255,8 @@ export default function DoctorProfile() {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(null);
   const [bioExpanded, setBioExpanded] = useState(false);
+  const { userLocation, refreshLocation } = useUserLocation();
+  const [locating, setLocating] = useState(false);
 
   useEffect(() => {
     async function fetchDoctor() {
@@ -831,23 +842,49 @@ export default function DoctorProfile() {
                 </div>
               </div>
 
-              {doctor.chambers?.length > 0 && (
-                <span style={{
-                  fontSize: '0.72rem', fontWeight: 800, color: 'var(--color-primary)',
-                  background: 'var(--color-primary-50)', border: '1px solid var(--color-primary-100)',
-                  borderRadius: '99px', padding: '4px 10px'
-                }}>
-                  {isBangla
-                    ? `রাজশাহীতে ${formatNumber(doctor.chambers.length)}টি চেম্বার`
-                    : `${doctor.chambers.length} Chamber${doctor.chambers.length > 1 ? 's' : ''} in Rajshahi`}
-                </span>
-              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  disabled={locating}
+                  onClick={async () => {
+                    setLocating(true);
+                    try { await refreshLocation(); } catch (_) {} finally { setLocating(false); }
+                  }}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 5,
+                    fontSize: '0.72rem', fontWeight: 700,
+                    padding: '4px 10px', borderRadius: '99px', cursor: locating ? 'wait' : 'pointer',
+                    background: userLocation ? '#ecfdf5' : '#f8fafc',
+                    color: userLocation ? '#047857' : '#334155',
+                    border: userLocation ? '1px solid #86efac' : '1px solid #cbd5e1'
+                  }}
+                >
+                  <Compass style={{ width: 12, height: 12 }} />
+                  {locating
+                    ? (isBangla ? 'খোঁজা হচ্ছে...' : 'Locating...')
+                    : userLocation
+                    ? (isBangla ? '✓ লোকেশন সংযুক্ত' : '✓ My Location Active')
+                    : (isBangla ? 'দূরত্ব দেখতে লোকেশন দিন' : 'Use My Location')}
+                </button>
+
+                {doctor.chambers?.length > 0 && (
+                  <span style={{
+                    fontSize: '0.72rem', fontWeight: 800, color: 'var(--color-primary)',
+                    background: 'var(--color-primary-50)', border: '1px solid var(--color-primary-100)',
+                    borderRadius: '99px', padding: '4px 10px'
+                  }}>
+                    {isBangla
+                      ? `রাজশাহীতে ${formatNumber(doctor.chambers.length)}টি চেম্বার`
+                      : `${doctor.chambers.length} Chamber${doctor.chambers.length > 1 ? 's' : ''} in Rajshahi`}
+                  </span>
+                )}
+              </div>
             </div>
 
             {doctor.chambers?.length > 0 ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {doctor.chambers.map((ch, i) => (
-                  <ChamberCard key={i} chamber={ch} index={i} />
+                  <ChamberCard key={i} chamber={ch} index={i} isBangla={isBangla} userLocation={userLocation} />
                 ))}
               </div>
             ) : (
