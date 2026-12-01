@@ -390,12 +390,14 @@ test('5. emailService prioritizes Resend HTTP API when RESEND_API_KEY is configu
   const origPost = axios.post;
   const prevKey = process.env.RESEND_API_KEY;
   const prevFrom = process.env.RESEND_FROM;
+  const prevBrevo = process.env.BREVO_API_KEY;
   const prevEnv = process.env.NODE_ENV;
 
   try {
     process.env.NODE_ENV = 'production';
     process.env.RESEND_API_KEY = 're_test_valid_key_123456';
     delete process.env.RESEND_FROM;
+    delete process.env.BREVO_API_KEY;
 
     let capturedUrl, capturedPayload, capturedHeaders;
     axios.post = async (url, payload, config) => {
@@ -437,6 +439,7 @@ test('5. emailService prioritizes Resend HTTP API when RESEND_API_KEY is configu
     process.env.NODE_ENV = prevEnv;
     if (prevKey !== undefined) process.env.RESEND_API_KEY = prevKey; else delete process.env.RESEND_API_KEY;
     if (prevFrom !== undefined) process.env.RESEND_FROM = prevFrom; else delete process.env.RESEND_FROM;
+    if (prevBrevo !== undefined) process.env.BREVO_API_KEY = prevBrevo; else delete process.env.BREVO_API_KEY;
   }
 });
 

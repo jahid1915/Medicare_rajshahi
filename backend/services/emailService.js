@@ -196,8 +196,10 @@ async function dispatchEmail({ to, subject, html, attachments = [], fromOverride
   }
 
   let lastError = null;
+  const preferBrevoOverResendSandbox = brevoReady && (!resendReady || /onboarding@resend\.dev/i.test(getResendFrom()));
 
-  if (resendReady) {
+  const tryResendProvider = async () => {
+    if (!resendReady) return null;
     try {
       const resendRes = await sendViaResend({ to, subject, html, attachments });
       if (process.env.NODE_ENV !== "production") {
@@ -208,10 +210,12 @@ async function dispatchEmail({ to, subject, html, attachments = [], fromOverride
       const errDetail = resendErr.response?.data?.message || resendErr.message;
       console.warn(`[Email Service Warning] Resend failed for ${to}: ${errDetail}`);
       lastError = errDetail;
+      return null;
     }
-  }
+  };
 
-  if (brevoReady) {
+  const tryBrevoProvider = async () => {
+    if (!brevoReady) return null;
     try {
       const brevoRes = await sendViaBrevo({ to, subject, html, attachments });
       if (process.env.NODE_ENV !== "production") {
@@ -222,7 +226,20 @@ async function dispatchEmail({ to, subject, html, attachments = [], fromOverride
       const errDetail = brevoErr.response?.data?.message || brevoErr.message;
       console.warn(`[Email Service Warning] Brevo failed for ${to}: ${errDetail}`);
       lastError = errDetail;
+      return null;
     }
+  };
+
+  if (preferBrevoOverResendSandbox) {
+    const brevoRes = await tryBrevoProvider();
+    if (brevoRes) return brevoRes;
+    const resendRes = await tryResendProvider();
+    if (resendRes) return resendRes;
+  } else {
+    const resendRes = await tryResendProvider();
+    if (resendRes) return resendRes;
+    const brevoRes = await tryBrevoProvider();
+    if (brevoRes) return brevoRes;
   }
 
   if (smtpReady || !isProd) {
