@@ -575,3 +575,57 @@ test('7. Diagnostic SSLCommerz checkout initiates payment session and redirects 
     sslcommerzService.validateOrder = origValidateOrder;
   }
 });
+
+test('8. Email OTP reports real Resend sandbox error in fallbackReason and respects allowFallback=false when switching explicitly to Email', async () => {
+  const axios = require('axios');
+  const origPost = axios.post;
+  const prevEnv = {
+    NODE_ENV: process.env.NODE_ENV,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    SMTP_HOST: process.env.SMTP_HOST,
+    BREVO_API_KEY: process.env.BREVO_API_KEY
+  };
+
+  try {
+    process.env.NODE_ENV = 'production';
+    process.env.RESEND_API_KEY = 're_test_sandbox_restriction_key';
+    delete process.env.SMTP_HOST;
+    delete process.env.BREVO_API_KEY;
+
+    axios.post = async (url) => {
+      if (String(url).includes('api.resend.com')) {
+        const err = new Error('Forbidden');
+        err.response = {
+          status: 403,
+          data: { message: 'You can only send testing emails to your own email address (niramoyhealth123@gmail.com).' }
+        };
+        throw err;
+      }
+      throw new Error(`Unexpected external call: ${url}`);
+    };
+
+    // Strict email switch should return 503 with exact Resend reason rather than bouncing to WhatsApp
+    const strictEmailRes = await request(app)
+      .post('/api/appointments/request-otp')
+      .send({
+        channel: 'email',
+        allowFallback: false,
+        email: 'patient@otherdomain.com',
+        phone: '01711100001',
+        doctorId: seededDoctor._id,
+        appointmentDate: '2026-12-26',
+        timeSlot: '06:40 PM',
+        patientName: 'Strict Email Patient'
+      });
+
+    assert.equal(strictEmailRes.status, 503);
+    assert.equal(strictEmailRes.body.code, 'GATEWAY_UNAVAILABLE');
+    assert.match(strictEmailRes.body.message, /You can only send testing emails to your own email address/);
+  } finally {
+    axios.post = origPost;
+    process.env.NODE_ENV = prevEnv.NODE_ENV;
+    if (prevEnv.RESEND_API_KEY !== undefined) process.env.RESEND_API_KEY = prevEnv.RESEND_API_KEY; else delete process.env.RESEND_API_KEY;
+    if (prevEnv.SMTP_HOST !== undefined) process.env.SMTP_HOST = prevEnv.SMTP_HOST; else delete process.env.SMTP_HOST;
+    if (prevEnv.BREVO_API_KEY !== undefined) process.env.BREVO_API_KEY = prevEnv.BREVO_API_KEY; else delete process.env.BREVO_API_KEY;
+  }
+});

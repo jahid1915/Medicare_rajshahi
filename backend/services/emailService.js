@@ -31,6 +31,11 @@ function isResendConfigured() {
   return Boolean(key && key.startsWith("re_") && !key.includes("xxxx") && !key.includes("placeholder"));
 }
 
+function isBrevoConfigured() {
+  const key = String(process.env.BREVO_API_KEY || "").trim();
+  return Boolean(key && key.startsWith("xkeysib-") && !key.includes("placeholder"));
+}
+
 function isSmtpConfigured() {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
@@ -132,16 +137,57 @@ async function sendViaResend({ to, subject, html, attachments = [] }) {
   };
 }
 
+async function sendViaBrevo({ to, subject, html, attachments = [] }) {
+  const apiKey = String(process.env.BREVO_API_KEY || "").trim();
+  const senderEmail = String(process.env.BREVO_FROM_EMAIL || process.env.SMTP_USER || "niramoyhealth123@gmail.com").trim();
+  const senderName = String(process.env.BREVO_FROM_NAME || "Niramoy Healthcare").trim();
+  const recipients = (Array.isArray(to) ? to : [to]).map((addr) => ({ email: String(addr).trim() }));
+
+  const payload = {
+    sender: { name: senderName, email: senderEmail },
+    to: recipients,
+    subject,
+    htmlContent: html
+  };
+
+  if (Array.isArray(attachments) && attachments.length > 0) {
+    payload.attachment = attachments.map((att) => ({
+      name: att.filename,
+      content: Buffer.isBuffer(att.content)
+        ? att.content.toString("base64")
+        : Buffer.from(att.content || "").toString("base64")
+    }));
+  }
+
+  const response = await axios.post("https://api.brevo.com/v3/smtp/email", payload, {
+    headers: {
+      "api-key": apiKey,
+      "Content-Type": "application/json",
+      accept: "application/json"
+    },
+    timeout: 12000
+  });
+
+  return {
+    success: true,
+    simulated: false,
+    gateway: "BREVO",
+    status: "sent",
+    messageId: response.data?.messageId || ""
+  };
+}
+
 /**
- * Unified Email Dispatcher: tries Resend HTTP API first (if configured), then SMTP, then dev sandbox.
+ * Unified Email Dispatcher: tries Resend HTTP API -> Brevo HTTP API -> SMTP (with 465 SSL fallback) -> dev sandbox.
  */
 async function dispatchEmail({ to, subject, html, attachments = [], fromOverride = null }) {
   const resendReady = isResendConfigured();
+  const brevoReady = isBrevoConfigured();
   const smtpReady = isSmtpConfigured();
   const isProd = process.env.NODE_ENV === "production";
 
-  if (!resendReady && !smtpReady && isProd) {
-    console.error("[Email Service Error]: Neither Resend API nor SMTP credentials are configured in production.");
+  if (!resendReady && !brevoReady && !smtpReady && isProd) {
+    console.error("[Email Service Error]: Neither Resend API, Brevo API, nor SMTP credentials are configured in production.");
     return {
       success: false,
       status: "not_configured",
@@ -161,6 +207,20 @@ async function dispatchEmail({ to, subject, html, attachments = [], fromOverride
     } catch (resendErr) {
       const errDetail = resendErr.response?.data?.message || resendErr.message;
       console.warn(`[Email Service Warning] Resend failed for ${to}: ${errDetail}`);
+      lastError = errDetail;
+    }
+  }
+
+  if (brevoReady) {
+    try {
+      const brevoRes = await sendViaBrevo({ to, subject, html, attachments });
+      if (process.env.NODE_ENV !== "production") {
+        console.log(`[Email Service] BREVO dispatched to: ${to} (ID: ${brevoRes.messageId})`);
+      }
+      return brevoRes;
+    } catch (brevoErr) {
+      const errDetail = brevoErr.response?.data?.message || brevoErr.message;
+      console.warn(`[Email Service Warning] Brevo failed for ${to}: ${errDetail}`);
       lastError = errDetail;
     }
   }
@@ -187,8 +247,41 @@ async function dispatchEmail({ to, subject, html, attachments = [], fromOverride
         messageId: info.messageId
       };
     } catch (smtpErr) {
-      console.error("[Email Service Error]: SMTP failed:", smtpErr.message);
-      lastError = smtpErr.message;
+      // Retry port 465 SSL once if default port 587 timed out or failed socket connection
+      const port = parseInt(process.env.SMTP_PORT || "587", 10);
+      if (smtpReady && port === 587 && /timeout|ECONNREFUSED|ESOCKET|ETIMEDOUT/i.test(smtpErr.message)) {
+        try {
+          const sslTransport = nodemailer.createTransport({
+            host: process.env.SMTP_HOST,
+            port: 465,
+            secure: true,
+            connectionTimeout: 10000,
+            greetingTimeout: 10000,
+            socketTimeout: 15000,
+            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+          });
+          const sslInfo = await sslTransport.sendMail({
+            from: fromOverride || getDefaultFrom(),
+            to,
+            subject,
+            html,
+            ...(attachments.length > 0 ? { attachments } : {})
+          });
+          return {
+            success: true,
+            simulated: false,
+            gateway: "SMTP",
+            status: "sent",
+            messageId: sslInfo.messageId
+          };
+        } catch (sslErr) {
+          console.error("[Email Service Error]: SMTP 465 fallback failed:", sslErr.message);
+          lastError = lastError || sslErr.message;
+        }
+      } else {
+        console.error("[Email Service Error]: SMTP failed:", smtpErr.message);
+        lastError = lastError || smtpErr.message;
+      }
     }
   }
 

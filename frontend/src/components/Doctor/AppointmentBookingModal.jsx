@@ -252,7 +252,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
   };
 
   // ─── Step 2 Proceed -> Step 3 (Request Email or WhatsApp OTP) ───
-  const dispatchBookingOtp = async (requestedChannel = otpChannel) => {
+  const dispatchBookingOtp = async (requestedChannel = otpChannel, allowFallback = true) => {
     setAuthError('');
 
     if (!patientForm.name.trim()) {
@@ -281,6 +281,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     try {
       const res = await appointmentsAPI.requestOtp({
         channel: requestedChannel,
+        allowFallback,
         email: cleanEmail || undefined,
         phone: cleanPhone || undefined,
         patientPhone: cleanPhone || undefined,
@@ -296,6 +297,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
       setOtpDeliveryMeta({
         channel: actualChannel,
         fallbackUsed: Boolean(data.fallbackUsed),
+        fallbackReason: data.fallbackReason || null,
         maskedDestination: data.maskedDestination || (actualChannel === 'whatsapp' ? cleanPhone : cleanEmail)
       });
       setCountdown(data.resend_cooldown_seconds || 60);
@@ -1236,6 +1238,11 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   {isBangla
                     ? `প্রাথমিক মাধ্যমে বিলম্ব হওয়ায় কোডটি ব্যাকআপ মাধ্যমে (${isWa ? 'WhatsApp' : 'Email'}) পাঠানো হয়েছে।`
                     : `Primary channel was unavailable, so your OTP was automatically delivered via ${isWa ? 'WhatsApp' : 'Email'}.`}
+                  {otpDeliveryMeta?.fallbackReason && (
+                    <div style={{ marginTop: '4px', fontSize: '0.7rem', color: '#b45309', fontWeight: 500 }}>
+                      {otpDeliveryMeta.fallbackReason}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1348,7 +1355,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   onClick={() => {
                     const altChannel = isWa ? 'email' : 'whatsapp';
                     if ((altChannel === 'email' && hasAltEmail) || (altChannel === 'whatsapp' && hasAltPhone)) {
-                      dispatchBookingOtp(altChannel);
+                      dispatchBookingOtp(altChannel, false);
                     } else {
                       setOtpChannel(altChannel);
                       setAuthError('');

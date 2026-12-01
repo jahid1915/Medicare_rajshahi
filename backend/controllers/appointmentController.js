@@ -752,8 +752,10 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
     });
 
     const isDev = process.env.NODE_ENV !== "production";
+    const allowFallback = req.body.allowFallback !== false;
     let effectiveChannel = targetChannel;
     let fallbackUsed = false;
+    let fallbackReason = null;
     let dispatchResult = null;
 
     const tryEmail = () => sendOtpEmail({
@@ -770,33 +772,38 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
 
     if (targetChannel === "whatsapp") {
       dispatchResult = await tryWhatsApp();
-      if (!dispatchResult?.success && cleanEmail) {
+      if (!dispatchResult?.success && allowFallback && cleanEmail) {
+        const primaryErr = dispatchResult?.error || "WhatsApp gateway failed";
         const emailFallback = await tryEmail();
         if (emailFallback?.success) {
           dispatchResult = emailFallback;
           effectiveChannel = "email";
           fallbackUsed = true;
+          fallbackReason = primaryErr;
         }
       }
     } else {
       dispatchResult = await tryEmail();
-      if (!dispatchResult?.success && normalizedPhone) {
+      if (!dispatchResult?.success && allowFallback && normalizedPhone) {
+        const primaryErr = dispatchResult?.error || "Email gateway failed";
         const waFallback = await tryWhatsApp();
         if (waFallback?.success) {
           dispatchResult = waFallback;
           effectiveChannel = "whatsapp";
           fallbackUsed = true;
+          fallbackReason = primaryErr;
         }
       }
     }
 
     if (!dispatchResult?.success && !isDev) {
       await OtpVerification.deleteOne({ _id: otpDoc._id }).catch(() => {});
+      const detail = dispatchResult?.error ? ` (${dispatchResult.error})` : "";
       return errorResponse(
         res,
         effectiveChannel === "email"
-          ? "Unable to send verification email right now. Please try WhatsApp OTP or double-check your email address."
-          : "Unable to send WhatsApp verification code right now. Please try Email OTP or double-check your mobile number.",
+          ? `Unable to send verification email right now${detail}. Please try WhatsApp OTP or verify your domain/SMTP settings.`
+          : `Unable to send WhatsApp verification code right now${detail}. Please try Email OTP or double-check your mobile number.`,
         503,
         "GATEWAY_UNAVAILABLE"
       );
@@ -814,6 +821,7 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
         channel: effectiveChannel,
         requestedChannel: targetChannel,
         fallbackUsed,
+        fallbackReason,
         maskedDestination,
         expires_in_seconds: 600,
         resend_cooldown_seconds: 60,
