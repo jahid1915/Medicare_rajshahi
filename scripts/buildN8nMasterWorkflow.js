@@ -84,7 +84,7 @@ const sessionId = body.sessionId || (user && (user.id || user._id)) || 'guest_de
 const uiData = body.uiData || body.entities || [];
 
 // Production configurable backend URL with safe cloud fallback
-let fallbackUrl = 'http://localhost:5000';
+let fallbackUrl = 'https://medicare-rajshahi.onrender.com';
 try {
   if (typeof $env !== 'undefined' && $env.NIRAMOY_BACKEND_URL) fallbackUrl = $env.NIRAMOY_BACKEND_URL;
 } catch (_) {}
@@ -253,7 +253,7 @@ function makeToolNode(id, name, description, toolName, paramFields, pos) {
       toolDescription: description,
       description: description,
       method: "POST",
-      url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+      url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
       sendHeaders: true,
       specifyHeaders: "keypair",
       parametersHeaders: {
@@ -422,7 +422,7 @@ const tools = [
       toolDescription: "Look up verified clinical knowledge, emergency triage rules, preparation guidelines, and platform directories in Niramoy RAG knowledge base.",
       description: "Look up verified clinical knowledge, emergency triage rules, preparation guidelines, and platform directories in Niramoy RAG knowledge base.",
       method: "POST",
-      url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/query",
+      url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/query",
       sendHeaders: true,
       parametersHeaders: {
         values: [
@@ -592,7 +592,7 @@ const nodes = [
   {
     parameters: {
       method: "POST",
-      url: "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.backendUrl, 'https://medicare-rajshahi.onrender.com') }}/api/rag/sync",
+      url: "https://medicare-rajshahi.onrender.com/api/rag/sync",
       sendHeaders: true,
       parametersHeaders: {
         values: [
@@ -602,7 +602,7 @@ const nodes = [
           },
           {
             name: "x-n8n-webhook-secret",
-            value: "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.n8nSecret, 'niramoy_secure_webhook_secret_2026') }}"
+            value: "niramoy_secure_webhook_secret_2026"
           },
           {
             name: "bypass-tunnel-reminder",
@@ -618,7 +618,7 @@ const nodes = [
           },
           {
             name: "x-n8n-webhook-secret",
-            value: "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.n8nSecret, 'niramoy_secure_webhook_secret_2026') }}"
+            value: "niramoy_secure_webhook_secret_2026"
           },
           {
             name: "bypass-tunnel-reminder",

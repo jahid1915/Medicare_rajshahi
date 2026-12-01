@@ -19,7 +19,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Step 1: Validate payload, secret header, extract user context, coordinates & stable sessionId\nconst item = $input.first().json;\nconst headers = item.headers || {};\nconst body = item.body || item;\n\nconst userMessage = (body.message || body.userMessage || body.text || body.query || body.chatInput || '').trim();\nconst language = (body.language || 'auto').toLowerCase();\nconst user = body.user || null;\nconst userCoordinates = body.coordinates || body.userCoordinates || null;\nconst history = Array.isArray(body.history) ? body.history : [];\nconst ragContext = body.ragContext || '';\n\n// Stable session ID for conversation memory isolation\nconst sessionId = body.sessionId || (user && (user.id || user._id)) || 'guest_default_session';\nconst uiData = body.uiData || body.entities || [];\n\n// Production configurable backend URL with safe cloud fallback\nlet fallbackUrl = 'http://localhost:5000';\ntry {\n  if (typeof $env !== 'undefined' && $env.NIRAMOY_BACKEND_URL) fallbackUrl = $env.NIRAMOY_BACKEND_URL;\n} catch (_) {}\nconst backendUrl = (body.backendUrl || fallbackUrl).replace(/\\/+$/, '');\n\n// Webhook secret for authorized backend tool calls\nconst n8nSecret = headers['x-n8n-webhook-secret'] || headers['x-niramoy-secret'] || headers['x-api-key'] || body.secret || 'niramoy_secure_webhook_secret_2026';\n\n// Detect language: Bangla script, Banglish, or English\nlet detectedLang = 'english';\nif (/[\\u0980-\\u09FF]/.test(userMessage)) {\n  detectedLang = 'bangla';\n} else if (/\\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|chai|daktar|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|lagbe|dam|koto|dr|doctor|chamber)\\b/i.test(userMessage)) {\n  detectedLang = 'banglish';\n}\n\n// Fast triage for life-threatening emergency symptoms\nconst isEmergency = /\\b(chest pain|heart attack|cannot breathe|unconscious|heavy bleeding|stroke|poisoning|বিষ|বুকে ব্যথা|শ্বাসকষ্ট|রক্তক্ষরণ|অজ্ঞান|স্ট্রোক)\\b/i.test(userMessage);\n\n// Location context string\nlet locationContext = 'Rajshahi, Bangladesh';\nif (userCoordinates && userCoordinates.latitude && userCoordinates.longitude) {\n  locationContext = `Rajshahi (Latitude: ${userCoordinates.latitude}, Longitude: ${userCoordinates.longitude})`;\n}\n\n// User context string\nlet userContextStr = 'Guest visitor (Unauthenticated)';\nif (user && (user.name || user.id)) {\n  userContextStr = `Signed-in Patient: ${user.name || 'User'} (ID: ${user.id || user._id}, Phone: ${user.phone || 'N/A'})`;\n}\n\n// Conversation history formatted if provided\nlet historyContext = '';\nif (history.length > 0) {\n  historyContext = 'Recent conversation context:\\n' + history.map(h => `${h.role === 'user' ? 'Patient' : 'Assistant'}: ${h.content || h.message || h.text || ''}`).join('\\n') + '\\n\\n';\n}\n\n// Build unified prompt combining user query, location, and verified context\nlet promptText = userMessage;\nif (ragContext) {\n  promptText = `${historyContext}Patient Query: \"${userMessage}\"\\n\\n[Verified Niramoy Live Context]:\\n${ragContext}\\n\\nPlease answer accurately using your connected tools or the verified context above.`;\n} else if (historyContext) {\n  promptText = `${historyContext}Patient Query: \"${userMessage}\"`;\n}\n\nreturn [{\n  json: {\n    userMessage,\n    promptText,\n    language: language === 'auto' ? detectedLang : language,\n    user,\n    sessionId,\n    backendUrl,\n    n8nSecret,\n    userCoordinates,\n    locationContext,\n    userContextStr,\n    history,\n    isEmergency,\n    uiData,\n    timestamp: new Date().toISOString()\n  }\n}];"
+        "jsCode": "// Step 1: Validate payload, secret header, extract user context, coordinates & stable sessionId\nconst item = $input.first().json;\nconst headers = item.headers || {};\nconst body = item.body || item;\n\nconst userMessage = (body.message || body.userMessage || body.text || body.query || body.chatInput || '').trim();\nconst language = (body.language || 'auto').toLowerCase();\nconst user = body.user || null;\nconst userCoordinates = body.coordinates || body.userCoordinates || null;\nconst history = Array.isArray(body.history) ? body.history : [];\nconst ragContext = body.ragContext || '';\n\n// Stable session ID for conversation memory isolation\nconst sessionId = body.sessionId || (user && (user.id || user._id)) || 'guest_default_session';\nconst uiData = body.uiData || body.entities || [];\n\n// Production configurable backend URL with safe cloud fallback\nlet fallbackUrl = 'https://medicare-rajshahi.onrender.com';\ntry {\n  if (typeof $env !== 'undefined' && $env.NIRAMOY_BACKEND_URL) fallbackUrl = $env.NIRAMOY_BACKEND_URL;\n} catch (_) {}\nconst backendUrl = (body.backendUrl || fallbackUrl).replace(/\\/+$/, '');\n\n// Webhook secret for authorized backend tool calls\nconst n8nSecret = headers['x-n8n-webhook-secret'] || headers['x-niramoy-secret'] || headers['x-api-key'] || body.secret || 'niramoy_secure_webhook_secret_2026';\n\n// Detect language: Bangla script, Banglish, or English\nlet detectedLang = 'english';\nif (/[\\u0980-\\u09FF]/.test(userMessage)) {\n  detectedLang = 'bangla';\n} else if (/\\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|chai|daktar|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|lagbe|dam|koto|dr|doctor|chamber)\\b/i.test(userMessage)) {\n  detectedLang = 'banglish';\n}\n\n// Fast triage for life-threatening emergency symptoms\nconst isEmergency = /\\b(chest pain|heart attack|cannot breathe|unconscious|heavy bleeding|stroke|poisoning|বিষ|বুকে ব্যথা|শ্বাসকষ্ট|রক্তক্ষরণ|অজ্ঞান|স্ট্রোক)\\b/i.test(userMessage);\n\n// Location context string\nlet locationContext = 'Rajshahi, Bangladesh';\nif (userCoordinates && userCoordinates.latitude && userCoordinates.longitude) {\n  locationContext = `Rajshahi (Latitude: ${userCoordinates.latitude}, Longitude: ${userCoordinates.longitude})`;\n}\n\n// User context string\nlet userContextStr = 'Guest visitor (Unauthenticated)';\nif (user && (user.name || user.id)) {\n  userContextStr = `Signed-in Patient: ${user.name || 'User'} (ID: ${user.id || user._id}, Phone: ${user.phone || 'N/A'})`;\n}\n\n// Conversation history formatted if provided\nlet historyContext = '';\nif (history.length > 0) {\n  historyContext = 'Recent conversation context:\\n' + history.map(h => `${h.role === 'user' ? 'Patient' : 'Assistant'}: ${h.content || h.message || h.text || ''}`).join('\\n') + '\\n\\n';\n}\n\n// Build unified prompt combining user query, location, and verified context\nlet promptText = userMessage;\nif (ragContext) {\n  promptText = `${historyContext}Patient Query: \"${userMessage}\"\\n\\n[Verified Niramoy Live Context]:\\n${ragContext}\\n\\nPlease answer accurately using your connected tools or the verified context above.`;\n} else if (historyContext) {\n  promptText = `${historyContext}Patient Query: \"${userMessage}\"`;\n}\n\nreturn [{\n  json: {\n    userMessage,\n    promptText,\n    language: language === 'auto' ? detectedLang : language,\n    user,\n    sessionId,\n    backendUrl,\n    n8nSecret,\n    userCoordinates,\n    locationContext,\n    userContextStr,\n    history,\n    isEmergency,\n    uiData,\n    timestamp: new Date().toISOString()\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -89,7 +89,7 @@
         "toolDescription": "Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Ophthalmology, Dermatology, Neurology, Nephrology, Oncology, etc.), city, or maximum fee.",
         "description": "Search verified doctors in Rajshahi by specialty (Cardiology, Gynecology, Pediatrics, General Medicine, Orthopedics, ENT, Ophthalmology, Dermatology, Neurology, Nephrology, Oncology, etc.), city, or maximum fee.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -178,7 +178,7 @@
         "toolDescription": "Retrieve available consultation dates, chamber days, and visiting hours for a specific doctor by doctor name or ID.",
         "description": "Retrieve available consultation dates, chamber days, and visiting hours for a specific doctor by doctor name or ID.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -258,7 +258,7 @@
         "toolDescription": "AUTONOMOUS ACTION: Book a confirmed appointment with a doctor for a patient in MongoDB database. Generates a confirmed appointment serial number (SL-XX), booking code, and chamber schedule.",
         "description": "AUTONOMOUS ACTION: Book a confirmed appointment with a doctor for a patient in MongoDB database. Generates a confirmed appointment serial number (SL-XX), booking code, and chamber schedule.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -383,7 +383,7 @@
         "toolDescription": "Check verified hospitals in Rajshahi with real-time ICU, CCU, NICU, PICU, HDU, or general bed transparency and 24/7 emergency departments.",
         "description": "Check verified hospitals in Rajshahi with real-time ICU, CCU, NICU, PICU, HDU, or general bed transparency and 24/7 emergency departments.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -472,7 +472,7 @@
         "toolDescription": "Compare verified lab test prices (CBC, Lipid Profile, Ultrasonography, X-Ray, Blood Sugar, HbA1c, etc.) across certified diagnostic centers in Rajshahi with preparation and fasting rules.",
         "description": "Compare verified lab test prices (CBC, Lipid Profile, Ultrasonography, X-Ray, Blood Sugar, HbA1c, etc.) across certified diagnostic centers in Rajshahi with preparation and fasting rules.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -552,7 +552,7 @@
         "toolDescription": "AUTONOMOUS ACTION: Book a diagnostic medical test or home sample collection for a patient in MongoDB database. Generates a confirmed diagnostic booking record with booking reference ID.",
         "description": "AUTONOMOUS ACTION: Book a diagnostic medical test or home sample collection for a patient in MongoDB database. Generates a confirmed diagnostic booking record with booking reference ID.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -668,7 +668,7 @@
         "toolDescription": "Search registered medicines, active generic ingredients, dosage forms, MRP pricing in BDT, prescription status, and licensed pharmacy stock.",
         "description": "Search registered medicines, active generic ingredients, dosage forms, MRP pricing in BDT, prescription status, and licensed pharmacy stock.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -748,7 +748,7 @@
         "toolDescription": "AUTONOMOUS ACTION: Place a medicine purchase and home delivery order in the Niramoy MongoDB database. Generates a verified PharmacyOrder record with order number (ORD-XXXX) and delivery details.",
         "description": "AUTONOMOUS ACTION: Place a medicine purchase and home delivery order in the Niramoy MongoDB database. Generates a verified PharmacyOrder record with order number (ORD-XXXX) and delivery details.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -864,7 +864,7 @@
         "toolDescription": "Search 24/7 emergency ambulance dispatch desks (Basic BLS, ICU with ventilator, Freezer) in Rajshahi with driver contact numbers and base rates.",
         "description": "Search 24/7 emergency ambulance dispatch desks (Basic BLS, ICU with ventilator, Freezer) in Rajshahi with driver contact numbers and base rates.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -944,7 +944,7 @@
         "toolDescription": "AUTONOMOUS ACTION: Book and dispatch an emergency ambulance trip in MongoDB database. Generates an active AmbulanceTrip record with emergency trip code.",
         "description": "AUTONOMOUS ACTION: Book and dispatch an emergency ambulance trip in MongoDB database. Generates an active AmbulanceTrip record with emergency trip code.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -1060,7 +1060,7 @@
         "toolDescription": "Look up upcoming doctor bookings and serial numbers for the signed-in patient using their authenticated user session or phone number.",
         "description": "Look up upcoming doctor bookings and serial numbers for the signed-in patient using their authenticated user session or phone number.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/tools/execute",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/tools/execute",
         "sendHeaders": true,
         "specifyHeaders": "keypair",
         "parametersHeaders": {
@@ -1140,7 +1140,7 @@
         "toolDescription": "Look up verified clinical knowledge, emergency triage rules, preparation guidelines, and platform directories in Niramoy RAG knowledge base.",
         "description": "Look up verified clinical knowledge, emergency triage rules, preparation guidelines, and platform directories in Niramoy RAG knowledge base.",
         "method": "POST",
-        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/query",
+        "url": "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'https://medicare-rajshahi.onrender.com' }}/api/rag/query",
         "sendHeaders": true,
         "parametersHeaders": {
           "values": [
@@ -1284,7 +1284,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.backendUrl, 'https://medicare-rajshahi.onrender.com') }}/api/rag/sync",
+        "url": "https://medicare-rajshahi.onrender.com/api/rag/sync",
         "sendHeaders": true,
         "parametersHeaders": {
           "values": [
@@ -1294,7 +1294,7 @@
             },
             {
               "name": "x-n8n-webhook-secret",
-              "value": "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.n8nSecret, 'niramoy_secure_webhook_secret_2026') }}"
+              "value": "niramoy_secure_webhook_secret_2026"
             },
             {
               "name": "bypass-tunnel-reminder",
@@ -1310,7 +1310,7 @@
             },
             {
               "name": "x-n8n-webhook-secret",
-              "value": "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.n8nSecret, 'niramoy_secure_webhook_secret_2026') }}"
+              "value": "niramoy_secure_webhook_secret_2026"
             },
             {
               "name": "bypass-tunnel-reminder",
