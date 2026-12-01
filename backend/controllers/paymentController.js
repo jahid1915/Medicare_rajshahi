@@ -723,13 +723,18 @@ exports.handleSslCommerzIpn = async (req, res, next) => {
   }
 };
 
+function extractCallbackPayload(req) {
+  if (req.body && Object.keys(req.body).length > 0) return req.body;
+  return req.query || {};
+}
+
 /**
- * POST /api/payments/sslcommerz/success
+ * POST / GET /api/payments/sslcommerz/success
  * Browser return callback from SSLCOMMERZ Hosted Checkout page
  */
 exports.handleSslCommerzSuccess = async (req, res, next) => {
   try {
-    const payload = req.body;
+    const payload = extractCallbackPayload(req);
     console.log(`[SSLCOMMERZ Return] TranID=${payload.tran_id || "missing"} Status=${payload.status || "missing"}`);
 
     const result = await validateAndConfirmTransaction(payload);
@@ -765,18 +770,19 @@ exports.handleSslCommerzSuccess = async (req, res, next) => {
 };
 
 /**
- * POST /api/payments/sslcommerz/fail
+ * POST / GET /api/payments/sslcommerz/fail
  */
 exports.handleSslCommerzFail = async (req, res, next) => {
   try {
-    const { tran_id, error } = req.body;
+    const payload = extractCallbackPayload(req);
+    const { tran_id, error } = payload;
     console.log(`[SSLCOMMERZ Failed Return] TranID=${tran_id || "missing"}`);
 
     let payment = null;
     if (tran_id) {
       payment = await Payment.findOne({ transaction_id: tran_id });
-      const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
-      const gatewayAuthorized = payment && req.body.store_id && String(req.body.store_id) === String(sslcommerzService.storeId);
+      const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, payload.sandbox_token);
+      const gatewayAuthorized = payment && payload.store_id && String(payload.store_id) === String(sslcommerzService.storeId);
       if ((sandboxAuthorized || gatewayAuthorized) && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
         payment.status = "failed";
         payment.failed_at = new Date();
@@ -812,23 +818,26 @@ exports.handleSslCommerzFail = async (req, res, next) => {
       })
     );
   } catch (err) {
-    next(err);
+    console.error("[SSLCOMMERZ Fail Return Error]:", err.message);
+    const frontendUrl = sslcommerzService.resolveFrontendUrl();
+    return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=failed`);
   }
 };
 
 /**
- * POST /api/payments/sslcommerz/cancel
+ * POST / GET /api/payments/sslcommerz/cancel
  */
 exports.handleSslCommerzCancel = async (req, res, next) => {
   try {
-    const { tran_id } = req.body;
+    const payload = extractCallbackPayload(req);
+    const { tran_id } = payload;
     console.log(`[SSLCOMMERZ Cancel Return] TranID=${tran_id || "missing"}`);
 
     let payment = null;
     if (tran_id) {
       payment = await Payment.findOne({ transaction_id: tran_id });
-      const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, req.body.sandbox_token);
-      const gatewayAuthorized = payment && req.body.store_id && String(req.body.store_id) === String(sslcommerzService.storeId);
+      const sandboxAuthorized = payment && sslcommerzService.verifySandboxToken(tran_id, payment.amount, payload.sandbox_token);
+      const gatewayAuthorized = payment && payload.store_id && String(payload.store_id) === String(sslcommerzService.storeId);
       if ((sandboxAuthorized || gatewayAuthorized) && !payment.verified_at && !['successful', 'PAID'].includes(payment.status)) {
         payment.status = "cancelled";
         await payment.save();
@@ -862,7 +871,9 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
       })
     );
   } catch (err) {
-    next(err);
+    console.error("[SSLCOMMERZ Cancel Return Error]:", err.message);
+    const frontendUrl = sslcommerzService.resolveFrontendUrl();
+    return res.redirect(`${frontendUrl}/dashboard?tab=appointments&payment=cancelled`);
   }
 };
 

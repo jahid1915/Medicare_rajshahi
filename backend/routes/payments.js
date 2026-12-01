@@ -18,11 +18,11 @@ const { protect, optionalAuth, authorize } = require("../middleware/auth");
 const { paymentLimiter } = require("../middleware/rateLimiter");
 const { adminSession, passwordChanged, reauthenticate } = require('../middleware/adminSecurity');
 
-// ─── SSLCOMMERZ Gateway Callbacks (Public: called by SSLCOMMERZ or browser redirects) ───
+// ─── SSLCOMMERZ Gateway Callbacks (Public: called by SSLCOMMERZ or browser POST/GET redirects) ───
 router.post("/sslcommerz/ipn",     handleSslCommerzIpn);
-router.post("/sslcommerz/success", handleSslCommerzSuccess);
-router.post("/sslcommerz/fail",    handleSslCommerzFail);
-router.post("/sslcommerz/cancel",  handleSslCommerzCancel);
+router.route("/sslcommerz/success").post(handleSslCommerzSuccess).get(handleSslCommerzSuccess);
+router.route("/sslcommerz/fail").post(handleSslCommerzFail).get(handleSslCommerzFail);
+router.route("/sslcommerz/cancel").post(handleSslCommerzCancel).get(handleSslCommerzCancel);
 router.get("/sslcommerz/sandbox-checkout", renderSandboxCheckout);
 
 // Diagnostic test booking initiation (supports both authenticated and guest patients)

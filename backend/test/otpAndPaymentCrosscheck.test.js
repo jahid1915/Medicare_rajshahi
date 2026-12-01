@@ -632,3 +632,29 @@ test('8. Email OTP reports real Resend sandbox error in fallbackReason and respe
     if (prevEnv.BREVO_API_KEY !== undefined) process.env.BREVO_API_KEY = prevEnv.BREVO_API_KEY; else delete process.env.BREVO_API_KEY;
   }
 });
+
+test('9. Payment gateway callbacks accept GET and third-party SSLCommerz form-POST origins without CORS 500 error', async () => {
+  const cors = require('cors');
+  const callbackApp = express();
+  callbackApp.use(express.urlencoded({ extended: true }));
+  callbackApp.use(cors((req, cb) => {
+    const isGatewayCallback = /^\/api\/payments\/(sslcommerz\/(success|fail|cancel|ipn)|webhook)(\/|$)/i.test(req.path || '');
+    if (isGatewayCallback) return cb(null, { origin: true, credentials: false });
+    return cb(new Error('CORS blocked'));
+  }));
+  callbackApp.use('/api/payments', paymentRoutes);
+
+  const postRes = await request(callbackApp)
+    .post('/api/payments/sslcommerz/success')
+    .set('Origin', 'https://sandbox.sslcommerz.com')
+    .type('form')
+    .send({ tran_id: 'MISSING_TXN_CORS', status: 'VALID', val_id: 'V123' });
+  assert.equal(postRes.status, 302);
+  assert.match(postRes.headers.location, /\/dashboard\?tab=appointments&payment=failed/);
+
+  const getRes = await request(callbackApp)
+    .get('/api/payments/sslcommerz/cancel?tran_id=MISSING_TXN_GET')
+    .set('Origin', 'https://sandbox.sslcommerz.com');
+  assert.equal(getRes.status, 302);
+  assert.match(getRes.headers.location, /\/dashboard\?tab=appointments&payment=cancelled/);
+});

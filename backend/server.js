@@ -83,9 +83,14 @@ const configuredOrigins = [
   ...(process.env.ADDITIONAL_ORIGINS ? process.env.ADDITIONAL_ORIGINS.split(",") : [])
 ].filter(Boolean).map(o => o.trim().replace(/\/+$/, ""));
 
+const isPaymentGatewayCallbackRequest = (req) =>
+  /^\/api\/payments\/(sslcommerz\/(success|fail|cancel|ipn)|webhook)(\/|$)/i.test(req.path || "");
+
 const isOriginAllowed = (origin) => {
   if (!origin) return true; // Mobile apps, Postman, server-to-server curl
   if (configuredOrigins.includes(origin)) return true;
+  // Allow SSLCOMMERZ sandbox and live payment gateway form-POST redirects
+  if (/^https:\/\/(?:[a-zA-Z0-9-]+\.)*sslcommerz\.com$/i.test(origin)) return true;
   // Allow all Netlify deployment and deploy-preview URLs (*.netlify.app)
   if (/^https:\/\/[a-zA-Z0-9_-]+(?:--[a-zA-Z0-9_-]+)?\.netlify\.app$/.test(origin)) return true;
   // Allow all local network (LAN) IP addresses for mobile scanning & local devices
@@ -93,29 +98,32 @@ const isOriginAllowed = (origin) => {
   return false;
 };
 
-app.use(cors({
-  origin: (origin, callback) => {
-    if (isOriginAllowed(origin)) {
-      return callback(null, true);
-    }
-    if (process.env.NODE_ENV !== "production") {
-      // In development mode, allow localhost variants
-      return callback(null, true);
-    }
-    return callback(new Error(`CORS blocked: Origin '${origin}' is not authorized by Niramoy security policy`));
-  },
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: [
-    "Content-Type",
-    "Authorization",
-    "X-Requested-With",
-    "Accept",
-    "X-CSRF-Token",
-    "X-Request-Id",
-    "X-Session-Id",
-    "x-session-id"
-  ]
+app.use(cors((req, callback) => {
+  const origin = req.header("Origin");
+  const commonOptions = {
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "X-Requested-With",
+      "Accept",
+      "X-CSRF-Token",
+      "X-Request-Id",
+      "X-Session-Id",
+      "x-session-id"
+    ]
+  };
+
+  // Gateway & 3DS bank return POSTs carry third-party/null origins and must never trigger a 500 CORS block
+  if (isPaymentGatewayCallbackRequest(req)) {
+    return callback(null, { ...commonOptions, origin: true, credentials: false });
+  }
+
+  if (isOriginAllowed(origin) || process.env.NODE_ENV !== "production") {
+    return callback(null, { ...commonOptions, origin: true, credentials: true });
+  }
+
+  return callback(new Error(`CORS blocked: Origin '${origin}' is not authorized by Niramoy security policy`));
 }));
 
 // Request Correlation ID & Tracing Middleware
