@@ -305,6 +305,8 @@ export default function FloatingAIAssistant() {
               id: `ai-${Date.now()}`,
               sender: 'ai',
               text: replyText,
+              provider: res.provider || '',
+              elapsedMs: res.elapsedMs || null,
               entities: Array.isArray(res.entities) ? res.entities : [],
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
               suggestedActions: Array.isArray(res.suggestedActions) && res.suggestedActions.length
@@ -408,20 +410,34 @@ export default function FloatingAIAssistant() {
           };
         }
 
-        if (isMedicine) {
-          const brand = e.brand_name || e.name || 'ওষুধ';
-          const generic = e.generic_name ? `${e.generic_name} ${e.strength || ''}` : (e.dosage_form || 'ট্যাবলেট');
-          const priceStr = e.unit_price || e.mrp ? `৳${e.unit_price || e.mrp}` : '';
+        if (isMedicine || e.type === 'medicine') {
+          const brand = e.brand_name || e.title || e.name || 'ওষুধ';
+          const generic = e.subtitle || (e.generic_name ? `${e.generic_name} ${e.strength || ''}` : (e.dosage_form || 'ট্যাবলেট'));
+          const priceStr = e.unit_price || e.mrp || e.price ? `৳${String(e.unit_price || e.mrp || e.price).replace(/^৳/, '')}` : '';
           return {
             _id: e._id || e.id,
             id: e.id || e._id,
             type: 'medicine',
             name: brand,
             specialty: `💊 ${generic}`,
-            chamber: e.pharmacy_name || 'নিকটস্থ ফার্মেসি',
+            chamber: e.pharmacy_name || e.pharmacy || e.details || 'নিকটস্থ ফার্মেসি',
             fee: priceStr,
             link: e.link || '/medicines',
-            actionLabel: language === 'bn' ? 'অর্ডার করুন' : 'Order'
+            actionLabel: e.actionLabel || (language === 'bn' ? 'অর্ডার করুন' : 'Order')
+          };
+        }
+
+        if (e.type === 'pharmacy') {
+          return {
+            _id: e._id || e.id,
+            id: e.id || e._id,
+            type: 'pharmacy',
+            name: e.title || e.name || 'Niramoy Partner Pharmacy',
+            specialty: e.subtitle || '🏪 Licensed Pharmacy',
+            chamber: e.details || e.address || 'Rajshahi',
+            fee: e.phone || '',
+            link: e.link || '/pharmacies',
+            actionLabel: e.actionLabel || (language === 'bn' ? 'ফার্মেসি দেখুন' : 'View Pharmacy')
           };
         }
 

@@ -22,11 +22,14 @@ CRITICAL FORMATTING & ELEGANCE RULES (EXACT TEMPLATE - ZERO ASTERISKS):
   A brief 1-line friendly note offering further assistance.
 
 3. SPEED & BREVITY (CRITICAL FOR 1-SECOND RESPONSE):
-- Keep the response strictly within 5 to 7 lines total (under 85 words).
+- Keep the response strictly within 4 to 6 lines total (under 75 words).
 - No repetitive essays or filler words.
-- If verified context is provided below, answer directly from it immediately without delay.
+- If verified context or OCR text is provided below, answer directly from it immediately without invoking external HTTP tools unless critical data is missing.
 
-4. CRITICAL BRANDING & SPELLING:
+4. OCR / PRESCRIPTION / MEDICINE IMAGE QUERIES (ULTRA-FAST):
+- When the user message begins with "Image text read by OCR", summarize the medicine/prescription writing, mention verified BDT price/usage if present, answer the user's question concisely, and add 1 short line advising pharmacist/doctor verification.
+
+5. CRITICAL BRANDING & SPELLING:
 - The platform name in Bengali is strictly "নিরাময়" (বানান: দন্ত্য-ন + হ্রস্ব-ই কার 'নি' + র + া + ম + য় = নিরাময়). NEVER write "নরাময়" or omit the 'ি'.
 
 CRITICAL LANGUAGE INSTRUCTIONS (MANDATORY & STRICT):
@@ -51,6 +54,10 @@ AUTONOMOUS ACTION & BOOKING TOOLS (EXECUTE DIRECTLY FOR PATIENTS):
 10. Order Medicine Action Tool: When a patient wants to order medicines, use this tool. Provide medicine name, quantity, customer phone, name, and delivery address. Confirm with the Order Code (ORD-XXXX) and delivery details.
 11. Request Emergency Ambulance Action Tool: When an emergency ambulance is required, invoke this tool immediately with pickup location, destination, vehicle type, and contact phone. Confirm with the Emergency Trip Code.
 12. Book Diagnostic Test Action Tool: When a patient requests a diagnostic test booking or home sample collection, invoke this tool with test name, center, preferred date, and address. Confirm with the Booking Reference ID.
+
+OUT-OF-SCOPE / IRRELEVANT TOPICS PROTOCOL (MANDATORY):
+If the user asks any irrelevant or non-healthcare question (such as market/grocery prices like "alur kg koto", cricket/football scores, movies, politics, coding, math, jokes, gadgets, or general non-medical trivia), do NOT invent health tips or answer the off-topic question. Reply strictly with:
+এই বিষয়ে কোনো তথ্য আমার নলেজে নেই। দয়া করে স্বাস্থ্য সংক্রান্ত প্রশ্ন করুন।
 
 EMERGENCY PROTOCOL:
 If the user indicates acute life-threatening symptoms (severe chest pain, breathing failure, stroke, profuse bleeding, unconsciousness), instruct them immediately to call 999 or proceed to Rajshahi Medical College Hospital (RMCH) Emergency Ward at Laxmipur.
@@ -486,7 +493,7 @@ const nodes = [
       modelName: "models/gemini-flash-lite-latest",
       options: {
         temperature: 0.1,
-        maxOutputTokens: 280
+        maxOutputTokens: 200
       }
     },
     retryOnFail: true,
@@ -585,7 +592,7 @@ const nodes = [
   {
     parameters: {
       method: "POST",
-      url: "={{ $('Validate & Classify Intent')?.first()?.json?.backendUrl || 'http://localhost:5000' }}/api/rag/sync",
+      url: "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.backendUrl, 'https://medicare-rajshahi.onrender.com') }}/api/rag/sync",
       sendHeaders: true,
       parametersHeaders: {
         values: [
@@ -595,7 +602,7 @@ const nodes = [
           },
           {
             name: "x-n8n-webhook-secret",
-            value: "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            value: "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.n8nSecret, 'niramoy_secure_webhook_secret_2026') }}"
           },
           {
             name: "bypass-tunnel-reminder",
@@ -611,7 +618,7 @@ const nodes = [
           },
           {
             name: "x-n8n-webhook-secret",
-            value: "={{ $('Validate & Classify Intent')?.first()?.json?.n8nSecret || 'niramoy_secure_webhook_secret_2026' }}"
+            value: "={{ $if($('Validate & Classify Intent').isExecuted, $('Validate & Classify Intent').first().json.n8nSecret, 'niramoy_secure_webhook_secret_2026') }}"
           },
           {
             name: "bypass-tunnel-reminder",

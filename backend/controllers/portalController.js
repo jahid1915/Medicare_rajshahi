@@ -271,18 +271,24 @@ exports.patientList = wrap(async (req, res) => {
       { path: "branchId", select: "name address" },
       { path: "facility_id", select: "name" },
     ]);
-  } else if (k === "orders")
+  } else if (k === "orders") {
     result = await list(
       Order,
       { patient_id: p },
       req,
       "-__v -prescription_image",
       [
-        { path: "pharmacy_id", select: "name phone address" },
+        { path: "pharmacy_id", select: "name phone address area city" },
+        { path: "original_pharmacy_id", select: "name area phone" },
         { path: "prescription_id", select: "prescription_number doctor_name" },
       ],
     );
-  else if (k === "prescriptions")
+    const { buildDefaultTracking } = require("../services/pharmacyOrderLifecycle");
+    result.rows = (result.rows || []).map((o) => ({
+      ...o,
+      tracking: buildDefaultTracking(o),
+    }));
+  } else if (k === "prescriptions")
     result = await list(Prescription, { patient_id: p }, req, RX);
   else if (k === "payments")
     result = await list(Payment, { patient_id: p }, req, PAYMENT);
@@ -786,13 +792,16 @@ exports.pharmacyList = wrap(async (req, res) => {
       throw fail("Pharmacy access denied", 403);
     filter.pharmacy_id = requested;
   }
-  if (req.params.collection === "orders")
+  if (req.params.collection === "orders") {
     result = await list(Order, filter, req, "-prescription_image -__v", [
-      { path: "patient_id", select: "name" },
-      { path: "pharmacy_id", select: "name" },
+      { path: "patient_id", select: "name phone" },
+      { path: "pharmacy_id", select: "name area address phone" },
+      { path: "original_pharmacy_id", select: "name area phone" },
       { path: "prescription_id", select: "prescription_number doctor_name" },
     ]);
-  else if (req.params.collection === "inventory") {
+    const { attachInventoryAvailability } = require("../services/pharmacyOrderLifecycle");
+    result.rows = await attachInventoryAvailability(result.rows || []);
+  } else if (req.params.collection === "inventory") {
     filter.is_active = true;
     if (req.query.lowStock === "true")
       filter.$expr = {

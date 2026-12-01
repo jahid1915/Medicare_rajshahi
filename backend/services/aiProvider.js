@@ -107,7 +107,20 @@ class AiProvider {
   }
 
   getWebhookUrl() {
-    return process.env.N8N_WEBHOOK_URL || this.n8nWebhookUrl || "https://n8n.hablu-programmer.com/webhook/niramoy-ai-chat";
+    if (process.env.N8N_WEBHOOK_URL !== undefined) {
+      return String(process.env.N8N_WEBHOOK_URL).trim();
+    }
+    return this.n8nWebhookUrl || "https://n8n.hablu-programmer.com/webhook/niramoy-ai-chat";
+  }
+
+  getGeminiKey() {
+    if (process.env.GEMINI_API_KEY !== undefined) {
+      return String(process.env.GEMINI_API_KEY || "").trim();
+    }
+    if (process.env.GOOGLE_AI_KEY !== undefined) {
+      return String(process.env.GOOGLE_AI_KEY || "").trim();
+    }
+    return this.geminiApiKey || "";
   }
 
   getWebhookSecret() {
@@ -136,6 +149,21 @@ class AiProvider {
    */
   async generateResponse({ userMessage, history = [], user = null, role = "anonymous", language = null, toolExecutor, userCoordinates = null, sessionId = null }) {
     const t0 = Date.now();
+    if (typeof toolExecutor?.isOutOfScopeQuery === "function" && toolExecutor.isOutOfScopeQuery(userMessage)) {
+      const oos = typeof toolExecutor.getOutOfScopeResponse === "function"
+        ? toolExecutor.getOutOfScopeResponse()
+        : {
+            success: true,
+            reply: "এই বিষয়ে কোনো তথ্য আমার নলেজে নেই। দয়া করে স্বাস্থ্য সংক্রান্ত প্রশ্ন করুন।",
+            entities: [],
+            suggestedActions: [
+              { label: "ডাক্তার খুঁজুন", link: "/doctors" },
+              { label: "ওষুধ ও ফার্মেসি", link: "/medicines" }
+            ],
+            outOfScope: true
+          };
+      return { ...oos, provider: "niramoy_scope_guard", elapsedMs: Date.now() - t0 };
+    }
     const providerType = this.getProviderType();
     const webhookUrl = this.getWebhookUrl();
 
@@ -311,7 +339,19 @@ ${verifiedRecordsContext}`;
   /**
    * Call n8n Workflow Webhook
    */
-  async callN8n({ userMessage, history, user, role, language, toolExecutor, userCoordinates = null, sessionId = null }) {
+  async callN8n({
+    userMessage,
+    history,
+    user,
+    role,
+    language,
+    toolExecutor,
+    userCoordinates = null,
+    sessionId = null,
+    skipPreFetch = false,
+    preEntities: passedEntities = null,
+    ragContext: passedRagContext = ""
+  }) {
     const configuredUrl = this.getWebhookUrl();
     const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
     const candidateUrls = [];
@@ -331,18 +371,20 @@ ${verifiedRecordsContext}`;
     const isRemoteWebhook = configuredUrl && !configuredUrl.includes("localhost") && !configuredUrl.includes("127.0.0.1");
     const backendUrl = (process.env.BACKEND_PUBLIC_URL || process.env.NIRAMOY_BACKEND_URL || process.env.RENDER_EXTERNAL_URL || ((isProd || isRemoteWebhook) ? "https://medicare-rajshahi.onrender.com" : "http://localhost:5000")).replace(/\/+$/, '');
 
-    // Fast pre-fetch with 1.5s cap so RAG never delays n8n
-    let ragContext = '';
-    let preEntities = [];
-    try {
-      const { getRagAndCatalogContext } = require('./aiAgent/orchestrator');
-      const pre = await Promise.race([
-        getRagAndCatalogContext(userMessage),
-        new Promise(resolve => setTimeout(() => resolve(null), 1500))
-      ]);
-      if (pre && pre.ragContext) ragContext = pre.ragContext;
-      if (pre && pre.uiData) preEntities = pre.uiData;
-    } catch (_) {}
+    // Fast pre-fetch unless OCR route already assembled grounded context
+    let ragContext = passedRagContext || '';
+    let preEntities = Array.isArray(passedEntities) ? passedEntities : [];
+    if (!skipPreFetch) {
+      try {
+        const { getRagAndCatalogContext } = require('./aiAgent/orchestrator');
+        const pre = await Promise.race([
+          getRagAndCatalogContext(userMessage),
+          new Promise(resolve => setTimeout(() => resolve(null), 1500))
+        ]);
+        if (pre && pre.ragContext) ragContext = pre.ragContext;
+        if (pre && pre.uiData && preEntities.length === 0) preEntities = pre.uiData;
+      } catch (_) {}
+    }
 
     const payload = {
       message: userMessage,
@@ -490,7 +532,7 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
       const { GoogleGenAI } = require("@google/genai");
       const ai = new GoogleGenAI({ apiKey: this.geminiApiKey });
       const prompt = `${geminiSystemPrompt}${historyText}\n\nUser Question: ${userMessage}`;
-      const modelsToTry = Array.from(new Set([process.env.GEMINI_DIRECT_MODEL, "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"].filter(Boolean)));
+      const modelsToTry = Array.from(new Set([process.env.GEMINI_DIRECT_MODEL, "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean)));
       let response = null;
       let lastModelErr = null;
       for (const modelName of modelsToTry) {
@@ -581,7 +623,9 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
     user = null,
     role = "anonymous",
     toolExecutor = null,
-    userCoordinates = null
+    userCoordinates = null,
+    preEntities = [],
+    fastOcrRoute = false
   }) {
     const cleanOcr = String(extractedText || "").trim();
     const cleanQ = String(question || "").trim();
@@ -591,7 +635,32 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
     const isBangla = language === "bangla" || language === "bn" || detectedLang === "bangla" || detectedLang === "banglish";
     const targetLang = isBangla ? "Bengali (বাংলা লিপি)" : "English";
 
-    let ragContext = { entities: [], suggestedActions: [] };
+    // 1. Send OCR-extracted text directly to connected n8n workflow FIRST (zero wasted sequential pre-fetch)
+    if (this.getWebhookUrl() && (this.getProviderType() === "n8n" || fastOcrRoute)) {
+      try {
+        const n8nPrompt = cleanQ
+          ? `Image text read by OCR (${imageType}):\n${cleanOcr.slice(0, 1400)}\n\nUser question: ${cleanQ}`
+          : `Image text read by OCR (${imageType}):\n${cleanOcr.slice(0, 1400)}\n\nPlease summarize what medicine or prescription text was read, verified BDT price if known, usage, and pharmacist caution concisely.`;
+        const n8nRes = await this.callN8n({
+          userMessage: n8nPrompt,
+          user,
+          role,
+          language: isBangla ? "bangla" : "english",
+          toolExecutor,
+          userCoordinates,
+          skipPreFetch: true,
+          preEntities,
+          ragContext: cleanOcr.slice(0, 1400)
+        });
+        if (n8nRes?.reply) {
+          return { ...n8nRes, provider: "n8n_ocr" };
+        }
+      } catch (n8nErr) {
+        console.warn("[AI Provider n8n OCR fallback]:", n8nErr?.message || n8nErr);
+      }
+    }
+
+    let ragContext = { entities: Array.isArray(preEntities) ? preEntities : [], suggestedActions: [] };
     if (toolExecutor && typeof toolExecutor.processQuery === "function") {
       try {
         ragContext = await toolExecutor.processQuery({
@@ -604,30 +673,11 @@ ${ragNotes ? `\nKNOWLEDGE NOTES:\n${ragNotes}` : ""}`;
       } catch (_) {}
     }
 
-    // 1. Prefer connected n8n workflow first when AI_PROVIDER=n8n is active
-    if (this.getProviderType() === "n8n" && this.getWebhookUrl()) {
-      try {
-        const n8nPrompt = cleanQ
-          ? `Image text read by OCR (${imageType}):\n${cleanOcr.slice(0, 1400)}\n\nUser question: ${cleanQ}`
-          : `Image text read by OCR (${imageType}):\n${cleanOcr.slice(0, 1400)}\n\nPlease summarize and explain this text accurately.`;
-        const n8nRes = await this.callN8n({
-          userMessage: n8nPrompt,
-          user,
-          role,
-          language: isBangla ? "bangla" : "english",
-          toolExecutor,
-          userCoordinates
-        });
-        if (n8nRes?.reply && !(!isBangla && /[\u0980-\u09FF]/.test(n8nRes.reply))) {
-          return { ...n8nRes, provider: "n8n_ocr" };
-        }
-      } catch (_) {}
-    }
-
-    if (this.geminiApiKey) {
+    const activeGeminiKey = this.getGeminiKey();
+    if (activeGeminiKey) {
       try {
         const { GoogleGenAI } = require("@google/genai");
-        const ai = new GoogleGenAI({ apiKey: this.geminiApiKey });
+        const ai = new GoogleGenAI({ apiKey: activeGeminiKey });
         const prompt = `${NIRAMOY_SYSTEM_PROMPT}
 
 You have just read the following text via OCR from the user's uploaded image (${imageType}).
@@ -642,19 +692,19 @@ ${cleanOcr.slice(0, 3000)}
 [USER QUESTION]:
 ${cleanQ || (isBangla ? "এই ছবিতে কী লেখা আছে তা পড়ে বিস্তারিত বুঝিয়ে বলো।" : "Please read all writing in this image and explain clearly what it says.")}`;
 
-        const modelsToTry = Array.from(new Set([process.env.GEMINI_DIRECT_MODEL, "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"].filter(Boolean)));
+        const modelsToTry = Array.from(new Set([process.env.GEMINI_DIRECT_MODEL, "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean)));
         for (const modelName of modelsToTry) {
           try {
             const response = await Promise.race([
               ai.models.generateContent({ model: modelName, contents: prompt }),
-              new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini OCR answer timeout (10s)")), 10000))
+              new Promise((_, reject) => setTimeout(() => reject(new Error("Gemini OCR answer timeout (4s)")), 4000))
             ]);
             const txt = response?.text ? cleanNiramoyText(response.text.trim()) : "";
             if (txt) {
               return {
                 success: true,
                 reply: txt,
-                entities: ragContext?.entities || [],
+                entities: ragContext?.entities || preEntities || [],
                 suggestedActions: ragContext?.suggestedActions || [],
                 provider: "gemini_ocr"
               };
@@ -680,7 +730,7 @@ ${cleanQ || (isBangla ? "এই ছবিতে কী লেখা আছে �
           toolExecutor,
           userCoordinates
         });
-        if (n8nRes?.reply && !(!isBangla && /[\u0980-\u09FF]/.test(n8nRes.reply))) {
+        if (n8nRes?.reply) {
           return { ...n8nRes, provider: "n8n_ocr" };
         }
       } catch (_) {}

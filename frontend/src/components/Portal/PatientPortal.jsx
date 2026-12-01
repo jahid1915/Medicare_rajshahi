@@ -30,6 +30,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import DiagnosticReportModal from "./DiagnosticReportModal";
+import OrderStageTracker from "../Pharmacy/OrderStageTracker";
 import { useAuth } from "../../context/AuthContext";
 import { portalRequest, downloadPrivate } from "../../services/portalApi";
 import { videoConsultationsAPI } from "../../services/api";
@@ -1076,16 +1077,34 @@ function Medicines() {
           columns={[
             {
               key: "order",
-              label: c("Order & pharmacy", "অর্ডার ও ফার্মেসি"),
-              render: (o) => (
-                <>
-                  <strong>{o.order_number}</strong>
-                  <small>
-                    {o.pharmacy_name || o.pharmacy_id?.name} ·{" "}
-                    {date(o.createdAt)}
-                  </small>
-                </>
-              ),
+              label: c("Order & fulfilling pharmacy", "অর্ডার ও ডেলিভারি ফার্মেসি"),
+              render: (o) => {
+                const origName =
+                  o.original_pharmacy_name ||
+                  o.original_pharmacy_id?.name ||
+                  o.transfer_history?.[0]?.from_pharmacy_name ||
+                  "";
+                const currName =
+                  o.pharmacy_name || o.pharmacy_id?.name || "Partner Pharmacy";
+                const currArea = o.pharmacy_id?.area || o.pharmacy_id?.address || "";
+                const currPhone = o.pharmacy_id?.phone || "";
+                return (
+                  <>
+                    <strong>{o.order_number}</strong>
+                    <small style={{ color: "#0f766e", fontWeight: 600 }}>
+                      {currName}
+                      {currArea ? ` (${currArea})` : ""}
+                    </small>
+                    {currPhone && <small>{currPhone}</small>}
+                    {o.transfer_count > 0 && origName && (
+                      <small style={{ color: "#92400e", fontWeight: 600 }}>
+                        {c("Transferred from:", "পূর্বের ফার্মেসি:")} {origName}
+                      </small>
+                    )}
+                    <small>{date(o.createdAt)}</small>
+                  </>
+                );
+              },
             },
             {
               key: "items",
@@ -1125,28 +1144,67 @@ function Medicines() {
             {
               key: "total_amount",
               label: c("Total", "মোট"),
-              render: (o) => money(o.total_amount),
-            },
-            {
-              key: "payment_status",
-              label: c("Payment", "পেমেন্ট"),
-              render: (o) => <Status value={o.payment_status} />,
+              render: (o) => (
+                <>
+                  <strong>{money(o.total_amount)}</strong>
+                  <small>
+                    <Status value={o.payment_status} />
+                  </small>
+                </>
+              ),
             },
             {
               key: "status",
-              label: c("Delivery", "ডেলিভারি"),
+              label: c("Live stage, location & history", "লাইভ স্টেজ, অবস্থান ও ইতিহাস"),
               render: (o) => (
-                <>
-                  <Status value={o.status} />
-                  <details>
-                    <summary>{c("Order history", "অর্ডারের ইতিহাস")}</summary>
+                <div style={{ minWidth: "250px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
+                    <Status value={o.status} />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadPrivate(
+                          `/pharmacy-orders/${o._id}/pdf`,
+                          `Medicine-Billing-${o.order_number || o._id}.pdf`,
+                        )
+                      }
+                      style={{
+                        border: "1px solid #cbd5e1",
+                        background: "#fff",
+                        borderRadius: "6px",
+                        padding: "0.2rem 0.5rem",
+                        fontSize: "0.72rem",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.25rem",
+                      }}
+                    >
+                      <Download size={11} />
+                      {c("Invoice PDF", "ইনভয়েস PDF")}
+                    </button>
+                  </div>
+                  <OrderStageTracker order={o} compact />
+                  <details style={{ marginTop: "0.35rem" }}>
+                    <summary>{c("Order & transfer history", "অর্ডার ও স্থানান্তর ইতিহাস")}</summary>
+                    {o.transfer_history?.length > 0 && (
+                      <div style={{ margin: "0.35rem 0", padding: "0.4rem", background: "#fffbeb", borderRadius: "6px" }}>
+                        {o.transfer_history.map((tr, idx) => (
+                          <small key={idx} style={{ display: "block", color: "#92400e" }}>
+                            {date(tr.transferred_at)} · {tr.from_pharmacy_name} → {tr.to_pharmacy_name} ({tr.reason})
+                          </small>
+                        ))}
+                      </div>
+                    )}
                     {o.timeline?.map((t, i) => (
-                      <p key={i}>
-                        {date(t.timestamp)} · <Status value={t.status} />
+                      <p key={i} style={{ margin: "0.25rem 0", fontSize: "0.78rem" }}>
+                        {date(t.timestamp)} · <strong>{t.status}</strong>
+                        {t.note ? ` — ${t.note}` : ""}
                       </p>
                     ))}
                   </details>
-                </>
+                </div>
               ),
             },
           ]}

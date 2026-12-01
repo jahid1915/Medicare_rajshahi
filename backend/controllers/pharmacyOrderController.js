@@ -33,13 +33,21 @@ exports.getMyOrders = async (req, res, next) => {
     const filter = { patient_id: req.user._id };
     if (status && status !== "all") filter.status = status;
 
+    const { attachInventoryAvailability, buildDefaultTracking } = require("../services/pharmacyOrderLifecycle");
     const total = await PharmacyOrder.countDocuments(filter);
-    const orders = await PharmacyOrder.find(filter)
-      .populate("pharmacy_id", "name address phone area")
+    const rawOrders = await PharmacyOrder.find(filter)
+      .populate("pharmacy_id", "name address phone area city")
+      .populate("original_pharmacy_id", "name area phone")
       .populate("prescription_id", "prescription_number doctor_name")
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
-      .limit(parseInt(limit));
+      .limit(parseInt(limit))
+      .lean();
+
+    const orders = rawOrders.map((o) => ({
+      ...o,
+      tracking: buildDefaultTracking(o)
+    }));
 
     return paginatedResponse(res, orders, total, page, limit, "Your orders fetched");
   } catch (err) {
@@ -70,13 +78,19 @@ exports.getPharmacyOrders = async (req, res, next) => {
     const filter = { pharmacy_id: pharmacyId };
     if (status && status !== "all") filter.status = status;
 
+    const { attachInventoryAvailability } = require("../services/pharmacyOrderLifecycle");
     const total = await PharmacyOrder.countDocuments(filter);
-    const orders = await PharmacyOrder.find(filter)
+    const rawOrders = await PharmacyOrder.find(filter)
       .populate("patient_id", "name email mobile phone")
+      .populate("pharmacy_id", "name address phone area city")
+      .populate("original_pharmacy_id", "name area phone")
       .populate("prescription_id", "prescription_number doctor_name file_url")
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
-      .limit(parseInt(limit));
+      .limit(parseInt(limit))
+      .lean();
+
+    const orders = await attachInventoryAvailability(rawOrders);
 
     return paginatedResponse(res, orders, total, page, limit, "Pharmacy orders retrieved");
   } catch (err) {
@@ -117,6 +131,15 @@ exports.getOrderById = async (req, res, next) => {
 
 // PATCH /api/pharmacy-orders/:id/status
 exports.updateOrderStatus = require('../services/pharmacyOrderLifecycle').updateOrderStatus;
+
+// PATCH /api/pharmacy-orders/:id/tracking
+exports.updateOrderTracking = require('../services/pharmacyOrderLifecycle').updateOrderTracking;
+
+// GET /api/pharmacy-orders/:id/transfer-candidates
+exports.getTransferCandidates = require('../services/pharmacyOrderLifecycle').getTransferCandidates;
+
+// POST /api/pharmacy-orders/:id/transfer
+exports.transferOrder = require('../services/pharmacyOrderLifecycle').transferOrder;
 
 // PATCH /api/pharmacy-orders/:id/verify-prescription
 exports.verifyPrescription = async (req, res, next) => {

@@ -8,8 +8,13 @@ import {
   Plus,
   Store,
   Download,
+  MapPin,
+  ArrowRightLeft,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react";
 import MedicineCorner from "../Pharmacy/MedicineCorner";
+import OrderStageTracker from "../Pharmacy/OrderStageTracker";
 import { portalRequest, downloadPrivate } from "../../services/portalApi";
 import {
   useCopy,
@@ -179,7 +184,25 @@ function Overview() {
 function Orders() {
   const c = useCopy(),
     state = useQueryList("/portal/pharmacy/orders"),
-    [notice, setNotice] = useState("");
+    [notice, setNotice] = useState(""),
+    [trackingOrder, setTrackingOrder] = useState(null),
+    [trackingForm, setTrackingForm] = useState({
+      location: "",
+      rider_name: "",
+      rider_phone: "",
+      estimated_delivery: "",
+      note: "",
+    }),
+    [trackingSaving, setTrackingSaving] = useState(false),
+    [transferOrderTarget, setTransferOrderTarget] = useState(null),
+    [candidates, setCandidates] = useState([]),
+    [candidatesLoading, setCandidatesLoading] = useState(false),
+    [selectedTargetId, setSelectedTargetId] = useState(""),
+    [transferReason, setTransferReason] = useState(
+      "Medicine out of stock in current pharmacy — forwarded for prompt fulfilment",
+    ),
+    [transferSubmitting, setTransferSubmitting] = useState(false);
+
   const transition = async (o, status) => {
     await portalRequest(`/pharmacy-orders/${o._id}/status`, {
       method: "PATCH",
@@ -187,16 +210,110 @@ function Orders() {
     });
     state.reload();
   };
+
+  const openTrackingEditor = (o) => {
+    const t = o.tracking || {};
+    setTrackingOrder(o);
+    setTrackingForm({
+      location: t.location || `${o.pharmacy_id?.name || "Pharmacy"} Counter`,
+      rider_name: t.rider_name || "",
+      rider_phone: t.rider_phone || "",
+      estimated_delivery: t.estimated_delivery || "",
+      note: t.note || "",
+    });
+  };
+
+  const saveTracking = async (e) => {
+    e.preventDefault();
+    if (!trackingOrder) return;
+    setTrackingSaving(true);
+    try {
+      await portalRequest(`/pharmacy-orders/${trackingOrder._id}/tracking`, {
+        method: "PATCH",
+        body: trackingForm,
+      });
+      setNotice(
+        c(
+          `Updated live tracking location for ${trackingOrder.order_number}.`,
+          `${trackingOrder.order_number}-এর লাইভ ট্র্যাকিং আপডেট হয়েছে।`,
+        ),
+      );
+      setTrackingOrder(null);
+      state.reload();
+    } catch (err) {
+      setNotice(err.message || "Could not update tracking");
+    } finally {
+      setTrackingSaving(false);
+    }
+  };
+
+  const openTransferModal = async (o) => {
+    setTransferOrderTarget(o);
+    setCandidates([]);
+    setSelectedTargetId("");
+    setTransferReason(
+      o.inventory_check && !o.inventory_check.all_in_stock
+        ? "One or more medicines out of stock — forwarded to partner pharmacy"
+        : "Forwarded to partner pharmacy for faster delivery",
+    );
+    setCandidatesLoading(true);
+    try {
+      const list = await portalRequest(
+        `/pharmacy-orders/${o._id}/transfer-candidates`,
+      );
+      const rows = Array.isArray(list) ? list : list?.data || [];
+      setCandidates(rows);
+      const best = rows.find((r) => r.all_in_stock) || rows[0];
+      if (best?._id) setSelectedTargetId(best._id);
+    } catch (err) {
+      setNotice(err.message || "Could not load partner pharmacies");
+    } finally {
+      setCandidatesLoading(false);
+    }
+  };
+
+  const submitTransfer = async (e) => {
+    e.preventDefault();
+    if (!transferOrderTarget || !selectedTargetId) return;
+    setTransferSubmitting(true);
+    try {
+      await portalRequest(
+        `/pharmacy-orders/${transferOrderTarget._id}/transfer`,
+        {
+          method: "POST",
+          body: {
+            target_pharmacy_id: selectedTargetId,
+            reason: transferReason,
+          },
+        },
+      );
+      const chosen = candidates.find((p) => p._id === selectedTargetId);
+      setNotice(
+        c(
+          `Order ${transferOrderTarget.order_number} passed to ${chosen?.name || "partner pharmacy"}. Patient has been notified.`,
+          `অর্ডার ${transferOrderTarget.order_number} সফলভাবে ${chosen?.name || "অন্য ফার্মেসি"}-তে পাঠানো হয়েছে।`,
+        ),
+      );
+      setTransferOrderTarget(null);
+      state.reload();
+    } catch (err) {
+      setNotice(err.message || "Could not transfer order");
+    } finally {
+      setTransferSubmitting(false);
+    }
+  };
+
   return (
     <>
       <PageHeading
         eyebrow={c("FROM REQUEST TO DELIVERY", "অনুরোধ থেকে ডেলিভারি")}
         title={c("Medicine orders", "ওষুধের অর্ডার")}
         description={c(
-          "Review prescriptions before preparing prescription-only medicines.",
-          "প্রেসক্রিপশনের ওষুধ প্রস্তুতের আগে প্রেসক্রিপশন যাচাই করুন।",
+          "Track live order location, check real-time inventory availability, and pass out-of-stock orders to partner pharmacies.",
+          "অর্ডারের বর্তমান অবস্থান ট্র্যাক করুন, ইনভেন্টরিতে মজুত যাচাই করুন এবং স্টক না থাকলে অন্য ফার্মেসিতে অর্ডার পাঠান।",
         )}
       />
+      {notice && <Notice onClose={() => setNotice("")}>{notice}</Notice>}
       <Card title={c("Incoming & previous orders", "নতুন ও আগের অর্ডার")}>
         <div className="p-toolbar">
           <PortalSelect
@@ -233,94 +350,193 @@ function Orders() {
                           {o.patient_id?.name} · {date(o.createdAt)}
                         </small>
                         <small>{o.pharmacy_id?.name}</small>
+                        {o.transfer_count > 0 && o.original_pharmacy_name && (
+                          <small style={{ color: "#92400e", fontWeight: 600 }}>
+                            {c("From:", "পূর্বের ফার্মেসি:")}{" "}
+                            {o.original_pharmacy_name}
+                          </small>
+                        )}
                       </>
                     ),
                   },
                   {
                     key: "items",
-                    label: c("Items & prescription", "ওষুধ ও প্রেসক্রিপশন"),
-                    render: (o) => (
-                      <details>
-                        <summary>
-                          {o.items.length} {c("items", "টি ওষুধ")}
-                        </summary>
-                        {o.items.map((i) => (
-                          <p key={i.medicine_id}>
-                            {i.brand_name} {i.strength} · {i.quantity} ×{" "}
-                            {money(i.unit_price)}
-                          </p>
-                        ))}
-                        <p>
-                          {c("Prescription", "প্রেসক্রিপশন")}:{" "}
-                          {o.prescription_id?.prescription_number || "—"}
-                        </p>
-                        {o.prescription_id && (
-                          <div className="p-row-actions">
-                            <ActionButton
-                              action={() =>
-                                downloadPrivate(
-                                  `/prescriptions/${o.prescription_id._id}/pdf`,
-                                  "prescription.pdf",
-                                )
-                              }
-                            >
-                              {c("Prescription PDF", "প্রেসক্রিপশন PDF")}
-                            </ActionButton>
-                            <ActionButton
-                              action={() =>
-                                downloadPrivate(
-                                  `/health/order-prescriptions/${o._id}/file`,
-                                  "uploaded-prescription",
-                                )
-                              }
-                            >
-                              {c("Uploaded document", "আপলোড করা নথি")}
-                            </ActionButton>
-                          </div>
-                        )}
-                        <Status
-                          value={
-                            o.prescription_verified ? "verified" : "unverified"
-                          }
-                        />
-                        {o.prescription_required &&
-                          !o.prescription_verified && (
-                            <ActionButton
-                              confirmText={c(
-                                "Confirm that a qualified pharmacist has reviewed this prescription and its medicines?",
-                                "নিশ্চিত করছেন যে যোগ্য ফার্মাসিস্ট প্রেসক্রিপশন ও ওষুধ যাচাই করেছেন?",
-                              )}
-                              action={async () => {
-                                await portalRequest(
-                                  `/pharmacy-orders/${o._id}/verify-prescription`,
-                                  { method: "PATCH", body: {} },
-                                );
-                                state.reload();
-                              }}
-                            >
-                              {c("Verify prescription", "প্রেসক্রিপশন যাচাই")}
-                            </ActionButton>
-                          )}
-                      </details>
+                    label: c(
+                      "Items, inventory & Rx",
+                      "ওষুধ, ইনভেন্টরি ও প্রেসক্রিপশন",
                     ),
+                    render: (o) => {
+                      const inv = o.inventory_check || {};
+                      const allOk = inv.all_in_stock;
+                      return (
+                        <>
+                          <div
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "0.3rem",
+                              padding: "0.18rem 0.55rem",
+                              borderRadius: "999px",
+                              fontSize: "0.73rem",
+                              fontWeight: 700,
+                              marginBottom: "0.35rem",
+                              background: allOk ? "#dcfce7" : "#fee2e2",
+                              color: allOk ? "#166534" : "#991b1b",
+                            }}
+                          >
+                            {allOk ? (
+                              <CheckCircle2 size={12} />
+                            ) : (
+                              <AlertTriangle size={12} />
+                            )}
+                            {allOk
+                              ? c(
+                                  `In stock (${inv.in_stock_items || o.items?.length}/${inv.total_items || o.items?.length})`,
+                                  `মজুত আছে (${inv.in_stock_items || o.items?.length}/${inv.total_items || o.items?.length})`,
+                                )
+                              : c(
+                                  `Missing stock (${inv.out_of_stock_items || 1} short)`,
+                                  `স্টক নেই (${inv.out_of_stock_items || 1}টি কম)`,
+                                )}
+                          </div>
+                          <details>
+                            <summary>
+                              {o.items.length} {c("items", "টি ওষুধ")}
+                            </summary>
+                            {o.items.map((i) => {
+                              const ist = i.inventory_status || {};
+                              const ok = ist.in_stock;
+                              return (
+                                <p
+                                  key={i.medicine_id}
+                                  style={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    gap: "0.5rem",
+                                    alignItems: "center",
+                                  }}
+                                >
+                                  <span>
+                                    {i.brand_name} {i.strength} · {i.quantity} ×{" "}
+                                    {money(i.unit_price)}
+                                  </span>
+                                  <span
+                                    style={{
+                                      fontSize: "0.72rem",
+                                      fontWeight: 700,
+                                      color: ok ? "#15803d" : "#b91c1c",
+                                    }}
+                                  >
+                                    {ok
+                                      ? c(
+                                          `In Stock (${ist.available_quantity ?? 0})`,
+                                          `স্টক: ${ist.available_quantity ?? 0}`,
+                                        )
+                                      : c(
+                                          `Out of Stock (0)`,
+                                          `স্টক নেই (0)`,
+                                        )}
+                                  </span>
+                                </p>
+                              );
+                            })}
+                            <p>
+                              {c("Prescription", "প্রেসক্রিপশন")}:{" "}
+                              {o.prescription_id?.prescription_number || "—"}
+                            </p>
+                            {o.prescription_id && (
+                              <div className="p-row-actions">
+                                <ActionButton
+                                  action={() =>
+                                    downloadPrivate(
+                                      `/prescriptions/${o.prescription_id._id}/pdf`,
+                                      "prescription.pdf",
+                                    )
+                                  }
+                                >
+                                  {c("Prescription PDF", "প্রেসক্রিপশন PDF")}
+                                </ActionButton>
+                                <ActionButton
+                                  action={() =>
+                                    downloadPrivate(
+                                      `/health/order-prescriptions/${o._id}/file`,
+                                      "uploaded-prescription",
+                                    )
+                                  }
+                                >
+                                  {c("Uploaded document", "আপলোড করা নথি")}
+                                </ActionButton>
+                              </div>
+                            )}
+                            <Status
+                              value={
+                                o.prescription_verified
+                                  ? "verified"
+                                  : "unverified"
+                              }
+                            />
+                            {o.prescription_required &&
+                              !o.prescription_verified && (
+                                <ActionButton
+                                  confirmText={c(
+                                    "Confirm that a qualified pharmacist has reviewed this prescription and its medicines?",
+                                    "নিশ্চিত করছেন যে যোগ্য ফার্মাসিস্ট প্রেসক্রিপশন ও ওষুধ যাচাই করেছেন?",
+                                  )}
+                                  action={async () => {
+                                    await portalRequest(
+                                      `/pharmacy-orders/${o._id}/verify-prescription`,
+                                      { method: "PATCH", body: {} },
+                                    );
+                                    state.reload();
+                                  }}
+                                >
+                                  {c(
+                                    "Verify prescription",
+                                    "প্রেসক্রিপশন যাচাই",
+                                  )}
+                                </ActionButton>
+                              )}
+                          </details>
+                        </>
+                      );
+                    },
                   },
                   {
                     key: "delivery",
-                    label: c("Delivery", "ডেলিভারি"),
+                    label: c(
+                      "Live tracking & delivery",
+                      "লাইভ ট্র্যাকিং ও ডেলিভারি",
+                    ),
                     render: (o) => (
-                      <details>
-                        <summary>
-                          {o.delivery_type?.replaceAll("_", " ")}
-                        </summary>
-                        <p>
-                          {o.delivery_address?.recipient_name} ·{" "}
-                          {o.delivery_address?.phone}
-                        </p>
-                        <p>
-                          {o.delivery_address?.street},{" "}
-                          {o.delivery_address?.area}
-                        </p>
-                      </details>
+                      <div style={{ minWidth: "230px" }}>
+                        <OrderStageTracker order={o} compact />
+                        <details style={{ marginTop: "0.35rem" }}>
+                          <summary>
+                            {o.delivery_type?.replaceAll("_", " ")} ·{" "}
+                            {o.delivery_address?.area || "Rajshahi"}
+                          </summary>
+                          <p>
+                            {o.delivery_address?.recipient_name} ·{" "}
+                            {o.delivery_address?.phone}
+                          </p>
+                          <p>
+                            {o.delivery_address?.street},{" "}
+                            {o.delivery_address?.area}
+                          </p>
+                          {(o.timeline || []).length > 0 && (
+                            <div style={{ marginTop: "0.3rem" }}>
+                              {o.timeline.slice(-4).map((t, idx) => (
+                                <small
+                                  key={idx}
+                                  style={{ display: "block", color: "#475569" }}
+                                >
+                                  {date(t.timestamp)} · {t.status}: {t.note}
+                                </small>
+                              ))}
+                            </div>
+                          )}
+                        </details>
+                      </div>
                     ),
                   },
                   {
@@ -337,7 +553,7 @@ function Orders() {
                   },
                   {
                     key: "status",
-                    label: c("Fulfilment", "পরিপূরণ"),
+                    label: c("Fulfilment & pass", "পরিপূরণ ও স্থানান্তর"),
                     render: (o) => (
                       <>
                         <Status value={o.status} />
@@ -374,6 +590,65 @@ function Orders() {
                               }
                             </ActionButton>
                           ))}
+                          {o.status !== "cancelled" &&
+                            o.status !== "delivered" && (
+                              <button
+                                type="button"
+                                className="p-btn-secondary"
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "0.25rem",
+                                  padding: "0.35rem 0.65rem",
+                                  borderRadius: "8px",
+                                  border: "1px solid #cbd5e1",
+                                  background: "#ffffff",
+                                  fontSize: "0.78rem",
+                                  fontWeight: 600,
+                                  cursor: "pointer",
+                                }}
+                                onClick={() => openTrackingEditor(o)}
+                              >
+                                <MapPin size={12} />
+                                {c("Track / Location", "লোকেশন আপডেট")}
+                              </button>
+                            )}
+                          {["pending", "confirmed", "preparing"].includes(
+                            o.status,
+                          ) && (
+                            <button
+                              type="button"
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "0.25rem",
+                                padding: "0.35rem 0.65rem",
+                                borderRadius: "8px",
+                                border:
+                                  o.inventory_check &&
+                                  !o.inventory_check.all_in_stock
+                                    ? "1px solid #f59e0b"
+                                    : "1px solid #cbd5e1",
+                                background:
+                                  o.inventory_check &&
+                                  !o.inventory_check.all_in_stock
+                                    ? "#fef3c7"
+                                    : "#ffffff",
+                                color:
+                                  o.inventory_check &&
+                                  !o.inventory_check.all_in_stock
+                                    ? "#92400e"
+                                    : "#1e293b",
+                                fontSize: "0.78rem",
+                                fontWeight: 700,
+                                cursor: "pointer",
+                              }}
+                              onClick={() => openTransferModal(o)}
+                            >
+                              <ArrowRightLeft size={12} />
+                              {c("Pass Order", "অন্য ফার্মেসিতে পাঠান")}
+                            </button>
+                          )}
                           {["pending", "confirmed", "preparing"].includes(
                             o.status,
                           ) && (
@@ -409,6 +684,345 @@ function Orders() {
           )}
         </State>
       </Card>
+
+      {/* Update Live Tracking Modal */}
+      {trackingOrder && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.55)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1200,
+            padding: "1rem",
+          }}
+        >
+          <form
+            onSubmit={saveTracking}
+            style={{
+              background: "#fff",
+              borderRadius: "16px",
+              padding: "1.5rem",
+              maxWidth: "480px",
+              width: "100%",
+              boxShadow: "0 20px 50px rgba(0,0,0,0.2)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.85rem",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "1.05rem" }}>
+              {c(
+                `Update Tracking · ${trackingOrder.order_number}`,
+                `লাইভ ট্র্যাকিং আপডেট · ${trackingOrder.order_number}`,
+              )}
+            </h3>
+            <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+              {c("Current Location / Checkpoint", "বর্তমান অবস্থান")}
+              <input
+                type="text"
+                required
+                value={trackingForm.location}
+                onChange={(e) =>
+                  setTrackingForm((f) => ({ ...f, location: e.target.value }))
+                }
+                placeholder="e.g. Laxmipur Dispatch Desk / Rider at Shaheb Bazar"
+                style={{
+                  width: "100%",
+                  marginTop: "0.3rem",
+                  padding: "0.55rem 0.7rem",
+                  borderRadius: "8px",
+                  border: "1px solid #cbd5e1",
+                }}
+              />
+            </label>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.65rem" }}>
+              <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+                {c("Rider Name (Optional)", "রাইডারের নাম")}
+                <input
+                  type="text"
+                  value={trackingForm.rider_name}
+                  onChange={(e) =>
+                    setTrackingForm((f) => ({ ...f, rider_name: e.target.value }))
+                  }
+                  placeholder="Kamrul Hasan"
+                  style={{
+                    width: "100%",
+                    marginTop: "0.3rem",
+                    padding: "0.55rem 0.7rem",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                  }}
+                />
+              </label>
+              <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+                {c("Rider Phone", "রাইডারের নম্বর")}
+                <input
+                  type="text"
+                  value={trackingForm.rider_phone}
+                  onChange={(e) =>
+                    setTrackingForm((f) => ({ ...f, rider_phone: e.target.value }))
+                  }
+                  placeholder="017XXXXXXXX"
+                  style={{
+                    width: "100%",
+                    marginTop: "0.3rem",
+                    padding: "0.55rem 0.7rem",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                  }}
+                />
+              </label>
+            </div>
+            <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+              {c("Estimated Delivery / ETA", "সম্ভাব্য সময়")}
+              <input
+                type="text"
+                value={trackingForm.estimated_delivery}
+                onChange={(e) =>
+                  setTrackingForm((f) => ({
+                    ...f,
+                    estimated_delivery: e.target.value,
+                  }))
+                }
+                placeholder="Today within 45 mins"
+                style={{
+                  width: "100%",
+                  marginTop: "0.3rem",
+                  padding: "0.55rem 0.7rem",
+                  borderRadius: "8px",
+                  border: "1px solid #cbd5e1",
+                }}
+              />
+            </label>
+            <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+              {c("Tracking Note", "নোট")}
+              <input
+                type="text"
+                value={trackingForm.note}
+                onChange={(e) =>
+                  setTrackingForm((f) => ({ ...f, note: e.target.value }))
+                }
+                placeholder="Sealed pack handed over to rider"
+                style={{
+                  width: "100%",
+                  marginTop: "0.3rem",
+                  padding: "0.55rem 0.7rem",
+                  borderRadius: "8px",
+                  border: "1px solid #cbd5e1",
+                }}
+              />
+            </label>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem" }}>
+              <button
+                type="button"
+                onClick={() => setTrackingOrder(null)}
+                style={{
+                  padding: "0.5rem 0.9rem",
+                  borderRadius: "8px",
+                  border: "1px solid #cbd5e1",
+                  background: "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                {c("Close", "বন্ধ")}
+              </button>
+              <button
+                type="submit"
+                disabled={trackingSaving}
+                className="p-primary"
+              >
+                {trackingSaving
+                  ? c("Saving...", "সেভ হচ্ছে...")
+                  : c("Save Tracking", "সেভ করুন")}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Pass Order to Partner Pharmacy Modal */}
+      {transferOrderTarget && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.55)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1200,
+            padding: "1rem",
+          }}
+        >
+          <form
+            onSubmit={submitTransfer}
+            style={{
+              background: "#fff",
+              borderRadius: "16px",
+              padding: "1.5rem",
+              maxWidth: "560px",
+              width: "100%",
+              maxHeight: "88vh",
+              overflowY: "auto",
+              boxShadow: "0 20px 50px rgba(0,0,0,0.2)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.85rem",
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: "1.05rem" }}>
+              {c(
+                `Pass Order to Another Pharmacy · ${transferOrderTarget.order_number}`,
+                `অন্য ফার্মেসিতে অর্ডার পাঠান · ${transferOrderTarget.order_number}`,
+              )}
+            </h3>
+            <p style={{ margin: 0, fontSize: "0.82rem", color: "#475569" }}>
+              {c(
+                "Select a verified Rajshahi pharmacy below. Live inventory check highlights which partner carries all ordered items.",
+                "নিচের তালিকা থেকে ভেরিফাইড ফার্মেসি বাছাই করুন। কোন ফার্মেসিতে ওষুধগুলো মজুত আছে তা পাশে দেখা যাচ্ছে।",
+              )}
+            </p>
+            {candidatesLoading ? (
+              <p style={{ fontSize: "0.85rem", color: "#64748b" }}>
+                {c(
+                  "Checking inventory across partner pharmacies...",
+                  "অন্যান্য ফার্মেসির মজুত যাচাই করা হচ্ছে...",
+                )}
+              </p>
+            ) : candidates.length === 0 ? (
+              <p style={{ fontSize: "0.85rem", color: "#b91c1c" }}>
+                {c(
+                  "No other active pharmacies available right now.",
+                  "এই মুহূর্তে অন্য কোনো সক্রিয় ফার্মেসি পাওয়া যায়নি।",
+                )}
+              </p>
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.55rem",
+                  maxHeight: "260px",
+                  overflowY: "auto",
+                }}
+              >
+                {candidates.map((cand) => {
+                  const chosen = selectedTargetId === cand._id;
+                  return (
+                    <label
+                      key={cand._id}
+                      style={{
+                        border: chosen
+                          ? "2px solid #0d7c6e"
+                          : "1px solid #cbd5e1",
+                        background: chosen ? "#f0fdfa" : "#fff",
+                        borderRadius: "10px",
+                        padding: "0.65rem 0.8rem",
+                        cursor: "pointer",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                      }}
+                    >
+                      <div style={{ display: "flex", gap: "0.5rem", alignItems: "flex-start" }}>
+                        <input
+                          type="radio"
+                          name="targetPharmacy"
+                          checked={chosen}
+                          onChange={() => setSelectedTargetId(cand._id)}
+                          style={{ marginTop: "0.2rem" }}
+                        />
+                        <div>
+                          <strong style={{ fontSize: "0.88rem" }}>
+                            {cand.name}
+                          </strong>
+                          <div style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                            {cand.area || cand.address || "Rajshahi"}
+                            {cand.phone ? ` · ${cand.phone}` : ""}
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        style={{
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          padding: "0.2rem 0.55rem",
+                          borderRadius: "999px",
+                          background: cand.all_in_stock
+                            ? "#dcfce7"
+                            : cand.matched_items_count > 0
+                              ? "#fef3c7"
+                              : "#f1f5f9",
+                          color: cand.all_in_stock
+                            ? "#166534"
+                            : cand.matched_items_count > 0
+                              ? "#92400e"
+                              : "#475569",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {cand.all_in_stock
+                          ? c(
+                              `All ${cand.matched_items_count}/${cand.total_items} in stock`,
+                              `সব ${cand.matched_items_count}/${cand.total_items} মজুত আছে`,
+                            )
+                          : c(
+                              `${cand.matched_items_count}/${cand.total_items} in stock`,
+                              `${cand.matched_items_count}/${cand.total_items} মজুত`,
+                            )}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+            <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>
+              {c("Transfer Reason (Visible to Patient & Receiving Pharmacy)", "স্থানান্তরের কারণ")}
+              <input
+                type="text"
+                required
+                value={transferReason}
+                onChange={(e) => setTransferReason(e.target.value)}
+                style={{
+                  width: "100%",
+                  marginTop: "0.3rem",
+                  padding: "0.55rem 0.7rem",
+                  borderRadius: "8px",
+                  border: "1px solid #cbd5e1",
+                }}
+              />
+            </label>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem" }}>
+              <button
+                type="button"
+                onClick={() => setTransferOrderTarget(null)}
+                style={{
+                  padding: "0.5rem 0.9rem",
+                  borderRadius: "8px",
+                  border: "1px solid #cbd5e1",
+                  background: "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                {c("Cancel", "বাতিল")}
+              </button>
+              <button
+                type="submit"
+                disabled={!selectedTargetId || transferSubmitting}
+                className="p-primary"
+              >
+                {transferSubmitting
+                  ? c("Transferring...", "পাঠানো হচ্ছে...")
+                  : c("Pass Order Now", "অর্ডার পাঠান")}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </>
   );
 }

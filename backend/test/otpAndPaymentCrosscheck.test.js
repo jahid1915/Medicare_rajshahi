@@ -855,6 +855,7 @@ test('13. POST /api/ai/analyze-medicine-image reads written text via OCR and ans
     assert.ok(String(ocrRes.body.extractedText || '').toLowerCase().includes('seclo'), `Expected OCR to read Seclo, got: ${ocrRes.body.extractedText}`);
     assert.ok(String(ocrRes.body.reply || '').toLowerCase().includes('seclo'), `Expected reply to reference Seclo, got: ${ocrRes.body.reply}`);
   } finally {
+    try { await require('../services/medicineScannerService').terminateWarmTesseractWorker(); } catch (_) {}
     if (prevKey) process.env.GEMINI_API_KEY = prevKey;
     if (prevWebhook !== undefined) process.env.N8N_WEBHOOK_URL = prevWebhook; else delete process.env.N8N_WEBHOOK_URL;
   }

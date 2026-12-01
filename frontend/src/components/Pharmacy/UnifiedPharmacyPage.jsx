@@ -47,6 +47,7 @@ import MedicineCart from './MedicineCart';
 import PrescriptionUploadModal from '../Portal/PrescriptionUploadModal';
 import PrescriptionResultsView from '../Portal/PrescriptionResultsView';
 import HeroImageCrossfade from '../Common/HeroImageCrossfade';
+import OrderStageTracker from './OrderStageTracker';
 import './UnifiedPharmacy.css';
 
 const MEDICINE_CAROUSEL_IMAGES = [
@@ -1233,13 +1234,33 @@ export default function UnifiedPharmacyPage({ defaultTab }) {
                     </div>
 
                     {/* Order items preview */}
-                    <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '1rem' }}>
+                    <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '0.85rem' }}>
                       {(order.items || []).map((item, idx) => (
                         <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', padding: '0.25rem 0' }}>
                           <span>{item.brand_name} × {item.quantity}</span>
                           <span style={{ fontWeight: 700 }}>৳{item.total_price || (item.unit_price * item.quantity)}</span>
                         </div>
                       ))}
+                    </div>
+
+                    {/* Live Stage Stepper, Location, Rider & Transfer Trail */}
+                    <div style={{ marginBottom: '1rem' }}>
+                      <OrderStageTracker order={order} lang={lang} />
+                      {(order.timeline?.length > 0 || order.transfer_history?.length > 0) && (
+                        <details style={{ marginTop: '0.5rem', fontSize: '0.78rem', color: '#475569' }}>
+                          <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#0f766e' }}>
+                            {isBn ? 'অর্ডারের সম্পূর্ণ ইতিহাস দেখুন' : 'View Full Order & Transfer Timeline'}
+                          </summary>
+                          <div style={{ marginTop: '0.4rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', paddingLeft: '0.5rem', borderLeft: '2px solid #cbd5e1' }}>
+                            {(order.timeline || []).map((t, idx) => (
+                              <div key={idx}>
+                                <strong>{t.status}</strong> · {new Date(t.timestamp || order.createdAt).toLocaleString()}
+                                {t.note ? ` — ${t.note}` : ''}
+                              </div>
+                            ))}
+                          </div>
+                        </details>
+                      )}
                     </div>
 
                     {/* Actions: Pay Online or Leave Review */}

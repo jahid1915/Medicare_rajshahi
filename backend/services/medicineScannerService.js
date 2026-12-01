@@ -29,9 +29,51 @@ const BD_MANUFACTURERS = [
 
 const NOT_DETECTED = "Not detected";
 
+let warmTesseractPromise = null;
+let warmIdleTimer = null;
+function scheduleWarmWorkerCleanup() {
+  if (warmIdleTimer) clearTimeout(warmIdleTimer);
+  warmIdleTimer = setTimeout(async () => {
+    const p = warmTesseractPromise;
+    warmTesseractPromise = null;
+    if (p) {
+      try {
+        const w = await p;
+        await w.terminate();
+      } catch (_) {}
+    }
+  }, 5000);
+  if (warmIdleTimer.unref) warmIdleTimer.unref();
+}
+async function getWarmTesseractWorker() {
+  if (!warmTesseractPromise) {
+    warmTesseractPromise = Tesseract.createWorker("eng", 1, {
+      errorHandler: (wErr) =>
+        console.warn("[MedicineScanner] Tesseract worker warning:", wErr?.message || wErr)
+    }).catch((err) => {
+      warmTesseractPromise = null;
+      throw err;
+    });
+  }
+  scheduleWarmWorkerCleanup();
+  return warmTesseractPromise;
+}
+async function terminateWarmTesseractWorker() {
+  if (warmIdleTimer) clearTimeout(warmIdleTimer);
+  const p = warmTesseractPromise;
+  warmTesseractPromise = null;
+  if (p) {
+    try {
+      const w = await p;
+      await w.terminate();
+    } catch (_) {}
+  }
+}
+
 function sanitizeExtractedValue(val) {
   if (val === null || val === undefined) return NOT_DETECTED;
-  const s = String(val).trim();
+  let s = String(val).trim();
+  s = s.replace(/^(?:wows|ke\}|[\}\]>]+)\s+/i, "").replace(/\s*[>\|]+$/g, "").trim();
   if (!s || /^(?:null|undefined|n\/a|none|unknown|not\s*detected)$/i.test(s)) {
     return NOT_DETECTED;
   }
@@ -48,11 +90,11 @@ function normalizeImageMime(mimeType = "") {
 /**
  * Preprocess packaging image with sharp to boost OCR legibility on glossy strips/boxes.
  */
-async function preprocessForOcr(buffer) {
+async function preprocessForOcr(buffer, fast = false) {
   try {
     return await sharp(buffer)
       .rotate()
-      .resize({ width: 2000, withoutEnlargement: false, fit: "inside" })
+      .resize({ width: fast ? 960 : 1800, withoutEnlargement: fast, fit: "inside" })
       .grayscale()
       .normalize()
       .sharpen()
@@ -176,24 +218,28 @@ function parseOcrTextConservatively(rawText) {
 /**
  * Call Gemini Vision API (@google/genai) when GEMINI_API_KEY is available.
  */
-async function scanWithGeminiVision(files) {
+async function scanWithGeminiVision(files, options = {}) {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_KEY || "";
   if (!apiKey) return null;
 
   const { GoogleGenAI } = require("@google/genai");
   const ai = new GoogleGenAI({ apiKey });
-  const candidateModels = Array.from(
-    new Set(
-      [
-        process.env.GEMINI_VISION_MODEL,
-        "gemini-3.8-flash",
-        "gemini-3.5-flash",
-        "gemini-flash-latest"
-      ].filter(Boolean)
-    )
-  );
-
-  const prompt = `You are a clinical pharmacy & medical document OCR assistant in Bangladesh.
+  const fastMode = Boolean(options?.fastOcrMode);
+  const candidateModels = fastMode
+    ? Array.from(new Set([process.env.GEMINI_VISION_MODEL, "gemini-flash-lite-latest"].filter(Boolean)))
+    : Array.from(
+        new Set(
+          [
+            process.env.GEMINI_VISION_MODEL,
+            "gemini-flash-lite-latest",
+            "gemini-flash-latest"
+          ].filter(Boolean)
+        )
+      );
+  const prompt = fastMode
+    ? `OCR & medicine reader. Transcribe ONLY clearly visible printed/handwritten text from the image into "extractedText" and identify any visible brandName/genericName/strength/dosageForm/manufacturer/mrp (else "Not detected"). Classify imageType as "medicine_package"|"prescription"|"lab_report"|"handwritten_note"|"document"|"unclear". Never guess unseen words. Return valid JSON ONLY:
+{"imageType":string,"extractedText":string,"multiplePackagesDetected":false,"brandName":string,"genericName":string,"strength":string,"dosageForm":string,"category":string,"manufacturer":string,"batchNumber":"Not detected","manufacturingDateRaw":"Not detected","expiryDateRaw":"Not detected","mrp":number|null,"barcode":"Not detected","otherInfo":string,"overallConfidence":number,"confidence":{"brandName":number,"genericName":number,"manufacturer":number,"batchNumber":0,"manufacturingDate":0,"expiryDate":0,"mrp":number},"packages":[]}`
+    : `You are a clinical pharmacy & medical document OCR assistant in Bangladesh.
 Analyze the provided photo(s) (medicine package/strip, prescription, handwritten note, lab report, or clinical slip) and extract ONLY clearly readable printed or handwritten text.
 
 STRICT ANTI-HALLUCINATION RULES:
@@ -246,10 +292,22 @@ STRICT ANTI-HALLUCINATION RULES:
 
   const parts = [{ text: prompt }];
   for (const file of files) {
+    let uploadBuf = file.buffer;
+    let uploadMime = normalizeImageMime(file.mimetype);
+    if (fastMode && uploadBuf && uploadBuf.length > 25000) {
+      try {
+        uploadBuf = await sharp(uploadBuf)
+          .rotate()
+          .resize({ width: 720, height: 720, fit: "inside", withoutEnlargement: true })
+          .jpeg({ quality: 78 })
+          .toBuffer();
+        uploadMime = "image/jpeg";
+      } catch (_) {}
+    }
     parts.push({
       inlineData: {
-        mimeType: normalizeImageMime(file.mimetype),
-        data: file.buffer.toString("base64")
+        mimeType: uploadMime,
+        data: uploadBuf.toString("base64")
       }
     });
   }
@@ -258,14 +316,21 @@ STRICT ANTI-HALLUCINATION RULES:
   let lastErr = null;
   for (const model of candidateModels) {
     try {
-      response = await ai.models.generateContent({
+      const apiPromise = ai.models.generateContent({
         model,
         contents: [{ role: "user", parts }],
         config: {
           temperature: 0.1,
+          maxOutputTokens: fastMode ? 180 : undefined,
           responseMimeType: "application/json"
         }
       });
+      response = fastMode
+        ? await Promise.race([
+            apiPromise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Fast Vision OCR timeout")), 3200))
+          ])
+        : await apiPromise;
       if (response?.text || response?.candidates?.[0]?.content?.parts?.[0]?.text) {
         break;
       }
@@ -487,26 +552,28 @@ function normalizeExtractionResult(raw, catalogMatch, imageUrls) {
  * Scan one or multiple packaging images and return structured editable extraction.
  * Preserves original images in permanent storage without auto-saving unverified inventory.
  */
-async function scanMedicineImages(files = []) {
+async function scanMedicineImages(files = [], options = {}) {
   if (!Array.isArray(files) || files.length === 0) {
     const err = new Error("Please upload or capture at least one medicine package image.");
     err.statusCode = 422;
     throw err;
   }
 
-  // Persist original packaging images first for audit & future reference
+  // Persist original packaging images unless caller requested zero-latency chat scan
   const imageUrls = [];
-  for (let i = 0; i < files.length; i++) {
-    const f = files[i];
-    const url = await storeMedicinePackagingImage(f.buffer, f.mimetype, `scan-${i + 1}`);
-    if (url) imageUrls.push(url);
+  if (!options.skipDiskStore) {
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const url = await storeMedicinePackagingImage(f.buffer, f.mimetype, `scan-${i + 1}`);
+      if (url) imageUrls.push(url);
+    }
   }
 
   let rawResult = null;
 
-  // 1. Try Gemini Vision AI when configured
+  // 1. Try Gemini Vision OCR when configured
   try {
-    const visionJson = await scanWithGeminiVision(files);
+    const visionJson = await scanWithGeminiVision(files, options);
     if (visionJson) {
       rawResult = { ...visionJson, _provider: "gemini_vision" };
     }
@@ -514,7 +581,7 @@ async function scanMedicineImages(files = []) {
     console.warn("[MedicineScanner] Gemini Vision fallback to Tesseract OCR:", err.message);
   }
 
-  // 2. Fallback to multi-image Tesseract OCR when Vision AI is unavailable
+  // 2. Fallback to warm singleton Tesseract OCR when Vision AI is unavailable
   if (!rawResult) {
     let combinedText = "";
     let totalConf = 0;
@@ -526,22 +593,16 @@ async function scanMedicineImages(files = []) {
         const meta = await sharp(f.buffer).metadata().catch(() => null);
         if (!meta || (meta.width || 0) < 12 || (meta.height || 0) < 12) continue;
 
-        const pre = await preprocessForOcr(f.buffer);
+        const pre = await preprocessForOcr(f.buffer, Boolean(options.fastOcrMode));
         const pngBuffer = await sharp(pre).png().toBuffer().catch(() => null);
         if (!pngBuffer) continue;
 
-        const worker = await Tesseract.createWorker("eng", 1, {
-          errorHandler: (wErr) => console.warn("[MedicineScanner] Tesseract worker warning:", wErr?.message || wErr)
-        });
-        try {
-          const ocr = await worker.recognize(pngBuffer);
-          if (ocr?.data?.text) combinedText += "\n" + ocr.data.text;
-          if (typeof ocr?.data?.confidence === "number" && ocr.data.confidence > 0) {
-            totalConf += ocr.data.confidence / 100;
-            confCount++;
-          }
-        } finally {
-          await worker.terminate().catch(() => {});
+        const worker = await getWarmTesseractWorker();
+        const ocr = await worker.recognize(pngBuffer);
+        if (ocr?.data?.text) combinedText += "\n" + ocr.data.text;
+        if (typeof ocr?.data?.confidence === "number" && ocr.data.confidence > 0) {
+          totalConf += ocr.data.confidence / 100;
+          confCount++;
         }
       } catch (err) {
         console.warn("[MedicineScanner] Tesseract warning:", err?.message || err);
@@ -571,5 +632,6 @@ module.exports = {
   scanMedicineImages,
   parseOcrTextConservatively,
   normalizeExtractionResult,
+  terminateWarmTesseractWorker,
   NOT_DETECTED
 };

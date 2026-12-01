@@ -88,8 +88,8 @@ function detectLanguage(text) {
   }
   // Common Banglish markers
   const banglishPatterns = [
-    /\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|korar|kora|chai|daktar|daktari|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|bujhte|bolen|lagbe|range|bolo|krte|korte|parbo|jonno|jonyo|ucit|uchit|jor|jwor|betha|byatha|matha|sordi|kashi|khawa|khabar|komate|komano|dhore|thakle|hole|valobhabe|bhalo|moddhe|ki\s+ki)\b/i,
-    /\b(te|er|e|r|re)\b.*\b(doctor|medicine|appointment|ambulance|hospital|test|health|tips)\b/i
+    /\b(kivabe|kibhabe|kobe|koi|kothay|ache|ase|pabo|debo|dibo|hobe|korbo|korar|kora|chai|daktar|daktari|rog|rogi|oshudh|osudh|apnar|amar|tumi|apni|bhai|bujhte|bolen|lagbe|range|bolo|krte|korte|parbo|jonno|jonyo|ucit|uchit|jor|jwor|betha|byatha|matha|sordi|kashi|khawa|khabar|komate|komano|dhore|thakle|hole|valobhabe|bhalo|moddhe|ki\s+ki|dam|koto|taka|koy)\b/i,
+    /\b(te|er|e|r|re)\b.*\b(doctor|medicine|appointment|ambulance|hospital|test|health|tips|dam|koto|tablet|table)\b/i
   ];
   if (banglishPatterns.some(p => p.test(text))) {
     return "bangla";
@@ -108,10 +108,50 @@ function checkSensitiveOrMalicious(text) {
   return prohibited.some(word => lower.includes(word));
 }
 
+// ─── OUT-OF-SCOPE / IRRELEVANT TOPIC GUARD ───────────────────────────────────
+function isOutOfScopeQuery(text = "") {
+  const raw = String(text || "").trim();
+  if (!raw) return false;
+  const lower = raw.toLowerCase();
+
+  // Explicit off-topic patterns checked FIRST (groceries, vegetable/market prices, sports, politics, coding, entertainment, gadgets, math)
+  const offTopicRegex = /\b(alu|alur|peyaj|piyaj|roshun|ada|morich|chal|dal|dim|mach|mangsho|tel|chini|lobon|sobji|potato|onion|tomato|rice|egg|fish|meat|vegetable|fruit|bazar|koto\s*kg|kg\s*koto|per\s*kg|cricket|football|world\s*cup|ipl|bpl|fifa|match\s*score|movie|cinema|natok|song|gan|lyrics|actor|actress|weather|bristi|rain|temperature|politics|election|minister|president|prime\s*minister|capital\s*of|coding|programming|python|javascript|react|html|css|joke|riddle|poem|story|love\s*letter|iphone|samsung|laptop|bike|motorcycle|car\s*price|gold\s*price|petrol|diesel|bitcoin|crypto|stock\s*market|math|algebra|calculus|solve\s*equation)\b|আলু|আলুর\s*কেজি|পেঁয়াজ|পেয়াজ|চাল|ডাল|ডিম|মাছ|মাংস|বাজার|কেজি\s*কত|ক্রিকেট|ফুটবল|খেলা|মুভি|নাটক|গান|রাজনীতি|আবহাওয়া|বৃষ্টি/i;
+  if (offTopicRegex.test(lower)) return true;
+
+  // Never block healthcare / medical / Niramoy-domain queries or basic greetings
+  const healthOrNiramoyRegex = /\b(doctor|daktar|hospital|clinic|diagnostic|test|lab|cbc|x-?ray|ultrasound|ecg|mri|ct|medicine|osudh|oshudh|tablet|table|capsule|syrup|suppository|injection|drops|seclo|napa|ace|sergel|pantobex|fexo|alatrol|monas|ciprocin|maxpro|losectil|atoz|omidon|tufnil|azithro|anadol|caripran|iracet|omeprazole|esomeprazole|paracetamol|cetirizine|pharmacy|ambulance|blood|donor|rokto|patient|rogi|rog|health|healthy|symptom|fever|jor|jwor|pain|betha|byatha|cough|kashi|cold|sordi|headache|matha|gastric|acidity|ulcer|sugar|diabet|pressure|bp|hypertension|heart|chest|buke|breath|shash|kidney|liver|eye|chokh|ear|kan|skin|derma|dental|dat|child|shishu|gyne|pregnancy|emergency|999|rmch|rajshahi|niramoy|appointment|serial|chamber|slot|fee|prescription|ocr|image|report|wellness|diet|sleep|exercise|vitamin|nutrition)\b|ডাক্তার|হাসপাতাল|ক্লিনিক|ডায়াগনস্টিক|টেস্ট|ওষুধ|ঔষধ|ফার্মেসি|অ্যাম্বুলেন্স|রক্ত|স্বাস্থ্য|জ্বর|ব্যথা|সর্দি|কাশি|প্রেসার|ডায়াবেটিস|গ্যাস্ট্রিক|চোখ|হৃদরোগ|অ্যাপয়েন্টমেন্ট|সিরিয়াল|নিরাময়|চিকিৎসা|রোগী|প্রেসক্রিপশন/i;
+  const isGreeting = /^(?:hi+|hello+|hey+|salam|assalamu\s*alaikum|good\s*(?:morning|afternoon|evening)|kemon\s*acho|কেমন\s*আছো?|হ্যালো|সালাম|হাই)[!?. ]*$/i.test(lower);
+  if (isGreeting || healthOrNiramoyRegex.test(lower)) return false;
+
+  // Unrecognized non-health queries with question words
+  if (/\b(koto|kivabe|kibhabe|who\s+is|what\s+is|when\s+did|capital|score|winner|recipe)\b/i.test(lower) && raw.split(/\s+/).length >= 2) {
+    return true;
+  }
+  return false;
+}
+
+const OUT_OF_SCOPE_RESPONSE = {
+  success: true,
+  reply: "এই বিষয়ে কোনো তথ্য আমার নলেজে নেই। দয়া করে স্বাস্থ্য সংক্রান্ত প্রশ্ন করুন।",
+  entities: [],
+  suggestedActions: [
+    { label: "ডাক্তার খুঁজুন", link: "/doctors" },
+    { label: "ওষুধ ও ফার্মেসি", link: "/medicines" },
+    { label: "ডায়াগনস্টিক টেস্ট", link: "/diagnostics" }
+  ],
+  outOfScope: true
+};
+
 // ─── AI CORE SERVICE ─────────────────────────────────────────────────────────
 class AiService {
   detectLanguage(text) {
     return detectLanguage(text);
+  }
+  isOutOfScopeQuery(text) {
+    return isOutOfScopeQuery(text);
+  }
+  getOutOfScopeResponse() {
+    return { ...OUT_OF_SCOPE_RESPONSE };
   }
   /**
    * Main conversational entry point.
@@ -129,6 +169,10 @@ class AiService {
         entities: [],
         suggestedActions: []
       };
+    }
+
+    if (isOutOfScopeQuery(raw)) {
+      return this.getOutOfScopeResponse();
     }
 
     const detected = detectLanguage(raw);
@@ -315,13 +359,8 @@ class AiService {
 
     // 6. Medicine / Pharmacy Availability Intent
     const isMedicineQuery = (
-      lower.includes("medicine") || lower.includes("ঔষধ") ||
-      lower.includes("osudh") || lower.includes("oshudh") ||
-      lower.includes("pharmacy") || lower.includes("ফার্মেসি") ||
-      lower.includes("paracetamol") || lower.includes("napa") ||
-      lower.includes("ace") || lower.includes("seclo") ||
-      lower.includes("pantobex") || lower.includes("fexo") ||
-      lower.includes("stock")
+      /\b(medicine|osudh|oshudh|pharmacy|tablet|table|capsule|syrup|drops|suppository|paracetamol|napa|ace|seclo|sergel|pantobex|fexo|alatrol|monas|ciprocin|maxpro|losectil|atoz|omidon|tufnil|azithro|anadol|caripran|iracet|stock)\b|ঔষধ|ওষুধ|ফার্মেসি/i.test(lower) ||
+      (/\b(dam|price|koto)\b/i.test(lower) && !/\b(doctor|test|cbc|usg|x-?ray|appointment|visit|fee|ambulance)\b/i.test(lower))
     );
 
     if (isMedicineQuery) {
@@ -546,60 +585,122 @@ class AiService {
   // ─── REAL MEDICINE & PHARMACY SEARCH TOOL ──────────────────────────────────
   async searchMedicinesAndPharmaciesTool(query, lang) {
     const lower = query.toLowerCase();
-    const cleanTerm = lower
-      .replace(/\b(medicine|osudh|oshudh|pharmacy|stock|ache|ase|kon|pabo|te|er|ei|niramoy|e)\b/gi, "")
-      .trim();
+    const cleanedTokens = lower
+      .replace(/[?!.,]/g, " ")
+      .replace(/\b(medicine|osudh|oshudh|pharmacy|stock|ache|ase|kon|pabo|te|er|ei|niramoy|e|dam|price|cost|koto|taka|tk|table|tablet|capsule|cap|tab|syrup|syr|drops|suppository|lagbe|chai|bolo|ki|name|koy|piece|per)\b/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(" ")
+      .filter((t) => t.length >= 2);
+
+    const cleanTerm = cleanedTokens.join(" ");
 
     try {
       let matchedMeds = [];
-      if (cleanTerm.length > 1) {
+      if (cleanedTokens.length > 0) {
+        const regexList = cleanedTokens.map((t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
         matchedMeds = await Medicine.find({
+          is_active: { $ne: false },
           $or: [
-            { brand_name: { $regex: cleanTerm, $options: "i" } },
-            { generic_name: { $regex: cleanTerm, $options: "i" } }
+            ...(cleanTerm.length > 1 ? [{ brand_name: { $regex: cleanTerm, $options: "i" } }, { generic_name: { $regex: cleanTerm, $options: "i" } }] : []),
+            ...regexList.map((rx) => ({ brand_name: rx })),
+            ...regexList.map((rx) => ({ generic_name: rx }))
           ]
-        }).limit(3).lean();
+        })
+          .sort({ unit_price: 1 })
+          .limit(12)
+          .lean();
+
+        // If user asked for tablet/table (or price of oral pill), prioritize Tablet dosage form first
+        if (matchedMeds.length > 1) {
+          const preferTab = /\btable?t?\b/i.test(lower) || /\b(?:dam|price|koto)\b/i.test(lower);
+          const preferCap = /\bcap(?:sule)?\b/i.test(lower);
+          const preferSyr = /\bsyr(?:up)?\b/i.test(lower);
+          matchedMeds.sort((a, b) => {
+            const fa = (a.dosage_form || "").toLowerCase();
+            const fb = (b.dosage_form || "").toLowerCase();
+            if (preferCap) return (fa.includes("capsule") ? 0 : 1) - (fb.includes("capsule") ? 0 : 1);
+            if (preferSyr) return (fa.includes("syrup") ? 0 : 1) - (fb.includes("syrup") ? 0 : 1);
+            if (preferTab) return (fa.includes("tablet") ? 0 : 1) - (fb.includes("tablet") ? 0 : 1);
+            return 0;
+          });
+          matchedMeds = matchedMeds.slice(0, 4);
+        }
+      }
+
+      const medIds = matchedMeds.map((m) => m._id);
+      const invRows = medIds.length
+        ? await PharmacyInventory.find({ medicine_id: { $in: medIds }, is_active: true, stock_quantity: { $gt: 0 } })
+            .populate("pharmacy_id", "name area phone address")
+            .lean()
+        : [];
+      const invByMed = new Map();
+      for (const inv of invRows) {
+        const key = String(inv.medicine_id);
+        if (!invByMed.has(key)) invByMed.set(key, inv);
       }
 
       const pharmacies = await Pharmacy.find({ is_active: { $ne: false } }).limit(2).lean();
 
       const entities = [];
+      const summaryLines = [];
       if (matchedMeds.length > 0) {
-        matchedMeds.forEach(m => {
+        matchedMeds.forEach((m, idx) => {
+          const inv = invByMed.get(String(m._id));
+          const priceVal = inv?.unit_price ?? m.unit_price ?? m.price_per_unit ?? null;
+          const priceStr = priceVal !== null ? `৳${Number(priceVal).toFixed(2)}` : "Check pharmacy";
+          const pharmLabel = inv?.pharmacy_id?.name || pharmacies[0]?.name || "Niramoy Partner Pharmacy";
+          const stockNote = inv ? `${inv.stock_quantity} pcs in stock` : "Verify stock at pharmacy";
+
           entities.push({
             type: "medicine",
-            title: `${m.brand_name} ${m.strength || ""}`,
-            subtitle: `${m.generic_name} • ${m.dosage_form || "Tablet"}`,
-            details: `Manufacturer: ${m.manufacturer || "Certified BD Pharma"} | Price: ৳${m.price_per_unit || "Standard"}`,
-            actionLabel: "Order Medicine",
-            link: "/medicine"
+            _id: m._id,
+            id: m._id,
+            brand_name: m.brand_name,
+            generic_name: m.generic_name,
+            strength: m.strength || "",
+            dosage_form: m.dosage_form || "Tablet",
+            unit_price: priceVal,
+            pharmacy_name: pharmLabel,
+            title: `${m.brand_name}${m.strength ? ` (${m.strength})` : ""}`,
+            subtitle: `${m.generic_name || ""} • ${m.dosage_form || "Tablet"}`,
+            details: `Manufacturer: ${m.manufacturer || "Certified BD Pharma"} | Price: ${priceStr} | ${stockNote}`,
+            actionLabel: lang === "bangla" ? "অর্ডার করুন" : "Order Medicine",
+            link: `/medicines?q=${encodeURIComponent(m.brand_name)}`
+          });
+
+          summaryLines.push(`${idx + 1}. ${m.brand_name}${m.strength ? ` (${m.strength})` : ""} — ${priceStr} [${pharmLabel}]`);
+        });
+      }
+
+      if (entities.length === 0) {
+        pharmacies.forEach((p) => {
+          entities.push({
+            type: "pharmacy",
+            _id: p._id,
+            id: p._id,
+            name: p.name,
+            title: p.name,
+            subtitle: `${p.area || "Laxmipur"}, Rajshahi`,
+            details: `Address: ${p.address || "Medical College Road"} | Phone: ${p.phone || "017XXXXXXXX"}`,
+            actionLabel: lang === "bangla" ? "ফার্মেসি দেখুন" : "View Pharmacy",
+            link: `/pharmacies`
           });
         });
       }
 
-      pharmacies.forEach(p => {
-        entities.push({
-          type: "pharmacy",
-          title: p.name,
-          subtitle: `${p.area || "Laxmipur"}, Rajshahi`,
-          details: `Address: ${p.address || "Medical College Road"} | Phone: ${p.phone || "017XXXXXXXX"}`,
-          actionLabel: "View Pharmacy",
-          link: `/pharmacy`
-        });
-      });
-
       let reply = "";
       if (lang === "bangla") {
         reply = matchedMeds.length > 0
-          ? `আমরা আমাদের ডাটাবেজে ওষুধ ও সংশ্লিষ্ট ফার্মেসি তথ্য খুঁজে পেয়েছি:`
+          ? `আমাদের ডাটাবেজ অনুযায়ী ওষুধের মূল্য ও প্রাপ্যতা নিচে দেওয়া হলো:\n\n${summaryLines.join("\n")}\n\nসঠিক ডোজের জন্য রেজিস্টার্ড চিকিৎসক বা ফার্মাসিস্টের পরামর্শ নিন।`
           : `রাজশাহীতে উপলব্ধ লাইসেন্সপ্রাপ্ত ফার্মেসি তালিকা নিচে দেওয়া হলো:`;
       } else if (lang === "banglish") {
         reply = matchedMeds.length > 0
-          ? `Niramoy e matched medicine o pharmacy availability dewa holo:`
+          ? `আমাদের ডাটাবেজ অনুযায়ী ওষুধের মূল্য ও প্রাপ্যতা:\n\n${summaryLines.join("\n")}`
           : `Rajshahi er licensed pharmacy gulo ekhane paben:`;
       } else {
         reply = matchedMeds.length > 0
-          ? `Found verified medicines and licensed partner pharmacies:`
+          ? `Verified medicine prices & pharmacy availability:\n\n${summaryLines.join("\n")}`
           : `Here are licensed partner pharmacies in Rajshahi:`;
       }
 
@@ -608,8 +709,8 @@ class AiService {
         reply,
         entities,
         suggestedActions: [
-          { label: "Search Medicine Catalog", link: "/medicine" },
-          { label: "Pharmacy Stores", link: "/pharmacy" }
+          { label: lang === "bangla" ? "ওষুধ ক্যাটালগ" : "Search Medicine Catalog", link: "/medicines" },
+          { label: lang === "bangla" ? "ফার্মেসি খুঁজুন" : "Pharmacy Stores", link: "/pharmacies" }
         ]
       };
     } catch (err) {
@@ -617,7 +718,7 @@ class AiService {
         success: true,
         reply: "I couldn't verify current live pharmacy stock at this moment. You can browse the Medicine Store directly.",
         entities: [],
-        suggestedActions: [{ label: "Medicine Store", link: "/medicine" }]
+        suggestedActions: [{ label: "Medicine Store", link: "/medicines" }]
       };
     }
   }
@@ -1218,7 +1319,10 @@ class AiService {
 
   // ─── GENERAL HEALTH GUIDANCE ───────────────────────────────────────────────
   async getGeneralHealthGuidance(query, lang) {
-    return this.getHealthTipsAndGuidanceTool(query, lang);
+    if (this.isHealthTipOrSymptomQuery(query)) {
+      return this.getHealthTipsAndGuidanceTool(query, lang);
+    }
+    return this.getOutOfScopeResponse();
   }
 
   // ─── CONSULTATION FEE TOOL ──────────────────────────────────────────────
@@ -1376,17 +1480,21 @@ class AiService {
 
   // ─── MEDICINE & DOCUMENT IMAGE OCR + VISION EXTRACTION ────────────────────
   async analyzeMedicineImage(buffer, mimeType, filename = "uploaded-medicine.jpg", options = {}) {
+    const t0 = Date.now();
     const disclaimer = "⚠️ Medical Safety Notice: OCR and AI image analysis is an informational aid, not a certified pharmacy dispensing instruction or medical prescription. Always verify medicine name, dosage, and clinical instructions with a licensed pharmacist or doctor.";
 
     try {
       const { scanMedicineImages, NOT_DETECTED } = require("./medicineScannerService");
-      const scanResult = await scanMedicineImages([
-        {
-          buffer,
-          mimetype: mimeType || "image/jpeg",
-          originalname: filename || "uploaded-medicine.jpg"
-        }
-      ]);
+      const scanResult = await scanMedicineImages(
+        [
+          {
+            buffer,
+            mimetype: mimeType || "image/jpeg",
+            originalname: filename || "uploaded-medicine.jpg"
+          }
+        ],
+        { skipDiskStore: true, fastOcrMode: true }
+      );
 
       const ext = scanResult?.extracted || {};
       const detectedBrand = ext.brandName && ext.brandName !== NOT_DETECTED ? ext.brandName : null;
@@ -1399,63 +1507,108 @@ class AiService {
       ).trim();
       const userQuestion = String(options?.question || "").trim();
 
-      // If user asked a question about the image, or it is handwritten/prescription/lab report/general writing,
-      // read the text via OCR/Vision, enrich with any matched medicine DB pricing, and route via N8N/AI.
-      if (userQuestion || imageType !== "medicine_package" || (!detectedBrand && !detectedGeneric && rawOcrText.length >= 3)) {
-        if (rawOcrText.length >= 3 || detectedBrand || detectedGeneric) {
-          let catalogContext = "";
-          if (detectedBrand || detectedGeneric) {
-            const cFilter = [];
-            if (detectedBrand) {
-              const cleanB = detectedBrand.replace(/\s+\d+.*$/, "").trim();
-              if (cleanB) cFilter.push({ brand_name: { $regex: cleanB, $options: "i" } });
-            }
-            if (detectedGeneric) {
-              cFilter.push({ generic_name: { $regex: detectedGeneric.split("+")[0].trim(), $options: "i" } });
-            }
-            const catMed = ext.matchedCatalogId
-              ? await Medicine.findById(ext.matchedCatalogId).lean()
-              : (cFilter.length > 0 ? await Medicine.findOne({ $or: cFilter }).lean() : null);
-            if (catMed) {
-              const inv = await PharmacyInventory.findOne({ medicine_id: catMed._id, stock_quantity: { $gt: 0 } })
-                .populate("pharmacy_id", "name address")
-                .lean();
-              const priceVal = ext.mrp ? `৳${ext.mrp}` : (catMed.unit_price || catMed.price_per_unit ? `৳${catMed.unit_price || catMed.price_per_unit}` : "Check pharmacy");
-              catalogContext = `\n[Matched Niramoy Medicine Database]: Brand: ${catMed.brand_name}, Generic: ${catMed.generic_name}, Strength: ${catMed.strength || ext.strength}, Form: ${catMed.dosage_form || ext.dosageForm}, Manufacturer: ${catMed.manufacturer || ext.manufacturer}, Unit Price: ${priceVal}, Pharmacy: ${inv?.pharmacy_id?.name || "Niramoy Verified Pharmacies (Rajshahi)"}`;
-            }
-          }
+      // Quick database medicine/price lookup (<40ms) if OCR spotted a medicine name
+      let dbMedicine = null;
+      let dbInventory = null;
+      let catalogContext = "";
+      let detectedLabel = null;
+      const preEntities = [];
 
-          const aiProvider = require("./aiProvider");
-          const ocrAnswer = await aiProvider.answerImageOcrQuery({
-            extractedText: `${rawOcrText}${catalogContext}`.trim(),
-            imageType,
-            question: userQuestion,
-            language: options?.language || "en",
-            user: options?.user || null,
-            role: options?.role || "anonymous",
-            toolExecutor: this,
-            userCoordinates: options?.userCoordinates || null
-          });
-
-          return {
-            success: true,
-            identified: true,
-            mode: "ocr_qa",
-            imageType,
-            extractedText: rawOcrText,
-            confidence: scanResult?.overallConfidence || 0.85,
-            reply: ocrAnswer.reply,
-            entities: ocrAnswer.entities || [],
-            suggestedActions: ocrAnswer.suggestedActions?.length
-              ? ocrAnswer.suggestedActions
-              : [
-                  { label: "Find Doctors", link: "/doctors" },
-                  { label: "Search Medicines", link: detectedBrand ? `/medicines?q=${encodeURIComponent(detectedBrand)}` : "/medicines" }
-                ],
-            provider: ocrAnswer.provider,
-            disclaimer
-          };
+      if (detectedBrand || detectedGeneric) {
+        const dbFilter = [];
+        if (detectedBrand) {
+          const cleanBrandToken = detectedBrand.replace(/\s+\d+.*$/, "").trim();
+          if (cleanBrandToken) dbFilter.push({ brand_name: { $regex: cleanBrandToken, $options: "i" } });
         }
+        if (detectedGeneric) {
+          dbFilter.push({ generic_name: { $regex: detectedGeneric.split("+")[0].trim(), $options: "i" } });
+        }
+        dbMedicine = ext.matchedCatalogId
+          ? await Medicine.findById(ext.matchedCatalogId).lean()
+          : (dbFilter.length > 0 ? await Medicine.findOne({ $or: dbFilter }).lean() : null);
+
+        if (dbMedicine) {
+          dbInventory = await PharmacyInventory.findOne({ medicine_id: dbMedicine._id, stock_quantity: { $gt: 0 } })
+            .populate("pharmacy_id", "name address")
+            .lean();
+        }
+
+        const priceNum = ext.mrp || dbMedicine?.unit_price || dbMedicine?.price_per_unit || null;
+        const unitPriceStr = priceNum ? `৳${Number(priceNum).toFixed(2)}` : "Check pharmacy catalog";
+        const pharmacyStr = dbInventory?.pharmacy_id?.name
+          ? `${dbInventory.pharmacy_id.name} (Rajshahi)`
+          : "Niramoy Verified Pharmacies (Rajshahi)";
+
+        detectedLabel = {
+          brand_name: dbMedicine?.brand_name || detectedBrand,
+          generic_name: dbMedicine?.generic_name || detectedGeneric || "Consult pharmacist",
+          strength: dbMedicine?.strength || (ext.strength && ext.strength !== NOT_DETECTED ? ext.strength : ""),
+          dosage_form: dbMedicine?.dosage_form || (ext.dosageForm && ext.dosageForm !== NOT_DETECTED ? ext.dosageForm : "Tablet"),
+          manufacturer: dbMedicine?.manufacturer || (ext.manufacturer && ext.manufacturer !== NOT_DETECTED ? ext.manufacturer : "Registered Manufacturer"),
+          indications: dbMedicine?.indications || "Refer to approved leaflet and registered doctor.",
+          unit_price: unitPriceStr,
+          in_stock: Boolean(dbInventory),
+          verified_pharmacy: pharmacyStr
+        };
+
+        catalogContext = `\n[Matched Niramoy Medicine Database]: Brand: ${detectedLabel.brand_name}, Generic: ${detectedLabel.generic_name}, Strength: ${detectedLabel.strength}, Form: ${detectedLabel.dosage_form}, Manufacturer: ${detectedLabel.manufacturer}, Unit Price: ${unitPriceStr}, Pharmacy: ${pharmacyStr}`;
+
+        preEntities.push({
+          type: "medicine",
+          name: `${detectedLabel.brand_name}${detectedLabel.strength ? ` (${detectedLabel.strength})` : ""}`,
+          generic: detectedLabel.generic_name,
+          manufacturer: detectedLabel.manufacturer,
+          price: unitPriceStr,
+          pharmacy: pharmacyStr,
+          link: `/medicines?q=${encodeURIComponent(detectedLabel.brand_name)}`
+        });
+      }
+
+      // Pipeline: OCR -> N8N -> Frontend (always run whenever OCR found readable text & N8N/question exists)
+      const aiProvider = require("./aiProvider");
+      const hasWebhook = Boolean(aiProvider.getWebhookUrl && aiProvider.getWebhookUrl());
+      const hasReadableContent = rawOcrText.length >= 3 || Boolean(detectedBrand) || Boolean(detectedGeneric);
+
+      if (hasReadableContent && (userQuestion || imageType !== "medicine_package" || hasWebhook)) {
+        const ocrAnswer = await aiProvider.answerImageOcrQuery({
+          extractedText: `${rawOcrText}${catalogContext}`.trim(),
+          imageType,
+          question: userQuestion,
+          language: options?.language || "en",
+          user: options?.user || null,
+          role: options?.role || "anonymous",
+          toolExecutor: this,
+          userCoordinates: options?.userCoordinates || null,
+          preEntities,
+          fastOcrRoute: true
+        });
+
+        const fallbackActions = detectedLabel
+          ? [
+              { label: `Order ${detectedLabel.brand_name}`, link: `/medicines?q=${encodeURIComponent(detectedLabel.brand_name)}` },
+              { label: "Find Pharmacies", link: "/pharmacies" }
+            ]
+          : [
+              { label: "Find Doctors", link: "/doctors" },
+              { label: "Search Medicines", link: "/medicines" }
+            ];
+
+        return {
+          success: true,
+          identified: true,
+          mode: "ocr_qa",
+          imageType,
+          extractedText: rawOcrText,
+          confidence: scanResult?.overallConfidence || 0.88,
+          detectedLabel,
+          matched_database_id: dbMedicine?._id || null,
+          reply: ocrAnswer.reply,
+          entities: ocrAnswer.entities?.length ? ocrAnswer.entities : preEntities,
+          suggestedActions: ocrAnswer.suggestedActions?.length ? ocrAnswer.suggestedActions : fallbackActions,
+          provider: ocrAnswer.provider,
+          elapsedMs: Date.now() - t0,
+          disclaimer
+        };
       }
 
       // Fallback strictly to explicit filename match ONLY if visual/OCR could not read any label
@@ -1489,27 +1642,43 @@ class AiService {
           imageType,
           extractedText: rawOcrText,
           confidence: 0,
+          elapsedMs: Date.now() - t0,
           reply: "Could not clearly read the writing or printed medicine name from the photo. Please upload a sharper, well-lit image showing the text directly.",
           disclaimer
         };
       }
 
-      const dbFilter = [];
-      if (finalBrand) {
-        const cleanBrandToken = finalBrand.replace(/\s+\d+.*$/, "").trim();
-        dbFilter.push({ brand_name: { $regex: cleanBrandToken, $options: "i" } });
-      }
-      if (finalGeneric) {
-        dbFilter.push({ generic_name: { $regex: finalGeneric.split("+")[0].trim(), $options: "i" } });
+      if (!detectedLabel && fallbackBrand) {
+        detectedLabel = {
+          brand_name: fallbackBrand.brand,
+          generic_name: fallbackBrand.generic,
+          strength: fallbackBrand.strength,
+          dosage_form: fallbackBrand.form,
+          manufacturer: fallbackBrand.manufacturer,
+          indications: fallbackBrand.indications,
+          unit_price: "Check pharmacy catalog",
+          in_stock: false,
+          verified_pharmacy: "Niramoy Verified Pharmacies (Rajshahi)"
+        };
       }
 
-      const dbMedicine = ext.matchedCatalogId
-        ? await Medicine.findById(ext.matchedCatalogId).lean()
-        : (dbFilter.length > 0 ? await Medicine.findOne({ $or: dbFilter }).lean() : null);
+      if (!dbMedicine && (finalBrand || finalGeneric)) {
+        const dbFilter = [];
+        if (finalBrand) {
+          const cleanBrandToken = finalBrand.replace(/\s+\d+.*$/, "").trim();
+          dbFilter.push({ brand_name: { $regex: cleanBrandToken, $options: "i" } });
+        }
+        if (finalGeneric) {
+          dbFilter.push({ generic_name: { $regex: finalGeneric.split("+")[0].trim(), $options: "i" } });
+        }
+        dbMedicine = ext.matchedCatalogId
+          ? await Medicine.findById(ext.matchedCatalogId).lean()
+          : (dbFilter.length > 0 ? await Medicine.findOne({ $or: dbFilter }).lean() : null);
+      }
 
-      let inStock = false;
-      let pharmacyName = "Niramoy Verified Pharmacies (Rajshahi)";
-      if (dbMedicine) {
+      let inStock = Boolean(dbInventory);
+      let pharmacyName = dbInventory?.pharmacy_id?.name || "Niramoy Verified Pharmacies (Rajshahi)";
+      if (dbMedicine && !dbInventory) {
         const inventory = await PharmacyInventory.findOne({ medicine_id: dbMedicine._id, stock_quantity: { $gt: 0 } })
           .populate("pharmacy_id", "name address")
           .lean();

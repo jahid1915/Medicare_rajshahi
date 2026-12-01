@@ -88,6 +88,34 @@ const pharmacyOrderSchema = new mongoose.Schema({
     default: "pending",
     index: true
   },
+  tracking: {
+    stage: { type: String, default: "pending" },
+    location: { type: String, default: "" },
+    hub_name: { type: String, default: "" },
+    rider_name: { type: String, default: "" },
+    rider_phone: { type: String, default: "" },
+    estimated_delivery: { type: String, default: "" },
+    note: { type: String, default: "" },
+    updated_at: { type: Date, default: Date.now }
+  },
+  original_pharmacy_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Pharmacy",
+    default: null
+  },
+  original_pharmacy_name: { type: String, default: "" },
+  transfer_count: { type: Number, default: 0 },
+  transfer_history: [
+    {
+      from_pharmacy_id: { type: mongoose.Schema.Types.ObjectId, ref: "Pharmacy" },
+      from_pharmacy_name: { type: String, default: "" },
+      to_pharmacy_id: { type: mongoose.Schema.Types.ObjectId, ref: "Pharmacy" },
+      to_pharmacy_name: { type: String, default: "" },
+      reason: { type: String, default: "" },
+      transferred_by: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+      transferred_at: { type: Date, default: Date.now }
+    }
+  ],
   timeline: [orderTimelineSchema],
   cancel_reason: { type: String, default: "" },
   notes: { type: String, default: "" }
