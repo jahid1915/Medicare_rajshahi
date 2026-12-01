@@ -32,6 +32,7 @@ import {
   buildDirectionsUrl,
   clearSavedLocation,
   formatGeolocationError,
+  handleDirectionsClick,
   isValidCoord,
   readSavedLocation,
   requestUserLocation,
@@ -980,6 +981,15 @@ export default function PharmacyDirectory() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={(e) => handleDirectionsClick(e, {
+                      lat: isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.latitude : null,
+                      lng: isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.longitude : null,
+                      origin: userLocation,
+                      googleMapsUrl: pharmacy.google_maps_url,
+                      name: pharmacy.name,
+                      area: pharmacy.area,
+                      address: pharmacy.address
+                    })}
                     style={{
                       display: "flex",
                       alignItems: "center",

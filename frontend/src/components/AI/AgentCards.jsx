@@ -4,7 +4,7 @@ import { useCart } from '../../context/CartContext';
 import { payAppointment } from '../../services/agentApi';
 import { Phone, Navigation, CheckCircle2, Star, Calendar, Clock, MapPin, Building, ShieldCheck } from 'lucide-react';
 import useUserLocation from '../../hooks/useUserLocation';
-import { buildDirectionsUrl, isGoogleMapsUrl } from '../../utils/geolocation';
+import { buildDirectionsUrl, handleDirectionsClick, isGoogleMapsUrl } from '../../utils/geolocation';
 
 const money = n => Number.isFinite(n) && n > 0 ? `৳${n}` : 'Fee on inquiry';
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
@@ -14,17 +14,16 @@ function Contact({ data }) {
   const phone = String(data.emergency_phone || data.phone || '').replace(/[^+0-9]/g, '');
   const mapsCandidate = data.google_maps_url || (isGoogleMapsUrl(data.source_url) ? data.source_url : null);
   const hasLocationTarget = Boolean(data.latitude && data.longitude) || Boolean(mapsCandidate) || Boolean(data.address) || Boolean(data.name);
-  const navUrl = hasLocationTarget
-    ? buildDirectionsUrl({
-        lat: data.latitude,
-        lng: data.longitude,
-        origin: userLocation,
-        googleMapsUrl: mapsCandidate,
-        name: data.name,
-        area: data.area,
-        address: data.address
-      })
-    : '';
+  const targetOpts = {
+    lat: data.latitude,
+    lng: data.longitude,
+    origin: userLocation,
+    googleMapsUrl: mapsCandidate,
+    name: data.name,
+    area: data.area,
+    address: data.address
+  };
+  const navUrl = hasLocationTarget ? buildDirectionsUrl(targetOpts) : '';
   return (
     <div className="agent-actions">
       {phone && (
@@ -33,7 +32,7 @@ function Contact({ data }) {
         </a>
       )}
       {navUrl && (
-        <a className="button-link agent-nav-btn" target="_blank" rel="noreferrer" href={navUrl}>
+        <a className="button-link agent-nav-btn" target="_blank" rel="noreferrer" href={navUrl} onClick={(e) => handleDirectionsClick(e, targetOpts)}>
           <Navigation size={13} /> Directions
         </a>
       )}

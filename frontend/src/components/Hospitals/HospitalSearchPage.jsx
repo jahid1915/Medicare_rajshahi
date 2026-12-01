@@ -16,6 +16,7 @@ import {
   buildDirectionsUrl,
   clearSavedLocation,
   formatGeolocationError,
+  handleDirectionsClick,
   haversineDistanceKm,
   isValidCoord,
   readSavedLocation,
@@ -106,7 +107,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
   const imagingServices = hospital.imaging_diagnostic_services || [];
   const wards = hospital.wards_and_cabins || {};
 
-  const directionsUrl = buildDirectionsUrl({
+  const directionsTarget = {
     lat: hospital.latitude,
     lng: hospital.longitude,
     origin: userCoords,
@@ -114,7 +115,8 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
     name: hospital.name,
     area: hospital.area,
     address: hospital.address
-  });
+  };
+  const directionsUrl = buildDirectionsUrl(directionsTarget);
 
   const facilitiesList = [
     { label: isBangla ? "জরুরী বিভাগ (২৪/৭)" : "Emergency (24/7)", active: hospital.has_emergency, icon: AlertTriangle, color: "#dc2626" },
@@ -265,6 +267,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                   href={directionsUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={(e) => handleDirectionsClick(e, directionsTarget)}
                   style={{
                     display: "inline-flex", alignItems: "center", gap: "4px",
                     fontSize: "0.8rem", fontWeight: 700, color: "var(--primary)", textDecoration: "none"
@@ -330,6 +333,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
                 href={directionsUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={(e) => handleDirectionsClick(e, directionsTarget)}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "6px",
                   padding: "8px 14px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 700,
@@ -589,6 +593,7 @@ function HospitalDetailModal({ hospital, userCoords, onClose, onViewResources })
               href={directionsUrl}
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => handleDirectionsClick(e, directionsTarget)}
               style={{
                 padding: "9px 16px", borderRadius: "8px", fontSize: "0.84rem", fontWeight: 700,
                 background: "var(--bg-badge)", color: "var(--text-primary)", border: "1px solid var(--border-default)",
@@ -638,7 +643,7 @@ function HospitalCard({ hospital, userCoords, onView, onOpenModal }) {
 
   const distanceLabel = formatKm(distanceKm);
 
-  const directionsUrl = buildDirectionsUrl({
+  const directionsTarget = {
     lat: hospital.latitude,
     lng: hospital.longitude,
     origin: userCoords,
@@ -646,7 +651,8 @@ function HospitalCard({ hospital, userCoords, onView, onOpenModal }) {
     name: hospital.name,
     area: hospital.area,
     address: hospital.address
-  });
+  };
+  const directionsUrl = buildDirectionsUrl(directionsTarget);
 
   return (
     <div
@@ -863,7 +869,7 @@ function HospitalCard({ hospital, userCoords, onView, onOpenModal }) {
           href={directionsUrl}
           target="_blank"
           rel="noreferrer"
-          onClick={e => e.stopPropagation()}
+          onClick={e => { e.stopPropagation(); handleDirectionsClick(e, directionsTarget); }}
           aria-label={`Get directions to ${hospital.name}`}
           style={{
             display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "5px",

@@ -11,6 +11,7 @@ import LocationFallbackBar from '../Common/LocationFallbackBar';
 import {
   buildDirectionsUrl,
   formatGeolocationError,
+  handleDirectionsClick,
   isGoogleMapsUrl,
   readSavedLocation,
   requestUserLocation,
@@ -584,7 +585,18 @@ export default function HealthcareMapPage() {
                         href={navUrl}
                         target="_blank"
                         rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDirectionsClick(e, {
+                            lat: item.latitude,
+                            lng: item.longitude,
+                            origin: userLocation,
+                            googleMapsUrl: isGoogleMapsUrl(item.navigationUrl) ? item.navigationUrl : null,
+                            name: item.name,
+                            area: item.area,
+                            address: item.address
+                          });
+                        }}
                         style={{
                           flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
                           padding: '7px 10px', borderRadius: '8px', background: '#0d7c6e', color: '#fff',

@@ -9,7 +9,7 @@ import { RAJSHAHI_AREAS } from '../../config/rajshahiGeoConfig';
 import { hospitalsAPI, pharmaciesAPI } from '../../services/api';
 import NiramoyInteractiveMap from '../Map/NiramoyInteractiveMap';
 import useUserLocation from '../../hooks/useUserLocation';
-import { buildDirectionsUrl, isValidCoord } from '../../utils/geolocation';
+import { buildDirectionsUrl, handleDirectionsClick, isValidCoord } from '../../utils/geolocation';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Facilities', icon: Building2 },
@@ -356,6 +356,14 @@ export default function FacilityDirectoryPage() {
                       })}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={(e) => handleDirectionsClick(e, {
+                        lat: isValidCoord(fac.lat, fac.lng) ? fac.lat : null,
+                        lng: isValidCoord(fac.lat, fac.lng) ? fac.lng : null,
+                        origin: userLocation,
+                        name: fac.name,
+                        area: fac.area,
+                        address: fac.address
+                      })}
                       style={{ fontSize: '0.78rem', padding: '6px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#0d7c6e', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                     >
                       <Navigation size={12} /> Directions

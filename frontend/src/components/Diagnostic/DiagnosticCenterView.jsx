@@ -58,6 +58,7 @@ import {
   buildDirectionsUrl,
   clearSavedLocation,
   formatGeolocationError,
+  handleDirectionsClick,
   haversineDistanceKm as sharedHaversineKm,
   isValidCoord,
   readSavedLocation,
@@ -2236,6 +2237,15 @@ export default function DiagnosticCenterView() {
                   href={getDirectionsUrl(detailModalCenter)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => handleDirectionsClick(e, {
+                    lat: detailModalCenter?.latitude,
+                    lng: detailModalCenter?.longitude,
+                    origin: userLocation,
+                    googleMapsUrl: detailModalCenter?.google_maps_url,
+                    name: detailModalCenter?.name,
+                    area: detailModalCenter?.area,
+                    address: detailModalCenter?.address
+                  })}
                   style={{
                     padding: '10px 14px',
                     borderRadius: '10px',
@@ -2534,6 +2544,15 @@ export default function DiagnosticCenterView() {
                             href={compNavUrl}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={(e) => handleDirectionsClick(e, {
+                              lat: c.latitude,
+                              lng: c.longitude,
+                              origin: userLocation,
+                              googleMapsUrl: c.navigationUrl,
+                              name: c.centerName,
+                              area: c.area,
+                              address: c.address
+                            })}
                             className="btn btn-secondary text-xs py-1.5 px-3 rounded-lg flex items-center gap-1 font-bold text-blue-600"
                           >
                             <Navigation size={11} />
@@ -3163,7 +3182,18 @@ export default function DiagnosticCenterView() {
             href={getDirectionsUrl(center)}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={e => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleDirectionsClick(e, {
+                lat: center?.latitude,
+                lng: center?.longitude,
+                origin: userLocation,
+                googleMapsUrl: center?.google_maps_url,
+                name: center?.name,
+                area: center?.area,
+                address: center?.address
+              });
+            }}
             style={{
               flex: 1,
               padding: '8px 10px',

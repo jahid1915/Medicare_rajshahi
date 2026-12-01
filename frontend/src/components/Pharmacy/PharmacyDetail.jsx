@@ -21,7 +21,7 @@ import {
 import { pharmaciesAPI } from "../../services/api";
 import { useCart } from "../../context/CartContext";
 import useUserLocation from "../../hooks/useUserLocation";
-import { buildDirectionsUrl, haversineDistanceKm, isValidCoord } from "../../utils/geolocation";
+import { buildDirectionsUrl, handleDirectionsClick, haversineDistanceKm, isValidCoord } from "../../utils/geolocation";
 
 const CATEGORIES = [
   "All",
@@ -279,6 +279,15 @@ export default function PharmacyDetail() {
                 })}
                 target="_blank"
                 rel="noreferrer"
+                onClick={(e) => handleDirectionsClick(e, {
+                  lat: isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.latitude : null,
+                  lng: isValidCoord(pharmacy.latitude, pharmacy.longitude) ? pharmacy.longitude : null,
+                  origin: userLocation,
+                  googleMapsUrl: pharmacy.google_maps_url,
+                  name: pharmacy.name,
+                  area: pharmacy.area,
+                  address: pharmacy.address
+                })}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",

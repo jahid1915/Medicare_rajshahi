@@ -399,3 +399,48 @@ export function buildDirectionsUrl({
   params.set('travelmode', travelMode);
   return `https://www.google.com/maps/dir/?${params.toString()}`;
 }
+
+/**
+ * Progressive click handler for Google Maps Directions links:
+ * - If user origin is already known, lets the standard `<a href>` open immediately with `origin=`.
+ * - If origin is not saved yet, synchronously opens a blank tab (avoiding popup blockers),
+ *   fetches live GPS location (with short timeout so it never hangs), and redirects to
+ *   Google Maps Directions with `origin=lat,lng&destination=...` so distance & route show automatically.
+ */
+export async function handleDirectionsClick(event, target = {}) {
+  const existingOrigin = normalizeCoords(target.origin) || readSavedLocation();
+  if (existingOrigin) {
+    return;
+  }
+
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (event && typeof event.preventDefault === 'function') {
+    event.preventDefault();
+  }
+
+  const popup = window.open('', '_blank');
+  if (popup) {
+    try {
+      popup.opener = null;
+      popup.document.title = 'Opening Google Maps Directions...';
+      popup.document.body.innerHTML =
+        '<div style="font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#0f766e;font-weight:700;">Detecting your location for Google Maps route &amp; distance...</div>';
+    } catch {
+      // Ignore cross-origin document styling restrictions
+    }
+  }
+
+  let resolvedOrigin = null;
+  try {
+    resolvedOrigin = await requestUserLocation({ timeout: 3500, fallbackTimeout: 2500, maximumAge: 180000, persist: true });
+  } catch {
+    resolvedOrigin = readSavedLocation();
+  }
+
+  const finalUrl = buildDirectionsUrl({ ...target, origin: resolvedOrigin });
+  if (popup) {
+    popup.location.replace(finalUrl);
+  } else {
+    window.open(finalUrl, '_blank', 'noopener,noreferrer');
+  }
+}

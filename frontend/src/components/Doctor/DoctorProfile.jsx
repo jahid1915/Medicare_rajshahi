@@ -11,7 +11,7 @@ import VideoConsultationModal from './VideoConsultationModal';
 import { useLanguage } from '../../i18n';
 import { BASE_URL } from '../../services/api';
 import useUserLocation from '../../hooks/useUserLocation';
-import { buildDirectionsUrl, extractCoordsFromMapsUrl, haversineDistanceKm, isValidCoord } from '../../utils/geolocation';
+import { buildDirectionsUrl, extractCoordsFromMapsUrl, handleDirectionsClick, haversineDistanceKm, isValidCoord } from '../../utils/geolocation';
 
 const API = BASE_URL;
 
@@ -79,17 +79,16 @@ function ChamberCard({ chamber, index, isBangla, userLocation }) {
     ? haversineDistanceKm(userLocation.lat, userLocation.lng, destLat, destLng)
     : null;
 
-  const mapUrl = hasMapTarget
-    ? buildDirectionsUrl({
-        lat: destLat,
-        lng: destLng,
-        origin: userLocation,
-        googleMapsUrl: chamber.google_map,
-        name: chamber.name || chamber.hospital_name || chamber.clinic_name,
-        area: chamber.area,
-        address: chamber.address
-      })
-    : null;
+  const directionsTarget = {
+    lat: destLat,
+    lng: destLng,
+    origin: userLocation,
+    googleMapsUrl: chamber.google_map,
+    name: chamber.name || chamber.hospital_name || chamber.clinic_name,
+    area: chamber.area,
+    address: chamber.address
+  };
+  const mapUrl = hasMapTarget ? buildDirectionsUrl(directionsTarget) : null;
 
   const phoneNumbers = chamber.appointment_numbers?.length > 0
     ? chamber.appointment_numbers
@@ -141,6 +140,7 @@ function ChamberCard({ chamber, index, isBangla, userLocation }) {
             href={mapUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => handleDirectionsClick(e, directionsTarget)}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 5,
               fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-primary)',
