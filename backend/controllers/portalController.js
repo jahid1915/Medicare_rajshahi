@@ -177,7 +177,7 @@ exports.patientSummary = wrap(async (req, res) => {
   ] = await Promise.all([
     User.findById(req.user._id)
       .select(
-        "name blood_group allergies existing_conditions current_medications is_verified emergency_contact_name emergency_contact_phone",
+        "name phone address patient_id blood_group allergies existing_conditions current_medications is_verified emergency_contact_name emergency_contact_phone",
       )
       .lean(),
     Appointment.find(upcoming)

@@ -292,7 +292,7 @@ export default function ForgotPasswordPage() {
                 <div className="auth-input-wrap">
                   <Lock style={{ width: 16, height: 16 }} />
                   <input id="fp-newpass" type={showPass ? 'text' : 'password'} placeholder="Min 6 characters" value={newPassword} onChange={e => { setNewPassword(e.target.value); setError(''); }} autoComplete="new-password" required disabled={loading} autoFocus />
-                  <button type="button" className="auth-input-action" onClick={() => setShowPass(!showPass)} aria-label={showPass ? 'Hide' : 'Show'}>
+                  <button type="button" className="auth-pw-toggle" onClick={() => setShowPass(!showPass)} aria-label={showPass ? 'Hide password' : 'Show password'}>
                     {showPass ? <EyeOff style={{ width: 16, height: 16 }} /> : <Eye style={{ width: 16, height: 16 }} />}
                   </button>
                 </div>

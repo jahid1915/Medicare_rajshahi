@@ -696,20 +696,22 @@ export default function HealthPass() {
                 <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: 900, color: "#ffffff" }}>
                   {passportData?.name || c("Digital Health Passport", "ডিজিটাল হেলথ পাসপোর্ট")}
                 </h1>
-                <span
-                  style={{
-                    background: "rgba(94, 234, 212, 0.22)",
-                    color: "#5eead4",
-                    border: "1px solid rgba(94, 234, 212, 0.4)",
-                    padding: "3px 12px",
-                    borderRadius: "999px",
-                    fontSize: "0.78rem",
-                    fontWeight: 800,
-                    letterSpacing: "0.04em",
-                  }}
-                >
-                  {passportData?.patient_id || "NIR-RAJ-2026-PATIENT"}
-                </span>
+                {passportData?.patient_id && (
+                  <span
+                    style={{
+                      background: "rgba(94, 234, 212, 0.22)",
+                      color: "#5eead4",
+                      border: "1px solid rgba(94, 234, 212, 0.4)",
+                      padding: "3px 12px",
+                      borderRadius: "999px",
+                      fontSize: "0.78rem",
+                      fontWeight: 800,
+                      letterSpacing: "0.04em",
+                    }}
+                  >
+                    {passportData.patient_id}
+                  </span>
+                )}
                 {passportData?.blood_group && (
                   <span
                     style={{
@@ -739,10 +741,12 @@ export default function HealthPass() {
                 </span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", fontSize: "0.85rem", opacity: 0.95, margin: "6px 0 2px 0" }}>
-                <span>
-                  <MapPin size={13} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
-                  <strong>{c("Address:", "ঠিকানা:")}</strong> {passportData?.address || user?.address || "Kazihata, Rajshahi, Bangladesh"}
-                </span>
+                {(passportData?.address || user?.address) && (
+                  <span>
+                    <MapPin size={13} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
+                    <strong>{c("Address:", "ঠিকানা:")}</strong> {passportData?.address || user?.address}
+                  </span>
+                )}
                 {(passportData?.phone || user?.phone) && (
                   <span>
                     <Phone size={12} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />

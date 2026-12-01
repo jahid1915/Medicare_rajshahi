@@ -637,7 +637,7 @@ export default function RegisterPage() {
                         />
                         <button
                           type="button"
-                          className="auth-input-action"
+                          className="auth-pw-toggle"
                           onClick={() => setShowPassword(!showPassword)}
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
                         >
@@ -1253,6 +1253,7 @@ export default function RegisterPage() {
                     type="button"
                     className="auth-pw-toggle"
                     onClick={() => setShowPassword(v => !v)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff style={{ width: 15, height: 15 }} /> : <Eye style={{ width: 15, height: 15 }} />}
                   </button>
@@ -1265,7 +1266,7 @@ export default function RegisterPage() {
                   <Lock style={{ width: 16, height: 16 }} />
                   <input
                     id="confirmPassword"
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     placeholder="Re-enter password"
                     value={form.confirmPassword}
                     onChange={e => setField('confirmPassword', e.target.value)}

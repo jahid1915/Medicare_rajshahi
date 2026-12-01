@@ -179,12 +179,18 @@ function PassportBannerCard({ profile, healthPass, c, user: propUser }) {
         </h3>
 
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 14px", fontSize: "0.84rem", opacity: 0.95, marginBottom: "16px", wordBreak: "break-word" }}>
-          <span><strong>ID:</strong> {healthPass?.publicId || profile?.patient_id || user?.patient_id || "NIR-RAJ-2026-84729"}</span>
-          <span>
-            <MapPin size={13} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
-            <strong>{c("Address:", "ঠিকানা:")}</strong> {profile?.address || user?.address || "Kazihata, Rajshahi, Bangladesh"}
-          </span>
-          <span><strong>{c("Blood Group:", "রক্তের গ্রুপ:")}</strong> {profile?.blood_group || user?.blood_group || "B+"}</span>
+          {(healthPass?.publicId || profile?.patient_id || user?.patient_id) && (
+            <span><strong>ID:</strong> {healthPass?.publicId || profile?.patient_id || user?.patient_id}</span>
+          )}
+          {(profile?.address || user?.address) && (
+            <span>
+              <MapPin size={13} color="#5eead4" style={{ verticalAlign: "text-bottom", marginRight: "4px" }} />
+              <strong>{c("Address:", "ঠিকানা:")}</strong> {profile?.address || user?.address}
+            </span>
+          )}
+          {(profile?.blood_group || user?.blood_group) && (
+            <span><strong>{c("Blood Group:", "রক্তের গ্রুপ:")}</strong> {profile?.blood_group || user?.blood_group}</span>
+          )}
           {(profile?.phone || user?.phone) && (
             <span><strong>{c("Phone:", "ফোন:")}</strong> {profile?.phone || user?.phone}</span>
           )}
@@ -329,47 +335,147 @@ function InteractiveQuickActions({ c }) {
 }
 
 function InteractiveVitalsTelemetry({ vitals = [], c }) {
-  const findVital = (kind, defVal, unit) => {
-    const row = Array.isArray(vitals) ? vitals.find((v) => v.kind === kind) : null;
-    return row ? { value: row.value, unit: row.unit || unit } : { value: defVal, unit };
+  const safeVitals = Array.isArray(vitals) ? vitals : [];
+  const findVital = (kind, fallbackUnit) => {
+    const row = safeVitals.find((v) => v.kind === kind);
+    return row && row.value !== undefined && row.value !== null
+      ? { value: row.value, unit: row.unit || fallbackUnit }
+      : null;
   };
 
-  const bpSys = findVital("systolic", 122, "mmHg");
-  const bpDia = findVital("diastolic", 78, "mmHg");
-  const pulse = findVital("pulse", 72, "bpm");
-  const glucose = findVital("glucose", 5.4, "mmol/L");
-  const weight = findVital("weight", 72.6, "kg");
+  const bpSys = findVital("systolic", "mmHg");
+  const bpDia = findVital("diastolic", "mmHg");
+  const pulse = findVital("pulse", "bpm");
+  const glucose = findVital("glucose", "mmol/L");
+  const weight = findVital("weight", "kg");
+
+  const hasAnyRealReading = Boolean(bpSys || bpDia || pulse || glucose || weight);
 
   const cards = [
-    { label: c("Blood Pressure", "রক্তচাপ"), val: `${bpSys.value}/${bpDia.value}`, unit: "mmHg", status: "Optimal", color: "#0d7c6e" },
-    { label: c("Heart Rate", "হৃদস্পন্দন"), val: pulse.value, unit: pulse.unit, status: "Normal", color: "#0284c7" },
-    { label: c("Blood Glucose", "রক্তের গ্লুকোজ"), val: glucose.value, unit: glucose.unit, status: "Fasting Normal", color: "#059669" },
-    { label: c("Weight", "শারীরিক ওজন"), val: weight.value, unit: weight.unit, status: "Target", color: "#7c3aed" },
+    {
+      label: c("Blood Pressure", "রক্তচাপ"),
+      val: bpSys && bpDia ? `${bpSys.value}/${bpDia.value}` : null,
+      unit: "mmHg",
+      color: "#0d7c6e",
+    },
+    {
+      label: c("Heart Rate", "হৃদস্পন্দন"),
+      val: pulse ? pulse.value : null,
+      unit: pulse?.unit || "bpm",
+      color: "#0284c7",
+    },
+    {
+      label: c("Blood Glucose", "রক্তের গ্লুকোজ"),
+      val: glucose ? glucose.value : null,
+      unit: glucose?.unit || "mmol/L",
+      color: "#059669",
+    },
+    {
+      label: c("Weight", "শারীরিক ওজন"),
+      val: weight ? weight.value : null,
+      unit: weight?.unit || "kg",
+      color: "#7c3aed",
+    },
   ];
 
   return (
     <Card
       title={c("Live Health Telemetry", "লাইভ স্বাস্থ্য পরিমাপ")}
-      description={c("Recent physiological readings", "সাম্প্রতিক ভাইটাল রিডিংস")}
+      description={
+        hasAnyRealReading
+          ? c("Recent recorded physiological readings", "আপনার সাম্প্রতিক রেকর্ডকৃত ভাইটাল রিডিংস")
+          : c("No measurements logged yet", "এখনো কোনো স্বাস্থ্য পরিমাপ যোগ করা হয়নি")
+      }
       action={
         <Link to="/dashboard/analytics">
-          {c("Full Analytics", "সম্পূর্ণ বিশ্লেষণ")} →
+          {hasAnyRealReading ? c("Full Analytics", "সম্পূর্ণ বিশ্লেষণ") : c("Log Vitals", "রিডিং যোগ করুন")} →
         </Link>
       }
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "12px" }}>
-        {cards.map((item) => (
-          <div key={item.label} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "12px" }}>
-            <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700 }}>{item.label}</span>
-            <div style={{ fontSize: "1.3rem", fontWeight: 900, color: item.color, marginTop: "2px" }}>
-              {item.val} <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#64748b" }}>{item.unit}</span>
-            </div>
-            <span style={{ display: "inline-block", marginTop: "4px", fontSize: "0.68rem", fontWeight: 700, color: "#059669", background: "#ecfdf5", padding: "2px 6px", borderRadius: "4px" }}>
-              {item.status}
-            </span>
+      {!hasAnyRealReading ? (
+        <div
+          style={{
+            padding: "20px 16px",
+            borderRadius: "12px",
+            border: "1px dashed #cbd5e1",
+            background: "#f8fafc",
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "10px",
+          }}
+        >
+          <p style={{ margin: 0, fontSize: "0.86rem", color: "#475569", lineHeight: 1.5 }}>
+            {c(
+              "You haven't uploaded any lab reports or logged any vital signs yet. Your real BP, pulse, glucose, and weight will appear here once recorded.",
+              "আপনি এখনো কোনো ল্যাব রিপোর্ট আপলোড বা ভাইটাল রিডিং যোগ করেননি। রেকর্ড করলে আপনার আসল তথ্য এখানে দেখা যাবে।"
+            )}
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center" }}>
+            <Link
+              to="/dashboard/health-records"
+              style={{
+                padding: "7px 14px",
+                borderRadius: "8px",
+                background: "#0d7c6e",
+                color: "#ffffff",
+                fontWeight: 700,
+                fontSize: "0.8rem",
+                textDecoration: "none",
+              }}
+            >
+              {c("Upload Lab Report", "ল্যাব রিপোর্ট আপলোড করুন")}
+            </Link>
+            <Link
+              to="/dashboard/analytics"
+              style={{
+                padding: "7px 14px",
+                borderRadius: "8px",
+                background: "#ffffff",
+                color: "#0d7c6e",
+                border: "1px solid #0d7c6e",
+                fontWeight: 700,
+                fontSize: "0.8rem",
+                textDecoration: "none",
+              }}
+            >
+              {c("Record Self Vitals", "নিজে পরিমাপ লিখুন")}
+            </Link>
           </div>
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "12px" }}>
+          {cards.map((item) => (
+            <div key={item.label} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "12px" }}>
+              <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700 }}>{item.label}</span>
+              <div style={{ fontSize: "1.3rem", fontWeight: 900, color: item.val !== null ? item.color : "#94a3b8", marginTop: "2px" }}>
+                {item.val !== null ? (
+                  <>
+                    {item.val} <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#64748b" }}>{item.unit}</span>
+                  </>
+                ) : (
+                  "—"
+                )}
+              </div>
+              <span
+                style={{
+                  display: "inline-block",
+                  marginTop: "4px",
+                  fontSize: "0.68rem",
+                  fontWeight: 700,
+                  color: item.val !== null ? "#059669" : "#64748b",
+                  background: item.val !== null ? "#ecfdf5" : "#f1f5f9",
+                  padding: "2px 6px",
+                  borderRadius: "4px",
+                }}
+              >
+                {item.val !== null ? c("Recorded", "রেকর্ডকৃত") : c("Not recorded", "তথ্য নেই")}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </Card>
   );
 }
