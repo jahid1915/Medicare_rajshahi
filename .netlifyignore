@@ -1,0 +1,12 @@
+backend/
+data/
+report/
+report_reference/
+scripts/
+python-ai/
+tests/
+n8n-workflows/
+generated_reports/
+*.pdf
+*.traineddata
+*.log

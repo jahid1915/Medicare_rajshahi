@@ -184,13 +184,17 @@ function parseOcrTextConservatively(rawText) {
     barcode = barMatch[1];
   }
 
-  // Candidate brand/generic lines (longest alphanumeric title-like lines that aren't noise/dates)
+  // Candidate brand/generic lines: skip noise like "' HH", prefer real words >=4 letters
   const candidateTokens = lines
-    .filter((l) => l.length >= 3 && !/^(mfg|exp|batch|lot|mrp|tk|bdt|\d+)$/i.test(l))
+    .map((l) => l.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "").trim())
+    .filter((l) => /[a-zA-Z]{4,}/.test(l) && !/^(mfg|exp|batch|lot|mrp|tk|bdt|\d+)$/i.test(l))
     .slice(0, 6);
 
+  // Pick longest alphabetic token as primary brand candidate rather than short 2-3 char noise
+  const bestCandidate = [...candidateTokens].sort((a, b) => b.replace(/[^a-zA-Z]/g, "").length - a.replace(/[^a-zA-Z]/g, "").length)[0] || NOT_DETECTED;
+
   return {
-    brandName: candidateTokens[0] || NOT_DETECTED,
+    brandName: bestCandidate,
     genericName: NOT_DETECTED,
     strength,
     dosageForm,
@@ -372,23 +376,48 @@ async function enrichFromMedicineCatalog(extracted) {
         .lean();
     }
   }
-  // If brand token wasn't matched directly (e.g., OCR read tagline first), check OCR otherInfo tokens against catalog
-  if (!catalogMatch && extracted.otherInfo && extracted.otherInfo !== NOT_DETECTED) {
-    const words = String(extracted.otherInfo)
-      .split(/[\s|,;/]+/)
-      .map((w) => w.replace(/[^a-zA-Z0-9-]/g, "").trim())
-      .filter((w) => w.length >= 4 && /^[a-zA-Z]/.test(w) && !/^(tablet|capsule|syrup|drops|suspension|injection|cream|ointment|pharma|pharmaceuticals|limited|beximco|square|incepta|renata|healthcare|aristopharma|eskayef|opsonin|acme|radiant|batch|expiry|price|strip|pack|medicine|medical|bangladesh|dhaka|care|health|dose|dosage|each|contains|store|below|keep|children)$/i.test(w))
-      .slice(0, 8);
-    for (const w of words) {
+  // Collect candidate words from brandName + otherInfo + raw OCR lines, plus fuzzy prefixes (e.g. Secloz0 -> Seclo)
+  const rawTokenSources = [
+    brand !== NOT_DETECTED ? brand : "",
+    extracted.otherInfo && extracted.otherInfo !== NOT_DETECTED ? extracted.otherInfo : "",
+    extracted.extractedText || ""
+  ].join(" ");
+  const words = rawTokenSources
+    .split(/[\s|,;/\n\r]+/)
+    .map((w) => w.replace(/[^a-zA-Z0-9-]/g, "").trim())
+    .filter((w) => w.length >= 4 && /[a-zA-Z]{3,}/.test(w) && !/^(tablet|capsule|syrup|drops|suspension|injection|cream|ointment|pharma|pharmaceuticals|limited|beximco|square|incepta|renata|healthcare|aristopharma|eskayef|opsonin|acme|radiant|batch|expiry|price|strip|pack|medicine|medical|bangladesh|dhaka|care|health|dose|dosage|each|contains|store|below|keep|children)$/i.test(w));
+
+  const tryMatchWord = async (token) => {
+    const cleanAlpha = token.replace(/[^a-zA-Z].*$/, "").trim();
+    const candidates = Array.from(
+      new Set(
+        [
+          token.replace(/\s+\d+.*$/, "").trim(),
+          cleanAlpha,
+          cleanAlpha.length >= 6 ? cleanAlpha.slice(0, cleanAlpha.length - 1) : "",
+          cleanAlpha.length >= 5 ? cleanAlpha.slice(0, 5) : "",
+          cleanAlpha.length >= 4 ? cleanAlpha.slice(0, 4) : ""
+        ].filter((t) => t && t.length >= 4)
+      )
+    );
+    for (const c of candidates) {
       const m = await Medicine.findOne({
         is_active: true,
         $or: [
-          { brand_name: new RegExp(`^${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|\\s|$)`, "i") },
-          { generic_name: new RegExp(`^${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|\\s|$)`, "i") }
+          { brand_name: new RegExp(`^${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|\\s|\\d|$)`, "i") },
+          { generic_name: new RegExp(`^${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|\\s|\\d|$)`, "i") }
         ]
       })
-        .select("brand_name generic_name category dosage_form strength manufacturer unit image_url price_per_unit")
+        .select("brand_name generic_name category dosage_form strength manufacturer unit image_url price_per_unit unit_price")
         .lean();
+      if (m) return m;
+    }
+    return null;
+  };
+
+  if (!catalogMatch && words.length > 0) {
+    for (const w of words.slice(0, 10)) {
+      const m = await tryMatchWord(w);
       if (m) {
         catalogMatch = m;
         break;

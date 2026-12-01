@@ -114,14 +114,15 @@ function isOutOfScopeQuery(text = "") {
   if (!raw) return false;
   const lower = raw.toLowerCase();
 
-  // Explicit off-topic patterns checked FIRST (groceries, vegetable/market prices, sports, politics, coding, entertainment, gadgets, math)
-  const offTopicRegex = /\b(alu|alur|peyaj|piyaj|roshun|ada|morich|chal|dal|dim|mach|mangsho|tel|chini|lobon|sobji|potato|onion|tomato|rice|egg|fish|meat|vegetable|fruit|bazar|koto\s*kg|kg\s*koto|per\s*kg|cricket|football|world\s*cup|ipl|bpl|fifa|match\s*score|movie|cinema|natok|song|gan|lyrics|actor|actress|weather|bristi|rain|temperature|politics|election|minister|president|prime\s*minister|capital\s*of|coding|programming|python|javascript|react|html|css|joke|riddle|poem|story|love\s*letter|iphone|samsung|laptop|bike|motorcycle|car\s*price|gold\s*price|petrol|diesel|bitcoin|crypto|stock\s*market|math|algebra|calculus|solve\s*equation)\b|আলু|আলুর\s*কেজি|পেঁয়াজ|পেয়াজ|চাল|ডাল|ডিম|মাছ|মাংস|বাজার|কেজি\s*কত|ক্রিকেট|ফুটবল|খেলা|মুভি|নাটক|গান|রাজনীতি|আবহাওয়া|বৃষ্টি/i;
-  if (offTopicRegex.test(lower)) return true;
-
-  // Never block healthcare / medical / Niramoy-domain queries or basic greetings
-  const healthOrNiramoyRegex = /\b(doctor|daktar|hospital|clinic|diagnostic|test|lab|cbc|x-?ray|ultrasound|ecg|mri|ct|medicine|osudh|oshudh|tablet|table|capsule|syrup|suppository|injection|drops|seclo|napa|ace|sergel|pantobex|fexo|alatrol|monas|ciprocin|maxpro|losectil|atoz|omidon|tufnil|azithro|anadol|caripran|iracet|omeprazole|esomeprazole|paracetamol|cetirizine|pharmacy|ambulance|blood|donor|rokto|patient|rogi|rog|health|healthy|symptom|fever|jor|jwor|pain|betha|byatha|cough|kashi|cold|sordi|headache|matha|gastric|acidity|ulcer|sugar|diabet|pressure|bp|hypertension|heart|chest|buke|breath|shash|kidney|liver|eye|chokh|ear|kan|skin|derma|dental|dat|child|shishu|gyne|pregnancy|emergency|999|rmch|rajshahi|niramoy|appointment|serial|chamber|slot|fee|prescription|ocr|image|report|wellness|diet|sleep|exercise|vitamin|nutrition)\b|ডাক্তার|হাসপাতাল|ক্লিনিক|ডায়াগনস্টিক|টেস্ট|ওষুধ|ঔষধ|ফার্মেসি|অ্যাম্বুলেন্স|রক্ত|স্বাস্থ্য|জ্বর|ব্যথা|সর্দি|কাশি|প্রেসার|ডায়াবেটিস|গ্যাস্ট্রিক|চোখ|হৃদরোগ|অ্যাপয়েন্টমেন্ট|সিরিয়াল|নিরাময়|চিকিৎসা|রোগী|প্রেসক্রিপশন/i;
+  // Never block healthcare / nutrition-context / medical / Niramoy-domain queries or basic greetings
+  // e.g. "Diabetes hole alu khawa jabe?" -> HEALTH_TIPS (NOT unrelated), whereas "Alur kg koto?" -> UNRELATED!
+  const healthOrNiramoyRegex = /\b(doctor|daktar|hospital|clinic|diagnostic|test|lab|cbc|x-?ray|ultrasound|ecg|mri|ct|medicine|osudh|oshudh|tablet|table|capsule|syrup|suppository|injection|drops|seclo|napa|ace|sergel|pantobex|fexo|alatrol|monas|ciprocin|maxpro|losectil|atoz|omidon|tufnil|azithro|anadol|caripran|iracet|omeprazole|esomeprazole|paracetamol|cetirizine|pharmacy|ambulance|blood|donor|rokto|patient|rogi|rog|health|healthy|symptom|fever|jor|jwor|pain|betha|byatha|cough|kashi|cold|sordi|headache|matha|gastric|acidity|ulcer|sugar|diabet|pressure|bp|hypertension|heart|chest|buke|breath|shash|kidney|liver|eye|chokh|ear|kan|skin|derma|dental|dat|child|shishu|gyne|pregnancy|emergency|999|rmch|rajshahi|niramoy|appointment|serial|chamber|slot|fee|prescription|ocr|image|report|wellness|diet|sleep|exercise|vitamin|nutrition|khawa|khete|khele|khawar|opokarita|upokarita|khotikarok)\b|ডাক্তার|হাসপাতাল|ক্লিনিক|ডায়াগনস্টিক|টেস্ট|ওষুধ|ঔষধ|ফার্মেসি|অ্যাম্বুলেন্স|রক্ত|স্বাস্থ্য|জ্বর|ব্যথা|সর্দি|কাশি|প্রেসার|ডায়াবেটিস|গ্যাস্ট্রিক|চোখ|হৃদরোগ|অ্যাপয়েন্টমেন্ট|সিরিয়াল|নিরাময়|চিকিৎসা|রোগী|প্রেসক্রিপশন|খাওয়া|খেতে/i;
   const isGreeting = /^(?:hi+|hello+|hey+|salam|assalamu\s*alaikum|good\s*(?:morning|afternoon|evening)|kemon\s*acho|কেমন\s*আছো?|হ্যালো|সালাম|হাই)[!?. ]*$/i.test(lower);
   if (isGreeting || healthOrNiramoyRegex.test(lower)) return false;
+
+  // Explicit off-topic patterns (groceries, vegetable/market prices, sports, politics, coding, entertainment, gadgets, math)
+  const offTopicRegex = /\b(alu|alur|peyaj|piyaj|roshun|ada|morich|chal|dal|dim|mach|mangsho|tel|chini|lobon|sobji|potato|onion|tomato|rice|egg|fish|meat|vegetable|fruit|bazar|koto\s*kg|kg\s*koto|per\s*kg|cricket|football|world\s*cup|ipl|bpl|fifa|match\s*score|movie|cinema|natok|song|gan|lyrics|actor|actress|weather|bristi|rain|temperature|politics|election|minister|president|prime\s*minister|capital\s*of|coding|programming|python|javascript|react|html|css|joke|riddle|poem|kobita|story|love\s*letter|iphone|samsung|laptop|bike|motorcycle|car\s*price|gold\s*price|petrol|diesel|bitcoin|crypto|stock\s*market|math|algebra|calculus|solve\s*equation)\b|আলু|আলুর\s*কেজি|পেঁয়াজ|পেয়াজ|চাল|ডাল|ডিম|মাছ|মাংস|বাজার|কেজি\s*কত|ক্রিকেট|ফুটবল|খেলা|মুভি|নাটক|গান|কবিতা|রাজনীতি|আবহাওয়া|বৃষ্টি/i;
+  if (offTopicRegex.test(lower)) return true;
 
   // Unrecognized non-health queries with question words
   if (/\b(koto|kivabe|kibhabe|who\s+is|what\s+is|when\s+did|capital|score|winner|recipe)\b/i.test(lower) && raw.split(/\s+/).length >= 2) {
@@ -132,7 +133,7 @@ function isOutOfScopeQuery(text = "") {
 
 const OUT_OF_SCOPE_RESPONSE = {
   success: true,
-  reply: "এই বিষয়ে কোনো তথ্য আমার নলেজে নেই। দয়া করে স্বাস্থ্য সংক্রান্ত প্রশ্ন করুন।",
+  reply: "দুঃখিত! আমি Niramoy-এর Healthcare AI Assistant। আমার জ্ঞান ও সেবা স্বাস্থ্যসেবা এবং Niramoy প্ল্যাটফর্ম সম্পর্কিত বিষয়ের মধ্যে সীমাবদ্ধ। তাই এই বিষয়ে আপনাকে সঠিক উত্তর দিতে পারছি না।",
   entities: [],
   suggestedActions: [
     { label: "ডাক্তার খুঁজুন", link: "/doctors" },

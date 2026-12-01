@@ -286,15 +286,31 @@ test('3. Pharmacy owner updates live rider location & stage tracking and patient
   assert.equal(ord.tracking.rider_phone, '01755667788');
 });
 
-test('4. Niramoy AI responds strictly in Bangla when asked irrelevant non-health questions like "alur kg koto?"', async () => {
+test('4. Niramoy AI responds strictly in Bangla for unrelated query ("alur kg koto?") while answering health context ("diabetes hole alu khawa jabe?")', async () => {
   const chatRes = await request(app)
     .post('/api/ai/chat')
     .send({ message: 'alur kg koto?', language: 'en' });
 
   assert.equal(chatRes.status, 200);
-  assert.match(chatRes.body.reply, /নলেজে নেই/);
-  assert.match(chatRes.body.reply, /স্বাস্থ্য সংক্রান্ত প্রশ্ন করুন/);
+  assert.match(chatRes.body.reply, /Healthcare AI Assistant/);
+  assert.match(chatRes.body.reply, /সঠিক উত্তর দিতে পারছি না/);
   assert.equal(chatRes.body.outOfScope, true);
+
+  const prevWebhook = process.env.N8N_WEBHOOK_URL;
+  const prevGem = process.env.GEMINI_API_KEY;
+  process.env.N8N_WEBHOOK_URL = '';
+  delete process.env.GEMINI_API_KEY;
+  try {
+    const healthFoodRes = await request(app)
+      .post('/api/ai/chat')
+      .send({ message: 'diabetes hole alu khawa jabe?', language: 'en' });
+    assert.equal(healthFoodRes.status, 200);
+    assert.ok(!healthFoodRes.body.outOfScope, 'Health nutrition question must NOT be marked outOfScope');
+    assert.match(healthFoodRes.body.reply, /ডায়াবেটিস|Diabetes/i);
+  } finally {
+    if (prevGem) process.env.GEMINI_API_KEY = prevGem;
+    if (prevWebhook !== undefined) process.env.N8N_WEBHOOK_URL = prevWebhook; else delete process.env.N8N_WEBHOOK_URL;
+  }
 });
 
 test('5. Image upload extracts OCR text first, forwards OCR text to N8N webhook, and returns N8N reply to frontend', async () => {
