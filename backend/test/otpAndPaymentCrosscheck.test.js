@@ -20,6 +20,7 @@ const LedgerEntry = require('../models/LedgerEntry');
 const VideoConsultation = require('../models/VideoConsultation');
 const Appointment = require('../models/Appointment');
 const authRoutes = require('../routes/auth');
+const appointmentRoutes = require('../routes/appointments');
 const paymentRoutes = require('../routes/payments');
 const videoConsultationRoutes = require('../routes/videoConsultationRoutes');
 const emailService = require('../services/emailService');
@@ -82,6 +83,7 @@ before(async () => {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use('/api/auth', authRoutes);
+  app.use('/api/appointments', appointmentRoutes);
   app.use('/api/payments', paymentRoutes);
   app.use('/api/video-consultations', videoConsultationRoutes);
 });
@@ -273,6 +275,109 @@ test('3. SSLCommerz production URLs, Video Consultation gatewayUrl, and Pharmacy
     assert.equal(browserReturn.status, 302);
     assert.match(browserReturn.headers.location, /\/pharmacy\?tab=orders&payment=success/);
     assert.doesNotMatch(browserReturn.headers.location, /payment=failed/);
+  } finally {
+    sslcommerzService.initSession = origInitSession;
+  }
+});
+
+test('4. Doctor appointment OTP supports WhatsApp & Email selection, rejects unconfigured prod delivery honestly, and lets CONFIRMED UNPAID appointment pay via SSLCommerz', async () => {
+  const patient = seededUsers.patient;
+  const apptDate = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+  const slot = '06:30 PM';
+
+  // 4A: In production with no email/whatsapp gateway configured, request-otp must fail with 503 (never fake 200)
+  const prevEnv = { NODE_ENV: process.env.NODE_ENV, SMTP_HOST: process.env.SMTP_HOST, SMTP_USER: process.env.SMTP_USER, SMTP_PASS: process.env.SMTP_PASS };
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.SMTP_HOST;
+    delete process.env.SMTP_USER;
+    delete process.env.SMTP_PASS;
+    const prodFailRes = await request(app)
+      .post('/api/appointments/request-otp')
+      .send({
+        channel: 'email',
+        email: 'unreach@niramoy.test',
+        doctorId: seededDoctor._id,
+        appointmentDate: apptDate,
+        timeSlot: slot,
+        patientName: patient.name
+      });
+    assert.equal(prodFailRes.status, 503);
+    assert.equal(prodFailRes.body.code, 'GATEWAY_UNAVAILABLE');
+  } finally {
+    process.env.NODE_ENV = prevEnv.NODE_ENV;
+    if (prevEnv.SMTP_HOST) process.env.SMTP_HOST = prevEnv.SMTP_HOST;
+    if (prevEnv.SMTP_USER) process.env.SMTP_USER = prevEnv.SMTP_USER;
+    if (prevEnv.SMTP_PASS) process.env.SMTP_PASS = prevEnv.SMTP_PASS;
+  }
+
+  // 4B: Patient selects WhatsApp OTP -> confirms booking -> pays online via SSLCommerz even though status is CONFIRMED (UNPAID)
+  const waReqRes = await request(app)
+    .post('/api/appointments/request-otp')
+    .send({
+      channel: 'whatsapp',
+      phone: '01711100001',
+      doctorId: seededDoctor._id,
+      appointmentDate: apptDate,
+      timeSlot: slot,
+      patientName: patient.name
+    });
+  assert.equal(waReqRes.status, 200);
+  assert.equal(waReqRes.body.data.channel, 'whatsapp');
+
+  const otpDoc = await OtpVerification.findOne({ phone: '01711100001', purpose: 'APPOINTMENT_BOOKING', verified: false }).sort({ createdAt: -1 });
+  assert.ok(otpDoc);
+  otpDoc.otp_hash = hashOtp('554433');
+  await otpDoc.save();
+
+  const patientToken = jwt.sign(
+    { id: String(patient._id), _id: String(patient._id), role: 'patient', name: patient.name, email: patient.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+
+  const confirmRes = await request(app)
+    .post('/api/appointments/confirm-with-otp')
+    .set('Authorization', `Bearer ${patientToken}`)
+    .send({
+      channel: 'whatsapp',
+      phone: '01711100001',
+      otp: '554433',
+      doctorId: seededDoctor._id,
+      appointmentDate: apptDate,
+      timeSlot: slot,
+      patientName: patient.name
+    });
+  assert.equal(confirmRes.status, 201);
+  assert.equal(confirmRes.body.data.status, 'CONFIRMED');
+  const bookedApptId = confirmRes.body.data.appointment._id;
+  assert.equal(confirmRes.body.data.appointment.paymentStatus, 'UNPAID');
+
+  const origInitSession = sslcommerzService.initSession.bind(sslcommerzService);
+  sslcommerzService.initSession = async () => ({
+    success: true,
+    gatewayPageUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/apptsession456',
+    paymentUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/apptsession456',
+    sessionKey: 'SESS_APPT_456'
+  });
+
+  try {
+    const payInit = await request(app)
+      .post('/api/payments/sslcommerz/initiate')
+      .set('Authorization', `Bearer ${patientToken}`)
+      .send({ appointmentId: bookedApptId });
+    assert.equal(payInit.status, 200, 'OTP-confirmed UNPAID appointment must be allowed to initiate SSLCommerz payment');
+    const tranId = payInit.body.data.transactionId;
+
+    const ipnRes = await request(app)
+      .post('/api/payments/sslcommerz/ipn')
+      .send({ tran_id: tranId, val_id: `SIM_VAL_${tranId}`, status: 'VALID' });
+    assert.equal(ipnRes.status, 200);
+    assert.equal(ipnRes.body.success, true);
+
+    const updatedAppt = await Appointment.findById(bookedApptId);
+    assert.equal(updatedAppt.paymentStatus, 'PAID');
+    assert.equal(updatedAppt.status, 'CONFIRMED');
   } finally {
     sslcommerzService.initSession = origInitSession;
   }

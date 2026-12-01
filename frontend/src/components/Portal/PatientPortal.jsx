@@ -775,7 +775,10 @@ export function AppointmentTable({
                       <Status value={a.status} />
                       {actions?.(a, state.reload)}
                       {!doctorView &&
-                        ["PENDING_PAYMENT", "AWAITING_PAYMENT"].includes(
+                        !["PAID", "REFUNDED"].includes(
+                          a.paymentStatus?.toUpperCase(),
+                        ) &&
+                        !["CANCELLED", "EXPIRED"].includes(
                           a.status?.toUpperCase(),
                         ) && (
                           <ActionButton
@@ -799,7 +802,11 @@ export function AppointmentTable({
                               window.location.assign(url.href);
                             }}
                           >
-                            {c("Continue payment", "পেমেন্ট সম্পন্ন করুন")}
+                            {["PENDING_PAYMENT", "AWAITING_PAYMENT"].includes(
+                              a.status?.toUpperCase(),
+                            )
+                              ? c("Continue payment", "পেমেন্ট সম্পন্ন করুন")
+                              : c("Pay with SSLCommerz", "SSLCommerz-এ পেমেন্ট করুন")}
                           </ActionButton>
                         )}
                       {!doctorView &&

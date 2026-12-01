@@ -50,7 +50,7 @@ import {
 import { useLanguage } from '../../i18n';
 import { useAuth } from '../../context/AuthContext';
 import confetti from 'canvas-confetti';
-import { diagnosticsAPI, appointmentsAPI } from '../../services/api';
+import { diagnosticsAPI, appointmentsAPI, paymentsAPI } from '../../services/api';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import HeroImageCrossfade from '../Common/HeroImageCrossfade';
 import LocationFallbackBar from '../Common/LocationFallbackBar';
@@ -653,17 +653,38 @@ export default function DiagnosticCenterView() {
         status: 'Confirmed'
       };
 
-      try {
-        await appointmentsAPI.create({
-          hospital_id: selectedCenter._id || selectedCenter.id,
-          appointment_date: preferredDate,
-          appointment_time: preferredTime,
-          type: isHomeCollection ? 'home_sample_collection' : 'diagnostic_test',
-          notes: `Tests: ${selectedTests.map(t => t.name).join(', ')}. Mode: ${isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}. Fee: ৳${total}. Payment: ${paymentMethod.toUpperCase()}`,
-          patient_name: activeName,
-          patient_phone: activePhone
+      let createdAppointment = null;
+      if (isAuthenticated) {
+        try {
+          const createRes = await appointmentsAPI.create({
+            hospital_id: selectedCenter._id || selectedCenter.id,
+            appointment_date: preferredDate,
+            appointment_time: preferredTime,
+            type: isHomeCollection ? 'home_sample_collection' : 'diagnostic_test',
+            notes: `Tests: ${selectedTests.map(t => t.name).join(', ')}. Mode: ${isHomeCollection ? 'Home Sample Collection' : 'Lab Visit'}. Fee: ৳${total}. Payment: ${paymentMethod.toUpperCase()}`,
+            patient_name: activeName,
+            patient_phone: activePhone
+          });
+          createdAppointment = createRes?.data?.appointment || createRes?.data || null;
+        } catch (apptErr) {
+          if (paymentMethod === 'sslcommerz') {
+            setBookingError(apptErr.message || (isBangla ? 'অ্যাপয়েন্টমেন্ট তৈরি করা যায়নি।' : 'Failed to create diagnostic booking before SSLCommerz checkout.'));
+            return;
+          }
+        }
+      }
+
+      if (paymentMethod === 'sslcommerz' && isAuthenticated && (createdAppointment?._id || createdAppointment?.id)) {
+        const payRes = await paymentsAPI.initiateSslCommerz({
+          appointmentId: createdAppointment._id || createdAppointment.id
         });
-      } catch (_) {}
+        const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
+        if (gatewayUrl) {
+          window.location.href = gatewayUrl;
+          return;
+        }
+        throw new Error(isBangla ? 'SSLCommerz গেটওয়ে URL পাওয়া যায়নি।' : 'SSLCommerz gateway URL unavailable.');
+      }
 
       try {
         confetti({
@@ -675,6 +696,8 @@ export default function DiagnosticCenterView() {
 
       setBookingConfirmed(newBooking);
       setShowPaymentModal(false);
+    } catch (err) {
+      setBookingError(err.message || (isBangla ? 'পেমেন্ট প্রক্রিয়া সম্পন্ন করা যায়নি।' : 'Failed to complete booking payment.'));
     } finally {
       setPaymentProcessing(false);
     }

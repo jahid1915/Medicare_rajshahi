@@ -5,7 +5,7 @@ import {
   Calendar, Clock, CreditCard, ShieldCheck, CheckCircle2,
   Mail, User, Download, AlertTriangle, Phone, Lock, KeyRound,
   ArrowRight, Loader2, RefreshCw, Smartphone, MapPin, Building2,
-  Check, ExternalLink, Sparkles, X, ChevronRight, Video, Stethoscope
+  Check, ExternalLink, Sparkles, X, ChevronRight, Video, Stethoscope, MessageCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useAuth } from '../../context/AuthContext';
@@ -100,6 +100,8 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
   });
 
   // OTP states
+  const [otpChannel, setOtpChannel] = useState(() => (user?.phone && !user?.email ? 'whatsapp' : 'email'));
+  const [otpDeliveryMeta, setOtpDeliveryMeta] = useState(null);
   const [otpCode, setOtpCode] = useState('');
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
@@ -248,42 +250,74 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     setStep('patient_info');
   };
 
-  // ─── Step 2 Proceed -> Step 3 (Request Email OTP) ───
-  const handleProceedFromPatientInfo = async (e) => {
-    if (e) e.preventDefault();
+  // ─── Step 2 Proceed -> Step 3 (Request Email or WhatsApp OTP) ───
+  const dispatchBookingOtp = async (requestedChannel = otpChannel) => {
     setAuthError('');
 
     if (!patientForm.name.trim()) {
       setAuthError(isBangla ? 'অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।' : 'Please enter your full name.');
-      return;
+      return false;
     }
-    if (!patientForm.email.trim() || !patientForm.email.includes('@')) {
-      setAuthError(isBangla ? 'যাচাইকরণ কোড পেতে অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।' : 'Please enter a valid email address to receive your confirmation code.');
-      return;
+
+    const cleanEmail = patientForm.email.trim();
+    const cleanPhone = patientForm.phone.replace(/[\s\-()]/g, '').trim();
+    const validPhone = /^(\+?880|880)?0?1[3-9]\d{8}$/.test(cleanPhone);
+
+    if (requestedChannel === 'email' && (!cleanEmail || !cleanEmail.includes('@'))) {
+      setAuthError(isBangla ? 'ইমেইলে কোড পেতে অনুগ্রহ করে সঠিক ইমেইল ঠিকানা দিন।' : 'Please enter a valid email address to receive your Email OTP.');
+      return false;
+    }
+    if (requestedChannel === 'whatsapp' && !validPhone) {
+      setAuthError(isBangla ? 'হোয়াটসঅ্যাপে কোড পেতে অনুগ্রহ করে ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন 017XXXXXXXX)।' : 'Please enter a valid 11-digit Bangladeshi WhatsApp number (e.g. 017XXXXXXXX).');
+      return false;
     }
     if (!selectedSlot) {
       setAuthError(isBangla ? 'অনুগ্রহ করে অ্যাপয়েন্টমেন্টের সময় স্লট নির্বাচন করুন।' : 'Please select an appointment time slot.');
-      return;
+      return false;
     }
 
     setAuthLoading(true);
     try {
-      await appointmentsAPI.requestEmailOtp({
-        email: patientForm.email.trim(),
+      const res = await appointmentsAPI.requestOtp({
+        channel: requestedChannel,
+        email: cleanEmail || undefined,
+        phone: cleanPhone || undefined,
+        patientPhone: cleanPhone || undefined,
         patientName: patientForm.name.trim(),
         doctorId: doctor._id || doctor.id || doctor.slug,
         branchId: selectedBranch?._id,
         appointmentDate: selectedDate,
         timeSlot: selectedSlot
       });
-      setCountdown(60);
+      const data = res?.data || res || {};
+      const actualChannel = data.channel || requestedChannel;
+      setOtpChannel(actualChannel);
+      setOtpDeliveryMeta({
+        channel: actualChannel,
+        fallbackUsed: Boolean(data.fallbackUsed),
+        maskedDestination: data.maskedDestination || (actualChannel === 'whatsapp' ? cleanPhone : cleanEmail)
+      });
+      setCountdown(data.resend_cooldown_seconds || 60);
       setCanResend(false);
+      setOtpCode('');
       setStep('otp_verify');
+      return true;
     } catch (err) {
-      setAuthError(err.message || (isBangla ? 'ইমেইল যাচাইকরণ কোড পাঠাতে ব্যর্থ হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।' : 'Failed to dispatch email verification code. Please check your email and retry.'));
+      setAuthError(
+        err.message ||
+        (requestedChannel === 'whatsapp'
+          ? (isBangla ? 'হোয়াটসঅ্যাপে কোড পাঠানো যায়নি। অনুগ্রহ করে নম্বর পরীক্ষা করুন বা ইমেইল ব্যবহার করুন।' : 'Failed to dispatch WhatsApp OTP. Check your number or try Email OTP.')
+          : (isBangla ? 'ইমেইল যাচাইকরণ কোড পাঠাতে ব্যর্থ হয়েছে। অনুগ্রহ করে হোয়াটসঅ্যাপ চেষ্টা করুন বা ইমেইল পরীক্ষা করুন।' : 'Failed to dispatch email verification code. Check your email or try WhatsApp OTP.'))
+      );
+      return false;
     } finally {
       setAuthLoading(false);
     }
+  };
+
+  const handleProceedFromPatientInfo = async (e) => {
+    if (e) e.preventDefault();
+    await dispatchBookingOtp(otpChannel);
   };
 
   // ─── Step 3: Verify OTP & Confirm in Database ───
@@ -291,16 +325,23 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     if (e) e.preventDefault();
     setAuthError('');
 
+    const activeChannel = otpDeliveryMeta?.channel || otpChannel;
     if (!otpCode.trim() || otpCode.trim().length !== 6) {
-      setAuthError(isBangla ? 'আপনার ইমেইলে প্রেরিত ৬ ডিজিটের যাচাইকরণ কোডটি লিখুন।' : 'Please enter the 6-digit verification code sent to your email.');
+      setAuthError(
+        activeChannel === 'whatsapp'
+          ? (isBangla ? 'আপনার হোয়াটসঅ্যাপে প্রেরিত ৬ ডিজিটের কোডটি লিখুন।' : 'Please enter the 6-digit verification code sent to your WhatsApp.')
+          : (isBangla ? 'আপনার ইমেইলে প্রেরিত ৬ ডিজিটের যাচাইকরণ কোডটি লিখুন।' : 'Please enter the 6-digit verification code sent to your email.')
+      );
       return;
     }
 
     setAuthLoading(true);
     try {
       const clientReqId = 'req_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
-      const res = await appointmentsAPI.confirmWithEmailOtp({
-        email: patientForm.email.trim(),
+      const res = await appointmentsAPI.confirmWithOtp({
+        channel: activeChannel,
+        email: patientForm.email.trim() || undefined,
+        phone: patientForm.phone.trim() || undefined,
         otp: otpCode.trim(),
         doctorId: doctor._id || doctor.id || doctor.slug,
         branchId: selectedBranch?._id,
@@ -321,6 +362,8 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
       const confirmedData = res.data?.appointment || res.data;
       setConfirmedBooking({
         ...confirmedData,
+        emailDelivered: res.data?.emailDelivered,
+        whatsappDelivered: res.data?.whatsappDelivered,
         serialNumber: res.data?.serialNumber || confirmedData.serial_number,
         pdfDownloadUrl: res.data?.pdfDownloadUrl || appointmentsAPI.getPdfUrl(confirmedData.id || confirmedData._id)
       });
@@ -359,26 +402,37 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
     }
   };
 
-  // ─── Resend Email OTP ───
+  // ─── Resend OTP (Email or WhatsApp) ───
   const handleResendOtp = async () => {
     if (!canResend) return;
-    setAuthLoading(true);
-    setAuthError('');
+    await dispatchBookingOtp(otpDeliveryMeta?.channel || otpChannel);
+  };
+
+  // ─── Initiate SSLCommerz Online Payment for Confirmed Appointment ───
+  const handlePayWithSslCommerz = async () => {
+    const apptId = confirmedBooking?.id || confirmedBooking?._id;
+    if (!apptId) return;
+    setPaymentError('');
+    setPaymentLoading(true);
     try {
-      await appointmentsAPI.requestEmailOtp({
-        email: patientForm.email.trim(),
-        patientName: patientForm.name.trim(),
-        doctorId: doctor._id || doctor.id || doctor.slug,
-        branchId: selectedBranch?._id,
-        appointmentDate: selectedDate,
-        timeSlot: selectedSlot
-      });
-      setCountdown(60);
-      setCanResend(false);
+      const res = await paymentsAPI.initiateSslCommerz({ appointmentId: apptId });
+      const gatewayUrl = res?.data?.gatewayPageUrl || res?.data?.paymentUrl;
+      if (!gatewayUrl) {
+        throw new Error(isBangla ? 'পেমেন্ট গেটওয়ে লিংক পাওয়া যায়নি।' : 'Payment gateway URL unavailable.');
+      }
+      const parsed = new URL(gatewayUrl);
+      if (
+        parsed.protocol !== 'https:' &&
+        !['localhost', '127.0.0.1'].includes(parsed.hostname) &&
+        parsed.origin !== window.location.origin
+      ) {
+        throw new Error('Unrecognized payment gateway origin.');
+      }
+      window.location.href = parsed.href;
     } catch (err) {
-      setAuthError(err.message || (isBangla ? 'কোড পুনরায় পাঠাতে ব্যর্থ হয়েছে' : 'Failed to resend verification code'));
+      setPaymentError(err.message || (isBangla ? 'SSLCommerz পেমেন্ট শুরু করা যায়নি।' : 'Unable to start SSLCommerz checkout.'));
     } finally {
-      setAuthLoading(false);
+      setPaymentLoading(false);
     }
   };
 
@@ -467,7 +521,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
           {[
             { id: 'branch_schedule', label: isBangla ? '১. চেম্বার ও সময়' : '1. Branch & Slot' },
             { id: 'patient_info', label: isBangla ? '২. রোগীর বিবরণ' : '2. Patient Details' },
-            { id: 'otp_verify', label: isBangla ? '৩. ওটিপি যাচাই' : '3. Email OTP' },
+            { id: 'otp_verify', label: isBangla ? '৩. ওটিপি যাচাই' : ((otpDeliveryMeta?.channel || otpChannel) === 'whatsapp' ? '3. WhatsApp OTP' : '3. Email OTP') },
             { id: 'confirmed', label: isBangla ? '৪. নিশ্চিতকরণ' : '4. Confirmed' }
           ].map((st, idx) => {
             const isActive = step === st.id;
@@ -817,32 +871,100 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 </div>
               )}
 
-              {/* Email Notice Box */}
+              {/* OTP Verification Channel Choice (Email OR WhatsApp) */}
               <div style={{
                 background: 'linear-gradient(135deg, rgba(13,124,110,0.06), #f0fdf4)',
-                border: '1.5px solid #bbf7d0', borderRadius: '12px', padding: '14px'
+                border: '1.5px solid #bbf7d0', borderRadius: '14px', padding: '14px'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#166534', fontWeight: 800, fontSize: '0.84rem' }}>
-                  <Mail size={16} style={{ color: 'var(--primary, #0d7c6e)' }} />
-                  {isBangla ? 'রোগীর ইমেইল ঠিকানা *' : 'Patient Email Address *'}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a' }}>
+                    {isBangla ? 'ওটিপি (OTP) কীভাবে পেতে চান? *' : 'How would you like to receive your OTP? *'}
+                  </span>
                 </div>
-                <p style={{ margin: '4px 0 10px 0', fontSize: '0.74rem', color: '#15803d', lineHeight: 1.4 }}>
-                  {isBangla
-                    ? 'আপনার ৬ ডিজিটের যাচাইকরণ কোড এবং অফিশিয়াল পিডিএফ অ্যাপয়েন্টমেন্ট ভাউচার এই ইমেইলে পাঠানো হবে।'
-                    : 'Your 6-digit confirmation code and official PDF appointment voucher will be delivered to this email.'}
-                </p>
-                <input
-                  type="email"
-                  required
-                  placeholder="e.g. patient@gmail.com"
-                  value={patientForm.email}
-                  onChange={(e) => setPatientForm({ ...patientForm, email: e.target.value })}
-                  style={{
-                    width: '100%', padding: '11px 14px', borderRadius: '8px',
-                    border: '1.5px solid #86efac', fontSize: '0.9rem', fontWeight: 700, color: '#0f172a',
-                    background: '#ffffff'
-                  }}
-                />
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '12px' }}>
+                  <button
+                    type="button"
+                    onClick={() => { setOtpChannel('email'); setAuthError(''); }}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px',
+                      padding: '10px 12px', borderRadius: '10px', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 800,
+                      border: otpChannel === 'email' ? '2px solid #0d7c6e' : '1.5px solid #cbd5e1',
+                      background: otpChannel === 'email' ? '#ffffff' : 'rgba(255,255,255,0.65)',
+                      color: otpChannel === 'email' ? '#0d7c6e' : '#475569',
+                      boxShadow: otpChannel === 'email' ? '0 3px 10px rgba(13,124,110,0.14)' : 'none'
+                    }}
+                  >
+                    <Mail size={16} />
+                    <span>{isBangla ? 'ইমেইলে OTP' : 'Email OTP'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => { setOtpChannel('whatsapp'); setAuthError(''); }}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px',
+                      padding: '10px 12px', borderRadius: '10px', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 800,
+                      border: otpChannel === 'whatsapp' ? '2px solid #16a34a' : '1.5px solid #cbd5e1',
+                      background: otpChannel === 'whatsapp' ? '#ffffff' : 'rgba(255,255,255,0.65)',
+                      color: otpChannel === 'whatsapp' ? '#15803d' : '#475569',
+                      boxShadow: otpChannel === 'whatsapp' ? '0 3px 10px rgba(22,163,74,0.16)' : 'none'
+                    }}
+                  >
+                    <MessageCircle size={16} />
+                    <span>{isBangla ? 'WhatsApp-এ OTP' : 'WhatsApp OTP'}</span>
+                  </button>
+                </div>
+
+                {otpChannel === 'whatsapp' ? (
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '7px', color: '#166534', fontWeight: 800, fontSize: '0.82rem' }}>
+                      <MessageCircle size={15} style={{ color: '#16a34a' }} />
+                      {isBangla ? 'রোগীর WhatsApp মোবাইল নম্বর *' : 'Patient WhatsApp Mobile Number *'}
+                    </div>
+                    <p style={{ margin: '4px 0 8px 0', fontSize: '0.73rem', color: '#15803d', lineHeight: 1.4 }}>
+                      {isBangla
+                        ? 'আপনার ৬ ডিজিটের যাচাইকরণ কোড এবং অ্যাপয়েন্টমেন্ট নিশ্চিতকরণ বার্তা সরাসরি এই WhatsApp নম্বরে পাঠানো হবে।'
+                        : 'Your 6-digit verification code and confirmation summary will be sent directly to this WhatsApp number.'}
+                    </p>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="e.g. 017XXXXXXXX"
+                      value={patientForm.phone}
+                      onChange={(e) => setPatientForm({ ...patientForm, phone: e.target.value })}
+                      style={{
+                        width: '100%', padding: '11px 14px', borderRadius: '8px',
+                        border: '1.5px solid #86efac', fontSize: '0.9rem', fontWeight: 700, color: '#0f172a',
+                        background: '#ffffff'
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '7px', color: '#166534', fontWeight: 800, fontSize: '0.82rem' }}>
+                      <Mail size={15} style={{ color: 'var(--primary, #0d7c6e)' }} />
+                      {isBangla ? 'রোগীর ইমেইল ঠিকানা *' : 'Patient Email Address *'}
+                    </div>
+                    <p style={{ margin: '4px 0 8px 0', fontSize: '0.73rem', color: '#15803d', lineHeight: 1.4 }}>
+                      {isBangla
+                        ? 'আপনার ৬ ডিজিটের যাচাইকরণ কোড এবং অফিশিয়াল পিডিএফ অ্যাপয়েন্টমেন্ট ভাউচার এই ইমেইলে পাঠানো হবে।'
+                        : 'Your 6-digit confirmation code and official PDF appointment voucher will be delivered to this email.'}
+                    </p>
+                    <input
+                      type="email"
+                      required
+                      placeholder="e.g. patient@gmail.com"
+                      value={patientForm.email}
+                      onChange={(e) => setPatientForm({ ...patientForm, email: e.target.value })}
+                      style={{
+                        width: '100%', padding: '11px 14px', borderRadius: '8px',
+                        border: '1.5px solid #86efac', fontSize: '0.9rem', fontWeight: 700, color: '#0f172a',
+                        background: '#ffffff'
+                      }}
+                    />
+                  </div>
+                )}
               </div>
 
               <div>
@@ -860,18 +982,33 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                    {isBangla ? 'যোগাযোগের ফোন নম্বর (ঐচ্ছিক)' : 'Contact Phone (Optional)'}
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="e.g. 017XXXXXXXX"
-                    value={patientForm.phone}
-                    onChange={(e) => setPatientForm({ ...patientForm, phone: e.target.value })}
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '0.85rem' }}
-                  />
-                </div>
+                {otpChannel === 'whatsapp' ? (
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                      {isBangla ? 'ইমেইল ঠিকানা (পিডিএফ ভাউচারের জন্য ঐচ্ছিক)' : 'Email Address (Optional for PDF)'}
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="e.g. patient@gmail.com"
+                      value={patientForm.email}
+                      onChange={(e) => setPatientForm({ ...patientForm, email: e.target.value })}
+                      style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '0.85rem' }}
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                      {isBangla ? 'যোগাযোগ / WhatsApp নম্বর (ঐচ্ছিক)' : 'Phone / WhatsApp (Optional)'}
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="e.g. 017XXXXXXXX"
+                      value={patientForm.phone}
+                      onChange={(e) => setPatientForm({ ...patientForm, phone: e.target.value })}
+                      style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1.5px solid #cbd5e1', fontSize: '0.85rem' }}
+                    />
+                  </div>
+                )}
                 <div>
                   <NiramoySelect
                     label={isBangla ? 'লিঙ্গ' : 'Gender'}
@@ -978,31 +1115,58 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                   }}
                 >
                   {authLoading && <Loader2 size={16} className="animate-spin" />}
-                  {isBangla ? 'ইমেইল যাচাইকরণ কোড পাঠান' : 'Send Email Verification Code'} <ArrowRight size={16} />
+                  {otpChannel === 'whatsapp'
+                    ? (isBangla ? 'WhatsApp যাচাইকরণ কোড পাঠান' : 'Send WhatsApp OTP Code')
+                    : (isBangla ? 'ইমেইল যাচাইকরণ কোড পাঠান' : 'Send Email Verification Code')} <ArrowRight size={16} />
                 </button>
               </div>
             </form>
           )}
 
-          {/* ═════ STEP 3: EMAIL OTP VERIFICATION ═════ */}
-          {step === 'otp_verify' && (
+          {/* ═════ STEP 3: EMAIL OR WHATSAPP OTP VERIFICATION ═════ */}
+          {step === 'otp_verify' && (() => {
+            const activeChannel = otpDeliveryMeta?.channel || otpChannel;
+            const isWa = activeChannel === 'whatsapp';
+            const displayTarget = isWa ? (patientForm.phone || otpDeliveryMeta?.maskedDestination) : (patientForm.email || otpDeliveryMeta?.maskedDestination);
+            const hasAltEmail = Boolean(patientForm.email?.trim() && patientForm.email.includes('@'));
+            const hasAltPhone = /^(\+?880|880)?0?1[3-9]\d{8}$/.test((patientForm.phone || '').replace(/[\s\-()]/g, '').trim());
+
+            return (
             <div style={{ textAlign: 'center', padding: '12px 0' }}>
               <div style={{
-                width: 64, height: 64, borderRadius: '50%', background: 'rgba(13,124,110,0.1)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary, #0d7c6e)',
+                width: 64, height: 64, borderRadius: '50%',
+                background: isWa ? 'rgba(22,163,74,0.12)' : 'rgba(13,124,110,0.1)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: isWa ? '#16a34a' : 'var(--primary, #0d7c6e)',
                 margin: '0 auto 16px'
               }}>
-                <Mail size={30} />
+                {isWa ? <MessageCircle size={30} /> : <Mail size={30} />}
               </div>
 
               <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0 0 6px' }}>
-                {isBangla ? 'আপনার ইমেইল যাচাই করুন' : 'Verify Your Email Address'}
+                {isWa
+                  ? (isBangla ? 'আপনার WhatsApp নম্বর যাচাই করুন' : 'Verify Your WhatsApp Number')
+                  : (isBangla ? 'আপনার ইমেইল যাচাই করুন' : 'Verify Your Email Address')}
               </h3>
-              <p style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: 440, margin: '0 auto 20px', lineHeight: 1.5 }}>
-                {isBangla
-                  ? <>আমরা <strong>{patientForm.email}</strong> ঠিকানায় একটি ৬-সংখ্যার যাচাইকরণ কোড পাঠিয়েছি।<br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>কোডটির মেয়াদ ১০ মিনিট। অনুগ্রহ করে ইনবক্স বা স্প্যাম ফোল্ডার চেক করুন।</span></>
-                  : <>We have dispatched a 6-digit verification code to <strong style={{ color: '#0f172a' }}>{patientForm.email}</strong>.<br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>Code expires in 10 minutes. Please check your inbox or spam folder.</span></>}
+              <p style={{ fontSize: '0.84rem', color: '#64748b', maxWidth: 440, margin: '0 auto 14px', lineHeight: 1.5 }}>
+                {isWa ? (
+                  isBangla
+                    ? <>আমরা আপনার WhatsApp নম্বর <strong style={{ color: '#0f172a' }}>{displayTarget}</strong>-এ ৬-সংখ্যার যাচাইকরণ কোড পাঠিয়েছি।<br /><span style={{ fontSize: '0.76rem', color: '#16a34a', fontWeight: 600 }}>কোডটির মেয়াদ ১০ মিনিট।</span></>
+                    : <>We have sent a 6-digit verification code to WhatsApp <strong style={{ color: '#0f172a' }}>{displayTarget}</strong>.<br /><span style={{ fontSize: '0.76rem', color: '#16a34a', fontWeight: 600 }}>Code expires in 10 minutes. Please check your WhatsApp messages.</span></>
+                ) : (
+                  isBangla
+                    ? <>আমরা <strong>{displayTarget}</strong> ঠিকানায় একটি ৬-সংখ্যার যাচাইকরণ কোড পাঠিয়েছি।<br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>কোডটির মেয়াদ ১০ মিনিট। অনুগ্রহ করে ইনবক্স বা স্প্যাম ফোল্ডার চেক করুন।</span></>
+                    : <>We have dispatched a 6-digit verification code to <strong style={{ color: '#0f172a' }}>{displayTarget}</strong>.<br /><span style={{ fontSize: '0.76rem', color: '#0d7c6e', fontWeight: 600 }}>Code expires in 10 minutes. Please check your inbox or spam folder.</span></>
+                )}
               </p>
+
+              {otpDeliveryMeta?.fallbackUsed && (
+                <div style={{ padding: '8px 12px', borderRadius: '8px', background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e', fontSize: '0.76rem', fontWeight: 600, maxWidth: 420, margin: '0 auto 14px' }}>
+                  {isBangla
+                    ? `প্রাথমিক মাধ্যমে বিলম্ব হওয়ায় কোডটি ব্যাকআপ মাধ্যমে (${isWa ? 'WhatsApp' : 'Email'}) পাঠানো হয়েছে।`
+                    : `Primary channel was unavailable, so your OTP was automatically delivered via ${isWa ? 'WhatsApp' : 'Email'}.`}
+                </div>
+              )}
 
               {authError && (
                 <div style={{ padding: '10px 14px', borderRadius: '8px', background: '#fef2f2', color: '#b91c1c', fontSize: '0.8rem', fontWeight: 600, marginBottom: '16px' }}>
@@ -1086,7 +1250,7 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                 </div>
               </form>
 
-              <div style={{ marginTop: '20px', fontSize: '0.8rem', color: '#64748b' }}>
+              <div style={{ marginTop: '20px', fontSize: '0.8rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
                 {countdown > 0 ? (
                   <span>
                     {isBangla
@@ -1099,20 +1263,46 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
                     onClick={handleResendOtp}
                     style={{ background: 'none', border: 'none', color: 'var(--primary, #0d7c6e)', fontWeight: 800, cursor: 'pointer' }}
                   >
-                    {isBangla ? 'ইমেইলে পুনরায় কোড পাঠান' : 'Resend Email Verification Code'}
+                    {isWa
+                      ? (isBangla ? 'WhatsApp-এ পুনরায় কোড পাঠান' : 'Resend WhatsApp Code')
+                      : (isBangla ? 'ইমেইলে পুনরায় কোড পাঠান' : 'Resend Email Verification Code')}
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  disabled={authLoading}
+                  onClick={() => {
+                    const altChannel = isWa ? 'email' : 'whatsapp';
+                    if ((altChannel === 'email' && hasAltEmail) || (altChannel === 'whatsapp' && hasAltPhone)) {
+                      dispatchBookingOtp(altChannel);
+                    } else {
+                      setOtpChannel(altChannel);
+                      setAuthError('');
+                      setStep('patient_info');
+                    }
+                  }}
+                  style={{
+                    background: 'none', border: '1px solid #cbd5e1', borderRadius: '999px',
+                    padding: '5px 12px', color: '#0f172a', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer'
+                  }}
+                >
+                  {isWa
+                    ? (isBangla ? 'ইমেইলে OTP পেতে চান? এখানে ক্লিক করুন' : 'Prefer Email OTP instead? Switch')
+                    : (isBangla ? 'WhatsApp-এ OTP পেতে চান? এখানে ক্লিক করুন' : 'Prefer WhatsApp OTP instead? Switch')}
+                </button>
               </div>
 
               <button
                 type="button"
                 onClick={() => setStep('patient_info')}
-                style={{ marginTop: '16px', background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.78rem', cursor: 'pointer' }}
+                style={{ marginTop: '14px', background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.78rem', cursor: 'pointer' }}
               >
-                {isBangla ? '← ইমেইল বা রোগীর বিবরণ পরিবর্তন করুন' : '← Change Email or Patient Details'}
+                {isBangla ? '← যোগাযোগের তথ্য বা রোগীর বিবরণ পরিবর্তন করুন' : '← Change Contact or Patient Details'}
               </button>
             </div>
-          )}
+            );
+          })()}
 
           {/* ═════ STEP 4: CONFIRMED STATE WITH PDF VOUCHER DOWNLOAD ═════ */}
           {step === 'confirmed' && confirmedBooking && (
@@ -1154,12 +1344,26 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
               </div>
 
               <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '12px', fontSize: '0.78rem', color: '#166534', marginBottom: '16px', lineHeight: 1.5 }}>
-                {isBangla ? (
-                  <>📩 অফিশিয়াল পিডিএফ ভাউচারসহ একটি নিশ্চিতকরণ ইমেইল পাঠানো হয়েছে <strong>{patientForm.email}</strong> ঠিকানায়।</>
+                {patientForm.email ? (
+                  isBangla ? (
+                    <>📩 অফিশিয়াল পিডিএফ ভাউচারসহ একটি নিশ্চিতকরণ ইমেইল পাঠানো হয়েছে <strong>{patientForm.email}</strong> ঠিকানায়।{confirmedBooking.whatsappDelivered ? ` পাশাপাশি WhatsApp (${patientForm.phone})-এও কনফার্মেশন পাঠানো হয়েছে।` : ''}</>
+                  ) : (
+                    <>📩 A confirmation email with the official PDF voucher attachment has been dispatched to <strong>{patientForm.email}</strong>.{confirmedBooking.whatsappDelivered ? ` Confirmation also sent to WhatsApp (${patientForm.phone}).` : ''}</>
+                  )
                 ) : (
-                  <>📩 A confirmation email with the official PDF voucher attachment has been dispatched to <strong>{patientForm.email}</strong>.</>
+                  isBangla ? (
+                    <>💬 আপনার WhatsApp নম্বরে (<strong>{patientForm.phone}</strong>) অ্যাপয়েন্টমেন্ট নিশ্চিতকরণ পাঠানো হয়েছে। নিচ থেকে অফিশিয়াল PDF ভাউচার ডাউনলোড করুন।</>
+                  ) : (
+                    <>💬 Appointment confirmation sent to your WhatsApp (<strong>{patientForm.phone}</strong>). Download your official PDF voucher below.</>
+                  )
                 )}
               </div>
+
+              {paymentError && (
+                <div style={{ padding: '10px 14px', borderRadius: '8px', background: '#fef2f2', color: '#b91c1c', fontSize: '0.78rem', fontWeight: 700, marginBottom: '12px' }}>
+                  ⚠️ {paymentError}
+                </div>
+              )}
 
               {emailResent && (
                 <div style={{ padding: '8px 12px', borderRadius: '8px', background: '#f0fdf4', color: '#166534', fontSize: '0.78rem', fontWeight: 700, marginBottom: '14px' }}>
@@ -1169,6 +1373,24 @@ export default function AppointmentBookingModal({ doctor, onClose, onBookingSucc
 
               {/* Action Buttons */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {user && confirmedBooking.paymentStatus !== 'PAID' && (
+                  <button
+                    type="button"
+                    disabled={paymentLoading}
+                    onClick={handlePayWithSslCommerz}
+                    style={{
+                      padding: '13px', borderRadius: '12px', border: 'none',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                      fontWeight: 900, fontSize: '0.9rem', background: '#0284c7',
+                      color: '#ffffff', cursor: paymentLoading ? 'wait' : 'pointer',
+                      boxShadow: '0 6px 18px rgba(2,132,199,0.22)'
+                    }}
+                  >
+                    {paymentLoading ? <Loader2 size={17} className="animate-spin" /> : <CreditCard size={17} />}
+                    {isBangla ? `এখনই অনলাইনে পেমেন্ট করুন — SSLCommerz (${formatCurrency(fee)})` : `Pay Online Now via SSLCommerz (${formatCurrency(fee)})`}
+                  </button>
+                )}
+
                 <a
                   href={confirmedBooking.pdfDownloadUrl || appointmentsAPI.getPdfUrl(confirmedBooking.id || confirmedBooking._id)}
                   target="_blank"

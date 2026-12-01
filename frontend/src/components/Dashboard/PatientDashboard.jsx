@@ -864,28 +864,28 @@ export default function PatientDashboard({ initialTab = 'appointments', setActiv
                             </button>
                           )}
 
-                          {isPending && apt._id && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => handleInitiatePayment(apt._id)}
-                                className="btn btn-primary"
-                                style={{ padding: '6px 14px', fontSize: '0.72rem', display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#0d7c6e' }}
-                              >
-                                <CreditCard size={13} /> {lang === 'bn' ? 'SSLCOMMERZ দিয়ে পেমেন্ট করুন' : 'Pay with SSLCOMMERZ'}
-                              </button>
+                          {!isCancelled && apt._id && String(apt.paymentStatus || '').toUpperCase() !== 'PAID' && (
+                            <button
+                              type="button"
+                              onClick={() => handleInitiatePayment(apt._id)}
+                              className="btn btn-primary"
+                              style={{ padding: '6px 14px', fontSize: '0.72rem', display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#0d7c6e' }}
+                            >
+                              <CreditCard size={13} /> {lang === 'bn' ? 'SSLCOMMERZ দিয়ে পেমেন্ট করুন' : 'Pay with SSLCOMMERZ'}
+                            </button>
+                          )}
 
-                              <button
-                                type="button"
-                                onClick={() => handleCancelAppointment(apt._id)}
-                                style={{
-                                  padding: '6px 10px', fontSize: '0.72rem', borderRadius: '8px',
-                                  border: '1px solid #fecaca', background: '#fff1f2', color: '#b91c1c', cursor: 'pointer', fontWeight: 700
-                                }}
-                              >
-                                {lang === 'bn' ? 'বাতিল' : 'Cancel'}
-                              </button>
-                            </>
+                          {isPending && apt._id && (
+                            <button
+                              type="button"
+                              onClick={() => handleCancelAppointment(apt._id)}
+                              style={{
+                                padding: '6px 10px', fontSize: '0.72rem', borderRadius: '8px',
+                                border: '1px solid #fecaca', background: '#fff1f2', color: '#b91c1c', cursor: 'pointer', fontWeight: 700
+                              }}
+                            >
+                              {lang === 'bn' ? 'বাতিল' : 'Cancel'}
+                            </button>
                           )}
                         </div>
                       </div>

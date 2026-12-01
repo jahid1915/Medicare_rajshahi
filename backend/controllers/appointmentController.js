@@ -7,6 +7,20 @@ const User = require("../models/User");
 const OtpVerification = require("../models/OtpVerification");
 const { generateAppointmentPdf } = require("../services/pdfService");
 const { sendOtpEmail, sendAppointmentConfirmationEmail } = require("../services/emailService");
+const { sendOtpWhatsApp, sendAppointmentConfirmationWhatsApp } = require("../services/whatsappService");
+const { normalizePhoneNumber } = require("../services/smsService");
+
+function buildPhoneCandidates(rawPhone) {
+  if (!rawPhone) return { normalizedPhone: null, candidates: [] };
+  const norm = normalizePhoneNumber(String(rawPhone).trim());
+  if (!norm.isValid) return { normalizedPhone: null, candidates: [] };
+  const local = norm.local; // 01XXXXXXXXX
+  const intl = norm.international; // 8801XXXXXXXXX
+  return {
+    normalizedPhone: local,
+    candidates: Array.from(new Set([local, intl, `+${intl}`, String(rawPhone).trim()].filter(Boolean)))
+  };
+}
 const { successResponse, errorResponse, paginatedResponse } = require("../utils/responseHelper");
 
 const hashAccessToken = (token) => crypto.createHash("sha256").update(String(token || "")).digest("hex");
@@ -618,9 +632,9 @@ exports.updateAppointmentStatus = async (req, res, next) => {
 };
 
 /**
- * POST /api/appointments/request-email-otp
- * Dispatches 6-digit cryptographic Email OTP stored in MongoDB OtpVerification collection
- * Enforces 10-minute expiry, 60s resend cooldown, and rate limiting
+ * POST /api/appointments/request-otp (and alias /request-email-otp)
+ * Dispatches 6-digit cryptographic Email OR WhatsApp OTP stored in MongoDB OtpVerification collection
+ * Enforces 10-minute expiry, 60s resend cooldown per channel, automatic backup failover, and honest error reporting
  */
 exports.requestBookingEmailOtp = async (req, res, next) => {
   try {
@@ -628,6 +642,11 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
       email,
       patientEmail,
       patient_email,
+      phone,
+      patientPhone,
+      patient_phone,
+      whatsappNumber,
+      channel,
       doctorId,
       doctor_id,
       branchId,
@@ -640,23 +659,45 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
       patient_name
     } = req.body;
 
-    const rawEmail = (email || patientEmail || patient_email || "").trim().toLowerCase();
-    const effectivePatientName = patientName || patient_name || "Patient";
+    const cleanEmailRaw = (email || patientEmail || patient_email || "").trim().toLowerCase();
+    const hasValidEmail = Boolean(cleanEmailRaw && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmailRaw));
+    const cleanEmail = hasValidEmail ? cleanEmailRaw : null;
 
-    if (!rawEmail || !rawEmail.includes("@")) {
-      return errorResponse(res, "A valid email address is required to receive your verification code.", 422);
+    const rawPhone = phone || patientPhone || patient_phone || whatsappNumber || "";
+    const phoneInfo = buildPhoneCandidates(rawPhone);
+    const normalizedPhone = phoneInfo.normalizedPhone;
+
+    const requestedChannelRaw = String(channel || "").trim().toLowerCase();
+    const targetChannel = requestedChannelRaw === "whatsapp" || requestedChannelRaw === "phone"
+      ? "whatsapp"
+      : (requestedChannelRaw === "email" ? "email" : (normalizedPhone && !cleanEmail ? "whatsapp" : "email"));
+
+    const effectivePatientName = (patientName || patient_name || "Patient").trim();
+
+    if (targetChannel === "email" && !cleanEmail) {
+      return errorResponse(res, "A valid email address is required to receive your verification code.", 422, "INVALID_EMAIL");
+    }
+    if (targetChannel === "whatsapp" && !normalizedPhone) {
+      return errorResponse(res, "Please enter a valid 11-digit Bangladeshi WhatsApp number (e.g. 017XXXXXXXX).", 422, "INVALID_PHONE");
     }
 
-    const cleanEmail = rawEmail;
     const docId = doctorId || doctor_id;
     const brId = branchId || branch_id;
     const dateStr = appointmentDate || appointment_date;
     const slot = timeSlot || time_slot;
 
-    // Check rate limit: 60-second resend cooldown in MongoDB
+    // Rate-limit scoped to selected channel & target so users can immediately switch Email <-> WhatsApp
+    const channelTargetFilter = targetChannel === "whatsapp"
+      ? { phone: { $in: phoneInfo.candidates } }
+      : { email: cleanEmail };
+
     const recentOtp = await OtpVerification.findOne({
-      email: cleanEmail,
-      purpose: "APPOINTMENT_BOOKING"
+      ...channelTargetFilter,
+      purpose: "APPOINTMENT_BOOKING",
+      $or: [
+        { "metadata.channel": targetChannel },
+        ...(targetChannel === "email" ? [{ "metadata.channel": { $exists: false } }] : [])
+      ]
     }).sort({ createdAt: -1 });
 
     if (recentOtp) {
@@ -673,54 +714,117 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
       }
     }
 
-    // Invalidate existing unused appointment OTPs for this email to prevent replay
-    await OtpVerification.updateMany(
-      { email: cleanEmail, purpose: "APPOINTMENT_BOOKING", verified: false },
-      { verified: true }
-    );
+    // Invalidate previous unverified appointment OTPs for this patient contact(s)
+    const invalidateOr = [];
+    if (cleanEmail) invalidateOr.push({ email: cleanEmail });
+    if (phoneInfo.candidates.length > 0) invalidateOr.push({ phone: { $in: phoneInfo.candidates } });
+    if (invalidateOr.length > 0) {
+      await OtpVerification.updateMany(
+        { $or: invalidateOr, purpose: "APPOINTMENT_BOOKING", verified: false },
+        { verified: true }
+      );
+    }
 
     // Generate secure 6-digit cryptographic OTP (100000 - 999999)
     const otp = crypto.randomInt(100000, 999999).toString();
     const otp_hash = crypto.createHash("sha256").update(otp).digest("hex");
     const expires_at = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes TTL
 
-    // Store in MongoDB
-    await OtpVerification.create({
-      email: cleanEmail,
+    const otpDoc = await OtpVerification.create({
+      email: cleanEmail || undefined,
+      phone: normalizedPhone || undefined,
       otp_hash,
       purpose: "APPOINTMENT_BOOKING",
       expires_at,
       attempt_count: 0,
-      resend_count: 0,
+      resend_count: recentOtp ? (recentOtp.resend_count || 0) + 1 : 0,
       last_resend_at: new Date(),
       verified: false,
       metadata: {
+        channel: targetChannel,
         doctorId: docId,
         branchId: brId,
         appointmentDate: dateStr,
         timeSlot: slot,
-        patientName: patientName || "Patient"
+        patientName: effectivePatientName
       }
     });
 
-    // Dispatch OTP strictly via Email
-    const emailResult = await sendOtpEmail({
+    const isDev = process.env.NODE_ENV !== "production";
+    let effectiveChannel = targetChannel;
+    let fallbackUsed = false;
+    let dispatchResult = null;
+
+    const tryEmail = () => sendOtpEmail({
       email: cleanEmail,
       otp,
-      purpose: `Doctor Appointment Verification (${patientName || "Patient"})`
+      purpose: `Doctor Appointment Verification (${effectivePatientName})`,
+      expiryMinutes: 10
     });
+    const tryWhatsApp = () => sendOtpWhatsApp({
+      phone: normalizedPhone,
+      otp,
+      expiryMinutes: 10
+    });
+
+    if (targetChannel === "whatsapp") {
+      dispatchResult = await tryWhatsApp();
+      if (!dispatchResult?.success && cleanEmail) {
+        const emailFallback = await tryEmail();
+        if (emailFallback?.success) {
+          dispatchResult = emailFallback;
+          effectiveChannel = "email";
+          fallbackUsed = true;
+        }
+      }
+    } else {
+      dispatchResult = await tryEmail();
+      if (!dispatchResult?.success && normalizedPhone) {
+        const waFallback = await tryWhatsApp();
+        if (waFallback?.success) {
+          dispatchResult = waFallback;
+          effectiveChannel = "whatsapp";
+          fallbackUsed = true;
+        }
+      }
+    }
+
+    if (!dispatchResult?.success && !isDev) {
+      await OtpVerification.deleteOne({ _id: otpDoc._id }).catch(() => {});
+      return errorResponse(
+        res,
+        effectiveChannel === "email"
+          ? "Unable to send verification email right now. Please try WhatsApp OTP or double-check your email address."
+          : "Unable to send WhatsApp verification code right now. Please try Email OTP or double-check your mobile number.",
+        503,
+        "GATEWAY_UNAVAILABLE"
+      );
+    }
+
+    const maskedDestination = effectiveChannel === "whatsapp"
+      ? `${normalizedPhone.slice(0, 3)}****${normalizedPhone.slice(-3)}`
+      : cleanEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => a + "***" + c);
 
     return successResponse(
       res,
       {
         email: cleanEmail,
-        channel: "email",
+        phone: normalizedPhone,
+        channel: effectiveChannel,
+        requestedChannel: targetChannel,
+        fallbackUsed,
+        maskedDestination,
         expires_in_seconds: 600,
         resend_cooldown_seconds: 60,
-        emailSent: emailResult.success,
-        message: `Verification code sent to ${cleanEmail}`
+        emailSent: effectiveChannel === "email" && Boolean(dispatchResult?.success),
+        whatsappSent: effectiveChannel === "whatsapp" && Boolean(dispatchResult?.success),
+        message: effectiveChannel === "whatsapp"
+          ? `Verification code sent to WhatsApp (${normalizedPhone})`
+          : `Verification code sent to ${cleanEmail}`
       },
-      "Verification code sent to your email"
+      effectiveChannel === "whatsapp"
+        ? "Verification code sent to your WhatsApp number"
+        : "Verification code sent to your email"
     );
   } catch (err) {
     next(err);
@@ -728,14 +832,8 @@ exports.requestBookingEmailOtp = async (req, res, next) => {
 };
 
 /**
- * POST /api/appointments/confirm-with-email-otp
- * Strict Server-Side Verification:
- * 1. Validates 6-digit OTP against MongoDB OtpVerification
- * 2. Idempotency check: returns existing record if already confirmed for this client request
- * 3. Atomic Slot Availability check in MongoDB
- * 4. Inserts CONFIRMED appointment into MongoDB Atlas
- * 5. Generates official PDF voucher strictly from the confirmed record
- * 6. Dispatches confirmation email with PDF attachment
+ * POST /api/appointments/confirm-with-otp (and alias /confirm-with-email-otp)
+ * Strict Server-Side Verification across Email or WhatsApp OTP
  */
 exports.confirmBookingWithEmailOtp = async (req, res, next) => {
   try {
@@ -743,6 +841,11 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       email,
       patientEmail,
       patient_email,
+      phone,
+      patientPhone,
+      patient_phone,
+      whatsappNumber,
+      channel,
       otp,
       doctorId,
       doctor_id,
@@ -756,8 +859,6 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       consultation_type,
       patientName,
       patient_name,
-      patientPhone,
-      patient_phone,
       gender,
       age,
       address,
@@ -768,17 +869,29 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
     } = req.body;
 
     const rawEmail = (email || patientEmail || patient_email || "").trim().toLowerCase();
-    const cleanEmail = rawEmail;
+    const hasValidEmail = Boolean(rawEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail));
+    const cleanEmail = hasValidEmail ? rawEmail : null;
+
+    const rawPhone = patientPhone || patient_phone || phone || whatsappNumber || "";
+    const phoneInfo = buildPhoneCandidates(rawPhone);
+    const normalizedPhone = phoneInfo.normalizedPhone;
+
     const cleanOtp = String(otp || "").trim();
     const docId = doctorId || doctor_id;
     const brId = branchId || branch_id;
     const dateStr = appointmentDate || appointment_date;
     const slot = (timeSlot || time_slot || "").trim();
     const effectivePatientName = (patientName || patient_name || "Patient").trim();
-    const effectivePatientPhone = (patientPhone || patient_phone || "").trim();
+    const effectivePatientPhone = normalizedPhone || rawPhone.trim();
 
-    if (!cleanEmail || !cleanEmail.includes("@")) {
+    if (!cleanEmail && !normalizedPhone) {
+      return errorResponse(res, "A valid email address or Bangladeshi WhatsApp number is required.", 422);
+    }
+    if (channel === "email" && !cleanEmail) {
       return errorResponse(res, "A valid email address is required.", 422);
+    }
+    if (channel === "whatsapp" && !normalizedPhone) {
+      return errorResponse(res, "A valid WhatsApp mobile number is required.", 422);
     }
     if (!cleanOtp || !/^\d{6}$/.test(cleanOtp)) {
       return errorResponse(res, "Please provide the valid 6-digit verification code.", 422, "INVALID_FORMAT");
@@ -791,14 +904,18 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
     }
 
     // ── 1. VERIFY OTP AGAINST MONGODB ────────────────────────────────────
+    const otpTargetOr = [];
+    if (cleanEmail) otpTargetOr.push({ email: cleanEmail });
+    if (phoneInfo.candidates.length > 0) otpTargetOr.push({ phone: { $in: phoneInfo.candidates } });
+
     const otpRecord = await OtpVerification.findOne({
-      email: cleanEmail,
+      $or: otpTargetOr,
       purpose: "APPOINTMENT_BOOKING",
       verified: false
     }).sort({ createdAt: -1 });
 
     if (!otpRecord) {
-      return errorResponse(res, "No active verification code found for this email. Please request a new code.", 400, "NO_ACTIVE_OTP");
+      return errorResponse(res, "No active verification code found. Please request a new code.", 400, "NO_ACTIVE_OTP");
     }
 
     // Check expiration (10 minutes)
@@ -873,12 +990,18 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
     const endOfDay = new Date(dateStr);
     endOfDay.setUTCHours(23, 59, 59, 999);
 
-    const existingAppt = await Appointment.findOne({
-      doctorId: doctor._id,
-      appointmentDate: { $gte: startOfDay, $lte: endOfDay },
-      patientEmail: cleanEmail,
-      status: { $in: ["CONFIRMED", "confirmed"] }
-    }).sort({ createdAt: -1 });
+    const idempContactOr = [];
+    if (cleanEmail) idempContactOr.push({ patientEmail: cleanEmail });
+    if (phoneInfo.candidates.length > 0) idempContactOr.push({ patientPhone: { $in: phoneInfo.candidates } });
+
+    const existingAppt = idempContactOr.length > 0
+      ? await Appointment.findOne({
+          doctorId: doctor._id,
+          appointmentDate: { $gte: startOfDay, $lte: endOfDay },
+          $or: idempContactOr,
+          status: { $in: ["CONFIRMED", "confirmed"] }
+        }).sort({ createdAt: -1 })
+      : null;
 
     if (existingAppt) {
       const timeDiffMinutes = (Date.now() - new Date(existingAppt.createdAt).getTime()) / (1000 * 60);
@@ -921,20 +1044,25 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
 
     // ── 5. RESOLVE PATIENT IN MONGODB ────────────────────────────────────
     let patientId = req.user?._id || req.user?.id;
+    let resolvedPatientEmail = cleanEmail || req.user?.email || null;
     if (!patientId) {
-      let patientUser = await User.findOne({ email: cleanEmail });
+      const userOr = [];
+      if (cleanEmail) userOr.push({ email: cleanEmail });
+      if (phoneInfo.candidates.length > 0) userOr.push({ phone: { $in: phoneInfo.candidates } });
+      let patientUser = userOr.length > 0 ? await User.findOne({ $or: userOr }) : null;
       if (!patientUser) {
         patientUser = await User.create({
           name: effectivePatientName,
-          email: cleanEmail,
+          ...(cleanEmail ? { email: cleanEmail } : {}),
           phone: effectivePatientPhone || `017${Math.floor(10000000 + Math.random() * 90000000)}`,
           role: "patient",
           gender: gender || "male",
-          blood_group: bloodGroup || "O+",
-          address: address || "Rajshahi, Bangladesh"
+          ...(bloodGroup ? { blood_group: bloodGroup } : {}),
+          ...(address ? { address } : {})
         });
       }
       patientId = patientUser._id;
+      resolvedPatientEmail = resolvedPatientEmail || patientUser.email || null;
     }
 
     // ── 6. CREATE CONFIRMED APPOINTMENT IN MONGODB ────────────────────────
@@ -961,7 +1089,7 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         status: "CONFIRMED",
         paymentStatus: "UNPAID",
         patientName: effectivePatientName,
-        patientEmail: cleanEmail,
+        patientEmail: resolvedPatientEmail,
         patientPhone: effectivePatientPhone || null,
         gender: gender || "male",
         age: age ? String(age) : null,
@@ -1008,14 +1136,15 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
       console.error("[PDF Generation Warning]:", pdfErr.message);
     }
 
-    // ── 8. EMAIL CONFIRMATION WITH PDF ATTACHMENT ────────────────────────
+    // ── 8. EMAIL + WHATSAPP CONFIRMATION NOTIFICATIONS ───────────────────
     let emailSuccess = false;
-    if (pdfBuffer) {
+    let whatsappSuccess = false;
+    if (pdfBuffer && resolvedPatientEmail) {
       try {
         const sendResult = await sendAppointmentConfirmationEmail({
           appointment: {
             ...insertedAppt.toObject(),
-            patientEmail: cleanEmail,
+            patientEmail: resolvedPatientEmail,
             serialNumber,
             appointmentId,
             doctorName: doctor.name,
@@ -1037,6 +1166,25 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         emailDeliveryStatus: emailSuccess ? "SENT" : "FAILED",
         pdfUrl: `/api/appointments/${insertedAppt._id}/pdf`
       });
+    } else if (pdfBuffer) {
+      await Appointment.findByIdAndUpdate(insertedAppt._id, {
+        pdfUrl: `/api/appointments/${insertedAppt._id}/pdf`
+      });
+    }
+
+    if (normalizedPhone) {
+      try {
+        const waConfirm = await sendAppointmentConfirmationWhatsApp({
+          phone: normalizedPhone,
+          doctorName: doctor.name,
+          date: `${dateStr} (${slot})`,
+          serialNumber,
+          hospitalName: branch?.name || doctor.workplace || "Chamber"
+        });
+        whatsappSuccess = Boolean(waConfirm?.success);
+      } catch (waErr) {
+        console.warn("[WhatsApp Confirmation Warning]:", waErr.message);
+      }
     }
 
     const publicAppointment = insertedAppt.toObject();
@@ -1060,9 +1208,10 @@ exports.confirmBookingWithEmailOtp = async (req, res, next) => {
         pdfDownloadUrl: `/api/appointments/${insertedAppt._id}/pdf`,
         pdfAccessToken: pdfAccess.token,
         emailDelivered: emailSuccess,
+        whatsappDelivered: whatsappSuccess,
         status: "CONFIRMED"
       },
-      "Appointment confirmed successfully! A confirmation email and PDF voucher have been sent.",
+      "Appointment confirmed successfully!",
       201
     );
   } catch (err) {

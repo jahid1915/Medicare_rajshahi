@@ -29,9 +29,20 @@ function isSmtpConfigured() {
 }
 
 function getDefaultFrom() {
-  if (process.env.SMTP_FROM) return process.env.SMTP_FROM;
+  const envFrom = process.env.SMTP_FROM;
+  const smtpUser = process.env.SMTP_USER;
+  const smtpHost = String(process.env.SMTP_HOST || "").toLowerCase();
+
+  if (envFrom) {
+    // On Gmail SMTP, using an unverified custom domain (e.g. @niramoy.health from .env.example)
+    // triggers SPF/DMARC drops or spam folding; align From with authenticated SMTP_USER.
+    if (smtpHost.includes("gmail") && smtpUser && /@niramoy\.health/i.test(envFrom)) {
+      return `"Niramoy Healthcare" <${smtpUser}>`;
+    }
+    return envFrom;
+  }
   if (isSmtpConfigured()) {
-    return `"Niramoy Healthcare" <${process.env.SMTP_USER}>`;
+    return `"Niramoy Healthcare" <${smtpUser}>`;
   }
   return `"Niramoy Healthcare" <noreply@niramoy.health>`;
 }
@@ -51,6 +62,9 @@ function getTransporter() {
       host,
       port,
       secure: port === 465,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
       auth: { user, pass }
     });
   } else {
@@ -69,7 +83,7 @@ function getTransporter() {
 /**
  * Send OTP Verification Email
  */
-async function sendOtpEmail({ email, otp, purpose = "Patient Sign-In & Verification" }) {
+async function sendOtpEmail({ email, otp, purpose = "Patient Sign-In & Verification", expiryMinutes = 5 }) {
   try {
     const configured = isSmtpConfigured();
     if (!configured && process.env.NODE_ENV === "production") {
@@ -117,7 +131,7 @@ async function sendOtpEmail({ email, otp, purpose = "Patient Sign-In & Verificat
             <div class="otp-box">
               <div style="font-size: 12px; color: #065f46; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Your One-Time Password</div>
               <div class="otp-code">${otp}</div>
-              <div style="font-size: 12px; color: #64748b; margin-top: 8px;">Valid for <strong>5 minutes</strong>. Maximum 5 attempts.</div>
+              <div style="font-size: 12px; color: #64748b; margin-top: 8px;">Valid for <strong>${expiryMinutes} minutes</strong>. Maximum 5 attempts.</div>
             </div>
             <div class="warning">
               ⚠️ <strong>Security Warning:</strong> Never share this code with anyone. Niramoy Healthcare representatives will never ask for your OTP.

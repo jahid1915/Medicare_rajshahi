@@ -309,13 +309,17 @@ exports.initiateSslCommerzPayment = async (req, res, next) => {
       return errorResponse(res, "Access denied. This appointment does not belong to your account.", 403);
     }
 
-    // Verify appointment state
-    if (appointment.status === "CONFIRMED" || appointment.paymentStatus === "PAID") {
-      return errorResponse(res, "This appointment has already been paid and confirmed.", 400, "ALREADY_PAID");
+    // Verify appointment state: allow paying for CONFIRMED (OTP-booked) & PENDING_PAYMENT while unpaid
+    if (["PAID", "paid"].includes(appointment.paymentStatus)) {
+      return errorResponse(res, "This appointment has already been paid.", 400, "ALREADY_PAID");
+    }
+    if (["CANCELLED", "cancelled", "EXPIRED"].includes(appointment.status)) {
+      return errorResponse(res, "Cancelled or expired appointments cannot be paid.", 400, "INVALID_APPOINTMENT_STATUS");
     }
 
-    // Verify slot hold
-    if (appointment.holdExpiresAt && new Date() > new Date(appointment.holdExpiresAt)) {
+    // Verify slot hold only when appointment is still awaiting payment hold
+    const isHoldStatus = ["PENDING_PAYMENT", "awaiting_payment", "PENDING", "pending"].includes(appointment.status);
+    if (isHoldStatus && appointment.holdExpiresAt && new Date() > new Date(appointment.holdExpiresAt)) {
       appointment.status = "EXPIRED";
       appointment.paymentStatus = "FAILED";
       await appointment.save();
@@ -486,10 +490,14 @@ exports.handleSslCommerzFail = async (req, res, next) => {
         await payment.save();
 
         if (payment.appointment_id) {
-          await Appointment.findByIdAndUpdate(payment.appointment_id, {
-            status: "CANCELLED",
-            paymentStatus: "FAILED"
-          });
+          const existingAppt = await Appointment.findById(payment.appointment_id);
+          if (existingAppt) {
+            const isHoldOnly = ["PENDING_PAYMENT", "awaiting_payment", "PENDING", "pending"].includes(existingAppt.status);
+            await Appointment.findByIdAndUpdate(payment.appointment_id, {
+              ...(isHoldOnly ? { status: "CANCELLED" } : {}),
+              paymentStatus: isHoldOnly ? "FAILED" : "UNPAID"
+            });
+          }
           const VideoConsultation = require("../models/VideoConsultation");
           await VideoConsultation.updateOne(
             { $or: [{ appointmentId: payment.appointment_id }, { sslTransactionId: tran_id }] },
@@ -530,10 +538,14 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
         await payment.save();
 
         if (payment.appointment_id) {
-          await Appointment.findByIdAndUpdate(payment.appointment_id, {
-            status: "CANCELLED",
-            paymentStatus: "CANCELLED"
-          });
+          const existingAppt = await Appointment.findById(payment.appointment_id);
+          if (existingAppt) {
+            const isHoldOnly = ["PENDING_PAYMENT", "awaiting_payment", "PENDING", "pending"].includes(existingAppt.status);
+            await Appointment.findByIdAndUpdate(payment.appointment_id, {
+              ...(isHoldOnly ? { status: "CANCELLED" } : {}),
+              paymentStatus: isHoldOnly ? "CANCELLED" : "UNPAID"
+            });
+          }
           const VideoConsultation = require("../models/VideoConsultation");
           await VideoConsultation.updateOne(
             { $or: [{ appointmentId: payment.appointment_id }, { sslTransactionId: tran_id }] },

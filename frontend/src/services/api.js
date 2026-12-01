@@ -249,6 +249,8 @@ export const doctorsAPI = {
 // Appointments API
 export const appointmentsAPI = {
   create:              (body) => request("POST", "/appointments", body, true),
+  requestOtp:          (body) => request("POST", "/appointments/request-otp", body),
+  confirmWithOtp:      (body) => request("POST", "/appointments/confirm-with-otp", body),
   requestEmailOtp:     (body) => request("POST", "/appointments/request-email-otp", body),
   confirmWithEmailOtp: (body) => request("POST", "/appointments/confirm-with-email-otp", body),
   getById:             (id)   => request("GET",  `/appointments/${id}`, null, true),

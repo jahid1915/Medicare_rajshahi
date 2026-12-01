@@ -13,7 +13,9 @@ const {
 } = require("../controllers/appointmentController");
 const { protect, optionalAuth } = require("../middleware/auth");
 
-// ─── Public / Email OTP Appointment Endpoints ──────────────────────────────
+// ─── Public / Dual-Channel (Email or WhatsApp) OTP Appointment Endpoints ─────
+router.post("/request-otp", requestBookingEmailOtp);
+router.post("/confirm-with-otp", optionalAuth, confirmBookingWithEmailOtp);
 router.post("/request-email-otp", requestBookingEmailOtp);
 router.post("/confirm-with-email-otp", optionalAuth, confirmBookingWithEmailOtp);
 router.get("/:id/pdf", optionalAuth, getAppointmentPdf);
