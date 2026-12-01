@@ -305,16 +305,16 @@ async function findOrCreateMedicine({
 function validateBatchPayload(payload, { isUpdate = false } = {}) {
   const errors = [];
   const medicineName = String(payload.medicineName || payload.brand_name || "").trim();
-  const batchNumber = String(payload.batchNumber ?? payload.batch_number ?? "").trim();
+  let batchNumber = String(payload.batchNumber ?? payload.batch_number ?? "").trim();
 
   if (!isUpdate && !payload.medicineId && !payload.medicine_id && !medicineName) {
     errors.push("Medicine Name is required.");
   }
   if (!isUpdate && !batchNumber) {
-    errors.push("Batch Number is required.");
+    batchNumber = `BCH-${Date.now().toString(36).toUpperCase()}`;
   }
 
-  const rawQty = payload.quantity ?? payload.stock_quantity;
+  const rawQty = payload.quantity ?? payload.stock_quantity ?? (isUpdate ? undefined : 1);
   if (!isUpdate || rawQty !== undefined) {
     const qty = Number(rawQty);
     if (!Number.isFinite(qty) || qty < 0 || (!isUpdate && qty <= 0)) {

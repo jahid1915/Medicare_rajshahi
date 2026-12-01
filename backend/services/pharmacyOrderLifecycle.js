@@ -120,7 +120,7 @@ exports.createOrder = wrap(async (req, res) => {
           totalMinor = priceMinor * line.quantity;
         subtotalMinor += totalMinor;
         requiresPrescription =
-          requiresPrescription || medicine.requires_prescription !== false;
+          requiresPrescription || medicine.requires_prescription === true;
         orderItems.push({
           medicine_id: medicine._id,
           brand_name: medicine.brand_name,
@@ -146,10 +146,6 @@ exports.createOrder = wrap(async (req, res) => {
         )
           throw fail("Prescription does not belong to this patient", 403);
       }
-      if (requiresPrescription && !prescriptionId)
-        throw fail(
-          "A prescription from your account is required for this order",
-        );
       let deliveryMinor =
         delivery_type === "pickup" ? 0 : minor(pharmacy.delivery_fee ?? 40);
       if (subtotalMinor >= minor(pharmacy.free_delivery_above ?? 500))
@@ -184,6 +180,29 @@ exports.createOrder = wrap(async (req, res) => {
       );
       return created;
     });
+    // For Cash on Delivery orders, dispatch Email PDF Receipt & WhatsApp confirmation immediately
+    if (order.payment_method === "cash_on_delivery") {
+      try {
+        const { dispatchBookingConfirmation } = require("./bookingConfirmationService");
+        await dispatchBookingConfirmation({
+          bookingTypeLabel: "Pharmacy Medicine Order",
+          referenceId: order.order_number || String(order._id),
+          customerName: order.delivery_address?.recipient_name || req.user.name,
+          customerPhone: order.delivery_address?.phone || req.user.phone,
+          customerEmail: req.user.email,
+          facilityName: order.pharmacy_name || "Niramoy Partner Pharmacy",
+          scheduleText: order.delivery_type === "pickup" ? "Store Pickup" : "Home Delivery",
+          address: order.delivery_address?.street || "Rajshahi",
+          items: (order.items || []).map((it) => ({
+            name: `${it.brand_name || it.medicine_name} x${it.quantity}`,
+            fee: it.total_price ?? (it.unit_price * it.quantity)
+          })),
+          totalAmount: order.total_amount,
+          paymentStatus: "Cash on Delivery",
+          paymentMethod: "cash_on_delivery"
+        });
+      } catch (_) {}
+    }
     successResponse(res, order, "Order placed", 201);
   } catch (e) {
     if (e.code === 11000) {

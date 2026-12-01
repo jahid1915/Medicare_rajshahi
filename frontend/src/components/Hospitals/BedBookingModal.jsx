@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useAuth } from '../../context/AuthContext';
-import { appointmentsAPI } from '../../services/api';
+import { paymentsAPI } from '../../services/api';
 
 const BED_TYPES = [
   { id: 'vip_cabin', name: 'VIP Cabin (AC & Attendant Bed)', fee: 1800, category: 'Cabins', desc: 'Private suite, air conditioning, attached bath & attendant sofa' },
@@ -39,8 +39,8 @@ export default function BedBookingModal({ hospital, initialResource, onClose, on
   const [authLoading, setAuthLoading] = useState(false);
 
   // Payment
-  const [paymentMethod, setPaymentMethod] = useState('bkash');
-  const [mobileNumber, setMobileNumber] = useState(user?.phone || '01711223344');
+  const [paymentMethod, setPaymentMethod] = useState('sslcommerz');
+  const [mobileNumber, setMobileNumber] = useState(user?.phone || '');
   const [bookingResult, setBookingResult] = useState(null);
 
   if (!hospital) return null;
@@ -110,52 +110,72 @@ export default function BedBookingModal({ hospital, initialResource, onClose, on
     }
   };
 
-  const handleConfirmReservation = () => {
-    const txnId = `TXN-${paymentMethod.toUpperCase()}-${Math.floor(100000 + Math.random() * 900000)}`;
-    const refId = `${(hospital.short_name || 'HOSP').toUpperCase()}-BED-${Math.floor(10000 + Math.random() * 90000)}`;
+  const handleConfirmReservation = async () => {
+    setAuthError('');
+    setAuthLoading(true);
     const patientDisplayName = user?.name || patientForm.name;
     const contactPhone = user?.phone || patientForm.phone || mobileNumber;
-
-    const newBooking = {
-      id: `bed-bk-${Date.now()}`,
-      hospitalId: hospital.id,
-      hospitalName: hospital.name,
-      bedType: selectedBedType.name,
-      category: selectedBedType.category,
-      admissionDate: admissionDate,
-      patientName: patientDisplayName,
-      phone: contactPhone,
-      status: 'Confirmed',
-      referenceId: refId,
-      estimatedDailyFee: selectedBedType.fee,
-      advancePaid: selectedBedType.fee,
-      paymentTxnId: txnId,
-      notes: patientCondition,
-      createdAt: new Date().toISOString()
-    };
-
-    // Persist real booking to MongoDB Atlas
-    try {
-      appointmentsAPI.create({
-        hospital_id: hospital._id,
-        appointment_date: admissionDate,
-        appointment_time: '10:00 AM',
-        type: 'hospital_admission',
-        notes: `Bed: ${selectedBedType.name}. Condition: ${patientCondition}. Txn: ${txnId}`,
-        patient_name: patientDisplayName,
-        patient_phone: contactPhone,
-        reference_id: refId
-      }).catch(() => {});
-    } catch (_) {}
-
-    setBookingResult(newBooking);
-    setStep('confirmed');
+    const contactEmail = user?.email || patientForm.email || '';
 
     try {
-      confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
-    } catch (e) {}
+      const res = await paymentsAPI.initiateServiceBooking({
+        serviceType: 'hospital_bed',
+        facilityId: hospital._id || hospital.id,
+        facilityName: hospital.name,
+        facilityAddress: hospital.address || `${hospital.area || ''}, Rajshahi`,
+        serviceTitle: selectedBedType.name,
+        items: [{ name: selectedBedType.name, fee: selectedBedType.fee }],
+        preferredDate: admissionDate,
+        preferredTime: 'Admission Desk',
+        patientName: patientDisplayName,
+        patientPhone: contactPhone,
+        patientEmail: contactEmail,
+        amount: selectedBedType.fee,
+        paymentMethod,
+        notes: patientCondition
+      });
 
-    if (onBookingSuccess) onBookingSuccess(newBooking);
+      const gatewayUrl = res?.data?.gatewayPageUrl || res?.data?.paymentUrl;
+      if (res?.data?.requiresPayment) {
+        if (!gatewayUrl) {
+          throw new Error('SSLCommerz gateway URL unavailable.');
+        }
+        window.location.href = gatewayUrl;
+        return;
+      }
+
+      const refId = res?.data?.bookingRef || `${(hospital.short_name || 'HOSP').toUpperCase()}-BED-${Math.floor(10000 + Math.random() * 90000)}`;
+      const newBooking = {
+        id: res?.data?.booking?._id || `bed-bk-${Date.now()}`,
+        hospitalId: hospital.id,
+        hospitalName: hospital.name,
+        bedType: selectedBedType.name,
+        category: selectedBedType.category,
+        admissionDate: admissionDate,
+        patientName: patientDisplayName,
+        phone: contactPhone,
+        status: 'Confirmed',
+        referenceId: refId,
+        estimatedDailyFee: selectedBedType.fee,
+        advancePaid: 0,
+        paymentTxnId: 'PAY-AT-HOSPITAL',
+        notes: patientCondition,
+        createdAt: new Date().toISOString()
+      };
+
+      setBookingResult(newBooking);
+      setStep('confirmed');
+
+      try {
+        confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+      } catch (e) {}
+
+      if (onBookingSuccess) onBookingSuccess(newBooking);
+    } catch (err) {
+      setAuthError(err.message || 'Failed to complete hospital bed booking.');
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
   return (
@@ -477,61 +497,64 @@ export default function BedBookingModal({ hospital, initialResource, onClose, on
             </div>
 
             <label style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-primary)', display: 'block' }}>
-              Select Advance Deposit Method (Sandbox):
+              Select Advance Payment Method:
             </label>
             
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <button
                 type="button"
-                onClick={() => setPaymentMethod('bkash')}
+                onClick={() => setPaymentMethod('sslcommerz')}
                 style={{
-                  padding: '12px 8px', borderRadius: '10px', textAlign: 'center', fontSize: '0.8rem', fontWeight: 800,
+                  padding: '12px 10px', borderRadius: '10px', textAlign: 'center', fontSize: '0.82rem', fontWeight: 800,
                   cursor: 'pointer', transition: 'all 0.15s ease',
-                  border: paymentMethod === 'bkash' ? '2px solid #ec4899' : '1px solid var(--border-default)',
-                  background: paymentMethod === 'bkash' ? 'rgba(236,72,153,0.12)' : 'var(--bg-card)',
-                  color: paymentMethod === 'bkash' ? '#ec4899' : 'var(--text-primary)'
+                  border: paymentMethod === 'sslcommerz' ? '2px solid #0284c7' : '1px solid var(--border-default)',
+                  background: paymentMethod === 'sslcommerz' ? 'rgba(2,132,199,0.12)' : 'var(--bg-card)',
+                  color: paymentMethod === 'sslcommerz' ? '#0284c7' : 'var(--text-primary)'
                 }}
               >
-                💖 bKash
+                💳 Pay Online via SSLCommerz (bKash, Nagad, Cards)
               </button>
               <button
                 type="button"
-                onClick={() => setPaymentMethod('nagad')}
+                onClick={() => setPaymentMethod('pay_at_facility')}
                 style={{
-                  padding: '12px 8px', borderRadius: '10px', textAlign: 'center', fontSize: '0.8rem', fontWeight: 800,
+                  padding: '12px 10px', borderRadius: '10px', textAlign: 'center', fontSize: '0.82rem', fontWeight: 800,
                   cursor: 'pointer', transition: 'all 0.15s ease',
-                  border: paymentMethod === 'nagad' ? '2px solid #f97316' : '1px solid var(--border-default)',
-                  background: paymentMethod === 'nagad' ? 'rgba(249,115,22,0.12)' : 'var(--bg-card)',
-                  color: paymentMethod === 'nagad' ? '#f97316' : 'var(--text-primary)'
+                  border: paymentMethod === 'pay_at_facility' ? '2px solid #059669' : '1px solid var(--border-default)',
+                  background: paymentMethod === 'pay_at_facility' ? 'rgba(5,150,105,0.12)' : 'var(--bg-card)',
+                  color: paymentMethod === 'pay_at_facility' ? '#059669' : 'var(--text-primary)'
                 }}
               >
-                🧡 Nagad
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('card')}
-                style={{
-                  padding: '12px 8px', borderRadius: '10px', textAlign: 'center', fontSize: '0.8rem', fontWeight: 800,
-                  cursor: 'pointer', transition: 'all 0.15s ease',
-                  border: paymentMethod === 'card' ? '2px solid #3b82f6' : '1px solid var(--border-default)',
-                  background: paymentMethod === 'card' ? 'rgba(59,130,246,0.12)' : 'var(--bg-card)',
-                  color: paymentMethod === 'card' ? '#3b82f6' : 'var(--text-primary)'
-                }}
-              >
-                💳 Debit / Card
+                🏥 Pay at Admission Desk
               </button>
             </div>
 
+            {authError && (
+              <div style={{ padding: '10px 12px', borderRadius: '8px', background: '#fef2f2', color: '#b91c1c', fontSize: '0.8rem', fontWeight: 700 }}>
+                ⚠️ {authError}
+              </div>
+            )}
+
             <div>
               <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
-                Account / Mobile Wallet:
+                Confirmation Contact Phone & Email:
               </label>
-              <input
-                type="text"
-                value={mobileNumber}
-                onChange={(e) => setMobileNumber(e.target.value)}
-                style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--border-default)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontFamily: 'monospace', fontSize: '0.82rem', boxSizing: 'border-box' }}
-              />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <input
+                  type="text"
+                  placeholder="017XXXXXXXX"
+                  value={mobileNumber}
+                  onChange={(e) => setMobileNumber(e.target.value)}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--border-default)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontFamily: 'monospace', fontSize: '0.82rem', boxSizing: 'border-box' }}
+                />
+                <input
+                  type="email"
+                  placeholder="Email for PDF voucher"
+                  value={user?.email || patientForm.email || ''}
+                  onChange={(e) => setPatientForm({ ...patientForm, email: e.target.value })}
+                  style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid var(--border-default)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.82rem', boxSizing: 'border-box' }}
+                />
+              </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px' }}>
@@ -540,11 +563,12 @@ export default function BedBookingModal({ hospital, initialResource, onClose, on
               </button>
               <button 
                 type="button" 
+                disabled={authLoading}
                 onClick={handleConfirmReservation} 
                 className="btn btn-primary" 
                 style={{ padding: '10px 24px', fontSize: '0.85rem', fontWeight: 800 }}
               >
-                Confirm Bed Reservation ৳{selectedBedType.fee}
+                {authLoading ? 'Processing...' : (paymentMethod === 'sslcommerz' ? `Pay ৳${selectedBedType.fee} via SSLCommerz` : 'Confirm Bed Reservation')}
               </button>
             </div>
           </div>

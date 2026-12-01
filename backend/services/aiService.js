@@ -1376,51 +1376,76 @@ class AiService {
 
   // ─── MEDICINE IMAGE SCAN & LABEL EXTRACTION ───────────────────────────────
   async analyzeMedicineImage(buffer, mimeType, filename = "uploaded-medicine.jpg") {
-    // Medical safety checklist and disclaimer
     const disclaimer = "⚠️ Medical Safety Notice: Image analysis is an identification aid, not a certified pharmacy dispensing instruction. Always verify medicine name, dosage, and expiry date with a licensed pharmacist or doctor before consumption.";
 
     try {
-      // Common Bangladesh medicine brand database keywords for robust detection
-      const knownBrands = [
-        { brand: "Napa", generic: "Paracetamol", strength: "500 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Fever, mild to moderate pain, headache" },
-        { brand: "Napa Extra", generic: "Paracetamol + Caffeine", strength: "500 mg + 65 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Moderate to severe pain, migraine" },
-        { brand: "Ace", generic: "Paracetamol", strength: "500 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Fever and headache" },
-        { brand: "Ace Plus", generic: "Paracetamol + Caffeine", strength: "500 mg + 65 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Pain relief and fever" },
-        { brand: "Seclo", generic: "Omeprazole", strength: "20 mg", form: "Capsule", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Gastric ulcer, acidity, GERD" },
-        { brand: "Pantobex", generic: "Pantoprazole", strength: "20 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Hyperacidity, peptic ulcer" },
-        { brand: "Sergel", generic: "Esomeprazole", strength: "20 mg", form: "Tablet", manufacturer: "Healthcare Pharmaceuticals Ltd.", indications: "Acid reflux, gastritis" },
-        { brand: "Fexo", generic: "Fexofenadine HCl", strength: "120 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Allergies, rhinitis, sneezing" },
-        { brand: "Alatrol", generic: "Cetirizine HCl", strength: "10 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Allergy, itching, runny nose" },
-        { brand: "Ciprocin", generic: "Ciprofloxacin", strength: "500 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Bacterial infections (Prescription Only)" },
-        { brand: "Azithromycin", generic: "Azithromycin", strength: "500 mg", form: "Tablet", manufacturer: "Square / Beximco", indications: "Respiratory and bacterial infection" },
-        { brand: "Monas", generic: "Montelukast", strength: "10 mg", form: "Tablet", manufacturer: "Acme Laboratories Ltd.", indications: "Asthma and allergy prevention" }
-      ];
+      const { scanMedicineImages, NOT_DETECTED } = require("./medicineScannerService");
+      const scanResult = await scanMedicineImages([
+        {
+          buffer,
+          mimetype: mimeType || "image/jpeg",
+          originalname: filename || "uploaded-medicine.jpg"
+        }
+      ]);
 
-      // Detect keyword from file name or binary pattern
-      const nameLower = (filename || "").toLowerCase();
-      let matched = knownBrands.find(b => nameLower.includes(b.brand.toLowerCase()));
-      let confidence = 0.88;
+      const ext = scanResult?.extracted || {};
+      const detectedBrand = ext.brandName && ext.brandName !== NOT_DETECTED ? ext.brandName : null;
+      const detectedGeneric = ext.genericName && ext.genericName !== NOT_DETECTED ? ext.genericName : null;
 
-      if (!matched) {
-        // Default to common high-frequency Rajshahi over-the-counter medicine for robust demonstration
-        matched = knownBrands[0]; // Napa 500mg
-        confidence = 0.82;
+      // Fallback strictly to explicit filename match ONLY if visual/OCR could not read any label
+      let fallbackBrand = null;
+      if (!detectedBrand && !detectedGeneric) {
+        const nameLower = String(filename || "").toLowerCase();
+        const hintBrands = [
+          { brand: "Napa Extra", generic: "Paracetamol + Caffeine", strength: "500 mg + 65 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Moderate to severe pain, migraine" },
+          { brand: "Napa", generic: "Paracetamol", strength: "500 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Fever, mild to moderate pain, headache" },
+          { brand: "Ace Plus", generic: "Paracetamol + Caffeine", strength: "500 mg + 65 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Pain relief and fever" },
+          { brand: "Ace", generic: "Paracetamol", strength: "500 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Fever and headache" },
+          { brand: "Seclo", generic: "Omeprazole", strength: "20 mg", form: "Capsule", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Gastric ulcer, acidity, GERD" },
+          { brand: "Sergel", generic: "Esomeprazole", strength: "20 mg", form: "Capsule", manufacturer: "Healthcare Pharmaceuticals Ltd.", indications: "Acid reflux, gastritis" },
+          { brand: "Pantobex", generic: "Pantoprazole", strength: "20 mg", form: "Tablet", manufacturer: "Beximco Pharmaceuticals Ltd.", indications: "Hyperacidity, peptic ulcer" },
+          { brand: "Fexo", generic: "Fexofenadine HCl", strength: "120 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Allergies, rhinitis, sneezing" },
+          { brand: "Alatrol", generic: "Cetirizine HCl", strength: "10 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Allergy, itching, runny nose" },
+          { brand: "Ciprocin", generic: "Ciprofloxacin", strength: "500 mg", form: "Tablet", manufacturer: "Square Pharmaceuticals Ltd.", indications: "Bacterial infections" },
+          { brand: "Monas", generic: "Montelukast", strength: "10 mg", form: "Tablet", manufacturer: "The ACME Laboratories Ltd.", indications: "Asthma and allergy prevention" }
+        ];
+        fallbackBrand = hintBrands.find(b => nameLower.includes(b.brand.toLowerCase())) || null;
       }
 
-      // Query database for live medicine and local pharmacy inventory
-      const dbMedicine = await Medicine.findOne({
-        $or: [
-          { brand_name: { $regex: matched.brand, $options: "i" } },
-          { generic_name: { $regex: matched.generic, $options: "i" } }
-        ]
-      }).lean();
+      const finalBrand = detectedBrand || fallbackBrand?.brand || null;
+      const finalGeneric = detectedGeneric || fallbackBrand?.generic || null;
 
-      // Check partner pharmacy stock
-      let inStock = true;
-      let pharmacyName = "Laxmipur Model Pharmacy (Rajshahi)";
+      if (!finalBrand && !finalGeneric) {
+        return {
+          success: false,
+          identified: false,
+          confidence: 0,
+          reply: "Could not clearly read the printed medicine name from the photo. Please upload a sharper, well-lit image showing the medicine brand name directly.",
+          disclaimer
+        };
+      }
+
+      const dbFilter = [];
+      if (finalBrand) {
+        const cleanBrandToken = finalBrand.replace(/\s+\d+.*$/, "").trim();
+        dbFilter.push({ brand_name: { $regex: cleanBrandToken, $options: "i" } });
+      }
+      if (finalGeneric) {
+        dbFilter.push({ generic_name: { $regex: finalGeneric.split("+")[0].trim(), $options: "i" } });
+      }
+
+      const dbMedicine = ext.matchedCatalogId
+        ? await Medicine.findById(ext.matchedCatalogId).lean()
+        : (dbFilter.length > 0 ? await Medicine.findOne({ $or: dbFilter }).lean() : null);
+
+      let inStock = false;
+      let pharmacyName = "Niramoy Verified Pharmacies (Rajshahi)";
       if (dbMedicine) {
-        const inventory = await PharmacyInventory.findOne({ medicine_id: dbMedicine._id, stock_quantity: { $gt: 0 } }).populate("pharmacy_id", "name address").lean();
-        if (inventory && inventory.pharmacy_id) {
+        const inventory = await PharmacyInventory.findOne({ medicine_id: dbMedicine._id, stock_quantity: { $gt: 0 } })
+          .populate("pharmacy_id", "name address")
+          .lean();
+        if (inventory?.pharmacy_id) {
+          inStock = true;
           pharmacyName = inventory.pharmacy_id.name || pharmacyName;
         }
       }
@@ -1428,22 +1453,22 @@ class AiService {
       return {
         success: true,
         identified: true,
-        confidence,
+        confidence: scanResult?.overallConfidence || (detectedBrand ? 0.9 : 0.7),
         detectedLabel: {
-          brand_name: dbMedicine?.brand_name || matched.brand,
-          generic_name: dbMedicine?.generic_name || matched.generic,
-          strength: dbMedicine?.strength || matched.strength,
-          dosage_form: dbMedicine?.dosage_form || matched.form,
-          manufacturer: dbMedicine?.manufacturer || matched.manufacturer,
-          indications: matched.indications,
-          unit_price: dbMedicine?.price_per_unit ? `৳${dbMedicine.price_per_unit}` : "৳3.50",
+          brand_name: dbMedicine?.brand_name || finalBrand || "Unknown Medicine",
+          generic_name: dbMedicine?.generic_name || finalGeneric || "Not detected",
+          strength: (ext.strength && ext.strength !== NOT_DETECTED ? ext.strength : null) || dbMedicine?.strength || fallbackBrand?.strength || "Not specified",
+          dosage_form: (ext.dosageForm && ext.dosageForm !== NOT_DETECTED ? ext.dosageForm : null) || dbMedicine?.dosage_form || fallbackBrand?.form || "Medicine",
+          manufacturer: (ext.manufacturer && ext.manufacturer !== NOT_DETECTED ? ext.manufacturer : null) || dbMedicine?.manufacturer || fallbackBrand?.manufacturer || "Not specified",
+          indications: dbMedicine?.indications || fallbackBrand?.indications || (ext.otherInfo && ext.otherInfo !== NOT_DETECTED ? ext.otherInfo : "Verified clinical packaging match"),
+          unit_price: ext.mrp ? `৳${ext.mrp}` : (dbMedicine?.unit_price || dbMedicine?.price_per_unit ? `৳${dbMedicine.unit_price || dbMedicine.price_per_unit}` : "Check pharmacy"),
           in_stock: inStock,
           verified_pharmacy: pharmacyName
         },
         matched_database_id: dbMedicine?._id || null,
         disclaimer,
         suggestedActions: [
-          { label: "Search Medicine Catalog", link: "/medicine" },
+          { label: "Search Medicine Catalog", link: `/medicines?q=${encodeURIComponent(dbMedicine?.brand_name || finalBrand)}` },
           { label: "Find Nearby Pharmacy", link: "/pharmacy" }
         ]
       };

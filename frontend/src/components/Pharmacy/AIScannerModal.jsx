@@ -21,6 +21,7 @@ export default function AIScannerModal({ onClose, onConfirmed }) {
     category: "Other",
     manufacturer: "",
     batchNumber: "",
+    purchaseDate: "",
     manufacturingDate: "",
     expiryDate: "",
     quantity: "1",
@@ -60,9 +61,10 @@ export default function AIScannerModal({ onClose, onConfirmed }) {
       category: clean(src.category) || "Other",
       manufacturer: clean(src.manufacturer),
       batchNumber: clean(src.batchNumber),
+      purchaseDate: "",
       manufacturingDate: /^\d{4}-\d{2}-\d{2}$/.test(src.manufacturingDate || "") ? src.manufacturingDate : "",
-      expiryDate: /^\d{4}-\d{2}-\d{2}$/.test(src.expiryDate || "") ? src.expiryDate : "",
-      sellingPrice: src.mrp ?? src.sellingPrice ?? "",
+      expiryDate: "",
+      sellingPrice: "",
       barcode: clean(src.barcode),
       notes: clean(src.otherInfo) ? `AI note: ${String(clean(src.otherInfo)).slice(0, 220)}` : ""
     }));
@@ -90,13 +92,16 @@ export default function AIScannerModal({ onClose, onConfirmed }) {
 
   const handleConfirm = async (duplicateResolution = "ask") => {
     if (!form.medicineName.trim()) return setError("Please verify or enter the Medicine Name.");
-    if (!form.batchNumber.trim()) return setError("Please verify or enter the Batch Number.");
-    if (!form.expiryDate) return setError("Please verify or enter the Expiry Date.");
-    if (form.manufacturingDate && form.expiryDate < form.manufacturingDate) {
-      return setError("Expiry Date cannot be earlier than Manufacturing Date.");
+    if (!form.purchaseDate) return setError("Please enter the Buying Date manually.");
+    if (!form.expiryDate) return setError("Please enter the Expire Date manually.");
+    if (form.expiryDate < form.purchaseDate) {
+      return setError("Expire Date cannot be earlier than Buying Date.");
     }
-    if (!form.quantity || Number(form.quantity) <= 0) {
-      return setError("Quantity must be greater than 0.");
+    if (form.manufacturingDate && form.expiryDate < form.manufacturingDate) {
+      return setError("Expire Date cannot be earlier than Manufacturing Date.");
+    }
+    if (form.sellingPrice === "" || Number(form.sellingPrice) < 0) {
+      return setError("Please enter a valid Price (BDT).");
     }
 
     setSaving(true);
@@ -106,9 +111,9 @@ export default function AIScannerModal({ onClose, onConfirmed }) {
         method: "POST",
         body: {
           ...form,
-          quantity: Number(form.quantity),
+          quantity: Number(form.quantity || 1) > 0 ? Number(form.quantity || 1) : 1,
           purchasePrice: Number(form.purchasePrice || 0),
-          sellingPrice: Number(form.sellingPrice || 0),
+          sellingPrice: Number(form.sellingPrice),
           imageUrl: scanResult?.imageUrl || "",
           duplicateResolution,
           aiScanMeta: {
@@ -263,99 +268,37 @@ export default function AIScannerModal({ onClose, onConfirmed }) {
 
             <div className="mc-form-grid">
               <div className="mc-field">
-                <label>Brand / Medicine Name * {sourceBadge("medicineName")}</label>
+                <label>Medicine Name * {sourceBadge("medicineName")}</label>
                 <input
                   className="mc-input"
                   value={form.medicineName}
                   onChange={(e) => setForm({ ...form, medicineName: e.target.value })}
                   placeholder="Verify medicine name"
+                  required
                 />
               </div>
               <div className="mc-field">
-                <label>Generic Name {sourceBadge("genericName")}</label>
-                <input
-                  className="mc-input"
-                  value={form.genericName}
-                  onChange={(e) => setForm({ ...form, genericName: e.target.value })}
-                  placeholder={scanResult.extracted?.genericName === NOT_DETECTED ? "Not detected — enter manually" : ""}
-                />
-              </div>
-              <div className="mc-field">
-                <label>Manufacturer {sourceBadge("manufacturer")}</label>
-                <input
-                  className="mc-input"
-                  value={form.manufacturer}
-                  onChange={(e) => setForm({ ...form, manufacturer: e.target.value })}
-                  placeholder="Not detected — enter manually"
-                />
-              </div>
-              <div className="mc-field">
-                <label>Strength & Dosage Form</label>
-                <div style={{ display: "flex", gap: 6 }}>
-                  <input
-                    className="mc-input"
-                    value={form.strength}
-                    onChange={(e) => setForm({ ...form, strength: e.target.value })}
-                    placeholder="500mg"
-                  />
-                  <input
-                    className="mc-input"
-                    value={form.dosageForm}
-                    onChange={(e) => setForm({ ...form, dosageForm: e.target.value })}
-                    placeholder="Tablet"
-                  />
-                </div>
-              </div>
-              <div className="mc-field">
-                <label>Batch / LOT Number * {sourceBadge("batchNumber")}</label>
-                <input
-                  className="mc-input"
-                  value={form.batchNumber}
-                  onChange={(e) => setForm({ ...form, batchNumber: e.target.value })}
-                  placeholder={scanResult.extracted?.batchNumber === NOT_DETECTED ? "Not detected — enter manually" : ""}
-                />
-              </div>
-              <div className="mc-field">
-                <label>Quantity to Add (pieces) *</label>
-                <input
-                  className="mc-input"
-                  type="number"
-                  min="1"
-                  value={form.quantity}
-                  onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-                />
-              </div>
-              <div className="mc-field">
-                <label>MFG Date {sourceBadge("manufacturingDate")}</label>
+                <label>Buying Date (Manual) *</label>
                 <input
                   className="mc-input"
                   type="date"
-                  value={form.manufacturingDate}
-                  onChange={(e) => setForm({ ...form, manufacturingDate: e.target.value })}
+                  value={form.purchaseDate}
+                  onChange={(e) => setForm({ ...form, purchaseDate: e.target.value })}
+                  required
                 />
               </div>
               <div className="mc-field">
-                <label>EXP Date * {sourceBadge("expiryDate")}</label>
+                <label>Expire Date (Manual) *</label>
                 <input
                   className="mc-input"
                   type="date"
                   value={form.expiryDate}
                   onChange={(e) => setForm({ ...form, expiryDate: e.target.value })}
+                  required
                 />
               </div>
               <div className="mc-field">
-                <label>Purchase Price (BDT)</label>
-                <input
-                  className="mc-input"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={form.purchasePrice}
-                  onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
-                />
-              </div>
-              <div className="mc-field">
-                <label>MRP / Selling Price (BDT) * {sourceBadge("mrp")}</label>
+                <label>Price (BDT — Manual) *</label>
                 <input
                   className="mc-input"
                   type="number"
@@ -363,25 +306,109 @@ export default function AIScannerModal({ onClose, onConfirmed }) {
                   min="0"
                   value={form.sellingPrice}
                   onChange={(e) => setForm({ ...form, sellingPrice: e.target.value })}
-                />
-              </div>
-              <div className="mc-field">
-                <label>Supplier Name</label>
-                <input
-                  className="mc-input"
-                  value={form.supplierName}
-                  onChange={(e) => setForm({ ...form, supplierName: e.target.value })}
-                />
-              </div>
-              <div className="mc-field">
-                <label>Barcode / QR Data</label>
-                <input
-                  className="mc-input"
-                  value={form.barcode}
-                  onChange={(e) => setForm({ ...form, barcode: e.target.value })}
+                  placeholder={scanResult?.extracted?.mrp ? `Detected ~৳${scanResult.extracted.mrp}` : "Enter price in BDT"}
+                  required
                 />
               </div>
             </div>
+
+            <details style={{ marginTop: 12, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--p-line, #e2e8f0)", background: "rgba(248, 250, 252, 0.7)" }}>
+              <summary style={{ cursor: "pointer", fontSize: 13, fontWeight: 700, color: "var(--p-muted, #475569)" }}>
+                Optional Details (Add only if you want — Batch, Generic, Strength, Qty, Manufacturer)
+              </summary>
+              <div className="mc-form-grid" style={{ marginTop: 12 }}>
+                <div className="mc-field">
+                  <label>Generic Name (Optional) {sourceBadge("genericName")}</label>
+                  <input
+                    className="mc-input"
+                    value={form.genericName}
+                    onChange={(e) => setForm({ ...form, genericName: e.target.value })}
+                    placeholder={scanResult.extracted?.genericName === NOT_DETECTED ? "Not detected — optional" : ""}
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>Manufacturer (Optional) {sourceBadge("manufacturer")}</label>
+                  <input
+                    className="mc-input"
+                    value={form.manufacturer}
+                    onChange={(e) => setForm({ ...form, manufacturer: e.target.value })}
+                    placeholder="Optional"
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>Strength & Dosage Form (Optional)</label>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <input
+                      className="mc-input"
+                      value={form.strength}
+                      onChange={(e) => setForm({ ...form, strength: e.target.value })}
+                      placeholder="500mg"
+                    />
+                    <input
+                      className="mc-input"
+                      value={form.dosageForm}
+                      onChange={(e) => setForm({ ...form, dosageForm: e.target.value })}
+                      placeholder="Tablet"
+                    />
+                  </div>
+                </div>
+                <div className="mc-field">
+                  <label>Batch / LOT Number (Optional)</label>
+                  <input
+                    className="mc-input"
+                    value={form.batchNumber}
+                    onChange={(e) => setForm({ ...form, batchNumber: e.target.value })}
+                    placeholder="Auto-generated if left blank"
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>Quantity (Optional — defaults to 1)</label>
+                  <input
+                    className="mc-input"
+                    type="number"
+                    min="1"
+                    value={form.quantity}
+                    onChange={(e) => setForm({ ...form, quantity: e.target.value })}
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>MFG Date (Optional)</label>
+                  <input
+                    className="mc-input"
+                    type="date"
+                    value={form.manufacturingDate}
+                    onChange={(e) => setForm({ ...form, manufacturingDate: e.target.value })}
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>Purchase Cost Price (Optional BDT)</label>
+                  <input
+                    className="mc-input"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={form.purchasePrice}
+                    onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>Supplier Name (Optional)</label>
+                  <input
+                    className="mc-input"
+                    value={form.supplierName}
+                    onChange={(e) => setForm({ ...form, supplierName: e.target.value })}
+                  />
+                </div>
+                <div className="mc-field">
+                  <label>Barcode / QR Data (Optional)</label>
+                  <input
+                    className="mc-input"
+                    value={form.barcode}
+                    onChange={(e) => setForm({ ...form, barcode: e.target.value })}
+                  />
+                </div>
+              </div>
+            </details>
 
             <div className="mc-modal-foot">
               <button type="button" onClick={onClose}>

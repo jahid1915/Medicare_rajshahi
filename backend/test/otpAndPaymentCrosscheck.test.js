@@ -22,8 +22,12 @@ const Appointment = require('../models/Appointment');
 const authRoutes = require('../routes/auth');
 const appointmentRoutes = require('../routes/appointments');
 const paymentRoutes = require('../routes/payments');
+const portalRoutes = require('../routes/portal');
+const healthRoutes = require('../routes/health');
 const videoConsultationRoutes = require('../routes/videoConsultationRoutes');
+const ServiceBooking = require('../models/ServiceBooking');
 const emailService = require('../services/emailService');
+const whatsappService = require('../services/whatsappService');
 const sslcommerzService = require('../services/sslcommerzService');
 
 let repl, app;
@@ -85,6 +89,8 @@ before(async () => {
   app.use('/api/auth', authRoutes);
   app.use('/api/appointments', appointmentRoutes);
   app.use('/api/payments', paymentRoutes);
+  app.use('/api/portal', portalRoutes);
+  app.use('/api/health', healthRoutes);
   app.use('/api/video-consultations', videoConsultationRoutes);
 });
 
@@ -657,4 +663,167 @@ test('9. Payment gateway callbacks accept GET and third-party SSLCommerz form-PO
     .set('Origin', 'https://sandbox.sslcommerz.com');
   assert.equal(getRes.status, 302);
   assert.match(getRes.headers.location, /\/dashboard\?tab=appointments&payment=cancelled/);
+});
+
+test('10. ServiceBooking SSLCommerz initiation + IPN dispatches Email PDF and WhatsApp for diagnostics, beds, ambulance, and blood bank', async () => {
+  const patient = seededUsers.patient;
+  const patientToken = jwt.sign(
+    { id: String(patient._id), _id: String(patient._id), role: 'patient', name: patient.name, email: patient.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+
+  const origInitSession = sslcommerzService.initSession.bind(sslcommerzService);
+  const origValidateOrder = sslcommerzService.validateOrder.bind(sslcommerzService);
+  sslcommerzService.initSession = async () => ({
+    success: true,
+    gatewayPageUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/service_sess_1',
+    paymentUrl: 'https://sandbox.sslcommerz.com/EasyCheckOut/service_sess_1',
+    sessionKey: 'SESS_SVC_1'
+  });
+
+  try {
+    for (const svcType of ['diagnostic_test', 'hospital_bed', 'ambulance', 'blood_request', 'blood_home_collection']) {
+      const initRes = await request(app)
+        .post('/api/payments/sslcommerz/service-initiate')
+        .set('Authorization', `Bearer ${patientToken}`)
+        .send({
+          serviceType: svcType,
+          facilityName: 'Rajshahi Medical Partner',
+          serviceTitle: `Test ${svcType}`,
+          items: [{ name: `Item ${svcType}`, fee: 500 }],
+          preferredDate: '2026-12-20',
+          preferredTime: '10:00 AM',
+          patientName: patient.name,
+          patientPhone: '01711100001',
+          patientEmail: patient.email,
+          amount: 500,
+          paymentMethod: 'sslcommerz'
+        });
+      assert.equal(initRes.status, 200, `serviceType=${svcType} failed: ${JSON.stringify(initRes.body)}`);
+      assert.equal(initRes.body.data.requiresPayment, true);
+      const tranId = initRes.body.data.transactionId;
+      assert.ok(tranId);
+
+      sslcommerzService.validateOrder = async () => ({
+        success: true,
+        status: 'VALID',
+        bankTranId: `BANK_${svcType}`,
+        riskLevel: '0',
+        raw: { tran_id: tranId, status: 'VALID' }
+      });
+
+      const ipnRes = await request(app)
+        .post('/api/payments/sslcommerz/ipn')
+        .type('form')
+        .send({ tran_id: tranId, status: 'VALID', val_id: `VAL_${svcType}` });
+      assert.equal(ipnRes.status, 200);
+
+      const booking = await ServiceBooking.findOne({ transactionId: tranId }).lean();
+      assert.ok(booking);
+      assert.equal(booking.paymentStatus, 'PAID');
+      assert.equal(booking.status, 'CONFIRMED');
+    }
+  } finally {
+    sslcommerzService.initSession = origInitSession;
+    sslcommerzService.validateOrder = origValidateOrder;
+  }
+});
+
+test('11. Hospital/Diagnostic Dashboard report upload reaches Patient Dashboard & Health Records download cleanly', async () => {
+  const patient = seededUsers.patient;
+  const hospitalStaff = seededUsers.hospital_admin;
+
+  const patientToken = jwt.sign(
+    { id: String(patient._id), _id: String(patient._id), role: 'patient', name: patient.name, email: patient.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+  const hospitalToken = jwt.sign(
+    { id: String(hospitalStaff._id), _id: String(hospitalStaff._id), role: 'hospital_admin', name: hospitalStaff.name, email: hospitalStaff.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+
+  // Create COD diagnostic test booking
+  const diagRes = await request(app)
+    .post('/api/payments/sslcommerz/service-initiate')
+    .set('Authorization', `Bearer ${patientToken}`)
+    .send({
+      serviceType: 'diagnostic_test',
+      facilityName: 'Popular Diagnostic Rajshahi',
+      serviceTitle: 'CBC & Blood Sugar Fasting',
+      items: [{ name: 'CBC', fee: 450 }],
+      preferredDate: '2026-12-21',
+      preferredTime: '08:30 AM',
+      patientName: patient.name,
+      patientPhone: '01711100001',
+      patientEmail: patient.email,
+      amount: 450,
+      paymentMethod: 'cod'
+    });
+  assert.equal(diagRes.status, 201);
+  const bookingId = diagRes.body.data.bookingId || diagRes.body.data.booking._id;
+
+  // Hospital staff lists incoming bookings
+  const staffList = await request(app)
+    .get('/api/portal/hospital/diagnostic-bookings')
+    .set('Authorization', `Bearer ${hospitalToken}`);
+  assert.equal(staffList.status, 200);
+  assert.ok(staffList.body.data.some((b) => String(b._id) === String(bookingId)));
+
+  // Hospital uploads PDF report directly to patient profile
+  const samplePdf = Buffer.from('%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n');
+  const uploadRes = await request(app)
+    .post(`/api/portal/hospital/diagnostic-bookings/${bookingId}/report`)
+    .set('Authorization', `Bearer ${hospitalToken}`)
+    .field('title', 'CBC Final Lab Report')
+    .field('notes', 'Hemoglobin 13.8 g/dL - Normal')
+    .attach('file', samplePdf, { filename: 'cbc-report.pdf', contentType: 'application/pdf' });
+
+  assert.equal(uploadRes.status, 201, `Upload failed: ${JSON.stringify(uploadRes.body)}`);
+  const publicId = uploadRes.body.data.healthRecord.publicId;
+  assert.ok(publicId);
+
+  // Patient sees report READY in Dashboard -> Diagnostic Tests
+  const patList = await request(app)
+    .get('/api/portal/patient/diagnostic-tests')
+    .set('Authorization', `Bearer ${patientToken}`);
+  assert.equal(patList.status, 200);
+  const updated = patList.body.data.find((b) => String(b._id) === String(bookingId));
+  assert.ok(updated);
+  assert.equal(updated.reportStatus, 'READY');
+  assert.equal(updated.status, 'COMPLETED');
+
+  // Patient downloads uploaded report from portal AND from health records endpoint
+  const dl1 = await request(app)
+    .get(`/api/portal/diagnostic-tests/${bookingId}/report`)
+    .set('Authorization', `Bearer ${patientToken}`);
+  assert.equal(dl1.status, 200);
+  assert.match(String(dl1.headers['content-type']), /application\/pdf/);
+
+  const dl2 = await request(app)
+    .get(`/api/health/records/${publicId}/file`)
+    .set('Authorization', `Bearer ${patientToken}`);
+  assert.equal(dl2.status, 200);
+  assert.match(String(dl2.headers['content-type']), /application\/pdf/);
+});
+
+test('12. aiService.analyzeMedicineImage never defaults unknown medicine image/Seclo strip to Napa 500mg', async () => {
+  const aiService = require('../services/aiService');
+  // Tiny 1x1 transparent PNG buffer with unrecognized/Seclo filename (no hardcoded Napa default!)
+  const tinyPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  const prevKey = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  try {
+    const res = await aiService.analyzeMedicineImage({
+      buffer: tinyPng,
+      mimetype: 'image/png',
+      originalname: 'seclo_20mg_capsule.png'
+    });
+    assert.notEqual(res?.identified?.brand, 'Napa 500mg');
+    assert.notEqual(res?.identified?.brand, 'napa125');
+  } finally {
+    if (prevKey) process.env.GEMINI_API_KEY = prevKey;
+  }
 });

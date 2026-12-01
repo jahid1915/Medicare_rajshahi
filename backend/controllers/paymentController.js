@@ -26,6 +26,15 @@ function resolvePaymentRedirectUrl(frontendUrl, { serviceType, outcome, tranId =
   if (serviceType === "diagnostic_test") {
     return `${frontendUrl}/diagnostics?payment=${outcome}&tran_id=${safeTranId}${safeReason}`;
   }
+  if (serviceType === "hospital_bed") {
+    return `${frontendUrl}/hospitals?payment=${outcome}&tran_id=${safeTranId}${safeReason}`;
+  }
+  if (serviceType === "ambulance") {
+    return `${frontendUrl}/ambulance?payment=${outcome}&tran_id=${safeTranId}${safeReason}`;
+  }
+  if (serviceType === "blood_service") {
+    return `${frontendUrl}/blood-bank?payment=${outcome}&tran_id=${safeTranId}${safeReason}`;
+  }
   if (serviceType === "pharmacy_order" || pharmacyOrder) {
     const orderParam = outcome === "success" && pharmacyOrder?._id ? `&orderId=${pharmacyOrder._id.toString()}` : "";
     return `${frontendUrl}/pharmacy?tab=orders&payment=${outcome}&tran_id=${safeTranId}${orderParam}${safeReason}`;
@@ -123,6 +132,22 @@ async function validateAndConfirmTransaction(payload) {
           { session }
         );
       }
+      if (payment.service_booking_id) {
+        const ServiceBooking = require("../models/ServiceBooking");
+        await ServiceBooking.updateOne(
+          { _id: payment.service_booking_id },
+          {
+            $set: {
+              status: "CONFIRMED",
+              paymentStatus: "PAID",
+              paymentId: current._id,
+              transactionId: tran_id,
+              ...(current.service_type === "diagnostic_test" ? { reportStatus: "PENDING" } : {})
+            }
+          },
+          { session }
+        );
+      }
       payment.status = current.status;
       payment.paid_at = current.paid_at;
       won = true;
@@ -130,9 +155,77 @@ async function validateAndConfirmTransaction(payload) {
   } finally { await session.endSession(); }
   if (payment.order_id) {
     const PharmacyOrder = require("../models/PharmacyOrder");
-    pharmacyOrder = await PharmacyOrder.findById(payment.order_id);
+    pharmacyOrder = await PharmacyOrder.findById(payment.order_id).populate("patient_id", "name email phone");
   }
-  if (!won) return { success: true, payment, appointment, pharmacyOrder, alreadyProcessed: true };
+  let serviceBooking = null;
+  if (payment.service_booking_id) {
+    const ServiceBooking = require("../models/ServiceBooking");
+    serviceBooking = await ServiceBooking.findById(payment.service_booking_id);
+  }
+  if (!won) return { success: true, payment, appointment, pharmacyOrder, serviceBooking, alreadyProcessed: true };
+
+  // Dispatch Email (PDF attachment) & WhatsApp confirmation for Service Bookings (Diagnostics, Beds, Ambulance, Blood)
+  if (serviceBooking) {
+    try {
+      const { dispatchBookingConfirmation } = require("../services/bookingConfirmationService");
+      const labels = {
+        diagnostic_test: "Diagnostic Lab Test Booking",
+        hospital_bed: "Hospital Bed / Cabin Reservation",
+        ambulance: "Emergency Ambulance Booking",
+        blood_request: "Blood Bank Request",
+        blood_home_collection: "Blood Home Collection"
+      };
+      const delivery = await dispatchBookingConfirmation({
+        bookingTypeLabel: labels[serviceBooking.serviceType] || "Healthcare Service Booking",
+        referenceId: serviceBooking.bookingRef,
+        customerName: serviceBooking.patientName || payment.customer_name,
+        customerPhone: serviceBooking.patientPhone || payment.customer_phone,
+        customerEmail: serviceBooking.patientEmail || payment.customer_email,
+        facilityName: serviceBooking.facilityName,
+        scheduleText: [serviceBooking.preferredDate, serviceBooking.preferredTime].filter(Boolean).join(" at "),
+        address: serviceBooking.address || serviceBooking.facilityAddress,
+        items: serviceBooking.items,
+        totalAmount: serviceBooking.totalAmount || payment.amount,
+        paymentStatus: "PAID",
+        paymentMethod: "sslcommerz",
+        transactionId: tran_id,
+        notes: serviceBooking.notes
+      });
+      await serviceBooking.constructor.updateOne(
+        { _id: serviceBooking._id },
+        { $set: { emailDelivered: delivery.emailDelivered, whatsappDelivered: delivery.whatsappDelivered } }
+      );
+    } catch (svcErr) {
+      console.warn("[Post-Payment ServiceBooking Confirmation Error]:", svcErr.message);
+    }
+  }
+
+  // Dispatch Email (PDF receipt) & WhatsApp confirmation for paid Pharmacy Orders
+  if (pharmacyOrder) {
+    try {
+      const { dispatchBookingConfirmation } = require("../services/bookingConfirmationService");
+      await dispatchBookingConfirmation({
+        bookingTypeLabel: "Pharmacy Medicine Order",
+        referenceId: pharmacyOrder.order_number || String(pharmacyOrder._id),
+        customerName: pharmacyOrder.delivery_address?.recipient_name || pharmacyOrder.patient_id?.name || payment.customer_name,
+        customerPhone: pharmacyOrder.delivery_address?.phone || pharmacyOrder.patient_id?.phone || payment.customer_phone,
+        customerEmail: pharmacyOrder.patient_id?.email || payment.customer_email,
+        facilityName: pharmacyOrder.pharmacy_name || "Niramoy Partner Pharmacy",
+        scheduleText: pharmacyOrder.delivery_type === "pickup" ? "Store Pickup" : "Home Delivery",
+        address: pharmacyOrder.delivery_address?.street || "Rajshahi",
+        items: (pharmacyOrder.items || []).map((it) => ({
+          name: `${it.brand_name || it.medicine_name} x${it.quantity}`,
+          fee: it.total_price ?? (it.unit_price * it.quantity)
+        })),
+        totalAmount: pharmacyOrder.total_amount || payment.amount,
+        paymentStatus: "PAID",
+        paymentMethod: "sslcommerz",
+        transactionId: tran_id
+      });
+    } catch (ordErr) {
+      console.warn("[Post-Payment Pharmacy Order Confirmation Error]:", ordErr.message);
+    }
+  }
   if (appointment) {
     appointment.paymentStatus = "PAID";
     appointment.status = "CONFIRMED";
@@ -454,10 +547,38 @@ exports.initiateDiagnosticSslCommerzPayment = async (req, res, next) => {
 
     const transactionId = generateUniqueTranId("NRM_DIAG");
     const resolvedCenterName = center?.name || String(centerName || "Diagnostic Center").trim();
+    const bookingRef = `DIAG-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
+
+    const ServiceBooking = require("../models/ServiceBooking");
+    const serviceBooking = await ServiceBooking.create({
+      bookingRef,
+      serviceType: "diagnostic_test",
+      patientId,
+      patientName: cleanName,
+      patientPhone: effectivePhone,
+      patientEmail: cleanEmail || "",
+      centerId: center?._id || null,
+      facilityName: resolvedCenterName,
+      facilityAddress: center?.address || "Rajshahi, Bangladesh",
+      serviceTitle: normalizedTests.map((t) => t.name).join(", "),
+      items: normalizedTests,
+      isHomeService: Boolean(isHomeCollection),
+      homeServiceFee: homeCollectionCharge,
+      address: collectionAddress || center?.address || "Rajshahi",
+      preferredDate: preferredDate || new Date().toISOString().split("T")[0],
+      preferredTime: preferredTime || "08:30 AM",
+      totalAmount,
+      paymentMethod: "sslcommerz",
+      paymentStatus: "PENDING",
+      transactionId,
+      status: "PENDING_PAYMENT",
+      reportStatus: "PENDING"
+    });
 
     const payment = await Payment.create({
       patient_id: patientId,
       patientId: patientId,
+      service_booking_id: serviceBooking._id,
       amount: totalAmount,
       currency: "BDT",
       gateway: "sslcommerz",
@@ -471,6 +592,8 @@ exports.initiateDiagnosticSslCommerzPayment = async (req, res, next) => {
       status: "pending",
       gateway_response: {
         diagnosticBooking: {
+          bookingId: serviceBooking._id,
+          bookingRef,
           centerId: center?._id || centerId || null,
           centerName: resolvedCenterName,
           tests: normalizedTests,
@@ -492,6 +615,9 @@ exports.initiateDiagnosticSslCommerzPayment = async (req, res, next) => {
         gateway_ref: transactionId
       }]
     });
+
+    serviceBooking.paymentId = payment._id;
+    await serviceBooking.save();
 
     const sessionResult = await sslcommerzService.initSession({
       transactionId,
@@ -515,6 +641,7 @@ exports.initiateDiagnosticSslCommerzPayment = async (req, res, next) => {
       payment.failed_at = new Date();
       payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
       await payment.save().catch(() => {});
+      await ServiceBooking.findByIdAndDelete(serviceBooking._id).catch(() => {});
       return errorResponse(res, sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway. Please try again.", 502);
     }
 
@@ -525,10 +652,244 @@ exports.initiateDiagnosticSslCommerzPayment = async (req, res, next) => {
       gatewayPageUrl: sessionResult.gatewayPageUrl,
       paymentUrl: sessionResult.gatewayPageUrl,
       transactionId,
+      bookingRef,
+      bookingId: serviceBooking._id,
       amount: totalAmount,
       currency: "BDT",
       isSandbox: Boolean(sessionResult.isSandboxSimulated)
     }, "Diagnostic payment session initiated successfully");
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * POST /api/payments/sslcommerz/service-initiate
+ * Unified booking & SSLCommerz / Cash confirmation endpoint for Diagnostics COD, Hospital Beds, Ambulance, and Blood Bank.
+ */
+exports.initiateServiceBookingPayment = async (req, res, next) => {
+  try {
+    const {
+      serviceType,
+      facilityId,
+      centerId,
+      facilityName,
+      facilityAddress,
+      serviceTitle,
+      items = [],
+      isHomeService = false,
+      preferredDate,
+      preferredTime,
+      address,
+      patientName,
+      patientPhone,
+      patientEmail,
+      amount,
+      paymentMethod = "sslcommerz",
+      notes = ""
+    } = req.body;
+
+    const VALID_TYPES = ["diagnostic_test", "hospital_bed", "ambulance", "blood_request", "blood_home_collection"];
+    if (!VALID_TYPES.includes(serviceType)) {
+      return errorResponse(res, "Unsupported booking serviceType", 422);
+    }
+
+    const cleanName = String(patientName || req.user?.name || "").trim();
+    const rawPhone = String(patientPhone || req.user?.phone || "").trim();
+    const cleanEmail = String(patientEmail || req.user?.email || "").trim().toLowerCase();
+    if (!cleanName || !rawPhone) {
+      return errorResponse(res, "Patient name and phone number are required.", 422);
+    }
+
+    const norm = normalizePhoneNumber(rawPhone);
+    const effectivePhone = norm?.isValid ? norm.local : rawPhone;
+    const { resolveOrCreatePatientUser, dispatchBookingConfirmation } = require("../services/bookingConfirmationService");
+    const patientId = await resolveOrCreatePatientUser({
+      user: req.user,
+      name: cleanName,
+      phone: effectivePhone,
+      email: cleanEmail,
+      address: address || facilityAddress || "Rajshahi, Bangladesh"
+    });
+
+    const sanitizedItems = Array.isArray(items)
+      ? items
+          .map((it) => ({
+            name: String(it?.name || serviceTitle || "Service item").trim(),
+            fee: Math.max(0, Number(it?.fee ?? it?.price ?? 0))
+          }))
+          .filter((it) => it.name)
+      : [];
+
+    const computedItemsSum = sanitizedItems.reduce((acc, it) => acc + (Number.isFinite(it.fee) ? it.fee : 0), 0);
+    const numericAmount = Number.isFinite(Number(amount)) && Number(amount) > 0
+      ? Number(amount)
+      : (computedItemsSum + (isHomeService && serviceType === "diagnostic_test" ? 150 : 0));
+
+    const payMethodNorm = String(paymentMethod || "sslcommerz").toLowerCase();
+    const wantsOnline = ["sslcommerz", "online", "card", "bkash", "nagad"].includes(payMethodNorm);
+    if (wantsOnline && (!Number.isFinite(numericAmount) || numericAmount <= 0)) {
+      return errorResponse(res, "Valid positive amount is required for SSLCommerz checkout.", 422);
+    }
+
+    const prefixMap = {
+      diagnostic_test: "DIAG",
+      hospital_bed: "BED",
+      ambulance: "AMB",
+      blood_request: "BLD",
+      blood_home_collection: "BLDH"
+    };
+    const labelMap = {
+      diagnostic_test: "Diagnostic Lab Test Booking",
+      hospital_bed: "Hospital Bed / Cabin Reservation",
+      ambulance: "Emergency Ambulance Booking",
+      blood_request: "Blood Bank Request",
+      blood_home_collection: "Blood Home Collection"
+    };
+    const paymentServiceType = serviceType.startsWith("blood_") ? "blood_service" : serviceType;
+    const bookingRef = `${prefixMap[serviceType]}-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
+    const validFacilityId = facilityId && /^[0-9a-fA-F]{24}$/.test(String(facilityId)) ? facilityId : null;
+    const validCenterId = centerId && /^[0-9a-fA-F]{24}$/.test(String(centerId)) ? centerId : null;
+
+    const ServiceBooking = require("../models/ServiceBooking");
+    const serviceBooking = await ServiceBooking.create({
+      bookingRef,
+      serviceType,
+      patientId,
+      patientName: cleanName,
+      patientPhone: effectivePhone,
+      patientEmail: cleanEmail || "",
+      facilityId: validFacilityId,
+      centerId: validCenterId,
+      facilityName: String(facilityName || "Niramoy Partner Facility").trim(),
+      facilityAddress: String(facilityAddress || "Rajshahi, Bangladesh").trim(),
+      serviceTitle: String(serviceTitle || labelMap[serviceType]).trim(),
+      items: sanitizedItems,
+      isHomeService: Boolean(isHomeService),
+      homeServiceFee: isHomeService && serviceType === "diagnostic_test" ? 150 : 0,
+      address: String(address || facilityAddress || "Rajshahi, Bangladesh").trim(),
+      preferredDate: preferredDate || new Date().toISOString().split("T")[0],
+      preferredTime: preferredTime || "Scheduled",
+      notes: String(notes || "").trim(),
+      totalAmount: Math.max(0, numericAmount || 0),
+      paymentMethod: wantsOnline ? "sslcommerz" : (payMethodNorm === "free" ? "free" : "cod"),
+      paymentStatus: wantsOnline ? "PENDING" : "UNPAID",
+      status: wantsOnline ? "PENDING_PAYMENT" : "CONFIRMED",
+      reportStatus: serviceType === "diagnostic_test" ? "PENDING" : "NONE"
+    });
+
+    if (!wantsOnline) {
+      const delivery = await dispatchBookingConfirmation({
+        bookingTypeLabel: labelMap[serviceType],
+        referenceId: bookingRef,
+        customerName: cleanName,
+        customerPhone: effectivePhone,
+        customerEmail: cleanEmail,
+        facilityName: serviceBooking.facilityName,
+        scheduleText: [serviceBooking.preferredDate, serviceBooking.preferredTime].filter(Boolean).join(" at "),
+        address: serviceBooking.address,
+        items: sanitizedItems,
+        totalAmount: serviceBooking.totalAmount,
+        paymentStatus: numericAmount > 0 ? "Cash on Service / Collection" : "Confirmed (No Fee)",
+        paymentMethod: serviceBooking.paymentMethod,
+        notes: serviceBooking.notes
+      });
+      await ServiceBooking.updateOne(
+        { _id: serviceBooking._id },
+        { $set: { emailDelivered: delivery.emailDelivered, whatsappDelivered: delivery.whatsappDelivered } }
+      );
+      return successResponse(
+        res,
+        {
+          requiresPayment: false,
+          booking: serviceBooking,
+          bookingId: serviceBooking._id,
+          bookingRef,
+          emailDelivered: delivery.emailDelivered,
+          whatsappDelivered: delivery.whatsappDelivered
+        },
+        `${labelMap[serviceType]} confirmed`,
+        201
+      );
+    }
+
+    const transactionId = generateUniqueTranId(`NRM_${prefixMap[serviceType]}`);
+    const payment = await Payment.create({
+      patient_id: patientId,
+      patientId: patientId,
+      service_booking_id: serviceBooking._id,
+      hospital_id: validFacilityId,
+      amount: numericAmount,
+      currency: "BDT",
+      gateway: "sslcommerz",
+      transaction_id: transactionId,
+      customer_name: cleanName,
+      customer_phone: effectivePhone,
+      customer_email: cleanEmail || "",
+      service_type: paymentServiceType,
+      provider_id: validFacilityId || validCenterId || null,
+      payment_environment: sslcommerzService.isLive ? "live" : "sandbox",
+      status: "pending",
+      status_history: [{
+        from_status: null,
+        to_status: "pending",
+        changed_at: new Date(),
+        changed_by: patientId,
+        actor_role: "patient",
+        actor_name: cleanName,
+        note: `SSLCOMMERZ initiated for ${labelMap[serviceType]} (${bookingRef})`,
+        gateway_ref: transactionId
+      }]
+    });
+
+    serviceBooking.paymentId = payment._id;
+    serviceBooking.transactionId = transactionId;
+    await serviceBooking.save();
+
+    const sessionResult = await sslcommerzService.initSession({
+      transactionId,
+      amount: numericAmount,
+      currency: "BDT",
+      customer: {
+        id: patientId,
+        name: cleanName,
+        email: cleanEmail || "patient@niramoy.health",
+        phone: effectivePhone || "01711000000",
+        address: serviceBooking.address
+      },
+      appointment: null,
+      doctor: null,
+      branch: null,
+      productName: `${serviceBooking.facilityName}: ${serviceBooking.serviceTitle}`.slice(0, 120)
+    });
+
+    if (!sessionResult.success || !sessionResult.gatewayPageUrl) {
+      payment.status = "failed";
+      payment.failed_at = new Date();
+      payment.failure_reason = sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway";
+      await payment.save().catch(() => {});
+      await ServiceBooking.findByIdAndDelete(serviceBooking._id).catch(() => {});
+      return errorResponse(res, sessionResult.reason || "Failed to connect to SSLCOMMERZ gateway.", 502);
+    }
+
+    payment.session_key = sessionResult.sessionKey;
+    await payment.save();
+
+    return successResponse(
+      res,
+      {
+        requiresPayment: true,
+        gatewayPageUrl: sessionResult.gatewayPageUrl,
+        paymentUrl: sessionResult.gatewayPageUrl,
+        transactionId,
+        bookingRef,
+        bookingId: serviceBooking._id,
+        amount: numericAmount,
+        currency: "BDT",
+        isSandbox: Boolean(sessionResult.isSandboxSimulated)
+      },
+      "SSLCommerz payment session initiated"
+    );
   } catch (err) {
     next(err);
   }
@@ -804,6 +1165,13 @@ exports.handleSslCommerzFail = async (req, res, next) => {
             { $set: { paymentStatus: "FAILED", status: "CANCELLED" } }
           ).catch(() => {});
         }
+        if (payment.service_booking_id) {
+          const ServiceBooking = require("../models/ServiceBooking");
+          await ServiceBooking.updateOne(
+            { _id: payment.service_booking_id },
+            { $set: { paymentStatus: "FAILED", status: "FAILED" } }
+          ).catch(() => {});
+        }
       }
     }
 
@@ -854,6 +1222,13 @@ exports.handleSslCommerzCancel = async (req, res, next) => {
           const VideoConsultation = require("../models/VideoConsultation");
           await VideoConsultation.updateOne(
             { $or: [{ appointmentId: payment.appointment_id }, { sslTransactionId: tran_id }] },
+            { $set: { paymentStatus: "CANCELLED", status: "CANCELLED" } }
+          ).catch(() => {});
+        }
+        if (payment.service_booking_id) {
+          const ServiceBooking = require("../models/ServiceBooking");
+          await ServiceBooking.updateOne(
+            { _id: payment.service_booking_id },
             { $set: { paymentStatus: "CANCELLED", status: "CANCELLED" } }
           ).catch(() => {});
         }

@@ -803,12 +803,69 @@ async function sendPharmacyExpiryAlertEmail({
   }
 }
 
+async function sendServiceConfirmationEmail({
+  email,
+  subject,
+  headline,
+  introText,
+  details = [],
+  pdfBuffer = null,
+  pdfFilename = "niramoy-booking-confirmation.pdf"
+}) {
+  try {
+    if (!email) {
+      return { success: false, status: "skipped", error: "No recipient email provided" };
+    }
+    const detailRows = details
+      .map(
+        (d) =>
+          `<tr><td style="padding:8px 0;color:#64748b;border-bottom:1px solid #f1f5f9;">${d.label}</td><td style="padding:8px 0;font-weight:700;color:#0f172a;text-align:right;border-bottom:1px solid #f1f5f9;">${d.value}</td></tr>`
+      )
+      .join("");
+
+    const html = `
+      <!DOCTYPE html>
+      <html>
+      <head><meta charset="utf-8"></head>
+      <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f4f8f7;margin:0;padding:20px;color:#0f172a;">
+        <div style="max-width:580px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2eceb;">
+          <div style="background:linear-gradient(135deg,#0d7c6e 0%,#064e3b 100%);padding:24px 28px;color:#ffffff;">
+            <h1 style="margin:0;font-size:20px;font-weight:800;">NIRAMOY HEALTHCARE</h1>
+            <p style="margin:4px 0 0 0;font-size:12px;opacity:0.9;">Verified Digital Healthcare &amp; Booking Desk</p>
+          </div>
+          <div style="padding:28px;">
+            <h2 style="margin:0 0 8px 0;font-size:18px;color:#065f46;">${headline || subject}</h2>
+            <p style="margin:0 0 18px 0;font-size:14px;color:#475569;line-height:1.5;">${introText || "Your booking has been confirmed cleanly. Please keep the attached PDF receipt for your reference."}</p>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;background:#f8fafc;border-radius:10px;padding:12px 16px;">
+              ${detailRows}
+            </table>
+          </div>
+          <div style="background:#f8fafc;padding:16px 28px;font-size:12px;color:#64748b;text-align:center;border-top:1px solid #e2eceb;">
+            Niramoy Healthcare — Rajshahi Digital Health Network
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+
+    const attachments = pdfBuffer
+      ? [{ filename: pdfFilename, content: pdfBuffer }]
+      : [];
+
+    return await dispatchEmail({ to: email, subject, html, attachments });
+  } catch (err) {
+    return { success: false, status: "failed", error: err.message };
+  }
+}
+
 module.exports = {
   isResendConfigured,
   isSmtpConfigured,
+  isBrevoConfigured,
   sendOtpEmail,
   sendPasswordResetEmail,
   sendAppointmentConfirmationEmail,
   sendVideoConsultationConfirmationEmail,
-  sendPharmacyExpiryAlertEmail
+  sendPharmacyExpiryAlertEmail,
+  sendServiceConfirmationEmail
 };

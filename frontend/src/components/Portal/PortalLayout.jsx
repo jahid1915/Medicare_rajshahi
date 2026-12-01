@@ -37,6 +37,7 @@ const nav = {
     ["", "Overview", "এক নজরে", LayoutDashboard],
     ["telemedicine", "Video consultations", "ভিডিও কনসাল্টেশন", Video],
     ["appointments", "My appointments", "আমার অ্যাপয়েন্টমেন্ট", CalendarDays],
+    ["tests", "Diagnostic tests", "ডায়াগনস্টিক টেস্ট", Activity],
     ["pharmacy-orders", "My medicines", "আমার ওষুধ", Pill],
     ["health-records", "Health records", "স্বাস্থ্য রেকর্ড", FolderHeart],
     ["timeline", "Health timeline", "স্বাস্থ্য টাইমলাইন", Activity],

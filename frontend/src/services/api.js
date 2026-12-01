@@ -268,6 +268,7 @@ export const appointmentsAPI = {
 export const paymentsAPI = {
   initiateSslCommerz: (body) => request("POST", "/payments/sslcommerz/initiate", body, true),
   initiateDiagnosticSslCommerz: (body) => request("POST", "/payments/sslcommerz/diagnostic-initiate", body, false),
+  initiateServiceBooking: (body) => request("POST", "/payments/sslcommerz/service-initiate", body, false),
   create:             (body) => request("POST", "/payments/create", body, true),
   getById:            (id)   => request("GET",  `/payments/${id}`, null, true),
   getAll:             (params = {}) => {

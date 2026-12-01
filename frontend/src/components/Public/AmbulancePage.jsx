@@ -1,12 +1,14 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Truck, PhoneCall, ShieldCheck, MapPin, AlertTriangle, Clock,
   Filter, CheckCircle2, ChevronRight, X, HeartPulse, UserPlus, Info,
   Search, Stethoscope, Activity, Zap, Check, ArrowRight
 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
+import { useAuth } from '../../context/AuthContext';
+import { paymentsAPI } from '../../services/api';
 import HeroImageCrossfade from '../Common/HeroImageCrossfade';
 
 const AMBULANCE_CAROUSEL_IMAGES = [
@@ -133,19 +135,44 @@ const RAJSHAHI_AMBULANCE_PROVIDERS = [
 
 export default function AmbulancePage() {
   const { t, isBangla, formatNumber } = useLanguage();
+  const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedType, setSelectedType] = useState('All Types');
   const [selectedArea, setSelectedArea] = useState('All Areas');
   const [searchQuery, setSearchQuery] = useState('');
   const [bookingModalProvider, setBookingModalProvider] = useState(null);
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [bookingLoading, setBookingLoading] = useState(false);
+  const [bookingError, setBookingError] = useState('');
+  const [paymentNotice, setPaymentNotice] = useState(null);
   const [bookingForm, setBookingForm] = useState({
     patientName: '',
     contactPhone: '',
+    patientEmail: '',
     pickupLocation: '',
     destinationHospital: 'Rajshahi Medical College Hospital (RMCH)',
     ambulanceType: 'Basic Ambulance (BLS)',
-    urgencyLevel: 'urgent' // 'immediate' | 'urgent' | 'scheduled'
+    urgencyLevel: 'urgent',
+    paymentMethod: 'sslcommerz'
   });
+
+  useEffect(() => {
+    const pStatus = searchParams.get('payment');
+    const tranId = searchParams.get('tran_id');
+    if (!pStatus) return;
+    setPaymentNotice({
+      status: pStatus,
+      tranId: tranId || '',
+      reason: searchParams.get('reason') || ''
+    });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('payment');
+      next.delete('tran_id');
+      next.delete('reason');
+      return next;
+    }, { replace: true });
+  }, [searchParams]);
 
   const areas = [
     { id: 'All Areas', en: 'All Areas', bn: 'সকল এলাকা' },
@@ -169,15 +196,81 @@ export default function AmbulancePage() {
     });
   }, [selectedType, selectedArea, searchQuery]);
 
-  const handleBookingSubmit = (e) => {
+  const handleBookingSubmit = async (e) => {
     e.preventDefault();
     if (!bookingForm.patientName || !bookingForm.contactPhone || !bookingForm.pickupLocation) return;
-    setBookingSuccess(true);
+    setBookingError('');
+    setBookingLoading(true);
+    try {
+      const depositFee = bookingForm.ambulanceType.includes('ICU') ? 1000 : 500;
+      const res = await paymentsAPI.initiateServiceBooking({
+        serviceType: 'ambulance',
+        facilityName: bookingModalProvider?.name || 'Niramoy Emergency Ambulance',
+        facilityAddress: bookingModalProvider?.area || 'Rajshahi',
+        serviceTitle: `${bookingForm.ambulanceType} (${bookingModalProvider?.name || 'Dispatch'})`,
+        items: [{ name: `${bookingForm.ambulanceType} Dispatch Deposit`, fee: depositFee }],
+        address: `${bookingForm.pickupLocation} -> ${bookingForm.destinationHospital}`,
+        preferredDate: new Date().toISOString().split('T')[0],
+        preferredTime: bookingForm.urgencyLevel === 'immediate' ? 'Immediate Dispatch' : 'Urgent',
+        patientName: bookingForm.patientName.trim(),
+        patientPhone: bookingForm.contactPhone.trim(),
+        patientEmail: (bookingForm.patientEmail || user?.email || '').trim(),
+        amount: depositFee,
+        paymentMethod: bookingForm.paymentMethod,
+        notes: `Urgency: ${bookingForm.urgencyLevel}. Destination: ${bookingForm.destinationHospital}`
+      });
+      const gatewayUrl = res?.data?.gatewayPageUrl || res?.data?.paymentUrl;
+      if (res?.data?.requiresPayment) {
+        if (!gatewayUrl) throw new Error('SSLCommerz gateway URL unavailable');
+        window.location.href = gatewayUrl;
+        return;
+      }
+      setBookingSuccess(true);
+    } catch (err) {
+      setBookingError(err.message || (isBangla ? 'অ্যাম্বুলেন্স বুকিং সম্পন্ন করা যায়নি।' : 'Failed to initiate ambulance booking.'));
+    } finally {
+      setBookingLoading(false);
+    }
   };
 
   return (
     <div className="ambulance-page" style={{ background: '#f8fafc', minHeight: '100vh', color: '#0f172a', paddingBottom: '90px' }}>
       
+      {paymentNotice && (
+        <div style={{
+          maxWidth: '1240px',
+          margin: '16px auto 0',
+          padding: '14px 20px',
+          borderRadius: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          background: paymentNotice.status === 'success' ? '#ecfdf5' : '#fef2f2',
+          border: `1.5px solid ${paymentNotice.status === 'success' ? '#34d399' : '#fca5a5'}`,
+          color: paymentNotice.status === 'success' ? '#065f46' : '#991b1b',
+          fontWeight: 700,
+          fontSize: '0.88rem'
+        }}>
+          <div>
+            {paymentNotice.status === 'success'
+              ? (isBangla
+                  ? `অ্যাম্বুলেন্স বুকিং পেমেন্ট সফল হয়েছে! (${paymentNotice.tranId}) কনফার্মেশন মেসেজ ও PDF ইমেইল/হোয়াটসঅ্যাপে পাঠানো হয়েছে।`
+                  : `Ambulance dispatch payment confirmed! (${paymentNotice.tranId}) PDF receipt sent via Email & WhatsApp.`)
+              : (isBangla
+                  ? `পেমেন্ট সম্পন্ন হয়নি (${paymentNotice.status}${paymentNotice.reason ? `: ${paymentNotice.reason}` : ''})। আবার চেষ্টা করুন।`
+                  : `Payment was not completed (${paymentNotice.status}${paymentNotice.reason ? `: ${paymentNotice.reason}` : ''}). Please try again.`)}
+          </div>
+          <button
+            type="button"
+            onClick={() => setPaymentNotice(null)}
+            style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 800, color: 'inherit' }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {/* 1. TOP EMERGENCY DISPATCH STATUS BAR (Polished emergency header) */}
       <div style={{
         background: 'linear-gradient(90deg, #991b1b 0%, #b91c1c 45%, #7f1d1d 100%)',
@@ -1167,9 +1260,84 @@ export default function AmbulancePage() {
                     />
                   </div>
 
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '4px', color: '#0f172a' }}>
+                      {isBangla ? 'ইমেইল (PDF কনফার্মেশনের জন্য)' : 'Email Address (for PDF Confirmation Receipt)'}
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="patient@example.com"
+                      value={bookingForm.patientEmail || ''}
+                      onChange={(e) => setBookingForm({ ...bookingForm, patientEmail: e.target.value })}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        border: '1.5px solid #cbd5e1',
+                        fontSize: '0.9rem',
+                        outline: 'none'
+                      }}
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, marginBottom: '6px', color: '#0f172a' }}>
+                      {isBangla ? 'পেমেন্ট পদ্ধতি' : 'Dispatch Payment Method'}
+                    </label>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setBookingForm({ ...bookingForm, paymentMethod: 'sslcommerz' })}
+                        style={{
+                          padding: '10px',
+                          borderRadius: '10px',
+                          border: `1.5px solid ${bookingForm.paymentMethod === 'sslcommerz' ? '#0d7c6e' : '#cbd5e1'}`,
+                          background: bookingForm.paymentMethod === 'sslcommerz' ? '#f0fdf4' : '#ffffff',
+                          color: bookingForm.paymentMethod === 'sslcommerz' ? '#0d7c6e' : '#475569',
+                          fontWeight: 700,
+                          fontSize: '0.78rem',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        SSLCommerz (৳{bookingForm.ambulanceType.includes('ICU') ? 1000 : 500})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBookingForm({ ...bookingForm, paymentMethod: 'cod' })}
+                        style={{
+                          padding: '10px',
+                          borderRadius: '10px',
+                          border: `1.5px solid ${bookingForm.paymentMethod === 'cod' ? '#0d7c6e' : '#cbd5e1'}`,
+                          background: bookingForm.paymentMethod === 'cod' ? '#f0fdf4' : '#ffffff',
+                          color: bookingForm.paymentMethod === 'cod' ? '#0d7c6e' : '#475569',
+                          fontWeight: 700,
+                          fontSize: '0.78rem',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {isBangla ? 'ড্রাইভারকে ক্যাশ' : 'Cash to Driver'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {bookingError && (
+                    <div style={{
+                      padding: '10px 12px',
+                      borderRadius: '8px',
+                      background: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      color: '#b91c1c',
+                      fontSize: '0.8rem',
+                      fontWeight: 600
+                    }}>
+                      {bookingError}
+                    </div>
+                  )}
+
                   <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
                     <button
                       type="submit"
+                      disabled={bookingLoading}
                       style={{
                         flex: 1,
                         padding: '12px',
@@ -1177,13 +1345,18 @@ export default function AmbulancePage() {
                         background: '#0d7c6e',
                         color: '#ffffff',
                         border: 'none',
-                        cursor: 'pointer',
+                        cursor: bookingLoading ? 'wait' : 'pointer',
+                        opacity: bookingLoading ? 0.75 : 1,
                         fontWeight: 800,
                         fontSize: '0.92rem',
                         boxShadow: '0 4px 12px rgba(13, 124, 110, 0.25)'
                       }}
                     >
-                      {isBangla ? 'রিকোয়েস্ট নিশ্চিত করুন' : 'Confirm Dispatch Request'}
+                      {bookingLoading
+                        ? (isBangla ? 'অপেক্ষা করুন...' : 'Processing...')
+                        : bookingForm.paymentMethod === 'sslcommerz'
+                          ? (isBangla ? 'বুকিং ও পেমেন্ট (SSLCommerz)' : 'Confirm & Pay (SSLCommerz)')
+                          : (isBangla ? 'রিকোয়েস্ট নিশ্চিত করুন' : 'Confirm Dispatch Request')}
                     </button>
                     <button
                       type="button"

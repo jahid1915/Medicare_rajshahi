@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
@@ -9,7 +9,8 @@ import {
   Activity, Filter, ChevronRight, AlertTriangle, FileText
 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
-import { BASE_URL } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
+import { BASE_URL, paymentsAPI } from '../../services/api';
 import { readSavedLocation, requestUserLocation } from '../../utils/geolocation';
 import './BloodBank.css';
 
@@ -28,9 +29,12 @@ const EMERGENCY_HOTLINES = [
 
 export default function BloodBankPage() {
   const { t, language } = useLanguage();
+  const { user } = useAuth();
   const isBn = language === 'bn';
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [paymentNotice, setPaymentNotice] = useState(null);
 
   // Active tab: 'find' | 'request' | 'donate' | 'directory' | 'home' | 'inventory'
   const [activeTab, setActiveTab] = useState('find');
@@ -65,6 +69,8 @@ export default function BloodBankPage() {
   const [reqHospitalAddress, setReqHospitalAddress] = useState('Laxmipur, Rajshahi');
   const [reqUrgency, setReqUrgency] = useState('CRITICAL');
   const [reqContactPhone, setReqContactPhone] = useState('');
+  const [reqContactEmail, setReqContactEmail] = useState('');
+  const [reqPaymentMode, setReqPaymentMode] = useState('standard');
   const [reqReason, setReqReason] = useState('');
   const [reqNotes, setReqNotes] = useState('');
   const [submittingReq, setSubmittingReq] = useState(false);
@@ -96,6 +102,8 @@ export default function BloodBankPage() {
   // Home Collection State
   const [homeName, setHomeName] = useState('');
   const [homePhone, setHomePhone] = useState('');
+  const [homeEmail, setHomeEmail] = useState('');
+  const [homePaymentMode, setHomePaymentMode] = useState('standard');
   const [homeAddress, setHomeAddress] = useState('');
   const [homeLandmark, setHomeLandmark] = useState('');
   const [homeDate, setHomeDate] = useState(() => new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0]);
@@ -128,6 +136,23 @@ export default function BloodBankPage() {
         // Silently fall back to Rajshahi defaults if browser GPS is blocked/unavailable
       });
   }, []);
+
+  useEffect(() => {
+    const pStatus = searchParams.get('payment');
+    if (!pStatus) return;
+    setPaymentNotice({
+      status: pStatus,
+      tranId: searchParams.get('tran_id') || '',
+      reason: searchParams.get('reason') || ''
+    });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('payment');
+      next.delete('tran_id');
+      next.delete('reason');
+      return next;
+    }, { replace: true });
+  }, [searchParams]);
 
   // Fetch Organizations Directory
   const fetchOrganizations = async () => {
@@ -304,6 +329,31 @@ export default function BloodBankPage() {
     try {
       setSubmittingReq(true);
       setReqFeedback(null);
+      const effectiveEmail = (reqContactEmail || user?.email || '').trim();
+      if (reqPaymentMode === 'sslcommerz') {
+        const payRes = await paymentsAPI.initiateServiceBooking({
+          serviceType: 'blood_request',
+          facilityName: reqHospital || 'Rajshahi Blood Dispatch Network',
+          facilityAddress: reqHospitalAddress || 'Rajshahi',
+          serviceTitle: `${reqBloodGroup} ${reqComponent} (${reqUnits} bag${Number(reqUnits) > 1 ? 's' : ''}) — Priority Logistics`,
+          items: [{ name: `Priority Screening & Cold-Chain Support (${reqBloodGroup} ${reqComponent})`, fee: 300 }],
+          address: reqHospitalAddress,
+          preferredDate: new Date().toISOString().split('T')[0],
+          preferredTime: reqUrgency === 'CRITICAL' ? 'Within 2 hours' : reqUrgency,
+          patientName: reqPatientName.trim(),
+          patientPhone: reqContactPhone.trim(),
+          patientEmail: effectiveEmail,
+          amount: 300,
+          paymentMethod: 'sslcommerz',
+          notes: `Diagnosis: ${reqReason || 'Blood transfusion'}. ${reqNotes || ''}`.trim()
+        });
+        const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
+        if (gatewayUrl) {
+          window.location.href = gatewayUrl;
+          return;
+        }
+      }
+
       const res = await fetch(`${API}/blood/requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -318,6 +368,7 @@ export default function BloodBankPage() {
           hospitalAddress: reqHospitalAddress,
           urgency: reqUrgency,
           contactPhone: reqContactPhone,
+          contactEmail: effectiveEmail,
           reason: reqReason,
           notes: reqNotes
         })
@@ -425,12 +476,38 @@ export default function BloodBankPage() {
 
     try {
       setSubmittingHome(true);
+      const effectiveEmail = (homeEmail || user?.email || '').trim();
+      if (homePaymentMode === 'sslcommerz') {
+        const payRes = await paymentsAPI.initiateServiceBooking({
+          serviceType: 'blood_home_collection',
+          facilityName: 'Niramoy Doorstep Phlebotomy Service',
+          facilityAddress: homeAddress,
+          serviceTitle: `Home Blood Collection (${homeBloodGroup}, ${homeDonorCount} donor)`,
+          items: [{ name: 'Sterile Doorstep Phlebotomy & Cold-Chain Kit Fee', fee: 300 }],
+          address: homeAddress,
+          preferredDate: homeDate,
+          preferredTime: homeTimeSlot,
+          patientName: homeName.trim(),
+          patientPhone: homePhone.trim(),
+          patientEmail: effectiveEmail,
+          amount: 300,
+          paymentMethod: 'sslcommerz',
+          notes: homeLandmark ? `Landmark: ${homeLandmark}` : ''
+        });
+        const gatewayUrl = payRes?.data?.gatewayPageUrl || payRes?.data?.paymentUrl;
+        if (gatewayUrl) {
+          window.location.href = gatewayUrl;
+          return;
+        }
+      }
+
       const res = await fetch(`${API}/blood/home-collection`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           requesterName: homeName,
           phone: homePhone,
+          email: effectiveEmail,
           address: homeAddress,
           landmark: homeLandmark,
           preferredDate: homeDate,
@@ -462,6 +539,30 @@ export default function BloodBankPage() {
 
   return (
     <div className="niramoy-blood-page">
+      {paymentNotice && (
+        <div style={{
+          maxWidth: '1200px',
+          margin: '14px auto',
+          padding: '14px 18px',
+          borderRadius: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          background: paymentNotice.status === 'success' ? '#ecfdf5' : '#fef2f2',
+          border: `1.5px solid ${paymentNotice.status === 'success' ? '#34d399' : '#fca5a5'}`,
+          color: paymentNotice.status === 'success' ? '#065f46' : '#991b1b',
+          fontWeight: 700,
+          fontSize: '0.88rem'
+        }}>
+          <span>
+            {paymentNotice.status === 'success'
+              ? `Blood dispatch payment confirmed! (${paymentNotice.tranId}) Your PDF receipt has been sent to your Email & WhatsApp.`
+              : `Payment was not completed (${paymentNotice.status}${paymentNotice.reason ? `: ${paymentNotice.reason}` : ''}). Please try again.`}
+          </span>
+          <button type="button" onClick={() => setPaymentNotice(null)} style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 800, color: 'inherit' }}>✕</button>
+        </div>
+      )}
       {/* ─── 1. EMERGENCY HOTLINE BANNER ─── */}
       <section className="blood-hotline-strip" aria-label="Emergency Hotline">
         <div className="blood-hotline-strip__inner">
@@ -967,6 +1068,55 @@ export default function BloodBankPage() {
                         value={reqContactPhone}
                         onChange={(e) => setReqContactPhone(e.target.value)}
                       />
+                    </div>
+
+                    <div className="blood-form__group">
+                      <label className="blood-label">Email Address (for PDF Confirmation)</label>
+                      <input
+                        type="email"
+                        className="blood-input"
+                        placeholder="e.g. family@example.com"
+                        value={reqContactEmail}
+                        onChange={(e) => setReqContactEmail(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="blood-form__group">
+                      <label className="blood-label">Dispatch & Logistics Payment</label>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                        <button
+                          type="button"
+                          onClick={() => setReqPaymentMode('standard')}
+                          style={{
+                            padding: '10px',
+                            borderRadius: '10px',
+                            border: `1.5px solid ${reqPaymentMode === 'standard' ? '#b91c1c' : '#cbd5e1'}`,
+                            background: reqPaymentMode === 'standard' ? '#fef2f2' : '#ffffff',
+                            color: reqPaymentMode === 'standard' ? '#b91c1c' : '#475569',
+                            fontWeight: 700,
+                            fontSize: '0.78rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Free Emergency Request
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setReqPaymentMode('sslcommerz')}
+                          style={{
+                            padding: '10px',
+                            borderRadius: '10px',
+                            border: `1.5px solid ${reqPaymentMode === 'sslcommerz' ? '#0d7c6e' : '#cbd5e1'}`,
+                            background: reqPaymentMode === 'sslcommerz' ? '#f0fdf4' : '#ffffff',
+                            color: reqPaymentMode === 'sslcommerz' ? '#0d7c6e' : '#475569',
+                            fontWeight: 700,
+                            fontSize: '0.78rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Priority Cold-Chain (SSLCommerz ৳300)
+                        </button>
+                      </div>
                     </div>
 
                     <div className="blood-form__group">
@@ -1550,6 +1700,55 @@ export default function BloodBankPage() {
                         value={homePhone}
                         onChange={(e) => setHomePhone(e.target.value)}
                       />
+                    </div>
+
+                    <div className="blood-form__group">
+                      <label className="blood-label">Email Address (for PDF Confirmation)</label>
+                      <input
+                        type="email"
+                        className="blood-input"
+                        placeholder="e.g. donor@example.com"
+                        value={homeEmail}
+                        onChange={(e) => setHomeEmail(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="blood-form__group">
+                      <label className="blood-label">Collection Service Option</label>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                        <button
+                          type="button"
+                          onClick={() => setHomePaymentMode('standard')}
+                          style={{
+                            padding: '10px',
+                            borderRadius: '10px',
+                            border: `1.5px solid ${homePaymentMode === 'standard' ? '#0d7c6e' : '#cbd5e1'}`,
+                            background: homePaymentMode === 'standard' ? '#f0fdf4' : '#ffffff',
+                            color: homePaymentMode === 'standard' ? '#0d7c6e' : '#475569',
+                            fontWeight: 700,
+                            fontSize: '0.78rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Standard Voluntary Visit (Free)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setHomePaymentMode('sslcommerz')}
+                          style={{
+                            padding: '10px',
+                            borderRadius: '10px',
+                            border: `1.5px solid ${homePaymentMode === 'sslcommerz' ? '#0d7c6e' : '#cbd5e1'}`,
+                            background: homePaymentMode === 'sslcommerz' ? '#f0fdf4' : '#ffffff',
+                            color: homePaymentMode === 'sslcommerz' ? '#0d7c6e' : '#475569',
+                            fontWeight: 700,
+                            fontSize: '0.78rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Sterile Home Kit (SSLCommerz ৳300)
+                        </button>
+                      </div>
                     </div>
 
                     <div className="blood-form__group">

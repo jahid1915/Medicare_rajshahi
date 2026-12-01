@@ -182,7 +182,15 @@ async function scanWithGeminiVision(files) {
 
   const { GoogleGenAI } = require("@google/genai");
   const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_VISION_MODEL || process.env.AI_MODEL || "gemini-2.5-flash";
+  const candidateModels = Array.from(
+    new Set(
+      [
+        process.env.GEMINI_VISION_MODEL,
+        "gemini-2.5-flash",
+        "gemini-2.0-flash"
+      ].filter(Boolean)
+    )
+  );
 
   const prompt = `You are a clinical pharmacy OCR extraction assistant in Bangladesh.
 Analyze the provided medicine package photo(s) (front, back, side, or strip) and extract ONLY clearly readable printed text.
@@ -243,14 +251,28 @@ STRICT ANTI-HALLUCINATION RULES:
     });
   }
 
-  const response = await ai.models.generateContent({
-    model,
-    contents: [{ role: "user", parts }],
-    config: {
-      temperature: 0.1,
-      responseMimeType: "application/json"
+  let response = null;
+  let lastErr = null;
+  for (const model of candidateModels) {
+    try {
+      response = await ai.models.generateContent({
+        model,
+        contents: [{ role: "user", parts }],
+        config: {
+          temperature: 0.1,
+          responseMimeType: "application/json"
+        }
+      });
+      if (response?.text || response?.candidates?.[0]?.content?.parts?.[0]?.text) {
+        break;
+      }
+    } catch (mErr) {
+      lastErr = mErr;
+      console.warn(`[MedicineScanner] Gemini model ${model} attempt failed:`, mErr.message);
     }
-  });
+  }
+
+  if (!response && lastErr) throw lastErr;
 
   const text = response?.text || response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
   if (!text) return null;
@@ -278,8 +300,31 @@ async function enrichFromMedicineCatalog(extracted) {
         is_active: true,
         brand_name: new RegExp(`^${cleanToken.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i")
       })
-        .select("brand_name generic_name category dosage_form strength manufacturer unit image_url")
+        .select("brand_name generic_name category dosage_form strength manufacturer unit image_url price_per_unit")
         .lean();
+    }
+  }
+  // If brand token wasn't matched directly (e.g., OCR read tagline first), check OCR otherInfo tokens against catalog
+  if (!catalogMatch && extracted.otherInfo && extracted.otherInfo !== NOT_DETECTED) {
+    const words = String(extracted.otherInfo)
+      .split(/[\s|,;/]+/)
+      .map((w) => w.replace(/[^a-zA-Z0-9-]/g, "").trim())
+      .filter((w) => w.length >= 4 && !/^(tablet|capsule|syrup|drops|pharma|limited|beximco|square|incepta|batch|expiry|price)$/i.test(w))
+      .slice(0, 8);
+    for (const w of words) {
+      const m = await Medicine.findOne({
+        is_active: true,
+        $or: [
+          { brand_name: new RegExp(`^${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|\\s|$)`, "i") },
+          { generic_name: new RegExp(`^${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\b|\\s|$)`, "i") }
+        ]
+      })
+        .select("brand_name generic_name category dosage_form strength manufacturer unit image_url price_per_unit")
+        .lean();
+      if (m) {
+        catalogMatch = m;
+        break;
+      }
     }
   }
 
@@ -290,7 +335,10 @@ async function enrichFromMedicineCatalog(extracted) {
  * Normalize raw Vision/OCR extraction into verified UI form payload.
  */
 function normalizeExtractionResult(raw, catalogMatch, imageUrls) {
-  const brandName = sanitizeExtractedValue(raw.brandName);
+  let brandName = sanitizeExtractedValue(raw.brandName);
+  if (catalogMatch?.brand_name && (brandName === NOT_DETECTED || !brandName.toLowerCase().includes(catalogMatch.brand_name.toLowerCase().split(" ")[0]))) {
+    brandName = catalogMatch.brand_name;
+  }
   const genericName =
     sanitizeExtractedValue(raw.genericName) !== NOT_DETECTED
       ? sanitizeExtractedValue(raw.genericName)
@@ -471,15 +519,29 @@ async function scanMedicineImages(files = []) {
 
     for (const f of files) {
       try {
+        if (!f?.buffer || f.buffer.length < 100) continue;
+        const meta = await sharp(f.buffer).metadata().catch(() => null);
+        if (!meta || (meta.width || 0) < 12 || (meta.height || 0) < 12) continue;
+
         const pre = await preprocessForOcr(f.buffer);
-        const ocr = await Tesseract.recognize(pre, "eng");
-        if (ocr?.data?.text) combinedText += "\n" + ocr.data.text;
-        if (typeof ocr?.data?.confidence === "number" && ocr.data.confidence > 0) {
-          totalConf += ocr.data.confidence / 100;
-          confCount++;
+        const pngBuffer = await sharp(pre).png().toBuffer().catch(() => null);
+        if (!pngBuffer) continue;
+
+        const worker = await Tesseract.createWorker("eng", 1, {
+          errorHandler: (wErr) => console.warn("[MedicineScanner] Tesseract worker warning:", wErr?.message || wErr)
+        });
+        try {
+          const ocr = await worker.recognize(pngBuffer);
+          if (ocr?.data?.text) combinedText += "\n" + ocr.data.text;
+          if (typeof ocr?.data?.confidence === "number" && ocr.data.confidence > 0) {
+            totalConf += ocr.data.confidence / 100;
+            confCount++;
+          }
+        } finally {
+          await worker.terminate().catch(() => {});
         }
       } catch (err) {
-        console.warn("[MedicineScanner] Tesseract warning:", err.message);
+        console.warn("[MedicineScanner] Tesseract warning:", err?.message || err);
       }
     }
 

@@ -232,6 +232,7 @@ export default function App() {
               <Route path="dashboard/hospitals" element={<HospitalSearchPage />} />
               <Route path="dashboard/hospital-resources/:hospitalId" element={<HospitalResourceDashboard />} />
               <Route path="dashboard/diagnostics" element={<DiagnosticCenterView />} />
+              <Route path="dashboard/tests" element={<PatientPortal section="tests" />} />
               <Route path="dashboard/payments" element={<PatientPortal section="payments" />} />
               <Route path="dashboard/family" element={<FamilyHealthTimeline />} />
               <Route path="dashboard/documents" element={<DocumentComparisonView />} />
@@ -284,7 +285,7 @@ export default function App() {
 
           {/* ═══ HOSPITAL PORTAL (auth + hospital roles) ═══ */}
           <Route element={
-            <ProtectedRoute roles={['hospital_admin', 'hospital_management', 'receptionist', 'super_admin']}>
+            <ProtectedRoute roles={['hospital_admin', 'hospital_management', 'lab_tech', 'radiology_tech', 'receptionist', 'super_admin']}>
               <DashboardLayout />
             </ProtectedRoute>
           }>

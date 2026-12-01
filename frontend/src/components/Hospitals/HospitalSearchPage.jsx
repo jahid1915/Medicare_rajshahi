@@ -7,7 +7,7 @@ import {
   Star, ExternalLink, Activity, Bed, CheckCircle2, XCircle, HeartPulse, 
   Calendar, Info, Compass, X, Globe, Mail, Droplet, Pill, Syringe, Baby
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useLanguage } from "../../i18n";
 import { hospitalsAPI } from "../../services/api";
 import HeroImageCrossfade from "../Common/HeroImageCrossfade";
@@ -912,9 +912,28 @@ export default function HospitalSearchPage({ onViewHospital }) {
   const [filterVerified, setFilterVerified] = useState(false);
 
   // Live Location
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [paymentNotice, setPaymentNotice] = useState(null);
   const [userCoords, setUserCoords] = useState(() => readSavedLocation());
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState(null);
+
+  useEffect(() => {
+    const pStatus = searchParams.get("payment");
+    if (!pStatus) return;
+    setPaymentNotice({
+      status: pStatus,
+      tranId: searchParams.get("tran_id") || "",
+      reason: searchParams.get("reason") || ""
+    });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("payment");
+      next.delete("tran_id");
+      next.delete("reason");
+      return next;
+    }, { replace: true });
+  }, [searchParams]);
 
   useEffect(() => {
     let mounted = true;
@@ -1058,6 +1077,39 @@ export default function HospitalSearchPage({ onViewHospital }) {
 
   return (
     <div style={{ padding: "24px", maxWidth: "1240px", margin: "0 auto" }}>
+      {paymentNotice && (
+        <div style={{
+          marginBottom: "18px",
+          padding: "14px 20px",
+          borderRadius: "12px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "12px",
+          background: paymentNotice.status === "success" ? "#ecfdf5" : "#fef2f2",
+          border: `1.5px solid ${paymentNotice.status === "success" ? "#34d399" : "#fca5a5"}`,
+          color: paymentNotice.status === "success" ? "#065f46" : "#991b1b",
+          fontWeight: 700,
+          fontSize: "0.88rem"
+        }}>
+          <div>
+            {paymentNotice.status === "success"
+              ? (isBangla
+                  ? `হাসপাতাল বেড বুকিং পেমেন্ট সফল হয়েছে! (${paymentNotice.tranId}) PDF রসিদ আপনার ইমেইল ও হোয়াটসঅ্যাপে পাঠানো হয়েছে।`
+                  : `Hospital bed booking payment confirmed! (${paymentNotice.tranId}) PDF receipt sent via Email & WhatsApp.`)
+              : (isBangla
+                  ? `পেমেন্ট সম্পন্ন হয়নি (${paymentNotice.status}${paymentNotice.reason ? `: ${paymentNotice.reason}` : ""})। আবার চেষ্টা করুন।`
+                  : `Bed booking payment was not completed (${paymentNotice.status}${paymentNotice.reason ? `: ${paymentNotice.reason}` : ""}). Please try again.`)}
+          </div>
+          <button
+            type="button"
+            onClick={() => setPaymentNotice(null)}
+            style={{ border: "none", background: "transparent", cursor: "pointer", fontWeight: 800, color: "inherit" }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Modern Airy Hospital Hero with 1s Smooth Crossfade Animation */}
       <div

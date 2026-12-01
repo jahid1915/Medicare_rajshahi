@@ -8,11 +8,12 @@ const paymentSchema = new mongoose.Schema({
   verified_at: { type: Date, default: null },
 
   // Associated entities
-  order_id:       { type: mongoose.Schema.Types.ObjectId, ref: "Order", default: null },
-  appointment_id: { type: mongoose.Schema.Types.ObjectId, ref: "Appointment", default: null, index: true },
-  appointmentId:  { type: mongoose.Schema.Types.ObjectId, ref: "Appointment", default: null },
-  patient_id:     { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-  patientId:      { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  order_id:           { type: mongoose.Schema.Types.ObjectId, ref: "Order", default: null },
+  appointment_id:     { type: mongoose.Schema.Types.ObjectId, ref: "Appointment", default: null, index: true },
+  appointmentId:      { type: mongoose.Schema.Types.ObjectId, ref: "Appointment", default: null },
+  service_booking_id: { type: mongoose.Schema.Types.ObjectId, ref: "ServiceBooking", default: null, index: true },
+  patient_id:         { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
+  patientId:          { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 
   amount:   { type: Number, required: true },
   currency: { type: String, default: "BDT" },
@@ -62,7 +63,7 @@ const paymentSchema = new mongoose.Schema({
   // Associated Service / Organization
   service_type: {
     type: String,
-    enum: ["doctor_appointment", "pharmacy_order", "hospital_admission", "diagnostic_test", "general"],
+    enum: ["doctor_appointment", "pharmacy_order", "hospital_admission", "diagnostic_test", "hospital_bed", "ambulance", "blood_service", "general"],
     default: "doctor_appointment"
   },
   hospital_id: { type: mongoose.Schema.Types.ObjectId, ref: "Hospital", default: null },

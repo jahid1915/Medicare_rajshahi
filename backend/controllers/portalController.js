@@ -1107,3 +1107,228 @@ exports.vehicle = wrap(async (req, res) => {
   await vehicle.save();
   successResponse(res, vehicle);
 });
+
+function buildPatientBookingMatch(user) {
+  const orClauses = [{ patientId: user._id }];
+  if (user.email) {
+    orClauses.push({ patientEmail: String(user.email).trim().toLowerCase() });
+  }
+  if (user.phone) {
+    const raw = String(user.phone).trim();
+    const digits = raw.replace(/\D/g, "").slice(-10);
+    orClauses.push({ patientPhone: raw });
+    if (digits.length === 10) {
+      orClauses.push({ patientPhone: new RegExp(`${digits}$`) });
+    }
+  }
+  return { $or: orClauses };
+}
+
+exports.patientDiagnosticTests = wrap(async (req, res) => {
+  const ServiceBooking = require("../models/ServiceBooking");
+  const rows = await ServiceBooking.find({
+    serviceType: "diagnostic_test",
+    ...buildPatientBookingMatch(req.user)
+  })
+    .sort({ createdAt: -1 })
+    .limit(100)
+    .lean();
+
+  successResponse(res, rows, "Diagnostic test bookings retrieved");
+});
+
+exports.hospitalDiagnosticBookings = wrap(async (req, res) => {
+  const ServiceBooking = require("../models/ServiceBooking");
+  const Hospital = require("../models/Hospital");
+  const query = { serviceType: "diagnostic_test" };
+
+  if (req.user.role !== "super_admin" && req.user.hospital_id) {
+    const hosp = await Hospital.findById(req.user.hospital_id).select("name").lean();
+    const facilityMatch = [
+      { facilityId: req.user.hospital_id },
+      { centerId: req.user.hospital_id },
+      { facilityId: null }
+    ];
+    if (hosp?.name) {
+      facilityMatch.push({ facilityName: new RegExp(escaped(hosp.name.split(" ")[0]), "i") });
+    }
+    query.$or = facilityMatch;
+  }
+
+  const rows = await ServiceBooking.find(query)
+    .sort({ createdAt: -1 })
+    .limit(150)
+    .lean();
+
+  successResponse(res, rows, "Diagnostic bookings loaded");
+});
+
+exports.sendDiagnosticReport = wrap(async (req, res) => {
+  const path = require("path");
+  const ServiceBooking = require("../models/ServiceBooking");
+  const { getDefaultStorage } = require("../services/storage");
+  const { resolveOrCreatePatientUser } = require("../services/bookingConfirmationService");
+  const { sendServiceConfirmationEmail } = require("../services/emailService");
+  const { sendWhatsAppMessage } = require("../services/whatsappService");
+
+  if (!req.file || !req.file.buffer) {
+    throw fail("Please upload a lab report file (PDF, PNG, or JPG).", 400);
+  }
+  const allowedMimes = ["application/pdf", "image/png", "image/jpeg", "image/jpg", "image/webp"];
+  if (!allowedMimes.includes(String(req.file.mimetype || "").toLowerCase())) {
+    throw fail("Only PDF, PNG, JPG, or WEBP report files are supported.", 400);
+  }
+
+  const keyParam = String(req.params.bookingId || "").trim();
+  const booking = mongoose.Types.ObjectId.isValid(keyParam)
+    ? await ServiceBooking.findById(keyParam)
+    : await ServiceBooking.findOne({ bookingRef: keyParam });
+
+  if (!booking) throw fail("Diagnostic booking not found", 404);
+
+  const patientUserId = booking.patientId || await resolveOrCreatePatientUser({
+    name: booking.patientName,
+    phone: booking.patientPhone,
+    email: booking.patientEmail,
+    address: booking.address
+  });
+
+  if (!booking.patientId) {
+    booking.patientId = patientUserId;
+  }
+
+  const ext = path.extname(req.file.originalname || "") || (req.file.mimetype === "application/pdf" ? ".pdf" : ".png");
+  const safeFileName = `${(booking.bookingRef || "NRM-LAB").replace(/[^a-zA-Z0-9_-]/g, "_")}_report${ext}`;
+  const storageKey = `reports/${booking.bookingRef || booking._id}-${Date.now()}${ext}`;
+
+  const stored = await getDefaultStorage().upload(
+    storageKey,
+    req.file.buffer,
+    req.file.mimetype,
+    { bookingRef: booking.bookingRef, bookingId: String(booking._id) }
+  );
+
+  const publicId = `REC-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  const recordTitle = text(req.body.title, 140) || booking.serviceTitle || "Diagnostic Lab Report";
+  const reportNotes = text(req.body.notes, 1000) || "";
+
+  const record = await HealthRecord.create({
+    patient: patientUserId,
+    publicId,
+    title: recordTitle,
+    kind: "lab_report",
+    categoryLabel: "Diagnostic Lab Report",
+    hospitalOrLabName: booking.facilityName || "Niramoy Diagnostic Partner",
+    reportDate: new Date(),
+    eventDate: booking.preferredDate && !Number.isNaN(Date.parse(booking.preferredDate))
+      ? new Date(booking.preferredDate)
+      : new Date(),
+    notes: reportNotes,
+    fileName: safeFileName,
+    mime: req.file.mimetype,
+    size: req.file.size || req.file.buffer.length,
+    verification: "lab_verified",
+    approvedBy: req.user._id,
+    ocrStatus: "none",
+    ocrData: {
+      externalFileKey: stored.storageKey || storageKey,
+      bookingId: String(booking._id),
+      bookingRef: booking.bookingRef
+    }
+  });
+
+  booking.status = "COMPLETED";
+  booking.reportStatus = "READY";
+  booking.reportRecordId = record._id;
+  booking.reportRecordPublicId = record.publicId;
+  booking.reportFileUrl = `/api/portal/diagnostic-tests/${booking._id}/report`;
+  booking.reportFileName = safeFileName;
+  booking.reportMimeType = req.file.mimetype;
+  booking.reportNotes = reportNotes;
+  booking.reportSentAt = new Date();
+  booking.reportSentBy = req.user._id;
+  await booking.save();
+
+  const patientUser = await User.findById(patientUserId).select("email phone name").lean().catch(() => null);
+  const recipientEmail = (booking.patientEmail || patientUser?.email || "").trim();
+  const recipientPhone = (booking.patientPhone || patientUser?.phone || "").trim();
+
+  if (recipientEmail) {
+    sendServiceConfirmationEmail({
+      email: recipientEmail,
+      subject: `Niramoy Diagnostic Report Ready — ${recordTitle} (${booking.bookingRef})`,
+      headline: "Your Diagnostic Lab Report Is Ready",
+      introText: `Dear ${booking.patientName}, ${booking.facilityName || "your diagnostic center"} has uploaded your lab report (${recordTitle}). You can view/download the attached file directly or from your Niramoy Patient Dashboard.`,
+      details: [
+        { label: "Booking Reference", value: booking.bookingRef },
+        { label: "Diagnostic Center", value: booking.facilityName || "Niramoy Partner" },
+        { label: "Test / Panel", value: recordTitle },
+        { label: "Report ID", value: record.publicId },
+        ...(reportNotes ? [{ label: "Lab Notes", value: reportNotes }] : [])
+      ],
+      pdfBuffer: req.file.buffer,
+      pdfFilename: safeFileName
+    }).catch((err) => console.warn("[Diagnostic Report Email Warning]:", err.message));
+  }
+
+  if (recipientPhone) {
+    sendWhatsAppMessage({
+      phone: recipientPhone,
+      message: `Niramoy Healthcare: Your diagnostic lab report for "${recordTitle}" (${booking.bookingRef}) from ${booking.facilityName || "Diagnostic Center"} is READY! View and download it anytime in your Patient Dashboard -> Diagnostic Tests.`
+    }).catch((err) => console.warn("[Diagnostic Report WhatsApp Warning]:", err.message));
+  }
+
+  successResponse(res, {
+    booking,
+    healthRecord: {
+      _id: record._id,
+      publicId: record.publicId,
+      title: record.title,
+      fileName: record.fileName
+    }
+  }, "Diagnostic report uploaded and sent to patient profile.", 201);
+});
+
+exports.downloadDiagnosticReport = wrap(async (req, res) => {
+  const ServiceBooking = require("../models/ServiceBooking");
+  const { getDefaultStorage } = require("../services/storage");
+
+  const keyParam = String(req.params.bookingId || "").trim();
+  const booking = mongoose.Types.ObjectId.isValid(keyParam)
+    ? await ServiceBooking.findById(keyParam).lean()
+    : await ServiceBooking.findOne({ bookingRef: keyParam }).lean();
+
+  if (!booking) throw fail("Diagnostic booking not found", 404);
+
+  const staffRoles = ["super_admin", "hospital_admin", "hospital_management", "lab_tech", "radiology_tech", "receptionist", "doctor", "specialist_doctor"];
+  const isStaff = staffRoles.includes(req.user.role);
+  const ownsById = booking.patientId && String(booking.patientId) === String(req.user._id);
+  const ownsByEmail = booking.patientEmail && req.user.email && booking.patientEmail.toLowerCase() === req.user.email.toLowerCase();
+  const phoneDigits = (p) => String(p || "").replace(/\D/g, "").slice(-10);
+  const ownsByPhone = phoneDigits(booking.patientPhone) && phoneDigits(booking.patientPhone) === phoneDigits(req.user.phone);
+
+  if (!isStaff && !ownsById && !ownsByEmail && !ownsByPhone) {
+    throw fail("Not authorized to access this diagnostic report", 403);
+  }
+
+  if (booking.reportStatus !== "READY" || !booking.reportRecordId) {
+    throw fail("Diagnostic report has not been uploaded yet.", 404);
+  }
+
+  const record = await HealthRecord.findById(booking.reportRecordId).select("+fileId +iv +tag").lean();
+  const storageKey = record?.ocrData?.externalFileKey;
+  if (!storageKey) {
+    throw fail("Report file storage key missing.", 404);
+  }
+
+  const bytes = await getDefaultStorage().get(storageKey);
+  const inline = req.query.inline === "1";
+  const safeName = booking.reportFileName || record?.fileName || `${booking.bookingRef}-report.pdf`;
+  res.set({
+    "Cache-Control": "no-store",
+    "Content-Type": booking.reportMimeType || record?.mime || "application/pdf",
+    "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${safeName}"`,
+    "X-Content-Type-Options": "nosniff"
+  });
+  return res.send(bytes);
+});

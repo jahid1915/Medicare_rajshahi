@@ -3,6 +3,7 @@ const router = express.Router();
 const {
   initiateSslCommerzPayment,
   initiateDiagnosticSslCommerzPayment,
+  initiateServiceBookingPayment,
   handleSslCommerzIpn,
   handleSslCommerzSuccess,
   handleSslCommerzFail,
@@ -25,8 +26,9 @@ router.route("/sslcommerz/fail").post(handleSslCommerzFail).get(handleSslCommerz
 router.route("/sslcommerz/cancel").post(handleSslCommerzCancel).get(handleSslCommerzCancel);
 router.get("/sslcommerz/sandbox-checkout", renderSandboxCheckout);
 
-// Diagnostic test booking initiation (supports both authenticated and guest patients)
+// Diagnostic & generic healthcare service checkout (Diagnostics, Hospital Beds, Ambulance, Blood Bank)
 router.post("/sslcommerz/diagnostic-initiate", paymentLimiter, optionalAuth, initiateDiagnosticSslCommerzPayment);
+router.post("/sslcommerz/service-initiate",    paymentLimiter, optionalAuth, initiateServiceBookingPayment);
 
 // Legacy Webhook alias
 router.post("/webhook", handleWebhook);

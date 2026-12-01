@@ -21,9 +21,13 @@ import {
   ChevronDown,
   Clock,
   Sparkles,
-  AlertCircle
+  AlertCircle,
+  FileText,
+  Upload,
+  Send
 } from "lucide-react";
 import { hospitalsAPI } from "../../services/api";
+import { portalRequest } from "../../services/portalApi";
 import { useAuth } from "../../context/AuthContext";
 
 const CATEGORIES = ["All", "Beds", "Cabins", "Critical Care", "Emergency", "OT", "Other"];
@@ -59,6 +63,65 @@ export default function HospitalResourceDashboard({ hospitalId: propHospitalId, 
   // Operational State
   const [triageMode, setTriageMode] = useState("NORMAL"); // NORMAL | SURGE_1 | CODE_RED
   const [triageNotice, setTriageNotice] = useState("");
+
+  // Diagnostic Bookings & Lab Report Dispatch State (for hospital/diagnostic operators)
+  const isHospitalStaff = Boolean(
+    user && ["hospital_admin", "hospital_management", "lab_tech", "radiology_tech", "receptionist", "super_admin"].includes(user.role)
+  );
+  const [diagBookings, setDiagBookings] = useState([]);
+  const [diagLoading, setDiagLoading] = useState(false);
+  const [diagError, setDiagError] = useState("");
+  const [activeUploadBookingId, setActiveUploadBookingId] = useState("");
+  const [reportFile, setReportFile] = useState(null);
+  const [reportTitle, setReportTitle] = useState("");
+  const [reportNotes, setReportNotes] = useState("");
+  const [sendingReport, setSendingReport] = useState(false);
+  const [reportFeedback, setReportFeedback] = useState("");
+
+  const loadDiagnosticBookings = () => {
+    if (!isHospitalStaff) return;
+    setDiagLoading(true);
+    setDiagError("");
+    portalRequest("/portal/hospital/diagnostic-bookings")
+      .then((rows) => setDiagBookings(Array.isArray(rows) ? rows : []))
+      .catch((err) => setDiagError(err.message || "Could not load diagnostic bookings."))
+      .finally(() => setDiagLoading(false));
+  };
+
+  useEffect(() => {
+    loadDiagnosticBookings();
+  }, [isHospitalStaff]);
+
+  const handleSendDiagnosticReport = async (e, booking) => {
+    e.preventDefault();
+    if (!reportFile) {
+      setDiagError("Please select a PDF or image report file first.");
+      return;
+    }
+    setSendingReport(true);
+    setDiagError("");
+    setReportFeedback("");
+    try {
+      const fd = new FormData();
+      fd.append("file", reportFile);
+      fd.append("title", reportTitle.trim() || booking.serviceTitle || "Diagnostic Lab Report");
+      if (reportNotes.trim()) fd.append("notes", reportNotes.trim());
+      await portalRequest(`/portal/hospital/diagnostic-bookings/${booking._id}/report`, {
+        method: "POST",
+        body: fd
+      });
+      setReportFeedback(`Lab report uploaded and sent directly to ${booking.patientName}'s profile (plus Email & WhatsApp)!`);
+      setActiveUploadBookingId("");
+      setReportFile(null);
+      setReportTitle("");
+      setReportNotes("");
+      loadDiagnosticBookings();
+    } catch (err) {
+      setDiagError(err.message || "Failed to send diagnostic report.");
+    } finally {
+      setSendingReport(false);
+    }
+  };
 
   // 1. Load the list of hospitals for switcher
   useEffect(() => {
@@ -642,6 +705,191 @@ export default function HospitalResourceDashboard({ hospitalId: propHospitalId, 
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Diagnostic Bookings & Direct Patient Lab Report Dispatch (Staff Only) */}
+      {isHospitalStaff && (
+        <div style={{
+          marginTop: "28px",
+          background: "#ffffff",
+          border: "1.5px solid #cbd5e1",
+          borderRadius: "16px",
+          padding: "22px",
+          boxShadow: "0 4px 16px rgba(15, 23, 42, 0.04)"
+        }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
+            <div>
+              <h3 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 800, color: "#0f172a", display: "flex", alignItems: "center", gap: "8px" }}>
+                <FileText size={20} color="#0d7c6e" />
+                Diagnostic Test Bookings &amp; Direct Report Dispatch
+              </h3>
+              <p style={{ margin: "4px 0 0", fontSize: "0.82rem", color: "#64748b" }}>
+                Incoming patient test bookings. Upload a lab report here to send it straight to the patient&apos;s Niramoy Dashboard, Email, and WhatsApp.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={loadDiagnosticBookings}
+              disabled={diagLoading}
+              style={{
+                display: "inline-flex", alignItems: "center", gap: "6px",
+                padding: "8px 14px", borderRadius: "8px",
+                background: "#f8fafc", border: "1px solid #cbd5e1",
+                fontSize: "0.82rem", fontWeight: 700, color: "#0f172a", cursor: "pointer"
+              }}
+            >
+              <RefreshCw size={14} className={diagLoading ? "animate-spin" : ""} /> Refresh Bookings
+            </button>
+          </div>
+
+          {reportFeedback && (
+            <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#ecfdf5", border: "1px solid #86efac", color: "#065f46", fontSize: "0.84rem", fontWeight: 700, marginBottom: "12px" }}>
+              {reportFeedback}
+            </div>
+          )}
+          {diagError && (
+            <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#fef2f2", border: "1px solid #fecaca", color: "#991b1b", fontSize: "0.84rem", fontWeight: 700, marginBottom: "12px" }}>
+              {diagError}
+            </div>
+          )}
+
+          {diagLoading && diagBookings.length === 0 ? (
+            <div style={{ padding: "24px", textAlign: "center", color: "#64748b", fontSize: "0.88rem" }}>Loading patient diagnostic bookings...</div>
+          ) : diagBookings.length === 0 ? (
+            <div style={{ padding: "24px", textAlign: "center", background: "#f8fafc", borderRadius: "12px", color: "#64748b", fontSize: "0.86rem" }}>
+              No patient diagnostic test bookings recorded yet.
+            </div>
+          ) : (
+            <div style={{ display: "grid", gap: "12px" }}>
+              {diagBookings.map((b) => {
+                const isReady = b.reportStatus === "READY";
+                const isUploadingThis = activeUploadBookingId === b._id;
+                return (
+                  <div
+                    key={b._id}
+                    style={{
+                      border: `1.5px solid ${isReady ? "#bbf7d0" : "#e2e8f0"}`,
+                      borderRadius: "12px",
+                      padding: "14px 16px",
+                      background: isReady ? "#f0fdf4" : "#f8fafc"
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "10px" }}>
+                      <div>
+                        <div style={{ fontWeight: 800, color: "#0f172a", fontSize: "0.95rem" }}>
+                          {b.serviceTitle || "Diagnostic Panel"} <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#64748b" }}>({b.bookingRef})</span>
+                        </div>
+                        <div style={{ fontSize: "0.82rem", color: "#334155", marginTop: "3px" }}>
+                          Patient: <strong>{b.patientName}</strong> · 📞 {b.patientPhone} {b.patientEmail ? `· ✉️ ${b.patientEmail}` : ""}
+                        </div>
+                        <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: "2px" }}>
+                          {b.facilityName} · 📅 {b.preferredDate || "Scheduled"} {b.preferredTime ? `(${b.preferredTime})` : ""} · ৳{Number(b.totalAmount || 0).toFixed(0)} · Payment: <strong>{b.paymentStatus}</strong>
+                        </div>
+                      </div>
+
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                        <span style={{
+                          padding: "4px 10px",
+                          borderRadius: "999px",
+                          fontSize: "0.72rem",
+                          fontWeight: 800,
+                          background: isReady ? "#16a34a" : "#f59e0b",
+                          color: "#ffffff"
+                        }}>
+                          {isReady ? "Report Sent" : "Awaiting Report"}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isUploadingThis) {
+                              setActiveUploadBookingId("");
+                            } else {
+                              setActiveUploadBookingId(b._id);
+                              setReportTitle(b.serviceTitle || "");
+                              setReportNotes(b.reportNotes || "");
+                              setReportFile(null);
+                              setDiagError("");
+                            }
+                          }}
+                          style={{
+                            display: "inline-flex", alignItems: "center", gap: "6px",
+                            padding: "8px 14px", borderRadius: "8px",
+                            background: "#0d7c6e", color: "#ffffff", border: "none",
+                            fontSize: "0.8rem", fontWeight: 700, cursor: "pointer"
+                          }}
+                        >
+                          <Upload size={14} /> {isReady ? "Send Updated Report" : "Upload & Send Report"}
+                        </button>
+                      </div>
+                    </div>
+
+                    {isUploadingThis && (
+                      <form onSubmit={(e) => handleSendDiagnosticReport(e, b)} style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px dashed #cbd5e1", display: "grid", gap: "10px" }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
+                          <div>
+                            <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 700, marginBottom: "4px" }}>Report File (PDF / Image) *</label>
+                            <input
+                              type="file"
+                              accept=".pdf,.png,.jpg,.jpeg,.webp"
+                              required
+                              onChange={(e) => setReportFile(e.target.files?.[0] || null)}
+                              style={{ width: "100%", fontSize: "0.82rem" }}
+                            />
+                          </div>
+                          <div>
+                            <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 700, marginBottom: "4px" }}>Report Title</label>
+                            <input
+                              type="text"
+                              value={reportTitle}
+                              onChange={(e) => setReportTitle(e.target.value)}
+                              placeholder="e.g. Complete Blood Count (CBC) Report"
+                              style={{ width: "100%", padding: "8px 10px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "0.82rem" }}
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 700, marginBottom: "4px" }}>Clinical Remarks / Lab Notes (Optional)</label>
+                          <input
+                            type="text"
+                            value={reportNotes}
+                            onChange={(e) => setReportNotes(e.target.value)}
+                            placeholder="e.g. All parameters within reference range. Follow up with physician."
+                            style={{ width: "100%", padding: "8px 10px", borderRadius: "8px", border: "1px solid #cbd5e1", fontSize: "0.82rem" }}
+                          />
+                        </div>
+                        <div style={{ display: "flex", gap: "8px" }}>
+                          <button
+                            type="submit"
+                            disabled={sendingReport}
+                            style={{
+                              display: "inline-flex", alignItems: "center", gap: "6px",
+                              padding: "9px 16px", borderRadius: "8px",
+                              background: "#065f46", color: "#ffffff", border: "none",
+                              fontSize: "0.82rem", fontWeight: 700, cursor: sendingReport ? "wait" : "pointer"
+                            }}
+                          >
+                            <Send size={14} /> {sendingReport ? "Uploading & Sending..." : "Send Direct to Patient Profile"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setActiveUploadBookingId("")}
+                            style={{
+                              padding: "9px 14px", borderRadius: "8px",
+                              background: "#e2e8f0", color: "#334155", border: "none",
+                              fontSize: "0.82rem", fontWeight: 700, cursor: "pointer"
+                            }}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 

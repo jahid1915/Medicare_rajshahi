@@ -1291,6 +1291,131 @@ function generatePrescriptionPdf(prescription) {
   return generateOnlineConsultationPdf(prescription);
 }
 
+/**
+ * Generate a clean single-page Service Booking & Payment Confirmation Receipt PDF
+ * Shared across Diagnostic Tests, Hospital Beds, Ambulance Dispatch, Blood Bank, and Orders.
+ */
+function generateServiceReceiptPdf({
+  referenceId = "NRM-CONFIRMED",
+  serviceLabel = "Healthcare Service Booking",
+  customerName = "Patient",
+  customerPhone = "N/A",
+  customerEmail = "",
+  facilityName = "Niramoy Healthcare Partner",
+  scheduleText = "",
+  address = "Rajshahi, Bangladesh",
+  items = [],
+  totalAmount = 0,
+  paymentStatus = "CONFIRMED",
+  paymentMethod = "sslcommerz",
+  transactionId = "",
+  notes = ""
+}) {
+  return new Promise((resolve, reject) => {
+    try {
+      const doc = new PDFDocument({
+        size: "A4",
+        margin: 0,
+        autoFirstPage: true,
+        info: {
+          Title: `Niramoy Confirmation Receipt - ${referenceId}`,
+          Author: "Niramoy Healthcare",
+          Subject: serviceLabel
+        }
+      });
+
+      const buffers = [];
+      doc.on("data", (chunk) => buffers.push(chunk));
+      doc.on("end", () => resolve(Buffer.concat(buffers)));
+      doc.on("error", reject);
+
+      const pageWidth = 595.28;
+      const left = 36;
+      const width = pageWidth - left * 2;
+
+      // Header Banner
+      doc.rect(0, 0, pageWidth, 80).fill("#0d7c6e");
+      doc.rect(0, 80, pageWidth, 3).fill("#14b8a6");
+      doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(18).text("NIRAMOY HEALTHCARE", left, 22);
+      doc.fillColor("#ccfbf1").font("Helvetica").fontSize(9).text("Official Booking Confirmation & Payment Receipt", left, 45);
+      doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(10).text(`REF: ${referenceId}`, pageWidth - 220, 28, { width: 184, align: "right" });
+
+      let y = 104;
+      doc.fillColor("#0f172a").font("Helvetica-Bold").fontSize(14).text(serviceLabel, left, y);
+      y += 22;
+
+      // Summary Grid Box
+      doc.roundedRect(left, y, width, 118, 8).fillAndStroke("#f8fafc", "#cbd5e1");
+      doc.fillColor("#334155").font("Helvetica-Bold").fontSize(9.5);
+      doc.text("Patient / Contact:", left + 14, y + 14);
+      doc.text("Phone:", left + 14, y + 34);
+      doc.text("Facility / Provider:", left + 14, y + 54);
+      doc.text("Schedule:", left + 14, y + 74);
+      doc.text("Address / Location:", left + 14, y + 94);
+
+      doc.fillColor("#0f172a").font("Helvetica").fontSize(9.5);
+      doc.text(`${customerName}${customerEmail ? ` (${customerEmail})` : ""}`, left + 135, y + 14, { width: width - 150 });
+      doc.text(customerPhone || "N/A", left + 135, y + 34, { width: width - 150 });
+      doc.text(facilityName || "Niramoy Network", left + 135, y + 54, { width: width - 150 });
+      doc.text(scheduleText || new Date().toLocaleDateString("en-GB"), left + 135, y + 74, { width: width - 150 });
+      doc.text(address || "Rajshahi, Bangladesh", left + 135, y + 94, { width: width - 150 });
+
+      y += 136;
+
+      // Itemized Fee Table
+      doc.rect(left, y, width, 24).fill("#e2eceb");
+      doc.fillColor("#0f172a").font("Helvetica-Bold").fontSize(9.5);
+      doc.text("Item / Service Description", left + 12, y + 7);
+      doc.text("Amount (BDT)", left + width - 120, y + 7, { width: 108, align: "right" });
+      y += 26;
+
+      const rows = Array.isArray(items) && items.length > 0
+        ? items
+        : [{ name: serviceLabel, fee: Number(totalAmount || 0) }];
+
+      for (const item of rows.slice(0, 12)) {
+        doc.fillColor("#1e293b").font("Helvetica").fontSize(9.5);
+        doc.text(String(item.name || "Service item"), left + 12, y + 4, { width: width - 140 });
+        doc.text(`BDT ${Number(item.fee || 0).toFixed(2)}`, left + width - 120, y + 4, { width: 108, align: "right" });
+        y += 20;
+        doc.moveTo(left, y).lineTo(left + width, y).strokeColor("#e2e8f0").stroke();
+      }
+
+      y += 10;
+      doc.roundedRect(left, y, width, 54, 8).fillAndStroke("#f0fdf4", "#86efac");
+      doc.fillColor("#065f46").font("Helvetica-Bold").fontSize(11).text(
+        `Total Amount: BDT ${Number(totalAmount || 0).toFixed(2)}`,
+        left + 14,
+        y + 12
+      );
+      doc.fillColor("#047857").font("Helvetica").fontSize(9).text(
+        `Payment Status: ${paymentStatus}   |   Method: ${String(paymentMethod || "SSLCommerz").toUpperCase()}${transactionId ? `   |   Txn ID: ${transactionId}` : ""}`,
+        left + 14,
+        y + 32,
+        { width: width - 28 }
+      );
+
+      if (notes) {
+        y += 72;
+        doc.fillColor("#475569").font("Helvetica-Bold").fontSize(9).text("Additional Instructions / Details:", left, y);
+        doc.font("Helvetica").fontSize(8.5).text(String(notes).slice(0, 350), left, y + 14, { width });
+      }
+
+      // Footer
+      doc.fillColor("#64748b").font("Helvetica").fontSize(8).text(
+        `Generated by Niramoy Healthcare Digital Platform • Verification Ref: ${referenceId}`,
+        left,
+        795,
+        { width, align: "center" }
+      );
+
+      doc.end();
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
 module.exports = {
   generateAppointmentPdf,
   generatePrescriptionPdf,
@@ -1298,6 +1423,7 @@ module.exports = {
   generateHealthReportPdf,
   generateMedicineBillingPdf,
   generateBloodBankReportPdf,
-  generateOnlineConsultationPdf
+  generateOnlineConsultationPdf,
+  generateServiceReceiptPdf
 };
 

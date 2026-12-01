@@ -380,6 +380,24 @@ exports.deleteRecord = wrap(async (req, res) => {
 async function sendFile(record, res, inline = false) {
   if (!record) throw fail("Medical record not found", 404);
 
+  if (record.ocrData?.externalFileKey) {
+    try {
+      const { getDefaultStorage } = require("../services/storage");
+      const bytes = await getDefaultStorage().get(record.ocrData.externalFileKey);
+      const dispositionType = inline ? "inline" : "attachment";
+      const safeName = record.fileName || `diagnostic-report-${record.publicId}.${record.mime === "application/pdf" ? "pdf" : "png"}`;
+      res.set({
+        "Cache-Control": "no-store",
+        "Content-Type": record.mime || "application/pdf",
+        "Content-Disposition": `${dispositionType}; filename="${safeName}"`,
+        "X-Content-Type-Options": "nosniff",
+      });
+      return res.send(bytes);
+    } catch (storageErr) {
+      console.warn(`External storage download fallback for record ${record.publicId}: ${storageErr.message}`);
+    }
+  }
+
   if (record.fileId) {
     try {
       const parts = [];

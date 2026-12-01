@@ -230,6 +230,7 @@ export default function DiagnosticCenterView() {
   const [preferredTime, setPreferredTime] = useState('08:30 AM');
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
+  const [patientEmail, setPatientEmail] = useState('');
   const [collectionAddress, setCollectionAddress] = useState('');
   const [bookingConfirmed, setBookingConfirmed] = useState(null);
   const [bookingError, setBookingError] = useState('');
@@ -708,7 +709,7 @@ export default function DiagnosticCenterView() {
           preferredTime,
           patientName: activeName,
           patientPhone: activePhone,
-          patientEmail: user?.email || '',
+          patientEmail: patientEmail.trim() || user?.email || '',
           collectionAddress: activeAddress
         });
 
@@ -740,7 +741,25 @@ export default function DiagnosticCenterView() {
         return;
       }
 
-      const bookingId = `DIAG-${Date.now().toString().slice(-6)}`;
+      const codRes = await paymentsAPI.initiateServiceBooking({
+        serviceType: 'diagnostic_test',
+        centerId: selectedCenter?._id || selectedCenter?.id,
+        facilityName: selectedCenter?.name,
+        facilityAddress: selectedCenter?.address,
+        tests: selectedTests.map(t => ({ name: t.name, fee: Number(t.price || t.fee || 0) })),
+        items: selectedTests.map(t => ({ name: t.name, fee: Number(t.price || t.fee || 0) })),
+        isHomeService: isHomeCollection,
+        preferredDate,
+        preferredTime,
+        address: activeAddress,
+        patientName: activeName,
+        patientPhone: activePhone,
+        patientEmail: patientEmail.trim() || user?.email || '',
+        amount: total,
+        paymentMethod: 'cod'
+      });
+
+      const bookingId = codRes?.data?.bookingRef || `DIAG-${Date.now().toString().slice(-6)}`;
       const newBooking = {
         id: bookingId,
         centerName: selectedCenter.name,
@@ -1899,13 +1918,26 @@ export default function DiagnosticCenterView() {
 
                   <div className="diag-form-group">
                     <label className="diag-form-label">
-                      {isBangla ? 'মোবাইল নম্বর *' : 'Contact Phone Number *'}
+                      {isBangla ? 'মোবাইল / WhatsApp নম্বর *' : 'Contact / WhatsApp Number *'}
                     </label>
                     <input
                       type="tel"
                       placeholder="e.g. 01712345678"
                       value={patientPhone}
                       onChange={e => setPatientPhone(e.target.value)}
+                      className="diag-form-input"
+                    />
+                  </div>
+
+                  <div className="diag-form-group">
+                    <label className="diag-form-label">
+                      {isBangla ? 'ইমেইল (PDF ভাউচার ও রিপোর্টের জন্য)' : 'Email (for PDF Receipt & Lab Report)'}
+                    </label>
+                    <input
+                      type="email"
+                      placeholder={user?.email || 'e.g. patient@gmail.com'}
+                      value={patientEmail || user?.email || ''}
+                      onChange={e => setPatientEmail(e.target.value)}
                       className="diag-form-input"
                     />
                   </div>

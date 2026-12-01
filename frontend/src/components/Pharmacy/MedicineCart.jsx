@@ -191,14 +191,6 @@ export default function MedicineCart({ isDrawer = false, onCloseDrawer = null })
       return;
     }
 
-    if (pharmacyGroup.requiresPrescription && !form.prescription_name) {
-      setErrorMap((prev) => ({
-        ...prev,
-        [pId]: "A prescription file is required for prescription medications in this order."
-      }));
-      return;
-    }
-
     await executeOrderPlacement(pharmacyGroup, form);
   };
 
@@ -552,58 +544,6 @@ export default function MedicineCart({ isDrawer = false, onCloseDrawer = null })
                   </div>
                 ))}
               </div>
-
-              {/* Prescription Warning / Upload */}
-              {group.requiresPrescription && (
-                <div
-                  style={{
-                    background: "rgba(201, 28, 28, 0.06)",
-                    border: "1.5px solid rgba(201, 28, 28, 0.25)",
-                    borderRadius: "12px",
-                    padding: "1.15rem",
-                    marginBottom: "1.5rem"
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#c91c1c", fontWeight: 800, fontSize: "0.95rem", marginBottom: "0.4rem" }}>
-                    <ShieldAlert size={18} /> Prescription Required for One or More Items
-                  </div>
-                  <p style={{ margin: "0 0 0.75rem 0", fontSize: "0.85rem", color: "var(--color-text-secondary, #2f4847)", lineHeight: 1.45 }}>
-                    Please upload a clear photo of your doctor's prescription. Our pharmacist will verify this before dispensing.
-                  </p>
-
-                  <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-                    <label
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                        padding: "0.55rem 1.15rem",
-                        borderRadius: "8px",
-                        background: "rgba(201, 28, 28, 0.1)",
-                        color: "#c91c1c",
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        cursor: "pointer",
-                        border: "1.5px dashed #c91c1c"
-                      }}
-                    >
-                      <Upload size={15} /> Upload Prescription File
-                      <input
-                        type="file"
-                        accept="image/*,.pdf"
-                        onChange={(e) => handleFileUpload(pId, e)}
-                        style={{ display: "none" }}
-                      />
-                    </label>
-
-                    {form.prescription_name && (
-                      <span style={{ fontSize: "0.85rem", color: "#0f8a3c", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
-                        <FileText size={15} /> {form.prescription_name}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
 
               {/* Checkout Form & Delivery Config */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.25rem", background: "var(--color-surface-2, #f8fafb)", border: "1px solid var(--color-border, #e2eceb)", padding: "1.35rem", borderRadius: "14px", marginBottom: "1.5rem" }}>

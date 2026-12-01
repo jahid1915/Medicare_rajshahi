@@ -57,6 +57,200 @@ import {
   money,
 } from "./PortalUI";
 import HealthPass from "./HealthPass";
+
+function DiagnosticTestsSection() {
+  const c = useCopy();
+  const [tests, setTests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [downloadingId, setDownloadingId] = useState("");
+
+  const loadTests = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const rows = await portalRequest("/portal/patient/diagnostic-tests");
+      setTests(Array.isArray(rows) ? rows : []);
+    } catch (err) {
+      setError(err.message || c("Failed to load diagnostic tests.", "ডায়াগনস্টিক টেস্ট লোড করা যায়নি।"));
+    } finally {
+      setLoading(false);
+    }
+  }, [c]);
+
+  useEffect(() => {
+    loadTests();
+  }, [loadTests]);
+
+  const handleViewInline = async (booking) => {
+    setDownloadingId(booking._id);
+    try {
+      const blob = await portalRequest(`/portal/diagnostic-tests/${booking._id}/report?inline=1`);
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (err) {
+      alert(err.message || "Could not open diagnostic report.");
+    } finally {
+      setDownloadingId("");
+    }
+  };
+
+  const handleDownload = async (booking) => {
+    setDownloadingId(booking._id);
+    try {
+      await downloadPrivate(
+        `/portal/diagnostic-tests/${booking._id}/report`,
+        booking.reportFileName || `${booking.bookingRef || "diagnostic"}-report.pdf`
+      );
+    } catch (err) {
+      alert(err.message || "Could not download diagnostic report.");
+    } finally {
+      setDownloadingId("");
+    }
+  };
+
+  const readyCount = tests.filter((t) => t.reportStatus === "READY").length;
+  const pendingCount = tests.length - readyCount;
+
+  return (
+    <>
+      {loading && <State loading={loading} />}
+      <PageHeading
+        eyebrow={c("LAB & DIAGNOSTICS", "ল্যাব ও ডায়াগনস্টিক")}
+        title={c("My diagnostic tests & reports", "আমার ডায়াগনস্টিক টেস্ট ও রিপোর্ট")}
+        action={
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <button type="button" className="p-ghost" onClick={loadTests}>
+              <RefreshCw size={14} /> {c("Refresh", "রিফ্রেশ")}
+            </button>
+            <Link className="p-primary" to="/dashboard/diagnostics">
+              {c("Book new test", "নতুন টেস্ট বুক করুন")}
+            </Link>
+          </div>
+        }
+      />
+
+      <Metrics
+        items={[
+          { label: c("Booked Tests", "বুক করা টেস্ট"), value: tests.length },
+          { label: c("Pending Lab Report", "রিপোর্ট অপেক্ষমাণ"), value: pendingCount },
+          { label: c("Reports Ready", "রিপোর্ট প্রস্তুত"), value: readyCount },
+        ]}
+      />
+
+      <Card title={c("Your diagnostic bookings & hospital lab reports", "আপনার টেস্ট বুকিং ও ল্যাব রিপোর্ট")}>
+        {error && (
+          <div style={{ padding: "12px", borderRadius: "10px", background: "#fef2f2", color: "#991b1b", fontSize: "0.85rem", fontWeight: 600, marginBottom: "12px" }}>
+            {error}
+          </div>
+        )}
+
+        {!loading && tests.length === 0 ? (
+          <Empty
+            title={c("No diagnostic tests booked yet", "এখনো কোনো ডায়াগনস্টিক টেস্ট বুক করা হয়নি")}
+            text={c(
+              "Book tests from Niramoy Diagnostics to track sample collection schedules, fees, and download lab reports directly.",
+              "টেস্টের তারিখ, ফি এবং হাসপাতাল থেকে পাঠানো রিপোর্ট দেখতে ডায়াগনস্টিক থেকে টেস্ট বুক করুন।"
+            )}
+          />
+        ) : (
+          <div style={{ display: "grid", gap: "12px" }}>
+            {tests.map((b) => {
+              const isReady = b.reportStatus === "READY";
+              return (
+                <div
+                  key={b._id}
+                  style={{
+                    border: `1.5px solid ${isReady ? "#86efac" : "#e2e8f0"}`,
+                    borderRadius: "14px",
+                    padding: "16px",
+                    background: isReady ? "#f0fdf4" : "#ffffff",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px"
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", alignItems: "flex-start" }}>
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                        <span style={{ fontWeight: 800, fontSize: "0.98rem", color: "#0f172a" }}>
+                          {b.serviceTitle || (Array.isArray(b.items) ? b.items.map((i) => i.name).join(", ") : "Diagnostic Test")}
+                        </span>
+                        <span style={{ fontSize: "0.72rem", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#e2e8f0", color: "#334155" }}>
+                          {b.bookingRef}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: "0.82rem", color: "#475569", marginTop: "4px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
+                        <span>🏥 {b.facilityName || c("Diagnostic Center", "ডায়াগনস্টিক সেন্টার")}</span>
+                        <span>📅 {b.preferredDate || date(b.createdAt)} {b.preferredTime ? `· ${b.preferredTime}` : ""}</span>
+                        <span>{b.isHomeService ? c("🏠 Home Sample Collection", "🏠 বাসা থেকে স্যাম্পল সংগ্রহ") : c("🏢 Visit Diagnostic Center", "🏢 সেন্টারে গিয়ে টেস্ট")}</span>
+                      </div>
+                    </div>
+
+                    <div style={{ textAlign: "right" }}>
+                      <div style={{ fontSize: "1.05rem", fontWeight: 900, color: "#0d7c6e" }}>
+                        {money(b.totalAmount || 0)}
+                      </div>
+                      <div style={{ display: "flex", gap: "6px", justifyContent: "flex-end", marginTop: "4px", flexWrap: "wrap" }}>
+                        <Status value={b.paymentStatus || b.status} />
+                        <span style={{
+                          padding: "3px 9px",
+                          borderRadius: "999px",
+                          fontSize: "0.72rem",
+                          fontWeight: 800,
+                          background: isReady ? "#16a34a" : "#f59e0b",
+                          color: "#ffffff"
+                        }}>
+                          {isReady ? c("Report Ready", "রিপোর্ট প্রস্তুত") : c("Awaiting Report", "রিপোর্ট প্রক্রিয়াধীন")}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {isReady && (
+                    <div style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: "10px",
+                      paddingTop: "10px",
+                      borderTop: "1px dashed #86efac"
+                    }}>
+                      <div style={{ fontSize: "0.8rem", color: "#166534" }}>
+                        <strong>{c("Lab Report File:", "ল্যাব রিপোর্ট ফাইল:")}</strong> {b.reportFileName || "lab-report.pdf"}
+                        {b.reportNotes ? ` — ${b.reportNotes}` : ""}
+                      </div>
+                      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                        <button
+                          type="button"
+                          className="p-ghost"
+                          disabled={downloadingId === b._id}
+                          onClick={() => handleViewInline(b)}
+                        >
+                          <Eye size={14} /> {c("View Report", "রিপোর্ট দেখুন")}
+                        </button>
+                        <button
+                          type="button"
+                          className="p-primary"
+                          disabled={downloadingId === b._id}
+                          onClick={() => handleDownload(b)}
+                        >
+                          <Download size={14} /> {c("Download Report", "ডাউনলোড")}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Card>
+    </>
+  );
+}
 export function AppointmentPreview({ rows, doctorView = false }) {
   const c = useCopy();
   if (!rows?.length)
@@ -2046,6 +2240,7 @@ export default function PatientPortal({ section = "overview" }) {
   if (activeSection === "pass") return <HealthPass />;
   if (activeSection === "settings") return <Settings />;
   if (activeSection === "trips") return <PatientTrips />;
+  if (activeSection === "tests" || activeSection === "diagnostics") return <DiagnosticTestsSection />;
   if (activeSection === "prescriptions")
     return (
       <>

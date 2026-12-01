@@ -811,6 +811,26 @@ router.post('/requests', optionalAuth, async (req, res) => {
       console.warn('DB save deferred, stored in memory cache:', saveErr.message);
     }
 
+    // Dispatch Email PDF + WhatsApp confirmation
+    try {
+      const { dispatchBookingConfirmation } = require('../services/bookingConfirmationService');
+      await dispatchBookingConfirmation({
+        bookingTypeLabel: 'Blood Bank Unit Request',
+        referenceId: trackingCode,
+        customerName: patientName,
+        customerPhone: contactPhone,
+        customerEmail: req.body.email || req.user?.email || '',
+        facilityName: hospitalName,
+        scheduleText: newRequest.requiredDate ? new Date(newRequest.requiredDate).toLocaleDateString('en-GB') : 'Urgent',
+        address: hospitalAddress || 'Rajshahi, Bangladesh',
+        items: [{ name: `${normBloodGroup} (${component || 'Whole Blood'}) x${Number(unitsNeeded) || 1}`, fee: 0 }],
+        totalAmount: 0,
+        paymentStatus: 'Registered',
+        paymentMethod: 'free',
+        notes: reason || notes || ''
+      });
+    } catch (_) {}
+
     res.status(201).json({
       success: true,
       message: 'Blood request created successfully. Please save your tracking code.',
@@ -964,6 +984,25 @@ router.post('/donors/register', optionalAuth, async (req, res) => {
       };
       memoryDonors.push(donor);
     }
+
+    // Dispatch Email PDF + WhatsApp donor registration confirmation
+    try {
+      const { dispatchBookingConfirmation } = require('../services/bookingConfirmationService');
+      await dispatchBookingConfirmation({
+        bookingTypeLabel: 'Voluntary Blood Donor Registration',
+        referenceId: `DONOR-${String(donor._id).slice(-6).toUpperCase()}`,
+        customerName: name,
+        customerPhone: phone.trim(),
+        customerEmail: email || req.user?.email || '',
+        facilityName: 'Niramoy Voluntary Blood Donor Network',
+        scheduleText: 'Active Donor Registry',
+        address: address || area || 'Rajshahi, Bangladesh',
+        items: [{ name: `Blood Group ${donor.bloodGroup} (${preferredDonationType || 'BOTH'})`, fee: 0 }],
+        totalAmount: 0,
+        paymentStatus: 'Verified Voluntary Registration',
+        paymentMethod: 'free'
+      });
+    } catch (_) {}
 
     res.status(201).json({
       success: true,
@@ -1141,6 +1180,26 @@ router.post('/home-collection', optionalAuth, async (req, res) => {
     } catch (saveErr) {
       console.warn('DB home collection save deferred, stored in memory:', saveErr.message);
     }
+
+    // Dispatch Email PDF + WhatsApp confirmation
+    try {
+      const { dispatchBookingConfirmation } = require('../services/bookingConfirmationService');
+      await dispatchBookingConfirmation({
+        bookingTypeLabel: 'Blood Home Collection',
+        referenceId: trackingCode,
+        customerName: requesterName,
+        customerPhone: phone.trim(),
+        customerEmail: req.body.email || req.user?.email || '',
+        facilityName: 'Niramoy Blood Bank Home Dispatch',
+        scheduleText: `${preferredDate} (${preferredTimeSlot || '09:00 AM - 12:00 PM'})`,
+        address,
+        items: [{ name: `Blood Group ${bloodGroup || 'Any'} x${Number(donorCount) || 1}`, fee: 0 }],
+        totalAmount: 0,
+        paymentStatus: 'Scheduled',
+        paymentMethod: 'free',
+        notes: notes || ''
+      });
+    } catch (_) {}
 
     res.status(201).json({
       success: true,

@@ -6,6 +6,10 @@ const upload = require("multer")({
   storage: require("multer").memoryStorage(),
   limits: { fileSize: 2 * 1024 * 1024, files: 1, fields: 2 },
 });
+const reportUpload = require("multer")({
+  storage: require("multer").memoryStorage(),
+  limits: { fileSize: 8 * 1024 * 1024, files: 1, fields: 10 },
+});
 router.use(protect, (req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
@@ -14,7 +18,20 @@ router.get("/account", c.account);
 router.patch("/account", c.updateAccount);
 router.get("/patient/summary", authorize("patient"), c.patientSummary);
 router.get("/patient/timeline", authorize("patient"), c.timeline);
+router.get("/patient/diagnostic-tests", authorize("patient"), c.patientDiagnosticTests);
 router.get("/patient/:collection", authorize("patient"), c.patientList);
+router.get("/diagnostic-tests/:bookingId/report", c.downloadDiagnosticReport);
+router.get(
+  "/hospital/diagnostic-bookings",
+  authorize("hospital_admin", "hospital_management", "lab_tech", "radiology_tech", "receptionist", "super_admin"),
+  c.hospitalDiagnosticBookings
+);
+router.post(
+  "/hospital/diagnostic-bookings/:bookingId/report",
+  authorize("hospital_admin", "hospital_management", "lab_tech", "radiology_tech", "receptionist", "super_admin"),
+  reportUpload.single("file"),
+  c.sendDiagnosticReport
+);
 router.post("/patient/trips", authorize("patient"), c.requestTrip);
 router.patch("/trips/:id", authorize("patient", "ambulance_op"), c.updateTrip);
 router.get(
